@@ -22,7 +22,7 @@
 // `spnutils data dataset check <dataset>`. The record types:
 //   INSIGHTS_REPORT_RUN       one for each repo and family;
 //   INSIGHTS_REFRESH          one for the run;
-//   INSIGHTS_WORK_READING     the ledger's finished days (`DVX.WORK`);
+//   INSIGHTS_WORK_READING     one person's finished day on a workstream at a stage (`DVX.WORK`);
 //   INSIGHTS_KPI_READING      one for each KPI and finished day the ledger and the release tags answer;
 //   INSIGHTS_DELIVERY_READING the releases of each repo (`DVX.DELIVERY`);
 //   INSIGHTS_RELEASE          each release tag a repo holds, with the cold run that proved it where one was kept;
@@ -39,9 +39,10 @@ import { dirname, join, resolve } from "node:path";
 import { type Action, VALUE, readWords, repositoryOf, UsageFault } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { constructsDir, docsOf } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { withOffset } from "../../lib/clock.ts";
-import { KPI_METRICS, LEDGER_COST, checkRows, describeNotes, ledgerReachable, ledgerRoot, ledgerRows, lastDayIn, provingRows, readLines, readReleaseTags, releaseRows } from "../../lib/work-ledger.ts";
-import { datasetDeliveryRows, datasetWorkRows, datasetWorkstreams } from "../../lib/usage-rows.ts";
+import { KPI_METRICS, checkRows, describeNotes, ledgerReachable, ledgerRoot, ledgerRows, provingRows, readLines, readReleaseTags, releaseRows } from "../../lib/work-ledger.ts";
+import { datasetDeliveryRows, datasetWorkReadings, datasetWorkstreams, machineWorkReadings, unpricedTurns } from "../../lib/usage-rows.ts";
 import { recordsOf } from "../../lib/order-records.ts";
+import { currentPerson } from "../../lib/person.ts";
 import { foundationAbsence as testsAbsence, measure as measureTests } from "../behaviours/coverage.ts";
 import { foundationAbsence as coverageAbsence, levelRows, measure as measureCoverage } from "../coverage/measure.ts";
 
@@ -686,22 +687,25 @@ function run(args: string[], write: boolean): number {
   // THE TIME LEDGER, `DVX.WORK`: the days of the hooks' telemetry after the last day the dataset holds, written only where the Support checkout reads them.
   // The ledger and the Support checkout sit at the workspace root, one folder above the workspace repository, found the way every command finds it.
   // Beside the ledger go the KPI readings that the ledger and the release tags answer (`KPI_METRICS`); a KPI with no such source writes nothing.
-  const workFile = join(insights.folder, "records", typeFolder(WORK_READING), "DVX.WORK.jsonl");
   const ledgerFolder = ledgerRoot(workspace);
   const unreachable = ledgerReachable(workspace) ?? (ledgerFolder === null ? "no workspace root (a folder with the workspace's `.spndevex`) above the workspace repository, so there is no ledger to read" : null);
   if (unreachable !== null || ledgerFolder === null) notes.push(`! DVX.WORK: not written; ${unreachable}`);
   else {
-    const today = at.slice(0, 10), after = lastDayIn(workFile), afterCost = lastDayIn(workFile, [LEDGER_COST]);
-    // The shared dataset's usage lines answer for every workstream it holds; this machine's ledger adds only the work outside them (MKT.SCRIPTS.759).
+    const today = at.slice(0, 10);
+    // A reading is one person's day on a workstream at a stage (Support's `SPDSTInsightsWorkReading`). The shared dataset's usage lines answer for every workstream it holds,
+    // each under its own person; this machine's ledger adds the work outside them, as the signed-in person's (MKT.SCRIPTS.759).
     const shared = recordsOf(ledgerFolder);
     const held = shared === null ? new Set<string>() : datasetWorkstreams(shared);
     const machine = ledgerRows(readLines(ledgerFolder));
-    const all = { notes: machine.notes, rows: [...machine.rows.filter((row) => !held.has(row.dimensions.WORKSTREAM)), ...(shared === null ? [] : datasetWorkRows(shared))] };
-    // The cost was added after the other metrics, so its own last day decides which of its days are new: the days already written for time and tokens get their cost once.
-    const fresh = all.rows.filter((row) => { const since = row.metricCode === LEDGER_COST ? afterCost : after; return row.dimensions.DAY < today && (since === null || row.dimensions.DAY > since); });
-    const refused = checkRows(fresh);
-    if (refused.length) notes.push(`! DVX.WORK: not written; ${refused[0]}`);
-    else if (fresh.length) add(WORK_READING, { id: idOf("DVX.WORK", stamp), isActive: true, source: "DVX.WORK", measuredAt: at, caller, rows: fresh, note: describeNotes(all.notes) });
+    const all = { notes: machine.notes, rows: machine.rows.filter((row) => !held.has(row.dimensions.WORKSTREAM)) };
+    const person = currentPerson(ledgerFolder);
+    const finished = machine.rows.filter((row) => row.dimensions.DAY < today);
+    const readings = [...(shared === null ? [] : datasetWorkReadings(shared, today)), ...(person === null ? [] : machineWorkReadings(finished, person, held))];
+    if (person === null && finished.some((row) => !held.has(row.dimensions.WORKSTREAM))) notes.push("! DVX.WORK: this machine's own days are not written; no signed-in person could be read (set `git config user.email`)");
+    const fresh = readings.filter((one) => !heldIds(WORK_READING).has(one.id));
+    const unpriced = shared === null ? 0 : unpricedTurns(shared);
+    if (unpriced > 0) notes.push(`! DVX.WORK: ${unpriced} turn(s) of the shared usage lines ran on a model with no price, so the cost of their days is short by them`);
+    if (fresh.length) { add(WORK_READING, ...fresh); const said = describeNotes(all.notes); if (said) notes.push(said); }
     else notes.push("! DVX.WORK: no finished day to add");
     const last = (code: string) => lastKpiDay(held[KPI_READING], code);
     const kpis = [

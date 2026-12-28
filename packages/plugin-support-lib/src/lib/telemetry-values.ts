@@ -216,7 +216,7 @@ export function rowArcAddress(row: { arcType?: unknown; arc?: unknown }): string
 /** The workstream, arc, part and retry patterns a row's free-text fields are held to; the first three are the contract's own. */
 export const WORKSTREAM_PATTERN = /^\d{3}-[a-z0-9][a-z0-9-]*$/;
 export const ARC_PATTERN = /^(N\d{3}|ideate|follow-ups)$/;
-export const PART_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
+export const PART_PATTERN = /^[a-z0-9][a-z0-9-]*(?:-O\d+)?$/;
 /** A row's id, or the id of the row a retry points at: a message id or a short random id. */
 export const ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
 /** A hook check's name, and a test run's project id. */

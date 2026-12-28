@@ -15,7 +15,8 @@ import type { Line } from "./cost.ts";
 export const DATASET = join("data", "datasets", "saasplane-workstreams");
 export const ORDER_FOLDER = "workstreams-order";
 export const WORKSTREAM_FOLDER = "workstreams-workstream";
-export const USAGE_FILE = "usage.jsonl";
+/** The usage log of the dataset: Support's `WORKSTREAMS_USAGE`, a LOG with one part for each login (`<login>.jsonl`), listed in its `files.jsonl`. */
+export const USAGE_FOLDER = "workstreams-usage";
 
 export const ENTRY_KINDS = ["PLANNED", "WRITTEN", "TRANSFORM", "GENERATE"] as const;
 export const OPERATIONS = ["ADD", "MODIFY", "REMOVE", "MOVE", "GENERATE"] as const;
@@ -38,7 +39,12 @@ export type Order = {
   patch?: Entry[] | null; branch?: string | null; baseCommit?: string | null; headCommit?: string | null;
   review?: { lens: string; by: string; at: string; result: string } | null; mergeCommit?: string | null;
 };
-export type UsageLine = { day: string; login: string; stage: string; agentHours: number; tokensIn: number; tokensOut: number; cost: number | null; helperRuns: number };
+/**
+ * One line of the usage log: the contract's `SPDSTWorkstreamsUsage` (day, login, stage, agentHours, tokensIn, tokensOut, cost, helperRuns) and what the contract has no
+ * place for: `workstream` and `order` (null for the workstream's own work), which say whose the line is where the part is a login's, and `unpricedTurns`, the turns
+ * whose model the price table lacks (their cost is not in `cost`, which is the priced turns' alone and never a null).
+ */
+export type UsageLine = { day: string; login: string; stage: string; workstream: string; order: string | null; agentHours: number; tokensIn: number; tokensOut: number; cost: number; unpricedTurns: number; helperRuns: number };
 
 const present = (value: unknown): value is string => typeof value === "string" && value.trim() !== "";
 const SHA = /^[0-9a-f]{7,40}$/;
@@ -68,6 +74,14 @@ export function logEvent(records: string, id: string, by: string, at: string, wh
   appendFileSync(file, `${JSON.stringify({ at, by, what, ...detail })}\n`);
 }
 
+/** The fields each kind of entry holds; the contract says a kind "leaves the rest out", so a field of another kind is refused. */
+export const KIND_FIELDS: Record<string, readonly string[]> = {
+  PLANNED: ["repo", "path", "operation", "reason", "partId"],
+  WRITTEN: ["repo", "path", "operation", "reason", "partId", "branch", "baseCommit", "headCommit"],
+  TRANSFORM: ["script", "inputs", "scope", "dryRunReport", "partId"],
+  GENERATE: ["command", "partId", "repo"],
+};
+
 /** What refuses a patch entry: the kind and the one line on why it took that form (RULE.DEVEX.WORKSPACE.773), and the fields its kind names. [] where it stands. */
 export function entryFaults(entry: Partial<Entry>): string[] {
   const faults: string[] = [];
@@ -76,6 +90,8 @@ export function entryFaults(entry: Partial<Entry>): string[] {
     return faults;
   }
   if (!present(entry.formReason)) faults.push("has no `formReason`: one line on why it took the form of a hand change, a script or a generated file");
+  const strays = Object.entries(entry).filter(([key, value]) => value !== undefined && value !== null && !["kind", "formReason"].includes(key) && !KIND_FIELDS[entry.kind as string].includes(key)).map(([key]) => key);
+  if (strays.length) faults.push(`${entry.kind} leaves out ${strays.map((one) => `\`${one}\``).join(", ")}: they belong to another kind of entry`);
   const need = (field: keyof Entry): void => { if (!present(entry[field])) faults.push(`${entry.kind} needs \`${field}\``); };
   if (entry.kind === "PLANNED") {
     need("repo"); need("path"); need("reason");
@@ -108,6 +124,21 @@ export const claimHolds = (order: Order, now: Date): boolean => order.runner !==
 
 const until = (now: Date): string => new Date(now.getTime() + CLAIM_DAYS * 86_400_000).toISOString();
 
+/** Whether `login` is the claimant of the order: the entries, steps, hold and stop are the claimant's to write (the claim shows who works). */
+export function claimantFault(order: Order, login: string): string | null {
+  if (order.runner === null) return `${order.id} has no claimant; claim it first with \`order claim ${order.id}\`.`;
+  if (order.runner !== login) return `${order.id} is ${order.runner}'s${order.claimedUntil ? ` until ${order.claimedUntil}` : ""}; ${login} takes it with \`order take ${order.id} --reason "…"\` before writing to it.`;
+  return null;
+}
+
+/** The trailers a LAND merge commit carries (F4.16): `Order: <this order's id>` and a `Change: <id>` naming the order's change. A fault, or null where it carries both. */
+export function trailersFault(order: Order, message: string): string | null {
+  const trailer = (name: string): string[] => [...message.matchAll(new RegExp(`^${name}:[ \\t]*(\\S+)[ \\t]*$`, "gm"))].map((one) => one[1]);
+  if (!trailer("Order").includes(order.id)) return `the merge commit carries no \`Order: ${order.id}\` trailer.`;
+  if (!trailer("Change").includes(order.changeId)) return `the merge commit carries no \`Change: ${order.changeId}\` trailer.`;
+  return null;
+}
+
 /** `order claim`: the order is the person's for three days; refused while another's claim holds. Claiming one's own order renews it. */
 export function claim(order: Order, login: string, now: Date): { order: Order } | { fault: string } {
   if (order.status === "LANDED" || order.status === "STOPPED") return { fault: `${order.id} is ${order.status}.` };
@@ -123,7 +154,7 @@ export function take(order: Order, login: string, now: Date, reason: string): { 
   return { order: { ...order, runner: login, claimedUntil: until(now), status: order.status === "PLANNED" || order.status === "HELD" ? "RUNNING" : order.status } };
 }
 
-export type Done = { proof: string; by: string; at: string; lens?: string; result?: string; branch?: string; base?: string; head?: string; merge?: string; commits?: { repo: string; commit: string }[] };
+export type Done = { message?: string; proof: string; by: string; at: string; lens?: string; result?: string; branch?: string; base?: string; head?: string; merge?: string; commits?: { repo: string; commit: string }[] };
 
 /**
  * `order step done <id> <n>`: the step is DONE with its proof. Three steps carry what they must:
@@ -156,6 +187,9 @@ export function stepDone(order: Order, n: number, done: Done): { order: Order } 
     if (open.length) return { fault: `cannot land with the REVIEW step ${open.join(", ")} undone (F4.16).` };
     if (!order.review) return { fault: "cannot land with no review recorded: its REVIEW step records it." };
     if (!present(done.merge) || !SHA.test(done.merge)) return { fault: "needs `--merge <commit>`, the merge commit with its `Change:` and `Order:` trailers." };
+    if (done.message === undefined) return { fault: "cannot read the merge commit's message to check its trailers: name the repository's checkout." };
+    const missing = trailersFault(order, done.message);
+    if (missing) return { fault: missing };
     next = { ...next, mergeCommit: done.merge, ledger: [...order.ledger, ...(done.commits ?? [])] };
   }
   next.steps = order.steps.map((one, i) => (i === at ? { ...one, status: "DONE", by: done.by, at: done.at, proof: done.proof } : one));
@@ -186,28 +220,31 @@ export function usageStage(line: Pick<Line, "stage">, fallback: string): string 
 const round = (value: number, places = 2): number => Math.round(value * 10 ** places) / 10 ** places;
 
 /**
- * The usage lines of one folder, rolled up by day and stage from the telemetry lines already chosen for it: agent hours of the turns, tokens in
- * (input and cache writes) and out, the cost in USD at the price table (null where any turn's model is unpriced, so a gap is never a zero) and
- * the distinct helper agents that ran. `dayOf` reads a line's day in the developer's zone; a line with no time counts nowhere.
+ * The usage lines of one order (or of the workstream's own work where `order` is null), rolled up by day and stage from the telemetry lines already chosen for it: agent
+ * hours of the turns, tokens in (input and cache writes) and out, the cost in USD of the turns the price table prices, the turns it does not price (`unpricedTurns`, so a gap
+ * is counted and never read as a zero) and the distinct helper agents that ran. `dayOf` reads a line's day in the developer's zone; a line with no time counts nowhere.
  */
-export function usageLines(lines: readonly Line[], login: string, fallback: string, dayOf: (at: string) => string): UsageLine[] {
-  const groups = new Map<string, UsageLine & { agents: Set<string>; priced: boolean }>();
+export function usageLines(lines: readonly Line[], login: string, fallback: string, dayOf: (at: string) => string, workstream: string, order: string | null): UsageLine[] {
+  const groups = new Map<string, UsageLine & { agents: Set<string> }>();
   for (const one of lines) {
     if (!one.at) continue;
     const day = dayOf(one.at), stage = usageStage(one, fallback);
     const key = `${day}|${stage}`;
-    const held = groups.get(key) ?? { day, login, stage, agentHours: 0, tokensIn: 0, tokensOut: 0, cost: 0, helperRuns: 0, agents: new Set<string>(), priced: true };
+    const held = groups.get(key) ?? { day, login, stage, workstream, order, agentHours: 0, tokensIn: 0, tokensOut: 0, cost: 0, unpricedTurns: 0, helperRuns: 0, agents: new Set<string>() };
     held.agentHours += one.ms / 3_600_000;
     held.tokensIn += one.input + one.cacheWrite;
     held.tokensOut += one.output;
     const money = priceOf(one.model, one);
-    if (money === null) held.priced = false; else held.cost = (held.cost ?? 0) + money;
+    if (money === null) held.unpricedTurns += 1; else held.cost += money;
     if (one.agent) held.agents.add(one.agent);
     groups.set(key, held);
   }
-  return [...groups.values()].map(({ agents, priced, ...line }) => ({ ...line, agentHours: round(line.agentHours), cost: priced ? round(line.cost ?? 0, 4) : null, helperRuns: agents.size }))
+  return [...groups.values()].map(({ agents, ...line }) => ({ ...line, agentHours: round(line.agentHours), cost: round(line.cost, 4), helperRuns: agents.size }))
     .sort((a, b) => a.day.localeCompare(b.day) || a.stage.localeCompare(b.stage));
 }
+
+export const usageFile = (records: string, login: string): string => join(records, USAGE_FOLDER, `${login}.jsonl`);
+const usageKey = (one: Pick<UsageLine, "day" | "login" | "stage" | "workstream" | "order">): string => `${one.day}|${one.login}|${one.stage}|${one.workstream}|${one.order ?? ""}`;
 
 export function readUsage(file: string): UsageLine[] {
   if (!existsSync(file)) return [];
@@ -219,17 +256,57 @@ export function readUsage(file: string): UsageLine[] {
   return out;
 }
 
+/** Every usage line of every login the dataset holds, in the order of their files. */
+export function allUsage(records: string): UsageLine[] {
+  let names: string[] = [];
+  try { names = readdirSync(join(records, USAGE_FOLDER)).filter((name) => name.endsWith(".jsonl") && name !== "files.jsonl").sort(); } catch { return []; }
+  return names.flatMap((name) => readUsage(join(records, USAGE_FOLDER, name)));
+}
+
 /**
- * Appends the lines the file does not hold yet. The file is append-only and merged by union, so a line is never rewritten: a day is appended once, when it is finished
- * (`before` is today), and a line of the same day, login and stage is never written twice. Returns what was appended.
+ * Appends a login's finished days to its part of the usage log (`before` is today, so a day still running is never written). The log is append-only and merged by
+ * union, so a line is never rewritten: a day and stage of an order is written once, and where more of it is found later (a turn that arrived after the day was written)
+ * only the difference is appended as a further line, which every reader sums with the first. Returns what was appended.
  */
-export function appendUsage(file: string, lines: readonly UsageLine[], before: string): UsageLine[] {
-  const held = new Set(readUsage(file).map((one) => `${one.day}|${one.login}|${one.stage}`));
-  const fresh = lines.filter((one) => one.day < before && !held.has(`${one.day}|${one.login}|${one.stage}`));
+export function appendUsage(records: string, login: string, lines: readonly UsageLine[], before: string): UsageLine[] {
+  const file = usageFile(records, login);
+  const sums = new Map<string, UsageLine>();
+  for (const one of readUsage(file)) {
+    const held = sums.get(usageKey(one));
+    sums.set(usageKey(one), held ? { ...held, agentHours: held.agentHours + one.agentHours, tokensIn: held.tokensIn + one.tokensIn, tokensOut: held.tokensOut + one.tokensOut, cost: held.cost + one.cost,
+      unpricedTurns: (held.unpricedTurns ?? 0) + (one.unpricedTurns ?? 0), helperRuns: held.helperRuns + one.helperRuns } : { ...one, unpricedTurns: one.unpricedTurns ?? 0 });
+  }
+  const fresh: UsageLine[] = [];
+  for (const one of lines) {
+    if (one.day >= before) continue;
+    const held = sums.get(usageKey(one));
+    if (!held) { fresh.push(one); continue; }
+    const more = { ...one, agentHours: round(one.agentHours - held.agentHours), tokensIn: one.tokensIn - held.tokensIn, tokensOut: one.tokensOut - held.tokensOut, cost: round(one.cost - held.cost, 4),
+      unpricedTurns: one.unpricedTurns - held.unpricedTurns, helperRuns: Math.max(0, one.helperRuns - held.helperRuns) };
+    if (more.agentHours > 0 || more.tokensIn > 0 || more.tokensOut > 0 || more.unpricedTurns > 0) fresh.push(more);
+  }
   if (fresh.length === 0) return [];
   mkdirSync(dirname(file), { recursive: true });
   appendFileSync(file, fresh.map((one) => `${JSON.stringify(one)}\n`).join(""));
+  registerUsagePart(records, login);
   return fresh;
+}
+
+/** The usage log's definition in the dataset's `definitions.json` and the login's part in its `files.jsonl`, so the provider and `data dataset check` see the lines. */
+export function registerUsagePart(records: string, login: string): void {
+  const definitions = join(dirname(records), "definitions.json");
+  if (existsSync(definitions)) {
+    const list = JSON.parse(readFileSync(definitions, "utf8")) as { code: string }[];
+    if (!list.some((one) => one.code === "WORKSTREAMS_USAGE")) {
+      list.push({ code: "WORKSTREAMS_USAGE", name: "Usage", description: "A person's day at a stage, rolled up from the machine's telemetry; one part for each login.", isActive: true, mtype: "CONTRACT",
+        contract: "SPDSTWorkstreamsUsage", layout: "LOG", partitionBy: "login", item: { titleFieldCode: "day", descriptionFieldCode: null, factFieldCodes: [], mediaFieldCode: null, sortFieldCode: null }, fields: [] } as never);
+      writeWhole(definitions, `${JSON.stringify(list, null, 2)}\n`);
+    }
+  }
+  const index = join(records, USAGE_FOLDER, "files.jsonl");
+  const held = existsSync(index) ? readFileSync(index, "utf8").split("\n").filter(Boolean) : [];
+  const name = JSON.stringify(`${login}.jsonl`);
+  if (!held.includes(name)) writeWhole(index, `${[...held, name].sort().join("\n")}\n`);
 }
 
 /** The union merge of a dataset's list files, written once beside the records so two clones' appended lines never conflict (F4.20). */
@@ -243,18 +320,4 @@ export function ensureUnion(records: string): void {
 /** The ids of every order the dataset holds for a workstream (`<ws>-O<n>`). */
 export function ordersOf(records: string, workstream: string): string[] {
   try { return readdirSync(join(records, ORDER_FOLDER)).filter((name) => name.endsWith(".json") && name.startsWith(`${workstream}-O`)).map((name) => name.slice(0, -5)).sort(); } catch { return []; }
-}
-
-/** Every `usage.jsonl` of the dataset's orders and workstreams, with the workstream each belongs to (its id before `-O<n>`, or its own folder). */
-export function usageFiles(records: string): { file: string; workstream: string }[] {
-  const out: { file: string; workstream: string }[] = [];
-  for (const [folder, workstreamOf] of [[ORDER_FOLDER, (name: string) => name.replace(/-O\d+$/, "")], [WORKSTREAM_FOLDER, (name: string) => name]] as const) {
-    let names: string[] = [];
-    try { names = readdirSync(join(records, folder)); } catch { continue; }
-    for (const name of names) {
-      const file = join(records, folder, name, USAGE_FILE);
-      if (!name.endsWith(".json") && existsSync(file)) out.push({ file, workstream: workstreamOf(name) });
-    }
-  }
-  return out;
 }
