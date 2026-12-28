@@ -3,6 +3,8 @@
 //
 //   spn-devex workstream fact write <workstream>/<arc> --source <repository>/<path>[:<line>] --fact "…" [--used-by q59,57]
 //
+//   spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact "…" [--used-by <decision-id,…>] [--part <id>…]     (a DOMAINS workstream: a record `workstreams-fact/<id>.json`)
+//
 // One fact, read while ideating, pinned to the source repository's current commit (the workstream's own branch where it has one),
 // which `git` gives so the agent never types a commit.
 
@@ -13,6 +15,7 @@ import { type Action, VALUE, UsageFault, readWords } from "../../../../../plugin
 import { appendJsonl, factsFileOf, logEvent, now, readJsonl, workspaceOf } from "../../lib/workstream.ts";
 import { factFaults, versioned, type Fact } from "../../lib/workstream-schema.ts";
 import { arcNamed, listOf } from "./_shared.ts";
+import { all, listFrom, ownerFault, save, today, nextId, writer } from "../../lib/workstream-records.ts";
 
 export const describe = "one fact, read while ideating, pinned to the commit of its source";
 
@@ -52,6 +55,27 @@ function write(args: string[]): number {
   return 0;
 }
 
+/** A fact read for a DOMAINS workstream: one record of the dataset, pinned to the commit of its source (the workstream's own worktree where it has one). */
+function add(args: string[]): number {
+  const words = readWords(args, { source: VALUE, fact: VALUE, "used-by": VALUE, part: VALUE });
+  const [workstream, ...more] = words.paths;
+  if (!workstream || more.length) throw new UsageFault("takes one workstream, as its dataset id.");
+  const source = words.value("source");
+  const text = words.value("fact");
+  if (!source?.trim() || !text?.trim()) throw new UsageFault("needs `--source <repository>/<path>` and `--fact \"…\"`.");
+  const { root, records, login } = writer();
+  if (!all(records, "workstream").some((one: { id: string }) => one.id === workstream)) throw new UsageFault(`finds no workstream \`${workstream}\` in the dataset.`);
+  const repository = source.split("/")[0];
+  const own = join(root, ".worktrees", workstream, repository);
+  const commit = (existsSync(own) ? headOf(own) : null) ?? headOf(join(root, repository));
+  if (!commit) throw new UsageFault(`finds no checkout \`${repository}\` beside the workspace — the source starts with its repository.`);
+  const one = { id: nextId(records, "fact", login, today()), isActive: true, workstreamId: workstream, fact: text, source, commit, readAt: now(), readBy: login, usedBy: listFrom(words.value("used-by")), partIds: listFrom(words.value("part")) };
+  save(records, "fact", one, login, "add", { workstream });
+  console.log(`${one.id} · pinned ${commit}`);
+  return 0;
+}
+
 export const actions: Record<string, Action> = {
   write: { describe: "write one fact, the source's current commit pinned", usage: "<workstream>/<arc> --source <repository>/<path>[:<line>] --fact \"…\" [--used-by …]", run: write },
+  add: { describe: "add one fact to a DOMAINS workstream's records, the source's current commit pinned", usage: "<workstream> --source <repository>/<path>[:<line>] --fact \"…\" [--used-by <decision-id,…>] [--part <id>…]", run: add },
 };

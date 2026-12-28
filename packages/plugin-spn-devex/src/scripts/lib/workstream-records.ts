@@ -10,9 +10,9 @@ import { dirname, join } from "node:path";
 import { writeWhole } from "./workstream.ts";
 import { LENSES } from "./order-records.ts";
 
-export type RecordType = "page" | "part" | "decision" | "change" | "release";
+export type RecordType = "page" | "part" | "decision" | "change" | "release" | "fact" | "correction";
 /** The id letter of each record type. */
-export const LETTER: Record<RecordType, string> = { page: "P", part: "T", decision: "D", change: "C", release: "R" };
+export const LETTER: Record<RecordType, string> = { page: "P", part: "T", decision: "D", change: "C", release: "R", fact: "F", correction: "K" };
 
 export const DOMAINS = ["PRODUCT", "APPS", "INFRA", "SURFACE", "ANALYTICS"] as const;
 export const PART_KINDS = ["PURPOSE", "DOMAIN", "CONSTRUCT", "JOURNEY", "GOALS", "MODULE", "APP", "PACKAGE", "NODE", "SCREEN", "FLOW", "UNIT", "LANGUAGE", "DASHBOARD", "REPORT", "SOURCE"] as const;
