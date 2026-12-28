@@ -1,0 +1,82 @@
+// `workstream page | part | decision | change | release` — the records of a DOMAINS workstream, each written by its command to the workstreams dataset, one file a record.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { workspace } from "../../../../helpers/fixture.mjs";
+import { cli } from "../../../../helpers/workstream-fixture.mjs";
+import { partMoveFault, deciderFault, parseBatch, nextId } from "../../../../../src/scripts/lib/workstream-records.ts";
+
+let failed = 0;
+const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
+
+console.log("\n=== a part is DECIDED only with its lenses' findings");
+ok("[MKT.SCRIPTS.760] red: READY to DECIDED with no finding is refused, naming the lenses", /product, voice/.test(partMoveFault({ status: "READY" }, "PRODUCT", "DECIDED", []) ?? ""));
+ok("[MKT.SCRIPTS.760] red: a missing lens is named", /voice/.test(partMoveFault({ status: "READY" }, "PRODUCT", "DECIDED", ["product"]) ?? ""));
+ok("[MKT.SCRIPTS.760] green: READY to DECIDED with every lens of the domain", partMoveFault({ status: "READY" }, "SURFACE", "DECIDED", ["ux", "ui", "voice"]) === null);
+ok("[MKT.SCRIPTS.760] red: a part moves one step at a time", /one step/.test(partMoveFault({ status: "DRAFT" }, "PRODUCT", "DECIDED", []) ?? ""));
+
+console.log("\n=== only the decider decides");
+ok("[MKT.SCRIPTS.761] red: another login is refused", /ana's to decide/.test(deciderFault({ id: "D1", decider: null, status: "PROPOSED" }, "ana", "bo") ?? ""));
+ok("[MKT.SCRIPTS.761] green: the named decider decides", deciderFault({ id: "D1", decider: "bo", status: "PROPOSED" }, "ana", "bo") === null);
+ok("[MKT.SCRIPTS.761] red: a decided decision is not decided again", /already DECIDED/.test(deciderFault({ id: "D1", decider: null, status: "DECIDED" }, "ana", "ana") ?? ""));
+ok("[MKT.SCRIPTS.761] green: a batch line is the quote and what was decided", parseBatch("# c\nRetire the arc? | yes\n")[0].decided === "yes" && "fault" in parseBatch("only one part"));
+ok("[MKT.SCRIPTS.760] green: an id is the type letter, the day, the login and a count", nextId("/nowhere", "decision", "ana", "2026-12-28") === "D20261228-ana-1");
+
+console.log("\n=== the commands write the dataset");
+{
+  const root = workspace("records-cli", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) });
+  const records = join(root, "devex", "data", "datasets", "saasplane-workstreams", "records");
+  mkdirSync(join(records, "workstreams-workstream"), { recursive: true });
+  writeFileSync(join(records, "workstreams-workstream", "51-x.json"), JSON.stringify({ id: "51-x", owner: "ana" }));
+  const mk = (login) => { const file = join(root, `gitconfig-${login}`); writeFileSync(file, `[user]\n\temail = ${login}@example.com\n`); return file; };
+  const as = (login) => (...args) => cli(root, ["workstream", ...args], { GIT_CONFIG_GLOBAL: mk(login) });
+  const ana = as("ana"), bo = as("bo");
+  const idOf = (out) => /\b([PTDCR]\d{8}-[a-z]+-\d+)/.exec(out)?.[1];
+  const page = ana("page", "add", "51-x", "--domain", "PRODUCT", "--title", "Product");
+  const pageId = idOf(page.out);
+  ok("[MKT.SCRIPTS.760] green: page add writes a page record and an event line", page.code === 0 && existsSync(join(records, "workstreams-page", `${pageId}.json`)) && existsSync(join(records, "workstreams-page", pageId, "events.jsonl")), page.out);
+  ok("[MKT.SCRIPTS.760] red: a second page of the same domain is refused", ana("page", "add", "51-x", "--domain", "PRODUCT", "--title", "Again").code !== 0);
+  const part = ana("part", "add", pageId, "--kind", "PURPOSE", "--title", "Why");
+  const partId = idOf(part.out);
+  ok("[MKT.SCRIPTS.760] green: part add writes the part with its Today and Proposed by reference", part.code === 0 && existsSync(join(records, "workstreams-part", partId, "today.md")), part.out);
+  ok("[MKT.SCRIPTS.760] green: part status READY", ana("part", "status", partId, "READY").code === 0);
+  const early = ana("part", "status", partId, "DECIDED");
+  ok("[MKT.SCRIPTS.760] red: part status DECIDED with no lens finding is refused", early.code !== 0 && /product, voice/.test(early.out), early.out);
+  ana("part", "finding", partId, "--lens", "product", "--result", "fits");
+  ana("part", "finding", partId, "--lens", "voice", "--result", "plain");
+  ok("[MKT.SCRIPTS.760] green: with both findings the part is DECIDED", ana("part", "status", partId, "DECIDED").code === 0 && JSON.parse(readFileSync(join(records, "workstreams-part", `${partId}.json`), "utf8")).status === "DECIDED");
+
+  const dec = ana("decision", "add", "51-x", "--kind", "QUESTION", "--words", "Retire the arc?");
+  const decId = idOf(dec.out);
+  ok("[MKT.SCRIPTS.761] green: a question is numbered Q1 for its workstream", /Q1/.test(dec.out), dec.out);
+  const stranger = bo("decision", "decide", decId, "--decided", "yes");
+  ok("[MKT.SCRIPTS.761] red: a login that is not the owner cannot decide", stranger.code !== 0 && /ana's to decide/.test(stranger.out), stranger.out);
+  ok("[MKT.SCRIPTS.761] green: the owner decides", ana("decision", "decide", decId, "--decided", "yes").code === 0);
+  const asked = ana("change", "open", "51-x", "--words", "retire it", "--decision", "D20990101-ana-9");
+  ok("[MKT.SCRIPTS.762] red: a change from a decision that does not exist is refused", asked.code !== 0);
+  const prop = idOf(ana("decision", "add", "51-x", "--words", "something").out);
+  ok("[MKT.SCRIPTS.762] red: a change from a PROPOSED decision is refused", /only from a DECIDED/.test(ana("change", "open", "51-x", "--words", "w", "--decision", prop).out));
+  const opened = ana("change", "open", "51-x", "--words", "retire the arc", "--decision", decId, "--part", partId);
+  const changeId = idOf(opened.out);
+  ok("[MKT.SCRIPTS.762] green: a change opens from a DECIDED decision", opened.code === 0 && changeId, opened.out);
+  const fixed = ana("change", "fix", "51-x", "--part", partId, "--words", "say it plainly", "--repo", "spn-x");
+  ok("[MKT.SCRIPTS.762] green: a fix change writes one order with the committing steps", fixed.code === 0 && existsSync(join(records, "workstreams-order", "51-x-O1.json"))
+    && JSON.parse(readFileSync(join(records, "workstreams-order", "51-x-O1.json"), "utf8")).steps.map((s) => s.kind).join() === "WRITE,REVIEW,TEST,LAND", fixed.out);
+
+  const planned = ana("release", "plan", "51-x", "--change", changeId);
+  const relId = idOf(planned.out);
+  ok("[MKT.SCRIPTS.763] green: a release is planned with its number", planned.code === 0 && /number 1/.test(planned.out), planned.out);
+  const other = ana("change", "open", "51-x", "--words", "another", "--decision", decId);
+  ok("[MKT.SCRIPTS.763] red: a second release opens while one stands only if both are fixes", ana("release", "plan", "51-x", "--change", idOf(other.out)).code !== 0);
+  ok("[MKT.SCRIPTS.763] red: only the owner approves", bo("release", "approve", relId).code !== 0);
+  ok("[MKT.SCRIPTS.763] red: a release not approved does not ship", ana("release", "ship", relId, "--version", "spn-x=1.0.0").code !== 0);
+  ok("[MKT.SCRIPTS.763] green: the owner approves", ana("release", "approve", relId).code === 0);
+  const unlanded = ana("release", "ship", relId, "--version", "spn-x=1.0.0");
+  ok("[MKT.SCRIPTS.763] red: a release with a change not LANDED does not ship", unlanded.code !== 0 && /not LANDED/.test(unlanded.out), unlanded.out);
+  const file = join(records, "workstreams-change", `${changeId}.json`);
+  writeFileSync(file, JSON.stringify({ ...JSON.parse(readFileSync(file, "utf8")), status: "LANDED" }));
+  const shipped = ana("release", "ship", relId, "--version", "spn-x=1.0.0", "--pr", "spn-x=https://example.test/pr/1");
+  ok("[MKT.SCRIPTS.763] green: a landed, approved release ships, stamping its change and decision", shipped.code === 0
+    && JSON.parse(readFileSync(file, "utf8")).status === "SHIPPED" && JSON.parse(readFileSync(join(records, "workstreams-decision", `${decId}.json`), "utf8")).landedIn === relId, shipped.out);
+}
+console.log(failed ? `\n${failed} failed` : "\nall passed");
+process.exit(failed ? 1 : 0);

@@ -191,11 +191,27 @@ spn-devex workstream arc edit <workstream>/<arc> [--proposes <arc>,…] [--title
 
 spn-devex workstream arc delete <workstream>/<arc> --note "…" — delete an arc never decided, on the developer's words
 
+spn-devex workstream change open <workstream> --words <text> --decision <id>[,<id>] [--part <id>,…] [--kpis <code>,…] — open a change from DECIDED decisions
+
+spn-devex workstream change fix <workstream> --part <id> --words <text> [--found-in <release-id>] [--repo <repo>] — write a fix change for a part that does not meet its page, with its order
+
 spn-devex workstream close <workstream> — close a workstream: run the close gate, stamp the approach page DONE, and move the folder into closed/
 
 spn-devex workstream correction write <workstream>/<arc> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--owner <path> --reason "…" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners> --reply-kind <kind>] — log a correction you made on something already answered, and print the map row or reference to amend
 
 spn-devex workstream decision write <workstream>/<arc> --said "…" --because rule|book|code|purpose --ref <file[:line]> --reverse "…" — log an engineering call the agent decided, with what settles it and the one line that reverses it
+
+spn-devex workstream decision add <workstream> --kind DIRECTION|QUESTION|SUGGESTION --words <text> [--part <id>] [--decider <login>] [--needed-for <text>] [--raised-by agent] — propose a direction, question or suggestion of a DOMAINS workstream
+
+spn-devex workstream decision batch <workstream> <file> [--dry-run] — record every direction of a reply as a DECIDED decision in one write
+
+spn-devex workstream decision decide <decision-id> --decided <text> — decide a decision (only its decider, else the workstream owner)
+
+spn-devex workstream decision park <decision-id> --reason <text> — park a decision with its reason
+
+spn-devex workstream decision drop <decision-id> --reason <text> — drop a decision with its reason
+
+spn-devex workstream decision supersede <decision-id> --by <new-decision-id> — mark a decision superseded by a newer one
 
 spn-devex workstream decision show <workstream>/<arc> [--json] — print the calls the agent decided on an arc
 
@@ -253,6 +269,18 @@ spn-devex workstream order step done|drop <order-id> <n> --proof <text> | --reas
 
 spn-devex workstream order usage <workstream> [--order <order-id>] — append this machine's finished days to the orders' and the workstream's usage.jsonl
 
+spn-devex workstream page add <workstream> --title <text> [--domain PRODUCT|APPS|INFRA|SURFACE|ANALYTICS] [--summary <text>] — add a page of one domain (or a custom page) to a workstream
+
+spn-devex workstream page show <workstream> — list a workstream's pages
+
+spn-devex workstream part add <page-id> --kind <kind> --title <text> [--group --place --nearest --summary --new] — add a part to a page
+
+spn-devex workstream part write <part-id> [--today-file <file>] [--proposed-file <file>] — write a part's Today and Proposed Markdown from files
+
+spn-devex workstream part finding <part-id> --lens <lens> --result <text> — record what one lens found on a part
+
+spn-devex workstream part status <part-id> READY|DECIDED|LANDED — move a part one step: READY, DECIDED (needs its lenses' findings) or LANDED
+
 spn-devex workstream progress write <workstream> — regenerate the progress block in the approach page's Plan
 
 spn-devex workstream question list [<workstream>] [--state open|answered|withdrawn|all] [--every] — list the cards of this window's own workstreams, or of the one named, in one state; --every reads every open and backlog workstream
@@ -270,6 +298,12 @@ spn-devex workstream question land Q<n> --in <doc>[#line] — record the documen
 spn-devex workstream question cite Q<n> --entries E7,E9|none — cite an answered card in entries of its arc's sheet, or record with none that it changes no repository file; the go written again
 
 spn-devex workstream question withdraw Q<n> --words "…" — withdraw a card in your words; it leaves every Open
+
+spn-devex workstream release plan <workstream> --change <id>[,<id>] — plan a release of changes
+
+spn-devex workstream release approve <release-id> — approve a planned release (the workstream's owner)
+
+spn-devex workstream release ship <release-id> --version <repo>=<version> [--pr <repo>=<url>] — ship an approved release whose changes have landed, with its versions and pull requests
 
 spn-devex workstream report write [<workstream>] <report.md> | <workstream>/<arc> <part-id> [--run <name>] — fold a child's report into its row: state, proof, commits, follow-ups; with an arc and a part id and no report file it writes the report itself from the plan, the commits since the part started and the named run
 
