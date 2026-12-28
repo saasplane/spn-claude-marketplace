@@ -423,9 +423,8 @@ function atDefaultHead<T>(root: string, use: (folder: string, commit: string, br
 /** How a run tells the lead repo from the others: the product map, read from each product page. */
 function productRepos(workspace: string): string[] {
   const base = join(constructsDir(docsOf(workspace)), "01-products");
-  if (!existsSync(base)) return [];
   const repos: string[] = [];
-  for (const name of readdirSync(base).sort()) {
+  for (const name of existsSync(base) ? readdirSync(base).sort() : []) {
     const full = join(base, name);
     const page = statSync(full).isDirectory() ? join(full, "README.md") : full;
     if (!/\.md$/.test(page) || name === "README.md" || !existsSync(page)) continue;
@@ -443,7 +442,23 @@ function productRepos(workspace: string): string[] {
       if (repo && !repos.includes(repo)) repos.push(repo);
     }
   }
+  // A repository that belongs to no product (the devex repo, the workspace) has no product page, but the company data lists it: the map is every active repo there too.
+  for (const repo of companyRepos(workspace)) if (!repos.includes(repo)) repos.push(repo);
   return repos;
+}
+
+/** The active repositories of the organization's company data: the records of the `<org>-workspace` dataset, `workspace-repo.json` or a `repos/` folder. */
+function companyRepos(workspace: string): string[] {
+  const out: string[] = [];
+  for (const base of [join(workspace, "data", "datasets"), join(workspace, "data")]) {
+    for (const name of existsSync(base) ? readdirSync(base).sort() : []) {
+      const records = join(base, name, "records");
+      if (!name.endsWith("-workspace") || !existsSync(records)) continue;
+      const rows = readJSON(join(records, "workspace-repo.json"));
+      for (const row of Array.isArray(rows) ? rows : []) if (row?.isActive !== false && typeof row?.id === "string" && !out.includes(row.id)) out.push(row.id);
+    }
+  }
+  return out;
 }
 
 /**
@@ -645,7 +660,7 @@ function run(args: string[], write: boolean): number {
   const teamsDigest = digestOf({ teams: readJSON(join(records, "teams.json"))?.teams ?? [], products });
   const map = productRepos(workspace);
   const named = words.value("repo");
-  if (named !== null && !map.includes(named)) { console.error(`${named}: no product page names this repo in its \`## Realized by\` table`); return 1; }
+  if (named !== null && !map.includes(named)) { console.error(`${named}: no product page and no active company repo record names this repo`); return 1; }
   const repos = named === null ? map : [named];
   const at = withOffset(new Date());
   const caller = git(workspace, "config", "user.name") || process.env.USER || "unknown";

@@ -92,7 +92,7 @@ const PRODUCT = (repos) => ["# Sample", "", "## Realized by", "", "| Repository 
   "## Other", "", "| Repository | Role |", "| --- | --- |", "| not-in-map | x |", ""].join("\n");
 
 /** A parent folder with the workspace and its sibling checkouts; `repos` names the siblings the product page lists. */
-const world = ({ listed = ["spn-sample-ts"], siblings = { "spn-sample-ts": sample() }, catalogue = CATALOGUE, product = null, type = "WORKSPACE" } = {}) => {
+const world = ({ listed = ["spn-sample-ts"], siblings = { "spn-sample-ts": sample() }, catalogue = CATALOGUE, product = null, type = "WORKSPACE", company = null } = {}) => {
   const parent = mkdtempSync(join(tmpdir(), "refresh-"));
   kept.push(parent);
   const workspace = join(parent, "spn-ws");
@@ -101,6 +101,7 @@ const world = ({ listed = ["spn-sample-ts"], siblings = { "spn-sample-ts": sampl
     "sprepo.json": JSON.stringify({ type: type, config: { mtype: type, org: "sample" } }),
     "data/datasets/sample-workspace/records/catalogue.json": JSON.stringify(catalogue),
     "data/datasets/sample-insights/dataset.json": JSON.stringify({ code: "sample-insights", name: "Sample insights" }),
+    ...(company === null ? {} : { "data/datasets/sample-workspace/records/workspace-repo.json": JSON.stringify(company) }),
     ...(product === null ? { "docs/02-constructs/01-products/01-sample.md": PRODUCT(listed) } : product),
   });
   GIT(workspace, "init", "-q", "-b", "develop");
@@ -286,12 +287,19 @@ console.log("\n=== report refresh — the product map and --repo");
   const one = w.agent("write", "--repo", "spn-other-ts");
   ok("[MKT.SCRIPTS.81] `--repo` measures that repo alone", one.code === 0 && held(w.workspace, "INSIGHTS_REPORT_RUN").every((r) => r.repo === "spn-other-ts") && held(w.workspace, "INSIGHTS_REPORT_RUN").length === 4, one.out);
   const unlisted = w.run("check", "--repo", "not-in-map");
-  ok("`--repo` names a repo no product page lists: refused with exit 1", unlisted.code === 1 && /no product page names this repo/.test(unlisted.out), unlisted.out);
+  ok("`--repo` names a repo no product page lists: refused with exit 1", unlisted.code === 1 && /no product page and no active company repo record names this repo/.test(unlisted.out), unlisted.out);
   const all = world({ listed: ["spn-sample-ts", "spn-other-ts"], siblings: { "spn-sample-ts": sample(), "spn-other-ts": sample() } });
   all.agent("write");
   ok("[MKT.SCRIPTS.81] without `--repo` every repo of the map is measured, and the refresh names them",
     reportRun(all.workspace, "spn-sample-ts", "PROGRESS") !== undefined && reportRun(all.workspace, "spn-other-ts", "PROGRESS") !== undefined && held(all.workspace, "INSIGHTS_REFRESH")[0].repos.length === 2);
   ok("a table that is not under `## Realized by` is not read: `not-in-map` is never measured", !held(all.workspace, "INSIGHTS_REPORT_RUN").some((r) => r.repo === "not-in-map"));
+
+  const free = world({ listed: ["spn-sample-ts"], siblings: { "spn-sample-ts": sample(), "spn-devex-like": sample() },
+    company: [{ id: "spn-sample-ts", isActive: true, productId: "SAMPLE" }, { id: "spn-devex-like", isActive: true, productId: null }, { id: "spn-retired", isActive: false, productId: null }] });
+  free.agent("write", "--repo", "spn-devex-like");
+  ok("a repository with no product page, listed in the company data, is measured: all four reports are written",
+    ["PROGRESS", "SETUP", "CODE", "DOCS"].every((code) => reportRun(free.workspace, "spn-devex-like", code) !== undefined));
+  ok("an inactive company repo is not in the map", free.run("check", "--repo", "spn-retired").code === 1);
 
   const folder = world({ product: { "docs/02-constructs/01-products/02-sample/README.md": PRODUCT(["spn-sample-ts"]) } });
   ok("a product page may be a folder's README.md", folder.run("check").code === 0 && /INSIGHTS_REPORT_RUN: 4 \(spn-sample-ts-/.test(folder.run("check").out));
