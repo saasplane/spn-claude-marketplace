@@ -355,7 +355,7 @@ spn-devex workstream sheet drop <workstream>/<arc> <E> --note "…" — take an 
 
 spn-devex workstream sheet show <workstream>/<arc> [--row <id>] [--part <part>] [--json] — print the sheet, or one row's or one go part's entries; --json prints every field
 
-spn-devex workstream sheet patch <workstream>/<arc> <E> [--trace "…"] [--judged|--mechanical] — keep an entry's change as a diff against the commit its facts pin, name it in the entry, and reset the file in the worktree; --trace and --judged/--mechanical are recorded with it
+spn-devex workstream sheet patch <workstream>/<arc> <E> [--trace "…"] [--judged|--mechanical] — keep an entry's uncommitted change as a diff against the commit its facts pin and name it in the entry; the worktree file is never changed, and a change already committed is refused with the `sheet edit --landed <shas>` line that names its commits; --trace and --judged/--mechanical are recorded with it
 
 spn-devex workstream sheet stack <workstream>/<arc> <E> — apply the arc's kept patches that stand ahead of an entry in the sheet's order, each in its repository's worktree, so the entry is written on top of them
 

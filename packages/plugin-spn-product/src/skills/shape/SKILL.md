@@ -129,3 +129,7 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 - **A KPI's code is `<PRODUCT>.<WORD>`, and its name, description, direction and unit are required** (`RULE.SUPPORT.PRODUCT.055` · MUST · skill:spn-product/shape)
 - **A health measure is an INTERNAL goal that keeps, with a bound as its target, and a node holds one to three of them** (`RULE.SUPPORT.PRODUCT.056` · MUST · skill:spn-product/shape)
 - **A workspace KPI is `CATALOGUE.NAME` and names the source it reads, an app measure is a source and its metric, and the two never share a code** (`RULE.SUPPORT.PRODUCT.057` · MUST · skill:spn-product/shape)
+- **A product declares its shipped form and its consumers** (`RULE.SUPPORT.PRODUCT.059` · MUST · skill:spn-product/shape)
+- **Each consumer is named with its audience** (`RULE.SUPPORT.PRODUCT.060` · MUST · skill:spn-product/shape)
+- **A product's goals start from the set for its shipped form, adapted to its purpose and never copied across forms** (`RULE.SUPPORT.PRODUCT.061` · MUST · skill:spn-product/shape)
+- **Goals follow the organization's stage** (`RULE.SUPPORT.PRODUCT.062` · MUST · skill:spn-product/shape)

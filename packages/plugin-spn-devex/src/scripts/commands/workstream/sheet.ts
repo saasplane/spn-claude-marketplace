@@ -16,7 +16,8 @@
 // judged as it was before sheets, so `show` and `check` say so and exit 0, and `write` creates the file.
 
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
@@ -347,11 +348,18 @@ function existsIn(dir: string, commit: string, rel: string): boolean {
   try { gitIn(dir, ["cat-file", "-e", `${commit}:${rel}`]); return true; } catch { return false; }
 }
 
+/** A git run with its own environment, here a private index, so the worktree's own index is never written. */
+const gitWith = (dir: string, args: string[], env: NodeJS.ProcessEnv): string =>
+  execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 64 * 1024 * 1024, env: { ...process.env, ...env } });
+
 /**
  * Keeps an entry's change as a diff: the file read in the arc's worktree is diffed against the commit the entry's facts pin
- * for it, written to `patches/<E>.diff` beside the sheet, named by the entry's `patch`, and the file is reset in the worktree.
- * A file the commit lacks is a created file: it is added with `git add -N` so the diff holds it whole, with `-M` over its old
- * path too where it was renamed from one, and the reset removes it and puts the old path back.
+ * for it, written to `patches/<E>.diff` beside the sheet, and named by the entry's `patch`. A bookkeeping command never
+ * changes a file in a worktree (RULE.DEVEX.WORKSPACE.774): the file, the worktree's index and its status are left exactly
+ * as they were. A change the branch already holds as commits past the base is refused, naming the commits and the
+ * `sheet edit --landed` line that records them; only an uncommitted change is kept as a diff.
+ * A file the commit lacks is a created file: it is marked with `git add -N` in a private copy of the index, so the diff holds
+ * it whole, with `-M` over its old path too where it was renamed from one.
  */
 function patch(args: string[]): number {
   const words = readWords(args, { trace: VALUE, judged: FLAG, mechanical: FLAG });
@@ -374,20 +382,27 @@ function patch(args: string[]): number {
   const created = !existsIn(where.dir, pinned.commit, where.rel) && existsSync(join(where.dir, where.rel));
   let paths = [where.rel];
   let diff: string;
+  // THE WORKTREE'S INDEX IS NEVER WRITTEN: `add -N` marks a created file in a private copy, which is removed after.
+  const scratch = mkdtempSync(join(tmpdir(), "sheet-patch-"));
+  const env = { GIT_INDEX_FILE: join(scratch, "index") };
   try {
+    const own = gitIn(where.dir, ["rev-parse", "--path-format=absolute", "--git-path", "index"]).trim();
+    if (existsSync(own)) copyFileSync(own, env.GIT_INDEX_FILE);
     if (created) {
-      gitIn(where.dir, ["add", "-N", "--", where.rel]);
-      const renamed = gitIn(where.dir, ["diff", "-M", "--name-status", pinned.commit]).split("\n")
+      gitWith(where.dir, ["add", "-N", "--", where.rel], env);
+      const renamed = gitWith(where.dir, ["diff", "-M", "--name-status", pinned.commit], env).split("\n")
         .map((line) => line.split("\t")).find((cols) => /^R\d*$/.test(cols[0]) && cols[2] === where.rel);
       if (renamed) paths = [renamed[1], where.rel];
     }
-    diff = gitIn(where.dir, ["diff", "-M", pinned.commit, "--", ...paths]);
+    diff = gitWith(where.dir, ["diff", "-M", pinned.commit, "--", ...paths], env);
   } catch (thrown) {
-    if (created) try { gitIn(where.dir, ["reset", "-q", "--", where.rel]); } catch { /* the entry stays as it was */ }
     return refused([`${id}'s diff against ${pinned.commit} could not be made in ${where.dir}: ${String((thrown as Error).message).split("\n")[0]}`]);
-  }
-  const undo = (): void => { if (created) try { gitIn(where.dir, ["reset", "-q", "--", where.rel]); } catch { /* nothing was staged */ } };
-  if (!diff.trim()) { undo(); return refused([`${where.rel} holds no change against ${pinned.commit} in ${where.dir}, so ${id} has nothing to keep`]); }
+  } finally { rmSync(scratch, { recursive: true, force: true }); }
+  if (!diff.trim()) return refused([`${where.rel} holds no change against ${pinned.commit} in ${where.dir}, so ${id} has nothing to keep`]);
+  // A CHANGE ALREADY COMMITTED IS NAMED BY ITS COMMITS, never kept as a patch: the branch holds it, and taking it would mean undoing it.
+  const commits = gitIn(where.dir, ["log", "--format=%h", `${pinned.commit}..HEAD`, "--", ...paths]).split("\n").filter(Boolean).reverse();
+  if (commits.length)
+    return refused([`${paths.join(" and ")} has ${commits.length} commit${commits.length === 1 ? "" : "s"} past ${pinned.commit.slice(0, 10)} on ${where.repo}'s branch (${commits.join(", ")}), so ${id}'s change is landed and no patch: run \`spn-devex workstream sheet edit ${ref} ${id} --landed ${commits.join(",")}\`; the file is left as it is`]);
   const file = `patches/${id}.diff`;
   const next: SheetEntry = { ...entry, patch: { file, base: pinned.commit } };
   const traced = words.value("trace");
@@ -396,16 +411,11 @@ function patch(args: string[]): number {
   if (judgement !== null) next.judged = judgement;
   const entries = sheet.entries.map((one, place) => (place === at ? next : one));
   const faults = writeFaults(ws, arc, { ...sheet, entries }, false);
-  if (faults.length) { undo(); return refused(faults); }
+  if (faults.length) return refused(faults);
   writeWhole(join(dirname(sheetFileOf(ws, arc)), file), diff);
   save(ws, arc, { ...sheet, entries });
-  if (created) {
-    gitIn(where.dir, ["reset", "-q", "--", ...paths]);
-    rmSync(join(where.dir, where.rel), { force: true });
-    if (paths.length > 1) gitIn(where.dir, ["checkout", "HEAD", "--", paths[0]]);
-  } else gitIn(where.dir, ["checkout", "HEAD", "--", where.rel]);
   logEvent(ws, arc, "sheet", null, `${id} patched · ${file} against ${pinned.commit}`);
-  console.log(`ok · ${arc} sheet · ${id} patched · ${file} against ${pinned.commit} · ${paths.join(" and ")} reset`);
+  console.log(`ok · ${arc} sheet · ${id} patched · ${file} against ${pinned.commit} · ${paths.join(" and ")} left as it is in the worktree, uncommitted`);
   return 0;
 }
 
@@ -848,7 +858,7 @@ export const actions: Record<string, Action> = {
   edit: { describe: "change one entry of the sheet; a missing entry is refused, and `sheet write` is named", usage: "<workstream>/<arc> <E> [--what …] [--op …] [--file …] [--decided-by …] [--facts …] [--then …] [--rules …] [--callers …] [--docs …] [--book …] [--tiers unit=ID,ID;contract=ID] [--credits ID,ID|none] [--trace \"…\"] [--judged|--mechanical] [--kind change|step] [--command \"…\"] [--proof \"…\"] [--landed <sha,sha>|none]", run: edit },
   drop: { describe: "take an entry out of the sheet; --note carries why into its one log line", usage: "<workstream>/<arc> <E> --note \"…\"", run: drop },
   show: { describe: "print the sheet, or one row's or one go part's entries; --json prints every field", usage: "<workstream>/<arc> [--row <id>] [--part <part>] [--json]", run: show },
-  patch: { describe: "keep an entry's change as a diff against the commit its facts pin, name it in the entry, and reset the file in the worktree; --trace and --judged/--mechanical are recorded with it", usage: "<workstream>/<arc> <E> [--trace \"…\"] [--judged|--mechanical]", run: patch },
+  patch: { describe: "keep an entry's uncommitted change as a diff against the commit its facts pin and name it in the entry; the worktree file is never changed, and a change already committed is refused with the `sheet edit --landed <shas>` line that names its commits; --trace and --judged/--mechanical are recorded with it", usage: "<workstream>/<arc> <E> [--trace \"…\"] [--judged|--mechanical]", run: patch },
   stack: { describe: "apply the arc's kept patches that stand ahead of an entry in the sheet's order, each in its repository's worktree, so the entry is written on top of them", usage: "<workstream>/<arc> <E>", run: stack },
   reach: { describe: "print the blast radius of one entry: the entries, files and preview sections a change to it reaches", usage: "<workstream>/<arc> <E>", run: reach },
   check: { describe: "read the sheet against the rows and the cards, one finding to a line; exits 1 on any", usage: "<workstream>/<arc>", run: check },

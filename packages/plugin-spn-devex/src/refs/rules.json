@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "d72c0039"
+    "commit": "fccdc2ca"
   },
   "rules": [
     {
@@ -1697,7 +1697,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A plugin's cache lives in the machine store, under `~/.saasplane/cache/plugins/<name>/`, keyed by content, and never in the shared workspace folder",
+      "sentence": "A plugin's cache lives in the machine home, under `~/.saasplane/cache/plugins/<name>/`, keyed by content, and never in the shared workspace folder",
       "chapter": "04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md",
       "heading": "What a hook runs, and where its cache lives",
       "decision": null,
@@ -5235,6 +5235,162 @@
       ]
     },
     {
+      "id": "RULE.DEVEX.FUNCTION.131",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "A local release goes to the machine store and never to a registry",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.132",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "The machine store is `~/.saasplane/state/store/<org>/<kind>/<name>/<version>/`, one store for each organization",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.133",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "A local pin lives only in the working tree",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.134",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "Four guards keep a local build out of everything that ships",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.135",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "The book names the stack's operations, and each stack's adapter implements them",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.136",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "The store is cleaned at two points, and never while work is under way",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.137",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A KPI names its collector when it is written: the source, the interval and the audience",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Collectors, audience and sizing",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.138",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "Every reading carries its audience: `INTERNAL`, `PARTNER` or `VISITOR`",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Collectors, audience and sizing",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.139",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "Measuring is sized before it is added",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Collectors, audience and sizing",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.140",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "Anything shipped to others carries its standards and its trust frameworks, and a framework reads *supported* only when its control-map rows are met with a case",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Collectors, audience and sizing",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.141",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "Performance and accessibility are compared with a budget at a real release only",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Collectors, audience and sizing",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.142",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A local build is never a release",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Collectors, audience and sizing",
+      "decision": null,
+      "restated": []
+    },
+    {
       "id": "RULE.DEVEX.TEAM.001",
       "level": "MUST",
       "params": {
@@ -6405,6 +6561,19 @@
           "heading": "The rules this step holds"
         }
       ]
+    },
+    {
+      "id": "RULE.DEVEX.UTILS.547",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "The machine store sits under `state/`, never `cache/`, one store for each organization",
+      "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
+      "heading": "The machine's own layout",
+      "decision": null,
+      "restated": []
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.006",
@@ -20343,6 +20512,25 @@
       ]
     },
     {
+      "id": "RULE.DEVEX.WORKSPACE.774",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "A bookkeeping command never changes a file in a worktree",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "An arc keeps a change sheet, and only its commands write it",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "An arc keeps a change sheet, and only its commands write it"
+        }
+      ]
+    },
+    {
       "id": "RULE.LAUNCHPAD.CONTROL_PLANE.001",
       "level": "MUST",
       "params": {
@@ -23423,6 +23611,19 @@
           "heading": "The rules this step holds"
         }
       ]
+    },
+    {
+      "id": "RULE.SUPPORT.ANALYTICS.042",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A KPI's catalogue entry names its collector: the `source` it reads, the `interval` it is read on and the `audience` its readings describe, and a measure with a performance or accessibility budget states the `budget` there",
+      "chapter": "04-capabilities/02-support/06-analytics/05-measures/01-measures.md",
+      "heading": "A catalogue entry names its collector",
+      "decision": null,
+      "restated": []
     },
     {
       "id": "RULE.SUPPORT.APPS.001",
@@ -30589,6 +30790,110 @@
       ]
     },
     {
+      "id": "RULE.SUPPORT.APPS.363",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/release"
+      },
+      "class": "stated in a skill",
+      "sentence": "Before each local release, the provider runs the selective loop over what it touched",
+      "chapter": "04-capabilities/02-support/04-apps/06-tests/README.md",
+      "heading": "Local releases and the dependents' check",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.364",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/release"
+      },
+      "class": "stated in a skill",
+      "sentence": "After a switch to a local build, the consumer checks what the change can reach",
+      "chapter": "04-capabilities/02-support/04-apps/06-tests/README.md",
+      "heading": "Local releases and the dependents' check",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.365",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/release"
+      },
+      "class": "stated in a skill",
+      "sentence": "Before a real release, the dependents' check runs, and never every app",
+      "chapter": "04-capabilities/02-support/04-apps/06-tests/README.md",
+      "heading": "Local releases and the dependents' check",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.366",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/release"
+      },
+      "class": "stated in a skill",
+      "sentence": "Journeys run only at the end, and browser walks of the changed pages stand in while work is under way",
+      "chapter": "04-capabilities/02-support/04-apps/06-tests/README.md",
+      "heading": "Local releases and the dependents' check",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.367",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A write to a file is atomic: the provider writes a temporary file beside it, then renames it into place",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "The layouts",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.368",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "Two writers of one git dataset never collide: a writer holds a claim on what it writes until the write is done",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "One writer and one engine",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.369",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "One to three records are written by `data record` commands; a larger batch, and every script or generator, writes through `data record apply` or the library",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "The agent's commands",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.370",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A run's detail lives in the machine home and never in git; the dataset keeps only its summary",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "Where run detail lives",
+      "decision": null,
+      "restated": []
+    },
+    {
       "id": "RULE.SUPPORT.DATA.001",
       "level": "MUST",
       "params": {
@@ -36405,6 +36710,58 @@
           "heading": "The rules this step holds"
         }
       ]
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.059",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "A product declares its shipped form and its consumers",
+      "chapter": "02-constructs/02-support/01-product/09-ships.md",
+      "heading": "How a product ships, and who consumes it",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.060",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "Each consumer is named with its audience",
+      "chapter": "02-constructs/02-support/01-product/09-ships.md",
+      "heading": "How a product ships, and who consumes it",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.061",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "A product's goals start from the set for its shipped form, adapted to its purpose and never copied across forms",
+      "chapter": "02-constructs/02-support/01-product/08-goals.md",
+      "heading": "Goals by shipped form",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.062",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "Goals follow the organization's stage",
+      "chapter": "02-constructs/02-support/01-product/08-goals.md",
+      "heading": "Goals by shipped form",
+      "decision": null,
+      "restated": []
     },
     {
       "id": "RULE.SUPPORT.SURFACE.002",

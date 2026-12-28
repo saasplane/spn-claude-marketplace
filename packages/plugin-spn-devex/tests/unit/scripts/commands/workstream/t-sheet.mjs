@@ -2,7 +2,7 @@
 // edited or dropped, shown for a row, and checked against the rows and the cards. Run as the agent types
 // the commands, in a throwaway workspace.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { CARD, cli, ownPlugins, dataWorkspace, writeRoleArcs } from "../../../../helpers/workstream-fixture.mjs";
@@ -514,11 +514,12 @@ console.log("\n=== patch: an entry's change kept as a diff (MKT.SCRIPTS.449)");
   ok("[MKT.SCRIPTS.536] a change in the main checkout alone is no patch", fromMain.code === 1 && !existsSync(join(kept.ws, "arcs", "N001", "patches", "E1.diff")), fromMain.out);
   gitAt(kept.repo, "checkout", "-q", "--", "a.ts");
   writeFileSync(join(tree, "a.ts"), "export const a = 2;\n");
+  const statusBefore = gitAt(tree, "status", "--porcelain");
   const done = run("patch", "N001", "E1");
   const diffFile = join(kept.ws, "arcs", "N001", "patches", "E1.diff");
   ok("[MKT.SCRIPTS.449] patch writes patches/E1.diff, the diff against the pinned commit", done.code === 0 && existsSync(diffFile) && readFileSync(diffFile, "utf8").includes("+export const a = 2;"), done.out);
   ok("[MKT.SCRIPTS.449] the entry names its patch and its base", JSON.stringify(json(sheetPath).entries[0].patch) === JSON.stringify({ file: "patches/E1.diff", base: pinned }), JSON.stringify(json(sheetPath).entries[0]));
-  ok("[MKT.SCRIPTS.449] the file is reset in the worktree", readFileSync(join(tree, "a.ts"), "utf8") === "export const a = 1;\n");
+  ok("[MKT.SCRIPTS.786] the uncommitted edit stays in the file, and git status is as it was", readFileSync(join(tree, "a.ts"), "utf8") === "export const a = 2;\n" && gitAt(tree, "status", "--porcelain") === statusBefore && done.out.includes("left as it is"), done.out + gitAt(tree, "status", "--porcelain"));
   ok("[MKT.SCRIPTS.449] one log line says so", lines(join(kept.ws, "arcs", "N001", "log.jsonl")).at(-1).note.includes("E1 patched"));
 }
 
@@ -641,17 +642,50 @@ console.log("\n=== a created file and a rename are kept (MKT.SCRIPTS.536, .537)"
   const sheetPath = join(w.ws, "arcs", "N001", "sheet.json");
   writeFileSync(sheetPath, JSON.stringify(sheetOf([entry("E1", { op: "create", file: "spn-x:b.ts" }), entry("E2", { op: "rename", file: "spn-x:e.ts" })]), null, 2));
   writeFileSync(join(tree, "b.ts"), "export const b = 1;\n");
+  const createdBefore = gitAt(tree, "status", "--porcelain");
   const made = run("patch", "N001", "E1");
   const diffOne = join(w.ws, "arcs", "N001", "patches", "E1.diff");
   ok("[MKT.SCRIPTS.536] a created file is patched, and the diff holds the whole new file", made.code === 0 && existsSync(diffOne) && readFileSync(diffOne, "utf8").includes("new file mode") && readFileSync(diffOne, "utf8").includes("+export const b = 1;"), made.out);
-  ok("[MKT.SCRIPTS.536] the reset removes the created file", !existsSync(join(tree, "b.ts")) && gitAt(tree, "status", "--porcelain").trim() === "", gitAt(tree, "status", "--porcelain"));
+  ok("[MKT.SCRIPTS.536] the created file stays, and git status (its index too) is as it was", readFileSync(join(tree, "b.ts"), "utf8") === "export const b = 1;\n" && gitAt(tree, "status", "--porcelain") === createdBefore, gitAt(tree, "status", "--porcelain"));
   gitAt(tree, "mv", "d.ts", "e.ts");
   writeFileSync(join(tree, "e.ts"), "export const one = 1;\nexport const two = 2;\nexport const three = 3;\nexport const four = 4;\nexport const more = 5;\n");
+  const movedBefore = gitAt(tree, "status", "--porcelain");
   const moved = run("patch", "N001", "E2");
   const diffTwo = join(w.ws, "arcs", "N001", "patches", "E2.diff");
   const text = existsSync(diffTwo) ? readFileSync(diffTwo, "utf8") : "";
   ok("[MKT.SCRIPTS.537] a rename that changes a shape is patched as one rename over both paths", moved.code === 0 && text.includes("rename from d.ts") && text.includes("rename to e.ts") && text.includes("+export const more = 5;"), moved.out + text);
-  ok("[MKT.SCRIPTS.537] the reset puts the old path back and removes the new one", existsSync(join(tree, "d.ts")) && !existsSync(join(tree, "e.ts")) && gitAt(tree, "status", "--porcelain").trim() === "", gitAt(tree, "status", "--porcelain"));
+  ok("[MKT.SCRIPTS.537] the rename stays as it was made: the new path holds its bytes and git status is as it was", !existsSync(join(tree, "d.ts")) && readFileSync(join(tree, "e.ts"), "utf8").includes("more = 5") && gitAt(tree, "status", "--porcelain") === movedBefore, gitAt(tree, "status", "--porcelain"));
+}
+
+console.log("\n=== a committed change is refused and named, and no worktree file moves (MKT.SCRIPTS.786)");
+{
+  const w = await dataWorkspace("sheet-committed");
+  const run = (...args) => cli(w.root, ["workstream", "sheet", ...args]);
+  const tree = worktreeOf(w);
+  cli(w.root, ["workstream", "fact", "write", "N001", "--source", "spn-x/a.ts", "--fact", "a is 1", "--used-by", "1"]);
+  const sheetPath = join(w.ws, "arcs", "N001", "sheet.json");
+  writeFileSync(sheetPath, JSON.stringify(sheetOf([entry("E1", { op: "create", file: "spn-x:c.ts" }), entry("E2", { file: "spn-x:a.ts" })]), null, 2));
+  const commit = (message) => gitAt(tree, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", message);
+  writeFileSync(join(tree, "c.ts"), "export const c = 1;\n");
+  gitAt(tree, "add", "c.ts");
+  commit("c");
+  const made = gitAt(tree, "rev-parse", "--short", "HEAD").trim();
+  writeFileSync(join(tree, "a.ts"), "export const a = 3;\n");
+  gitAt(tree, "add", "a.ts");
+  commit("a");
+  const edited = gitAt(tree, "rev-parse", "--short", "HEAD").trim();
+  // another helper's uncommitted edit sits in the same worktree
+  writeFileSync(join(tree, "other.ts"), "export const other = 1;\n");
+  const status = gitAt(tree, "status", "--porcelain");
+  const created = run("patch", "N001", "E1");
+  ok("[MKT.SCRIPTS.786] a committed created file is refused, and the refusal names its commit and the --landed line", created.code === 1 && created.out.includes(made) && created.out.includes(`sheet edit N001 E1 --landed ${made}`) && created.out.includes("Nothing was written"), created.out);
+  ok("[MKT.SCRIPTS.786] the committed created file keeps its bytes and git status is as it was", readFileSync(join(tree, "c.ts"), "utf8") === "export const c = 1;\n" && gitAt(tree, "status", "--porcelain") === status, gitAt(tree, "status", "--porcelain"));
+  const modified = run("patch", "N001", "E2");
+  ok("[MKT.SCRIPTS.786] a committed modified file is refused, naming its commit and the --landed line", modified.code === 1 && modified.out.includes(`--landed ${edited}`), modified.out);
+  ok("[MKT.SCRIPTS.786] the committed modified file keeps its bytes, the other helper's edit stays, and git status is as it was", readFileSync(join(tree, "a.ts"), "utf8") === "export const a = 3;\n" && readFileSync(join(tree, "other.ts"), "utf8") === "export const other = 1;\n" && gitAt(tree, "status", "--porcelain") === status, gitAt(tree, "status", "--porcelain"));
+  ok("[MKT.SCRIPTS.786] neither refusal writes a patch", !existsSync(join(w.ws, "arcs", "N001", "patches", "E1.diff")) && !existsSync(join(w.ws, "arcs", "N001", "patches", "E2.diff")) && !json(sheetPath).entries.some((one) => one.patch));
+  const landed = run("edit", "N001", "E2", "--landed", edited);
+  ok("[MKT.SCRIPTS.786] the line the refusal names records the commit", landed.code === 0 && json(sheetPath).entries[1].landed?.commits?.length === 1, landed.out);
 }
 
 console.log("\n=== stack: the kept patches ahead of an entry, in the sheet's order (MKT.SCRIPTS.534)");
@@ -666,6 +700,9 @@ console.log("\n=== stack: the kept patches ahead of an entry, in the sheet's ord
   run("patch", "N001", "E1");
   writeFileSync(join(tree, "b.ts"), "export const b = 1;\n");
   run("patch", "N001", "E2");
+  // sheet patch leaves its files as they are, so the worktree is put back by hand here, as a fresh worktree would stand.
+  gitAt(tree, "checkout", "-q", "--", "a.ts");
+  unlinkSync(join(tree, "b.ts"));
   const none = run("stack", "N001", "E1");
   ok("[MKT.SCRIPTS.534] the first entry has nothing ahead of it", none.code === 0 && none.out.includes("0 patches") && readFileSync(join(tree, "a.ts"), "utf8") === "export const a = 1;\n", none.out);
   const stacked = run("stack", "N001", "E3");
