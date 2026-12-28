@@ -2,7 +2,7 @@
 // The words of the arc shape (arc, row, ideate arc, follow-ups arc, go part, and Plan, Topic, Area, Lens or Progress as a page heading) are refused with the line and the word to use.
 // An arc-shaped workstream keeps every word; this check is read only where a text goes into a record workstream.
 //
-//   called by: commands/workstream/part.ts and overview.ts, before a text is written
+//   called by: commands/workstream/part.ts and overview.ts, before a text is written; runbookShapeFaults by the unit test over every shipped runbook
 
 /** A retired word or phrase, the pattern that finds it and the word that replaces it. */
 const RETIRED: ReadonlyArray<{ found: RegExp; use: string }> = [
@@ -31,4 +31,13 @@ export function retiredWords(text: string, label: string): string[] {
 export function shapeFault(text: string, label: string): string | null {
   const found = retiredWords(text, label);
   return found.length ? `uses words of the retired arc shape: ${found.slice(0, 5).join("; ")}${found.length > 5 ? `; and ${found.length - 5} more` : ""}` : null;
+}
+
+/**
+ * What a shipped runbook says in the retired words outside the paragraph that names the old shape (the one that opens `**A workstream of the old shape**`,
+ * kept until P42 has migrated every workstream) and outside lines about behaviour rows, which are rows of behaviour and not of a workstream.
+ */
+export function runbookShapeFaults(text: string, label: string): string[] {
+  const kept = text.split("\n").map((line) => (/^\*\*A workstream of the old shape\*\*/.test(line) || /behaviour rows?|work-map row/i.test(line) ? "" : line)).join("\n");
+  return retiredWords(kept, label);
 }

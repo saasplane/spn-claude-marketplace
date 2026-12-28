@@ -1,5 +1,5 @@
 // `checks/workstream-shape.ts` — a record workstream's text uses its own shape's words, and the arc shape's words are refused with file:line (MKT.SCRIPTS.780).
-const { retiredWords, shapeFault } = await import("../../../../src/scripts/checks/workstream-shape.ts");
+const { retiredWords, shapeFault, runbookShapeFaults } = await import("../../../../src/scripts/checks/workstream-shape.ts");
 
 let total = 0, failed = 0;
 const ok = (label, condition, detail = "") => {
@@ -16,6 +16,23 @@ ok("[MKT.SCRIPTS.780] red: \"ideate arc\" names a part or a change", /part, or a
 ok("[MKT.SCRIPTS.780] green: a page in the record shape's words passes", shapeFault("# Overview\nThe domain, its parts and its orders.\n", "o.md") === null);
 ok("[MKT.SCRIPTS.780] green: a word inside a code block is not read", shapeFault("```\narc 3 row 2\n```\n", "o.md") === null);
 ok("[MKT.SCRIPTS.780] a fault names the first five and counts the rest", /and 2 more/.test(shapeFault("arc\nrow\narc\nrow\narc\nrow\narc\n", "o.md") ?? ""));
+
+// Every runbook the plugins ship (P22): no retired word outside the old-shape paragraph. The behaviour-row runbooks are not read.
+import { readdirSync, readFileSync } from "node:fs";
+const rootOf = (name) => new URL(`../../../../../${name}/src/refs/runbooks/`, import.meta.url);
+const faults = [];
+for (const plugin of ["plugin-spn-devex", "plugin-spn-apps", "plugin-spn-infra", "plugin-spn-product", "plugin-spn-surface"]) {
+  let names = [];
+  try { names = readdirSync(rootOf(plugin)).filter((n) => n.endsWith(".md")); } catch { continue; }
+  for (const n of names) {
+    if (n === "stamping-rows.md" || n === "proof-run.md") continue;
+    faults.push(...runbookShapeFaults(readFileSync(new URL(n, rootOf(plugin)), "utf8"), `${plugin}/${n}`));
+  }
+}
+// These are the book's runbook text (restamped, never edited here); each leaves with the book's own change.
+const KNOWN = ["close-and-retire.md", "challenge-round.md", "correction.md", "helper-order.md", "milestone.md", "proposal-reply.md", "read-and-record.md", "recording-a-decision.md"].map((n) => `plugin-spn-devex/${n}`);
+const unknown = faults.filter((f) => !KNOWN.some((k) => f.startsWith(k)));
+ok("[MKT.SCRIPTS.780] a shipped runbook says no retired word outside the old-shape paragraph, but the book's own lines", unknown.length === 0, unknown.join(" | "));
 
 console.log(`\n${total - failed}/${total} passed`);
 process.exit(failed ? 1 : 0);
