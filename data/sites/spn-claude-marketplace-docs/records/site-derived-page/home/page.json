@@ -1,0 +1,41 @@
+{
+  "code": "HOME",
+  "slug": "home",
+  "status": "PUBLISHED",
+  "publishedAt": "2026-12-28T16:30:46.551Z",
+  "updatedAt": "2026-12-28T16:30:46.551Z",
+  "name": "Home",
+  "mtype": "HOME",
+  "categoryCode": "ROOT",
+  "language": "en-US",
+  "title": "Docs — spn-claude-marketplace",
+  "description": "The docs tree of spn-claude-marketplace — its five seats, and what each answers.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "keywords": [],
+  "summary": "The public marketplace that delivers the instruments of the SaaS Plane agent. The foundation states the rules; this repository carries the machinery that reads them — and `plugins/` is source, so the capabilities seat mirrors it folder for folder.",
+  "lenses": [
+    "ARCHITECT"
+  ],
+  "restates": [
+    {
+      "path": "docs/README.md",
+      "seen": "f0e4af2b3794def4a71d20b3c4745f1cb29e208d"
+    },
+    {
+      "path": "CONCEPT.md",
+      "seen": "8b6950a13ba6fdb3aa5657a7d8f20d8c108b00d9"
+    }
+  ],
+  "body": {
+    "blocks": []
+  },
+  "picks": {
+    "featured": [
+      "CONCEPT"
+    ],
+    "popular": []
+  }
+}

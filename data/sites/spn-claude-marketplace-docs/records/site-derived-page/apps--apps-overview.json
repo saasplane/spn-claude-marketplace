@@ -1,0 +1,8 @@
+{
+  "id": "apps--apps-overview",
+  "isActive": true,
+  "path": "apps/apps-overview.page.json",
+  "areaCode": null,
+  "source": "docs/02-constructs/03-apps/README.md",
+  "page": "file:page.json"
+}

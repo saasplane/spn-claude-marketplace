@@ -1,0 +1,8 @@
+{
+  "id": "surface--surface-skills",
+  "isActive": true,
+  "path": "surface/surface-skills.page.json",
+  "areaCode": null,
+  "source": "docs/02-constructs/02-surface/03-skills.md",
+  "page": "file:page.json"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "decisions",
+  "isActive": true,
+  "path": "decisions.page.json",
+  "areaCode": null,
+  "source": null,
+  "page": "file:page.json"
+}

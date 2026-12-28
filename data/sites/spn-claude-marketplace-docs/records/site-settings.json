@@ -58,6 +58,11 @@
     "footer": {
       "showsLegal": true
     },
-    "search": null
+    "search": null,
+    "source": {
+      "kind": "DOCS",
+      "folder": "docs",
+      "language": null
+    }
   }
 ]

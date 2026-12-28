@@ -1,0 +1,8 @@
+{
+  "id": "apps--apps-scripts",
+  "isActive": true,
+  "path": "apps/apps-scripts.page.json",
+  "areaCode": null,
+  "source": "docs/02-constructs/03-apps/04-scripts.md",
+  "page": "file:page.json"
+}

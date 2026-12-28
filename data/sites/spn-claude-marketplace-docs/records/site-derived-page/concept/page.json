@@ -1,0 +1,271 @@
+{
+  "code": "CONCEPT",
+  "slug": "concept",
+  "status": "PUBLISHED",
+  "publishedAt": "2026-12-28T16:30:45.998Z",
+  "updatedAt": "2026-12-28T16:30:45.998Z",
+  "name": "Concept",
+  "mtype": "CONCEPT",
+  "categoryCode": "ROOT",
+  "language": "en-US",
+  "title": "Your agent session loads the SaaS Plane standards, instead of waiting for you to read them.",
+  "description": "The public Claude plugins that carry the SaaS Plane rules into your workspace.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 2,
+  "keywords": [],
+  "summary": "This repository holds the plugins that deliver the SaaS Plane agent to a workspace: the hooks, skills, reference cards and briefs a Claude session loads. Read this page to see what it owns, what it refuses and which plugin to open. Each area below links to its own page.",
+  "lenses": [],
+  "restates": [
+    {
+      "path": "CONCEPT.md",
+      "seen": "8b6950a13ba6fdb3aa5657a7d8f20d8c108b00d9"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The public marketplace that delivers the instruments of the SaaS Plane agent. "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "The foundation states; this repository delivers.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " Every rule here restates a chapter of the foundation book and adds none of its own — so what is genuinely this repository's is not the rules but the machinery: the code that reads them, the events it runs on, and the shape each instrument takes."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Read the four "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Purpose",
+            "href": "page:PURPOSE_WHY"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " pages for the whole story, and "
+          },
+          {
+            "mtype": "LINK",
+            "text": "What",
+            "href": "page:PURPOSE_WHAT"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " for its scope."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "why",
+        "level": 2,
+        "text": "Why"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A rule that lives only in a book chapter reaches nobody, because an agent session never opens the book."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Read "
+          },
+          {
+            "mtype": "LINK",
+            "text": "Why",
+            "href": "page:PURPOSE_WHY"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " for the problem, what having no channel would cost and why the plugins are public."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "what",
+        "level": 2,
+        "text": "What"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Five plugins that carry the standards into a session as hooks, skills, references, lenses and agent briefs."
+      },
+      {
+        "mtype": "LIST",
+        "marker": "BULLET",
+        "items": [
+          {
+            "text": "Five kinds of instrument: hooks, skills, references, lenses and agent briefs.",
+            "blocks": []
+          },
+          {
+            "text": "It owns the instruments, how one is shaped, what it may refuse, and how the set reaches a workspace.",
+            "blocks": []
+          },
+          {
+            "text": "It refuses to author a rule: a rule true of every repository belongs in the foundation book.",
+            "blocks": []
+          },
+          {
+            "text": "It declares a world with no stack, so a tool run here must tolerate the absence of nodes.",
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Read "
+          },
+          {
+            "mtype": "LINK",
+            "text": "What",
+            "href": "page:PURPOSE_WHAT"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " for the five plugins, the five kinds and what it refuses to be."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "how",
+        "level": 2,
+        "text": "How"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "It works the SaaS Plane Way as the foundation states it, and does not narrow it: "
+          },
+          {
+            "mtype": "LINK",
+            "text": "The Way",
+            "href": "https://foundation.saasplane.ai/purpose/how"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". A plugin restates the book and never invents a rule, and each restatement is stamped with what it read."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Read "
+          },
+          {
+            "mtype": "LINK",
+            "text": "How",
+            "href": "page:PURPOSE_HOW"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " for the mindset, the shape of the repository and how a change reaches a session."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "domains",
+        "level": 2,
+        "text": "Domains"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "This repository is a monorepo of plugins, so it divides by plugin."
+      },
+      {
+        "mtype": "ITEMS",
+        "arrange": {
+          "mtype": "GRID",
+          "columns": {
+            "desktop": 3,
+            "tablet": 2,
+            "phone": 1
+          }
+        },
+        "itemLook": {
+          "isBordered": true,
+          "isRounded": true
+        },
+        "items": [
+          {
+            "title": "spn-devex",
+            "description": "the stack-agnostic plugin every repository loads",
+            "facts": [],
+            "href": "page:DEVEX_OVERVIEW"
+          },
+          {
+            "title": "spn-surface",
+            "description": "what a person sees and touches: the surface references and the design skill",
+            "facts": [],
+            "href": "page:SURFACE_OVERVIEW"
+          },
+          {
+            "title": "spn-apps",
+            "description": "the model an application is built from, with a parser per stack",
+            "facts": [],
+            "href": "page:APPS_OVERVIEW"
+          },
+          {
+            "title": "spn-infra",
+            "description": "the estate plugin: one guard, plus the skills that change an estate",
+            "facts": [],
+            "href": "page:INFRA_OVERVIEW"
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "start-here",
+        "level": 2,
+        "text": "Start here"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Install the plugins first, then run the hook tests."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Read Install the plugins, Run the hook tests and the book's map."
+      }
+    ]
+  }
+}

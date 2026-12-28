@@ -1,0 +1,8 @@
+{
+  "id": "devex--devex-agents",
+  "isActive": true,
+  "path": "devex/devex-agents.page.json",
+  "areaCode": null,
+  "source": "docs/02-constructs/01-devex/03-agents.md",
+  "page": "file:page.json"
+}

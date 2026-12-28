@@ -1,0 +1,191 @@
+{
+  "code": "INFRA_OVERVIEW",
+  "slug": "overview",
+  "status": "PUBLISHED",
+  "publishedAt": "2026-12-27T10:57:35.849Z",
+  "updatedAt": "2026-12-27T10:57:35.849Z",
+  "name": "spn-infra",
+  "mtype": "CATEGORY",
+  "categoryCode": "INFRA",
+  "language": "en-US",
+  "title": "spn-infra",
+  "description": "The model behind the plugin every estate repository loads — the single guard standing between an edit and an estate file, the skills that change what an…",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 1,
+  "keywords": [],
+  "summary": "The model behind the plugin every estate repository loads — the single guard standing between an edit and an estate file, the skills that change what an estate is, and the cards holding the estate's own vocabulary.",
+  "lenses": [
+    "INFRA",
+    "ARCHITECT"
+  ],
+  "docStatus": "PLANNING",
+  "restates": [
+    {
+      "path": "docs/02-constructs/04-infra/README.md",
+      "seen": "4787624ba8bb31bc634f6e2d6630499a591e0d60"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The model for the estate world, whatever cloud sits behind it. One file per construct, in an order where nothing appears before something it depends on."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The estate domain is the smallest of the four domains, and the boundary is what holds it together: nothing here changes a cloud. The guard refuses, the cards explain, and each skill names the tool's command that does the work through the tool's own doors."
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "construct",
+            "title": "Construct"
+          },
+          {
+            "code": "what-it-is",
+            "title": "What it is"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Plugin",
+                  "href": "page:INFRA_PLUGIN"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The one folder that carries this repository's infrastructure rules into a working session.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Hooks",
+                  "href": "page:INFRA_HOOKS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "One moment wired, because every rule here is about a file about to be written.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Skills",
+                  "href": "page:INFRA_SKILLS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The commands that change what a piece of infrastructure declares itself to be.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Scripts",
+                  "href": "page:INFRA_SCRIPTS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The gate that catches what should never be written into an infrastructure declaration.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Refs",
+                  "href": "page:INFRA_REFS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "This domain's own words, explained for a reader who has never opened the book.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Providers",
+                  "href": "page:INFRA_PROVIDERS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "One folder per cloud, holding only what changes between them.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Tests",
+                  "href": "page:INFRA_TESTS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "How this plugin proves the rules it refuses a bad file on.",
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
+        "foot": []
+      }
+    ]
+  }
+}

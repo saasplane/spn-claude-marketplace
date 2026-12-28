@@ -1,0 +1,75 @@
+[
+  {
+    "code": "PURPOSE",
+    "slug": "purpose",
+    "status": "PUBLISHED",
+    "publishedAt": null,
+    "updatedAt": null,
+    "label": "Purpose",
+    "look": {
+      "color": null,
+      "customColor": null,
+      "variant": null,
+      "shape": null,
+      "startIcon": "TARGET",
+      "endIcon": null,
+      "hue": null
+    },
+    "parentCode": null,
+    "image": null,
+    "description": "What spn-claude-marketplace is for: the plugins that carry Foundation's standards into an agent's session.",
+    "banner": null
+  },
+  {
+    "code": "DEVEX",
+    "slug": "devex",
+    "status": "PUBLISHED",
+    "publishedAt": null,
+    "updatedAt": null,
+    "label": "spn-devex",
+    "look": null,
+    "parentCode": null,
+    "image": null,
+    "description": "The model behind the plugin every SaaS Plane repository loads — the folder that delivers it, the code the runtime calls, the commands run by name, the page…",
+    "banner": null
+  },
+  {
+    "code": "SURFACE",
+    "slug": "surface",
+    "status": "PUBLISHED",
+    "publishedAt": null,
+    "updatedAt": null,
+    "label": "spn-surface",
+    "look": null,
+    "parentCode": null,
+    "image": null,
+    "description": "The model behind what a person sees and touches made concrete for an agent: the one write-time rule over the Figma connector, the design skill, the Surface…",
+    "banner": null
+  },
+  {
+    "code": "APPS",
+    "slug": "apps",
+    "status": "PUBLISHED",
+    "publishedAt": null,
+    "updatedAt": null,
+    "label": "spn-apps",
+    "look": null,
+    "parentCode": null,
+    "image": null,
+    "description": "The model behind the apps world made concrete for TypeScript — the write-time rules only this stack has, the tools that read its own registers, the skills…",
+    "banner": null
+  },
+  {
+    "code": "INFRA",
+    "slug": "infra",
+    "status": "PUBLISHED",
+    "publishedAt": null,
+    "updatedAt": null,
+    "label": "spn-infra",
+    "look": null,
+    "parentCode": null,
+    "image": null,
+    "description": "The model behind the plugin every estate repository loads — the single guard standing between an edit and an estate file, the skills that change what an…",
+    "banner": null
+  }
+]

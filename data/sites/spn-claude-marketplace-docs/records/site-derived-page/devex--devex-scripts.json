@@ -1,0 +1,8 @@
+{
+  "id": "devex--devex-scripts",
+  "isActive": true,
+  "path": "devex/devex-scripts.page.json",
+  "areaCode": null,
+  "source": "docs/02-constructs/01-devex/05-scripts.md",
+  "page": "file:page.json"
+}

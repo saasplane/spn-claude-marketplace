@@ -1,0 +1,205 @@
+{
+  "code": "SURFACE_OVERVIEW",
+  "slug": "overview",
+  "status": "PUBLISHED",
+  "publishedAt": "2026-12-27T10:57:35.847Z",
+  "updatedAt": "2026-12-27T10:57:35.847Z",
+  "name": "spn-surface",
+  "mtype": "CATEGORY",
+  "categoryCode": "SURFACE",
+  "language": "en-US",
+  "title": "spn-surface",
+  "description": "The model behind what a person sees and touches made concrete for an agent: the one write-time rule over the Figma connector, the design skill, the Surface…",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 2,
+  "keywords": [],
+  "summary": "The model behind what a person sees and touches made concrete for an agent: the one write-time rule over the Figma connector, the design skill, the Surface refs, and the proof the plugin owes.",
+  "lenses": [
+    "UX",
+    "WEB_DEV"
+  ],
+  "docStatus": "PLANNING",
+  "restates": [
+    {
+      "path": "docs/02-constructs/02-surface/README.md",
+      "seen": "b8dbd8f513bcf42caab847f212a1ccdeb689701f"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The model for everything a plugin can say about what a person sees and touches before a stack is chosen. One file per construct, in an order where nothing appears before something it depends on."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Each construct here is the Surface form of one in the core domain, so read its counterpart there first. The shape a check takes, what a skill is, and how a ref is stamped are all settled in the core domain and are not restated in this one."
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "construct",
+            "title": "Construct"
+          },
+          {
+            "code": "what-it-is",
+            "title": "What it is"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "The Plugin",
+                  "href": "page:SURFACE_PLUGIN"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The one folder that makes spn-surface its own plugin, separate from every other.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Hooks",
+                  "href": "page:SURFACE_HOOKS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "One moment wired, because the one rule here is about a script about to run.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Skills",
+                  "href": "page:SURFACE_SKILLS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The command a page, a flow or a mock is asked for, in one folder.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Scripts",
+                  "href": "page:SURFACE_SCRIPTS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "Every file this plugin runs, sorted by what calls it.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Refs",
+                  "href": "page:SURFACE_REFS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The foundation book's Surface rules, carried inside this plugin for a reader with no other copy.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Tests",
+                  "href": "page:SURFACE_TESTS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "How this plugin proves the check and the scripts it ships.",
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
+        "foot": []
+      },
+      {
+        "mtype": "HEADING",
+        "id": "surface",
+        "level": 2,
+        "text": "surface"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "It names no stack.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " What only a stack can say, how a block is built in TypeScript and where a web module's files sit, stays in "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-apps"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", and a Surface ref points at it by name."
+          }
+        ]
+      }
+    ]
+  }
+}

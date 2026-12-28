@@ -1,0 +1,126 @@
+{
+  "code": "DECISIONS",
+  "slug": "decisions",
+  "status": "PUBLISHED",
+  "name": "Decisions",
+  "mtype": "SEAT",
+  "categoryCode": "ROOT",
+  "language": "en-US",
+  "title": "Decisions",
+  "description": "3 resolved decisions, each with its ruling, its reason and its date.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 1,
+  "keywords": [
+    "decisions",
+    "register",
+    "resolved"
+  ],
+  "lenses": [],
+  "type": "DECISIONS",
+  "restates": [],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Every resolved row of the decision register, grouped by area and domain. Each row gives the decision's id, the construct it rules on, the ruling, why, and the month it was settled."
+          }
+        ]
+      },
+      {
+        "mtype": "EXTENSION",
+        "kind": "DEVEX.GLOSSARY_FILTER",
+        "data": {
+          "mtype": "GLOSSARY_FILTER",
+          "areas": [
+            {
+              "code": "claude-marketplace",
+              "label": "Claude marketplace",
+              "count": 3
+            }
+          ]
+        },
+        "fallback": {
+          "text": "Filter the decisions by area."
+        }
+      },
+      {
+        "mtype": "HEADING",
+        "id": "claude-marketplace",
+        "level": 2,
+        "text": "Claude marketplace"
+      },
+      {
+        "mtype": "HEADING",
+        "id": "claude-marketplace-devex",
+        "level": 3,
+        "text": "Devex"
+      },
+      {
+        "mtype": "EXTENSION",
+        "kind": "DEVEX.GLOSSARY_LETTER",
+        "data": {
+          "mtype": "GLOSSARY_LETTER",
+          "entries": [
+            {
+              "id": "decision-dec-claude_marketplace-devex-001",
+              "word": "DEC.CLAUDE_MARKETPLACE.DEVEX.001",
+              "title": "DEC.CLAUDE_MARKETPLACE.DEVEX.001",
+              "eyebrow": "Claude marketplace · Devex",
+              "area": "claude-marketplace",
+              "meaning": "A Terms table names the spelling the source carries, never an invented type name. Why: The constructs seat named thirteen types, none of which exists under packages/; only Verdict and Citation did. The document side was wrong: the glossary is generated from these cells, so an invented name becomes a word the whole corpus appears to share, and a reader who greps it finds nothing and cannot tell a stale name from a wrong one. Real spellings also make the cell checkable.",
+              "definedOn": {
+                "name": "Devex",
+                "href": ""
+              },
+              "contract": "2026-09",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=DEC.CLAUDE_MARKETPLACE.DEVEX.001"
+            },
+            {
+              "id": "decision-dec-claude_marketplace-devex-003",
+              "word": "DEC.CLAUDE_MARKETPLACE.DEVEX.003",
+              "title": "DEC.CLAUDE_MARKETPLACE.DEVEX.003",
+              "eyebrow": "Claude marketplace · Devex",
+              "area": "claude-marketplace",
+              "meaning": "Four of the eleven core refs carry no stamp and one carries a marker nothing reads, and the construct page says a ref may be unstamped. Why: The source side is the fact and the document was over-claiming: saying every ref is stamped reads as a guarantee, and a reader then trusts a drift run to have covered files it never saw. Naming the gap makes it fixable, since each of the four either earns a block or is reported by the drift run as unstamped.",
+              "definedOn": {
+                "name": "Devex",
+                "href": ""
+              },
+              "contract": "2026-09",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=DEC.CLAUDE_MARKETPLACE.DEVEX.003"
+            },
+            {
+              "id": "decision-dec-claude_marketplace-devex-006",
+              "word": "DEC.CLAUDE_MARKETPLACE.DEVEX.006",
+              "title": "DEC.CLAUDE_MARKETPLACE.DEVEX.006",
+              "eyebrow": "Claude marketplace · Devex",
+              "area": "claude-marketplace",
+              "meaning": "The plugin manifest is the current description, and the marketplace entry is the copy. Why: The spn-devex entry and the manifest's description differ, and the source side wins by rule, so the entry is the stale copy. Nothing generates the marketplace file, deliberately, because a generator would need a second list able to disagree with this one; the price is that the two can drift, and they have. The fix belongs to the window that owns packages/, so the conflict is recorded rather than corrected.",
+              "definedOn": {
+                "name": "Devex",
+                "href": ""
+              },
+              "contract": "2026-09",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=DEC.CLAUDE_MARKETPLACE.DEVEX.006"
+            }
+          ]
+        },
+        "fallback": {
+          "text": "DEC.CLAUDE_MARKETPLACE.DEVEX.001, DEC.CLAUDE_MARKETPLACE.DEVEX.003, DEC.CLAUDE_MARKETPLACE.DEVEX.006"
+        }
+      }
+    ]
+  }
+}

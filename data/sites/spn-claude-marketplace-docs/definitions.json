@@ -66,5 +66,41 @@
       "sortFieldCode": null
     },
     "fields": []
+  },
+  {
+    "code": "SITE_DERIVED_PAGE",
+    "name": "Site Derived Page",
+    "description": "SPDSTSiteDerivedPage: a record of the site contract, written only by data site refresh.",
+    "isActive": true,
+    "mtype": "CONTRACT",
+    "contract": "SPDSTSiteDerivedPage",
+    "layout": "PER_RECORD",
+    "partitionBy": null,
+    "item": null,
+    "fields": []
+  },
+  {
+    "code": "SITE_DERIVED_PART",
+    "name": "Site Derived Part",
+    "description": "SPDSTSiteDerivedPart: a record of the site contract, written only by data site refresh.",
+    "isActive": true,
+    "mtype": "CONTRACT",
+    "contract": "SPDSTSiteDerivedPart",
+    "layout": "PER_RECORD",
+    "partitionBy": null,
+    "item": null,
+    "fields": []
+  },
+  {
+    "code": "SITE_DERIVED_FILE",
+    "name": "Site Derived File",
+    "description": "SPDSTSiteDerivedFile: a record of the site contract, written only by data site refresh.",
+    "isActive": true,
+    "mtype": "CONTRACT",
+    "contract": "SPDSTSiteDerivedFile",
+    "layout": "PER_RECORD",
+    "partitionBy": null,
+    "item": null,
+    "fields": []
   }
 ]
