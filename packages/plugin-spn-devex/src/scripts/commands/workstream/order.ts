@@ -11,6 +11,7 @@
 // The only writer of an order's claim, steps, patch entries and review, and of the login's part of the usage log. Records are the files of
 // the `saasplane-workstreams` dataset in the devex repository; each write appends a line of `by` and `at` to the order's `events.jsonl`.
 
+import { recordCommandTimings } from "../../lib/command-timing.ts";
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -167,6 +168,7 @@ function usageRun(): number {
   ensureUnion(records);
   // A finished day is written once; a turn that arrives after its day was written is appended as the difference, so a day can still grow. Today is never written.
   const fresh = appendUsage(records, login, usageLines(own, login, "IDEATE", dayOf), today);
+  recordCommandTimings(root);
   console.log(`ok · usage appended for ${login}: ${fresh.length ? `${fresh.length} line(s), ${fresh.slice(0, 4).map((one) => `${one.day} ${one.stage}`).join(", ")}${fresh.length > 4 ? ", …" : ""}` : "no finished day to add"}`);
   return 0;
 }
