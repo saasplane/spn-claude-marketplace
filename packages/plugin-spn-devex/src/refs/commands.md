@@ -193,6 +193,8 @@ spn-devex workstream arc delete <workstream>/<arc> --note "…" — delete an ar
 
 spn-devex workstream change open <workstream> --words <text> --decision <id>[,<id>] [--part <id>,…] [--kpis <code>,…] — open a change from DECIDED decisions
 
+spn-devex workstream change batch <workstream> <file> [--dry-run] — open one change for each line of a file, in one write
+
 spn-devex workstream change fix <workstream> --part <id> --words <text> [--found-in <release-id>] [--repo <repo>] — write a fix change for a part that does not meet its page, with its order
 
 spn-devex workstream close <workstream> — close a workstream: run the close gate, stamp the approach page DONE, and move the folder into closed/

@@ -2,12 +2,14 @@
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 //   spn-devex workstream change open <workstream> --words "…" --decision <id>[,<id>] [--part <id>,…] [--kpis <code>,…]
+//   spn-devex workstream change batch <workstream> <file> [--dry-run]    lines `words | decision ids | part ids | KPI codes`, the last two optional; every line opens one change in one write
 //   spn-devex workstream change fix <workstream> --part <id> --words "…" [--found-in <release-id>] [--repo <repo>]
 //
 // A change is what decided decisions ask for; an order carries it out. `change open` takes only DECIDED decisions. `change fix` writes a fix change and its one order with the
 // steps every committing order carries (commit-and-push's WRITE, REVIEW, TEST and LAND); a landed change is never reopened, so a fix is always a new change.
 
-import { type Action, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { existsSync, readFileSync } from "node:fs";
+import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { type Order, logEvent, ordersOf, writeOrder } from "../../lib/order-records.ts";
 import { listFrom, nextId, read, save, today, writer } from "../../lib/workstream-records.ts";
 
@@ -38,6 +40,47 @@ function open(args: string[]): number {
   return 0;
 }
 
+/** One line of a batch: `words | decisions | parts | kpis`, or a fault naming the line. */
+function batchLines(text: string): { words: string; decisions: string[]; parts: string[]; kpis: string[] }[] | { fault: string } {
+  const out: { words: string; decisions: string[]; parts: string[]; kpis: string[] }[] = [];
+  for (const [i, raw] of text.split("\n").entries()) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    const [words, decisions = "", parts = "", kpis = ""] = line.split("|").map((one) => one.trim());
+    if (!words || !listFrom(decisions).length) return { fault: `line ${i + 1}: needs \`words | decision ids\`, and the decisions DECIDED.` };
+    out.push({ words, decisions: listFrom(decisions), parts: listFrom(parts), kpis: listFrom(kpis) });
+  }
+  return out.length ? out : { fault: "the batch holds no line." };
+}
+
+function batch(args: string[]): number {
+  const words = readWords(args, { "dry-run": FLAG });
+  const [workstream, file] = words.paths;
+  if (!workstream || !file || !existsSync(file)) throw new UsageFault("needs a workstream and a batch file: `change batch <workstream> <file>`.");
+  const { records, login } = writer();
+  const lines = batchLines(readFileSync(file, "utf8"));
+  if ("fault" in lines) throw new UsageFault(lines.fault);
+  // Every line is read before any is written: one bad line writes nothing.
+  for (const [i, one] of lines.entries()) {
+    for (const id of one.decisions) {
+      const held = read<any>(records, "decision", id);
+      if (!held) throw new UsageFault(`line ${i + 1}: finds no decision \`${id}\`.`);
+      if (held.status !== "DECIDED") throw new UsageFault(`line ${i + 1}: ${id} is ${held.status}; a change is opened only from a DECIDED decision.`);
+    }
+    for (const id of one.parts) if (!read(records, "part", id)) throw new UsageFault(`line ${i + 1}: finds no part \`${id}\`.`);
+  }
+  if (words.given("dry-run")) { console.log(`dry run · ${lines.length} change(s) would open`); return 0; }
+  const made: string[] = [];
+  for (const one of lines) {
+    const change = { id: nextId(records, "change", login, today()), isActive: true, workstreamId: workstream, words: one.words, decisionIds: one.decisions, partIds: one.parts,
+      kpis: one.kpis, status: "PLANNED", releaseId: null, foundIn: null, isFix: false, summary: null };
+    save(records, "change", change, login, "open in batch", { workstream });
+    made.push(change.id);
+  }
+  console.log(`ok · ${made.length} change(s) · ${made.join(", ")}`);
+  return 0;
+}
+
 function fix(args: string[]): number {
   const words = readWords(args, { part: VALUE, words: VALUE, "found-in": VALUE, repo: VALUE });
   const [workstream] = words.paths;
@@ -62,5 +105,6 @@ function fix(args: string[]): number {
 
 export const actions: Record<string, Action> = {
   open: { describe: "open a change from DECIDED decisions", usage: "<workstream> --words <text> --decision <id>[,<id>] [--part <id>,…] [--kpis <code>,…]", run: open },
+  batch: { describe: "open one change for each line of a file, in one write", usage: "<workstream> <file> [--dry-run]", run: batch },
   fix: { describe: "write a fix change for a part that does not meet its page, with its order", usage: "<workstream> --part <id> --words <text> [--found-in <release-id>] [--repo <repo>]", run: fix },
 };
