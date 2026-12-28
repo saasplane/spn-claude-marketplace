@@ -12,8 +12,8 @@
     "test": "node scripts/test-all.mjs"
   },
   "devDependencies": {
-    "@saasplane/support-contract-ts": "^29.0.0",
-    "@saasplane/support-ts": "^29.0.0",
+    "@saasplane/support-contract-ts": "30.0.0-dev.2",
+    "@saasplane/support-ts": "30.0.0-dev.2",
     "@tailwindcss/cli": "4.3.3",
     "esbuild": "0.25.12",
     "tailwindcss": "4.3.3"

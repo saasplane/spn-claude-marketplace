@@ -63,7 +63,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "a3c551a3"
+        "seen": "a952a5e9"
       }
     ]
   }

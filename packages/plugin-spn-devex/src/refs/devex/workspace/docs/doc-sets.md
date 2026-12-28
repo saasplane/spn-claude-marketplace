@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "a3c551a3"
+        "seen": "a952a5e9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -31,7 +31,7 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
-        "seen": "d8396313"
+        "seen": "4d034a45"
       },
       {
         "path": "spn-foundation/CONCEPT.md",
@@ -246,7 +246,7 @@ A repository's reports are the workspace's Insights pages, so `reports` is no si
 
 **A product is not a company.** A product says what a site speaks for; the company is one dataset of the workspace. **A built page carries no address**: the viewer builds the head from the address it is served at.
 
-**A link to another bundle names no version and no host, and each target binds through an environment key** (`RULE.DEVEX.WORKSPACE.654` · MUST · skill:spn-devex/build): `{APP}_REMOTE_ARTIFACT_{REPO}_{CODE}_ENDPOINTS`, with `VITE_` before it for a web app. `infra config` offers the derived value, which is the static pair's endpoint (`{SPC}_ORGANIZATION_STATIC_PUBLIC_ENDPOINTS` or `{SPC}_PLATFORM_STATIC_PUBLIC_ENDPOINTS`) plus the path and pointer. **A bundle is kept in a static bucket, a folder for each kind**: `{root}/artifacts/sites/{repo}/{code}/{version}/` for a site and `{root}/artifacts/datasets/{repo}/{code}/{version}/` for a dataset, with `{root}` `public` or `private`, and the pointer `{root}/artifacts/releases/{env}/{repo}/{code}` names the version an environment serves (`RULE.DEVEX.WORKSPACE.655` · MUST · skill:spn-devex/deliver). The organization's static pair holds the organization's bundles, and an environment's holds that environment's.
+**A link to another bundle names no version and no host, and each target binds through an environment key** (`RULE.DEVEX.WORKSPACE.654` · MUST · skill:spn-devex/build). A page is linked by its address, `site:spn-foundation/docs/guide/intro`; a site's home is its root and is linked with the trailing slash, `site:spn-foundation/docs/`, because no site holds a page keyed `home`. The key is `{APP}_REMOTE_ARTIFACT_{REPO}_{CODE}_ENDPOINTS`, with `VITE_` before it for a web app. `infra config` offers the derived value, which is the static pair's endpoint (`{SPC}_ORGANIZATION_STATIC_PUBLIC_ENDPOINTS` or `{SPC}_PLATFORM_STATIC_PUBLIC_ENDPOINTS`) plus the path and pointer. **A bundle is kept in a static bucket, a folder for each kind**: `{root}/artifacts/sites/{repo}/{code}/{version}/` for a site and `{root}/artifacts/datasets/{repo}/{code}/{version}/` for a dataset, with `{root}` `public` or `private`, and the pointer `{root}/artifacts/releases/{env}/{repo}/{code}` names the version an environment serves (`RULE.DEVEX.WORKSPACE.655` · MUST · skill:spn-devex/deliver). The organization's static pair holds the organization's bundles, and an environment's holds that environment's.
 
 ## Before the shape — `CONCEPT.md`
 
