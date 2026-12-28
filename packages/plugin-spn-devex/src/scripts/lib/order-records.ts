@@ -40,11 +40,11 @@ export type Order = {
   review?: { lens: string; by: string; at: string; result: string } | null; mergeCommit?: string | null;
 };
 /**
- * One line of the usage log: the contract's `SPDSTWorkstreamsUsage` (day, login, stage, agentHours, tokensIn, tokensOut, cost, helperRuns) and what the contract has no
- * place for: `workstream` and `order` (null for the workstream's own work), which say whose the line is where the part is a login's, and `unpricedTurns`, the turns
- * whose model the price table lacks (their cost is not in `cost`, which is the priced turns' alone and never a null).
+ * One line of the usage log: exactly the contract's `SPDSTWorkstreamsUsage` of Support 30.0.0 (day, login, stage, agentHours, tokensIn, tokensOut, cost, helperRuns) and no
+ * more, because a reader of 30.0.0 refuses a field the contract lacks. The workstream and the order a day belongs to, and the turns whose model has no price, stay in the
+ * machine's telemetry until Support 30.0.1 holds fields for them; `cost` is the priced turns' sum and never a null.
  */
-export type UsageLine = { day: string; login: string; stage: string; workstream: string; order: string | null; agentHours: number; tokensIn: number; tokensOut: number; cost: number; unpricedTurns: number; helperRuns: number };
+export type UsageLine = { day: string; login: string; stage: string; agentHours: number; tokensIn: number; tokensOut: number; cost: number; helperRuns: number };
 
 const present = (value: unknown): value is string => typeof value === "string" && value.trim() !== "";
 const SHA = /^[0-9a-f]{7,40}$/;
@@ -208,6 +208,70 @@ export function stepDrop(order: Order, n: number, reason: string, by: string, at
   return { order: { ...order, steps } };
 }
 
+// ---------------------------------------------------------------------------- brief and report
+
+/** The models a brief may name for a helper. */
+export const HELPER_MODELS = ["haiku", "sonnet", "opus", "fable"] as const;
+
+/** A patch entry as one line of the brief: its kind, what it touches and why it took that form. */
+const entryLine = (entry: Entry, at: number): string => {
+  const what = entry.kind === "TRANSFORM" ? `script \`${entry.script}\` over ${(entry.inputs ?? []).join(", ")} (${entry.scope})`
+    : entry.kind === "GENERATE" ? `\`${entry.command}\``
+    : `${entry.operation ?? "change"} \`${entry.repo}:${entry.path}\`${entry.reason ? ` — ${entry.reason}` : ""}`;
+  return `${at + 1}. ${entry.kind} · ${what} · form: ${entry.formReason}`;
+};
+
+/**
+ * The brief of a helper's piece of an order, written from the order alone: its title and repository, what it depends on, its steps and its patch entries with the line on why each
+ * took its form, the limits and the model, and how the report comes back. A helper has no other context, so the brief names everything it must do and not do.
+ * A TODO step is the work; a done one is what stands behind it.
+ */
+export function briefText(order: Order, opts: { model: string; limits: string }): string {
+  const steps = order.steps.map((one, i) => `${i + 1}. ${one.kind} · ${one.text} · ${one.status}${one.proof ? ` · ${one.proof}` : ""}`);
+  const entries = (order.patch ?? []).map(entryLine);
+  return [
+    `# Brief for ${order.id} — ${order.title}`,
+    "",
+    `Repository: \`${order.repo}\` · change \`${order.changeId}\` · order status ${order.status}${order.dependsOn.length ? ` · after ${order.dependsOn.join(", ")}` : ""}`,
+    `Model: ${opts.model}`,
+    "",
+    "## Steps",
+    ...steps,
+    "",
+    "## Patch entries",
+    ...(entries.length ? entries : ["None are named yet: write the entries you make with `spn-devex workstream order entry add`, each with its kind and why it took that form."]),
+    "",
+    "## Limits",
+    opts.limits,
+    "",
+    "## The report",
+    `Write the report as a Markdown file whose front matter names \`part\`, \`outcome\`, \`proof\`, \`commits\`, \`followUps\` and \`unnamed\` (a name, a shape or a construct no entry holds: stop and list it there). The order's claimant folds it with \`spn-devex workstream order report write ${order.id} <file>\` before any new work, and a REVIEW step reads it.`,
+    "",
+  ].join("\n");
+}
+
+/** What refuses a brief: the model it names and a limits line (a helper with no limits runs unbounded). */
+export function briefFault(order: Order, opts: { model: string; limits: string }): string | null {
+  if (order.status === "LANDED" || order.status === "STOPPED") return `${order.id} is ${order.status}; a landed order takes no brief.`;
+  if (!(HELPER_MODELS as readonly string[]).includes(opts.model)) return `needs \`--model\`, one of ${HELPER_MODELS.join(", ")}.`;
+  if (!present(opts.limits)) return "needs `--limits`: what the helper may touch and when it stops.";
+  return null;
+}
+
+/**
+ * Folds a helper's report into its order: the report is kept by reference (`<id>/report.md`) and its commits join the ledger. A report is folded only after a brief was written,
+ * and only when its front matter names an outcome and a proof; the names it lists under `unnamed` are returned so the claimant answers them before new work (RULE.DEVEX.WORKSPACE.495).
+ */
+export function foldReport(order: Order, meta: Record<string, unknown>): { order: Order; unnamed: string[] } | { fault: string } {
+  if (!order.brief) return { fault: `${order.id} has no brief; a report folds back only into an order that sent one with \`order brief\`.` };
+  if (!present(meta.outcome)) return { fault: "the report's front matter names no `outcome`." };
+  if (!present(meta.proof)) return { fault: "the report's front matter names no `proof`." };
+  const commits = (Array.isArray(meta.commits) ? meta.commits : []).filter((one): one is string => typeof one === "string" && SHA.test(one));
+  const held = new Set(order.ledger.map((one) => one.commit));
+  const unnamed = (Array.isArray(meta.unnamed) ? meta.unnamed : []).filter(present);
+  return { order: { ...order, ledger: [...order.ledger, ...commits.filter((one) => !held.has(one)).map((commit) => ({ repo: order.repo, commit }))] }, unnamed };
+}
+
 // ---------------------------------------------------------------------------- usage
 
 /** The stage a telemetry line counts as in a usage line: its own, with Bootstrap as Ideate; `fallback` where it names none. */
@@ -220,22 +284,22 @@ export function usageStage(line: Pick<Line, "stage">, fallback: string): string 
 const round = (value: number, places = 2): number => Math.round(value * 10 ** places) / 10 ** places;
 
 /**
- * The usage lines of one order (or of the workstream's own work where `order` is null), rolled up by day and stage from the telemetry lines already chosen for it: agent
- * hours of the turns, tokens in (input and cache writes) and out, the cost in USD of the turns the price table prices, the turns it does not price (`unpricedTurns`, so a gap
- * is counted and never read as a zero) and the distinct helper agents that ran. `dayOf` reads a line's day in the developer's zone; a line with no time counts nowhere.
+ * The usage lines of a person's telemetry lines, rolled up by day and stage: agent hours of the turns, tokens in (input and cache writes) and out, the cost in USD of the turns
+ * the price table prices (a turn it does not price adds tokens and no cost; the refresh counts those from the telemetry) and the distinct helper agents that ran. `dayOf` reads
+ * a line's day in the developer's zone; a line with no time counts nowhere.
  */
-export function usageLines(lines: readonly Line[], login: string, fallback: string, dayOf: (at: string) => string, workstream: string, order: string | null): UsageLine[] {
+export function usageLines(lines: readonly Line[], login: string, fallback: string, dayOf: (at: string) => string): UsageLine[] {
   const groups = new Map<string, UsageLine & { agents: Set<string> }>();
   for (const one of lines) {
     if (!one.at) continue;
     const day = dayOf(one.at), stage = usageStage(one, fallback);
     const key = `${day}|${stage}`;
-    const held = groups.get(key) ?? { day, login, stage, workstream, order, agentHours: 0, tokensIn: 0, tokensOut: 0, cost: 0, unpricedTurns: 0, helperRuns: 0, agents: new Set<string>() };
+    const held = groups.get(key) ?? { day, login, stage, agentHours: 0, tokensIn: 0, tokensOut: 0, cost: 0, helperRuns: 0, agents: new Set<string>() };
     held.agentHours += one.ms / 3_600_000;
     held.tokensIn += one.input + one.cacheWrite;
     held.tokensOut += one.output;
     const money = priceOf(one.model, one);
-    if (money === null) held.unpricedTurns += 1; else held.cost += money;
+    if (money !== null) held.cost += money;
     if (one.agent) held.agents.add(one.agent);
     groups.set(key, held);
   }
@@ -244,7 +308,7 @@ export function usageLines(lines: readonly Line[], login: string, fallback: stri
 }
 
 export const usageFile = (records: string, login: string): string => join(records, USAGE_FOLDER, `${login}.jsonl`);
-const usageKey = (one: Pick<UsageLine, "day" | "login" | "stage" | "workstream" | "order">): string => `${one.day}|${one.login}|${one.stage}|${one.workstream}|${one.order ?? ""}`;
+const usageKey = (one: Pick<UsageLine, "day" | "login" | "stage">): string => `${one.day}|${one.login}|${one.stage}`;
 
 export function readUsage(file: string): UsageLine[] {
   if (!existsSync(file)) return [];
@@ -265,7 +329,7 @@ export function allUsage(records: string): UsageLine[] {
 
 /**
  * Appends a login's finished days to its part of the usage log (`before` is today, so a day still running is never written). The log is append-only and merged by
- * union, so a line is never rewritten: a day and stage of an order is written once, and where more of it is found later (a turn that arrived after the day was written)
+ * union, so a line is never rewritten: a person's day and stage is written once, and where more of it is found later (a turn that arrived after the day was written)
  * only the difference is appended as a further line, which every reader sums with the first. Returns what was appended.
  */
 export function appendUsage(records: string, login: string, lines: readonly UsageLine[], before: string): UsageLine[] {
@@ -274,7 +338,7 @@ export function appendUsage(records: string, login: string, lines: readonly Usag
   for (const one of readUsage(file)) {
     const held = sums.get(usageKey(one));
     sums.set(usageKey(one), held ? { ...held, agentHours: held.agentHours + one.agentHours, tokensIn: held.tokensIn + one.tokensIn, tokensOut: held.tokensOut + one.tokensOut, cost: held.cost + one.cost,
-      unpricedTurns: (held.unpricedTurns ?? 0) + (one.unpricedTurns ?? 0), helperRuns: held.helperRuns + one.helperRuns } : { ...one, unpricedTurns: one.unpricedTurns ?? 0 });
+      helperRuns: held.helperRuns + one.helperRuns } : { ...one });
   }
   const fresh: UsageLine[] = [];
   for (const one of lines) {
@@ -282,8 +346,8 @@ export function appendUsage(records: string, login: string, lines: readonly Usag
     const held = sums.get(usageKey(one));
     if (!held) { fresh.push(one); continue; }
     const more = { ...one, agentHours: round(one.agentHours - held.agentHours), tokensIn: one.tokensIn - held.tokensIn, tokensOut: one.tokensOut - held.tokensOut, cost: round(one.cost - held.cost, 4),
-      unpricedTurns: one.unpricedTurns - held.unpricedTurns, helperRuns: Math.max(0, one.helperRuns - held.helperRuns) };
-    if (more.agentHours > 0 || more.tokensIn > 0 || more.tokensOut > 0 || more.unpricedTurns > 0) fresh.push(more);
+      helperRuns: Math.max(0, one.helperRuns - held.helperRuns) };
+    if (more.agentHours > 0 || more.tokensIn > 0 || more.tokensOut > 0) fresh.push(more);
   }
   if (fresh.length === 0) return [];
   mkdirSync(dirname(file), { recursive: true });

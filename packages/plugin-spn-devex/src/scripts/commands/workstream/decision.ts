@@ -71,8 +71,9 @@ function addRun(args: string[]): number {
   const raisedBy = words.value("raised-by");
   if (raisedBy !== null && raisedBy !== "agent") throw new UsageFault("`--raised-by` is `agent` for a gap the agent found; a person's own is the signed-in login.");
   const held = all(records, "decision");
+  // The `Q<n>` is shown here and never written: the contract of Support 30.0.0 has no field for a decision's number (30.0.1 holds one), and a record carries no field a reader refuses.
   const number = kind === "QUESTION" ? nextQuestion(held, workstream) : null;
-  const one = decisionRecord(records, login, workstream, { kind, words: words.value("words"), partIds: listFrom(words.value("part")), decider: words.value("decider"), neededFor: words.value("needed-for"), raisedBy: raisedBy ?? login, number });
+  const one = decisionRecord(records, login, workstream, { kind, words: words.value("words"), partIds: listFrom(words.value("part")), decider: words.value("decider"), neededFor: words.value("needed-for"), raisedBy: raisedBy ?? login });
   save(records, "decision", one, login, "add", { workstream });
   console.log(`ok · ${number === null ? "" : `Q${number} · `}${one.id} · ${kind} PROPOSED`);
   return 0;

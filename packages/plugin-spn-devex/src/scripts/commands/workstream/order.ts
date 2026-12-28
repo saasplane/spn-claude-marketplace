@@ -4,9 +4,11 @@
 //   spn-devex workstream order claim|take|hold|stop <order-id> …
 //   spn-devex workstream order entry add <order-id> --kind PLANNED|WRITTEN|TRANSFORM|GENERATE --form-reason "…" …
 //   spn-devex workstream order step done|drop <order-id> <n> --proof "…"
-//   spn-devex workstream order usage <workstream> [--order <order-id>]
+//   spn-devex workstream order brief <order-id> --model <model> --limits "…"
+//   spn-devex workstream order report write <order-id> <report.md>
+//   spn-devex workstream order usage
 //
-// The only writer of an order's claim, steps, patch entries and review, and of the `usage.jsonl` of an order and of its workstream. Records are the files of
+// The only writer of an order's claim, steps, patch entries and review, and of the login's part of the usage log. Records are the files of
 // the `saasplane-workstreams` dataset in the devex repository; each write appends a line of `by` and `at` to the order's `events.jsonl`.
 
 import { execFileSync } from "node:child_process";
@@ -16,9 +18,10 @@ import { type Action, UsageFault, VALUE, readWords } from "../../../../../plugin
 import { readLines } from "../../lib/cost.ts";
 import { currentPerson } from "../../lib/person.ts";
 import { readFileSync } from "node:fs";
-import { workspaceOf } from "../../lib/workstream.ts";
+import { workspaceOf, writeWhole } from "../../lib/workstream.ts";
+import { frontMatter } from "../../lib/front-matter.ts";
 import {
-  type Entry, type Order, addEntry, appendUsage, claim, claimantFault, ensureUnion, logEvent, orderDir, ordersOf, readOrder, recordsOf, stepDone, stepDrop, take, usageLines, writeOrder,
+  type Entry, type Order, addEntry, briefFault, briefText, foldReport, appendUsage, claim, claimantFault, ensureUnion, logEvent, orderDir, readOrder, recordsOf, stepDone, stepDrop, take, usageLines, usageStage, writeOrder,
 } from "../../lib/order-records.ts";
 
 const readJsonSafe = (path: string): any => { try { return JSON.parse(readFileSync(path, "utf8")); } catch { return null; } };
@@ -146,33 +149,58 @@ const dayIn = (zone: string | null) => (at: string): string => {
   catch { return when.toISOString().slice(0, 10); }
 };
 
-/** Appends this machine's finished days to the order folders' and the workstream's `usage.jsonl`: turns tagged with an order id by their part go to that order, the rest of the workstream's to the workstream's own (stage Ideate). */
-function usageRun(args: string[]): number {
-  const words = readWords(args, { order: VALUE });
+/**
+ * Appends this machine's finished days to the signed-in login's part of the usage log (`workstreams-usage/<login>.jsonl`). A line holds the contract's fields of Support 30.0.0
+ * alone: a day, the stage, the hours, the tokens, the cost and the helper runs. The workstream and the order a day belongs to stay in the machine's telemetry (the turns' `part`),
+ * and a turn on a model with no price adds no cost and is counted by `report refresh`; Support 30.0.1 holds those fields and the lines will carry them then.
+ * The stage of a turn is its own; one that names none is BUILD where it ran under an order and IDEATE elsewhere.
+ */
+function usageRun(): number {
   const { root, records, login } = where();
-  const ws = words.paths[0];
-  if (!ws) throw new UsageFault("needs a workstream, as its dataset id.");
   const state = readJsonSafe(join(root, ".spndevex", "state.json"));
   const dayOf = dayIn(state?.developer?.timezone ?? null);
   const today = dayOf(new Date().toISOString());
-  const ids = ordersOf(records, ws);
-  const only = words.value("order");
-  if (only && !ids.includes(only)) throw new UsageFault(`finds no order \`${only}\` of ${ws}.`);
-  const own = readLines(root).filter((one) => one.workstream !== null && (one.workstream === ws || ws.endsWith(`-${one.workstream}`) || ws.startsWith(`${one.workstream}-`)));
-  const out: string[] = [];
+  const own = readLines(root).filter((one) => one.workstream !== null)
+    .map((one) => ({ ...one, stage: usageStage(one, one.part !== null && /-O\d+$/.test(one.part) ? "BUILD" : "IDEATE") }));
   ensureUnion(records);
-  // One part of the usage log for this login (`workstreams-usage/<login>.jsonl`): a line says whose it is by `workstream` and `order`. A finished day is written once; a turn that arrives
-  // after its day was written is appended as the difference, so a day can still grow. Today is never written.
-  const lines = [];
-  for (const id of ids) {
-    if (only && id !== only) continue;
-    lines.push(...usageLines(own.filter((one) => one.part === id), login, "BUILD", dayOf, ws, id));
-  }
-  if (!only) lines.push(...usageLines(own.filter((one) => !one.part || !ids.includes(one.part)), login, "IDEATE", dayOf, ws, null));
-  const fresh = appendUsage(records, login, lines, today);
-  for (const one of fresh) out.push(`${one.order ?? ws} ${one.day} ${one.stage}`);
-  for (const id of new Set(fresh.map((one) => one.order).filter((one): one is string => one !== null))) logEvent(records, id, login, new Date().toISOString(), "usage", { lines: fresh.filter((one) => one.order === id).length });
-  console.log(`ok · usage appended for ${login}: ${out.length ? `${out.length} line(s), ${out.slice(0, 4).join(", ")}${out.length > 4 ? ", …" : ""}` : "no finished day to add"}`);
+  // A finished day is written once; a turn that arrives after its day was written is appended as the difference, so a day can still grow. Today is never written.
+  const fresh = appendUsage(records, login, usageLines(own, login, "IDEATE", dayOf), today);
+  console.log(`ok · usage appended for ${login}: ${fresh.length ? `${fresh.length} line(s), ${fresh.slice(0, 4).map((one) => `${one.day} ${one.stage}`).join(", ")}${fresh.length > 4 ? ", …" : ""}` : "no finished day to add"}`);
+  return 0;
+}
+
+/** `order brief`: writes the brief of a helper's piece of the order, from its steps and patch entries, to `<id>/brief.md` and keeps it by reference in the order. */
+function briefRun(args: string[]): number {
+  const words = readWords(args, { model: VALUE, limits: VALUE });
+  const { records, login } = where();
+  const order = orderNamed(records, words.paths[0]);
+  claimedBy(order, login);
+  const opts = { model: words.value("model") ?? "", limits: words.value("limits") ?? "" };
+  const fault = briefFault(order, opts);
+  if (fault) throw new UsageFault(fault);
+  writeWhole(join(orderDir(records, order.id), "brief.md"), briefText(order, opts));
+  saved(records, { ...order, brief: `${order.id}/brief.md` }, login, "brief", { model: opts.model });
+  console.log(`ok · ${order.id} brief written to ${join(orderDir(records, order.id), "brief.md")}`);
+  return 0;
+}
+
+/** `order report write`: folds a helper's report file into the order, before any new work. */
+function reportRun(args: string[]): number {
+  const words = readWords(args);
+  if (words.paths[0] !== "write") throw new UsageFault("takes `write <order-id> <report.md>`.");
+  const { records, login } = where();
+  const order = orderNamed(records, words.paths[1]);
+  const file = words.paths[2];
+  if (!file || !existsSync(file)) throw new UsageFault("needs the report file the helper wrote.");
+  claimedBy(order, login);
+  const text = readFileSync(file, "utf8");
+  const meta = frontMatter(text);
+  if (meta === null) throw new UsageFault("the report opens with no front matter between two `---` lines.");
+  const folded = must(foldReport(order, meta));
+  writeWhole(join(orderDir(records, order.id), "report.md"), text);
+  saved(records, { ...folded.order, report: `${order.id}/report.md` }, login, "report", { outcome: meta.outcome as string, unnamed: folded.unnamed.length });
+  console.log(`ok · ${order.id} report folded (${String(meta.outcome)})`);
+  if (folded.unnamed.length) console.log(`unnamed, to answer before new work:\n${folded.unnamed.map((one) => `  - ${one}`).join("\n")}`);
   return 0;
 }
 
@@ -183,5 +211,7 @@ export const actions: Record<string, Action> = {
   stop: { describe: "stop an order cut short", usage: "<order-id> --reason <why>", run: stop("STOPPED") },
   entry: { describe: "add a patch entry (PLANNED, WRITTEN, TRANSFORM or GENERATE) with the line on why it took that form", usage: "add <order-id> --kind <kind> --form-reason <why> [--repo --path --operation --reason --part --branch --base --head --script --input --scope --dry-run-report --command]", run: entryRun },
   step: { describe: "mark a step done with its proof (REVIEW records the review, LAND the merge commit), or drop it with its reason", usage: "done|drop <order-id> <n> --proof <text> | --reason <text> [--lens --result --branch --base --head --merge --commit <repo>=<sha>]", run: stepRun },
-  usage: { describe: "append this machine's finished days to the orders' and the workstream's usage.jsonl", usage: "<workstream> [--order <order-id>]", run: usageRun },
+  brief: { describe: "write a helper's brief from the order's steps and patch entries, with its model and limits", usage: "<order-id> --model <model> --limits <text>", run: briefRun },
+  report: { describe: "fold a helper's report into the order (the order must have sent a brief)", usage: "write <order-id> <report.md>", run: reportRun },
+  usage: { describe: "append this machine's finished days to the signed-in login's part of the usage log", usage: "", run: () => usageRun() },
 };

@@ -267,7 +267,11 @@ spn-devex workstream order entry add <order-id> --kind <kind> --form-reason <why
 
 spn-devex workstream order step done|drop <order-id> <n> --proof <text> | --reason <text> [--lens --result --branch --base --head --merge --commit <repo>=<sha>] — mark a step done with its proof (REVIEW records the review, LAND the merge commit), or drop it with its reason
 
-spn-devex workstream order usage <workstream> [--order <order-id>] — append this machine's finished days to the orders' and the workstream's usage.jsonl
+spn-devex workstream order brief <order-id> --model <model> --limits <text> — write a helper's brief from the order's steps and patch entries, with its model and limits
+
+spn-devex workstream order report write <order-id> <report.md> — fold a helper's report into the order (the order must have sent a brief)
+
+spn-devex workstream order usage — append this machine's finished days to the signed-in login's part of the usage log
 
 spn-devex workstream page add <workstream> --title <text> [--domain PRODUCT|APPS|INFRA|SURFACE|ANALYTICS] [--summary <text>] — add a page of one domain (or a custom page) to a workstream
 

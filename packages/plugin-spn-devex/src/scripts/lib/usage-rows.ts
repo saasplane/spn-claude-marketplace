@@ -1,8 +1,8 @@
 // RESTATES: spn-foundation docs/02-constructs/01-devex/01-lifecycle/06-measure.md § Goals, sources and the time ledger (RULE.DEVEX.FUNCTION.122 and RULE.DEVEX.FUNCTION.123)
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-// The readings of `DVX.WORK` and the rows of `DVX.DELIVERY` that the shared workstreams dataset answers: the `usage.jsonl` of every order and workstream, summed by day,
-// person, workstream and stage into Support's `SPDSTInsightsWorkReading` (one record for a person's day), and the lead time and failed releases of the shipped releases. Raw telemetry stays on the machine; only these summaries are shared.
+// The readings of `DVX.WORK` and the rows of `DVX.DELIVERY` that the shared workstreams dataset answers: the other people's usage lines, summed by day
+// and stage into Support's `SPDSTInsightsWorkReading` (one record for a person's day), and the lead time and failed releases of the shipped releases. Raw telemetry stays on the machine; only these summaries are shared.
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -29,38 +29,32 @@ export const readingId = (one: Pick<WorkReading, "on" | "person" | "workstream" 
 const round = (value: number, places = 2): number => Math.round(value * 10 ** places) / 10 ** places;
 
 /**
- * The work readings of the dataset's usage lines, one per person, day, workstream and stage: a line of an order and a line of its workstream on one day and stage are
- * one reading (their minutes, tokens and priced cost add; the cost is null only where no turn of the reading was priced, so a gap is never a zero, and a part-priced day's shortfall is counted by `unpricedTurns`). A stage outside the contract's set
- * is null. Only a finished day (before `today`) is a reading.
+ * The work readings of the dataset's usage log for the logins other than `except` (the signed-in person, whose days the machine's ledger reads with their workstream), one per
+ * person, day and stage. A usage line of Support 30.0.0 names no workstream, so these readings name none either (`workstream` null) until 30.0.1 holds the field. A stage outside
+ * the contract's set is null. Only a finished day (before `today`) is a reading.
  */
-export function datasetWorkReadings(records: string, today: string): WorkReading[] {
-  const sums = new Map<string, WorkReading & { priced: boolean }>();
+export function datasetWorkReadings(records: string, today: string, except: string | null): WorkReading[] {
+  const sums = new Map<string, WorkReading>();
   for (const one of allUsage(records)) {
-    if (one.day >= today) continue;
-    const stage = READING_STAGES.includes(one.stage) ? one.stage : null;
-    const entry = { on: one.day, person: one.login, workstream: Number(numberOf(one.workstream)), arc: null, stage };
+    if (one.day >= today || one.login === except) continue;
+    const entry = { on: one.day, person: one.login, workstream: null, arc: null, stage: READING_STAGES.includes(one.stage) ? one.stage : null };
     const key = readingId(entry);
     const held = sums.get(key);
-    const priced = (one.unpricedTurns ?? 0) === 0;
     if (held) {
       held.agentMinutes = round(held.agentMinutes + one.agentHours * 60);
       held.tokens += one.tokensIn + one.tokensOut;
       held.cost = round((held.cost ?? 0) + one.cost, 4);
-      held.priced &&= priced;
-    } else sums.set(key, { id: key, isActive: true, month: one.day.slice(0, 7), ...entry, agentMinutes: round(one.agentHours * 60), tokens: one.tokensIn + one.tokensOut, cost: one.cost, priced });
+    } else sums.set(key, { id: key, isActive: true, month: one.day.slice(0, 7), ...entry, agentMinutes: round(one.agentHours * 60), tokens: one.tokensIn + one.tokensOut, cost: one.cost });
   }
-  return [...sums.values()].map(({ priced, ...reading }) => ({ ...reading, cost: !priced && reading.cost === 0 ? null : reading.cost })).sort((a, b) => a.id.localeCompare(b.id));
+  return [...sums.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
 
-/** How many turns of the dataset's usage lines have no price, so a refresh says its cost is short by them (never silently). */
-export const unpricedTurns = (records: string): number => allUsage(records).reduce((sum, one) => sum + (one.unpricedTurns ?? 0), 0);
-
-/** This machine's ledger rows (a day, a workstream and a stage each) as readings of `person`; the workstreams the dataset holds are left to its own usage lines. */
-export function machineWorkReadings(rows: readonly LedgerRow[], person: string, skip: ReadonlySet<string>): WorkReading[] {
+/** This machine's ledger rows (a day, a workstream and a stage each) as readings of `person`. */
+export function machineWorkReadings(rows: readonly LedgerRow[], person: string): WorkReading[] {
   const sums = new Map<string, WorkReading>();
   for (const row of rows) {
     const { DAY, WORKSTREAM, STAGE } = row.dimensions;
-    if (skip.has(WORKSTREAM) || ![AGENT_MINUTES, TOKENS, COST].includes(row.metricCode as never)) continue;
+    if (![AGENT_MINUTES, TOKENS, COST].includes(row.metricCode as never)) continue;
     const entry = { on: DAY, person, workstream: /^\d+$/.test(WORKSTREAM) ? Number(WORKSTREAM) : null, arc: null, stage: READING_STAGES.includes(STAGE) ? STAGE : null };
     const key = readingId(entry);
     const held = sums.get(key) ?? { id: key, isActive: true as const, month: DAY.slice(0, 7), ...entry, agentMinutes: 0, tokens: 0, cost: null };
@@ -70,11 +64,6 @@ export function machineWorkReadings(rows: readonly LedgerRow[], person: string, 
     sums.set(key, held);
   }
   return [...sums.values()].sort((a, b) => a.id.localeCompare(b.id));
-}
-
-/** The workstream numbers the dataset holds usage lines for, so a machine's ledger rows for them are not counted twice; a workstream with none yet keeps its machine rows. */
-export function datasetWorkstreams(records: string): Set<string> {
-  return new Set(allUsage(records).map((one) => numberOf(one.workstream)));
 }
 
 const all = (records: string, type: string): any[] => {

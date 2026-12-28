@@ -37,8 +37,6 @@ export const LEDGER_NONE = "NONE";
  */
 export const LEDGER_METRICS = ["DVX.WORK.COMMAND_MINUTES", "DVX.WORK.AGENT_MINUTES", "DVX.WORK.TOKENS", "DVX.WORK.COST"] as const;
 const [COMMAND_MINUTES, AGENT_MINUTES, TOKENS, COST] = LEDGER_METRICS;
-/** The metrics a day's finished rows are appended for as a group; the cost is appended on its own days, since it was added after the others. */
-export const LEDGER_METRICS_BEFORE_COST = [COMMAND_MINUTES, AGENT_MINUTES, TOKENS] as const;
 export const LEDGER_COST = COST;
 
 /** The KPIs the ledger and git answer, each a reading of a day and a value in the work source. A KPI with no source here stays "Not measured yet". */
@@ -199,19 +197,6 @@ export function checkRows(rows: AnyRow[]): string[] {
     if (row.dimensions.STAGE !== undefined && !stages.has(row.dimensions.STAGE)) errors.push(`row ${at} (${row.metricCode}) names the stage ${row.dimensions.STAGE}`);
   });
   return errors;
-}
-
-/** The last day a source file already holds for the metrics named (the ledger's by default), so a write appends only the days after it; null for a file with none. */
-export function lastDayIn(file: string, metrics: readonly string[] = LEDGER_METRICS_BEFORE_COST): string | null {
-  if (!existsSync(file)) return null;
-  let last: string | null = null;
-  for (const raw of readFileSync(file, "utf8").split("\n")) {
-    if (!raw.trim()) continue;
-    try {
-      for (const row of (JSON.parse(raw) as { rows?: LedgerRow[] }).rows ?? []) if (metrics.includes(row.metricCode) && (last === null || row.dimensions.DAY > last)) last = row.dimensions.DAY;
-    } catch { /* a torn line is skipped */ }
-  }
-  return last;
 }
 
 /** The names a folder holds, or none; kept here so a caller needs no `fs` of its own. */

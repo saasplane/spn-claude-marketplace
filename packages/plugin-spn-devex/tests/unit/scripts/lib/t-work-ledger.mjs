@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { LIB, PLUGIN } from "../../../helpers/harness.mjs";
 
-const { atLeast, checkRows, describeNotes, ledgerReachable, ledgerRoot, ledgerRows, lastDayIn, provingRows, readLines, releaseRows, readReleaseTags, supportVersion } = await import(join(LIB, "work-ledger.ts"));
+const { atLeast, checkRows, describeNotes, ledgerReachable, ledgerRoot, ledgerRows, provingRows, readLines, releaseRows, readReleaseTags, supportVersion } = await import(join(LIB, "work-ledger.ts"));
 
 const git = (dir, ...args) => execFileSync("git", ["-C", dir, ...args], { stdio: "ignore" });
 let total = 0, failed = 0;
@@ -76,9 +76,6 @@ try {
   ok("Support 25.1.1 is named as too early", /25\.1\.1/.test(ledgerReachable(root) ?? ""));
   writeFileSync(join(root, "spn-support-ts", "package.json"), JSON.stringify({ version: "25.3.0" }));
   ok("Support 25.3.0 reads it", ledgerReachable(root) === null);
-  const file = join(root, "DVX.WORK.jsonl");
-  writeFileSync(file, `${JSON.stringify({ rows })}\n`);
-  ok("the last day a file holds is the latest row's day", lastDayIn(file) === "2026-12-21");
 
   console.log("\n=== the ledger and Support are found at the workspace root, above the workspace repository");
   {
@@ -120,13 +117,6 @@ try {
     ok("only the days after the last one written are added", later.every((r) => r.dimensions.DAY === "2026-12-19") && later.length === 2, JSON.stringify(later));
     ok("a KPI reading passes the source's check, a day and a value", checkRows(kpi).length === 0, checkRows(kpi).join(" · "));
     ok("a KPI reading is a day and a value only", kpi.every((r) => Object.keys(r.dimensions).join() === "DAY" && r.labels === null));
-    const root2 = realpathSync(mkdtempSync(join(tmpdir(), "work-kpi-")));
-    try {
-      const file = join(root2, "DVX.WORK.jsonl");
-      writeFileSync(file, `${JSON.stringify({ rows: [...rows, ...kpi] })}\n`);
-      ok("the last day of a KPI is read apart from the ledger's", lastDayIn(file) === "2026-12-21" && lastDayIn(file, ["KPI.RELEASES"]) === "2026-12-19" && lastDayIn(file, ["KPI.PROVING_SHARE"]) === null);
-    } finally { rmSync(root2, { recursive: true, force: true }); }
-
     const ledger = ledgerRows([
       { mtype: "COMMAND", at: "2026-12-10T10:00:00Z", ms: 60000, workstream: 42, stage: "BUILD" },
       { mtype: "COMMAND", at: "2026-12-19T10:00:00Z", ms: 60000, workstream: 42, stage: "BUILD" },

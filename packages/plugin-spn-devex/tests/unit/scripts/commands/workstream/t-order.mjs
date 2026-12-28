@@ -3,8 +3,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { workspace } from "../../../../helpers/fixture.mjs";
 import { cli } from "../../../../helpers/workstream-fixture.mjs";
-import { datasetWorkReadings, machineWorkReadings, datasetDeliveryRows, datasetWorkstreams } from "../../../../../src/scripts/lib/usage-rows.ts";
-import { claim, take, entryFaults, stepDone, usageLines, appendUsage, readUsage, allUsage, claimantFault, trailersFault, usageFile } from "../../../../../src/scripts/lib/order-records.ts";
+import { datasetWorkReadings, machineWorkReadings, datasetDeliveryRows } from "../../../../../src/scripts/lib/usage-rows.ts";
+import { claim, take, entryFaults, stepDone, usageLines, appendUsage, readUsage, allUsage, claimantFault, trailersFault, usageFile, briefText, briefFault, foldReport } from "../../../../../src/scripts/lib/order-records.ts";
 
 let failed = 0;
 const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
@@ -50,10 +50,11 @@ ok("[MKT.SCRIPTS.757] green: LAND after REVIEW records the merge and lands the o
 console.log("\n=== usage lines are appended once, for finished days, in the login's part of the usage log");
 const line = (at, stage, agent, model = null) => ({ at, stage, agent, ms: 1_800_000, input: 10, cacheWrite: 5, output: 7, model });
 const dayOf = (at) => at.slice(0, 10);
-const rolled = usageLines([line("2026-12-27T01:00:00Z", "build", null), line("2026-12-27T02:00:00Z", "build", "h1"), line("2026-12-28T02:00:00Z", null, null)], "ana", "IDEATE", dayOf, "51-x", "51-x-O1");
-ok("[MKT.SCRIPTS.758] green: lines roll up by day and stage with hours, tokens, helper runs and the order", rolled.length === 2 && rolled[0].agentHours === 1 && rolled[0].tokensIn === 30 && rolled[0].tokensOut === 14 && rolled[0].helperRuns === 1
-  && rolled[0].order === "51-x-O1" && rolled[0].workstream === "51-x" && rolled[1].stage === "IDEATE", JSON.stringify(rolled));
-ok("[MKT.SCRIPTS.758] green: an unpriced model's turns are counted and the cost is a number, never null", rolled[0].unpricedTurns === 2 && rolled[0].cost === 0, JSON.stringify(rolled[0]));
+const rolled = usageLines([line("2026-12-27T01:00:00Z", "build", null), line("2026-12-27T02:00:00Z", "build", "h1"), line("2026-12-28T02:00:00Z", null, null)], "ana", "IDEATE", dayOf);
+ok("[MKT.SCRIPTS.758] green: lines roll up by day and stage with hours, tokens and helper runs", rolled.length === 2 && rolled[0].agentHours === 1 && rolled[0].tokensIn === 30 && rolled[0].tokensOut === 14 && rolled[0].helperRuns === 1
+  && rolled[1].stage === "IDEATE", JSON.stringify(rolled));
+ok("[MKT.SCRIPTS.758] green: a line holds the contract's fields of Support 30.0.0 and no other, and an unpriced model's cost is a number, never null",
+  rolled.every((one) => Object.keys(one).sort().join() === "agentHours,cost,day,helperRuns,login,stage,tokensIn,tokensOut") && rolled[0].cost === 0, JSON.stringify(rolled[0]));
 const datasetRoot = workspace("order-usage");
 const records0 = join(datasetRoot, "data", "records");
 mkdirSync(records0, { recursive: true });
@@ -63,7 +64,7 @@ const again = appendUsage(records0, "ana", rolled, "2026-12-28");
 ok("[MKT.SCRIPTS.758] green: today is not appended and a second append adds nothing", first.length === 1 && again.length === 0 && readUsage(usageFile(records0, "ana")).length === 1);
 ok("[MKT.SCRIPTS.758] green: the log is registered where the provider and the check read it", JSON.parse(readFileSync(join(datasetRoot, "data", "definitions.json"), "utf8")).some((d) => d.code === "WORKSTREAMS_USAGE" && d.layout === "LOG" && d.partitionBy === "login")
   && readFileSync(join(records0, "workstreams-usage", "files.jsonl"), "utf8").includes("ana.jsonl"));
-const grown = usageLines([line("2026-12-27T01:00:00Z", "build", null), line("2026-12-27T02:00:00Z", "build", "h1"), line("2026-12-27T23:00:00Z", "build", null)], "ana", "IDEATE", dayOf, "51-x", "51-x-O1");
+const grown = usageLines([line("2026-12-27T01:00:00Z", "build", null), line("2026-12-27T02:00:00Z", "build", "h1"), line("2026-12-27T23:00:00Z", "build", null)], "ana", "IDEATE", dayOf);
 const more = appendUsage(records0, "ana", grown, "2026-12-28");
 ok("[MKT.SCRIPTS.758] green: a turn that arrives after its day was written is appended as the difference", more.length === 1 && more[0].agentHours === 0.5 && allUsage(records0).reduce((sum, one) => sum + one.agentHours, 0) === 1.5, JSON.stringify(more));
 
@@ -86,32 +87,51 @@ console.log("\n=== the command writes the dataset");
   const early = run("step", "done", "51-x-O1", "3", "--proof", "p", "--merge", "abcdef1");
   ok("[MKT.SCRIPTS.757] red: step done on LAND with REVIEW undone is refused", early.code !== 0 && /REVIEW/.test(early.out), early.out);
   ok("[MKT.SCRIPTS.757] green: step done on WRITE is recorded", run("step", "done", "51-x-O1", "1", "--proof", "p").code === 0 && read().steps[0].status === "DONE");
+
+  const report = join(root, "report.md");
+  writeFileSync(report, "---\npart: \"51-x-O1\"\noutcome: \"landed\"\nproof: \"unit green\"\ncommits: [\"abcdef1\"]\nfollowUps: []\nunnamed: [\"the Offers construct\"]\n---\n# Report\n");
+  const noBrief = run("report", "write", "51-x-O1", report);
+  ok("[MKT.SCRIPTS.764] red: a report folds only into an order that sent a brief", noBrief.code !== 0 && /no brief/.test(noBrief.out) && !read().report, noBrief.out);
+  const bare = run("brief", "51-x-O1", "--model", "sonnet");
+  ok("[MKT.SCRIPTS.764] red: a brief with no limits is refused and writes nothing", bare.code !== 0 && /--limits/.test(bare.out) && !read().brief, bare.out);
+  const badModel = run("brief", "51-x-O1", "--model", "gpt", "--limits", "this repo only");
+  ok("[MKT.SCRIPTS.764] red: a brief names a model of the set", badModel.code !== 0 && /--model/.test(badModel.out), badModel.out);
+  const briefed = run("brief", "51-x-O1", "--model", "sonnet", "--limits", "this repo only; stop at 150k context");
+  const text = readFileSync(join(records, "workstreams-order", "51-x-O1", "brief.md"), "utf8");
+  ok("[MKT.SCRIPTS.764] green: the brief names the steps, the patch entries with their form and the limits", briefed.code === 0 && read().brief === "51-x-O1/brief.md" && /WRITE/.test(text) && /GENERATE · `build` · form: generated/.test(text) && /stop at 150k/.test(text), briefed.out + text);
+  const folded = run("report", "write", "51-x-O1", report);
+  ok("[MKT.SCRIPTS.764] green: the report folds into the order, its commits join the ledger and its unnamed list is shown", folded.code === 0 && read().report === "51-x-O1/report.md" && read().ledger.some((l) => l.commit === "abcdef1") && /the Offers construct/.test(folded.out), folded.out);
+  writeFileSync(report, "---\npart: \"51-x-O1\"\n---\n");
+  ok("[MKT.SCRIPTS.764] red: a report with no outcome or proof is refused", run("report", "write", "51-x-O1", report).code !== 0);
 }
+ok("[MKT.SCRIPTS.764] green: a landed order takes no brief", /landed/.test(briefFault(landed, { model: "sonnet", limits: "x" }) ?? ""));
+ok("[MKT.SCRIPTS.764] green: a pure report fold needs the brief, an outcome and a proof", "fault" in foldReport(base, { outcome: "landed", proof: "p" }) && "fault" in foldReport({ ...base, brief: "b" }, { outcome: "landed" }) && !("fault" in foldReport({ ...base, brief: "b" }, { outcome: "landed", proof: "p" })));
+ok("[MKT.SCRIPTS.764] green: the brief text carries the order's title and repository", /51-x-O1/.test(briefText(base, { model: "haiku", limits: "l" })) && /`r`/.test(briefText(base, { model: "haiku", limits: "l" })));
 
 console.log("\n=== the readings come from the shared records");
 {
   const root = workspace("order-readings");
   const records = join(root, "records");
   const put = (path, body) => { mkdirSync(join(records, path, ".."), { recursive: true }); writeFileSync(join(records, path), typeof body === "string" ? body : JSON.stringify(body)); };
-  const usage = (login, ws, order, extra) => JSON.stringify({ day: "2026-12-20", login, stage: "BUILD", workstream: ws, order, agentHours: 1, tokensIn: 10, tokensOut: 5, cost: 0.5, unpricedTurns: 0, helperRuns: 0, ...extra });
-  put("workstreams-usage/ana.jsonl", `${usage("ana", "51-x", "51-x-O1", {})}\n`);
-  put("workstreams-usage/bo.jsonl", `${usage("bo", "51-x", null, { stage: "IDEATE", agentHours: 0.5, tokensIn: 1, tokensOut: 1, cost: 0, unpricedTurns: 2 })}\n`);
-  const readings = datasetWorkReadings(records, "2026-12-28");
-  const one = (person) => readings.find((r) => r.person === person);
-  ok("[MKT.SCRIPTS.759] green: each person's day is one reading, with the order's and the workstream's usage under their own person",
-    readings.length === 2 && one("ana").agentMinutes === 60 && one("ana").stage === "BUILD" && one("ana").id === "2026-12-20-ana-51-build" && one("ana").month === "2026-12"
-    && one("bo").agentMinutes === 30 && one("bo").cost === null && datasetWorkstreams(records).has("51") && datasetWorkstreams(records).size === 1, JSON.stringify(readings));
-  ok("[MKT.SCRIPTS.759] green: a day not yet finished is no reading", datasetWorkReadings(records, "2026-12-20").length === 0);
-  put("workstreams-usage/ana.jsonl", `${usage("ana", "51-x", "51-x-O1", {})}\n${usage("ana", "51-x", "51-x-O2", { cost: 0.25 })}\n`);
-  const summed = datasetWorkReadings(records, "2026-12-28").find((r) => r.person === "ana");
-  ok("[MKT.SCRIPTS.759] green: two orders of one workstream on one day and stage add into one reading", summed.agentMinutes === 120 && summed.tokens === 30 && summed.cost === 0.75, JSON.stringify(summed));
+  const usage = (login, extra) => JSON.stringify({ day: "2026-12-20", login, stage: "BUILD", agentHours: 1, tokensIn: 10, tokensOut: 5, cost: 0.5, helperRuns: 0, ...extra });
+  put("workstreams-usage/ana.jsonl", `${usage("ana", {})}\n`);
+  put("workstreams-usage/bo.jsonl", `${usage("bo", { stage: "IDEATE", agentHours: 0.5, tokensIn: 1, tokensOut: 1, cost: 0 })}\n${usage("bo", { agentHours: 0.5, cost: 0.25 })}\n`);
+  const readings = datasetWorkReadings(records, "2026-12-28", "ana");
+  const one = (person, stage) => readings.find((r) => r.person === person && r.stage === stage);
+  ok("[MKT.SCRIPTS.759] green: the other logins' days are readings of their own, naming no workstream, and the signed-in person's are left to the machine's ledger",
+    readings.length === 2 && !readings.some((r) => r.person === "ana") && one("bo", "IDEATE").agentMinutes === 30 && one("bo", "BUILD").agentMinutes === 30 && one("bo", "BUILD").workstream === null
+    && one("bo", "BUILD").id === "2026-12-20-bo-build" && one("bo", "BUILD").month === "2026-12", JSON.stringify(readings));
+  ok("[MKT.SCRIPTS.759] green: a day not yet finished is no reading", datasetWorkReadings(records, "2026-12-20", null).length === 0);
+  put("workstreams-usage/bo.jsonl", `${usage("bo", {})}\n${usage("bo", { cost: 0.25 })}\n`);
+  const summed = datasetWorkReadings(records, "2026-12-28", "ana").find((r) => r.person === "bo");
+  ok("[MKT.SCRIPTS.759] green: two lines of one day and stage add into one reading", summed.agentMinutes === 120 && summed.tokens === 30 && summed.cost === 0.75, JSON.stringify(summed));
   const machine = machineWorkReadings([
     { metricCode: "DVX.WORK.AGENT_MINUTES", value: 45, dimensions: { DAY: "2026-12-21", WORKSTREAM: "7", STAGE: "DESIGN" }, labels: null },
     { metricCode: "DVX.WORK.TOKENS", value: 900, dimensions: { DAY: "2026-12-21", WORKSTREAM: "7", STAGE: "DESIGN" }, labels: null },
     { metricCode: "DVX.WORK.AGENT_MINUTES", value: 9, dimensions: { DAY: "2026-12-21", WORKSTREAM: "51", STAGE: "BUILD" }, labels: null },
-  ], "cy", new Set(["51"]));
-  ok("[MKT.SCRIPTS.759] green: this machine's ledger days are the signed-in person's readings, except the workstreams the dataset holds usage for",
-    machine.length === 1 && machine[0].person === "cy" && machine[0].agentMinutes === 45 && machine[0].tokens === 900 && machine[0].cost === null && machine[0].id === "2026-12-21-cy-7-design", JSON.stringify(machine));
+  ], "cy");
+  ok("[MKT.SCRIPTS.759] green: this machine's ledger days are the signed-in person's readings, each with its workstream",
+    machine.length === 2 && machine[0].person === "cy" && machine[0].agentMinutes === 9 && machine[1].agentMinutes === 45 && machine[1].tokens === 900 && machine[1].cost === null && machine[1].id === "2026-12-21-cy-7-design", JSON.stringify(machine));
   put("workstreams-decision/D1.json", { id: "D1", status: "DECIDED", at: "2026-12-10T00:00:00Z" });
   put("workstreams-change/C1.json", { id: "C1", decisionIds: ["D1"], foundIn: null });
   put("workstreams-change/C2.json", { id: "C2", decisionIds: [], foundIn: "R1" });
