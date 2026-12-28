@@ -17,6 +17,8 @@ const BUNDLES = [
   join(DIST, "events", "rebased.mjs"),
   join(DIST, "events", "written.mjs"),
   join(DIST, "events", "stop.mjs"),
+  join(DIST, "events", "prompt.mjs"),
+  join(DIST, "events", "subagentstop.mjs"),
 ];
 
 let total = 0, failed = 0;
