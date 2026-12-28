@@ -43,7 +43,7 @@
     },
     {
       "id": "next",
-      "do": "Suggest the next one or two workstreams and let the partner plan the rest",
+      "do": "Suggest the first-build workstream, and after it let the partner plan the rest",
       "command": null,
       "rule": "RULE.DEVEX.AGENT.193"
     }
@@ -61,7 +61,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/organization.md",
         "section": null,
-        "seen": "5db10a5f"
+        "seen": "4f26e591"
       }
     ]
   }

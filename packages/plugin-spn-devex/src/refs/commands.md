@@ -187,6 +187,8 @@ spn-devex runbook list [--json] — every runbook the installed plugins carry: i
 
 spn-devex runbook show <id|trigger> — one runbook's steps, each with its command or rule, and its done-when
 
+spn-devex runbook step <id> <step|n> done|waive|na [--evidence "…"] [--words "…"] — mark a step of a blocking runbook's checklist done, waived or not applicable
+
 spn-devex workstream arc edit <workstream>/<arc> [--proposes <arc>,…] [--title …] [--goal …] [--status …] [--wait …] [--reason …] [--start] [--review-fixes] [--subject …] [--under …] [--preview …] [--decides …] [--repos …] [--cycle …] [--follows …] [--model …] [--note …] | <workstream>/<arc> --kpis <CODE>,… [--add [--how <CODE>="A … so …"]] [--words "<the developer's words>"] — open an arc, or change any field of its header and its status; --note writes a log line
 
 spn-devex workstream arc delete <workstream>/<arc> --note "…" — delete an arc never decided, on the developer's words

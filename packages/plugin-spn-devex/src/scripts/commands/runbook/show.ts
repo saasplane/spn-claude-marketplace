@@ -7,7 +7,8 @@
 // that only one runbook has. It writes nothing; the page itself, with its why, sits at the path printed last.
 
 import { UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
-import { findRunbook, loadRunbooks } from "../../lib/runbooks.ts";
+import { eventWorkspace } from "../../lib/payload.ts";
+import { findRunbook, loadRunbooks, readChecklist } from "../../lib/runbooks.ts";
 
 export const describe = "one runbook's steps, each with its command or rule, and its done-when";
 export const usage = "<id|trigger>";
@@ -23,8 +24,14 @@ export function run(args: string[]): number {
   }
   console.log(`${one.id} — ${one.title}  (${one.stage}, ${one.owner}${one.blocking ? ", blocking" : ""}${one.trust ? ", trust" : ""})`);
   console.log(`when: ${one.triggers.join(" · ")}`);
+  const session = (process.env.CLAUDE_CODE_SESSION_ID ?? "").trim() || undefined;
+  const root = eventWorkspace(process.cwd());
+  const list = root ? readChecklist(root, session)[one.id] : undefined;
   one.steps.forEach((step, index) => {
-    console.log(`${index + 1}. ${step.do}`);
+    const mark = list?.steps[step.id];
+    console.log(`${index + 1}. ${mark ? `[${mark.status}] ` : ""}${step.do}`);
+    if (mark?.evidence) console.log(`     evidence: ${mark.evidence}`);
+    if (mark?.words) console.log(`     waived: ${mark.words}`);
     if (step.command) console.log(`     run: ${step.command}`);
     if (step.rule) console.log(`     rule: ${step.rule}`);
   });
