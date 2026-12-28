@@ -5,7 +5,7 @@
 // workstream, `feat/<nnn>-<subject>`; there is no `ws/*` branch. Git runs inside the devex repository and never throws: a refused push is a line, and the commit stays.
 
 import { execFileSync } from "node:child_process";
-import { readFileSync, realpathSync } from "node:fs";
+import { mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 
 /** `feat` carries a workstream's records; `fix` carries a fix change's. */
@@ -52,7 +52,52 @@ function changed(root: string, records: string): string[] {
 }
 
 /** One branch committed: how many files, and whether the push went (`note` says why not). */
-export type Shared = { branch: string; files: number; pushed: boolean; note: string | null };
+export type Shared = { branch: string; files: number; pushed: boolean; note: string | null; renumbered?: { from: string; to: string } };
+
+/** The numbers of the workstream records a ref holds, for the renumbering below. */
+function numbersOn(root: string, ref: string, recordsRel: string): { number: number; file: string }[] {
+  return (attempt(root, ["ls-tree", "--name-only", ref, `${recordsRel}/workstreams-workstream/`]) ?? "").split("\n")
+    .flatMap((line) => { const made = /\/(\d+)-[^/]+\.json$/.exec(line); return made ? [{ number: Number(made[1]), file: line }] : []; });
+}
+
+/**
+ * A push of a NEW workstream record refused because its number was taken (F4.1 (5), P67): after a fetch, origin holds a record with this number. Returns the number
+ * the record can move to (one past the highest on every local and origin branch), or null where the commit did not add the record or nobody holds its number.
+ */
+function takenNumber(root: string, recordsRel: string, ws: string): number | null {
+  const added = attempt(root, ["diff-tree", "--no-commit-id", "--name-status", "-r", "HEAD"]) ?? "";
+  if (!added.split("\n").some((line) => line === `A\t${recordsRel}/workstreams-workstream/${ws}.json`)) return null;
+  attempt(root, ["fetch", "--quiet", "origin"]);
+  const mine = Number(/^(\d+)-/.exec(ws)?.[1]);
+  const refs = (attempt(root, ["for-each-ref", "--format=%(refname)", "refs/heads", "refs/remotes/origin"]) ?? "").split("\n").filter(Boolean);
+  const held = refs.filter((ref) => ref.startsWith("refs/remotes/origin/")).flatMap((ref) => numbersOn(root, ref, recordsRel));
+  if (!held.some((one) => one.number === mine)) return null;
+  return Math.max(...refs.flatMap((ref) => numbersOn(root, ref, recordsRel).map((one) => one.number)), mine) + 1;
+}
+
+/** Moves a workstream's committed records to a new number: files and folders renamed, the id and number inside rewritten, the commit amended, the branch renamed. */
+function renumber(root: string, files: string[], from: string, branchFrom: string, number: number, login: string, owner: string | null): { to: string; branch: string } {
+  const to = `${number}-${from.replace(/^\d+-/, "")}`;
+  const escaped = from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const inText = new RegExp(`(?<![A-Za-z0-9])${escaped}(?![A-Za-z0-9])`, "g");
+  const inPath = new RegExp(`(^|/)${escaped}(?=[/.-])`, "g");
+  const moved: string[] = [];
+  for (const file of files) {
+    const target = file.replace(inPath, `$1${to}`);
+    const text = readFileSync(join(root, file), "utf8").replace(inText, to);
+    const body = file.includes("/workstreams-workstream/") && !file.slice(file.indexOf("/workstreams-workstream/") + 24).includes("/")
+      ? text.replace(/("number":\s*)\d+/, `$1${number}`) : text;
+    mkdirSync(dirname(join(root, target)), { recursive: true });
+    writeFileSync(join(root, target), body);
+    if (target !== file) rmSync(join(root, file), { force: true });
+    moved.push(file, target);
+  }
+  git(root, ["add", "-A", "--", ...new Set(moved)]);
+  git(root, ["commit", "--amend", "--no-edit", "-m", `records(${to}): renumbered from ${from} — ${login}`]);
+  const branch = branchFor(to, login, owner, "feat") as string;
+  if (branch !== branchFrom) git(root, ["branch", "-m", branchFrom, branch]);
+  return { to, branch };
+}
 
 /**
  * Commits what a command changed in the dataset, one commit per workstream on its branch, and pushes each. A file that belongs to no workstream stays out. No git checkout,
@@ -70,8 +115,10 @@ export function shareRecords(records: string, login: string, what: string, kind:
   for (const [ws, files] of byWorkstream) {
     let owner: string | null = null;
     try { owner = JSON.parse(readFileSync(join(records, "workstreams-workstream", `${ws}.json`), "utf8")).owner ?? null; } catch { /* a workstream with no record yet */ }
-    const branch = branchFor(ws, login, owner, kind);
+    let branch = branchFor(ws, login, owner, kind);
     if (branch === null) continue;
+    let name = ws;
+    let nowFiles = files;
     try {
       if (attempt(root, ["rev-parse", "--abbrev-ref", "HEAD"]) !== branch) {
         const known = attempt(root, ["rev-parse", "--verify", "--quiet", `refs/heads/${branch}`]) !== null;
@@ -87,7 +134,27 @@ export function shareRecords(records: string, login: string, what: string, kind:
     let pushed = false;
     let note: string | null = remote ? null : "no origin: committed locally";
     if (remote) {
-      try { git(root, ["push", "--set-upstream", "origin", branch]); pushed = true; } catch (error) { note = `push refused, committed locally: ${String((error as Error).message).split("\n")[0]}`; }
+      let renumbered: Shared["renumbered"];
+      const rel = relative(root, realpathSync(records));
+      for (let tries = 0; tries < 4 && !pushed; tries += 1) {
+        // a NEW workstream record whose number origin already holds is refused here, before git can refuse it (a different subject is a different branch): take the next free
+        // number, rename the record and its branch, and say both numbers; a push refused afterwards for the same cause goes round again
+        const free = kind === "feat" ? takenNumber(root, rel, name) : null;
+        if (free !== null) {
+          try {
+            const moved = renumber(root, nowFiles, name, branch, free, login, owner);
+            renumbered = { from: renumbered?.from ?? name, to: moved.to };
+            nowFiles = nowFiles.map((file) => file.replace(new RegExp(`(^|/)${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=[/.-])`, "g"), `$1${moved.to}`));
+            name = moved.to; branch = moved.branch;
+          } catch (second) { note = `renumbering failed, committed locally: ${String((second as Error).message).split("\n")[0]}`; break; }
+          continue;
+        }
+        try { git(root, ["push", "--set-upstream", "origin", branch]); pushed = true; note = null; } catch (error) {
+          note = `push refused, committed locally: ${String((error as Error).message).split("\n")[0]}`;
+        }
+      }
+      shared.push({ branch, files: files.length, pushed, note, ...(renumbered ? { renumbered } : {}) });
+      continue;
     }
     shared.push({ branch, files: files.length, pushed, note });
   }
@@ -118,6 +185,7 @@ export function shareWhenDone(records: string, login: string, what?: string): vo
     if (code !== 0) return;
     for (const one of shareRecords(records, login, what ?? argv.filter((word) => !word.startsWith("-")).slice(0, 3).join(" "), kind)) {
       console.log(`records · ${one.files} file(s) on ${one.branch}${one.pushed ? ", pushed" : ""}${one.note ? ` · ${one.note}` : ""}`);
+      if (one.renumbered) console.log(`renumbered · number ${one.renumbered.from.split("-")[0]} was taken on origin: ${one.renumbered.from} is now ${one.renumbered.to}`);
     }
   });
 }
