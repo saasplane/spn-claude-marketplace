@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md",
-        "seen": "604b7c5a"
+        "seen": "3ac0e5ca"
       }
     ]
   }
@@ -65,7 +65,7 @@ Read the map before you write, not only at the write. Levels: the workspace (rep
 
 ## The work context
 
-The window's note keeps what the work is for (purpose), what it rests on (anchors: the order, the decided lines, the developer's words it quotes) and its scope. An order read or written under `notes/N<nnn>/orders/` sets it; before that, the last request is the purpose. The first write of a kind repeats the purpose beside the kind's card. The note also holds the ledger: paths read, commits (success only, with sha), pushes, pull requests opened, merges and releases (success only), reviews, proof runs.
+The window's note keeps what the work is for (purpose), what it rests on (anchors: the order, the decided lines, the developer's words it quotes) and its scope. An order's brief read or written under `workstreams-order/<order-id>/` sets it; before that, the last request is the purpose. The first write of a kind repeats the purpose beside the kind's card. The note also holds the ledger: paths read, commits (success only, with sha), pushes, pull requests opened, merges and releases (success only), reviews, proof runs.
 
 ## Read and discuss: mark every part
 

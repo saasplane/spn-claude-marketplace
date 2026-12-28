@@ -5,7 +5,7 @@
   "title": "Run the challenge round before proposing a shape",
   "stage": "ideate",
   "owner": "spn-devex",
-  "version": 3,
+  "version": 4,
   "triggers": [
     "a shape is about to be proposed in chat",
     "a part is about to be proposed with a pattern",
@@ -15,7 +15,7 @@
     {
       "id": "frame",
       "do": "Write the problem and the nearest constructs, and no proposal",
-      "command": "spn-devex workstream question brief <workstream>/Q<n>",
+      "command": "spn-devex workstream decision add <workstream> --kind QUESTION --words \"…\" [--part <id>]",
       "rule": "RULE.DEVEX.FUNCTION.115"
     },
     {
@@ -32,8 +32,8 @@
     },
     {
       "id": "record",
-      "do": "End the proposal as a decision with its card, and keep one proposal current",
-      "command": "spn-devex workstream decision write <workstream>/<arc> --said \"…\" --because rule|book|code|purpose --ref <file[:line]> --reverse \"…\"",
+      "do": "End the proposal as a decision of the workstream, and keep one proposal current; the lenses' answers are recorded as facts",
+      "command": "spn-devex workstream decision add <workstream> --kind DIRECTION --words \"…\" [--part <id>] --raised-by agent",
       "rule": "RULE.DEVEX.AGENT.185"
     },
     {
@@ -62,7 +62,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/challenge-round.md",
         "section": null,
-        "seen": "1584e188"
+        "seen": "61291fd2"
       }
     ]
   }
@@ -71,7 +71,7 @@
 
 # Run the challenge round before proposing a shape
 
-`Runbook: ideate · spn-devex · v3`
+`Runbook: ideate · spn-devex · v4`
 
 Fresh readers answer the problem first, and only then is the shape drafted and cut.
 
@@ -81,10 +81,10 @@ You are about to put a shape in chat, to set a pattern in a part's proposal, or 
 
 ## Steps
 
-1. Write the problem and the constructs nearest to it. `spn-devex workstream question brief <workstream>/Q<n>` prints a fresh view's brief.
+1. Write the problem and the constructs nearest to it, and no proposal: raise the problem as a decision of kind `QUESTION` with `spn-devex workstream decision add <workstream> --kind QUESTION --words "…" [--part <id>]`. Its words are the brief a fresh view reads.
 2. Convene the lenses with the `spn-panel` agent, one lens each, and read their first answers before any proposal is written.
 3. Draft from what they said, and cut it.
-4. Propose once, and end it as a decision with its card, so the proposal is kept current in one place and the answer is recorded in the reply that gives it.
+4. Propose once, and end it as a decision of the workstream (`decision add <workstream> --kind DIRECTION --words "…"`), so the proposal is kept current in one place and the answer is recorded in the reply that gives it. Record what the lenses read with `spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact "…"`.
 5. Mark each part of the proposal Today (with its source), Decided (with its anchor) or New; a New part names its nearest existing construct, or says none was found.
 6. Show the panel's verdict in the proposal's Views.
 

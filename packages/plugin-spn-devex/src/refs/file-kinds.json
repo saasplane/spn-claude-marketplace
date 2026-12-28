@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "20599b01"
+    "commit": "9d5cd07b"
   },
   "kinds": [
     {
@@ -268,14 +268,15 @@
       "title": "Workstream order",
       "work": "workstream",
       "paths": [
-        "**/notes/N*/orders/*.md"
+        "**/workstreams-order/*/brief.md",
+        "**/workstreams-order/*/report.md"
       ],
-      "lives": "An arc's `notes/N<nnn>/orders/`, beside the report the helper hands back.",
+      "lives": "The workstreams dataset's `workstreams-order/` folder: an order is the record `<order-id>.json`, and its folder `<order-id>/` holds the brief the helper reads and the report it hands back.",
       "name": {
-        "pattern": "^[A-Za-z0-9-]+(\\.report|\\.ledger)?\\.md$",
-        "text": "the row's id."
+        "pattern": "<order-id>.json",
+        "text": "for the record, `<order-id>/brief.md` and `<order-id>/report.md` for its files — the order id is the workstream's number and `-O<n>`."
       },
-      "header": "Opens with a table of its row, model and touches, then the files, the one rule and the acceptance; states what it launches, what it reads and the hand-back length.",
+      "header": "The brief opens with a table of its order, model and touches, then the files, the one rule and the acceptance; states what it launches, what it reads and the hand-back length. The record and its events are written by `workstream order` commands, never by hand.",
       "template": "`templates/workstream/order-template.md`",
       "rules": [
         "RULE.DEVEX.WORKSPACE.495",
@@ -285,15 +286,19 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": "<workstreams>/open/<NNN-subject>/notes/<arc>/orders/<row>.md",
+      "place": "<records>/workstreams-order/<order-id>.json",
       "places": [
         {
           "name": "",
-          "path": "<workstreams>/open/<NNN-subject>/notes/<arc>/orders/<row>.md"
+          "path": "<records>/workstreams-order/<order-id>.json"
+        },
+        {
+          "name": "brief",
+          "path": "<records>/workstreams-order/<order-id>/brief.md"
         },
         {
           "name": "report",
-          "path": "<workstreams>/open/<NNN-subject>/notes/<arc>/orders/<row>.report.md"
+          "path": "<records>/workstreams-order/<order-id>/report.md"
         }
       ]
     },
