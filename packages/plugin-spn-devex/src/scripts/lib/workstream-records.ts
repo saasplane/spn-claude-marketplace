@@ -1,7 +1,7 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An order's `patch/` holds entries (RULE.DEVEX.WORKSPACE.326)
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-// The pages, parts, decisions, changes and releases of a DOMAINS workstream, as one file each of the `saasplane-workstreams` dataset (`workstreams-<type>/<id>.json`), beside
+// The pages, parts, decisions, changes and releases of a DOMAINS workstream, as one file each of the `spn-workstreams` dataset (`workstreams-<type>/<id>.json`), beside
 // the orders of `order-records.ts`. A record's id is `<type><day>-<login>-<n>` (F4.20), so two people's ids never meet; every write appends a line of `by` and `at` to the
 // record's `events.jsonl`, and there is no other way to change a record (RULE.DEVEX.WORKSPACE.732). The pure parts take and return values and touch no file.
 
@@ -150,7 +150,7 @@ export function writer(): { root: string; records: string; login: string } {
   const root = workspaceOf();
   if (!root) throw new UsageFault("runs inside a workspace.");
   const records = recordsOf(root);
-  if (!records) throw new UsageFault("finds no `saasplane-workstreams` dataset in the devex repository beside the workspace.");
+  if (!records) throw new UsageFault("finds no `spn-workstreams` dataset in the devex repository beside the workspace.");
   const login = currentPerson(root);
   if (!login) throw new UsageFault("needs a login: set `git config user.email` and the workspace's `usage.recordPerson`.");
   shareWhenDone(records, login);

@@ -108,7 +108,7 @@ function pageFrom(block: Block, number: string, workspace: string, blocker: stri
 }
 
 /** The lines a devex repository carries so two clones' appended lists merge by union: the dataset's file lists and every record's event log (F4.20). */
-export const UNION_LINES = ["data/**/files.jsonl merge=union", "data/datasets/saasplane-workstreams/records/**/events.jsonl merge=union", "data/datasets/saasplane-workstreams/records/**/findings.jsonl merge=union"];
+export const UNION_LINES = ["data/**/files.jsonl merge=union", "data/datasets/spn-workstreams/records/**/events.jsonl merge=union", "data/datasets/spn-workstreams/records/**/findings.jsonl merge=union"];
 
 /** Writes the missing union lines into the `.gitattributes` beside the dataset's `data/` folder, keeping every other line; returns the lines it added. */
 export function ensureUnion(records: string): string[] {
@@ -186,7 +186,7 @@ export function run(args: string[]): number {
   try { lines = kpiLinesFrom(words, kpis); } catch (thrown) { return refuse(`${(thrown as Error).message}`); }
   const shape = words.value("shape")?.trim().toUpperCase() ?? "";
   if (shape && shape !== "ARCS" && shape !== "DOMAINS") return refuse(`\`--shape ${shape}\` is ARCS or DOMAINS`);
-  if (shape === "DOMAINS" && !recordsOf(root)) return refuse("finds no `saasplane-workstreams` dataset in the devex repository beside the workspace, which a DOMAINS workstream is written to");
+  if (shape === "DOMAINS" && !recordsOf(root)) return refuse("finds no `spn-workstreams` dataset in the devex repository beside the workspace, which a DOMAINS workstream is written to");
   if (shape !== "ARCS" && recordsOf(root)) {
     const noHow = lines.filter((line) => !line.how.trim()).map((line) => line.kpi);
     if (noHow.length) return refuse(`${noHow[0]} has no \`how\`: \`--how ${noHow[0]}="A … so …"\``);

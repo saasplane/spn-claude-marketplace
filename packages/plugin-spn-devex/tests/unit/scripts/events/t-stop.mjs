@@ -2354,7 +2354,7 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
     {
       const rec = workspace("proposal-record-records", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) });
       mkdirSync(join(rec, ".spndevex", "workstreams", "open", "051-x"), { recursive: true });
-      const dir = join(rec, "devex", "data", "datasets", "saasplane-workstreams", "records");
+      const dir = join(rec, "devex", "data", "datasets", "spn-workstreams", "records");
       mkdirSync(join(dir, "workstreams-decision"), { recursive: true });
       const asked = (reply) => stopModule.checkProposalRecorded(reply, rec, new Set(["051-x"]));
       check("[MKT.HOOKS.427] red: a record workstream with no question decision holds no Q1", asked(`Q1 records this.\n\n${table}`).length === 1);
@@ -2471,7 +2471,7 @@ console.log("\n=== stop — close-format, decided-anchor, template-review, chang
 
     // F4.19: a quoted direction with no decision recorded is sent back once; with a decision recorded it passes.
     {
-      const records = (root) => join(root, "devex", "data", "datasets", "saasplane-workstreams", "records");
+      const records = (root) => join(root, "devex", "data", "datasets", "spn-workstreams", "records");
       const seed = (decision) => (root) => {
         mkdirSync(join(records(root), "workstreams-workstream"), { recursive: true });
         writeFileSync(join(records(root), "workstreams-workstream", "51-x.json"), JSON.stringify({ id: "51-x", shape: "DOMAINS", status: "OPEN", owner: "ana" }));

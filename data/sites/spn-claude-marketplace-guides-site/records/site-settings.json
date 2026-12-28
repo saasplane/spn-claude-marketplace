@@ -8,8 +8,8 @@
       "brand": null
     },
     "datasets": {
-      "org": "spn-workspace/saasplane",
-      "main": "spn-claude-marketplace/foundation-guides",
+      "org": "spn-company",
+      "main": "spn-claude-marketplace-guides",
       "deps": []
     },
     "referenceDate": null,

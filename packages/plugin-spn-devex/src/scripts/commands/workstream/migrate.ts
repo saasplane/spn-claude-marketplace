@@ -41,7 +41,7 @@ export function run(args: string[]): number {
   const [ref] = words.paths;
   const root = workspaceOf();
   const records = root ? recordsOf(root) : null;
-  if (!records) throw new UsageFault("finds no `saasplane-workstreams` dataset in the devex repository beside the workspace.");
+  if (!records) throw new UsageFault("finds no `spn-workstreams` dataset in the devex repository beside the workspace.");
   const held = recordNamed(records, ref);
   if (held !== null) { printPlan({ state: "already", workstream: held, moves: [], unmoved: [], records: [], facts: [], asset: null }); return 0; }
   const folder = workstreamNamed(ref);

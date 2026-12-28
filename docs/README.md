@@ -20,7 +20,7 @@
 | [03-behaviors/](03-behaviors/README.md) | **What** — what a person can do, in the consumer's own words |
 | [04-capabilities/](04-capabilities/README.md) | **What** — what must exist for those behaviours to be possible |
 
-The tree has four seats. **How** is the repository's [guide site](../data/sites/guides/records/site-page/home.json), whose source is `data/sites/guides/`: [install the plugins](../data/datasets/foundation-guides/records/guide-task/01-install-the-plugins/body.md) and [run the suites](../data/datasets/foundation-guides/records/guide-task/02-run-the-hooks-tests/body.md).
+The tree has four seats. **How** is the repository's [guide site](../data/sites/spn-claude-marketplace-guides-site/records/site-page/home.json), whose source is `data/sites/spn-claude-marketplace-guides-site/`: [install the plugins](../data/datasets/spn-claude-marketplace-guides/records/guide-task/01-install-the-plugins/body.md) and [run the suites](../data/datasets/spn-claude-marketplace-guides/records/guide-task/02-run-the-hooks-tests/body.md).
 
 Two folders sit beside the seats. They are **pockets**: you look something up in a pocket rather than read it from start to end, which is why the pockets carry no number. `registers/` holds this repository's own rules and decisions, and [`artifacts/`](artifacts/README.md) holds its overview and construct pages and the reports somebody asked for.
 

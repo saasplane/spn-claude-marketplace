@@ -17,7 +17,7 @@ const PAGE = "/work/spn-sample-atelier/data/sites/website/records/site-page/cour
 const SAMPLE = "/work/.spndevex/workstreams/open/037-probe/notes/N003/samples/courses.md";
 const write = (file_path, content, tool_name = "Write") => ({ tool_name, tool_input: { file_path, content } });
 const kind = (verdict) => (verdict?.deny ? "deny" : verdict?.note ? "note" : "silent");
-const leaf = (options) => `::dataset{source="dataset:spn-sample-atelier/courses/COURSE" ${options}}`;
+const leaf = (options) => `::dataset{source="dataset:spn-atelier/COURSE" ${options}}`;
 const section = (body) => `## Courses\n\n${body}\n`;
 
 console.log("=== which writes it reads");

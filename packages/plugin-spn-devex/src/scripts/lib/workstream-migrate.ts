@@ -1,7 +1,7 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § Two shapes: one reason with its changes, and the arcs before it
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-// `workstream migrate` (patch P42, the final map's F4.22 "migration of every workstream", in the 042 workstream's `notes/N031/work/final-map-042.md`): an arc-shaped workstream folder becomes records of the `saasplane-workstreams` dataset.
+// `workstream migrate` (patch P42, the final map's F4.22 "migration of every workstream", in the 042 workstream's `notes/N031/work/final-map-042.md`): an arc-shaped workstream folder becomes records of the `spn-workstreams` dataset.
 // `planMigration` reads and touches nothing; `applyMigration` writes what the plan holds. Ids are pure functions of the source and the workstream record is written last, so a rerun after a COMPLETE run changes nothing; a run that stopped part-way is rerun by hand: its fact lines would be appended again.
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, copyFileSync } from "node:fs";

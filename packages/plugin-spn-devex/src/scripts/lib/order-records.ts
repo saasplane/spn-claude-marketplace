@@ -1,7 +1,7 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An order's `patch/` holds entries (RULE.DEVEX.WORKSPACE.326) and § The agent picks each entry's form (RULE.DEVEX.WORKSPACE.773)
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-// The order records of a DOMAINS workstream: claim, steps, patch entries, review and usage, as files of the `saasplane-workstreams` dataset
+// The order records of a DOMAINS workstream: claim, steps, patch entries, review and usage, as files of the `spn-workstreams` dataset
 // (see the book's workstream chapter for the layout). Every write appends a line to the order's `events.jsonl`.
 // The pure parts take and return values and touch no file.
 
@@ -12,7 +12,7 @@ import { devexRepoOf } from "./kpis.ts";
 import { priceOf } from "./model-prices.ts";
 import type { Line } from "./cost.ts";
 
-export const DATASET = join("data", "datasets", "saasplane-workstreams");
+export const DATASET = join("data", "datasets", "spn-workstreams");
 export const ORDER_FOLDER = "workstreams-order";
 export const WORKSTREAM_FOLDER = "workstreams-workstream";
 /** The usage log of the dataset: Support's `WORKSTREAMS_USAGE`, a LOG with one part for each login (`<login>.jsonl`), listed in its `files.jsonl`. */

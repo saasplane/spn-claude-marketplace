@@ -8,8 +8,8 @@
       "brand": null
     },
     "datasets": {
-      "org": "spn-workspace/saasplane",
-      "main": "spn-workspace/saasplane",
+      "org": "spn-company",
+      "main": "spn-company",
       "deps": []
     },
     "referenceDate": null,

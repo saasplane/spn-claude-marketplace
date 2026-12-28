@@ -8,7 +8,7 @@ let failed = 0;
 const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
 const root = workspace("record-verbs", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) });
-const records = join(root, "devex", "data", "datasets", "saasplane-workstreams", "records");
+const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
 mkdirSync(join(records, "workstreams-workstream"), { recursive: true });
 mkdirSync(join(records, "workstreams-order"), { recursive: true });
 writeFileSync(join(records, "workstreams-workstream", "51-x.json"), JSON.stringify({ id: "51-x", owner: "ana" }));

@@ -31,7 +31,7 @@ ok("[MKT.SCRIPTS.766] green: a person's asks are the proposed decisions they dec
 console.log("\n=== the commands read and write the dataset");
 {
   const root = workspace("overview-cli", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) });
-  const records = join(root, "devex", "data", "datasets", "saasplane-workstreams", "records");
+  const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
   mkdirSync(join(records, "workstreams-workstream"), { recursive: true });
   mkdirSync(join(records, "workstreams-decision"), { recursive: true });
   writeFileSync(join(records, "workstreams-workstream", "51-x.json"), JSON.stringify({ id: "51-x", owner: "ana" }));

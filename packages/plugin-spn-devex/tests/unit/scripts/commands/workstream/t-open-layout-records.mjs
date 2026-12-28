@@ -9,7 +9,7 @@ const ok = (label, condition, detail = "") => { if (condition) console.log(`  PA
 
 const root = workspace("open-records", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) });
 writeCatalogue(root, [{ code: "PLT.MODULES" }]);
-const records = join(root, "devex", "data", "datasets", "saasplane-workstreams", "records");
+const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
 mkdirSync(join(records, "workstreams-workstream"), { recursive: true });
 writeFileSync(join(records, "workstreams-workstream", "51-old.json"), JSON.stringify({ id: "51-old", number: 51, owner: "ana" }));
 const git = join(root, "gitconfig-ana");

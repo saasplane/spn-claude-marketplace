@@ -9,7 +9,7 @@
 //   spn-devex workstream order usage
 //
 // The only writer of an order's claim, steps, patch entries and review, and of the login's part of the usage log. Records are the files of
-// the `saasplane-workstreams` dataset in the devex repository; each write appends a line of `by` and `at` to the order's `events.jsonl`.
+// the `spn-workstreams` dataset in the devex repository; each write appends a line of `by` and `at` to the order's `events.jsonl`.
 
 import { recordCommandTimings } from "../../lib/command-timing.ts";
 import { execFileSync } from "node:child_process";
@@ -34,7 +34,7 @@ const where = (): { root: string; records: string; login: string } => {
   const root = workspaceOf();
   if (!root) throw new UsageFault("runs inside a workspace.");
   const records = recordsOf(root);
-  if (!records) throw new UsageFault("finds no `saasplane-workstreams` dataset in the devex repository beside the workspace.");
+  if (!records) throw new UsageFault("finds no `spn-workstreams` dataset in the devex repository beside the workspace.");
   const login = currentPerson(root);
   if (!login) throw new UsageFault("needs a login: set `git config user.email` and the workspace's `usage.recordPerson`.");
   shareWhenDone(records, login);

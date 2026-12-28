@@ -35,7 +35,7 @@ ok("[MKT.SCRIPTS.782] green: 042-restructure is 42-restructure", idOfFolder("042
 console.log("\n=== --plan prints every move and writes nothing; the run writes the records; a second run changes nothing");
 {
   const root = workspace("migrate-cli", { ...files, ".spndevex/workstreams/open/053-empty/note.md": "nothing here\n" });
-  const dataset = join(root, "devex", "data", "datasets", "saasplane-workstreams");
+  const dataset = join(root, "devex", "data", "datasets", "spn-workstreams");
   const records = join(dataset, "records");
   mkdirSync(join(records, "workstreams-workstream"), { recursive: true });
   const gitconfig = join(root, "gitconfig-ana"); writeFileSync(gitconfig, "[user]\n\temail = ana@example.com\n");

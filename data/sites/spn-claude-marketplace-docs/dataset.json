@@ -1,8 +1,7 @@
 {
-  "code": "docs",
+  "code": "spn-claude-marketplace-docs",
   "name": "spn-claude-marketplace docs",
   "description": "The docs site of spn-claude-marketplace: its settings and its own pages.",
   "referenceDate": null,
-  "privateOnly": true,
   "isActive": true
 }
