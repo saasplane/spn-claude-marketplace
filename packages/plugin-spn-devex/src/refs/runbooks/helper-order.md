@@ -5,7 +5,7 @@
   "title": "Write a helper's order",
   "stage": "build",
   "owner": "spn-devex",
-  "version": 4,
+  "version": 5,
   "triggers": [
     "an order is about to be delegated",
     "a helper is about to be launched"
@@ -43,8 +43,8 @@
     },
     {
       "id": "facts",
-      "do": "Ask for the facts the helper read, each recorded with workstream fact write, and name the change and its owner",
-      "command": "spn-devex workstream fact write <workstream>/<arc> --source <repository>/<path>[:<line>] --fact \"…\"",
+      "do": "Ask for the facts the helper read, each recorded with workstream fact add, and name the change and its owner",
+      "command": "spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact \"…\" [--used-by <decision-id,…>]",
       "rule": "RULE.DEVEX.AGENT.228"
     },
     {
@@ -67,7 +67,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/helper-order.md",
         "section": null,
-        "seen": "9a3924a1"
+        "seen": "6f9ef2a7"
       }
     ]
   }
@@ -92,7 +92,7 @@ Entries are of four kinds, PLANNED, WRITTEN, TRANSFORM and GENERATE; a mechanica
 3. State what the helper never does, and the model it runs on.
 4. When the report returns, fold it into the order with `spn-devex workstream order report write` before starting new work.
 5. Run the change reviewer on the helper's patch as the order's REVIEW step. It reads the folded report, and the order's LAND step waits for it.
-6. Ask for the facts the helper read, each recorded with `spn-devex workstream fact write <workstream>/<arc> --source <repository>/<path>[:<line>] --fact "…"`, and name the change and its owner.
+6. Ask for the facts the helper read, each recorded with `spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact "…" [--used-by <decision-id,…>]` (an arc-shaped workstream takes `fact write <workstream>/<arc>`), and name the change and its owner.
 7. Show the files as a diff tree, and make the acceptance include a fresh review of the patch.
 
 **A workstream of the old shape** carries the order's work as a part of a go, with rows and sheet entries: it writes the brief with `spn-devex workstream go write` and folds the report with `spn-devex workstream report write`.

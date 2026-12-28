@@ -5,7 +5,7 @@
   "title": "Record a correction",
   "stage": "build",
   "owner": "spn-devex",
-  "version": 4,
+  "version": 5,
   "triggers": [
     "the developer corrects something the agent made or proposed"
   ],
@@ -18,8 +18,8 @@
     },
     {
       "id": "record",
-      "do": "Where the workstream keeps arcs, record the change and its owner, then the reason with its scope and strength, with workstream correction write",
-      "command": "spn-devex workstream correction write <workstream>/<arc> --said \"…\" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--owner <path> --reason \"…\" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners> --reply-kind <kind>]",
+      "do": "Record the change and its owner, then the reason with its scope and strength, with workstream correction add",
+      "command": "spn-devex workstream correction add <workstream> --said \"…\" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--decision <id> --owner <path> --reason \"…\" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners>]",
       "rule": "RULE.DEVEX.AGENT.223"
     },
     {
@@ -48,7 +48,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/correction.md",
         "section": null,
-        "seen": "1aeeffd0"
+        "seen": "202bcd4a"
       }
     ]
   }
@@ -68,11 +68,11 @@ The developer corrects a file, a proposal or a reply the agent made, and the cor
 ## Steps
 
 1. Record the correction as a decision in the same reply, before the work moves: `spn-devex workstream decision add <workstream> --kind DIRECTION --words "…"` with the developer's words quoted, or `decision batch` when there are several. The decision is the record the next window reads, and a change opens from it.
-2. State in the decision's words the change and its one owner, then the reason: whether it holds beyond that owner, its scope (`NONE`, `PRODUCT`, `STACK` or `BOOK`) and its strength (`RULE` or `GUIDANCE`). A workstream of the old shape logs these on its arc with `spn-devex workstream correction write <workstream>/<arc> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--owner <path> --reason "…" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners> --reply-kind <kind>]`.
+2. State in the decision's words the change and its one owner, then the reason: whether it holds beyond that owner, its scope (`NONE`, `PRODUCT`, `STACK` or `BOOK`) and its strength (`RULE` or `GUIDANCE`). Log them with `spn-devex workstream correction add <workstream> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--owner <path> --reason "…" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners> --decision <id>]`; a workstream of the old arc shape logs them on its arc with `correction write <workstream>/<arc>`.
 3. Write it at the highest node that owns it, and only where the reason holds: scope NONE is a decision of its owner and suggests nothing for the book or the plugins.
 4. Run a backwards pass only over the owners the reason breaks today.
 
-**A workstream of the old shape** names the arc the correction belongs to, `<workstream>/N<nnn>`, `<workstream>/ideate` or `<workstream>/follow-ups`; `correction write` takes an arc, and the decision of step 1 is still recorded when the workstream has records.
+**A workstream of the old shape** names the arc the correction belongs to, `<workstream>/N<nnn>`, `<workstream>/ideate` or `<workstream>/follow-ups`; `correction write` takes an arc; where the workstream has records, the decision of step 1 and `correction add` are the record.
 
 ## Done when
 
