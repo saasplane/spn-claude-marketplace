@@ -19,6 +19,7 @@ import { readLines } from "../../lib/cost.ts";
 import { currentPerson } from "../../lib/person.ts";
 import { readFileSync } from "node:fs";
 import { workspaceOf, writeWhole } from "../../lib/workstream.ts";
+import { shareWhenDone } from "../../lib/record-share.ts";
 import { frontMatter } from "../../lib/front-matter.ts";
 import {
   type Entry, type Order, addEntry, briefFault, briefText, foldReport, appendUsage, claim, claimantFault, ensureUnion, logEvent, orderDir, readOrder, recordsOf, stepDone, stepDrop, take, usageLines, usageStage, writeOrder,
@@ -35,6 +36,7 @@ const where = (): { root: string; records: string; login: string } => {
   if (!records) throw new UsageFault("finds no `saasplane-workstreams` dataset in the devex repository beside the workspace.");
   const login = currentPerson(root);
   if (!login) throw new UsageFault("needs a login: set `git config user.email` and the workspace's `usage.recordPerson`.");
+  shareWhenDone(records, login);
   return { root, records, login };
 };
 

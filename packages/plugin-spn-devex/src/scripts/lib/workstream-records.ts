@@ -139,6 +139,7 @@ import { UsageFault } from "../../../../plugin-support-lib/src/lib/command.ts";
 import { currentPerson } from "./person.ts";
 import { workspaceOf } from "./workstream.ts";
 import { recordsOf } from "./order-records.ts";
+import { shareWhenDone } from "./record-share.ts";
 
 /** The workspace, the dataset's records and the signed-in login a writing command needs, or a usage fault saying which is missing. */
 export function writer(): { root: string; records: string; login: string } {
@@ -148,6 +149,7 @@ export function writer(): { root: string; records: string; login: string } {
   if (!records) throw new UsageFault("finds no `saasplane-workstreams` dataset in the devex repository beside the workspace.");
   const login = currentPerson(root);
   if (!login) throw new UsageFault("needs a login: set `git config user.email` and the workspace's `usage.recordPerson`.");
+  shareWhenDone(records, login);
   return { root, records, login };
 }
 

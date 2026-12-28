@@ -9,6 +9,7 @@
 
 import { FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { all, writer } from "../../lib/workstream-records.ts";
+import { fetchRecords } from "../../lib/record-share.ts";
 import { ordersOf, readOrder } from "../../lib/order-records.ts";
 
 export const describe = "what needs you, what is in flight and what was decided since, read from the workstreams dataset";
@@ -28,6 +29,8 @@ export function run(args: string[]): number {
   const since = words.value("since");
   if (since !== null && !/^\d{4}-\d{2}-\d{2}$/.test(since)) throw new UsageFault("`--since` takes a day, as `2026-12-28`.");
   const { records, login } = writer();
+  const stale = fetchRecords(records);
+  if (stale !== null) console.log(`note: ${stale}`);
   const workstreams = all(records, "workstream") as any[];
   const owner = (id: string): string | null => workstreams.find((one) => one.id === id)?.owner ?? null;
   const decisions = all(records, "decision");

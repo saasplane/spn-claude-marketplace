@@ -370,3 +370,7 @@ spn-devex workstream usage roll <workstream> — roll this machine's usage into 
 spn-devex workstream value set <workstream> (--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "…") --why "…" [--words "…"] — write the workstream's KPIs (or why none) and one line of why
 
 spn-devex workstream work write — rename altitude and pass to work in every open workstream, one log line for each arc
+
+spn-devex workstream worktree owner <workstream> — record you as the owner of the workstream's worktree set
+
+spn-devex workstream worktree sweep <workstream> — sweep the merged worktree sets, if the workstream's set is yours

@@ -33,7 +33,9 @@ const FIRST = String.raw`^(?:\w+=\S*\s+)*`;
 const ADD_ALL = new RegExp(`${FIRST}${GIT}\\s+add\\s+(?:\\S+\\s+)*?(?:-A|--all|\\.)(?=\\s|$)`);
 const STASH = new RegExp(`${FIRST}${GIT}\\s+stash\\b`);
 const COMMIT = new RegExp(`${FIRST}${GIT}\\s+commit\\b(.*)$`);
-const ANY = new RegExp(`${GIT}\\s+(?:add|stash|commit|push|remote)\\b`);
+const ANY = new RegExp(`${GIT}\\s+(?:add|stash|commit|push|remote|checkout|switch|branch)\\b`);
+/** A branch a command makes or pushes: `git checkout -b|-B`, `git switch -c|-C`, `git branch <name>` or `git push <remote> <name>`; the name is its last word that holds a `/`. */
+const BRANCH_MAKE = new RegExp(`${FIRST}${GIT}\\s+(?:checkout\\s+-[bB]|switch\\s+-[cC]|branch|push)\\b(.*)$`);
 const REMOTE_OUT = new RegExp(`${FIRST}${GIT}\\s+(?:push|remote\\s+add)\\b`);
 
 /**
@@ -173,6 +175,13 @@ function mergeUnderWay(cwd: string): boolean {
 /** The refusal for a command, or null. */
 export function refusal(command: string, cwd: string): string | null {
   const parts = partsOf(command);
+  for (const part of parts) {
+    const name = BRANCH_MAKE.exec(part)?.[1].split(/\s+/).map((word) => word.replace(/^["']|["']$/g, "").replace(/^\+/, "").replace(/^[^:]*:/, "")).filter((word) => /^[\w.-]+\/[\w./-]+$/.test(word)).pop();
+    if (name !== undefined && /^ws\//.test(name))
+      return `\`${name}\`: a workstream's records live on \`feat/<nnn>-<subject>\`, the branch every repository uses for it; there is no \`ws/*\` branch (RULE.DEVEX.WORKSPACE.314).`;
+    if (name !== undefined && /^(?:feat|fix|hotfix)\//i.test(name) && /[A-Z]/.test(name))
+      return `\`${name}\`: a branch name is all lowercase, \`feat/<nnn>-<subject>\`, \`feat/<nnn>-<subject>-<login>\`, \`fix/<nnn>-<subject>\` or \`hotfix/<subject>\` (RULE.DEVEX.WORKSPACE.314).`;
+  }
   if (parts.some((part) => ADD_ALL.test(part)))
     return "`git add -A` and `git add .` stage every file in the checkout, including a peer window's. Name your own files: `git add <path> …`, or commit them with `git commit -m \"…\" -- <path> …` (RULE.DEVEX.WORKSPACE.314).";
   if (parts.some((part) => STASH.test(part)))
