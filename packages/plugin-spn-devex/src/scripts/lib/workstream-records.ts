@@ -24,7 +24,7 @@ export const DOMAIN_LENSES: Record<string, readonly string[]> = {
   PRODUCT: ["product", "voice"], SURFACE: ["ux", "ui", "voice"], APPS: ["architect", "server-dev", "web-dev"], INFRA: ["infra", "trust"], ANALYTICS: ["data", "product"],
 };
 
-export const folderOf = (type: RecordType): string => `workstreams-${type}`;
+export const folderOf = (type: RecordType | "workstream"): string => `workstreams-${type}`;
 export const recordFile = (records: string, type: RecordType, id: string): string => join(records, folderOf(type), `${id}.json`);
 
 /** The next id of a person's day for a type: `<letter><yyyymmdd>-<login>-<n>`, counting what the dataset already holds. */
@@ -40,7 +40,7 @@ export function read<T = any>(records: string, type: RecordType, id: string): T 
 }
 
 /** Every record of a type, in id order. */
-export function all<T = any>(records: string, type: RecordType): T[] {
+export function all<T = any>(records: string, type: RecordType | "workstream"): T[] {
   let names: string[] = [];
   try { names = readdirSync(join(records, folderOf(type))).filter((name) => name.endsWith(".json")).sort(); } catch { return []; }
   return names.flatMap((name) => { try { return [JSON.parse(readFileSync(join(records, folderOf(type), name), "utf8")) as T]; } catch { return []; } });

@@ -273,6 +273,8 @@ spn-devex workstream order report write <order-id> <report.md> — fold a helper
 
 spn-devex workstream order usage — append this machine's finished days to the signed-in login's part of the usage log
 
+spn-devex workstream overview write <workstream> --file <overview.md> — write the Overview under its six headings (the owner's)
+
 spn-devex workstream page add <workstream> --title <text> [--domain PRODUCT|APPS|INFRA|SURFACE|ANALYTICS] [--summary <text>] — add a page of one domain (or a custom page) to a workstream
 
 spn-devex workstream page show <workstream> — list a workstream's pages
@@ -348,6 +350,8 @@ spn-devex workstream sheet check <workstream>/<arc> — read the sheet against t
 spn-devex workstream state show [<workstream>] [--json] — where each open and backlog workstream stands, in a line; with --json, as data
 
 spn-devex workstream state check [<workstream>] [--facts] [--json] — whether each open and backlog workstream is whole: its data, previews, samples, notes folders, stamps, cards and step files
+
+spn-devex workstream status [--me] [--since <yyyy-mm-dd>] — what needs you, what is in flight and what was decided since, read from the workstreams dataset
 
 spn-devex workstream suggestion add <workstream>[/<arc>] "<title>" [--preview …] [--about CODE|FLOW|OTHER] [--file card.json] — raise a suggestion: the next number, raised; it also prints the decisions and rules that already speak to its title
 
