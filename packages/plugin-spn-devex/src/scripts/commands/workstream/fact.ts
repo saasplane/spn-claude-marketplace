@@ -3,7 +3,7 @@
 //
 //   spn-devex workstream fact write <workstream>/<arc> --source <repository>/<path>[:<line>] --fact "…" [--used-by q59,57]
 //
-//   spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact "…" [--used-by <decision-id,…>] [--part <id>]     (a DOMAINS workstream: a record `workstreams-fact/<id>.json`)
+//   spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact "…" [--used-by <decision-id,…>] [--part <id>]     (a DOMAINS workstream: one line of the workstream's part of the facts log, `workstreams-fact/<workstream>.jsonl`)
 //
 // One fact, read while ideating, pinned to the source repository's current commit (the workstream's own branch where it has one),
 // which `git` gives so the agent never types a commit.
@@ -15,7 +15,7 @@ import { type Action, VALUE, UsageFault, readWords } from "../../../../../plugin
 import { appendJsonl, factsFileOf, logEvent, now, readJsonl, workspaceOf } from "../../lib/workstream.ts";
 import { RECORD_VERSION, factFaults, versioned, type Fact } from "../../lib/workstream-schema.ts";
 import { arcNamed, listOf } from "./_shared.ts";
-import { all, listFrom, ownerFault, save, today, nextId, writer } from "../../lib/workstream-records.ts";
+import { all, appendLog, listFrom, today, writer } from "../../lib/workstream-records.ts";
 
 export const describe = "one fact, read while ideating, pinned to the commit of its source";
 
@@ -72,9 +72,8 @@ function add(args: string[]): number {
   const own = join(root, ".worktrees", workstream, repository);
   const commit = (existsSync(own) ? headOf(own) : null) ?? headOf(join(root, repository));
   if (!commit) throw new UsageFault(`finds no checkout \`${repository}\` beside the workspace — the source starts with its repository.`);
-  const one = { id: nextId(records, "fact", login, today()), isActive: true, v: RECORD_VERSION, workstreamId: workstream, partId: part, fact: text, source, commit, readAt: now(), usedBy: listFrom(words.value("used-by")) };
-  save(records, "fact", one, login, "add", { workstream });
-  console.log(`${one.id} · pinned ${commit}`);
+  const id = appendLog(records, "fact", workstream, login, today(), { v: RECORD_VERSION, workstreamId: workstream, partId: part, fact: text, source, commit, readAt: now(), usedBy: listFrom(words.value("used-by")) });
+  console.log(`${id} · pinned ${commit}`);
   return 0;
 }
 

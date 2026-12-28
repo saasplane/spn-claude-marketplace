@@ -8,7 +8,7 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { writeWhole } from "./workstream.ts";
-import { LENSES } from "./order-records.ts";
+import { LENSES, ensureUnion } from "./order-records.ts";
 
 export type RecordType = "page" | "part" | "decision" | "change" | "release" | "fact" | "correction";
 /** The id letter of each record type. */
@@ -164,3 +164,51 @@ export const oneOf = (value: string | null, set: readonly string[], what: string
   return up;
 };
 export const listFrom = (value: string | null): string[] => (value ?? "").split(",").map((one) => one.trim()).filter(Boolean);
+
+/** The Support release this plugin pins (the root `package.json`'s `@saasplane/support-ts`); the lead repins it after a Support release. A test holds the two equal. */
+export const SUPPORT_PIN = "30.0.0-dev.2";
+
+/** Whether the pinned Support is at least `major.minor.patch`; a pre-release of a version counts as below it. */
+export function supportAtLeast(major: number, minor: number, patch: number, pin: string = SUPPORT_PIN): boolean {
+  const [core, pre] = pin.split("-", 2);
+  const [a = 0, b = 0, c = 0] = core.split(".").map(Number);
+  if (a !== major) return a > major;
+  if (b !== minor) return b > minor;
+  return c > patch || (c === patch && pre === undefined);
+}
+
+/** The LOG record types: a part for each workstream, `workstreams-<type>/<workstreamId>.jsonl`, listed in `files.jsonl`, appended and merged by union. */
+const LOGS = {
+  fact: { code: "WORKSTREAMS_FACT", name: "Facts", description: "A fact read while ideating, pinned to its commit; one part for each workstream.", contract: "SPDSTWorkstreamsFact", title: "fact" },
+  correction: { code: "WORKSTREAMS_CORRECTION", name: "Corrections", description: "A correction the developer made on something already answered; one part for each workstream.", contract: "SPDSTWorkstreamsCorrection", title: "said" },
+} as const;
+
+/** One line of a LOG type's part for a workstream: its id (`<letter><day>-<login>-<n>`, counted over every part), the line, the definition and the part listed. Returns the id. */
+export function appendLog(records: string, type: "fact" | "correction", workstream: string, login: string, day: string, line: Record<string, unknown>): string {
+  const folder = join(records, folderOf(type));
+  const stem = `${LETTER[type]}${day.replaceAll("-", "")}-${login}-`;
+  let held = 0;
+  try {
+    for (const name of readdirSync(folder).filter((one) => one.endsWith(".jsonl") && one !== "files.jsonl"))
+      held += readFileSync(join(folder, name), "utf8").split("\n").filter((one) => one.startsWith(`{"id":"${stem}`)).length;
+  } catch { /* none yet */ }
+  const id = `${stem}${held + 1}`;
+  mkdirSync(folder, { recursive: true });
+  appendFileSync(join(folder, `${workstream}.jsonl`), `${JSON.stringify({ id, isActive: true, ...line })}\n`);
+  const index = join(folder, "files.jsonl");
+  const listed = existsSync(index) ? readFileSync(index, "utf8").split("\n").filter(Boolean) : [];
+  const name = JSON.stringify(`${workstream}.jsonl`);
+  if (!listed.includes(name)) writeWhole(index, `${[...listed, name].sort().join("\n")}\n`);
+  const definitions = join(dirname(records), "definitions.json");
+  const log = LOGS[type];
+  if (existsSync(definitions)) {
+    const list = JSON.parse(readFileSync(definitions, "utf8")) as { code: string }[];
+    if (!list.some((one) => one.code === log.code)) {
+      list.push({ code: log.code, name: log.name, description: log.description, isActive: true, mtype: "CONTRACT", contract: log.contract, layout: "LOG", partitionBy: "workstreamId",
+        item: { titleFieldCode: log.title, descriptionFieldCode: null, factFieldCodes: [], mediaFieldCode: null, sortFieldCode: null }, fields: [] } as never);
+      writeWhole(definitions, `${JSON.stringify(list, null, 2)}\n`);
+    }
+  }
+  ensureUnion(records);
+  return id;
+}

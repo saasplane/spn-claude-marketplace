@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { workspace } from "../../../../helpers/fixture.mjs";
 import { cli } from "../../../../helpers/workstream-fixture.mjs";
-import { partMoveFault, deciderFault, parseBatch, nextId } from "../../../../../src/scripts/lib/workstream-records.ts";
+import { partMoveFault, deciderFault, parseBatch, nextId, appendLog, supportAtLeast, SUPPORT_PIN } from "../../../../../src/scripts/lib/workstream-records.ts";
 
 let failed = 0;
 const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
@@ -85,17 +85,21 @@ console.log("\n=== the commands write the dataset");
   execFileSync("git", ["-C", join(root, "devex"), "init", "-q"]);
   execFileSync("git", ["-C", join(root, "devex"), "-c", "user.email=a@b.c", "-c", "user.name=a", "commit", "-q", "--allow-empty", "-m", "i"]);
   const fact = ana("fact", "add", "51-x", "--source", "devex/a.md:1", "--fact", "the sky is blue", "--used-by", decId);
-  const factId = /\b(F\d{8}-[a-z]+-\d+)/.exec(fact.out)?.[1];
-  const factRecord = factId ? JSON.parse(readFileSync(join(records, "workstreams-fact", `${factId}.json`), "utf8")) : null;
-  ok("[MKT.SCRIPTS.779] green: fact add writes a record pinned to the source's commit, with an event line", fact.code === 0 && /^[0-9a-f]{8}$/.test(factRecord?.commit ?? "") && factRecord.usedBy[0] === decId && existsSync(join(records, "workstreams-fact", factId, "events.jsonl")), fact.out);
-  ok("[MKT.SCRIPTS.779] red: a fact on a workstream the dataset lacks is refused", ana("fact", "add", "99-none", "--source", "devex/a.md", "--fact", "x").code !== 0);
-  ok("[MKT.SCRIPTS.779] green: a fact record holds the contract's `v` and `partId`, and no `readBy` or `partIds`", factRecord?.v === 1 && factRecord.partId === null && !("readBy" in factRecord) && !("partIds" in factRecord), JSON.stringify(factRecord));
+  const factLines = () => readFileSync(join(records, "workstreams-fact", "51-x.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line));
+  const factRecord = fact.code === 0 ? factLines()[0] : null;
+  ok("[MKT.SCRIPTS.779] green: fact add appends a line of the workstream's part, pinned to the source's commit, and lists the part", fact.code === 0 && /^[0-9a-f]{8}$/.test(factRecord?.commit ?? "") && factRecord.usedBy[0] === decId && /^F\d{8}-ana-1$/.test(factRecord.id)
+    && readFileSync(join(records, "workstreams-fact", "files.jsonl"), "utf8").includes("51-x.jsonl"), fact.out);
+  ok("[MKT.SCRIPTS.779] green: a fact line holds the contract's `v` and `partId`, and no `readBy` or `partIds`", factRecord?.v === 1 && factRecord.partId === null && !("readBy" in factRecord) && !("partIds" in factRecord), JSON.stringify(factRecord));
   const partFact = ana("fact", "add", "51-x", "--source", "devex/a.md:2", "--fact", "about a part", "--part", partId);
-  const partFactId = /\b(F\d{8}-[a-z]+-\d+)/.exec(partFact.out)?.[1];
-  ok("[MKT.SCRIPTS.779] green: a fact about one part names it as `partId`", partFact.code === 0 && JSON.parse(readFileSync(join(records, "workstreams-fact", `${partFactId}.json`), "utf8")).partId === partId, partFact.out);
+  ok("[MKT.SCRIPTS.779] green: a fact about one part names it as `partId`, and its id counts on", partFact.code === 0 && factLines()[1].partId === partId && factLines()[1].id.endsWith("-2"), partFact.out);
   ok("[MKT.SCRIPTS.779] red: a fact names one part, never two", ana("fact", "add", "51-x", "--source", "devex/a.md:3", "--fact", "x", "--part", `${partId},${partId}`).code !== 0);
+  ok("[MKT.SCRIPTS.779] red: a fact on a workstream the dataset lacks is refused", ana("fact", "add", "99-none", "--source", "devex/a.md", "--fact", "x").code !== 0);
   const held = ana("correction", "add", "51-x", "--said", "keep it plain", "--answered-by", "book", "--ref", "a.md:1", "--work", "doc-page", "--decision", decId, "--scope", "NONE", "--owner", "spn-x", "--reason", "only its app");
-  ok("[MKT.SCRIPTS.779] red: correction add says its record type arrives with Support 30.0.1 and writes nothing", held.code !== 0 && /Support 30\.0\.1/.test(held.out) && !existsSync(join(records, "workstreams-correction")), held.out);
+  ok("[MKT.SCRIPTS.779] red: correction add writes nothing until the plugin pins Support 30.0.1", held.code !== 0 && /Support 30\.0\.1/.test(held.out) && !existsSync(join(records, "workstreams-correction")), held.out);
+  ok("[MKT.SCRIPTS.779] green: the pin is read as a pre-release below 30.0.1, and 30.0.1 and later are at or above it", !supportAtLeast(30, 0, 1) && !supportAtLeast(30, 0, 1, "30.0.0") && supportAtLeast(30, 0, 1, "30.0.1") && supportAtLeast(30, 0, 1, "30.1.0") && !supportAtLeast(30, 0, 1, "30.0.1-dev.1"));
+  ok("[MKT.SCRIPTS.779] green: the plugin's pin is the root package.json's", JSON.parse(readFileSync(new URL("../../../../../../../package.json", import.meta.url), "utf8")).dependencies?.["@saasplane/support-ts"] === SUPPORT_PIN || JSON.parse(readFileSync(new URL("../../../../../../../package.json", import.meta.url), "utf8")).devDependencies?.["@saasplane/support-ts"] === SUPPORT_PIN);
+  const line = appendLog(records, "correction", "51-x", "ana", "2026-12-28", { v: 1, workstreamId: "51-x", said: "x", answeredBy: "book", ref: "a.md:1", work: "doc-page", at: "2026-12-28T00:00:00Z" });
+  ok("[MKT.SCRIPTS.779] green: a correction line lands in the workstream's part of the corrections log with its id, and is listed", line === "K20261228-ana-1" && readFileSync(join(records, "workstreams-correction", "51-x.jsonl"), "utf8").includes(`"id":"${line}"`) && readFileSync(join(records, "workstreams-correction", "files.jsonl"), "utf8").includes("51-x.jsonl"));
 }
 console.log(failed ? `\n${failed} failed` : "\nall passed");
 process.exit(failed ? 1 : 0);
