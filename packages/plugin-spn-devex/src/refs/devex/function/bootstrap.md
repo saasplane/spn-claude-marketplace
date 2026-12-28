@@ -139,13 +139,13 @@ ship with these plugins, beside this file:
 
 | What you are writing | Its shape |
 | --- | --- |
-| an approach page, to argue a piece of work | [`templates/workstream/approach-template.html`](../workspace/docs/templates/workstream/approach-template.html) |
+| an approach page, to argue a piece of work | `spn-devex workstream open` writes it; any other hand page starts from `spn-devex docs page new <arc\|page> <path>` |
 | a question you cannot answer alone | [`refs/devex/workspace/docs/decision-cards.md`](../workspace/docs/decision-cards.md) — it is a card, and a card is `div.open` wrapping an `h4` whose id is its number |
 | a construct, a domain face, an overview | [`refs/devex/workspace/docs/doc-sets.md`](../workspace/docs/doc-sets.md) |
 | the markdown and figures inside any of them | [`refs/devex/workspace/docs/blocks.md` and `refs/devex/workspace/docs/figures.md`](../workspace/docs/blocks.md) |
 
-**Copy the template rather than writing a page from memory.** It carries the section order, the card
-shape and the furniture every check reads, and a page assembled by hand is a page that passes review
+**Start the page with its command rather than writing it from memory.** The command's skeleton carries the section order
+and the furniture every check reads, and a page assembled by hand is a page that passes review
 and fails a gate.
 
 **If a shape you need is not here, that is a defect in these plugins and not a licence to invent

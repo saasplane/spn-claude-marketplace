@@ -1676,7 +1676,7 @@ export function sidebarRule(text: string): Finding[] {
     .filter(([, attrs]) => !/\bclass="[^"]*\bsds-rail\b/.test(attrs) && !/\bid="rail"/.test(attrs))
     .filter(([, , inside]) => [...inside.matchAll(/<a\b[^>]*\bhref="([^"#][^"]*)"/gi)].filter(([, href]) => !/^[a-z][a-z0-9+.-]*:/i.test(href)).length >= 2);
   return sidebars.length
-    ? [["RULE", `this page holds a sidebar of links to other pages. Only the index of artifacts has one, built from \`${TEMPLATES}/${DOCS}/pages/index-template.html\` ` +
+    ? [["RULE", `this page holds a sidebar of links to other pages. Only the index of artifacts has one, written by \`spn-devex docs index write\` ` +
       "with each entry a page; a page that lists pages becomes an index of its own, or links its pages in a catalog (05-pages.md, the block table)"]]
     : [];
 }

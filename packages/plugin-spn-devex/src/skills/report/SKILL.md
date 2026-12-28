@@ -38,7 +38,7 @@ description: Write one of the four reports on a repository — progress (how far
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "A page is written in two passes",
-        "seen": "7c9611d7"
+        "seen": "e5bf297c"
       }
     ]
   }

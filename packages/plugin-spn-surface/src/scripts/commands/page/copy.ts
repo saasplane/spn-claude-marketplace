@@ -2,7 +2,7 @@
 //
 //     spn-surface page copy <url> <folder> [--notes <notes.json>] [--name <name>] [--ds <version>] [--app-css <path>] [--template <file>]
 //
-// Writes `<folder>/<name>.html`, the surface page template (`surface-page-template.html`) with the page's rendered markup in its `<template id="page">`:
+// Writes `<folder>/<name>.html`, the surface page shell (held in the tool's `_shell.ts`) with the page's rendered markup in its `<template id="page">`:
 // every stylesheet the page holds inlined in one `<style>`, its scripts removed, one hidden note for each section from the notes file
 // (`[{ "title": "<the section's heading>", "note": "<line>" }]`, marked `data-note`), and the template's two metas set (`surface-ds` from `--ds`,
 // `surface-app-css` from `--app-css`, empty by default). The page's fonts are copied beside it into `<folder>/fonts/`. The shared script builds the
@@ -12,7 +12,8 @@
 // THE BROWSER IS THE ONE THE MACHINE ALREADY HAS, found the way `spn-devex docs look` finds it: the global Playwright (`npm root -g`)
 // and its own chromium. No path into a user's own install is named, and no browser profile is opened.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { SURFACE_SHELL } from "./_shell.ts";
 import { basename, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { UsageFault, VALUE, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
@@ -77,33 +78,15 @@ export function fillTemplate(template: string, markup: string, options: { name: 
   return filled;
 }
 
-/** Where the build puts the surface page template inside the spn-devex plugin: the copy of the book's template, under its refs. */
-export const TEMPLATE_IN_DEVEX = join("refs", "devex", "workspace", "docs", "templates", "surface", "surface-page-template.html");
-
-/** Three numbers as a version, to put the newest first. */
-const versionParts = (name: string): number[] => name.split(".").map((part) => Number(part) || 0);
-
 /**
- * Where the surface page template is looked for when `--template` names none: the copy the plugins' build writes into the spn-devex plugin,
- * read through the folder of the plugins beside this one. In the marketplace that is `packages/plugin-spn-devex/src/refs/…` beside this plugin;
- * installed, it is the newest version of `spn-devex` beside `spn-surface` in the plugins' folder (`…/<marketplace>/spn-devex/<version>/refs/…`).
- * Null where neither holds it; the caller then refuses by name and says to pass `--template`. `from` is the folder this file runs from.
+ * The surface page shell: the file `--template` names, else the tool's own (`_shell.ts`), since the book keeps no HTML template (F2.14).
+ * A named file that is not there is refused by name.
  */
-export function templateBeside(from: string = import.meta.dirname): string | null {
-  for (let at = resolve(from), up = 0; up < 6; up++, at = resolve(at, "..")) {
-    const inMarketplace = join(at, "..", "plugin-spn-devex", "src", TEMPLATE_IN_DEVEX);
-    if (existsSync(inMarketplace)) return resolve(inMarketplace);
-    const installed = join(at, "..", "spn-devex");
-    if (existsSync(installed)) {
-      const versions = readdirSync(installed).filter((name) => /^\d+\.\d+\.\d+$/.test(name))
-        .sort((one, two) => { const a = versionParts(two), b = versionParts(one); return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
-      for (const version of versions) {
-        const held = join(installed, version, TEMPLATE_IN_DEVEX);
-        if (existsSync(held)) return resolve(held);
-      }
-    }
-  }
-  return null;
+export function surfaceShell(named: string | undefined): string {
+  if (!named) return SURFACE_SHELL;
+  const file = resolve(named);
+  if (!existsSync(file)) throw new UsageFault(`names the surface page template \`${file}\`, and nothing is there. Leave \`--template\` out to use the tool's own shell.`);
+  return readFileSync(file, "utf8");
 }
 
 // What runs in the page, as text: this file is checked without a browser's types.
@@ -132,11 +115,7 @@ export async function run(args: string[]): Promise<number> {
   if (notesFile && !existsSync(resolve(notesFile))) throw new UsageFault(`names \`${notesFile}\`, and nothing is there.`);
   const notes: Note[] = notesFile ? JSON.parse(readFileSync(resolve(notesFile), "utf8")) : [];
 
-  const named = words.value("template");
-  const found = named ? resolve(named) : templateBeside();
-  if (found === null) throw new UsageFault("finds no surface page template beside this plugin: the spn-devex plugin's copy is not installed next to spn-surface. Pass `--template <file>`, the `surface-page-template.html` of the spn-devex plugin's refs.");
-  const templateFile = found;
-  if (!existsSync(templateFile)) throw new UsageFault(`names the surface page template \`${templateFile}\`, and nothing is there. Pass \`--template <file>\`, the \`surface-page-template.html\` of the spn-devex plugin's refs.`);
+  const shell = surfaceShell(words.value("template"));
 
   const entry = playwrightPath();
   if (!entry) {
@@ -168,7 +147,7 @@ export async function run(args: string[]): Promise<number> {
       css = css.split(`url("${relative}")`).join(`url("fonts/${name}")`).split(`url(${relative})`).join(`url(fonts/${name})`);
     }
     const name = words.value("name") ?? (await page.title()) ?? "Page";
-    const copy = fillTemplate(readFileSync(templateFile, "utf8"), pageMarkup(read.html, css), { name, ds: words.value("ds") ?? "", appCss: words.value("app-css") ?? "" });
+    const copy = fillTemplate(shell, pageMarkup(read.html, css), { name, ds: words.value("ds") ?? "", appCss: words.value("app-css") ?? "" });
     const out = join(folder, `${slugOf(name)}.html`);
     writeFileSync(out, copy);
     console.log(`OK ${out}: copied ${url} into the surface page template · ${read.fontUrls.length} fonts · ${Math.round(copy.length / 1024)} KB`);

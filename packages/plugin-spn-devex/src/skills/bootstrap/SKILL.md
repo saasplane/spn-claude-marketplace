@@ -79,7 +79,7 @@ spnutils workspace init <code> --name "<Name>" [--github <org>]
 
 ```
 .spndevex/workstreams/open/{NNN}-organization/
-  approach.html                     the page, from the plugin's template: masthead, Why, What, Plan, Open
+  approach.html                     the page, written by `workstream open`: masthead, Why, What, Plan, Open
   arcs/
     ideate/                         the flow: its layout.json holds every section of the part, and the answers
       layout.json                   written by `workstream layout write`, changed only by the layout commands
@@ -92,7 +92,7 @@ spnutils workspace init <code> --name "<Name>" [--github <org>]
 
 Write these in order, before the founder is asked anything more (`RULE.DEVEX.FUNCTION.108` · MUST · skill:spn-devex/bootstrap):
 
-1. **The page.** Copy `refs/devex/workspace/docs/templates/workstream/approach-template.html` to `approach.html`. Its masthead reads `{NNN} - Organization`; its Why quotes the product sentence; its What has one entry per arc.
+1. **The page.** `spn-devex workstream open` writes `approach.html`. Its masthead reads `{NNN} - Organization`; its Why quotes the product sentence; its What has one entry per arc.
 2. **The sections**, with what the chat questions told as Known:
 
    ```sh
@@ -102,7 +102,7 @@ Write these in order, before the founder is asked anything more (`RULE.DEVEX.FUN
    Every other section is written `PENDING` with its Needed and its Waits on. The layout is kept beside the workstream's record, and the command prints one `spn-devex workstream page add {NNN} --title … --summary …` line for each part of the layout.
 3. **The pages**, by the lines it printed, each run as printed. Each part of a page is added after by `workstream part add <page-id> --kind <kind> --title <text>`. A partner's older arc-shaped workstream, which `open` still reads, prints `arc edit` lines instead, and those are run the old way.
 4. **The decisions**, one `spn-devex workstream decision add {NNN} --kind DIRECTION --words <text> --part <part-id>` for each part, saying the layout opened it, which is the ideate proposal (`RULE.DEVEX.WORKSPACE.539` · MUST · skill:spn-devex/bootstrap). None of them is empty, because every section names what it waits on.
-5. **The previews.** The ideate preview holds the Ground table and the flow round by round, each section with Known, Needed and Waits on; each arc's preview holds its tree of where it lands, each leaf `— not yet decided`. Copy `arc-template.html` for each and take out every slot they do not fill.
+5. **The previews.** The ideate preview holds the Ground table and the flow round by round, each section with Known, Needed and Waits on; each arc's preview holds its tree of where it lands, each leaf `— not yet decided`. Start each with `spn-devex docs page new arc <path>` and take out every slot it does not fill.
 6. **The Plan rows**: `spn-devex docs cycles write {NNN}`. No stamp is kept on a Plan row, and `spn-devex workstream state check {NNN}` then reads no finding.
 
 **The second workstream, 002, is written the same way**, when the partner takes it, with `--part first-build` and its own subject. **The layout is read-only.** The parts, rounds, sections, views and arcs come from the data, never from you; a change to them is a change to the book and the plugins (`RULE.DEVEX.WORKSPACE.540` · MUST · skill:spn-devex/bootstrap). A part that does not apply is struck, not deleted.

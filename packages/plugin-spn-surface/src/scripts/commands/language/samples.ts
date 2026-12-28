@@ -17,7 +17,7 @@ import { basename, dirname, join, relative, resolve } from "node:path";
 import { DOCS, surfacePagesDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { type Action, FLAG, UsageFault, VALUE, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { readCarriedCatalogue, specsRoot } from "../catalogue/show.ts";
-import { templateBeside } from "../page/copy.ts";
+import { surfaceShell } from "../page/copy.ts";
 import { bookFrom, findLanguage, loadData, type LanguageData } from "./_folder.ts";
 import { unnamedTypes } from "./_trees/data.ts";
 import { INDEX_SHELL } from "./_trees/index-shell.ts";
@@ -59,13 +59,12 @@ function write(args: string[]): number {
   if (!catalogue) throw new UsageFault(`found no catalogue at ${catalogueFolder}; name its folder with \`--catalogue <folder>\`.`);
   const out = resolve(words.value("out") ?? (book ? join(surfacePagesDir(join(book, DOCS)), language) : ""));
   if (!out || out === resolve("/")) throw new UsageFault("needs `--out <dir>`, because no book was found to put the samples in.");
-  const templateFile = words.value("template") ?? templateBeside();
-  if (!templateFile || !existsSync(templateFile)) throw new UsageFault("found no surface page template; name it with `--template <file>`.");
+  const shell = surfaceShell(words.value("template"));
   const spec = JSON.parse(readFileSync(specFile, "utf8")) as Spec;
   const quiet = words.given("quiet");
   // The words the trees draw come from `--words <file>`; a language holds no samples.json now. The records are a dataset's: none here.
   const options: Parameters<typeof draw>[0] & { data: ReturnType<typeof loadData>["data"] | null } = {
-    indexShell: INDEX_SHELL, language, catalogue, spec, out, template: readFileSync(templateFile, "utf8"), ds: words.value("ds") ?? installedVersion(), theme: { app: words.value("app") ?? null, theme: words.value("theme") ? resolve(words.value("theme") as string) : null },
+    indexShell: INDEX_SHELL, language, catalogue, spec, out, template: shell, ds: words.value("ds") ?? installedVersion(), theme: { app: words.value("app") ?? null, theme: words.value("theme") ? resolve(words.value("theme") as string) : null },
     assets: words.value("assets") ? resolve(words.value("assets") as string) : null, place: words.value("place") ?? `SaaS Plane · ${book ? resolve(book).split("/").pop() : language}`,
     only: words.value("only"), log: (line) => { if (!quiet) console.log(line); },
     data: located?.folder && (existsSync(join(located.folder, "data")) || existsSync(join(located.folder, "dataset.json"))) ? loadData(located.folder).data : null,

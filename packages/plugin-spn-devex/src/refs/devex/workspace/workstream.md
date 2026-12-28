@@ -1349,7 +1349,7 @@ so the coordinator reads a tree that is still moving. Every order says so under 
 **Every arc has its page from the write that opens it, and it holds what must be seen or worded for
 the developer to decide** — a look, a rule's wording, a tree; for a pin move, a rename or a change its
 rows can list, that is the list. It has one, by a fixed name, `notes/<arc>/arc.html`, copied from
-`arc-template.html` (`RULE.DEVEX.WORKSPACE.254` · MUST · check:workstream-owner), and it is drawn from the arc's sheet entries rather than typed again: an outline of the changes in the order they connect, one line for each file, and a code block only for an entry marked `judged`. There is no `previews/` folder: each
+the `arc` skeleton of `docs page new` (`RULE.DEVEX.WORKSPACE.254` · MUST · check:workstream-owner), and it is drawn from the arc's sheet entries rather than typed again: an outline of the changes in the order they connect, one line for each file, and a code block only for an entry marked `judged`. There is no `previews/` folder: each
 proposal the arc makes is a section of its one page, and a `*preview*.html` anywhere else under an arc
 fails `workstream state check`. A sample is a real file of the kind
 the work produces — a template, a report, a document. It keeps its own format and its own name, lives
@@ -1438,7 +1438,7 @@ already decided on its arcs, and never today's code as it stands. A few surface 
 and open with a masthead. Many samples are browsed through `samples/index.html`, which opens each one as it
 is. `workstream state check` names a sample built with the page template; a sample of a book page the work
 produces passes, its masthead's `Type` naming the page kind, such as `Approach`, or its name the book
-template it is a review copy of, such as `blocks-template.html`.
+skeleton it is a review copy of.
 
 **Draw *Where it lands* as one folder tree for each repository** (`RULE.DEVEX.WORKSPACE.238` · MUST · check:doc-check). A
 reviewer understands a change by browsing folders, and a path in a table cell has to be put together in
@@ -1500,7 +1500,7 @@ how thorough you were goes into the arc's log.
 
 **A preview outside any workstream uses the same template** (`RULE.DEVEX.WORKSPACE.209` · MUST · skill:spn-devex/ideate). When
 the developer asks for something no workstream owns and it must be shown as a page, copy
-`arc-template.html`, name the page `<subject>-preview.html`, and write it into the
+the `arc` skeleton of `docs page new`, name the page `<subject>-preview.html`, and write it into the
 session's scratch folder. Leave out the link back to an approach page; the status badge links nothing and reads `PROPOSED` until the developer answers and `DECIDED` after. Hand it over
 as its full path. Publish it only when the developer asks, and then give them the link. When a
 workstream opens for the work, move the page to its first arc's `notes/N<nnn>/arc.html`.

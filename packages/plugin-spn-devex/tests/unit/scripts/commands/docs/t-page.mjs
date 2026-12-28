@@ -10,6 +10,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { ARTIFACT, CONSTRUCT_PAGES, POCKET, SEAT } from "../../../../../../plugin-support-lib/src/lib/docs-tree.ts";
+import { furniture } from "../../../../../src/scripts/commands/docs/_lib.ts";
 import { OWN_COPY, linksSharedStyles, sharedStyles } from "../../../../../../plugin-support-lib/src/lib/page-styles.ts";
 
 const TOOL = resolve(PLUGIN, "src", "scripts", "cli.ts");
@@ -100,12 +101,13 @@ const lacks = (s) => (got) => !String(got).includes(s);
     // asserts the count of pages it read as well as the finding it does not report.
     one("and the page it produced is the page the audit expects: the audit reads both pages and reports no `produced` finding",
         run(ws, ["audit", "check", POCKET_DOCS]), (g) => /over 2 pages|clean — 2 pages/.test(g) && !/produced/.test(g));
-    // A PRODUCED PAGE CARRIES THE TEMPLATE'S TWO LINES, AND NOTHING ELSE OF ITS FURNITURE. The line
+    // A PRODUCED PAGE CARRIES THE TOOL'S TWO LINES, AND NOTHING ELSE OF ITS FURNITURE. The line
     // that links the shared stylesheet sits above the page, and the line that loads the shared
     // script closes it. Both are read from the book's own template, so the version is the book's.
-    const bookTemplate = readFileSync(resolve(templates, "docs", "pages", "construct-template.html"), "utf8");
-    const linkLine = bookTemplate.match(/<link\b[^>]*docs-language\.css"[^>]*>/)[0];
-    const scriptLine = bookTemplate.match(/<script\b[^>]*docs-page\.js"[^>]*><\/script>/)[0];
+    // The book keeps no HTML template, so the two lines are the tool's own: the newest cut of the shared files.
+    const lines = furniture(templates);
+    const linkLine = lines.stylesheet;
+    const scriptLine = lines.script;
     const pagePath = pageOf("01-core", "thing");
     const seatPath = `docs/${SEAT.constructs}/01-core/thing.md`;
     one("a section head carries no number — a heading is a name", page, (g) => !/class="sds-number"/.test(g));
@@ -119,26 +121,6 @@ const lacks = (s) => (got) => !String(got).includes(s);
         (g) => { const scripts = [...g.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]; return scripts.length === 1 && scripts[0][1].trim() === ""; });
     one("every class the producer writes opens with `sds-`", page,
         (g) => { const names = [...g.matchAll(/class="([^"]+)"/g)].flatMap((found) => found[1].split(" ")); return names.length > 10 && names.every((name) => name.startsWith("sds-")); });
-
-    // A template that also holds a style block and a script with code gives the same page: the two
-    // lines are taken, and nothing else.
-    const more = mkdtempSync(join(tmpdir(), "spn-templates-"));
-    mkdirSync(join(more, "docs", "pages"), { recursive: true });
-    writeFileSync(join(more, "docs", "pages", "construct-template.html"),
-                  bookTemplate + "\n<style>.mine{color:red}</style>\n<script>/* a script with code */</script>\n");
-    process.env.SPN_TEMPLATES = more;
-    run(ws, ["page", "write", seatPath]);
-    one("a style block and a script with code in the template never reach a produced page", readAt(ws, pagePath), page);
-
-    // KNOWN-BAD: a template with no line that loads the shared stylesheet. A page produced from it
-    // would link no shared file, so the command refuses and the page on disk stays as it is.
-    writeFileSync(join(more, "docs", "pages", "construct-template.html"), bookTemplate.replace(linkLine, ""));
-    const refused = run(ws, ["page", "write", seatPath]);
-    one("known-bad: a template with no line that loads the shared stylesheet is refused, and the finding names the file",
-        refused, (g) => g.includes("RULE page") && g.includes("holds no line that loads `docs-language.css`"));
-    one("and nothing is written: the page on disk is the page it was", readAt(ws, pagePath), page);
-    process.env.SPN_TEMPLATES = templates;
-    rmSync(more, { recursive: true, force: true });
 
     // A PAGE ON DISK THAT LINKS NO SHARED STYLESHEET HOLDS ITS OWN COPY OF THE STYLES. `check` names
     // it once and compares none of its markup; `write` is what moves it.
@@ -164,22 +146,8 @@ const lacks = (s) => (got) => !String(got).includes(s);
         run(ws, ["page", "check", seatPath]), (g) => g.includes("RULE page") && g.includes("edited by hand") && !g.includes("RULE styles"));
     run(ws, ["page", "write", seatPath]);
 
-    // THE TEMPLATE'S FOOTER IS A NOTE TO ITS AUTHOR, never furniture. Copied into every produced
-    // page, readers of 122 construct pages met "A template from the plain-language rewrite · copy it …", and an
-    // edit to the note made every one of them stale at once. The template here carries a marked
-    // footer, so the case fails if any of it reaches the page.
-    const noted = mkdtempSync(join(tmpdir(), "spn-templates-"));
-    mkdirSync(join(noted, "docs", "pages"), { recursive: true });
-    writeFileSync(join(noted, "docs", "pages", "construct-template.html"),
-      bookTemplate.replace(/<footer>[\s\S]*?<\/footer>/, "") +
-      "\n<footer>AUTHOR-NOTE: copy this template, keep the comments</footer>\n");
-    process.env.SPN_TEMPLATES = noted;
-    run(ws, ["page", "write", `docs/${SEAT.constructs}/01-core/thing.md`]);
-    const footed = readAt(ws, pageOf("01-core", "thing"));
-    process.env.SPN_TEMPLATES = templates;
-    rmSync(noted, { recursive: true, force: true });
-    one("the template's author note never reaches a produced page", footed, (g) => !/AUTHOR-NOTE/.test(g) && !/<footer>/.test(g));
-    one("nor does the book template's own footer", page, (g) => !/A template from workstream/.test(g) && !/<footer>/.test(g));
+    // THE PRODUCED PAGE HAS NO FOOTER: the book keeps no template to carry a note, and the producer writes none.
+    one("a produced page carries no footer", page, (g) => !/<footer>/.test(g));
 
     // THE LINE UNDER THE TITLE IS THE SEAT BLOCK'S `description` FIELD (RULE.DEVEX.WORKSPACE.187). A seat that moved its
     // promise line into the field lost it from the page while the producer ignored the key, so the

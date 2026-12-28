@@ -1141,7 +1141,7 @@ console.log("\n=== doc-check — every page from a template, a shown command, an
   const sample = join(stream(TMP, "097-x", "open"), "notes", "N001", "samples", "home.html");
   const FRAME = '<div class="sds-page"><div class="sds-wrap"><div class="sds-masthead"></div></div></div>';
   const frames = (path, text) => docCheck.check(path, text).filter(([, m]) => m.includes("RULE.DEVEX.WORKSPACE.554"));
-  say("[MKT.HOOKS.529] red: a bare page of the public pocket is named, with the page template", frames(bare, `<!doctype html>${STYLES.stylesheet}<p>bare</p>`).length === 1 && frames(bare, `<!doctype html>${STYLES.stylesheet}<p>bare</p>`)[0][1].includes("page-template.html"));
+  say("[MKT.HOOKS.529] red: a bare page of the public pocket is named, with the page template", frames(bare, `<!doctype html>${STYLES.stylesheet}<p>bare</p>`).length === 1 && frames(bare, `<!doctype html>${STYLES.stylesheet}<p>bare</p>`)[0][1].includes("docs page new page"));
   say("[MKT.HOOKS.529] green: a page with the frame is silent on that", frames(framed, `<!doctype html>${STYLES.stylesheet}${FRAME}`).length === 0);
   say("[MKT.HOOKS.529] red: a page in an arc's own notes needs the frame too", frames(notes, `<!doctype html>${STYLES.stylesheet}<p>bare</p>`).length === 1);
   say("[MKT.HOOKS.529] green: a sample under samples/ is a view of the work, never a docs page", frames(sample, `<!doctype html>${STYLES.stylesheet}<p>bare</p>`).length === 0);

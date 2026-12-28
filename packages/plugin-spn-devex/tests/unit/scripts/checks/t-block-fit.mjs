@@ -134,7 +134,7 @@ ok("[MKT.HOOKS.530] every figure hint is SOFT", blockFit(md(STEPS), false, "seat
 
 console.log("=== a page with no template's frame (RULE.DEVEX.WORKSPACE.554)");
 const FRAMED = '<div class="sds-page"><div class="sds-wrap"><header class="sds-masthead"><h1>x</h1></header></div></div>';
-ok("[MKT.HOOKS.529] red: a bare page is a finding that names the page template", templateFrameFindings("<p>hi</p>").some(([sev, m]) => sev === "RULE" && m.includes("page-template.html") && m.includes("554")));
+ok("[MKT.HOOKS.529] red: a bare page is a finding that names the page template", templateFrameFindings("<p>hi</p>").some(([sev, m]) => sev === "RULE" && m.includes("docs page new page") && m.includes("554")));
 ok("[MKT.HOOKS.529] green: .sds-page with .sds-wrap and .sds-masthead is a frame", holdsTemplateFrame(FRAMED) && templateFrameFindings(FRAMED).length === 0);
 ok("[MKT.HOOKS.529] green: the index template's index-data is a frame", holdsTemplateFrame('<script type="application/json" id="index-data">{}</script>'));
 ok("[MKT.HOOKS.529] red: .sds-page without .sds-masthead is no frame", !holdsTemplateFrame('<div class="sds-page"><div class="sds-wrap"></div></div>'));

@@ -11,7 +11,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "The blocks — what a page reaches for instead of prose",
-        "seen": "b83bc9f5"
+        "seen": "b7eac43d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -112,7 +112,7 @@ The first pass is the page kind's sections and, under each subsection, its topic
 plain sentences with no block chosen. The second pass takes each subsection in turn, reads what its content is,
 picks the block from the table in *What you type, block by block*, and writes it in its own form. A seat file's blocks are the
 spellings in this file, and `docs page write` renders them; an approach page and a preview take the same blocks
-as HTML from `blocks-template.html`. Then run `docs page check` or `docs audit`, whose SOFT findings name each
+as HTML from this chapter's table. Then run `docs page check` or `docs audit`, whose SOFT findings name each
 paragraph that should have been a block. The check runs on the saved file at every Stop and in `docs check`, not only on Write and Edit, so a page written any other way is checked too.
 
 ## Every block has a rule
