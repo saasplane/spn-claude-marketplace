@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "b1607b52"
+    "commit": "e0b2dd8d"
   },
   "rules": [
     {
@@ -6355,7 +6355,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "Every `data` and `artifacts` command takes `--store <name>`",
+      "sentence": "Every `data` command works on a dataset in any of its three places, and `--in git|storage|service` names the place outright",
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "heading": "data — the datasets a repository holds",
       "decision": "DEC.DEVEX.UTILS.545",
@@ -17771,7 +17771,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A link to another bundle is written `site:{repo}/{code}/{page}` or `dataset:{repo}/{code}/{record-type}/{id}`, with no version and no host, and a link inside one bundle is relative",
+      "sentence": "A link to another bundle is written `site:{code}/{page}` or `dataset:{code}/{record-type}/{id}`, with no version and no host, and a link inside one bundle is relative",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "Links bind a site to a site or a dataset by an environment key",
       "decision": "DEC.DEVEX.WORKSPACE.654",
@@ -29708,7 +29708,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "An artifact site reads a dataset only through the seam, by `dataset:{repo}/{code}/{record-type}/{id}`, and holds its sign-ins and its pages as records of its own dataset.",
+      "sentence": "An artifact site reads a dataset only through the seam, by `dataset:{code}/{record-type}/{id}`, and holds its sign-ins and its pages as records of its own dataset.",
       "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
       "heading": "One seam, one form",
       "decision": null,
@@ -30455,6 +30455,131 @@
           "plugin": "spn-devex",
           "path": "skills/test/SKILL.md",
           "heading": "Data and isolation"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.358",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A dataset's code, and a site's, leads with the codes of the level it belongs to, is unique in the organization, and is the name of its folder",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "Codes lead with the level",
+      "decision": "DEC.SUPPORT.APPS.358",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Codes, places and one writer"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.359",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A dataset lives in one of three places, git by default, and only a dataset published from a repository has an estate row",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "Three places",
+      "decision": "DEC.SUPPORT.APPS.359",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Codes, places and one writer"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.360",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "Commands are the one writer of a dataset in every place, and a hand edit of a record's JSON is refused",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "One writer and one engine",
+      "decision": "DEC.SUPPORT.APPS.360",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Codes, places and one writer"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "The agent's commands"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.361",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "One command set works on a dataset in every place, through the one seam and its providers",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "The agent's commands",
+      "decision": "DEC.SUPPORT.APPS.361",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Codes, places and one writer"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.362",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "The dataset service is one app that Support ships, `DSETS`, turned on by an app row at the level that needs it, and its public deployment reads public datasets through a database role that cannot see a private row",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "The dataset service",
+      "decision": "DEC.SUPPORT.APPS.362",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Codes, places and one writer"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -31441,7 +31566,7 @@
         "skill": "spn-infra/release"
       },
       "class": "stated in a skill",
-      "sentence": "A platform environment's resources are the platform resources plus resource spaces",
+      "sentence": "A platform environment's resources are its engines plus resource spaces",
       "chapter": "04-capabilities/02-support/05-infra/02-packages/01-manifests.md",
       "heading": "Providers are a pattern, at both scopes",
       "decision": "DEC.SUPPORT.INFRA.050",
@@ -32554,7 +32679,7 @@
       "class": "guidance",
       "sentence": null,
       "chapter": "04-capabilities/02-support/05-infra/02-packages/01-manifests.md",
-      "heading": "An app is a row, and a row is a grant",
+      "heading": "An app row names its source",
       "decision": null,
       "restated": [
         {
@@ -34052,15 +34177,15 @@
         "skill": "spn-infra/implement"
       },
       "class": "stated in a skill",
-      "sentence": "The organization and each platform environment hold a static pair, a public bucket and a private one, as each level's default, and nothing declares them",
-      "chapter": "04-capabilities/02-support/05-infra/04-resources/01-resources.md",
-      "heading": "The static pair stands at each level, and no declaration names it",
+      "sentence": "Each level also holds a static pair, a public bucket and a private one, and the template writes its `static` block",
+      "chapter": "02-constructs/02-support/05-infra/04-resources.md",
+      "heading": "Storage and provider",
       "decision": "DEC.SUPPORT.INFRA.166",
       "restated": [
         {
           "plugin": "spn-infra",
           "path": "refs/support/infra/resources.md",
-          "heading": "The static pair stands at each level, and no declaration names it"
+          "heading": "The static pair stands at each level, and the template writes it"
         },
         {
           "plugin": "spn-infra",
@@ -34076,7 +34201,7 @@
         "skill": "spn-infra/implement"
       },
       "class": "stated in a skill",
-      "sentence": "An estate lists the artifact bundles it hosts, and a bundle's hosting has no owner",
+      "sentence": "An estate lists, at each level, the sites and datasets that deploy copies from a repository into that level's static pair, and a bundle's hosting has no owner",
       "chapter": "04-capabilities/02-support/05-infra/08-operate/01-deployments.md",
       "heading": "Artifacts are an estate row",
       "decision": null,
@@ -34105,7 +34230,7 @@
         "skill": "spn-infra/implement"
       },
       "class": "stated in a skill",
-      "sentence": "The organization declares only `home`, one code of its `regions`, and `providers.local.ports { first: 9500, last: 9999 }`, and `infra organization up` stands the rest",
+      "sentence": "For its network the organization declares only `home`, one code of its `regions`, and `providers.local.ports { first: 9500, last: 9999 }`, and `infra organization up` stands the rest",
       "chapter": "04-capabilities/02-support/05-infra/01-shape/03-providers.md",
       "heading": "The organization stands a private network, and declares two things for it",
       "decision": "DEC.SUPPORT.INFRA.168",
@@ -34147,7 +34272,7 @@
         {
           "plugin": "spn-infra",
           "path": "refs/support/infra/resources.md",
-          "heading": "The static pair stands at each level, and no declaration names it"
+          "heading": "The static pair stands at each level, and the template writes it"
         }
       ]
     },
@@ -34160,7 +34285,7 @@
       "class": "stated in a skill",
       "sentence": "No bucket name takes a random suffix",
       "chapter": "04-capabilities/02-support/05-infra/04-resources/01-resources.md",
-      "heading": "The static pair stands at each level, and no declaration names it",
+      "heading": "The static pair stands at each level, and the template writes it",
       "decision": null,
       "restated": [
         {
@@ -34216,7 +34341,7 @@
         "skill": "spn-infra/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A bundle's exposure is a fact of the estate row, never of the bundle: each deployment says `expose`, `PUBLIC` or `PRIVATE`, and a bundle that says `privateOnly` is refused a `PUBLIC` deployment",
+      "sentence": "A bundle's exposure is a fact of the estate row, never of the bundle: each row says `expose`, `PUBLIC` or `PRIVATE`, and a bundle that says `privateOnly` is refused a `PUBLIC` row",
       "chapter": "04-capabilities/02-support/05-infra/08-operate/01-deployments.md",
       "heading": "Artifacts are an estate row",
       "decision": null,
@@ -34248,7 +34373,7 @@
         {
           "plugin": "spn-infra",
           "path": "refs/support/infra/resources.md",
-          "heading": "The static pair stands at each level, and no declaration names it"
+          "heading": "The static pair stands at each level, and the template writes it"
         },
         {
           "plugin": "spn-infra",
@@ -34278,6 +34403,345 @@
           "plugin": "spn-infra",
           "path": "refs/support/infra/resources.md",
           "heading": "Locally, a workspace answers over HTTP from one host"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/run/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.176",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "An estate declares what it runs at three levels, and each level speaks one grammar",
+      "chapter": "02-constructs/02-support/05-infra/04-resources.md",
+      "heading": "Three levels",
+      "decision": "DEC.SUPPORT.INFRA.176",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The two estate files, by level"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/modules.md",
+          "heading": "A module runs at one of three levels"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/packages.md",
+          "heading": "Three levels, one grammar"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/resources.md",
+          "heading": "Three levels, one grammar"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/shape/naming.md",
+          "heading": "The resource name grammar"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "1 · Locate the node"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/new/SKILL.md",
+          "heading": "What the manifest must carry"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.177",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "`np` and `prod` are reserved, and no environment's `setup` may take either",
+      "chapter": "04-capabilities/02-support/05-infra/01-shape/02-coordinates.md",
+      "heading": "A name decides nothing",
+      "decision": "DEC.SUPPORT.INFRA.177",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The two estate files, by level"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/README.md",
+          "heading": "3 · A person writes choices — and nothing else"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/packages.md",
+          "heading": "Three levels, one grammar"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/shape/naming.md",
+          "heading": "The resource name grammar"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "2 · Edit — a person writes choices, and nothing else"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.178",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "The organization and shared levels stand in the layers that already own their accounts, and only the organization may add a cluster",
+      "chapter": "04-capabilities/02-support/05-infra/03-blueprints/01-layers.md",
+      "heading": "The five",
+      "decision": "DEC.SUPPORT.INFRA.178",
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/apps.md",
+          "heading": "An app runs at the level that declares it"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/blueprints.md",
+          "heading": "The five layers"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.179",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A row names its source as `repo`, one of the organization's own repositories, or as `source: { package, version }`, an app SaaS Plane ships, and never both",
+      "chapter": "04-capabilities/02-support/05-infra/05-apps/01-apps.md",
+      "heading": "An app is built by you or shipped by SaaS Plane",
+      "decision": "DEC.SUPPORT.INFRA.179",
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/apps.md",
+          "heading": "An app is built by you or shipped by SaaS Plane"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/packages.md",
+          "heading": "Three levels, one grammar"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "2 · Edit — a person writes choices, and nothing else"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.180",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "An image that speaks the app contract is an app row; an image that does not is wrapped in a module, and which one an image becomes is the partner's choice",
+      "chapter": "04-capabilities/02-support/05-infra/05-apps/01-apps.md",
+      "heading": "What speaks the app contract is an app; what does not is a module",
+      "decision": "DEC.SUPPORT.INFRA.180",
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/apps.md",
+          "heading": "An app is built by you or shipped by SaaS Plane"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/modules.md",
+          "heading": "An image you do not build is a module, never an app"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.181",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "An app row sits in `apps.organization`, `apps.shared` or `apps.environment`, one row shape at every level, and the level decides where the app runs and how it reaches production",
+      "chapter": "04-capabilities/02-support/05-infra/05-apps/01-apps.md",
+      "heading": "An app runs at the level that declares it",
+      "decision": "DEC.SUPPORT.INFRA.181",
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/apps.md",
+          "heading": "An app runs at the level that declares it"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.182",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "The config tree has a seat for every level an app or a module runs at, and an environment's composition carries its workload's shared facts as globals",
+      "chapter": "04-capabilities/02-support/05-infra/06-modules/02-config.md",
+      "heading": "Each level has its seats",
+      "decision": "DEC.SUPPORT.INFRA.182",
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/modules.md",
+          "heading": "Composition is derived, never declared"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.183",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "An organization's admission trusts exactly two signers: its own pipeline, and SaaS Plane's release signer, and bootstrap sets both",
+      "chapter": "04-capabilities/02-support/05-infra/07-trust/02-chain.md",
+      "heading": "Admission trusts two signers, set at bootstrap",
+      "decision": "DEC.SUPPORT.INFRA.183",
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/trust.md",
+          "heading": "The chain from a commit to an admitted process"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.184",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "Only what deploy copies from a repository has a row",
+      "chapter": "04-capabilities/02-support/05-infra/08-operate/01-deployments.md",
+      "heading": "Artifacts are an estate row",
+      "decision": "DEC.SUPPORT.INFRA.184",
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/operate.md",
+          "heading": "Artifacts are an estate row"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/operate.md",
+          "heading": "Artifacts are an estate row"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.185",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A shared store is read only by the environments of its own workload, and no level reaches across the boundaries the levels draw",
+      "chapter": "04-capabilities/02-support/05-infra/04-resources/01-resources.md",
+      "heading": "The shared level is read by its own workload",
+      "decision": "DEC.SUPPORT.INFRA.185",
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/resources.md",
+          "heading": "Three levels, one grammar"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.186",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/run"
+      },
+      "class": "stated in a skill",
+      "sentence": "The deployments layer deploys an app SaaS Plane ships in five steps, and a version bump is the only change that moves it",
+      "chapter": "04-capabilities/02-support/05-infra/08-operate/01-deployments.md",
+      "heading": "A shipped app is pulled, verified, copied, migrated and rolled",
+      "decision": "DEC.SUPPORT.INFRA.186",
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/apps.md",
+          "heading": "An app is built by you or shipped by SaaS Plane"
         },
         {
           "plugin": "spn-infra",

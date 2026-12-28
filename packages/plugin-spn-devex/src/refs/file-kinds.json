@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "b1607b52"
+    "commit": "e0b2dd8d"
   },
   "kinds": [
     {
@@ -772,7 +772,7 @@
         "pattern": "dataset.json",
         "text": "fixed names `dataset.json`, `definitions.json` and `assets.json`; a record type's file name is its code in lowercase with dashes."
       },
-      "header": "JSON. `dataset.json` names the dataset and carries no kind of its own: what it is for is read from a known dataset's States, never a member. `definitions.json` gives each record type a CONTRACT or a FIELD definition in one layout, ARRAY, PER_RECORD or LOG; a LOG is append-only, split by one `partitionBy` field, and an update or a delete of one record is refused. A site reads a dataset only through `dataset:{repo}/{code}/{record-type}/{id}`.",
+      "header": "JSON. `dataset.json` names the dataset and carries no kind of its own: what it is for is read from a known dataset's States, never a member. `definitions.json` gives each record type a CONTRACT or a FIELD definition in one layout, ARRAY, PER_RECORD or LOG; a LOG is append-only, split by one `partitionBy` field, and an update or a delete of one record is refused. A site reads a dataset only through `dataset:{code}/{record-type}/{id}`, and a hand edit of a record's JSON is refused.",
       "template": "",
       "rules": [
         "RULE.SUPPORT.APPS.324",
