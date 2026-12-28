@@ -3,8 +3,9 @@
   "name": "spn-claude-marketplace docs",
   "description": "The docs site of spn-claude-marketplace: its settings and its own pages.",
   "referenceDate": null,
+  "owner": "FOUNDATION",
   "isActive": true,
-  "updatedAt": "2026-12-28T17:18:05.044Z",
+  "updatedAt": "2026-12-28T18:57:47.091Z",
   "sources": [
     {
       "path": "CONCEPT.md",
@@ -196,7 +197,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/05-scripts.md",
-      "hash": "95d707d6b862a40278a0e8fc52415ffac8b76244097e11adb4cabfe07c9ef703"
+      "hash": "a18384bd28bfca7d7610dfeab10c1066bd4d8268a2c12a273d1876270b09baf8"
     },
     {
       "path": "docs/03-behaviors/01-devex/06-refs.md",

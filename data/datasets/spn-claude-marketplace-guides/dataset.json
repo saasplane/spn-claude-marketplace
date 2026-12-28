@@ -3,5 +3,7 @@
   "name": "Marketplace guides items",
   "description": "The items of the guides site: GUIDE_TASK, GUIDE_CATEGORY. The site itself is data/sites/spn-claude-marketplace-guides-site.",
   "referenceDate": null,
-  "isActive": true
+  "owner": "FOUNDATION",
+  "isActive": true,
+  "updatedAt": "2026-12-28T18:48:12.425Z"
 }

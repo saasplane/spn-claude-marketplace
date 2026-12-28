@@ -2,8 +2,8 @@
   "code": "DEVEX_WHAT_PEOPLE_CAN_DO",
   "slug": "behaviors",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-27T10:57:35.849Z",
-  "updatedAt": "2026-12-27T10:57:35.849Z",
+  "publishedAt": "2026-12-25T12:17:23.000Z",
+  "updatedAt": "2026-12-25T12:17:23.000Z",
   "name": "Behaviors in spn-devex",
   "mtype": "SEAT",
   "categoryCode": "DEVEX",
@@ -44,7 +44,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/05-scripts.md",
-      "seen": "e2ff3228c6a980a9baea84c02cf59714b313f695"
+      "seen": "013746ac4b3ecb67b95cdbe1f46bdee36ce855ef"
     },
     {
       "path": "docs/03-behaviors/01-devex/06-refs.md",
@@ -19392,7 +19392,7 @@
                     {
                       "text": "Have the work and delivery readings built from the shared usage",
                       "id": "MKT.SCRIPTS.759",
-                      "description": "Report refresh writes DVX.WORK readings (Support's SPDSTInsightsWorkReading), one for each person, day and stage: the signed-in person's from this machine's ledger with the workstream, the other logins' from the usage log with no workstream until Support 30.0.1, and says how many turns had no price from the telemetry, and cuts DVX.DELIVERY lead time and failed releases from the shipped releases' records",
+                      "description": "Report refresh writes DVX.WORK readings (Support's SPDSTInsightsWorkReading), one for each person, day and stage, into the worklog where the workspace holds one (WORKLOG_ENTRY, spn-worklog, each with the workspace's branch and commit) and else into the insights dataset: the signed-in person's from this machine's ledger with the workstream, the other logins' from the usage log with no workstream until Support 30.0.1, and says how many turns had no price from the telemetry, and cuts DVX.DELIVERY lead time and failed releases from the shipped releases' records",
                       "titleFacts": [
                         {
                           "mtype": "CODE",

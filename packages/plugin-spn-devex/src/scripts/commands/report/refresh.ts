@@ -22,7 +22,9 @@
 // `spnutils data dataset check <dataset>`. The record types:
 //   INSIGHTS_REPORT_RUN       one for each repo and family;
 //   INSIGHTS_REFRESH          one for the run;
-//   INSIGHTS_WORK_READING     one person's finished day on a workstream at a stage (`DVX.WORK`);
+//   INSIGHTS_WORK_READING     one person's finished day on a workstream at a stage (`DVX.WORK`), where the workspace holds no worklog;
+//   WORKLOG_ENTRY             the same day in the worklog dataset (`<org>-worklog`, `spn-worklog`) where one defines it, with the
+//                             moment, branch and commit of the workspace it was written from;
 //   INSIGHTS_KPI_READING      one for each KPI and finished day the ledger and the release tags answer;
 //   INSIGHTS_DELIVERY_READING the releases of each repo (`DVX.DELIVERY`);
 //   INSIGHTS_RELEASE          each release tag a repo holds, with the cold run that proved it where one was kept;
@@ -537,8 +539,10 @@ function measureRepo(root: string, repo: string, family: Family, catalogue: any,
 /** The insights dataset's record types, and the names their folders carry under `records/`. */
 const REPORT_RUN = "INSIGHTS_REPORT_RUN", REFRESH = "INSIGHTS_REFRESH", WORK_READING = "INSIGHTS_WORK_READING", KPI_READING = "INSIGHTS_KPI_READING",
   DELIVERY_READING = "INSIGHTS_DELIVERY_READING", RELEASE = "INSIGHTS_RELEASE", TEST_RUN = "INSIGHTS_TEST_RUN";
+/** The worklog's one record type: a work reading with the moment, branch and commit it was written from. */
+const WORKLOG_ENTRY = "WORKLOG_ENTRY";
 /** Written in this order: a release names the run that proved it, so the runs go first. */
-const APPEND_ORDER = [TEST_RUN, REPORT_RUN, RELEASE, DELIVERY_READING, KPI_READING, WORK_READING, REFRESH];
+const APPEND_ORDER = [TEST_RUN, REPORT_RUN, RELEASE, DELIVERY_READING, KPI_READING, WORK_READING, WORKLOG_ENTRY, REFRESH];
 const typeFolder = (code: string): string => code.toLowerCase().replace(/_/g, "-");
 
 /** A record id: letters, digits and `. _ -`, the rest of a name made into `-`. */
@@ -553,6 +557,12 @@ function insightsDataset(workspace: string): { code: string; folder: string } | 
     if (name !== null) return { code: name, folder: join(base, name) };
   }
   return null;
+}
+
+/** The workspace's worklog: the folder beside the insights dataset that defines `WORKLOG_ENTRY`, `spn-worklog` for SaaS Plane. Null where there is none. */
+function worklogDataset(dataDir: string): { code: string; folder: string } | null {
+  const name = datasetDefining(dataDir, WORKLOG_ENTRY, "-worklog");
+  return name === null ? null : { code: name, folder: join(dataDir, name) };
 }
 
 /** The lines of every part file of a record type, read to know what the dataset already holds (never to change it). */
@@ -671,7 +681,11 @@ function run(args: string[], write: boolean): number {
   const at = withOffset(new Date());
   const caller = git(workspace, "config", "user.name") || process.env.USER || "unknown";
   const dataCommit = git(workspace, "rev-parse", "HEAD");
-  const held = Object.fromEntries(APPEND_ORDER.map((type) => [type, heldRecords(insights.folder, type)]));
+  // The work readings go to the worklog where the workspace holds one, each carrying the workspace's branch and commit.
+  const worklog = worklogDataset(dataDir);
+  const datasetOf = (type: string): { code: string; folder: string } => (type === WORKLOG_ENTRY && worklog !== null ? worklog : insights);
+  const branch = git(workspace, "rev-parse", "--abbrev-ref", "HEAD") || "unknown";
+  const held = Object.fromEntries(APPEND_ORDER.map((type) => [type, heldRecords(datasetOf(type).folder, type)]));
   const heldIds = (type: string): Set<string> => new Set(held[type].map((one) => String(one.id)));
   const pending: Record<string, any[]> = Object.fromEntries(APPEND_ORDER.map((type) => [type, []]));
   const add = (type: string, ...more: any[]) => { const ids = heldIds(type); for (const one of more) if (!ids.has(one.id) && !pending[type].some((other) => other.id === one.id)) pending[type].push(one); };
@@ -728,8 +742,13 @@ function run(args: string[], write: boolean): number {
     const finished = machine.rows.filter((row) => row.dimensions.DAY < today);
     const readings = [...(shared === null ? [] : datasetWorkReadings(shared, today, person)), ...(person === null ? [] : machineWorkReadings(finished, person))];
     if (person === null && finished.length) notes.push("! DVX.WORK: this machine's own days are not written; no signed-in person could be read (set `git config user.email`)");
-    const fresh = readings.filter((one) => !heldIds(WORK_READING).has(one.id));
-    if (fresh.length) { add(WORK_READING, ...fresh); const said = describeNotes(all.notes); if (said) notes.push(said); }
+    const fresh = readings.filter((one) => !heldIds(WORK_READING).has(one.id) && !heldIds(WORKLOG_ENTRY).has(one.id));
+    const written = new Date().toISOString();
+    if (fresh.length) {
+      if (worklog === null) add(WORK_READING, ...fresh);
+      else add(WORKLOG_ENTRY, ...fresh.map((one) => ({ ...one, at: written, branch, commit: dataCommit })));
+      const said = describeNotes(all.notes); if (said) notes.push(said);
+    }
     else notes.push("! DVX.WORK: no finished day to add");
     const last = (code: string) => lastKpiDay(held[KPI_READING], code);
     const kpis = [
@@ -753,13 +772,13 @@ function run(args: string[], write: boolean): number {
   const commands: string[] = [];
   for (const type of types) {
     console.log(`  ${type}: ${pending[type].length} (${pending[type].slice(0, 3).map((one) => one.id).join(", ")}${pending[type].length > 3 ? ", …" : ""})`);
-    commands.push(`spnutils data record append ${insights.code} ${type} --file ${folder === null ? `<batch of ${type}>` : writeBatch(folder, type, pending[type])}`);
+    commands.push(`spnutils data record append ${datasetOf(type).code} ${type} --file ${folder === null ? `<batch of ${type}>` : writeBatch(folder, type, pending[type])}`);
   }
   for (const note of notes) console.log(note);
   if (total > 0) {
     console.log(folder === null ? "run, in this order, after a write:" : `batches written to ${folder}; run, in this order, from the workspace:`);
     for (const command of commands) console.log(`  ${command}`);
-    console.log(`then: spnutils data dataset check ${insights.code}`);
+    console.log(`then: spnutils data dataset check ${insights.code}${pending[WORKLOG_ENTRY].length > 0 && worklog !== null ? ` and spnutils data dataset check ${worklog.code}` : ""}`);
   }
   return 0;
 }

@@ -2,8 +2,8 @@
   "code": "DEVEX_SCRIPTS",
   "slug": "scripts",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-27T10:57:35.846Z",
-  "updatedAt": "2026-12-27T10:57:35.846Z",
+  "publishedAt": "2026-12-25T12:17:23.000Z",
+  "updatedAt": "2026-12-25T12:17:23.000Z",
   "name": "Scripts",
   "mtype": "SEAT",
   "categoryCode": "DEVEX",
@@ -37,7 +37,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/05-scripts.md",
-      "seen": "e2ff3228c6a980a9baea84c02cf59714b313f695"
+      "seen": "013746ac4b3ecb67b95cdbe1f46bdee36ce855ef"
     }
   ],
   "body": {
