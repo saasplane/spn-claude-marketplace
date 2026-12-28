@@ -100,7 +100,7 @@ data/datasets/<code>/
   assets.json         SPDatasetAsset[]: id, path, source, licence, isActive
 ```
 
-`CANDIDATE` gives `records/candidate.json`; `HIR_CANDIDATE` gives the address segment `hir-candidate`, so a link reads `dataset:spn-hrg-hiring/hir-candidate/hannah-weiss`. Codes stay as they are in JSON, registries and commands. A command writes the folder, and the check refuses anything outside it and any hand edit of a record file.
+`CANDIDATE` gives `records/candidate.json`; `HIR_CANDIDATE` gives the address segment `hir-candidate`, so a link reads `dataset:spn-hrg-sample/hir-candidate/hannah-weiss`. Codes stay as they are in JSON, registries and commands. A command writes the folder, and the check refuses anything outside it and any hand edit of a record file.
 
 A record on disk is a plain object, member to raw value ([`values.md`](values.md) has each field type's raw form). **Every record carries its `id` and `isActive`**, true or false: a file that leaves `isActive` out is refused, and the same holds for each definition, each field entry and each asset. The check refuses a missing required member, a value of the wrong raw form, an option code not among its options, a linked id its record type does not hold, an asset id not in `assets.json` or a file that does not exist, and a member the definition does not know.
 

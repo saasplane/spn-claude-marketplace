@@ -559,6 +559,21 @@ function insightsDataset(workspace: string): { code: string; folder: string } | 
   return null;
 }
 
+/**
+ * The work readings a refresh appends, and where: a reading already held in either the insights dataset or the worklog is
+ * left out, and the rest go to the worklog (`WORKLOG_ENTRY`, each with the moment, branch and commit it is written from)
+ * where the workspace holds one, else to the insights dataset (`INSIGHTS_WORK_READING`) as they are.
+ */
+export function prepareWorkBatch<T extends { id: string }>(
+  readings: T[], held: { work: Set<string>; worklog: Set<string> }, hasWorklog: boolean,
+  written: { at: string; branch: string | null; commit: string | null },
+): { type: string; records: Record<string, unknown>[] } {
+  const fresh = readings.filter((one) => !held.work.has(one.id) && !held.worklog.has(one.id));
+  return hasWorklog
+    ? { type: WORKLOG_ENTRY, records: fresh.map((one) => ({ ...one, at: written.at, branch: written.branch, commit: written.commit })) }
+    : { type: WORK_READING, records: fresh };
+}
+
 /** The workspace's worklog: the folder beside the insights dataset that defines `WORKLOG_ENTRY`, `spn-worklog` for SaaS Plane. Null where there is none. */
 function worklogDataset(dataDir: string): { code: string; folder: string } | null {
   const name = datasetDefining(dataDir, WORKLOG_ENTRY, "-worklog");
@@ -742,11 +757,10 @@ function run(args: string[], write: boolean): number {
     const finished = machine.rows.filter((row) => row.dimensions.DAY < today);
     const readings = [...(shared === null ? [] : datasetWorkReadings(shared, today, person)), ...(person === null ? [] : machineWorkReadings(finished, person))];
     if (person === null && finished.length) notes.push("! DVX.WORK: this machine's own days are not written; no signed-in person could be read (set `git config user.email`)");
-    const fresh = readings.filter((one) => !heldIds(WORK_READING).has(one.id) && !heldIds(WORKLOG_ENTRY).has(one.id));
-    const written = new Date().toISOString();
-    if (fresh.length) {
-      if (worklog === null) add(WORK_READING, ...fresh);
-      else add(WORKLOG_ENTRY, ...fresh.map((one) => ({ ...one, at: written, branch, commit: dataCommit })));
+    const batch = prepareWorkBatch(readings, { work: heldIds(WORK_READING), worklog: heldIds(WORKLOG_ENTRY) }, worklog !== null,
+      { at: new Date().toISOString(), branch, commit: dataCommit });
+    if (batch.records.length) {
+      add(batch.type, ...batch.records);
       const said = describeNotes(all.notes); if (said) notes.push(said);
     }
     else notes.push("! DVX.WORK: no finished day to add");

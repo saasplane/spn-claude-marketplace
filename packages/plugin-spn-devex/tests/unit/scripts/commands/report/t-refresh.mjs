@@ -7,13 +7,15 @@
 // as the real command would. It proves: the product map is read from the page, the measure is taken at the default-branch head through a detached worktree
 // that is removed, one report run for each family and one refresh are batched, a prove run file with a stamp becomes one test run, a release tag one
 // release (proved by a cold run at its commit), `check` writes nothing, a second write has nothing new and says so, the batches sit outside every
-// repository, the command writes no file of the workspace itself and refuses outside the workspace.
+// repository, the command writes no file of the workspace itself and refuses outside the workspace. The work readings' batch goes to the worklog
+// with its at, branch and commit where the workspace holds one, else to the insights dataset as it is, and a reading either holds is never batched again.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, readdirSync, existsSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, dirname, join, resolve } from "node:path";
 import { PLUGIN } from "../../../../helpers/harness.mjs";
 import { SEAT } from "../../../../../../plugin-support-lib/src/lib/docs-tree.ts";
+import { prepareWorkBatch } from "../../../../../src/scripts/commands/report/refresh.ts";
 
 const TOOL = resolve(PLUGIN, "src", "scripts", "cli.ts");
 const kept = [];
@@ -366,6 +368,27 @@ console.log("\n=== report refresh — a design topic that names no path is recor
     topic !== undefined && typeof topic.where?.path === "string" && /02-cache/.test(topic.where.path)
       && /has no Where section/.test(topic.item.title) && !(progress?.records ?? []).some((one) => /undefined/.test(one.item.title) || one.where?.path === undefined),
     JSON.stringify(progress?.records));
+}
+
+// ---------------------------------------------------------------------------- the work readings' batch
+
+{
+  const day = (id) => ({ id, isActive: true, month: "2026-12", on: "2026-12-20", person: "dev", workstream: 42, arc: null, stage: "BUILD", agentMinutes: 1, tokens: 2, cost: 0.5 });
+  const readings = [day("a"), day("b"), day("c"), day("d")];
+  const held = { work: new Set(["a"]), worklog: new Set(["b"]) };
+  const written = { at: "2026-12-29T00:00:00.000Z", branch: "develop", commit: "f".repeat(40) };
+  const toWorklog = prepareWorkBatch(readings, held, true, written);
+  ok("[MKT.SCRIPTS.759] with a worklog, the fresh readings go to WORKLOG_ENTRY, each with at, branch and commit",
+    toWorklog.type === "WORKLOG_ENTRY" && toWorklog.records.map((one) => one.id).join() === "c,d"
+      && toWorklog.records.every((one) => one.at === written.at && one.branch === "develop" && one.commit === written.commit && one.workstream === 42),
+    JSON.stringify(toWorklog));
+  ok("[MKT.SCRIPTS.759] a reading held in either the insights dataset or the worklog is never batched again",
+    !toWorklog.records.some((one) => one.id === "a" || one.id === "b"), JSON.stringify(toWorklog.records.map((one) => one.id)));
+  const toInsights = prepareWorkBatch(readings, held, false, written);
+  ok("[MKT.SCRIPTS.759] with no worklog, the fresh readings go to INSIGHTS_WORK_READING as they are, with no at, branch or commit",
+    toInsights.type === "INSIGHTS_WORK_READING" && toInsights.records.map((one) => one.id).join() === "c,d"
+      && toInsights.records.every((one) => !("at" in one) && !("branch" in one) && !("commit" in one)),
+    JSON.stringify(toInsights));
 }
 
 console.log(failed ? `\n  ${failed} of ${total} FAILED — report refresh` : `\n  all ${total} passed — report refresh`);
