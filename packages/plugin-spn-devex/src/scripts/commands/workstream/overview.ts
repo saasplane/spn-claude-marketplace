@@ -10,6 +10,7 @@ import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Action, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { writeWhole } from "../../lib/workstream.ts";
+import { shapeFault } from "../../checks/workstream-shape.ts";
 import { ownerFault, today, writer } from "../../lib/workstream-records.ts";
 
 export const describe = "a DOMAINS workstream's Overview, written under its six headings to the workstreams dataset";
@@ -49,6 +50,8 @@ function write(args: string[]): number {
   if (fault) throw new UsageFault(fault);
   const text = readFileSync(file, "utf8");
   const faults = overviewFaults(text);
+  const shape = shapeFault(text, "Overview");
+  if (shape) throw new UsageFault(`writes no Overview: the text ${shape}.`);
   if (faults.length) throw new UsageFault(`writes no Overview: the text ${faults.join("; ")}.`);
   const record = join(records, "workstreams-workstream", `${workstream}.json`);
   const held = JSON.parse(readFileSync(record, "utf8"));

@@ -10,6 +10,7 @@
 // needs the findings of the lenses of its page's domain (F4.16).
 
 import { readFileSync } from "node:fs";
+import { shapeFault } from "../../checks/workstream-shape.ts";
 import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { PART_KINDS, addFinding, findingsOf, nextId, oneOf, partMoveFault, read, all, save, saveText, today, writer } from "../../lib/workstream-records.ts";
 
@@ -52,7 +53,11 @@ function write(args: string[]): number {
   if (part.status === "LANDED") throw new UsageFault(`${part.id} is LANDED; a landed part is never reopened.`);
   for (const [option, name] of [["today-file", "today.md"], ["proposed-file", "proposed.md"]] as const) {
     const file = words.value(option);
-    if (file) saveText(records, "part", part.id, name, readFileSync(file, "utf8"));
+    if (!file) continue;
+    const text = readFileSync(file, "utf8");
+    const shape = shapeFault(text, name);
+    if (shape) throw new UsageFault(`writes no ${name}: the text ${shape}.`);
+    saveText(records, "part", part.id, name, text);
   }
   save(records, "part", part, login, "write");
   console.log(`ok · ${part.id} written`);
