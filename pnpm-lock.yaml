@@ -9,11 +9,11 @@ importers:
   .:
     devDependencies:
       '@saasplane/support-contract-ts':
-        specifier: 30.0.0-dev.2
-        version: 30.0.0-dev.2
+        specifier: 30.0.1-dev.1
+        version: 30.0.1-dev.1
       '@saasplane/support-ts':
-        specifier: 30.0.0-dev.2
-        version: 30.0.0-dev.2(@saasplane/support-contract-ts@30.0.0-dev.2)
+        specifier: 30.0.1-dev.1
+        version: 30.0.1-dev.1(@saasplane/support-contract-ts@30.0.1-dev.1)
       '@tailwindcss/cli':
         specifier: 4.3.3
         version: 4.3.3
@@ -289,13 +289,13 @@ packages:
     resolution: {integrity: sha512-dfUnCxiN9H4ap84DvD2ubjw+3vUNpstxa0TneY/Paat8a3R4uQZDLSvWjmznAY/DoahqTHl9V46HF/Zs3F29pg==}
     engines: {node: '>= 10.0.0'}
 
-  '@saasplane/support-contract-ts@30.0.0-dev.2':
-    resolution: {integrity: sha512-tS7BvxK8GUHnae+kwTf0Ip2azNphHtO+2m6oWog4MCyM9r4W5OULk1wII+b6urT8ON1kFZV3AtiqJZiXYSGU6Q==}
+  '@saasplane/support-contract-ts@30.0.1-dev.1':
+    resolution: {integrity: sha512-kXHP0fmZwM6L0fdikChYmS7xY+61MQCeI9y5A1SOcAiyMGlpsAJ4otMgZ6AQ/FQFWZYuo3gFvJJpe8XLvQ3T6w==}
 
-  '@saasplane/support-ts@30.0.0-dev.2':
-    resolution: {integrity: sha512-Vh836fxM2I6Go+mmiXgRLrSseYQ6/vVBD9pJme3iEk3qOJK7g7L/Iuvj36u3bqzDlulKMNtiRVda9FsAJh5Pjg==}
+  '@saasplane/support-ts@30.0.1-dev.1':
+    resolution: {integrity: sha512-YKtHXYwNjcp7MS5reZsyj83DLnV3o2RYbF/E1VuCVcQmRlDsAKHT8wIFfWfwzE/1aAK5reJO1H/T9iUsnXRUxw==}
     peerDependencies:
-      '@saasplane/support-contract-ts': 30.0.0-dev.2
+      '@saasplane/support-contract-ts': 30.0.1-dev.1
 
   '@tailwindcss/cli@4.3.3':
     resolution: {integrity: sha512-ZvS/n1ZHOBKcVlhkt8l5NNr1EDXk1NboYO5CYDOs6NUmvT9z6bzkwsosaJftY57T/3gWNzWMJzIXLodZC8ssdw==}
@@ -829,15 +829,15 @@ snapshots:
       '@parcel/watcher-win32-ia32': 2.5.1
       '@parcel/watcher-win32-x64': 2.5.1
 
-  '@saasplane/support-contract-ts@30.0.0-dev.2':
+  '@saasplane/support-contract-ts@30.0.1-dev.1':
     dependencies:
       tslib: 2.9.1
       zod: 4.6.7
 
-  '@saasplane/support-ts@30.0.0-dev.2(@saasplane/support-contract-ts@30.0.0-dev.2)':
+  '@saasplane/support-ts@30.0.1-dev.1(@saasplane/support-contract-ts@30.0.1-dev.1)':
     dependencies:
       '@date-fns/utc': 2.1.1
-      '@saasplane/support-contract-ts': 30.0.0-dev.2
+      '@saasplane/support-contract-ts': 30.0.1-dev.1
       axios: 1.21.1
       date-fns: 4.4.0
       tslib: 2.9.1

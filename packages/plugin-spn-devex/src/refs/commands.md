@@ -203,7 +203,7 @@ spn-devex workstream close <workstream> — close a workstream: run the close ga
 
 spn-devex workstream correction write <workstream>/<arc> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--owner <path> --reason "…" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners> --reply-kind <kind>] — log a correction you made on something already answered, and print the map row or reference to amend
 
-spn-devex workstream correction add <workstream> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--decision <id> --owner <path> --reason "…" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners>] — a correction on a DOMAINS workstream, one line of its corrections log; held until the plugin pins Support 30.0.1, and it writes nothing before
+spn-devex workstream correction add <workstream> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--decision <id> --owner <path> --reason "…" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners>] — a correction on a DOMAINS workstream, one line of its corrections log
 
 spn-devex workstream decision write <workstream>/<arc> --said "…" --because rule|book|code|purpose --ref <file[:line]> --reverse "…" — log an engineering call the agent decided, with what settles it and the one line that reverses it
 

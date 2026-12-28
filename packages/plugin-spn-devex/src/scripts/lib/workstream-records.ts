@@ -166,15 +166,15 @@ export const oneOf = (value: string | null, set: readonly string[], what: string
 export const listFrom = (value: string | null): string[] => (value ?? "").split(",").map((one) => one.trim()).filter(Boolean);
 
 /** The Support release this plugin pins (the root `package.json`'s `@saasplane/support-ts`); the lead repins it after a Support release. A test holds the two equal. */
-export const SUPPORT_PIN = "30.0.0-dev.2";
+export const SUPPORT_PIN = "30.0.1-dev.1";
 
-/** Whether the pinned Support is at least `major.minor.patch`; a pre-release of a version counts as below it. */
+/** Whether the pinned Support is at least `major.minor.patch`; a pre-release of a version holds that version's fields (the dev build of 30.0.1 is at 30.0.1) and counts as below the next one. */
 export function supportAtLeast(major: number, minor: number, patch: number, pin: string = SUPPORT_PIN): boolean {
-  const [core, pre] = pin.split("-", 2);
+  const [core] = pin.split("-", 2);
   const [a = 0, b = 0, c = 0] = core.split(".").map(Number);
   if (a !== major) return a > major;
   if (b !== minor) return b > minor;
-  return c > patch || (c === patch && pre === undefined);
+  return c >= patch;
 }
 
 /** The LOG record types: a part for each workstream, `workstreams-<type>/<workstreamId>.jsonl`, listed in `files.jsonl`, appended and merged by union. */

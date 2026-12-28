@@ -5,7 +5,7 @@
 //   spn-devex workstream correction write <workstream>/<arc> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind>
 //       [--owner <path> --reason "…" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners>]
 //
-//   spn-devex workstream correction add <workstream> …     (a DOMAINS workstream: one line of its part of the `workstreams-correction` log; held until the plugin pins Support 30.0.1, and it writes nothing before)
+//   spn-devex workstream correction add <workstream> …     (a DOMAINS workstream: one line of its part of the `workstreams-correction` log)
 //
 // A correction the developer makes on something the book, the code or a saved review already answered is one line on the arc's log.
 // The command prints the work map's row, or the reference, that should have held the answer, so the agent amends it in the same work.
@@ -111,8 +111,7 @@ function write(args: string[]): number {
 
 /**
  * A correction on a DOMAINS workstream: one line of the workstream's part of the corrections log (`workstreams-correction/<workstream>.jsonl`), the contract's members and no
- * other. Support 30.0.1 adds the `WORKSTREAMS_CORRECTION` type, so the verb checks its words and writes nothing until the plugin pins that release (`SUPPORT_PIN`); the
- * lead repins after Support 30.0.1 is released. The arc shape's `write` above keeps a correction of an old arc-shaped workstream.
+ * other. Support 30.0.1 adds the `WORKSTREAMS_CORRECTION` type, so the verb writes it once the plugin pins that release or its dev build (`SUPPORT_PIN`, 30.0.1-dev.1). The arc shape's `write` above keeps a correction of an old arc-shaped workstream.
  */
 function add(args: string[]): number {
   const words = readWords(args, { said: VALUE, "answered-by": ANSWERED_BY, ref: VALUE, work: VALUE, decision: VALUE, owner: VALUE, reason: VALUE, scope: SCOPES, strength: STRENGTHS, breaks: VALUE });
@@ -137,5 +136,5 @@ function add(args: string[]): number {
 
 export const actions: Record<string, Action> = {
   write: { describe: "log a correction you made on something already answered, and print the map row or reference to amend", usage: "<workstream>/<arc> --said \"…\" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--owner <path> --reason \"…\" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners> --reply-kind <kind>]", run: write },
-  add: { describe: "a correction on a DOMAINS workstream, one line of its corrections log; held until the plugin pins Support 30.0.1, and it writes nothing before", usage: "<workstream> --said \"…\" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--decision <id> --owner <path> --reason \"…\" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners>]", run: add },
+  add: { describe: "a correction on a DOMAINS workstream, one line of its corrections log", usage: "<workstream> --said \"…\" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--decision <id> --owner <path> --reason \"…\" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners>]", run: add },
 };
