@@ -21,6 +21,7 @@ import { STATUSES } from "../../checks/arc-status.ts";
 import { masthead, type MastheadKind } from "../../checks/doc-check.ts";
 import { blockFit, type FitKind } from "../../lib/block-fit.ts";
 import { readCatalogue, readChain, renderCatalogue, renderLanguage, resolve as resolveLanguage } from "../../lib/surface-catalogue.ts";
+import { readTemplates, renderTemplates } from "../../lib/surface-templates.ts";
 import { filesUnder as proseFilesUnder, paragraphs as proseParagraphs, score as proseScore } from "./prose.ts";
 
 import { withOffset } from "../../lib/clock.ts";
@@ -2213,10 +2214,10 @@ export function domainFaces(tree: string, concept: string | null): { faces: Map<
  * constructs seat, and `contents` the map on a face of the capabilities seat. `tags` is the tag line
  * of each document.
  */
-export const FACE_BLOCKS = ["constructs", "contents", "tags", "surface-catalogue", "surface-design-language"] as const;
+export const FACE_BLOCKS = ["constructs", "contents", "tags", "surface-catalogue", "surface-design-language", "surface-page-templates"] as const;
 
-/** A marker of the two surface blocks: `surface-catalogue`, or `surface-design-language spec=<path from docs/>`. */
-const SURFACE_MARKER = /<!--\s*spn:region\s*(\{[^\n]*?"kind"\s*:\s*"(surface-catalogue|surface-design-language)"[^\n]*?\})\s*-->/g;
+/** A marker of the three surface blocks: `surface-catalogue`, `surface-page-templates`, or `surface-design-language spec=<path from docs/>`. */
+const SURFACE_MARKER = /<!--\s*spn:region\s*(\{[^\n]*?"kind"\s*:\s*"(surface-catalogue|surface-design-language|surface-page-templates)"[^\n]*?\})\s*-->/g;
 /** The `what` a surface marker names: its kind, then `spec=<path>` where it carries one. */
 const surfaceWhat = (json: string, kind: string): string => {
   try { const spec = (JSON.parse(json) as { spec?: unknown }).spec; return typeof spec === "string" ? `${kind} spec=${spec}` : kind; } catch { return kind; }
@@ -2224,7 +2225,8 @@ const surfaceWhat = (json: string, kind: string): string => {
 
 /**
  * The surface blocks: each marker in a seat names what it draws, and a marker that cannot be resolved is a finding, never a skip.
- * `surface-catalogue` is drawn from the folder `docs/specs/surface/catalogue/`, `surface-design-language` from the spec its `spec=` names.
+ * `surface-catalogue` is drawn from the folder `docs/specs/surface/catalogue/`, `surface-page-templates` from `docs/specs/surface/templates/`
+ * (RULE.SUPPORT.SURFACE.719), and `surface-design-language` from the spec its `spec=` names.
  */
 function surfaceBlocks(tree: string, write: boolean, scope: FaceScope, touched: string[], findings: Finding[]): void {
   const carriers: Array<{ file: string; src: string; markers: Array<{ block: string; what: string; spec: string | null }> }> = [];
@@ -2235,15 +2237,24 @@ function surfaceBlocks(tree: string, write: boolean, scope: FaceScope, touched: 
     if (markers.length) carriers.push({ file, src, markers });
   }
   const catalogueFile = join(tree, "specs", "surface", "catalogue", "spcatalogue.json");
+  const templatesFolder = join(tree, "specs", "surface", "templates");
   const asked = (b: string): boolean => scope.blocks.includes(b);
   const problem = (file: string, message: string) => findings.push({ check: "face", grade: "RULE", file, message });
-  const read = carriers.length ? readCatalogue(catalogueFile) : { catalogue: null, problems: [] };
+  const needsCatalogue = carriers.some((carrier) => carrier.markers.some((marker) => marker.block !== "surface-page-templates"));
+  const read = needsCatalogue ? readCatalogue(catalogueFile) : { catalogue: null, problems: [] };
   for (const { file, src, markers } of carriers) {
     let next = src;
     for (const marker of markers) {
       if (!asked(marker.block)) continue;
-      const source = marker.block === "surface-catalogue" ? dirname(catalogueFile) : dirname(join(tree, marker.spec ?? "."));
+      const source = marker.block === "surface-catalogue" ? dirname(catalogueFile) : marker.block === "surface-page-templates" ? templatesFolder : dirname(join(tree, marker.spec ?? "."));
       if (!(under(file, scope.paths) || scope.paths.some((path) => under(path, [source])))) continue;
+      if (marker.block === "surface-page-templates") {
+        if (marker.what !== "surface-page-templates") { problem(file, `\`${marker.what}\`: a surface-page-templates marker takes no parameter`); continue; }
+        const templates = readTemplates(templatesFolder);
+        if (templates.problems.length) { problem(file, `\`${marker.what}\` cannot be drawn: ${templates.problems.join("; ")}`); continue; }
+        next = replaceRegion(next, marker.what, renderTemplates(templates.templates, "docs/specs/surface/templates/"));
+        continue;
+      }
       if (!read.catalogue) { problem(file, `\`${marker.what}\` cannot be drawn: ${read.problems.join("; ")}`); continue; }
       let body: string;
       if (marker.block === "surface-catalogue") {
