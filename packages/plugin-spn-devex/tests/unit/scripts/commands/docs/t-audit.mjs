@@ -55,6 +55,9 @@ const doc = (o, body = "Some prose.\n", tag = null) =>
   block({ description: `What ${o.title} is.`, ...o }) +
   `\n# ${o.title}\n\n` + (tag === null ? "" : tag + "\n\n") + body;
 
+/** A Docs page (the README, purpose, constructs or behaviours seat), written as the page model has it: the block, then its first `##`. */
+const page = (o, body) => block({ description: `What ${o.title} is.`, ...o }) + "\n" + body;
+
 /** `args` is what follows the group — `["audit", "check", "docs/a.md"]` — run through `cli.ts docs <args>`. */
 function run(root, args) {
   try {
@@ -148,9 +151,8 @@ const SECTION_BODY = {
   Proof: "| Check | Kind | What a green run shows |\n| --- | --- | --- |\n| `spnutils apps test` | gate | x |\n",
 };
 const construct = (sections) =>
-  doc({ id: "x", variant: "construct", parentId: "concept", dependsOn: [], title: "X", lenses: ["ARCHITECT"], status: "PLANNING" },
-      "Lead.\n\n" + sections.map((h) => `## ${h}\n\n${SECTION_BODY[h] ?? `What ${h} says.`}\n`).join("\n"),
-      "`For: Architect` · `Status: 🔮 PLANNING`");
+  page({ id: "x", variant: "construct", parentId: "concept", dependsOn: [], title: "X", lenses: ["ARCHITECT"], status: "PLANNING" },
+      sections.map((h) => `## ${h}\n\n${SECTION_BODY[h] ?? `What ${h} says.`}\n`).join("\n"));
 {
   const root = repo({ "CONCEPT.md": "# c\n", [`docs/${SEAT.constructs}/x.md`]: construct(SECTIONS) });
   one("a construct with every section, written as `##`, is clean",
@@ -268,9 +270,8 @@ console.log("\n=== a seat file's Binds and Proof are checked, not skipped");
 // form an author writes, they read nothing and reported nothing. 140 constructs passed with their
 // Binds and Proof entirely unexamined while the audit said clean.
 const withSections = (binds, proof) =>
-  doc({ id: "x", variant: "construct", parentId: "concept", dependsOn: [], title: "X", lenses: ["ARCHITECT"], status: "PLANNING" },
-      "Lead.\n\n## Overview\n\nwhy\n\n## Terms\n\nt\n\n## Model\n\nm\n\n## Parts\n\np\n\n## Boundary\n\nb\n\n" + binds + "\n" + proof,
-      "`For: Architect` · `Status: 🔮 PLANNING`");
+  page({ id: "x", variant: "construct", parentId: "concept", dependsOn: [], title: "X", lenses: ["ARCHITECT"], status: "PLANNING" },
+      "## Overview\n\nwhy\n\n## Terms\n\nt\n\n## Model\n\nm\n\n## Parts\n\np\n\n## Boundary\n\nb\n\n" + binds + "\n" + proof);
 const BINDS_OK = "## Binds\n\n| Rule | What it decides | Weight |\n| --- | --- | --- |\n| `a.md` | x | MUST |\n\n| Repo | Node | What it realizes | State |\n| --- | --- | --- | --- |\n| R | n | x | planned |\n";
 const PROOF_OK = "## Proof\n\n| Check | Kind | What a green run shows |\n| --- | --- | --- |\n| `spnutils apps test` | gate | x |\n";
 {
@@ -626,10 +627,9 @@ console.log("=== a closed value is declared once, and agrees with what realizes 
   // a `lacks("vocabulary")` assertion then passes on a page the check never got to read — which is
   // how the first run of this suite reported four passes that proved nothing.
   const chapter = (title, id, body) =>
-    doc({ id: id, parentId: "concept", title: title, variant: "construct", lenses: ["ARCHITECT"],
+    page({ id: id, parentId: "concept", title: title, variant: "construct", lenses: ["ARCHITECT"],
           status: "PLANNING", dependsOn: [] },
-        `## Overview\n\nWhy it exists.\n\n## Terms\n\n| Term | Contract term | What it means |\n| --- | --- | --- |\n| Rung | \`SPRungType\` | how much is real |\n\n## Model\n\nThe model.\n\n## Parts\n\n${body}\n\n## Boundary\n\nIt stops here.\n\n## Binds\n\n| Rule | What it decides | Weight |\n| --- | --- | --- |\n| \`RULE.DEVEX.WORKSPACE.165\` | that a closed vocabulary is stated once | MUST |\n\n| Repo | Node | What it realizes | State |\n| --- | --- | --- | --- |\n| t | thing-ts | the enum | planned |\n\n## Proof\n\nNothing yet.\n`,
-        "`For: Architect` · `Status: 🔮 PLANNING`");
+        `## Overview\n\nWhy it exists.\n\n## Terms\n\n| Term | Contract term | What it means |\n| --- | --- | --- |\n| Rung | \`SPRungType\` | how much is real |\n\n## Model\n\nThe model.\n\n## Parts\n\n${body}\n\n## Boundary\n\nIt stops here.\n\n## Binds\n\n| Rule | What it decides | Weight |\n| --- | --- | --- |\n| \`RULE.DEVEX.WORKSPACE.165\` | that a closed vocabulary is stated once | MUST |\n\n| Repo | Node | What it realizes | State |\n| --- | --- | --- | --- |\n| t | thing-ts | the enum | planned |\n\n## Proof\n\nNothing yet.\n`);
 
   const AGREES = "```ts\nexport enum SPRungType {\n  UNIT = 'UNIT',    // alone\n  WIRED = 'WIRED',  // against the real thing\n}\n```";
   const SOURCE = "export enum SPRungType {\n  UNIT = 'UNIT',\n  WIRED = 'WIRED',\n}\n";
@@ -1172,7 +1172,11 @@ console.log("\n=== a page's furniture is the shared files': a version that exist
   const templates = TEMPLATES_DIR;
   const seat = `docs/${SEAT.constructs}/01-core/x.md`;
   const at = `${POCKET_DOCS}/01-core/${CONSTRUCT_PAGES}/x-construct.html`;
-  const root = repo({ "CONCEPT.md": "# c\n\n## Core\n\nThe core.\n", [seat]: construct(SECTIONS),
+  // `docs page` takes the produced page's Description from the seat's lead paragraph, so this seat keeps the lead and the title
+  // line a seat carried before the page model; only the produced page is audited here.
+  const leadSeat = doc({ id: "x", variant: "construct", parentId: "concept", dependsOn: [], title: "X", lenses: ["ARCHITECT"], status: "PLANNING" },
+    "Lead.\n\n" + SECTIONS.map((h) => `## ${h}\n\n${SECTION_BODY[h] ?? `What ${h} says.`}\n`).join("\n"), "`For: Architect` · `Status: 🔮 PLANNING`");
+  const root = repo({ "CONCEPT.md": "# c\n\n## Core\n\nThe core.\n", [seat]: leadSeat,
     // The domain has no overview, so the way back of a produced page is the Concept page, a page.
     [`${POCKET_DOCS}/concept-overview.html`]: block({ id: "hub", variant: "overview", title: "Hub", lenses: ["ARCHITECT"], description: "s." }) + "<h1>x</h1>\n",
     [`docs/${SEAT.constructs}/README.md`]: doc({ id: "d", title: "Constructs", lenses: ["ARCHITECT"], status: "PLANNING" }) });
@@ -1481,13 +1485,12 @@ console.log("\n=== the audit runs the status check on each construct it reads, a
   const seat = `docs/${SEAT.constructs}/01-core/rungs.md`;
   const rows = (status) => ["# Behaviors — Rungs", "", "| Id | Who | Does | Sees | Type | Tier | Status | Updated at |", "| --- | --- | --- | --- | --- | --- | --- | --- |",
     `| COR.RUNG.01 | Architect | reads a rung | the rung | POSITIVE | UNIT | ${status} | — |`, ""].join("\n");
-  const construct = (status, glyph) =>
-    doc({ id: "rungs", parentId: "concept", title: "Rungs", variant: "construct", lenses: ["ARCHITECT"], status: status, dependsOn: [] },
-      "## Overview\n\nWhy it exists.\n\n## Terms\n\n| Term | Contract term | What it means |\n| --- | --- | --- |\n| Rung | — | how much is real |\n\n## Model\n\nThe model.\n\n## Parts\n\nThe parts.\n\n## Boundary\n\nIt stops here.\n",
-      `\`For: Architect\` · \`Status: ${glyph} ${status}\``);
+  const construct = (status) =>
+    page({ id: "rungs", parentId: "concept", title: "Rungs", variant: "construct", lenses: ["ARCHITECT"], status: status, dependsOn: [] },
+      "## Overview\n\nWhy it exists.\n\n## Terms\n\n| Term | Contract term | What it means |\n| --- | --- | --- |\n| Rung | — | how much is real |\n\n## Model\n\nThe model.\n\n## Parts\n\nThe parts.\n\n## Boundary\n\nIt stops here.\n");
   const tree = (status, glyph, rowStatus) => repo({
     "CONCEPT.md": "# c\n\n## Core\n\nThe core.\n",
-    [seat]: construct(status, glyph),
+    [seat]: construct(status),
     [`docs/${SEAT.behaviors}/01-core/rungs.md`]: rows(rowStatus),
   });
 
@@ -1654,6 +1657,42 @@ console.log("\n=== the back link — the last link of the eyebrow's first line")
   one("[MKT.SCRIPTS.130] a page written before the breadcrumb still reads its crumb line, and the first link of its rail after that",
     backLinkOf('<p class="sds-crumb"><a href="../old.html">&larr; Old</a></p>' + eyebrow("A | B | C")), "../old.html");
   one("[MKT.SCRIPTS.130] and the rail's link where there is neither", backLinkOf('<a class="sds-home" href="../rail.html">&larr; Home</a>' + eyebrow("A | B | C")), "../rail.html");
+}
+
+console.log("\n=== a Docs page opens on its first `##`, and the capabilities keep their title and tag line");
+{
+  const head = (o) => block({ description: `What ${o.title} is.`, lenses: ["QA"], status: "DONE", ...o });
+  const root = repo({
+    "CONCEPT.md": "# c\n",
+    "docs/02-constructs/01-x/01-open.md": head({ id: "open", title: "Open", type: "DOMAIN_CONSTRUCT", dependsOn: [] }) + "\n## Overview\n\nProse.\n",
+    "docs/03-behaviors/01-x/01-titled.md": head({ id: "titled", title: "Titled", type: "DOMAIN_BEHAVIORS" }) + "\n# Titled\n\n## Overview\n\nProse.\n",
+    "docs/01-purpose/01-why.md": head({ id: "why", title: "Why", type: "PURPOSE_WHY" }) + "\nA lead paragraph.\n\n## Overview\n\nProse.\n",
+    "docs/04-capabilities/01-x/01-chapter.md": head({ id: "chapter", title: "Chapter", type: "DOMAIN_CAPABILITY" }) + "\n## Overview\n\nProse.\n",
+  });
+  const out = run(root, ["audit", "check", "docs"]);
+  const about = (file) => out.split("\n✗").filter((f) => f.includes(file)).join("\n");
+  one("[MKT.SCRIPTS.796] a construct with no `#` title and no tag line, opening on `## Overview`, is asked for neither",
+    about("01-open.md"), (got) => !/exactly one|no `For: …` line|before the first/.test(got));
+  one("[MKT.SCRIPTS.796] a behaviours page that still carries a `# Title` is refused, the line named",
+    about("01-titled.md"), (got) => /line 14 holds a `# Title` before the first `##`/.test(got));
+  one("[MKT.SCRIPTS.796] a purpose page with a lead paragraph before its first `##` is refused",
+    about("01-why.md"), has("holds text before the first `##`"));
+  one("[MKT.SCRIPTS.796] a capability chapter is still asked for its one `#` title and its tag line",
+    about("01-chapter.md"), (got) => got.includes("a document has exactly one") && got.includes("no `For: …` line"));
+}
+
+console.log("\n=== a head that names its kind by `type` is read as that kind, and a runbook is not a page");
+{
+  const root = repo({
+    "CONCEPT.md": "# c\n",
+    "docs/02-constructs/01-x/01-std.md": block({ id: "std", title: "Std", type: "DOMAIN_CONSTRUCT", description: "What Std is.", lenses: ["QA"], dependsOn: [] }) + "\n## Overview\n\nProse.\n",
+    "docs/04-capabilities/01-x/runbooks/step.md": block({ id: "step", type: "DOMAIN_RUNBOOK", title: "Step", stage: "deliver", owner: "spn-devex", version: 1, triggers: ["a moment"], steps: [] }) + "\n# Step\n\n`Runbook: deliver · spn-devex · v1`\n\n## Trigger\n\nA moment.\n",
+  }, { type: "FOUNDATION" });
+  const out = run(root, ["audit", "check", "docs"]);
+  one("[MKT.SCRIPTS.797] a FOUNDATION construct named `DOMAIN_CONSTRUCT` carries no status, and is not asked for one",
+    out, lacks("`status` must be PLANNING"));
+  one("[MKT.SCRIPTS.798] a runbook's head is not audited as a page: no readers, description or tag line is asked of it",
+    out, (got) => !got.includes("runbooks/step.md"));
 }
 
 console.log(failed ? `\n  ${failed} of ${n} FAILED` : `\n  all ${n} passed`);

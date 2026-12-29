@@ -183,12 +183,13 @@ console.log("\n=== a FOUNDATION construct derives no status at all");
   one("the audit stays out of it — one fault, one command",
     run(book(), ["audit", "check", `docs/${SEAT.constructs}/01-core/01-boot.md`]), lacks("carries no `status`"));
 
-  // A CHIP THE BLOCK DOES NOT DECLARE IS A PAGE NOBODY RE-RENDERED, and that is the audit's fault.
+  // A CHIP LEFT STANDING IS A PAGE NOBODY RE-RENDERED, and that is the audit's fault. A construct is a Docs page, which carries no
+  // title line and no chip at all, so the opening check refuses the page before any chip is compared with its block.
   const stale = repo({ [`docs/${SEAT.constructs}/01-core/01-boot.md`]:
     seat("c-boot").replace(/,?\s*"status": "PLANNING"/, "") }, { type: "FOUNDATION" });
   one("a chip left standing over a block with no status is refused",
     run(stale, ["audit", "check", `docs/${SEAT.constructs}/01-core/01-boot.md`]),
-    has("the block declares no status"));
+    has("before the first `##`; a Docs page opens on its first `##`"));
 
   // The same page in an APPS repository still derives a word — the world is what decides.
   one("the rule is the repository's world, not the file's shape",

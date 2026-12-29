@@ -303,6 +303,40 @@ const gitIn = (dir: string, args: string[]): string =>
   execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 64 * 1024 * 1024 });
 
 /**
+ * The commits the branch checked out in a folder holds, read once for each folder in a run: `git rev-list HEAD`, indexed by each
+ * commit's first seven characters. Null where git cannot read the folder.
+ *
+ * A SHEET CHECK RAN TWO GIT PROCESSES FOR EVERY COMMIT A LANDED ENTRY NAMES (rev-parse, then merge-base), and N031's sheet names
+ * 5,279: about ten thousand processes, which was most of its 1.7 minutes a run (12-29 telemetry). One rev-list answers them all.
+ * A commit made after the read is not in it and falls back to git, so a branch that only grows is read right for the whole run;
+ * only a branch moved back or switched inside one process would be read as it was.
+ */
+const reachable = new Map<string, Map<string, string[]> | null>();
+function reachableFrom(dir: string): Map<string, string[]> | null {
+  if (reachable.has(dir)) return reachable.get(dir)!;
+  let index: Map<string, string[]> | null = null;
+  try {
+    index = new Map();
+    for (const full of gitIn(dir, ["rev-list", "HEAD"]).split("\n")) {
+      if (!full) continue;
+      const key = full.slice(0, 7);
+      const at = index.get(key);
+      if (at) at.push(full); else index.set(key, [full]);
+    }
+  } catch { index = null; }
+  reachable.set(dir, index);
+  return index;
+}
+
+/** The one commit the branch holds that a name abbreviates, or null where none does or the name is no abbreviation (then git is asked). */
+function onBranch(dir: string, name: string): string | null {
+  const lower = name.toLowerCase();
+  if (!/^[0-9a-f]{7,40}$/.test(lower)) return null;
+  const found = (reachableFrom(dir)?.get(lower.slice(0, 7)) ?? []).filter((full) => full.startsWith(lower));
+  return found.length === 1 ? found[0] : null;
+}
+
+/**
  * Each commit named, read in the entry's repository for this workstream (its worktree, else its checkout) as a full commit that the
  * branch checked out there holds; a commit it cannot find, or one that is not on that branch, is a fault.
  */
@@ -311,6 +345,9 @@ export function commitsOnBranch(ws: string, file: string, named: readonly string
   if (!where || !existsSync(where.dir)) return { commits: [], faults: [`names commits, and its file \`${file}\` has no checkout to read them in`] };
   const commits: string[] = [], faults: string[] = [];
   for (const one of named) {
+    // The branch's own commits answer almost every name with no process; git is asked only for a name they do not settle.
+    const held = onBranch(where.dir, one);
+    if (held) { commits.push(held); continue; }
     let full = "";
     try { full = gitIn(where.dir, ["rev-parse", "--verify", "--quiet", `${one}^{commit}`]).trim(); } catch { /* not a commit here */ }
     if (!full) { faults.push(`names ${one}, which is no commit in ${where.repo}`); continue; }
