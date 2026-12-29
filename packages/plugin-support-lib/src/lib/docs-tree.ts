@@ -278,6 +278,23 @@ export function isSeatFile(path: string): boolean {
 }
 
 /**
+ * A page the Docs site builds: the tree's own `README.md`, or a `.md` in the purpose, constructs or behaviours seat. Such a page opens
+ * on its first `##`: its title, description, readers and status are its head block, so its body holds no `# Title` and no `For:` or
+ * `Status:` line (05-pages.md § The masthead, and the opening). The capabilities seat and the pockets keep the `#` title and the tag
+ * line, because the Docs site never builds them.
+ */
+export function isDocsSitePage(path: string): boolean {
+  const norm = slashes(path);
+  if (!norm.endsWith(".md")) return false;
+  const root = docsRootOf(norm);
+  if (!root || !norm.startsWith(`${root}/`)) return false;
+  const rel = norm.slice(root.length + 1);
+  if (rel === "README.md") return true;
+  const seat = rel.split("/")[0];
+  return seat === SEAT.purpose || seat === SEAT.constructs || seat === SEAT.behaviors;
+}
+
+/**
  * The folder of a domain in the pocket, from its seat folder: `<docs>/02-constructs/01-x/02-y` gives
  * `<docs>/artifacts/public/docs/01-x/02-y`. The constructs seat itself gives the pocket's `docs` folder.
  * Null where the folder is not in the constructs seat.

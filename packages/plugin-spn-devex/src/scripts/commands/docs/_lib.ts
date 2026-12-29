@@ -26,7 +26,7 @@ import { filesUnder as proseFilesUnder, paragraphs as proseParagraphs, score as 
 import { withOffset } from "../../lib/clock.ts";
 import { GUIDE_PAGE_SUFFIX, ARTIFACT_FOLDERS, VISIBILITY, VISIBILITY_OF, visibilityOf, ARTIFACT_INDEX, DEVEX_WORKSTREAMS, DOCS, FACE, HUB, PEOPLE_KINDS, PEOPLE_SIDES, POCKET, SEAT, SEATS, TEMPLATES,
   artifactDocsDir, artifactFolderOf, behaviorsDir, bookTemplatesDir, capabilitiesDir, constructsDir, docsOf, domainDirOf, hubPage, inSeat, inTemplates,
-  docsRootOf, isApproachPage, isOverview, isProducedPage, isSeatFile, mirrorPath, pagePlaceOf, producedPageOf, seatOf, slashes, splitAtSeat,
+  docsRootOf, isApproachPage, isDocsSitePage, isOverview, isProducedPage, isSeatFile, mirrorPath, pagePlaceOf, producedPageOf, seatOf, slashes, splitAtSeat,
   workstreamDirOf, WORKSTREAMS as WORKSTREAMS_FOLDER, DEVEX as DEVEX_FOLDER } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { ANY_SERVED_NAMES, OWN_COPY, PAGE_SCRIPT, STYLESHEET, anyNameOf, cutVersions, integrityFor, linesFor, linksSharedStyles, nameIn,
   stylesDir, BUNDLED_SUFFIX } from "../../../../../plugin-support-lib/src/lib/page-styles.ts";
@@ -210,6 +210,26 @@ export function readBlock(src: string): { block: any | null; error: string | nul
   } catch (e) {
     return { block: null, error: `spn:doc is not strict JSON — ${(e as Error).message}` };
   }
+}
+
+/** The variant a page model `type` names, where it names one of `VARIANTS`. */
+const VARIANT_OF_TYPE: Record<string, Variant> = {
+  DOMAIN_CONSTRUCT: "construct", DOMAIN_BEHAVIORS: "behaviors", DOMAIN_CAPABILITY: "capability",
+};
+
+/**
+ * The block as the audit reads it: a head that names its kind by the page model's `type` and carries no `variant` gets the variant
+ * that type names (`DOMAIN_CONSTRUCT` is `construct`, `PURPOSE_*` is `purpose`, `REGISTER_*` is `register`). A copy, never the
+ * file's own block, so no writer ever writes the derived key back.
+ *
+ * ORDER 82 RENAMED `variant` TO `type` IN EVERY HEAD, AND THE AUDIT READ ONLY `variant`, so a FOUNDATION construct lost the
+ * exemption that lets it carry no status, and 85 constructs reported a missing status they are right not to have.
+ */
+export function withVariant(block: any): any {
+  if (!block || typeof block !== "object" || block.variant !== undefined || typeof block.type !== "string") return block;
+  const variant = VARIANT_OF_TYPE[block.type]
+    ?? (/^PURPOSE_/.test(block.type) ? "purpose" : /^REGISTER_/.test(block.type) ? "register" : undefined);
+  return variant ? { ...block, variant } : block;
 }
 
 export function headings(src: string, tag: "h1" | "h2" | "h3"): string[] {
@@ -635,7 +655,33 @@ export function writeTagLines(tree: string, write: boolean, paths: readonly stri
   return { touched, findings };
 }
 
+/**
+ * A Docs page's opening: nothing between its head block and its first `##` (05-pages.md § The masthead, and the opening). Its title,
+ * description, readers and status are the head, which the site draws, so a `# Title`, a `For:` or `Status:` line, a lead paragraph or
+ * a code block before the first `##` is refused, and none of them is asked for. The same test as Support's `findDocsOpeningFault`, so
+ * the audit and the build agree on every page. A Compass carries its own Markdown and is not a Docs page.
+ */
+export function checkDocsOpening(file: string, src: string): Finding[] {
+  // The body starts on the line after the head's `-->`; a finding names its line in the file, as an editor counts it.
+  const lines = src.split("\n");
+  const close = src.trimStart().startsWith("<!--") ? lines.findIndex((line) => line.includes("-->")) : -1;
+  for (let i = close + 1; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (line === "") continue;
+    if (/^##(?!#)\s/.test(line)) return [];
+    const what = /^#(?!#)\s/.test(line) ? "a `# Title`"
+      : /^`?(For|Status):/.test(line) ? "a `For:` or `Status:` line"
+      : /^(`{3,}|~{3,})/.test(line) ? "a code block" : "text";
+    return [{ check: "header", grade: "RULE", file,
+      message: `line ${i + 1} holds ${what} before the first \`##\`; a Docs page opens on its first \`##\`, and its title, description, readers and status are its head` }];
+  }
+  return [];
+}
+
 export function checkSeatHeader(file: string, src: string, block: any): Finding[] {
+  // A PAGE THE DOCS SITE BUILDS HAS NO TITLE LINE AND NO TAG LINE TO CHECK. Asking every such page for both is what made `docs
+  // audit check` fail on every call once order 82 moved the Docs pages to their new opening (12-29 telemetry, 101 calls).
+  if (isDocsSitePage(file) && block?.type !== "WORKSPACE_COMPASS") return checkDocsOpening(file, src);
   const f: Finding[] = [];
   const add = (grade: Grade, message: string) => f.push({ check: "header", grade, file, message });
 
@@ -3602,7 +3648,12 @@ export function audit(paths: string[], workspace: string): Finding[] {
   for (const p of paths) {
     if (!isAuditedPage(p)) continue;
     const src = readFileSync(p, "utf8");
-    const { block, error } = readBlock(src);
+    const read = readBlock(src);
+    const { error } = read;
+    // A RUNBOOK IS NOT A PAGE. Its head is versioned steps (`runbook-template.md`): no readers, no description, no status, no tag
+    // line, and `runbook show` and the runbook checks read it. Audited as a page, each one reported four faults it does not have.
+    if (read.block?.type === "DOMAIN_RUNBOOK") continue;
+    const block = withVariant(read.block);
     blocks.set(p, block);
     sources.set(p, src);
     findings.push(...checkBlock(p, src, block, error));
