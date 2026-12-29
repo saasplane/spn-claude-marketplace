@@ -645,10 +645,14 @@ console.log("\n=== pretooluse — the refusals of signature, runbook-form, shell
     { tool_name: "Bash", tool_input: { command: `${C} -m "feat: a" -- a.ts` } }, "deny", { says: "Co-Authored-By", ...none });
   one("[MKT.HOOKS.601] [RULE.DEVEX.WORKSPACE.756] a commit message that ends with the trailer is let through, with only the commit work note",
     { tool_name: "Bash", tool_input: { command: `${C} -m "feat: a\n\n${TRAILER}" -- a.ts` } }, "note", { says: "commit-pr", ...none });
-  one("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] signature's refusal survives the chain: a pull request with no repository",
-    { tool_name: "Bash", tool_input: { command: `gh pr create --head feat/y --title t --body "x\n\n${PR_LINE}"` } }, "deny", { says: "--repo", ...none });
-  one("[MKT.HOOKS.640] [RULE.DEVEX.WORKSPACE.776] runbook-form's refusal survives the chain: a merge that names its repository with -R",
-    { tool_name: "Bash", tool_input: { command: "gh pr merge 602 -R saasplane/x --merge --admin" } }, "deny", { says: "--repo <org>/<repo> --merge --admin", ...none });
+  one("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] signature's refusal survives the chain: a pull request body without its closing line",
+    { tool_name: "Bash", tool_input: { command: `spnutils repo pr open --base develop --title t --body "x"` } }, "deny", { says: "Generated with", ...none });
+  one("[MKT.HOOKS.640] [RULE.DEVEX.WORKSPACE.776] runbook-form's refusal survives the chain: a merge with no number",
+    { tool_name: "Bash", tool_input: { command: "spnutils repo pr merge --dry-run" } }, "deny", { says: "`<n>` is missing", ...none });
+  one("[MKT.HOOKS.655] [RULE.DEVEX.FUNCTION.146] runbook-form's refusal survives the chain: a raw gh merge names the spnutils form",
+    { tool_name: "Bash", tool_input: { command: "gh pr merge 602 --repo saasplane/x --merge --admin" } }, "deny", { says: "spnutils repo pr merge <n>", ...none });
+  one("[MKT.HOOKS.655] [RULE.DEVEX.FUNCTION.146] and a raw aws call names spnutils infra",
+    { tool_name: "Bash", tool_input: { command: "aws s3 ls" } }, "deny", { says: "`spnutils infra`", ...none });
 
   one("[MKT.HOOKS.620] [RULE.DEVEX.WORKSPACE.758] shell-refusals' refusal survives the chain: an in-place sed",
     { tool_name: "Bash", tool_input: { command: "sed " + "-i s/a/b/ src/a.ts" } }, "deny", { says: "editor tools", ...none });
@@ -726,7 +730,7 @@ console.log("\n=== pretooluse — the chain's cost per call");
   if (!widened[1].includes("Work: preview, web-module")) failed += 1;
   console.log(`  ${widened[1].includes("Work: preview, web-module") ? "PASS" : "FAIL"}  [MKT.HOOKS.494] a layer the preview did not draw before is told, and the row already told is not\n        ${widened[1].slice(0, 120)}`);
   one("[MKT.HOOKS.495] a commit gives the commit row", { tool_name: "Bash", session_id: "w495", cwd: room, tool_input: { command: `git commit -m "x\n\n${TRAILER}" -- a.ts` } }, "note", { says: "Work: commit-pr", parity: false, why, ...at });
-  one("[MKT.HOOKS.495] and a pull request gives it too, in another window", { tool_name: "Bash", session_id: "w495b", cwd: room, tool_input: { command: `gh pr create --repo saasplane/x --head feat/y --title x --body "x\n\n${PR_LINE}"` } }, "note", { says: "Work: commit-pr", parity: false, why, ...at });
+  one("[MKT.HOOKS.495] and a pull request gives it too, in another window", { tool_name: "Bash", session_id: "w495b", cwd: room, tool_input: { command: `spnutils repo pr open --base develop --title x --body "x\n\n${PR_LINE}"` } }, "note", { says: "Work: commit-pr", parity: false, why, ...at });
   {
     // THE TOLD MARK clears after a compaction or a resume (E79): the session start continues the window and the note is said again.
     const sid = "w496r";
@@ -745,7 +749,7 @@ console.log("\n=== pretooluse — the chain's cost per call");
   one("[MKT.HOOKS.494] a write under a contract's states folder opens the server-contract row", contract, "note", { says: "Work: server-contract", parity: false, why, ...at });
   const triggers = [{ ...skill, session_id: "d0" }, { ...layered, session_id: "d1" }, { ...skill, session_id: "d2", tool_input: { skill: "spn-apps:implement" } },
     { ...contract, session_id: "d3" }, { tool_name: "Bash", session_id: "d4", cwd: room, tool_input: { command: `git commit -m "x\n\n${TRAILER}" -- a.ts` } },
-    { tool_name: "Bash", session_id: "d5", cwd: room, tool_input: { command: `gh pr create --repo saasplane/x --head feat/y --title x --body "x\n\n${PR_LINE}"` } }, { ...skill, session_id: "d6", tool_input: { skill: "spn-apps:release" } }];
+    { tool_name: "Bash", session_id: "d5", cwd: room, tool_input: { command: `spnutils repo pr open --base develop --title x --body "x\n\n${PR_LINE}"` } }, { ...skill, session_id: "d6", tool_input: { skill: "spn-apps:release" } }];
   const verdicts = triggers.map((payload) => run("node", [`${HOOKS}/src/scripts/events/pretooluse.ts`], payload, room));
   n += 1;
   const denied = verdicts.filter(([kind]) => kind === "deny");

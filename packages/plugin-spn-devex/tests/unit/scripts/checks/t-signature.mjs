@@ -39,20 +39,22 @@ console.log("=== a commit message ends with the session's trailer");
   ok("[MKT.HOOKS.601] a call that is not a commit is not read", applies("", "git status") === false);
 }
 
-console.log("\n=== a pull request names its repository and branch, and ends with the line");
+console.log("\n=== a pull request's body ends with the line");
 {
   const body = `fix it\n\n${LINE}`;
-  const full = `gh pr create --repo saasplane/x --head feat/y --title "t" --body "${body}"`;
-  ok("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] a pull request with --repo, --head and the closing line passes", kind(checkSignature(bash(full))) === "silent", JSON.stringify(checkSignature(bash(full))));
-  const noRepo = checkSignature(bash(`gh pr create --head feat/y --title t --body "${body}"`));
-  ok("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] known-bad: a pull request with no --repo is refused, naming the long form", kind(noRepo) === "deny" && noRepo.deny.includes("--repo <org>/<repo>"), JSON.stringify(noRepo));
-  const noHead = checkSignature(bash(`gh pr create --repo saasplane/x --title t --body "${body}"`));
-  ok("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] known-bad: a pull request with no --head is refused", kind(noHead) === "deny" && noHead.deny.includes("--head"), JSON.stringify(noHead));
-  ok("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] known-bad: a pull request body without the closing line is refused", kind(checkSignature(bash(`gh pr create --repo saasplane/x --head feat/y --title t --body "fix it"`))) === "deny");
+  const full = `spnutils repo pr open --base develop --title "t" --body "${body}"`;
+  ok("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] a pull request whose body ends with the closing line passes", kind(checkSignature(bash(full))) === "silent", JSON.stringify(checkSignature(bash(full))));
+  const bare = checkSignature(bash("spnutils repo pr open --base develop --title t --body \"fix it\""));
+  ok("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] known-bad: a pull request body without the closing line is refused", kind(bare) === "deny" && bare.deny.includes("Generated with"), JSON.stringify(bare));
+  ok("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] known-bad: a pull request with no body is refused", kind(checkSignature(bash("spnutils repo pr open --base develop"))) === "deny");
   const file = join(dir, "body.md");
   writeFileSync(file, body);
-  ok("[MKT.HOOKS.602] a body file that ends with the closing line passes", kind(checkSignature(bash(`gh pr create --repo saasplane/x --head feat/y --title t --body-file ${file}`))) === "silent");
-  ok("[MKT.HOOKS.602] a heredoc body that ends with the closing line passes", kind(checkSignature(bash(`gh pr create --repo saasplane/x --head feat/y --title t --body "$(cat <<'EOF'\n${body}\nEOF\n)"`))) === "silent");
+  ok("[MKT.HOOKS.602] a body read from a file that ends with the closing line passes", kind(checkSignature(bash(`spnutils repo pr open --title t --body "$(cat ${file})"`))) === "silent");
+  writeFileSync(join(dir, "plain.md"), "fix it");
+  ok("[MKT.HOOKS.602] known-bad: a body read from a file without the closing line is refused", kind(checkSignature(bash(`spnutils repo pr open --title t --body "$(cat ${join(dir, "plain.md")})"`))) === "deny");
+  ok("[MKT.HOOKS.602] a heredoc body that ends with the closing line passes", kind(checkSignature(bash(`spnutils repo pr open --title t --body "$(cat <<'EOF'\n${body}\nEOF\n)"`))) === "silent");
+  ok("[MKT.HOOKS.602] a dry run opens nothing and is not read, and a raw gh pr create is left to runbook-form",
+    kind(checkSignature(bash("spnutils repo pr open --dry-run"))) === "silent" && applies("", "gh pr create --repo a/b --head c") === false);
 }
 
 console.log(`\n${failed ? `${failed} of ${total} FAILED` : `all ${total} passed`}`);

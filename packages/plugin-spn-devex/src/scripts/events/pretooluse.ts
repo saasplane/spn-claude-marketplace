@@ -562,13 +562,13 @@ function refusedBy(check: string, verdict: Verdict, unspanned = false): Verdict 
 export const NOTE_BYTES = 1500;
 /** A write that can open a row: a path in a workstream's notes or under a layer folder of a repository. Past it the map is not read. */
 const LAYER_PATH = /\/(?:notes|src|contract|migrations|entry|app|ui|config)\//;
-const GIT_WORK = /(?:^|[\s;&|(])(?:git(?:\s+-C\s+\S+)?\s+commit|gh\s+pr\s+create)\b/;
+const GIT_WORK = /(?:^|[\s;&|(])(?:git(?:\s+-C\s+\S+)?\s+commit|gh\s+pr\s+create|spnutils\s+repo\s+pr\s+open)\b/;
 
 /** What a call opens in the map: a skill opening, a file written (with the layers a preview names), or a commit or pull request. */
 export function triggersOf(payload: Payload): Trigger[] {
   const supplied = (payload.tool_input ?? {}) as { skill?: unknown; file_path?: string; command?: string; content?: string; new_string?: string };
   if (payload.tool_name === "Skill") return typeof supplied.skill === "string" ? [{ skill: supplied.skill }] : [];
-  if (supplied.command) return GIT_WORK.test(supplied.command) ? [{ command: /gh\s+pr\s+create/.test(supplied.command) ? "gh pr create" : "git commit" }] : [];
+  if (supplied.command) return GIT_WORK.test(supplied.command) ? [{ command: /gh\s+pr\s+create|spnutils\s+repo\s+pr\s+open/.test(supplied.command) ? "spnutils repo pr open" : "git commit" }] : [];
   const path = supplied.file_path ? resolve(payload.cwd ?? process.cwd(), supplied.file_path) : "";
   if (!path || !LAYER_PATH.test(path)) return [];
   const triggers: Trigger[] = [{ write: path }];

@@ -5,8 +5,9 @@
 //
 // Refuses two calls that leave the machine unsigned or unaddressed:
 //   - a `git commit` whose message does not end with the session's trailer, `Co-Authored-By: Claude <model> <noreply@anthropic.com>`;
-//   - a `gh pr create` that names no repository (`--repo`, or its short `-R`) or no branch (`--head`), or whose body does not end with the line
-//     `🤖 Generated with [Claude Code]`. A pull request made without them lands on the wrong repository or the wrong branch.
+//   - a `spnutils repo pr open` whose `--body` is missing or does not end with the line `🤖 Generated with [Claude Code]`. The command names
+//     the repository from origin and the head from the branch checked out, so only the body is read; a raw `gh pr create` is refused by
+//     `runbook-form` (RULE.DEVEX.FUNCTION.146), and a dry run opens nothing.
 //
 // The message is read from the call's own words: `-m "…"` (a heredoc inside it is part of the word) or the file `-F` names. A
 // commit that takes its message from elsewhere (`--amend --no-edit`, `-C`, the editor) has none to read and passes.
@@ -20,7 +21,7 @@ import { emit, readPayload, runAlone, type Payload, type Verdict } from "../lib/
 
 /** Whether a command could be one of these: a regular expression over the text, so every other call stops here. */
 export function applies(_path: string, command: string): boolean {
-  return /\bgit\b[^\n]*\bcommit\b|\bgh\b[^\n]*\bpr\b[^\n]*\bcreate\b/.test(command);
+  return /\bgit\b[^\n]*\bcommit\b|\bspnutils\s+repo\s+pr\s+open\b/.test(command);
 }
 
 /** The session's trailer as one line of a commit message. */
@@ -100,19 +101,16 @@ function commitRefusal(rest: string[], cwd: string): string | null {
     "(RULE.DEVEX.WORKSPACE.756). Write the message to a file, end it with that line, and commit with `git commit -F <file> -- <paths>`.";
 }
 
-/** The refusal for a `gh pr create`'s words, or null. */
+/** The refusal for a `spnutils repo pr open`'s words, or null. A body the words cannot show, a `$(cat <file>)` naming no file it reads, passes. */
 function prRefusal(rest: string[], cwd: string): string | null {
-  if (valueOf(rest, ["-R", "--repo"]) === undefined)
-    return "`gh pr create` without `--repo <org>/<repo>` opens the pull request on whatever repository the folder resolves to. Write `gh pr create --repo <org>/<repo> --head <branch>`, the repository long as `--repo`, the same spelling a merge takes (RULE.DEVEX.WORKSPACE.756, .775).";
-  if (valueOf(rest, ["--head", "-H"]) === undefined)
-    return "`gh pr create` without `--head <branch>` takes the branch the folder happens to be on. Name it with `--head` (RULE.DEVEX.WORKSPACE.756).";
-  const file = valueOf(rest, ["--body-file", "-F"]);
-  const inline = valueOf(rest, ["--body", "-b"]);
-  const body = file !== undefined ? fileText(file, cwd) : inline ?? "";
+  if (rest.includes("--dry-run") || rest.includes("--help")) return null;
+  const inline = valueOf(rest, ["--body"]) ?? "";
+  const file = /^\$\(cat\s+(?:<\s*)?([^\s<)'"]+)\s*\)$/.exec(inline.trim())?.[1];
+  const body = file ? fileText(file, cwd) : /\$\(|`/.test(inline) && !inline.includes("<<") ? null : inline;
   if (body === null) return null;
   if (endsWithPrLine(body)) return null;
   return "A pull request body ends with the line `🤖 Generated with [Claude Code]`, the one the session's attribution gives (RULE.DEVEX.WORKSPACE.756). " +
-    "Write the body to a file that ends with it and pass `--body-file`.";
+    "Write the body to a file that ends with it and pass `--body \"$(cat <file>)\"`.";
 }
 
 /** The refusal for a command, or null. */
@@ -121,7 +119,7 @@ export function refusal(command: string, cwd: string): string | null {
     const words = program(raw);
     const rest = commitWords(words);
     if (rest) { const why = commitRefusal(rest, cwd); if (why) return why; continue; }
-    if (words[0] === "gh" && words[1] === "pr" && words[2] === "create") { const why = prRefusal(words.slice(3), cwd); if (why) return why; }
+    if (words[0] === "spnutils" && words[1] === "repo" && words[2] === "pr" && words[3] === "open") { const why = prRefusal(words.slice(4), cwd); if (why) return why; }
   }
   return null;
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "e842ab3d"
+    "commit": "1dbd5960"
   },
   "rules": [
     {
@@ -3877,7 +3877,7 @@
         "skill": "spn-devex/deliver"
       },
       "class": "stated in a skill",
-      "sentence": "A promotion is one pull request `<from> → <to>`, merged by a merge commit once its required checks are met",
+      "sentence": "`spnutils repo promote <to> [--from <branch>]` moves a change up",
       "chapter": "04-capabilities/01-devex/01-lifecycle/03-build.md",
       "heading": "A workstream's branch, and its promotion",
       "decision": null,
@@ -4010,7 +4010,7 @@
         "skill": "spn-devex/deliver"
       },
       "class": "stated in a skill",
-      "sentence": "A `hotfix/<subject>` is cut from `main` for production, or from `uat` or `qa` where only that environment needs the fix, never from `develop`. It merges by a pull request back into the branch it came from, and is then merged down into each permanent branch below that one, in order, down to `develop`, one pull request each (`main → uat`, `uat → qa`, `qa → develop`), each merged by a merge commit",
+      "sentence": "A `hotfix/<subject>` is cut from `main` for production, or from `uat` or `qa` where only that environment needs the fix, never from `develop`. It merges by a pull request back into the branch it came from, and `spnutils repo backmerge <branch>` then merges it into each permanent branch below that one, in order, down to `develop`",
       "chapter": "02-constructs/01-devex/01-lifecycle/03-build.md",
       "heading": "Direction rules — rules that keep direction",
       "decision": null,
@@ -5610,7 +5610,7 @@
         "check": "runbook-form"
       },
       "class": "checked",
-      "sentence": "A git operation is run as `git` or `gh`, and never through a `spnutils` wrapper",
+      "sentence": "A flow with rules runs through `spnutils`, a single local git step runs as `git`, `gh` is for reading, and AWS is touched only through `spnutils infra`",
       "chapter": "04-capabilities/01-devex/01-lifecycle/03-build.md",
       "heading": "A workstream's branch, and its promotion",
       "decision": null,
@@ -5618,7 +5618,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/function/deliver.md",
-          "heading": "How a change moves up"
+          "heading": "Runbooks"
         }
       ]
     },
@@ -21093,30 +21093,6 @@
         {
           "plugin": "spn-devex",
           "path": "skills/execute/SKILL.md",
-          "heading": "The rules this step holds"
-        }
-      ]
-    },
-    {
-      "id": "RULE.DEVEX.WORKSPACE.785",
-      "level": "MUST",
-      "params": {
-        "skill": "spn-devex/build"
-      },
-      "class": "stated in a skill",
-      "sentence": "A grant the developer wrote for the workspace reaches a worktree only when the developer asks for it",
-      "chapter": "04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
-      "heading": "The worktree set",
-      "decision": null,
-      "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/workspace.md",
-          "heading": "The workspace's working state — .spndevex/"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -54278,6 +54254,30 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/site-patterns.md",
           "heading": "The kinds of page, by level — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.722",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "An example names sample records by id",
+      "chapter": "04-capabilities/02-support/03-surface/05-delivery/03-providers/02-ts/02-showcase.md",
+      "heading": "How it is built",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/providers.md",
+          "heading": "The ts provider — ✅ for the two contexts and tokens, 🔮 for the rest"
         },
         {
           "plugin": "spn-surface",

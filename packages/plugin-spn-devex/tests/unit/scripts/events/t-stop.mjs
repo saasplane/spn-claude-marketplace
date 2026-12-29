@@ -1910,7 +1910,7 @@ console.log("\n=== stop — the checks the first round fixed or wired, and the g
     const settings = (allow) => `${JSON.stringify({ permissions: { allow, ask: [], deny: [] } }, null, 2)}\n`;
     const root = workspace("n006-wired", {
       [`.spndevex/${WORKSTREAMS}/open/001-a-subject/a-subject-approach.html`]: page({}),
-      ".claude/settings.local.json": settings(["Bash(gh pr merge * --repo saasplane/* --merge --admin)"]),
+      ".claude/settings.local.json": settings(["Bash(spnutils repo pr merge:*)"]),
     });
     one("[MKT.HOOKS.117] the turn's end runs how-it-runs on the reply: an ask the grant allows is sent back", root, "warns",
       { says: "[how-it-runs]", reply: "The checks are green.\n\nShall I merge the pull request now?" });

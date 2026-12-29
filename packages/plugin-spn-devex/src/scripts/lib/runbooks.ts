@@ -91,7 +91,7 @@ export function findRunbook(all: readonly Runbook[], key: string): Runbook | nul
  */
 export function momentOf(command: string): string | null {
   const at = "(?:^|[\\s;&|(])";
-  if (new RegExp(`${at}gh\\s+pr\\s+(?:create|merge)\\b`).test(command)) return "pr-and-merge";
+  if (new RegExp(`${at}(?:gh\\s+pr\\s+(?:create|merge)|spnutils\\s+repo\\s+(?:pr\\s+(?:open|merge)|promote|backmerge))\\b`).test(command)) return "pr-and-merge";
   if (new RegExp(`${at}git(?:\\s+-C\\s+\\S+)?\\s+(?:commit|push)\\b`).test(command)) return "commit-and-push";
   if (new RegExp(`${at}(?:spnutils\\s+apps\\s+release|release-plugins\\.mjs)\\b`).test(command)) return "candidate-and-release";
   if (new RegExp(`${at}spn-devex\\s+workstream\\s+handover\\b`).test(command)) return "handover";
@@ -118,7 +118,8 @@ export function runbookFor(id: string | null, roots?: readonly string[]): Runboo
 
 /**
  * Every runbook a shell command is a moment of: the one `momentOf` names, and beside it the moments a tool event raises on its own. A merged pull
- * request, a published release (`gh release create`, an apps release, the plugins' release) and a pushed tag raise `milestone`; a pushed branch
+ * request (`spnutils repo pr merge`, a promotion or a merge down, which are no dry run, or a raw `gh pr merge`), a published release (`gh release
+ * create`, an apps release, the plugins' release) and a pushed tag raise `milestone`; a pushed branch
  * raises `pr-and-merge`, so a branch pushed with no pull request is told how one is opened. The command is read, never run.
  */
 export function momentsOf(command: string): string[] {
@@ -134,8 +135,10 @@ export function momentsOf(command: string): string[] {
     if (tag) out.push("milestone");
     else if (named && !["main", "develop", "uat", "qa"].includes(named.replace(/^.*:/, ""))) out.push("pr-and-merge");
   }
-  if (new RegExp(`${at}gh\\s+pr\\s+merge\\b`).test(command) || new RegExp(`${at}gh\\s+release\\s+create\\b`).test(command) || first === "candidate-and-release") out.push("milestone");
-  if (new RegExp(`${at}gh\\s+pr\\s+merge\\b`).test(command)) out.push("pr-and-merge");
+  const merges = new RegExp(`${at}gh\\s+pr\\s+merge\\b`).test(command)
+    || (new RegExp(`${at}spnutils\\s+repo\\s+(?:pr\\s+merge|promote|backmerge)\\b`).test(command) && !/\s--dry-run\b/.test(command));
+  if (merges || new RegExp(`${at}gh\\s+release\\s+create\\b`).test(command) || first === "candidate-and-release") out.push("milestone");
+  if (merges) out.push("pr-and-merge");
   return [...new Set(out)];
 }
 
