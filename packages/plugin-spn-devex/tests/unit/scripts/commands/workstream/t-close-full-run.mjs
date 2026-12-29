@@ -49,6 +49,12 @@ const commit = (message, date) => execFileSync("git", ["-c", "user.email=t@t", "
   { cwd: repo, env: { ...process.env, GIT_COMMITTER_DATE: date, GIT_AUTHOR_DATE: date } });
 commit("fix: an unrelated change", "2026-12-29T12:00:00+05:30");
 ok(`[MKT.SCRIPTS.790] [${R}] a later commit that names another workstream passes`, staleFullRuns(root, ws).length === 0);
+writeFileSync(join(repo, "package.json"), JSON.stringify({ name: "spn-x", dependencies: { "@saasplane/support-ts": "31.0.0" } }));
+execFileSync("git", ["add", "package.json"], { cwd: repo });
+commit(`chore(pins): switch back to the registry (${basename(ws)}/N001)`, "2026-12-29T12:10:00+05:30");
+ok(`[MKT.SCRIPTS.790] [${R}] a later commit that only moves pins, the switch-back, passes`, staleFullRuns(root, ws).length === 0, JSON.stringify(staleFullRuns(root, ws)));
+writeFileSync(join(repo, "fix.ts"), "export const fixed = true;\n");
+execFileSync("git", ["add", "fix.ts"], { cwd: repo });
 commit(`fix: a review fix (${basename(ws)}/N001)`, "2026-12-29T12:30:00+05:30");
 const real = staleFullRuns(root, ws);
 ok(`[MKT.SCRIPTS.789] [${R}] a later commit naming the workstream is stale`, real.length === 1 && real[0].committed.startsWith("2026-12-29T12:30:00"), JSON.stringify(real));

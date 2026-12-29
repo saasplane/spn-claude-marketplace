@@ -367,12 +367,24 @@ export function staleFullRuns(root: string, ws: string, commitOf: (repo: string)
   return out;
 }
 
-/** The newest commit on any branch of `<root>/<repo>` whose message names the workstream, or null. */
-function newestCommit(root: string, repo: string, workstream: string): { sha: string; at: string } | null {
-  const line = gitOut(join(root, repo), ["log", "-1", "--all", "--format=%h %cI", "--fixed-strings", `--grep=${workstream}`]);
-  if (!line) return null;
-  const [sha, at] = line.split(" ");
-  return sha && at ? { sha, at } : null;
+/** A file the switch-back writes: a manifest, the workspace file or the lockfile, anywhere in the repository. */
+const PINS_FILE = /(?:^|\/)(?:package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml)$/;
+
+/**
+ * The newest commit on any branch of `<root>/<repo>` whose message names the workstream and that changes more than pins, or null.
+ * A commit that only moves the manifests and the lockfile is the switch-back the final phase makes after its full run
+ * (RULE.DEVEX.FUNCTION.143), so it is no change the full run had to prove.
+ */
+export function newestCommit(root: string, repo: string, workstream: string): { sha: string; at: string } | null {
+  const lines = gitOut(join(root, repo), ["log", "--all", "--format=%h %cI", "--fixed-strings", `--grep=${workstream}`]);
+  for (const line of (lines ?? "").split("\n").filter(Boolean)) {
+    const [sha, at] = line.split(" ");
+    if (!sha || !at) continue;
+    const files = (gitOut(join(root, repo), ["show", "--name-only", "--format=", sha]) ?? "").split("\n").filter(Boolean);
+    if (files.length > 0 && files.every((file) => PINS_FILE.test(file))) continue;
+    return { sha, at };
+  }
+  return null;
 }
 
 /** The refusal naming each repository whose newest full run is older than its last commit, and the next full run to start. */

@@ -19,7 +19,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "034a5221"
+        "seen": "0e48810e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -366,7 +366,7 @@ The map is workspace state and never a rule. It is rebuilt from these files on e
 
 `go write` writes each part's `phase`; `workstream go final <lead> --words "…"` records the developer's last review and opens the final phase, and `go show` prints the phase. Until then `go start` refuses a final part, and the test-run check refuses a whole suite, each naming the phase and that command. The steps of the loop are the `local-release-loop` runbook.
 
-**A change made after the final phase's full run needs the full run again in the repositories it touches, and the close gate refuses a full run older than the last commit** (`RULE.DEVEX.WORKSPACE.778` · MUST · check:split-plan). Each touched repository takes its next full run, `full-<repo>-2` and on; the gate reads the start of each repository's newest landed full run from the arc's log against the newest commit there that names the workstream, and names the repository, both times and the next full run.
+**A change made after the final phase's full run needs the full run again in the repositories it touches, and the close gate refuses a full run older than the last commit** (`RULE.DEVEX.WORKSPACE.778` · MUST · check:split-plan). Each touched repository takes its next full run, `full-<repo>-2` and on; the gate reads the start of each repository's newest landed full run from the arc's log against the newest commit there that names the workstream and changes more than pins (the switch-back's pins commit is the final phase's own), and names the repository, both times and the next full run.
 
 ### Red-first tests
 

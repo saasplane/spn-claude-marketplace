@@ -51,6 +51,15 @@ ok(`[MKT.HOOKS.644] [${R}] the refusal names the key, its file and the env set t
   Boolean(lacking?.deny) && lacking.deny.includes("HRG_API_NEW_SECRET") && lacking.deny.includes("spnutils workspace env set HRG_API_NEW_SECRET") &&
   lacking.deny.includes("envs/local.env") && lacking.deny.includes(R), JSON.stringify(lacking));
 
+const tracked = staged(["HRG_API_HOST=localhost"]);
+git(tracked, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "first");
+writeFileSync(join(tracked, "apps/service-api/envs/local.env"), "HRG_API_HOST=localhost\nHRG_API_LATE_SECRET=  # REQUIRED in shell profile\n");
+const all = verdict(tracked, "git commit -am late");
+ok(`[MKT.HOOKS.644] [${R}] a commit -a reads the tracked change it commits, not only what is staged`,
+  Boolean(all?.deny) && all.deny.includes("HRG_API_LATE_SECRET"), JSON.stringify(all));
+ok(`[MKT.HOOKS.645] [${R}] an env file outside apps/<app>/envs/ is not an app's, as env check reads it`,
+  verdict(staged(["X_TOKEN=  # REQUIRED in shell profile"], "tools/envs/local.env")) === null);
+
 console.log("\n=== what passes");
 ok(`[MKT.HOOKS.645] [${R}] a required key the keep region holds empty passes`, verdict(staged(["HRG_API_DB_PASSWORD=   # REQUIRED in shell profile"])) === null);
 ok(`[MKT.HOOKS.645] [${R}] a required key the keep region holds commented out passes`, verdict(staged(["HRG_API_OLD_TOKEN=  # REQUIRED in shell profile"])) === null);

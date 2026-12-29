@@ -662,6 +662,9 @@ export function goFaults(data: unknown, where = "go.json"): string[] {
   const out: string[] = [];
   if (data.schemaVersion !== GO_SCHEMA_VERSION) out.push(`${where}'s \`schemaVersion\` is \`${String(data.schemaVersion)}\`, and this spn-devex reads ${GO_SCHEMA_VERSION}`);
   out.push(...fieldFaults(where, data, GO_FIELDS));
+  // THE DEVELOPER'S LAST REVIEW (RULE.DEVEX.WORKSPACE.777): absent or null before the final phase, else when and the words, both texts.
+  if (data.final !== undefined && data.final !== null && !(isObject(data.final) && typeof data.final.at === "string" && data.final.at.trim() !== "" && typeof data.final.words === "string" && data.final.words.trim() !== ""))
+    out.push(`${where}'s \`final\` is not { at, words }, each a text`);
   if (!Array.isArray(data.parts)) { out.push(`${where}'s \`parts\` is not a list`); return out; }
   const ids = new Set<string>();
   // An entry is open in one part at most; a landed part keeps its entries when a follow-up carries one again.

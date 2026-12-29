@@ -26,6 +26,7 @@ order("current.md", 'writtenFor: { spn-devex: "0.186.0", spnutils: "31.0.0" }\n'
 order("older-cites.md", 'writtenFor: { spn-devex: "0.185.0", spnutils: "31.0.0" }\n', "Open the pull request by pr-and-merge, then merge.");
 order("older-clean.md", 'writtenFor: { spn-devex: "0.185.0" }\n', "Commit by commit-and-push.");
 order("bare.md", "");
+writeFileSync(join(orders, "plain.md"), "# An order written with no front matter\n\nMerge by pr-and-merge.\n");
 order("done.md", "", "pr-and-merge");
 writeFileSync(join(orders, "done.report.md"), "---\nrow: x\n---\n");
 
@@ -40,12 +41,13 @@ const named = (file) => behind.find((one) => one.order.endsWith(file));
 ok(`[MKT.SCRIPTS.791] [${R}] an older order citing a changed runbook is listed, with the runbook, its version and its steps now`,
   named("older-cites.md")?.changed[0]?.runbook === "pr-and-merge" && named("older-cites.md")?.changed[0]?.steps.some((step) => step.includes("pins switch --to registry")), JSON.stringify(behind));
 ok(`[MKT.SCRIPTS.791] [${R}] an order with no writtenFor is listed as unversioned`, named("bare.md")?.unversioned === true);
+ok(`[MKT.SCRIPTS.791] [${R}] an order with no front matter at all is listed as unversioned too`, named("plain.md")?.unversioned === true);
 ok(`[MKT.SCRIPTS.792] [${R}] a current order is clean`, !named("current.md"));
 ok(`[MKT.SCRIPTS.792] [${R}] an older order citing nothing that changed is clean`, !named("older-clean.md"));
 ok(`[MKT.SCRIPTS.792] [${R}] an order whose report is written is not open, and is clean`, !named("done.md") && !named("done.report.md"));
 const lines = behindLines(behind, "0.186.0");
 ok(`[MKT.SCRIPTS.791] [${R}] each line names the order, the runbook and the rule`,
-  lines.length === 2 && lines.some((line) => line.includes("older-cites.md") && line.includes("pr-and-merge changed in 0.186.0") && line.includes(R)), lines.join("\n"));
+  lines.length === 3 && lines.some((line) => line.includes("older-cites.md") && line.includes("pr-and-merge changed in 0.186.0") && line.includes(R)), lines.join("\n"));
 
 console.log(`\n${total - failed}/${total} passed`);
 if (failed) process.exit(1);

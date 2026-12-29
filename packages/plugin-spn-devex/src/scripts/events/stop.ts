@@ -2252,15 +2252,23 @@ export function checkCompactOffer(root: string, transcript: string, mine: Set<st
   return [{ check: "window", message }];
 }
 
+/** The two versions the install offer compares, re-exported so the offer's cases read them beside it. */
+export { installedVersion, loadedVersion };
+
 /**
  * AN INSTALL THAT CHANGED THE PLUGINS OFFERS A NEW WINDOW, ONCE (part of RULE.DEVEX.AGENT.103). A window runs on the hooks, skills, refs and
  * runbooks it loaded, so when the installed version differs from the loaded one, and the developer is PRESENT (the same `readPresence` the
  * window-size offer reads) and has not said to stay, the next clean point offers a new window in one line naming the version, with the
  * handover first. Away, watching, told to stay, already offered for that version, or no change: nothing.
  *
- * @param offered  the installed version this window was already offered a new window for, or null
+ * @param loaded     the spn-devex version this window loaded, `loadedVersion()`
+ * @param installed  the newest install the machine records, `installedVersion()`
+ * @param presence   whether the developer is here, away or watching, as `readPresence` reads it
+ * @param stays      whether the developer said to stay in this window
+ * @param running    whether a row of this window's arcs is in progress: the offer waits for the clean point
+ * @param helper     whether a background helper of this window is out: the offer waits for it too
+ * @param offered    the installed version this window was already offered a new window for, or null
  */
-export { installedVersion, loadedVersion };
 export function checkInstallOffer(loaded: string | null, installed: string | null, presence: PresenceState, stays: boolean,
                                   running: boolean, helper: boolean, offered: string | null): Warning[] {
   if (!loaded || !installed || loaded === installed || offered === installed) return [];

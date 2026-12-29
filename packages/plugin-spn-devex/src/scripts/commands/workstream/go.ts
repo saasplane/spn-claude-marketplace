@@ -18,7 +18,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import {
-  changedEntries, clearWaiting, deriveGo, workflowOf, fullRunMinutes, goFileOf, isApplyPart, landedEntries, landedOrder, landedMeasures, markDropped, markWaiting, planScope, proposeScopes, readGo, readyParts, newCasesOf, ratesOf, workspaceMapOf, staleEntries, tangledParts, unheldEntries,
+  changedEntries, clearWaiting, deriveGo, workflowOf, fullRunMinutes, goFileOf, isApplyPart, landedEntries, landedOrder, landedMeasures, markDropped, markReviewParts, markWaiting, planScope, proposeScopes, readGo, readyParts, newCasesOf, ratesOf, workspaceMapOf, staleEntries, tangledParts, unheldEntries,
   type ScopeSheet,
 } from "../../lib/go-plan.ts";
 import { PLUGIN_TEMPLATES } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
@@ -428,6 +428,8 @@ function write(args: string[]): number {
     return 1;
   }
   // THE DEVELOPER'S LAST REVIEW IS KEPT (RULE.DEVEX.WORKSPACE.777): deriving the plan again never closes a final phase that has opened.
+  // A PART A REVIEW ROUND ADDS IS `review` (RULE.DEVEX.WORKSPACE.777): read against the plan as it stood before this derivation.
+  plan.parts = markReviewParts(plan.parts, previous);
   save(ws, lead, previous?.final ? { ...plan, final: previous.final } : plan);
   // ONE WORKFLOW FOR THE GO: every part of the plan across the arcs it covers, each after the parts it waits on.
   writeWhole(workflowFileOf(ws, lead), workflowOf(plan, sheets));

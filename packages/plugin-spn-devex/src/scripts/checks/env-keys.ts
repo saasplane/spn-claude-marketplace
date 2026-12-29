@@ -7,7 +7,7 @@
 // lacks that key, naming the key and the `env set` that writes it. The keep region is read for key names only; no value is read out,
 // and nothing here prints the file. After an `env set` or `env rename`, the PostToolUse note asks the reply for the one Needs you line.
 //
-//   called by: events/pretooluse.ts on a Bash call, and events/written.ts after one
+//   called by: events/pretooluse.ts on a Bash call, and events/closed.ts (the note) after one
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
@@ -21,8 +21,10 @@ const KEEP_BEGIN = "spnutils:keep:begin";
 const KEEP_END = "spnutils:keep:end";
 /** The mark an app's env file writes beside a key the developer's saasplane env must hold. */
 const REQUIRED = /#\s*REQUIRED in shell profile/;
-/** An app's env file: one under an `envs/` folder, as a stack's app template lays it out. */
-const APP_ENV = /(?:^|\/)envs\/[^/]+\.env$/;
+/** An app's env file: `apps/<app>/envs/*.env`, as a stack's app template lays it out and `workspace env check` reads it. */
+const APP_ENV = /(?:^|\/)apps\/[^/]+\/envs\/[^/]+\.env$/;
+/** A live assignment in an app's env file; the keep region's reading below also takes a commented one. */
+const APP_KEY = /^\s*(?:export\s+)?([A-Z][A-Z0-9_]*)=/;
 const KEY = /^\s*(?:#\s*)?(?:export\s+)?([A-Z][A-Z0-9_]*)=/;
 
 /** The saasplane env this machine reads. */
@@ -51,15 +53,15 @@ export function requiredAdded(diff: string): Array<{ key: string; file: string }
   for (const line of diff.split("\n")) {
     if (line.startsWith("+++ ")) { file = line.replace(/^\+\+\+ (?:b\/)?/, ""); continue; }
     if (!line.startsWith("+") || !APP_ENV.test(file) || !REQUIRED.test(line)) continue;
-    const match = KEY.exec(line.slice(1));
+    const match = APP_KEY.exec(line.slice(1));
     if (match) out.push({ key: match[1], file });
   }
   return out;
 }
 
-/** The folder each `git commit` of a command runs in, which a `cd` or a `git -C` moves. */
-function commitDirs(command: string, cwd: string): string[] {
-  const out: string[] = [];
+/** The folder each `git commit` of a command runs in, which a `cd` or a `git -C` moves, and whether it commits every tracked change (`-a`). */
+function commitDirs(command: string, cwd: string): Array<{ dir: string; all: boolean }> {
+  const out: Array<{ dir: string; all: boolean }> = [];
   let dir = cwd;
   for (const words of segments(command)) {
     let at = 0;
@@ -69,7 +71,7 @@ function commitDirs(command: string, cwd: string): string[] {
     let where = dir;
     at += 1;
     while (at < words.length && words[at].startsWith("-")) { if (words[at] === "-C" && words[at + 1]) where = resolve(where, words[at + 1]); at += words[at] === "-C" || words[at] === "-c" ? 2 : 1; }
-    if (words[at] === "commit") out.push(where);
+    if (words[at] === "commit") out.push({ dir: where, all: words.slice(at + 1).some((word) => word === "--all" || /^-[a-zA-Z]*a[a-zA-Z]*$/.test(word)) });
   }
   return out;
 }
@@ -89,9 +91,10 @@ export function checkEnvKeys(payload: Payload, seat: string = seatPath()): Verdi
   if (!command || !applies("", command) || !existsSync(seat)) return null;
   const keep = keepKeys(readFileSync(seat, "utf8"));
   if (!keep) return null;
-  for (const dir of commitDirs(command, payload.cwd ?? process.cwd())) {
+  for (const { dir, all } of commitDirs(command, payload.cwd ?? process.cwd())) {
     let diff: string;
-    try { diff = execFileSync("git", ["-C", dir, "diff", "--cached", "-U0", "--no-color"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] }); } catch { continue; }
+    // `-a` commits every tracked change as well as what is staged, so the diff is read against HEAD.
+    try { diff = execFileSync("git", ["-C", dir, "diff", all ? "HEAD" : "--cached", "-U0", "--no-color"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] }); } catch { continue; }
     const refusal = refusalOf(requiredAdded(diff), keep);
     if (refusal) return { deny: refusal };
   }

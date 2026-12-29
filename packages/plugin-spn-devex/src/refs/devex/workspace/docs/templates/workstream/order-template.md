@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/workstream/order-template.md",
         "section": null,
-        "seen": "845184fb"
+        "seen": "e6e22424"
       }
     ]
   },
@@ -119,7 +119,7 @@ parts. **Hand back** at most 8 lines; save the report, at most 15 lines, as the 
 
 **A name, a shape or a construct no entry of this order holds is not yours to make up** (RULE.DEVEX.WORKSPACE.495): stop, return `needs-you`, and list each one under `unnamed:` in the report.
 
-**Never, in this order:** `sed -i`; `git stash`; a commit by anything but an explicit path; formatting a generated file; starting a demo app from anywhere but the main checkout.
+**Never, in this order:** `sed -i`; `git stash`; a commit by anything but an explicit path, which only the coordinator makes; formatting a generated file; starting a demo app from anywhere but the main checkout.
 
 ## Patch entries
 

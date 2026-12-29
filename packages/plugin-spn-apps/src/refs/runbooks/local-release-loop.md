@@ -68,7 +68,7 @@
     },
     {
       "id": "tool-registry",
-      "do": "Put each command-line tool back on the published version the workspace pins",
+      "do": "Put each command-line tool and its set back on the newest published version, or the one named",
       "command": "spnutils store install <package> --registry",
       "rule": "RULE.DEVEX.FUNCTION.145"
     },
@@ -104,7 +104,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/local-release-loop.md",
         "section": null,
-        "seen": "c51f790b"
+        "seen": "b7b4cb38"
       }
     ]
   }
@@ -142,7 +142,7 @@ A change must reach the next repository while the developer still reviews, or a 
 
 ## Done when
 
-`local-pin` reads the commits a push, a pull request, a merge or a promotion carries, and a `--cloud` command's `HEAD`, and refuses a `-local` version or a machine-store path in `package.json`, its overrides, `pnpm-workspace.yaml` or the lockfile, naming the files and the switch-back command. An uncommitted local switch does not hold a push. The artifact that counts is the commits that leave the machine, naming registry versions only.
+`local-pin` reads the tree at `HEAD`, which is what a push, a pull request, a merge, a promotion or a `--cloud` command carries, and refuses a `-local` version or a machine-store path in `package.json`, its overrides, `pnpm-workspace.yaml` or the lockfile, naming the files and the switch-back command. An uncommitted local switch does not hold a push. The artifact that counts is the commits that leave the machine, naming registry versions only.
 
 ## Why
 

@@ -41,8 +41,8 @@ export function behindOrders(folders: readonly string[], installed: string | nul
     for (const name of names) {
       if (existsSync(join(folder, name.replace(/\.md$/, ".report.md")))) continue;
       const text = readFileSync(join(folder, name), "utf8");
-      if (!/^---\n/.test(text)) continue;
-      const versions = writtenForOf(text);
+      // An order with no front matter records no `writtenFor` either, so it is unversioned.
+      const versions = /^---\n/.test(text) ? writtenForOf(text) : null;
       const order = join(folder, name);
       if (!versions?.["spn-devex"]) { out.push({ order, unversioned: true, writtenFor: null, changed: [] }); continue; }
       const written = versions["spn-devex"];

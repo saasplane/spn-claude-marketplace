@@ -330,7 +330,7 @@
 ### A required key is provisioned in the change that adds it
 
 **Why** — *the agent builds the app that reads a key, so it provisions the key and the developer only types values* (RULE.DEVEX.UTILS.548 · MUST).
-**What** — a `git commit` whose staged lines add a `# REQUIRED in shell profile` key to an app's `envs/*.env` is refused while the saasplane env's keep region lacks the key, naming it, its file and `spnutils workspace env set <key>`. Only key names are read from the keep region, and nothing prints the file. After an `env set` or `env rename`, the PostToolUse note asks the reply for one **Needs you** line naming the keys still unset.
+**What** — a `git commit` whose staged lines, or with `-a` its tracked changes, add a `# REQUIRED in shell profile` key to an app's `apps/<app>/envs/*.env` is refused while the saasplane env's keep region lacks the key, naming it, its file and `spnutils workspace env set <key>`. Only key names are read from the keep region, and nothing prints the file. After an `env set` or `env rename`, the PostToolUse note asks the reply for one **Needs you** line naming the keys still unset.
 **How** — `packages/plugin-spn-devex/src/scripts/checks/env-keys.ts`, with its note in `events/closed.ts`.
 
 ### Some files are never committed, and a merge is finished with `-i`

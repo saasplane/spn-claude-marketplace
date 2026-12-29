@@ -1087,6 +1087,19 @@ export function deriveGo(scope: readonly ScopeSheet[], options: DeriveOptions = 
   };
 }
 
+/**
+ * A PART A REVIEW ROUND ADDS IS `review` (RULE.DEVEX.WORKSPACE.777). Once a build part of the previous plan has landed, the apps are up
+ * for review, so a build part the plan did not hold before is the round's own. A kept part keeps its phase, a final part stays final,
+ * and once the final phase has opened nothing is marked.
+ */
+export function markReviewParts(parts: readonly GoPart[], previous: Pick<GoPlan, "parts" | "final"> | null): GoPart[] {
+  if (previous === null || previous.final) return [...parts];
+  const reviewing = previous.parts.some((part) => part.state === "landed" && phaseOfPart(part) === "build");
+  if (!reviewing) return [...parts];
+  const known = new Set(previous.parts.map((part) => part.id));
+  return parts.map((part) => (!known.has(part.id) && phaseOfPart(part) === "build" ? { ...part, phase: "review" as const } : part));
+}
+
 /** A scope `go propose` offers: its arcs, its repositories in chain order, the scope it waits on, and the minutes sharing one full run saves. */
 export type ProposedScope = { arcs: string[]; repos: string[]; waitsOn: number | null; savedMinutes: number };
 
