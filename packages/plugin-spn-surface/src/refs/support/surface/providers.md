@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/03-providers/",
-        "seen": "a89f057b"
+        "seen": "c66872cd"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/03-providers/02-ts/01-design-system.md",
@@ -89,7 +89,7 @@ The tokens sit in tiers, and a component sees only the roles and the scale: Tier
 
 `@saasplane/support-web-ds-ts` 2.1.0 builds the panel container, the contexts that carry the size and the level, the part and `flush` of a place, the theme's choices, the inset of the main area, the page's fill, the layout's own measures, and how the navigation behaves.
 
-`web-surface-ts` is the `ts` provider's showcase, built with Storybook. The outline in `delivery-showcase.md` leaves one measure to the stack, the width under which a page is narrow: in this showcase a page is narrow below 768 px.
+`web-surface-ts` is the `ts` provider's showcase: a plain web app on the design system itself, built and served by Vite as every web application is, with no Storybook. Its index is read from the story files at build time; a page is `/<story-id>`, and a route a reader never opens on purpose starts with `_` (`/_frame/<story-id>` draws a page alone, `/_examples.json` lists the code examples). The rail is the design system's rail layout and lists no Playground. The Playground is generated from each package's symbol index and stands after a unit's examples, and each code example is one whole file in the unit's private `_examples/` folder, carried as `SPSurfaceExample`. The outline in `delivery-showcase.md` leaves one measure to the stack, the width under which a page is narrow: in this showcase a page is narrow below 768 px.
 
 ### What a page writes for each unit
 

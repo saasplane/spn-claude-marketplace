@@ -5,8 +5,8 @@
   "title": "Cut a candidate and release with consumer proof",
   "stage": "deliver",
   "owner": "spn-apps",
-  "version": 7,
-  "changedIn": "0.186.0",
+  "version": 8,
+  "changedIn": "0.187.0",
   "triggers": [
     "the developer gives the go for a release",
     "a candidate is due before a release"
@@ -95,6 +95,12 @@
       "do": "Log the milestone",
       "command": null,
       "rule": "RULE.DEVEX.WORKSPACE.275"
+    },
+    {
+      "id": "remove-checkout",
+      "do": "Remove the release checkout once its commits are on origin; the rest of the set stays",
+      "command": "spnutils workspace worktree remove <number> --release <repo>",
+      "rule": "RULE.DEVEX.WORKSPACE.780"
     }
   ],
   "doneWhen": {
@@ -110,7 +116,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/candidate-and-release.md",
         "section": null,
-        "seen": "eb8e514c"
+        "seen": "0fdae3a1"
       }
     ]
   }
@@ -119,7 +125,7 @@
 
 # Cut a candidate and release with consumer proof
 
-`Runbook: deliver · spn-apps · v7`
+`Runbook: deliver · spn-apps · v8`
 
 A release publishes every releasable project together, after a candidate has been proved by a consumer that pins it. The stack supplies the commands; this page orders the steps. An estate package is released by the `spn-infra` plugin's own release skill.
 
@@ -143,6 +149,7 @@ The developer has said go for a release, or a candidate is due before one. A maj
 12. Release with `NX_DAEMON=false spnutils apps release <version> --approved`, the version the go names; the daemon hangs the build.
 13. Look at what was published: every package at one version, none empty.
 14. Log the [milestone](milestone.md).
+15. Remove the release checkout with `spnutils workspace worktree remove <number> --release <repo>` once its commits are on origin. It is refused while the checkout holds an uncommitted change or a commit no origin branch holds, and the rest of the set stays.
 
 Never `npm publish` or `pnpm publish`; `publish-lockstep` refuses both.
 

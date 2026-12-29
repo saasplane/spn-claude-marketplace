@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/02-naming.md",
-        "seen": "08c45c4e"
+        "seen": "bff3fdfd"
       }
     ]
   }
@@ -68,7 +68,7 @@
 
 ### When a third party owns the name
 
-**A framework that reads a path by convention owns that path.** Leave `vite.config.ts`, `*.stories.tsx`, `.storybook/` and `jest.config.cjs` alone. Apply our rules to anything we import by a path we chose, including the setup files those tools point at by explicit path.
+**A framework that reads a path by convention owns that path.** Leave `vite.config.ts`, `*.stories.tsx` (the glob the showcase's index reads) and `jest.config.cjs` alone. Apply our rules to anything we import by a path we chose, including the setup files those tools point at by explicit path.
 
 **The boundary is who chooses the name, not which folder it sits in.** "It sits near framework code" is not a reason; "the tool globs this exact pattern" is.
 
