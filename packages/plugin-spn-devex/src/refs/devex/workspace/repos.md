@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/03-repos.md",
-        "seen": "7982d709"
+        "seen": "c52fa0f8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",

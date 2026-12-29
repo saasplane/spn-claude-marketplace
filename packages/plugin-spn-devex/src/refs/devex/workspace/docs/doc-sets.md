@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "bb6fe62b"
+        "seen": "70d54c85"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -23,15 +23,15 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-        "seen": "1c2afcab"
+        "seen": "331ef193"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-        "seen": "6477acfe"
+        "seen": "e61cdd4e"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
-        "seen": "22e67682"
+        "seen": "f053c274"
       },
       {
         "path": "spn-foundation/CONCEPT.md",

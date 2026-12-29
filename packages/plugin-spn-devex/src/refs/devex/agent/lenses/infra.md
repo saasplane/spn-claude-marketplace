@@ -19,11 +19,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-        "seen": "46f4fe75"
+        "seen": "8e1e3556"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "cbed1cd1"
+        "seen": "874c2619"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",

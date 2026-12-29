@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md § Runbooks (RULE.DEVEX.WORKSPACE.776), and
-// docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md § the floor's git and GitHub rules (RULE.DEVEX.WORKSPACE.775).
+// docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md § the floor's git and GitHub rules (RULE.DEVEX.WORKSPACE.775), and
+// docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md (RULE.DEVEX.FUNCTION.146: a git operation runs as git or gh).
 // The chapters are the source of truth; a rule change is edited there first, then here.
 //
 // Refuses a held act whose form's named parts are not written as written — a short spelling (`-R`), a part missing, the parts out of
@@ -20,7 +21,16 @@ import { readFloor, ruleMatches, type Floor } from "./command-shape.ts";
  * The acts the hook holds: the ones whose grant is a rule written for one form. `git push` is not held, because its grant is a
  * wildcard and its force is denied by the settings; a release is not held yet.
  */
-export const HELD = ["gh pr create", "gh pr merge", "spnutils repo promote"] as const;
+export const HELD = ["gh pr create", "gh pr merge"] as const;
+
+/**
+ * The `spnutils` wrappers a git operation is never run through (RULE.DEVEX.FUNCTION.146), each with the `gh` form its runbook writes in
+ * its place. A call of one is refused whatever its options, so no form of it runs.
+ */
+export const WRAPPERS: Record<string, string> = {
+  "spnutils repo promote": "a promotion is one pull request, `gh pr create --repo <org>/<repo> --base <to> --head <from>`, merged as `gh pr merge <n> --repo <org>/<repo> --merge --admin` once `git diff --stat <tested-commit> origin/<from>` prints nothing (runbook `pr-and-merge`)",
+  "spnutils repo backmerge": "a merge down is one pull request a branch, `main → uat`, `uat → qa`, then `qa → develop`, each `gh pr create --repo <org>/<repo> --base <lower> --head <upper>` merged as `gh pr merge <n> --repo <org>/<repo> --merge --admin` (runbook `pr-and-merge`)",
+};
 
 /** The short spellings of the flags a form names, each with the long one the form writes. */
 const SHORT: Record<string, string> = { "-R": "--repo", "-H": "--head", "-m": "--merge", "-r": "--rebase", "-B": "--base" };
@@ -151,6 +161,10 @@ function allowedFor(floor: Floor, held: string): string[] {
 export function formVerdict(command: string, forms: readonly Form[], floor: Floor): Verdict {
   for (const words of segments(command)) {
     const typed = program(words);
+    const text = typed.join(" ");
+    const wrapper = Object.keys(WRAPPERS).find((name) => text === name || text.startsWith(`${name} `));
+    if (wrapper && !typed.includes("--help") && !typed.includes("-h"))
+      return { deny: `Denied: \`${wrapper}\` is not used: a git operation runs as \`git\` or \`gh\`, never through a \`spnutils\` wrapper (RULE.DEVEX.FUNCTION.146). In its place, ${WRAPPERS[wrapper]}.` };
     const held = heldOf(typed);
     if (!held || typed.includes("--help") || typed.includes("-h")) continue;
     const own = forms.filter((form) => form.held === held);
@@ -173,7 +187,7 @@ export function formVerdict(command: string, forms: readonly Form[], floor: Floo
 
 /** Whether a command could be a held act: a regular expression over the text, so every other call stops here. */
 export function applies(_path: string, command: string): boolean {
-  return /\bgh\b[^;&|\n]*\bpr\s+(?:create|merge)\b|\bspnutils\s+repo\s+promote\b/.test(command);
+  return /\bgh\b[^;&|\n]*\bpr\s+(?:create|merge)\b|\bspnutils\s+repo\s+(?:promote|backmerge)\b/.test(command);
 }
 
 /** The folder of runbooks this plugin carries, found up from this file in the source and in the bundle alike; a warning where none is found. */

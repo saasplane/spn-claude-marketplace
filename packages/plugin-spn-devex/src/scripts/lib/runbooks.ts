@@ -14,7 +14,10 @@ import { eventWorkspace, type Payload } from "./payload.ts";
 import { alreadyTold, windowFile } from "./window.ts";
 import { type Places, refRoots } from "./work-map.ts";
 
-export type RunbookStep = { id: string; do: string; command: string | null; rule: string | null };
+/** A step of a runbook. `cut` names the one kind of release cut a step belongs to, `registry` or `local`; absent, every cut runs it. */
+export type RunbookStep = { id: string; do: string; command: string | null; rule: string | null; cut?: "registry" | "local" };
+/** The kind of release cut a moment is: `local` for a `--local` build, `registry` for any other release, null where the moment is no release. */
+export type Cut = "registry" | "local" | null;
 export type Runbook = {
   id: string; title: string; stage: string; owner: string; version?: number;
   /** The spn-devex version whose release changed the steps, where the head names one; an open order written before it is behind (RULE.DEVEX.WORKSPACE.779). */
@@ -193,13 +196,15 @@ function writeChecklist(root: string, session: string | undefined, all: Record<s
  * Raise a blocking runbook's checklist when its moment passes: every step open. A checklist already raised stays as it is while a step is open or
  * the runbook's version has not changed; once every step is resolved, the next passing raises it afresh.
  */
-export function raiseChecklist(root: string, session: string | undefined, one: Runbook): void {
+export function raiseChecklist(root: string, session: string | undefined, one: Runbook, cut: Cut = null): void {
   if (!one.blocking) return;
   const all = readChecklist(root, session);
   const held = all[one.id];
   const resolved = held && Object.values(held.steps).every((step) => step.status !== "open");
   if (held && !resolved && held.version === (one.version ?? null)) return;
-  all[one.id] = { version: one.version ?? null, raised: Date.now(), steps: Object.fromEntries(one.steps.map((step) => [step.id, { status: "open" as StepStatus }])) };
+  // A STEP OF THE OTHER CUT IS NOT THIS CUT'S: a local cut never runs a dry run, which refuses `--local`, nor a registry cut the store install.
+  const of = (step: RunbookStep): StepStatus => (cut && step.cut && step.cut !== cut ? "na" : "open");
+  all[one.id] = { version: one.version ?? null, raised: Date.now(), steps: Object.fromEntries(one.steps.map((step) => [step.id, { status: of(step) }])) };
   writeChecklist(root, session, all);
 }
 
@@ -256,6 +261,13 @@ export function unmetMoments(root: string, session: string | undefined): { check
   return out;
 }
 
+/** The cut a release moment is: `local` where the command builds with `--local`, else `registry`; null for any other moment. */
+export function cutOf(id: string, payload: Payload): Cut {
+  if (id !== "candidate-and-release") return null;
+  const command = (payload.tool_input as { command?: string } | undefined)?.command ?? "";
+  return /(?:^|\s)--local\b/.test(command) ? "local" : "registry";
+}
+
 /**
  * The runbook note: a tool event that is the moment of a runbook (a commit or push, a pull request opened or merged, a release, a pushed branch or
  * tag, a helper about to start, a handover, a close) is told which runbook to follow, once for each runbook in a window. It reads the event and never
@@ -267,7 +279,7 @@ export function runbookNote(payload: Payload): string | null {
   for (const id of eventMoments(payload)) {
     const found = runbookFor(id);
     if (!found) continue;
-    if (root && payload.session_id) { recordMoment(root, payload.session_id, id); raiseChecklist(root, payload.session_id, found); }
+    if (root && payload.session_id) { recordMoment(root, payload.session_id, id); raiseChecklist(root, payload.session_id, found, cutOf(id, payload)); }
     if (root && payload.session_id && alreadyTold(root, payload.session_id, `runbook|${found.id}`, found.id)) continue;
     lines.push(runbookLine(found));
   }

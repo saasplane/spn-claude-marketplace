@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/07-trust/",
-        "seen": "10cbf4e1"
+        "seen": "2120ea3b"
       }
     ]
   }

@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/01-workspace.md",
-        "seen": "6096a32f"
+        "seen": "e9d92c71"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "64ae14ea"
+        "seen": "e7b10c0e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "5a6b6a71"
+        "seen": "82936636"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -33,7 +33,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "Two dot-homes",
-        "seen": "86a5cb32"
+        "seen": "6ccc0ff4"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
@@ -63,12 +63,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "DevEx Workspace — One Window, Laws by Declaration",
-        "seen": "bf99d2e7"
+        "seen": "c86f65f0"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
         "section": "Five regions, one writer each",
-        "seen": "43bebbaf"
+        "seen": "25a4aab8"
       }
     ]
   }
@@ -105,14 +105,14 @@ The order is not a preference. Read a file top to bottom and this is what you fi
 | # | Region | Writer | What you may do |
 | --- | --- | --- | --- |
 | 1 | `spnutils:producer` | derived | read it. It holds `SPN_DEVEX_AGENT_WORKSPACE`. **A partner's file does not have it** |
-| 2 | `spnutils:devex` | `spnutils` writes each key once, when it is missing; the developer writes the value | test whether a token is set. It holds `SPN_DEVEX_AGENT_GITHUB_TOKEN` (`repo create`, `repo promote` and `repo backmerge`) and `SPN_DEVEX_AGENT_FIGMA_TOKEN` (`surface library --figma`) |
+| 2 | `spnutils:devex` | `spnutils` writes each key once, when it is missing; the developer writes the value | test whether a token is set. It holds `SPN_DEVEX_AGENT_GITHUB_TOKEN` (`repo create`) and `SPN_DEVEX_AGENT_FIGMA_TOKEN` (`surface library --figma`) |
 | 3 | `spnutils:managed` | derived | read it. A run rewrites it whole, so nothing typed inside survives |
 | 4 | `spnutils:dev` | **the developer, entirely** | **nothing.** Never read between these markers, never write, never reorder |
 | 5 | `spnutils:keep` | you write the key; the developer writes the value | add a key here |
 
 **`producer` leads so a partner's file is a truncation.** Theirs starts at `devex` and runs `devex` → `managed` → `dev` → `keep`. A missing `producer` region in a partner's file is correct, never a fault to repair.
 
-**The saasplane env holds only what a partner or a builder configures.** The `devex` region is in every file, because a partner signs in to GitHub and Figma too. A variable only a test sets is not configuration: never add one to the saasplane env or name it in a doc. The tool reads each token through the saasplane env's reader: a value exported for the run wins, as a pipeline exports its own, and the saasplane env answers otherwise. `GITHUB_ACCESS_TOKEN` is read by nothing, so an old one exported in a shell no longer reaches `repo create`, `repo promote` or `repo backmerge`.
+**The saasplane env holds only what a partner or a builder configures.** The `devex` region is in every file, because a partner signs in to GitHub and Figma too. A variable only a test sets is not configuration: never add one to the saasplane env or name it in a doc. The tool reads each token through the saasplane env's reader: a value exported for the run wins, as a pipeline exports its own, and the saasplane env answers otherwise. `GITHUB_ACCESS_TOKEN` is read by nothing, so an old one exported in a shell no longer reaches `repo create`.
 
 **The agent reads the saasplane env through `spnutils workspace env show`, and writes a value that is not secret through `env set`, never by opening the file** (`RULE.DEVEX.UTILS.088` · MUST · check:saasplane-env). A value nobody typed, from the `producer` or `managed` region, prints whole, and a `${VAR}` reference prints as written. Every typed value shows as set or unset, whatever its key is called. `env set` writes only the `keep` region and refuses a key that `producer`, `managed`, `devex` or `dev` holds. You type a secret in your own editor, and no command prompts for one.
 

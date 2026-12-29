@@ -9,11 +9,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/01-core/",
-        "seen": "ed5f57c2"
+        "seen": "74cf7dca"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/01-surface-types.md",
-        "seen": "4ac9df3a"
+        "seen": "72271c48"
       }
     ]
   }
