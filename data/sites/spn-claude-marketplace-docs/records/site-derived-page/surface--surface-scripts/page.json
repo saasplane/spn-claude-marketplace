@@ -2,8 +2,8 @@
   "code": "SURFACE_SCRIPTS",
   "slug": "scripts",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-29T14:57:23.000Z",
+  "updatedAt": "2026-12-29T14:57:23.000Z",
   "name": "Scripts",
   "mtype": "SEAT",
   "categoryCode": "SURFACE",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/02-surface/04-scripts.md",
-      "seen": "75533d85b6fa689daee61047838a7bf6aa8df17a"
+      "seen": "13fd7d1e86e939a9431ddaacb26a5f012fadf87e"
     },
     {
       "path": "docs/03-behaviors/02-surface/04-scripts.md",
@@ -1016,7 +1016,7 @@
           },
           {
             "mtype": "TEXT",
-            "text": " and saying to read the source only for what it leaves out. Three rounds of asks found a module's unit by reading its source, because the design skill's words never reached the window at that moment; the note stands beside the call it is about."
+            "text": " and saying to read the source only for what it leaves out."
           }
         ]
       },
@@ -1025,7 +1025,7 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "It advises and never refuses, since a window may need what the index does not carry, and it decides from the path's text alone. A search gets no note: its words name a task, and "
+            "text": "Three rounds of asks found a module's unit by reading its source, because the design skill's words never reached the window at that moment; the note stands beside the call it is about. It advises and never refuses, since a window may need what the index does not carry, and it decides from the path's text alone. A search gets no note: its words name a task, and "
           },
           {
             "mtype": "CODE",
