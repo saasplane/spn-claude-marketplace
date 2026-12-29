@@ -27,6 +27,9 @@
 //                             moment, branch and commit of the workspace it was written from;
 //   INSIGHTS_KPI_READING      one for each KPI and finished day the ledger and the release tags answer;
 //   INSIGHTS_DELIVERY_READING the releases of each repo (`DVX.DELIVERY`);
+//   each reading carries the `audience` its KPI's catalogue entry names (`WORKSPACE_KPI` of the workspace dataset, read through
+//   Support's provider; null where the entry names none) and its `buildOrigin`, null for all of these: they read the ledger and the
+//   release tags, never a build, so none is a local build counted as a release (RULE.DEVEX.FUNCTION.138, .141, .142);
 //   INSIGHTS_RELEASE          each release tag a repo holds, with the cold run that proved it where one was kept;
 //   INSIGHTS_TEST_RUN         one for each `repo prove` run file that carries a stamp, built from that file alone.
 // A record whose id the dataset already holds is left out, so a second refresh has only what is new; with nothing new it writes nothing and says so. Data is append-only and
@@ -44,7 +47,7 @@ import { withOffset } from "../../lib/clock.ts";
 import { KPI_METRICS, checkRows, describeNotes, ledgerReachable, ledgerRoot, ledgerRows, provingRows, readLines, readReleaseTags, releaseRows } from "../../lib/work-ledger.ts";
 import { datasetDeliveryRows, datasetWorkReadings, machineWorkReadings } from "../../lib/usage-rows.ts";
 import { recordsOf } from "../../lib/order-records.ts";
-import { datasetDefining } from "../../lib/kpis.ts";
+import { audienceOfSource, datasetDefining, kpiCollectors } from "../../lib/kpis.ts";
 import { currentPerson } from "../../lib/person.ts";
 import { PROVED_BY_HAND, withManualProofs } from "../../lib/manual-proofs.ts";
 import { foundationAbsence as testsAbsence, measure as measureTests } from "../behaviours/coverage.ts";
@@ -739,7 +742,13 @@ function run(args: string[], write: boolean): number {
     .map((repo) => ({ metricCode: "DVX.DELIVERY.RELEASES", value: (tagsOf.get(repo) ?? []).length, dimensions: { REPO: repo }, labels: null }));
   const sharedRecords = ledgerRoot(workspace) === null ? null : recordsOf(ledgerRoot(workspace) as string);
   if (sharedRecords !== null) releaseRowsOf.push(...datasetDeliveryRows(sharedRecords));
-  if (releaseRowsOf.length > 0) add(DELIVERY_READING, { id: idOf("DVX.DELIVERY", digestOf(releaseRowsOf).slice(7, 19)), isActive: true, source: "DVX.DELIVERY", measuredAt: at, caller, rows: releaseRowsOf });
+  // Whose experience each reading describes is the catalogue's word, never this command's: a KPI's entry names its audience, and a
+  // reading of the ledger or the release tags reads no build, so its build origin is null (the contract's `SPDSTInsightsBuildOriginType`).
+  const collectors = kpiCollectors(workspace, dirname(workspace));
+  if (collectors === null) notes.push("! audience: the workspace's KPI catalogue could not be read through Support's provider, so the readings carry no audience");
+  const audienceOf = (kpi: string): string | null => collectors?.get(kpi)?.audience ?? null;
+  if (releaseRowsOf.length > 0) add(DELIVERY_READING, { id: idOf("DVX.DELIVERY", digestOf(releaseRowsOf).slice(7, 19)), isActive: true, source: "DVX.DELIVERY", measuredAt: at, caller, rows: releaseRowsOf,
+    audience: audienceOfSource(collectors, "DVX.DELIVERY"), buildOrigin: null });
   // THE TIME LEDGER, `DVX.WORK`: the days of the hooks' telemetry after the last day the dataset holds, written only where the Support checkout reads them.
   // The ledger and the Support checkout sit at the workspace root, one folder above the workspace repository, found the way every command finds it.
   // Beside the ledger go the KPI readings that the ledger and the release tags answer (`KPI_METRICS`); a KPI with no such source writes nothing.
@@ -771,7 +780,8 @@ function run(args: string[], write: boolean): number {
     ];
     const bad = checkRows(kpis);
     if (bad.length) notes.push(`! KPI readings not written; ${bad[0]}`);
-    else add(KPI_READING, ...kpis.map((row) => ({ id: idOf(row.metricCode, row.dimensions.DAY), isActive: true, kpi: row.metricCode, measuredAt: at, caller, value: row.value, dimensions: { DAY: row.dimensions.DAY } })));
+    else add(KPI_READING, ...kpis.map((row) => ({ id: idOf(row.metricCode, row.dimensions.DAY), isActive: true, kpi: row.metricCode, measuredAt: at, caller, value: row.value, dimensions: { DAY: row.dimensions.DAY },
+      audience: audienceOf(row.metricCode), buildOrigin: null, folded: null })));
     const unread = KPI_METRICS.filter((code) => !kpis.some((row) => row.metricCode === code) && last(code) === null);
     if (unread.length) notes.push(`! KPI: no reading yet for ${unread.join(", ")}; they stay "Not measured yet"`);
   }

@@ -128,6 +128,52 @@ export function kpiCatalogue(root: string): Catalogue | null {
   return out;
 }
 
+/** What a reading takes from its KPI's catalogue entry, by KPI code: the `source` its collector reads and the `audience` its readings carry, null where the entry names none. */
+export type KpiCollectors = Map<string, { source: string | null; audience: string | null }>;
+
+/** What runs in a child process: the provider of the installed package reads the `WORKSPACE_KPI` records as the files hold them and prints each one's code, source and audience. */
+const COLLECTOR_READER = `
+const { createRequire } = require("node:module");
+const [pkg, data, dataset] = process.argv.slice(1);
+const { SPDatasetProviderFile } = createRequire(pkg + "/package.json")("./index.cjs");
+const provider = new SPDatasetProviderFile({ root: data });
+(async () => {
+  const out = [];
+  for (const one of await provider.getDatasetRawRecords({ dataset, recordType: "WORKSPACE_KPI" }))
+    if (typeof one.id === "string") out.push({ code: one.id, source: typeof one.source === "string" && one.source ? one.source : null, audience: typeof one.audience === "string" ? one.audience : null });
+  process.stdout.write(JSON.stringify(out));
+})().catch((fault) => { process.stderr.write(String(fault && fault.message || fault)); process.exit(1); });
+`;
+
+/**
+ * Every KPI's collector facts, `WORKSPACE_KPI` of the workspace repository's dataset (`spn-org`) read through `SPDatasetProviderFile`
+ * (RULE.SUPPORT.ANALYTICS.042: a catalogue entry names its collector, its `source` and its `audience`). `repo` is the workspace
+ * repository and `root` the folder above it. Null where the workspace has no dataset, Support 27.1.0 is not installed, or the read fails;
+ * a reading then carries no audience, never a guessed one.
+ */
+export function kpiCollectors(repo: string, root: string): KpiCollectors | null {
+  const dataset = workspaceDataset(repo);
+  if (!dataset) return null;
+  const pkg = providerPackage(repo, root);
+  if (!pkg) return null;
+  try {
+    const text = execFileSync(process.execPath, ["-e", COLLECTOR_READER, pkg, datasetsRootOf(repo), dataset], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 60000 });
+    const out: KpiCollectors = new Map();
+    for (const one of JSON.parse(text) as Array<{ code: string; source: string | null; audience: string | null }>) out.set(one.code, { source: one.source, audience: one.audience });
+    return out;
+  } catch { return null; }
+}
+
+/**
+ * The audience a reading of a source carries: the one every KPI naming that source gives (`DVX.DELIVERY` is read for
+ * `KPI.RELEASES` and its kin). Null where no KPI names the source, where they name none, or where they disagree, so a reading is
+ * never shown as the experience of an audience its catalogue does not name.
+ */
+export function audienceOfSource(collectors: KpiCollectors | null, source: string): string | null {
+  const named = new Set([...(collectors?.values() ?? [])].filter((one) => one.source === source).map((one) => one.audience));
+  return named.size === 1 ? ([...named][0] ?? null) : null;
+}
+
 /** The edit distance between two words. */
 export function distance(a: string, b: string): number {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);

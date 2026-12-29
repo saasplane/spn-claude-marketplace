@@ -9,6 +9,8 @@
 // release (proved by a cold run at its commit), `check` writes nothing, a second write has nothing new and says so, the batches sit outside every
 // repository, the command writes no file of the workspace itself and refuses outside the workspace. The work readings' batch goes to the worklog
 // with its at, branch and commit where the workspace holds one, else to the insights dataset as it is, and a reading either holds is never batched again.
+// A delivery reading carries the audience its KPIs' catalogue entries (`WORKSPACE_KPI`, read through Support's provider) name, none where they
+// disagree or the catalogue cannot be read, and a null build origin, as the release tags are no build.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, readdirSync, existsSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -16,6 +18,7 @@ import { delimiter, dirname, join, resolve } from "node:path";
 import { PLUGIN } from "../../../../helpers/harness.mjs";
 import { SEAT } from "../../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { prepareWorkBatch } from "../../../../../src/scripts/commands/report/refresh.ts";
+import { providerPackage } from "../../../../../src/scripts/lib/kpis.ts";
 
 const TOOL = resolve(PLUGIN, "src", "scripts", "cli.ts");
 const kept = [];
@@ -94,16 +97,24 @@ const PRODUCT = (repos) => ["# Sample", "", "## Realized by", "", "| Repository 
   "## Other", "", "| Repository | Role |", "| --- | --- |", "| not-in-map | x |", ""].join("\n");
 
 /** A parent folder with the workspace and its sibling checkouts; `repos` names the siblings the product page lists. */
-const world = ({ listed = ["spn-sample-ts"], siblings = { "spn-sample-ts": sample() }, catalogue = CATALOGUE, product = null, type = "WORKSPACE", company = null } = {}) => {
+const world = ({ listed = ["spn-sample-ts"], siblings = { "spn-sample-ts": sample() }, catalogue = CATALOGUE, product = null, type = "WORKSPACE", company = null, kpis = null } = {}) => {
   const parent = mkdtempSync(join(tmpdir(), "refresh-"));
   kept.push(parent);
   const workspace = join(parent, "spn-ws");
   mkdirSync(workspace);
   write(workspace, {
     "sprepo.json": JSON.stringify({ type: type, config: { mtype: type, org: "sample" } }),
-    "data/datasets/sample-workspace/records/catalogue.json": JSON.stringify(catalogue),
+    // A workspace on the KPI record type holds no `catalogue.json`: the provider refuses a file no record type names.
+    ...(kpis === null ? { "data/datasets/sample-workspace/records/catalogue.json": JSON.stringify(catalogue) } : {}),
     "data/datasets/sample-insights/dataset.json": JSON.stringify({ code: "sample-insights", name: "Sample insights" }),
     ...(company === null ? {} : { "data/datasets/sample-workspace/records/workspace-repo.json": JSON.stringify(company) }),
+    // The KPI catalogue as the workspace dataset holds it: a WORKSPACE_KPI record type, read through Support's provider.
+    ...(kpis === null ? {} : {
+      "data/datasets/sample-workspace/dataset.json": JSON.stringify({ code: "sample-workspace", name: "Sample organization", description: null, referenceDate: null, isActive: true }),
+      "data/datasets/sample-workspace/definitions.json": JSON.stringify([{ code: "WORKSPACE_KPI", name: "KPI", description: null, isActive: true, mtype: "CONTRACT", contract: "SPDSTWorkspaceKpi",
+        layout: "ARRAY", partitionBy: null, item: { titleFieldCode: "name", descriptionFieldCode: "description", factFieldCodes: [], mediaFieldCode: null, sortFieldCode: null }, fields: [] }]),
+      "data/datasets/sample-workspace/records/workspace-kpi.json": JSON.stringify(kpis),
+    }),
     ...(product === null ? { "docs/02-constructs/01-products/01-sample.md": PRODUCT(listed) } : product),
   });
   GIT(workspace, "init", "-q", "-b", "develop");
@@ -271,6 +282,30 @@ console.log("\n=== report refresh — a prove run is one test run, a release tag
   w.agent("write");
   ok("[MKT.SCRIPTS.81] a later write appends the new run alone, and the run and release already held once only",
     held(w.workspace, "INSIGHTS_TEST_RUN").map((r) => r.id).sort().join() === "prove-cold,prove-machine,prove-warm" && held(w.workspace, "INSIGHTS_RELEASE").length === 1);
+}
+
+console.log("\n=== report refresh — a reading carries its KPI's audience and its build origin");
+{
+  // The provider the command reads the catalogue through is the installed Support's; where none is installed the audience reads null, never a guess.
+  const provided = providerPackage(PLUGIN, dirname(PLUGIN)) !== null;
+  const kpi = (id, source, audience) => ({ id, isActive: true, name: id, description: id, unit: "count", direction: "UP", owner: "ENGINEERING", source, interval: null, audience, budget: null });
+  const named = world({ kpis: [kpi("KPI.RELEASES", "DVX.DELIVERY", "INTERNAL"), kpi("KPI.REWORK", "DVX.DELIVERY", "INTERNAL"), kpi("KPI.CHURN", "None yet", "PARTNER")] });
+  GIT(named.roots["spn-sample-ts"], "tag", "-a", "v1.0.0", "-m", "release");
+  const ran = named.agent("write");
+  const delivery = held(named.workspace, "INSIGHTS_DELIVERY_READING")[0];
+  ok("[MKT.SCRIPTS.81] a delivery reading carries the audience every KPI of its source names, and a null build origin: the release tags are no build",
+    ran.code === 0 && delivery !== undefined && delivery.audience === (provided ? "INTERNAL" : null) && "buildOrigin" in delivery && delivery.buildOrigin === null, `${provided} ${JSON.stringify(delivery)}\n${ran.out}`);
+  const split = world({ kpis: [kpi("KPI.RELEASES", "DVX.DELIVERY", "INTERNAL"), kpi("KPI.REWORK", "DVX.DELIVERY", "PARTNER")] });
+  GIT(split.roots["spn-sample-ts"], "tag", "-a", "v1.0.0", "-m", "release");
+  split.agent("write");
+  const torn = held(split.workspace, "INSIGHTS_DELIVERY_READING")[0];
+  ok("[MKT.SCRIPTS.81] where the KPIs of a source name two audiences, its reading names none", torn !== undefined && "audience" in torn && torn.audience === null, JSON.stringify(torn));
+  const none = world();
+  GIT(none.roots["spn-sample-ts"], "tag", "-a", "v1.0.0", "-m", "release");
+  const bare = none.agent("write");
+  const unnamed = held(none.workspace, "INSIGHTS_DELIVERY_READING")[0];
+  ok("[MKT.SCRIPTS.81] with no KPI catalogue the reading still carries both fields, each null, and the run says the audience could not be read",
+    unnamed !== undefined && unnamed.audience === null && unnamed.buildOrigin === null && /! audience: the workspace's KPI catalogue could not be read/.test(bare.out), `${JSON.stringify(unnamed)}\n${bare.out}`);
 }
 
 console.log("\n=== report refresh — a workspace with no insights dataset");
