@@ -77,9 +77,9 @@ spn-devex docs domain add <path> "<title>" [--book <folder>] [--dry-run] — mak
 
 spn-devex docs domain move <from> <to> [--renumber] [--dry-run] [--book <folder>] [--plugins <marketplace>] — move a construct folder or file with its behaviours and capabilities, renumbering siblings with --renumber, rewrite every link in the book and every book path in the plugins' references, and name the pages to produce again
 
-spn-devex docs face check [<path>] [--block constructs|contents|tags|surface-catalogue|surface-design-language] — report the generated regions a write would change, and write nothing
+spn-devex docs face check [<path>] [--block constructs|contents|tags|surface-catalogue|surface-design-language|surface-page-templates] — report the generated regions a write would change, and write nothing
 
-spn-devex docs face write <path> [--block constructs|contents|tags|surface-catalogue|surface-design-language] — write the generated regions the path feeds
+spn-devex docs face write <path> [--block constructs|contents|tags|surface-catalogue|surface-design-language|surface-page-templates] — write the generated regions the path feeds
 
 spn-devex docs figure check <path…> [--variant <name>] — labels fit and connectors join, and every spec draws: the findings of each page's own drawings
 

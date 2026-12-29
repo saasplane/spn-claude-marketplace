@@ -429,6 +429,12 @@ export const BOOK_SITE_PATTERNS = [DOCS, SEAT.capabilities, "02-support", "03-su
  */
 export const PLUGIN_SITE_PATTERNS = ["refs", "support", "surface", "site-patterns"].join("/");
 
+/**
+ * The page templates of the surface, one data file for each page kind, relative to the foundation's root
+ * (RULE.SUPPORT.SURFACE.719). `docs face` draws the book's page-templates table from them.
+ */
+export const BOOK_PAGE_TEMPLATES = [DOCS, "specs", "surface", "templates"].join("/");
+
 // ---------------------------------------------------------------------------- the workstreams
 
 /** The container every workstream sits in, under the workspace's `.spndevex/`. */
