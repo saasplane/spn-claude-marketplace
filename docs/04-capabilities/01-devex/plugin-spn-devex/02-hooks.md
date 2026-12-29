@@ -28,9 +28,11 @@
 
 `For: Backend developer · Architect` · `Status: ✅ DONE` · `Realizes: Hooks`
 
-`spn-devex` is the only plugin that wires more than one moment: all five, one script each, none of them reached any other way. It also realizes the parts every other hook in the marketplace reuses — the payload and verdict shapes, the dispatcher that composes many checks into one answer, and the timing that says what all of it cost. Two decisions shape the rest. **The moment decides the authority**: a call about to run is the only place a call can still be stopped, so the other four speak and nothing more. And **a check returns its verdict instead of printing one**: the earlier scripts each printed JSON and exited, and the dispatcher parsed what it could read — which is how one check fired one hundred and forty-seven times and changed nothing.
+`spn-devex` is the only plugin that wires more than one moment: all five, one script each, none of them reached any other way. Two decisions shape the rest. **The moment decides the authority**: a call about to run is the only place a call can still be stopped, so the other four speak and nothing more. And **a check returns its verdict instead of printing one**: the earlier scripts each printed JSON and exited, and the dispatcher parsed what it could read — which is how one check fired one hundred and forty-seven times and changed nothing.
 
 ## Where
+
+The plugin also realizes the parts every other hook in the marketplace reuses — the payload and verdict shapes, the dispatcher that composes many checks into one answer, and the timing that says what all of it cost.
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
