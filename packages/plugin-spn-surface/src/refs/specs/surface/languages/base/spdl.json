@@ -2588,13 +2588,13 @@
               "pageKind": "RESOURCES_HOME",
               "reader": "LEARNER",
               "head": "MEDIUM",
-              "oneMessage": "what the package holds and for whom",
-              "mainAction": "open a group of units",
+              "oneMessage": "one design system for every layer of a screen, and where to start",
+              "mainAction": "browse the components",
               "sections": [
                 {
                   "part": "hero",
-                  "kind": "INTRO_HERO.WORDS_ALONE",
-                  "job": "the package's name and one line on what it holds",
+                  "kind": "INTRO_HERO",
+                  "job": "what Surface Web is, for whom, and the two ways in, its words alone",
                   "budget": {
                     "maxScreens": 0.6,
                     "slots": [
@@ -2604,13 +2604,54 @@
                   }
                 },
                 {
-                  "part": "doors",
-                  "kind": "EXPLAIN_DOORS.DOOR_CARDS",
-                  "job": "each group of units as a door, with a preview, a title and a whole line",
+                  "part": "problem",
+                  "kind": "INTRO_PROBLEM",
+                  "job": "what pages wired one by one cost, in three points",
                   "budget": {
-                    "maxScreens": 1.2,
                     "items": {
-                      "max": 12
+                      "max": 3
+                    }
+                  }
+                },
+                {
+                  "part": "features",
+                  "kind": "EXPLAIN_FEATURES",
+                  "job": "Base's layers, drawn as one screen",
+                  "budget": {}
+                },
+                {
+                  "part": "doors",
+                  "kind": "EXPLAIN_DOORS",
+                  "job": "the four packages beside Base, each a door",
+                  "budget": {
+                    "items": {
+                      "max": 4
+                    },
+                    "slots": [
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "features",
+                  "kind": "EXPLAIN_FEATURES",
+                  "job": "states from data, the standard behind the names, and what a coding agent gets, a section each",
+                  "budget": {}
+                },
+                {
+                  "part": "showcase",
+                  "kind": "EXPLAIN_SHOWCASE",
+                  "job": "the sample apps running, one at a time, then the doors to the overviews",
+                  "budget": {}
+                },
+                {
+                  "part": "doors",
+                  "kind": "EXPLAIN_DOORS",
+                  "job": "where to start: Get started, Base and the sample apps",
+                  "budget": {
+                    "items": {
+                      "max": 3
                     },
                     "slots": [
                       "itemTitle",
@@ -2620,12 +2661,12 @@
                 },
                 {
                   "part": "footer",
-                  "kind": "COMMON_FOOTER.SHORT",
-                  "job": "the way back and the policies, nothing more",
+                  "kind": "COMMON_FOOTER",
+                  "job": "where everything else is, and who is behind the site",
                   "budget": {}
                 }
               ],
-              "why": "A builder opens a package's home to find a unit, so the groups start in the first screen and the Playground is never first."
+              "why": "A builder deciding on Surface Web reads what it is and the problem it ends, sees its layers and packages, then picks a way in; the head stays within 0.6 screen so the problem starts in the first screen. Its section titles are claims of a page that leads, so the recipe reads the hero's and the doors' words and leaves the sections' titles to the page."
             },
             "SHOWCASE_OVERVIEW": {
               "pageKind": "DOCS_CATEGORY_INDEX",
@@ -2647,6 +2688,17 @@
                   }
                 },
                 {
+                  "part": "features",
+                  "kind": "EXPLAIN_FEATURES",
+                  "job": "on a package's Home, why the package, in a few points",
+                  "budget": {
+                    "slots": [
+                      "sectionTitle"
+                    ]
+                  },
+                  "optional": true
+                },
+                {
                   "part": "doors",
                   "kind": "EXPLAIN_DOORS.DOOR_CARDS",
                   "job": "each unit with its preview, its name and a whole line",
@@ -2662,12 +2714,38 @@
                 },
                 {
                   "part": "footer",
-                  "kind": "COMMON_FOOTER.SHORT",
-                  "job": "the way back and the policies, nothing more",
+                  "kind": "COMMON_FOOTER",
+                  "job": "the site footer on the site's lists, its short case beside the rail",
                   "budget": {}
                 }
               ],
-              "why": "An overview is a list of units to choose from, each shown as it draws."
+              "why": "An overview is a list to choose from, each door shown as it draws: the site's Packages, Sample apps and Resource sites, a package's Home and a group's or a unit's Overview."
+            },
+            "SHOWCASE_SAMPLE": {
+              "pageKind": "DOCS_TOPIC",
+              "reader": "LEARNER",
+              "head": "MEDIUM",
+              "oneMessage": "this app or site, running, built from the units",
+              "mainAction": "open it full screen",
+              "sections": [
+                {
+                  "part": "showcase",
+                  "kind": "EXPLAIN_SHOWCASE",
+                  "job": "the opening (what it is, who it is for, what it is built from, its two actions) over the app or site running in its frame",
+                  "budget": {
+                    "slots": [
+                      "sectionTitle"
+                    ]
+                  }
+                },
+                {
+                  "part": "footer",
+                  "kind": "COMMON_FOOTER",
+                  "job": "where everything else is, and who is behind the site",
+                  "budget": {}
+                }
+              ],
+              "why": "A builder opens a sample to see the units at work, so the opening stays compact and the frame starts in the first screen at 1440."
             },
             "SHOWCASE_UNIT": {
               "pageKind": "DOCS_TOPIC",
@@ -3302,7 +3380,7 @@
                 "element": "FIRST_PARAGRAPH"
               },
               "words": {
-                "max": 30
+                "max": 40
               },
               "chars": {
                 "max": 160
