@@ -38,11 +38,16 @@ const LOCAL = "31.0.0-local.3+f0e6fe2";
 const verdict = (dir, command = "git push origin feat/x") => checkLocalPin({ tool_name: "Bash", tool_input: { command }, cwd: dir });
 
 console.log("=== the acts that leave the machine are read");
-ok(`[MKT.HOOKS.642] [${R}] a push, a pull request, a merge, a promotion and a --cloud command apply; a commit does not`,
-  ["git push origin feat/x", "gh pr create --repo a/b --head feat/x", "gh pr merge 7 --repo a/b --merge --admin", "spnutils repo promote main",
-    "spnutils infra platform up hrg --cloud --plan"].every((command) => applies("", command)) && !applies("", "git commit -F m.txt -- a.ts"));
+ok(`[MKT.HOOKS.642] [${R}] a push, a pull request, a merge, a promotion, a merge down and a --cloud command apply; a commit does not`,
+  ["git push origin feat/x", "spnutils repo pr open --base develop", "spnutils repo pr merge 7", "spnutils repo promote main", "spnutils repo backmerge main",
+    "gh pr create --repo a/b --head feat/x", "gh pr merge 7 --repo a/b --merge --admin", "spnutils infra platform up hrg --cloud --plan"].every((command) => applies("", command))
+    && !applies("", "git commit -F m.txt -- a.ts"));
+ok(`[MKT.HOOKS.642] [${R}] each spnutils flow is read as the act it is`,
+  ["spnutils repo pr open", "spnutils repo pr merge 7", "spnutils repo promote main", "spnutils repo backmerge main"].map((command) => leavingOf(command, "/tmp")[0]?.act).join(",")
+    === "pull request,merge,promotion,merge down");
 ok(`[MKT.HOOKS.642] [${R}] a dry run and --help leave nothing`,
-  leavingOf("git push --dry-run origin x", "/tmp").length === 0 && leavingOf("gh pr merge --help", "/tmp").length === 0);
+  leavingOf("git push --dry-run origin x", "/tmp").length === 0 && leavingOf("spnutils repo pr merge --help", "/tmp").length === 0
+    && leavingOf("spnutils repo promote main --dry-run", "/tmp").length === 0);
 ok(`[MKT.HOOKS.642] [${R}] a cd and a git -C move the folder read`,
   leavingOf("cd /a && git -C b push origin x", "/tmp")[0]?.dir === "/a/b");
 
@@ -53,7 +58,7 @@ ok(`[MKT.HOOKS.642] [${R}] a push whose HEAD's package.json names a -local versi
   Boolean(refused?.deny) && refused.deny.includes("package.json") && refused.deny.includes("spnutils apps pins switch --to registry") && refused.deny.includes(R),
   JSON.stringify(refused));
 const stored = repo({ "package.json": pkg("31.0.0"), "pnpm-lock.yaml": "  '@saasplane/support-ts': file:/Users/me/.saasplane/state/store/saasplane/npm/support-ts/31.0.0-local.3/package.tgz\n" });
-const lock = verdict(stored, "gh pr merge 7 --repo a/b --merge --admin");
+const lock = verdict(stored, "spnutils repo pr merge 7");
 ok(`[MKT.HOOKS.642] [${R}] a merge whose lockfile names a machine-store tarball is refused, naming the lockfile`,
   Boolean(lock?.deny) && lock.deny.includes("pnpm-lock.yaml") && lock.deny.includes("merge"), JSON.stringify(lock));
 

@@ -362,8 +362,8 @@ console.log("\n=== a command's stage comes from the command (RULE.DEVEX.FUNCTION
   };
   const cases = [
     ["jest", "npx jest a.test.ts", "TEST"], ["tofu test", "tofu test", "TEST"],
-    ["push", "git push origin feat/x", "DELIVER"], ["pr create", `gh pr create --repo o/r --head feat/x --body "b\n\n${PR_LINE}"`, "DELIVER"], ["pr merge", "gh pr merge 3 --repo o/r --merge --admin", "DELIVER"],
-    ["promote", `gh pr create --repo o/r --head develop --base uat --body "b\n\n${PR_LINE}"`, "DELIVER"], ["release", "spnutils apps release --apply", "DELIVER"],
+    ["push", "git push origin feat/x", "DELIVER"], ["pr open", `spnutils repo pr open --base develop --body "b\n\n${PR_LINE}"`, "DELIVER"], ["pr merge", "spnutils repo pr merge 3", "DELIVER"],
+    ["promote", "spnutils repo promote uat", "DELIVER"], ["backmerge", "spnutils repo backmerge main", "DELIVER"], ["release", "spnutils apps release --apply", "DELIVER"],
     ["commit", `git commit -m 'x\n\n${TRAILER}' -- a.ts`, "BUILD"], ["nx build", "nx run spn-x:build", "BUILD"], ["apps build", "spnutils apps build", "BUILD"],
   ];
   cases.forEach(([, command], i) => run(`toolu_s${i}`, command));

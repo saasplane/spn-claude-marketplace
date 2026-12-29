@@ -51,7 +51,7 @@ console.log("=== runbook list and show read the heads of the installed plugins")
 
 console.log("=== the moments the hooks recognise");
 {
-  const cases = [["git commit -m x -- a", "commit-and-push"], ["git -C /w push origin b", "commit-and-push"], ["gh pr create -R a/b --head c", "pr-and-merge"], ["gh pr merge 3 --admin", "pr-and-merge"],
+  const cases = [["git commit -m x -- a", "commit-and-push"], ["git -C /w push origin b", "commit-and-push"], ["gh pr create -R a/b --head c", "pr-and-merge"], ["gh pr merge 3 --admin", "pr-and-merge"], ["spnutils repo pr open", "pr-and-merge"], ["spnutils repo pr merge 3", "pr-and-merge"], ["spnutils repo promote main", "pr-and-merge"],
     ["NX_DAEMON=false spnutils apps release", "candidate-and-release"], ["spn-devex workstream handover 042", "handover"], ["spn-devex workstream close 042", "close-and-retire"], ["ls -la", null], ["git status", null]];
   for (const [command, id] of cases) ok(`${command} is ${id ?? "no moment"}`, momentOf(command) === id, String(momentOf(command)));
   ok("the go for a release is heard in a prompt, and a plain one is not", releaseGoOf("go, release Support now") === "candidate-and-release" && releaseGoOf("fix the sidebar") === null);
@@ -94,14 +94,15 @@ console.log("=== a blocking runbook's checklist is on disk, and an open step sto
 console.log("=== a hook names the runbook at its moment");
 {
   const payload = (command, session) => ({ tool_name: "Bash", tool_input: { command }, cwd: BASE, session_id: session });
-  const note = runbookNote(payload("gh pr create -R a/b --head c", "s1"));
+  const note = runbookNote(payload("spnutils repo pr open --base develop", "s1"));
   ok("a pull request is told pr-and-merge and the command that shows its steps", note?.includes("`pr-and-merge`") && note.includes("spn-devex runbook show pr-and-merge"), String(note));
   ok("a command that is no moment gets none", runbookNote(payload("ls", "s1")) === null);
   ok("a merged pull request, a published release and a pushed tag raise milestone",
-    momentsOf("gh pr merge 3 --admin").includes("milestone") && momentsOf("gh release create v1").includes("milestone") && momentsOf("git push origin v1.2.3").includes("milestone") && momentsOf("git push --tags").includes("milestone"));
+    momentsOf("spnutils repo pr merge 3").includes("milestone") && momentsOf("spnutils repo backmerge main").includes("milestone") && !momentsOf("spnutils repo pr merge 3 --dry-run").includes("milestone")
+    && momentsOf("gh pr merge 3 --admin").includes("milestone") && momentsOf("gh release create v1").includes("milestone") && momentsOf("git push origin v1.2.3").includes("milestone") && momentsOf("git push --tags").includes("milestone"));
   ok("a pushed branch raises pr-and-merge, a pushed tag and a commit do not", momentsOf("git push -u origin feat/x").includes("pr-and-merge") && !momentsOf("git push origin v1.2.3").includes("pr-and-merge") && !momentsOf("git commit -m x -- a").includes("pr-and-merge"));
   ok("a helper about to start raises helper-order", runbookNote({ tool_name: "Agent", tool_input: { prompt: "do it" }, cwd: BASE, session_id: "s2" })?.includes("`helper-order`") === true);
-  const merged = runbookNote(payload("gh pr merge 3 --admin", "s3"));
+  const merged = runbookNote(payload("spnutils repo pr merge 3", "s3"));
   ok("a merge names both runbooks", merged?.includes("`pr-and-merge`") && merged.includes("`milestone`"), String(merged));
   ok("a release the developer asked for is named at the prompt", releaseGoReminder("go for the release").includes("candidate-and-release") && releaseGoReminder("hello") === "");
   const warning = [{ check: "handover", message: "the block is missing lines." }];

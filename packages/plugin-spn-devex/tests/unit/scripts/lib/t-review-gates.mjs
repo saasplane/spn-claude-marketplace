@@ -127,6 +127,12 @@ ok("a push command with no success line is no act", W.actOf("git push", "") === 
 ok("a dry run is no act", W.actOf("git push --dry-run", PUSHED) === null);
 ok("a pull request is opened when its address is printed", W.actOf("gh pr create --title x", "https://github.com/o/r/pull/440\n")?.ref === "https://github.com/o/r/pull/440" && W.actOf("gh pr create", "") === null);
 ok("a merge says it merged", W.actOf("gh pr merge 440 --merge", "✓ Merged pull request o/r#440\n")?.kind === "merge" && W.actOf("gh pr merge 440", "X Pull request is not mergeable\n") === null);
+ok("a spnutils pull request is opened when its line names its number, and merged when the merge step's ledger line says so",
+  W.actOf("spnutils repo pr open --base develop", "✓ pull request #441 o/r feat/x → develop opened\n")?.ref === "#441"
+    && W.actOf("spnutils repo pr open", "✓ pull request #441 o/r feat/x → develop is already open\n")?.kind === "pr-open"
+    && W.actOf("spnutils repo pr merge 441", "✓ merged pull request #441 o/r feat/x → develop by rebase 0123456789ab; develop holds exactly the files of the tested commit 0123456789ab\n")?.ref === "#441"
+    && W.actOf("spnutils repo promote main", "✓ merged pull request #442 o/r develop → main by merge 0123456789ab; main holds exactly the files of the tested commit 0123456789ab\n")?.kind === "merge"
+    && W.actOf("spnutils repo pr merge 441 --dry-run", "✓ merged pull request #441\n") === null && W.actOf("spnutils repo pr merge 441", "error: checks failed\n") === null);
 ok("a git merge is an act on its success line, a conflict is none", W.actOf("git merge develop", "Merge made by the 'ort' strategy.\n")?.kind === "merge" && W.actOf("git merge develop", "CONFLICT (content): Merge conflict in a.ts\n") === null);
 ok("a release is an act when the command says it published, and a preview is none", W.actOf("spnutils apps release", "published 1.2.0\n")?.kind === "release" && W.actOf("spnutils apps release --dry-run", "published 1.2.0\n") === null && W.actOf("spnutils apps release", "nothing to publish\n") === null);
 ok("an ordinary command is no act", W.actOf("ls -la", "x") === null && W.actOf("git status", "On branch x") === null);

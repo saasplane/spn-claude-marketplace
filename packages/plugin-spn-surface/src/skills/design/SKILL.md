@@ -17,7 +17,7 @@ description: Design a page of a SaaS Plane app from the blocks of the design sys
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "5bed09fc"
+        "seen": "cd5db71e"
       }
     ]
   }
@@ -800,3 +800,4 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **A feature's items stand by whether they open something** (`RULE.SUPPORT.SURFACE.716` · MUST · skill:spn-surface/design)
 - **The head of a group, in a form, a card, a popover or a builder, is a `DSItem` at `GROUP`, its title and the line on what the group holds as its description** (`RULE.SUPPORT.SURFACE.717` · MUST · skill:spn-surface/design)
 - **A page plan is read against its page kind's template before any code is written** (`RULE.SUPPORT.SURFACE.721` · MUST · skill:spn-surface/design)
+- **An example names sample records by id** (`RULE.SUPPORT.SURFACE.722` · MUST · skill:spn-surface/design)

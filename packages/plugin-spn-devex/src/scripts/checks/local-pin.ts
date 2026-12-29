@@ -3,8 +3,8 @@
 // `local-pin` row of RULE.DEVEX.FUNCTION.134's guards). The chapter is the source of truth; a rule change is edited there first, then here.
 //
 // Refuses an act that leaves the machine while the commits it carries pin a local build. Nobody else has this machine's store, so a
-// `-local` version or a machine-store path that reaches a branch others build on, a pull request, a merge, a promotion or a cloud
-// command breaks every build but this one.
+// `-local` version or a machine-store path that reaches a branch others build on, a pull request, a merge, a promotion, a merge down or
+// a cloud command breaks every build but this one.
 //
 // WHAT IS LEAVING, NEVER THE WORKING TREE. A local switch (`spnutils apps pins switch --to local`) is an uncommitted change to the
 // manifests while a workstream iterates, and the feature branch's own commits are still pushed for safety; so the check reads the
@@ -38,7 +38,7 @@ export type Leaving = { dir: string; act: string };
 
 /** Whether a command could be an act that leaves the machine: a regular expression over the text, so every other call stops here. */
 export function applies(_path: string, command: string): boolean {
-  return /\bgit\b[^|;&\n]*\bpush\b|\bgh\b[^;&|\n]*\bpr\s+(?:create|merge)\b|\bspnutils\s+repo\s+promote\b|--cloud\b/.test(command);
+  return /\bgit\b[^|;&\n]*\bpush\b|\bgh\b[^;&|\n]*\bpr\s+(?:create|merge)\b|\bspnutils\s+repo\s+(?:pr\s+(?:open|merge)|promote|backmerge)\b|--cloud\b/.test(command);
 }
 
 /** Every act of a command that leaves the machine, each with its folder, which a `cd` or a `git -C` moves. A dry run leaves nothing. */
@@ -62,9 +62,10 @@ export function leavingOf(command: string, cwd: string): Leaving[] {
       continue;
     }
     const text = rest.join(" ");
-    if (/^gh\b.*\bpr\s+create\b/.test(text)) out.push({ dir, act: "pull request" });
-    else if (/^gh\b.*\bpr\s+merge\b/.test(text)) out.push({ dir, act: "merge" });
+    if (/^gh\b.*\bpr\s+create\b|^spnutils\s+repo\s+pr\s+open\b/.test(text)) out.push({ dir, act: "pull request" });
+    else if (/^gh\b.*\bpr\s+merge\b|^spnutils\s+repo\s+pr\s+merge\b/.test(text)) out.push({ dir, act: "merge" });
     else if (/^spnutils\s+repo\s+promote\b/.test(text)) out.push({ dir, act: "promotion" });
+    else if (/^spnutils\s+repo\s+backmerge\b/.test(text)) out.push({ dir, act: "merge down" });
     else if (rest.includes("--cloud")) out.push({ dir, act: "cloud command" });
   }
   return out;

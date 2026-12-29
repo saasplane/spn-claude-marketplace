@@ -490,6 +490,14 @@
       "signature": "spnutils repo docs split [options] <file> <heading>"
     },
     {
+      "command": "repo pr merge",
+      "signature": "spnutils repo pr merge [options] <n>"
+    },
+    {
+      "command": "repo pr open",
+      "signature": "spnutils repo pr open [options]"
+    },
+    {
       "command": "repo promote",
       "signature": "spnutils repo promote [options] <to>"
     },

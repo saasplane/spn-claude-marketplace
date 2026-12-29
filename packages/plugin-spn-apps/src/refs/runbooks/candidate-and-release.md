@@ -5,8 +5,8 @@
   "title": "Cut a candidate and release with consumer proof",
   "stage": "deliver",
   "owner": "spn-apps",
-  "version": 10,
-  "changedIn": "0.187.0",
+  "version": 11,
+  "changedIn": "0.188.0",
   "triggers": [
     "the developer gives the go for a release",
     "a candidate is due before a release"
@@ -80,16 +80,9 @@
     {
       "id": "promote",
       "cut": "registry",
-      "do": "Promote develop to main, the branch a release is cut from, by one pull request (one a rung where the round went through qa or uat), its files compared with the tested commit and merged by a merge commit",
-      "command": "gh pr create --repo <org>/<repo> --base main --head develop",
+      "do": "Promote develop to main, the branch a release is cut from, with --from naming qa or uat where the round went through one: one pull request, merged through the one merge step once its required checks are met, and the files at main compared with the tested commit",
+      "command": "spnutils repo promote main [--from <branch>] [--dry-run]",
       "rule": "RULE.DEVEX.FUNCTION.066"
-    },
-    {
-      "id": "promote-merge",
-      "cut": "registry",
-      "do": "Merge the promotion once its checks are green and `git diff --stat <tested-commit> origin/develop` prints nothing",
-      "command": "gh pr merge <n> --repo <org>/<repo> --merge --admin",
-      "rule": "RULE.DEVEX.WORKSPACE.775"
     },
     {
       "id": "release",
@@ -144,7 +137,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/candidate-and-release.md",
         "section": null,
-        "seen": "7b3e9c86"
+        "seen": "671e1088"
       }
     ]
   }
@@ -153,7 +146,7 @@
 
 # Cut a candidate and release with consumer proof
 
-`Runbook: deliver · spn-apps · v10`
+`Runbook: deliver · spn-apps · v11`
 
 A release publishes every releasable project together, after a candidate has been proved by a consumer that pins it. The stack supplies the commands; this page orders the steps. An estate package is released by the `spn-infra` plugin's own release skill.
 
@@ -173,7 +166,7 @@ The developer has said go for a release, or a candidate is due before one. A maj
 8. *Registry cut.* Run `spnutils apps release <version> --dry-run` and read what it would publish.
 9. *Registry cut.* Publish a candidate with `spnutils apps release --candidate`, which writes `X.Y.Z-dev.N` from `develop` or `X.Y.Z-rc.N` from a `qa` or `uat` round under the registry tag `next`, and prove it in a consumer that pins it. [What a candidate is](../05-deliver.md#what-a-release-candidate-is) states both forms.
 10. *Registry cut.* A release is an outside change: the developer's approval comes first, the release goes on the ledger from the command's own success line, and a claim of released is checked against it.
-11. *Registry cut.* Promote `develop` to `main` by one pull request, since a release is cut from `main`: `gh pr create --repo <org>/<repo> --base main --head develop`, then once its checks are green and `git diff --stat <tested-commit> origin/develop` prints nothing, `gh pr merge <n> --repo <org>/<repo> --merge --admin`. A round through `qa` or `uat` is one pull request a rung, each merged before the next opens ([pr-and-merge](pr-and-merge.md)). The promotion runs as `gh`, never through a `spnutils` wrapper (RULE.DEVEX.FUNCTION.146).
+11. *Registry cut.* Promote `develop` to `main` with `spnutils repo promote main`, adding `--from <branch>` where the round went through `qa` or `uat` and `--dry-run` to see it first, since a release is cut from `main`. It opens one pull request, merges it through the same merge step as `repo pr merge` and compares the files at `main` with the tested commit; a promotion is a flow, so it runs through `spnutils` (RULE.DEVEX.FUNCTION.146).
 12. *Registry cut.* Release with `NX_DAEMON=false spnutils apps release <version> --approved`, the version the go names; the daemon hangs the build.
 
 **A local cut** (`--local`, RULE.DEVEX.FUNCTION.143) runs steps 1 to 5, then two of its own in place of 6 to 12, which are the registry cut's: `spnutils apps release <version> --local` builds the lockstep set into the machine store, and `spnutils store install <package> <version>` installs a command-line build globally, its version then read. A dry run refuses `--local`, so step 8 never runs on a local cut, and the checklist raised at a local cut marks steps 6 to 12 as not this cut.
