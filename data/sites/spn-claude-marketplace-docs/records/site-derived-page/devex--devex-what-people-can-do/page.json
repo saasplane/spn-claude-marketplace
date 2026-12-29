@@ -9,12 +9,12 @@
   "categoryCode": "DEVEX",
   "language": "en-US",
   "title": "Behaviors in spn-devex",
-  "description": "833 behaviors of spn-devex, 9 proven, 824 planned.",
+  "description": "842 behaviors of spn-devex, 9 proven, 833 planned.",
   "tagCodes": [],
   "personaCodes": [],
   "authorCodes": [],
   "relatedCodes": [],
-  "readingMinutes": 59,
+  "readingMinutes": 60,
   "keywords": [],
   "lenses": [
     "ARCHITECT",
@@ -32,7 +32,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/02-hooks.md",
-      "seen": "5519343842be3419ea3249e308939491679052b9"
+      "seen": "4484e174435fef6b373474cae3e66cb0895f1f69"
     },
     {
       "path": "docs/03-behaviors/01-devex/03-agents.md",
@@ -44,7 +44,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/05-scripts.md",
-      "seen": "bc2e26e0701bbb662358f259b592529b2cb8acf6"
+      "seen": "7d6dbba4fa3ddef5765b5245707892e667ca71e0"
     },
     {
       "path": "docs/03-behaviors/01-devex/06-refs.md",
@@ -66,7 +66,7 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "9 proven, 820 planned, 4 pending; the newest stamp is 2026-12-20."
+            "text": "9 proven, 829 planned, 4 pending; the newest stamp is 2026-12-20."
           }
         ]
       },
@@ -8684,7 +8684,7 @@
             ]
           },
           {
-            "title": "Engineering Leader · 114 promises",
+            "title": "Engineering Leader · 118 promises",
             "isOpen": false,
             "facts": [
               {
@@ -8692,8 +8692,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 0,
-                "max": 114,
-                "text": "0/114",
+                "max": 118,
+                "text": "0/118",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -14312,6 +14312,107 @@
                   ],
                   [
                     {
+                      "text": "Have a shell write into a repository held to the go, as an edit is",
+                      "id": "MKT.HOOKS.649",
+                      "description": "While no arc holds a go, the tool-call check refuses a heredoc or redirection, tee, cp, mv, install, rsync, touch or an inline or notes script that writes a repository path, naming how it writes, and resolves a path after cd",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.649"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Not be stopped by a shell command that writes no repository file",
+                      "id": "MKT.HOOKS.650",
+                      "description": "The same check lets pass a write once a go is held, a write into .spndevex/ or outside every repository, a read, a > inside quotes such as an arrow function, and a > inside a heredoc body",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.650"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
                       "text": "Open a window that reads my standing directions before it acts",
                       "id": "MKT.HOOKS.651",
                       "description": "The session start quotes the bullets of the Standing directions section of each open workstream's newest handover, under a heading naming the file, at most eight with the rest counted",
@@ -14368,6 +14469,107 @@
                           "mtype": "CODE",
                           "label": "",
                           "text": "MKT.HOOKS.652"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Not be told a surface change is ready before it passed a review run",
+                      "id": "MKT.HOOKS.653",
+                      "description": "After the window committed a site's data, a design-system unit, a web app's source or a page's styles, a reply that calls a page, a site or the showcase ready is sent back unless the newest spnutils apps surface review run after that commit reads PASS and names its pages; a failing run is named with its file",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.653"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be told ready once the review run passed",
+                      "id": "MKT.HOOKS.654",
+                      "description": "The same reply passes once that run reads PASS, and a window that committed no surface file, a reply that claims nothing and a window with its gates off are not held; the run file is read from the review's own output",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.654"
                         }
                       ],
                       "facts": [],
@@ -18356,7 +18558,7 @@
         "size": "MD",
         "items": [
           {
-            "title": "Engineering Leader · 231 promises",
+            "title": "Engineering Leader · 233 promises",
             "isOpen": true,
             "facts": [
               {
@@ -18364,8 +18566,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 1,
-                "max": 231,
-                "text": "1/231",
+                "max": 233,
+                "text": "1/233",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -21696,6 +21898,102 @@
                           "mtype": "CODE",
                           "label": "",
                           "text": "MKT.SCRIPTS.795"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Set a sheet's budget figure with its own command, and have a slow tool-call hook refused",
+                      "id": "MKT.SCRIPTS.800",
+                      "description": "Workstream sheet edit  --budget sessionStart|toolHook= sets one figure of the sheet's budgets and nothing else, refusing an entry, an unknown name or a figure that is no number; sheet check prints the hook's time against its 100 ms ceiling and refuses a projected time past it, and a measured one from the bundle",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.800"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Have an agent improvement planned first",
+                      "id": "MKT.SCRIPTS.801",
+                      "description": "The workspace map puts the plugins' repository right after the foundation, ahead of any repository its folder name would put first, so go write leads with its parts",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.801"
                         }
                       ],
                       "facts": [],
@@ -29767,7 +30065,7 @@
             ]
           },
           {
-            "title": "Editor · 85 promises",
+            "title": "Editor · 88 promises",
             "isOpen": false,
             "facts": [
               {
@@ -29775,8 +30073,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 3,
-                "max": 85,
-                "text": "3/85",
+                "max": 88,
+                "text": "3/88",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -32602,6 +32900,150 @@
                           "mtype": "BADGE",
                           "label": "Promise",
                           "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Have a Docs page checked for the opening the site draws, not for a title line",
+                      "id": "MKT.SCRIPTS.796",
+                      "description": "Docs audit check asks a page of the README, purpose, constructs or behaviours seat for nothing before its first ##, naming the line and what stands there (a # Title, a For: or Status: line, text or a code block), and still asks a capability chapter and a register for their # title and tag line",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.796"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Have a head that names its kind by type read as that kind",
+                      "id": "MKT.SCRIPTS.797",
+                      "description": "Docs audit check reads DOMAIN_CONSTRUCT, DOMAIN_BEHAVIORS, DOMAIN_CAPABILITY, PURPOSE_ and REGISTER_ as the kind they name where the head carries no variant, so a FOUNDATION construct is not asked for a status",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.797"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Not have a runbook reported as a broken page",
+                      "id": "MKT.SCRIPTS.798",
+                      "description": "Docs audit check leaves a DOMAIN_RUNBOOK file out of the page checks; the runbook commands read it",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.798"
                         }
                       ],
                       "facts": [],

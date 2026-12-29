@@ -9,7 +9,7 @@
   "categoryCode": "SURFACE",
   "language": "en-US",
   "title": "Behaviors in spn-surface",
-  "description": "84 behaviors of spn-surface, 0 proven, 84 planned.",
+  "description": "85 behaviors of spn-surface, 0 proven, 85 planned.",
   "tagCodes": [],
   "personaCodes": [],
   "authorCodes": [],
@@ -39,7 +39,7 @@
     },
     {
       "path": "docs/03-behaviors/02-surface/04-scripts.md",
-      "seen": "7d58c8ac26920227d14ed190ce84c4a90209524f"
+      "seen": "6398122cc8457e93edf458582571d9ef94911e44"
     },
     {
       "path": "docs/03-behaviors/02-surface/05-refs.md",
@@ -57,7 +57,7 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "0 proven, 84 planned, 0 pending."
+            "text": "0 proven, 85 planned, 0 pending."
           }
         ]
       },
@@ -1174,7 +1174,7 @@
         "size": "MD",
         "items": [
           {
-            "title": "Web Developer · 64 promises",
+            "title": "Web Developer · 65 promises",
             "isOpen": true,
             "facts": [
               {
@@ -1182,8 +1182,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 0,
-                "max": 64,
-                "text": "0/64",
+                "max": 65,
+                "text": "0/65",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -4370,6 +4370,54 @@
                           "mtype": "BADGE",
                           "label": "Promise",
                           "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Have a page plan read against its kind's template before I write its code",
+                      "id": "MKT.SCRIPTS.799",
+                      "description": "Spn-surface plan check  names each required part the plan leaves out, a part the kind has no place for, a section out of the template's order, a section with no unit or a new unit with no reason, items and predicted screens past a section's budget, a section with no predicted screens and a head taller than the kind allows; it exits 1 on any and says plan holds on none",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.799"
                         }
                       ],
                       "facts": [],
