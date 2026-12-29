@@ -5,7 +5,7 @@
   "referenceDate": null,
   "owner": "FOUNDATION",
   "isActive": true,
-  "updatedAt": "2026-12-29T15:41:27.487Z",
+  "updatedAt": "2026-12-29T18:08:51.751Z",
   "sources": [
     {
       "path": "CONCEPT.md",
@@ -81,7 +81,7 @@
     },
     {
       "path": "docs/02-constructs/01-devex/README.md",
-      "hash": "64f2c14a2e27cf0298d12b25836f73188fb23f6a1745677777ea48c39b63aba4"
+      "hash": "49e2a80e89a76604594e8d04924edcff6ebfb8944cab6c739c3ace0afe9ef1f9"
     },
     {
       "path": "docs/02-constructs/02-surface/01-plugin.md",
