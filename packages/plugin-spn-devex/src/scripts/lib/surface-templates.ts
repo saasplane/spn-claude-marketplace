@@ -57,9 +57,10 @@ export function renderTemplates(templates: PageTemplate[], specPath: string): st
     const sections = t.sections
       .map((s) => `${s.part}${s.maxScreens === null ? "" : ` ${s.maxScreens}`}${s.maxItems === null ? "" : ` ≤${s.maxItems}`}`)
       .join(" · ");
-    const marks = Object.entries(t.marks).map(([part, mark]) => `${part} ${mark}`).join(", ") || "—";
+    // The enums are in capitals (`REQUIRED`, `NEVER`), as every enum of the contract; the table says them as words.
+    const marks = Object.entries(t.marks).map(([part, mark]) => `${part} ${mark.toLowerCase()}`).join(", ") || "—";
     const whole = Object.entries(t.text)
-      .filter(([, text]) => text.clip === "never")
+      .filter(([, text]) => text.clip === "NEVER")
       .map(([part, text]) => (text.maxChars === null ? part : `${part} ≤${text.maxChars}`))
       .join(", ") || "—";
     const kind = t.pageKind && t.pageKind !== t.kind ? `\`${t.kind}\` (\`${t.pageKind}\`)` : `\`${t.kind}\``;

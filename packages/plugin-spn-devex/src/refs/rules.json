@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "8ca1dfb1"
+    "commit": "0664c9fd"
   },
   "rules": [
     {
@@ -54168,6 +54168,11 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/site-patterns.md",
           "heading": "The kinds of page, by level — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     }
