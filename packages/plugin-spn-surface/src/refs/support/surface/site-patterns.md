@@ -13,7 +13,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/02-site-page-kinds.md",
-        "seen": "5d5ebef6"
+        "seen": "c6f44e72"
       }
     ]
   }
