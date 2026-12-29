@@ -1,0 +1,100 @@
+{
+  "kind": "APP_LEGAL",
+  "pageKind": "COMMON_POLICY",
+  "title": "App legal page",
+  "category": "MARKETING",
+  "maxContentWidth": 1400,
+  "isSharedEdge": true,
+  "head": {
+    "maxHeight": {
+      "1440": 360,
+      "390": 338
+    },
+    "role": "COMPACT"
+  },
+  "requiredParts": [
+    "hero",
+    "article",
+    "footer"
+  ],
+  "marks": {},
+  "sections": [
+    {
+      "part": "hero",
+      "container": "INTRO_HERO.WORDS_ALONE",
+      "maxScreens": 0.4,
+      "maxItems": null
+    },
+    {
+      "part": "article",
+      "container": "READ_ARTICLE",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "footer",
+      "container": "COMMON_FOOTER.SHORT",
+      "maxScreens": null,
+      "maxItems": null
+    }
+  ],
+  "text": {
+    "title": {
+      "clip": "NEVER",
+      "maxChars": null
+    },
+    "summary": {
+      "clip": "NEVER",
+      "maxChars": 160
+    }
+  },
+  "gapBeforeFooter": "section-*-room",
+  "maxBelowFooter": 0,
+  "basis": [
+    {
+      "value": "sections",
+      "from": "LANGUAGE",
+      "ref": "the base language's recipe APP_LEGAL (categories.MARKETING.PAGES.values.recipes)"
+    },
+    {
+      "value": "requiredParts",
+      "from": "LANGUAGE",
+      "ref": "the base language's recipe APP_LEGAL (categories.MARKETING.PAGES.values.recipes): every section it does not mark optional"
+    },
+    {
+      "value": "head.role",
+      "from": "LANGUAGE",
+      "ref": "the base language's recipe APP_LEGAL (categories.MARKETING.PAGES.values.recipes)"
+    },
+    {
+      "value": "head.maxHeight",
+      "from": "LANGUAGE",
+      "ref": "the base language's recipe APP_LEGAL (categories.MARKETING.PAGES.values.recipes): the hero stands at most 0.4 screen, of 900 px at 1440 and 844 at 390"
+    },
+    {
+      "value": "text",
+      "from": "BOOK",
+      "ref": "RULE.SUPPORT.SURFACE.111: a line cuts nothing it draws, with no ellipsis and no clamp; a page's description is one sentence of at most 160 characters (the docs page header, 04-docs/02-document.md)"
+    },
+    {
+      "value": "isSharedEdge",
+      "from": "BOOK",
+      "ref": "RULE.SUPPORT.SURFACE.414: the words of every section and the bar's items share one edge at every width"
+    },
+    {
+      "value": "gapBeforeFooter",
+      "from": "BOOK",
+      "ref": "RULE.SUPPORT.SURFACE.414: a section owns its room and what it holds adds none, so the footer follows the last section's own room"
+    },
+    {
+      "value": "maxBelowFooter",
+      "from": "DECISION",
+      "ref": "the review-tool contract, 12-29: the 136 px band under a footer is a fault, so nothing stands below it"
+    },
+    {
+      "value": "maxContentWidth",
+      "from": "BOOK",
+      "ref": "RULE.SUPPORT.SURFACE.281: a public site's page stands in the XWIDE box, at most 1400 px"
+    }
+  ]
+}
