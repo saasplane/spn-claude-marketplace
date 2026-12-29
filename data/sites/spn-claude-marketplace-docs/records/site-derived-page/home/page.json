@@ -8,8 +8,8 @@
   "mtype": "HOME",
   "categoryCode": "ROOT",
   "language": "en-US",
-  "title": "Docs — spn-claude-marketplace",
-  "description": "The docs tree of spn-claude-marketplace — its five seats, and what each answers.",
+  "title": "Claude marketplace docs",
+  "description": "The plugins every SaaS Plane repository loads, spn-devex, spn-surface, spn-apps and spn-infra, for the builders whose agent works with them.",
   "tagCodes": [],
   "personaCodes": [],
   "authorCodes": [],
@@ -22,7 +22,7 @@
   "restates": [
     {
       "path": "docs/README.md",
-      "seen": "f0e4af2b3794def4a71d20b3c4745f1cb29e208d"
+      "seen": "0a3c38c16bbaedf068f01ad4f1d1b10bc19b93b3"
     },
     {
       "path": "CONCEPT.md",

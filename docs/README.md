@@ -1,10 +1,10 @@
 <!-- spn:doc
 {
   "id": "spn-claude-marketplace-docs",
-  "title": "Docs — spn-claude-marketplace",
+  "title": "Claude marketplace docs",
   "lenses": ["ARCHITECT"],
   "status": "PLANNING",
-  "description": "The docs tree of spn-claude-marketplace — its five seats, and what each answers.",
+  "description": "The plugins every SaaS Plane repository loads, spn-devex, spn-surface, spn-apps and spn-infra, for the builders whose agent works with them.",
   "summary": "The public marketplace that delivers the instruments of the SaaS Plane agent. The foundation states the rules; this repository carries the machinery that reads them — and `plugins/` is source, so the capabilities seat mirrors it folder for folder."
 }
 -->

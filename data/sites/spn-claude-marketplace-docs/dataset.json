@@ -5,7 +5,7 @@
   "referenceDate": null,
   "owner": "FOUNDATION",
   "isActive": true,
-  "updatedAt": "2026-12-29T08:46:30.728Z",
+  "updatedAt": "2026-12-29T09:27:00.530Z",
   "sources": [
     {
       "path": "CONCEPT.md",
@@ -185,7 +185,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/02-hooks.md",
-      "hash": "16171b4478f72e23c52db70e9719c2ef22bdc199e1da84d94cf8ed1c092e6aa7"
+      "hash": "a2d8d01d682c2af74478c8be28e21ec7fa735a618d55918517ed5c7a418f3265"
     },
     {
       "path": "docs/03-behaviors/01-devex/03-agents.md",
@@ -317,7 +317,7 @@
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/02-hooks.md",
-      "hash": "c3115d5fdf1f30ec2d5db9d7b6a3f7e5131bb6b7b47b7a611f3467c79fde5749"
+      "hash": "952d58ce676a25023951f97aebfbae99d0c106cad40baa6b8f61c946a6c855cf"
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/03-agents.md",
@@ -609,7 +609,7 @@
     },
     {
       "path": "docs/README.md",
-      "hash": "1d0ac6389b57671e3e6d73b4bc77d2756828cb44f96c1085df1a7576351bac4e"
+      "hash": "9b3ee03f6e089a16bbbff0213be1174770835e57ca8a558991f1731f058180ff"
     },
     {
       "path": "docs/registers/decisions.md",

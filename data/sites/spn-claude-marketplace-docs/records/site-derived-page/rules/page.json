@@ -7,7 +7,7 @@
   "categoryCode": "ROOT",
   "language": "en-US",
   "title": "Rules",
-  "description": "42 rules the book states, each with its weight, one line and the page that states it.",
+  "description": "43 rules the book states, each with its weight, one line and the page that states it.",
   "tagCodes": [],
   "personaCodes": [],
   "authorCodes": [],
@@ -42,7 +42,7 @@
             {
               "code": "devex",
               "label": "spn-devex",
-              "count": 42
+              "count": 43
             }
           ]
         },
@@ -793,11 +793,27 @@
               "href": "",
               "uses": [],
               "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.779"
+            },
+            {
+              "id": "rule-rule-devex-workspace-783",
+              "word": "RULE.DEVEX.WORKSPACE.783",
+              "title": "RULE.DEVEX.WORKSPACE.783",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *a direction given in one window is lost in the next unless the window that opens reads it before it acts* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.783"
             }
           ]
         },
         "fallback": {
-          "text": "RULE.DEVEX.WORKSPACE.058, RULE.DEVEX.WORKSPACE.069, RULE.DEVEX.WORKSPACE.117, RULE.DEVEX.WORKSPACE.142, RULE.DEVEX.WORKSPACE.187, RULE.DEVEX.WORKSPACE.189, RULE.DEVEX.WORKSPACE.197, RULE.DEVEX.WORKSPACE.206, RULE.DEVEX.WORKSPACE.207, RULE.DEVEX.WORKSPACE.212, RULE.DEVEX.WORKSPACE.228, RULE.DEVEX.WORKSPACE.229, RULE.DEVEX.WORKSPACE.233, RULE.DEVEX.WORKSPACE.238, RULE.DEVEX.WORKSPACE.239, RULE.DEVEX.WORKSPACE.247, RULE.DEVEX.WORKSPACE.251, RULE.DEVEX.WORKSPACE.307, RULE.DEVEX.WORKSPACE.318, RULE.DEVEX.WORKSPACE.320, RULE.DEVEX.WORKSPACE.328, RULE.DEVEX.WORKSPACE.469, RULE.DEVEX.WORKSPACE.471, RULE.DEVEX.WORKSPACE.472, RULE.DEVEX.WORKSPACE.554, RULE.DEVEX.WORKSPACE.753, RULE.DEVEX.WORKSPACE.756, RULE.DEVEX.WORKSPACE.757, RULE.DEVEX.WORKSPACE.762, RULE.DEVEX.WORKSPACE.775, RULE.DEVEX.WORKSPACE.779"
+          "text": "RULE.DEVEX.WORKSPACE.058, RULE.DEVEX.WORKSPACE.069, RULE.DEVEX.WORKSPACE.117, RULE.DEVEX.WORKSPACE.142, RULE.DEVEX.WORKSPACE.187, RULE.DEVEX.WORKSPACE.189, RULE.DEVEX.WORKSPACE.197, RULE.DEVEX.WORKSPACE.206, RULE.DEVEX.WORKSPACE.207, RULE.DEVEX.WORKSPACE.212, RULE.DEVEX.WORKSPACE.228, RULE.DEVEX.WORKSPACE.229, RULE.DEVEX.WORKSPACE.233, RULE.DEVEX.WORKSPACE.238, RULE.DEVEX.WORKSPACE.239, RULE.DEVEX.WORKSPACE.247, RULE.DEVEX.WORKSPACE.251, RULE.DEVEX.WORKSPACE.307, RULE.DEVEX.WORKSPACE.318, RULE.DEVEX.WORKSPACE.320, RULE.DEVEX.WORKSPACE.328, RULE.DEVEX.WORKSPACE.469, RULE.DEVEX.WORKSPACE.471, RULE.DEVEX.WORKSPACE.472, RULE.DEVEX.WORKSPACE.554, RULE.DEVEX.WORKSPACE.753, RULE.DEVEX.WORKSPACE.756, RULE.DEVEX.WORKSPACE.757, RULE.DEVEX.WORKSPACE.762, RULE.DEVEX.WORKSPACE.775, RULE.DEVEX.WORKSPACE.779, RULE.DEVEX.WORKSPACE.783"
         }
       }
     ]

@@ -2,14 +2,14 @@
   "code": "DEVEX_WHAT_PEOPLE_CAN_DO",
   "slug": "behaviors",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-29T08:48:42.000Z",
+  "updatedAt": "2026-12-29T08:48:42.000Z",
   "name": "Behaviors in spn-devex",
   "mtype": "SEAT",
   "categoryCode": "DEVEX",
   "language": "en-US",
   "title": "Behaviors in spn-devex",
-  "description": "831 behaviors of spn-devex, 9 proven, 822 planned.",
+  "description": "833 behaviors of spn-devex, 9 proven, 824 planned.",
   "tagCodes": [],
   "personaCodes": [],
   "authorCodes": [],
@@ -32,7 +32,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/02-hooks.md",
-      "seen": "9e0c0ff3d010dda4b02677c1e4408ec808c50d99"
+      "seen": "5519343842be3419ea3249e308939491679052b9"
     },
     {
       "path": "docs/03-behaviors/01-devex/03-agents.md",
@@ -66,7 +66,7 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "9 proven, 818 planned, 4 pending; the newest stamp is 2026-12-20."
+            "text": "9 proven, 820 planned, 4 pending; the newest stamp is 2026-12-20."
           }
         ]
       },
@@ -8684,7 +8684,7 @@
             ]
           },
           {
-            "title": "Engineering Leader · 112 promises",
+            "title": "Engineering Leader · 114 promises",
             "isOpen": false,
             "facts": [
               {
@@ -8692,8 +8692,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 0,
-                "max": 112,
-                "text": "0/112",
+                "max": 114,
+                "text": "0/114",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -14272,6 +14272,102 @@
                           "mtype": "BADGE",
                           "label": "Promise",
                           "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Open a window that reads my standing directions before it acts",
+                      "id": "MKT.HOOKS.651",
+                      "description": "The session start quotes the bullets of the Standing directions section of each open workstream's newest handover, under a heading naming the file, at most eight with the rest counted",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.651"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Not see an empty heading",
+                      "id": "MKT.HOOKS.652",
+                      "description": "A handover with no standing directions section, or none in any open workstream, prints nothing",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.652"
                         }
                       ],
                       "facts": [],
