@@ -1,7 +1,7 @@
 <!-- spnutils:agent:begin -->
 # CLAUDE.md — spn-claude-marketplace
 
-**Claude Marketplace** — declares `GENERAL` in `sprepo.json`; the plugins loaded here (spn-devex)
+**Claude Marketplace** — declares `CLAUDE_MARKETPLACE` in `sprepo.json`; the plugins loaded here (spn-devex, spn-product)
 carry every rule. This repository's own context loads below; open any other seat from the docs map.
 
 @CONCEPT.md
