@@ -5,7 +5,7 @@
   "referenceDate": null,
   "owner": "FOUNDATION",
   "isActive": true,
-  "updatedAt": "2026-12-29T15:16:39.958Z",
+  "updatedAt": "2026-12-29T15:41:27.487Z",
   "sources": [
     {
       "path": "CONCEPT.md",
@@ -81,7 +81,7 @@
     },
     {
       "path": "docs/02-constructs/01-devex/README.md",
-      "hash": "8e89626f1a43d681a46b54b0df11111107103a3b20c59decc1e116779d5b6a67"
+      "hash": "64f2c14a2e27cf0298d12b25836f73188fb23f6a1745677777ea48c39b63aba4"
     },
     {
       "path": "docs/02-constructs/02-surface/01-plugin.md",
@@ -185,7 +185,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/02-hooks.md",
-      "hash": "d284f9faa479fbd5ad61ef253df98c91b878f71bfa53f21e0432176a5a102091"
+      "hash": "ad499dcf0744f806ef523366d3f5859cd3f80fb8a6cbc81d90a885f9e18fbf1d"
     },
     {
       "path": "docs/03-behaviors/01-devex/03-agents.md",
@@ -197,7 +197,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/05-scripts.md",
-      "hash": "37bf3b15f0d6a3c3903edfa3ab46cbc34dc3fffb83550ed47ee9817b05f7e4c5"
+      "hash": "f88c83a6cd364ef633fc4c2f4caae771993028bfac4e76a8d6e4ab2eb220ddde"
     },
     {
       "path": "docs/03-behaviors/01-devex/06-refs.md",

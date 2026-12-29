@@ -25,7 +25,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/01-devex/README.md",
-      "seen": "41388d1a976a06d2a841813a0121e2cdf75d84d0"
+      "seen": "74d2246357741bb60c167f3ae8cd604f3eab64fc"
     }
   ],
   "body": {
@@ -299,9 +299,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "the-five-instrument-kinds-are-a-shape-not-a-seat",
+        "id": "instrument-kinds-are-a-shape",
         "level": 3,
-        "text": "The five instrument kinds are a shape, not a seat"
+        "text": "Instrument kinds are a shape"
       },
       {
         "mtype": "PARAGRAPH",
