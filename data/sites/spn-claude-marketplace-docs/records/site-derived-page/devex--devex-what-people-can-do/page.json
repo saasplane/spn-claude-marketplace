@@ -32,7 +32,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/02-hooks.md",
-      "seen": "e8f9c32abc3c084a2a9e534988221bde80726c84"
+      "seen": "152fe6fac7be4b4193bc0ddc37e5530ea025e673"
     },
     {
       "path": "docs/03-behaviors/01-devex/03-agents.md",
@@ -12671,9 +12671,9 @@
                   ],
                   [
                     {
-                      "text": "Be refused a pull request with no repository, branch or closing line",
+                      "text": "Be refused a pull request with no closing line",
                       "id": "MKT.HOOKS.602",
-                      "description": "A gh pr create with no repository (--repo, or -R), no --head, or a body that does not end with the 🤖 Generated with [Claude Code] line is refused; a body given inline, by heredoc or by file that ends with it passes",
+                      "description": "A spnutils repo pr open with no --body, or a body that does not end with the 🤖 Generated with [Claude Code] line, is refused; a body given inline, by heredoc or as $(cat ) that ends with it passes, and a dry run is not read",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -13862,7 +13862,7 @@
                     {
                       "text": "Be refused a runbook step written in another form, told the form, the runbook and my grant",
                       "id": "MKT.HOOKS.640",
-                      "description": "Runbook-form refuses a gh pr create, gh pr merge or spnutils repo promote whose form's named parts are not written as written (a -R, also before the verb, a part missing, the parts out of order), and names each written form with its runbook and step, and the allow rule for the same command",
+                      "description": "Runbook-form refuses a spnutils repo pr open or spnutils repo pr merge whose form's named parts are not written as written (a part missing, the parts out of order), and names each written form with its runbook and step, and the allow rule for the same command",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -13915,7 +13915,7 @@
                     {
                       "text": "Run a runbook step as written with no verdict",
                       "id": "MKT.HOOKS.641",
-                      "description": "A held act whose named parts are written as written passes runbook-form with any other option after them (--body-file, --base, --draft, --label, --from, --dry-run, a merge's --rebase); a push of any shape, --help, an act no runbook page writes, and a call when no runbook page or no settings file reads pass too; a form kept with a word its grant does not take is told, never refused",
+                      "description": "A held act whose named parts are written as written passes runbook-form with any other option after them (--base, --title, --body, --dry-run); a promotion, a merge down, a push of any shape, --help, a gh read, an act no runbook page writes, and a held act when no runbook page or no settings file reads pass too; a form kept that matches no allow rule written for it is told, never refused",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -13963,7 +13963,7 @@
                     {
                       "text": "Be refused a push, a pull request, a merge, a promotion or a cloud command whose commits pin a local build, told the files and the switch-back",
                       "id": "MKT.HOOKS.642",
-                      "description": "Local-pin reads HEAD's package.json files, pnpm-workspace.yaml and lockfile, never the working tree, and refuses a git push, gh pr create, gh pr merge, spnutils repo promote or a --cloud command whose commits name a -local. version or a machine-store path, naming each file and spnutils apps pins switch --to registry",
+                      "description": "Local-pin reads HEAD's package.json files, pnpm-workspace.yaml and lockfile, never the working tree, and refuses a git push, spnutils repo pr open, spnutils repo pr merge, spnutils repo promote, spnutils repo backmerge, a raw gh pr create or gh pr merge, or a --cloud command whose commits name a -local. version or a machine-store path, naming each file and spnutils apps pins switch --to registry",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -14610,9 +14610,9 @@
                   ],
                   [
                     {
-                      "text": "Have a git operation run as git or gh, never through a spnutils wrapper",
+                      "text": "Have a flow run through spnutils, and gh only read",
                       "id": "MKT.HOOKS.655",
-                      "description": "The tool-call check refuses spnutils repo promote and spnutils repo backmerge whatever their options, naming the gh pr create and gh pr merge forms the pr-and-merge runbook gives; their help and other repo commands pass",
+                      "description": "Runbook-form refuses a raw gh pr create, gh pr merge or aws whatever its options, also with -R before the verb or a NAME=value before the program, naming the spnutils form that runs it (spnutils repo pr open, repo promote, repo pr merge , spnutils infra), with no runbook page read; their --help, a gh read and a word that only names aws pass",
                       "titleFacts": [
                         {
                           "mtype": "CODE",

@@ -7,7 +7,7 @@
   "categoryCode": "ROOT",
   "language": "en-US",
   "title": "Rules",
-  "description": "43 rules the book states, each with its weight, one line and the page that states it.",
+  "description": "44 rules the book states, each with its weight, one line and the page that states it.",
   "tagCodes": [],
   "personaCodes": [],
   "authorCodes": [],
@@ -42,7 +42,7 @@
             {
               "code": "devex",
               "label": "spn-devex",
-              "count": 43
+              "count": 44
             }
           ]
         },
@@ -229,11 +229,27 @@
               "href": "",
               "uses": [],
               "searchHref": "/search?q=RULE.DEVEX.FUNCTION.143"
+            },
+            {
+              "id": "rule-rule-devex-function-146",
+              "word": "RULE.DEVEX.FUNCTION.146",
+              "title": "RULE.DEVEX.FUNCTION.146",
+              "eyebrow": "spn-devex · Function",
+              "area": "devex",
+              "meaning": "A raw call is refused, naming the spnutils form",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.FUNCTION.146"
             }
           ]
         },
         "fallback": {
-          "text": "RULE.DEVEX.FUNCTION.143"
+          "text": "RULE.DEVEX.FUNCTION.143, RULE.DEVEX.FUNCTION.146"
         }
       },
       {
