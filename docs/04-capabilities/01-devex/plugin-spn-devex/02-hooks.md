@@ -181,6 +181,12 @@
 **What** — `PostToolUse` on `Bash` reads the command's own `mv`, and when a workstream folder has actually moved into `closed/` it says what landed, counted from that page's split plan.
 **How** — the subject is taken from the source of the move, because `mv <subject> closed/` is how a close is typed and the destination is then only a structural name. It reads the same parser the close gate refused with, so both count the same table. `packages/plugin-spn-devex/src/scripts/events/closed.ts`.
 
+### A new window reads the standing directions first
+
+**Why** — *a direction given in one window is lost in the next unless the window that opens reads it before it acts* (RULE.DEVEX.WORKSPACE.783 · MUST).
+**What** — the session start quotes the bullets of the *Standing directions* section of each open workstream's newest handover (`notes/<arc>/work/handover*.md`, by time), under one heading naming the file, at most eight with the rest counted; a workstream with no such section prints nothing.
+**How** — `standingDirectionLines` in `packages/plugin-spn-devex/src/scripts/events/orientation.ts`.
+
 ### An install that changes the plugins offers a new window
 
 **Why** — *a window runs on the hooks, skills, refs and runbooks it loaded, so only a new window follows an install* (RULE.DEVEX.AGENT.103 · MUST).

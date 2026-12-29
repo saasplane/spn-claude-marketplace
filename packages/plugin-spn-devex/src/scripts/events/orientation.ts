@@ -927,6 +927,48 @@ export function ordersBehindLine(root: string): string[] {
   return count ? [`${count} open order${count === 1 ? " is" : "s are"} behind the installed plugins: \`spn-devex workstream go check <workstream>/<arc>\` names each, to bring up to date before its next step (RULE.DEVEX.WORKSPACE.779).`, ""] : [];
 }
 
+/** How many standing directions the session start quotes, and how long each line may run, so the start stays inside its ceiling. */
+export const STANDING_NAMED = 8;
+const STANDING_WIDTH = 180;
+
+/**
+ * THE DEVELOPER'S STANDING DIRECTIONS, READ BEFORE ANYTHING ACTS (RULE.DEVEX.WORKSPACE.783). For each open workstream, the newest
+ * handover under `notes/<arc>/work/handover*.md` is read for its section whose heading names the standing directions, and its bullets,
+ * the developer's quoted words, are printed under one heading naming the file. None where no handover carries the section.
+ */
+export function standingDirectionLines(root: string, named: number = STANDING_NAMED): string[] {
+  const out: string[] = [];
+  let workstreams: string[] = [];
+  try { workstreams = workstreamsOf(root, ["open"]); } catch { return []; }
+  for (const ws of workstreams) {
+    const handovers: Array<{ file: string; at: number }> = [];
+    for (const arc of arcIdsOf(ws)) {
+      const work = join(notesDirOf(ws, arc), "work");
+      let names: string[] = [];
+      try { names = readdirSync(work).filter((name) => /^handover.*\.md$/.test(name)); } catch { continue; }
+      for (const name of names) {
+        try { handovers.push({ file: join(work, name), at: statSync(join(work, name)).mtimeMs }); } catch { /* gone */ }
+      }
+    }
+    const newest = handovers.sort((a, b) => b.at - a.at)[0];
+    if (!newest) continue;
+    const lines = readFileSync(newest.file, "utf8").split("\n");
+    const start = lines.findIndex((line) => /^##\s.*standing directions/i.test(line));
+    if (start < 0) continue;
+    const bullets: string[] = [];
+    for (const line of lines.slice(start + 1)) {
+      if (/^##\s/.test(line)) break;
+      if (/^\s*-\s+/.test(line)) bullets.push(line.trim().replace(/^-\s+/, ""));
+    }
+    if (!bullets.length) continue;
+    out.push(`Standing directions for ${basename(ws)}, quoted in ${relative(root, newest.file)} — read before acting (RULE.DEVEX.WORKSPACE.783):`);
+    for (const bullet of bullets.slice(0, named)) out.push(`  - ${bullet.length > STANDING_WIDTH ? `${bullet.slice(0, STANDING_WIDTH - 1)}…` : bullet}`);
+    if (bullets.length > named) out.push(`  and ${bullets.length - named} more in that file`);
+    out.push("");
+  }
+  return out;
+}
+
 /** How many parked suggestions the start names; the rest are counted, so the lines stay inside the start's ceiling. */
 const PARKED_NAMED = 3;
 /** The longest title the start shows for a parked suggestion. */
@@ -1074,6 +1116,7 @@ export function orient(root: string, cwd: string, whole = true, now: number = Da
   lines.push(...migrationLines(root));
   lines.push(...goLines(root, whole ? GOS_NAMED : 1));
   lines.push(...ordersBehindLine(root));
+  lines.push(...standingDirectionLines(root, whole ? STANDING_NAMED : 3));
   if (whole) lines.push(...parkedLines(root));
   lines.push(...closingLines(streams, others, who));
   const note = "\n---\nThe ground is read on asking: run `spnutils workspace status` for *where are we?*. " +

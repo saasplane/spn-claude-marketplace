@@ -13,7 +13,7 @@ description: Carry out a go. Use the moment the developer gives the go on one ar
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "04e8aceb"
+        "seen": "90128f84"
       }
     ]
   }
@@ -47,6 +47,7 @@ description: Carry out a go. Use the moment the developer gives the go on one ar
    A code or proof row that names `provedBy` runs no tiers here: `go write` lists it as waiting on that arc, and it lands on that arc's proof run. A repository whose open code rows all name a later arc is released on its code alone, ahead of that proof, which the named arc's proof run supplies before the workstream closes.
    The fix pass reads each failure against its entry's trace and reruns only what the fix reaches.
 7. Generated files, then the registry release chain, in the order the workspace map gives and the sheets set. After each producer's release, `spnutils apps pins switch --to registry` in each consumer and commit the pins by path; nothing that names a local build is pushed, merged or deployed (`RULE.DEVEX.FUNCTION.143` · MUST · check:local-pin). Then the landing pull requests and merges in the forms `pr-and-merge` writes.
+   In the workspace that builds the agent, a decided direction is enforced the same day: the book on the branch, the plugin's check, the local plugin install (`npm run release:plugins -- prepare <version> --local`, then `spnutils workspace agent-sync --local`) and the open orders, never waiting for a registry release (`RULE.DEVEX.WORKSPACE.783` · MUST · skill:spn-devex/execute). An agent improvement's parts go first, the parts that need it wait for its install, and the others run beside it (`RULE.DEVEX.WORKSPACE.784` · MUST · skill:spn-devex/execute); a partner's workspace takes improvements only as released versions.
 8. Close: `go check` prints nothing, and every row of the scope is LANDED; then `workstream close <workstream>`.
    An open order names its steps by the runbook and the command, and records `writtenFor: { spn-devex: <v>, spnutils: <v> }`; when `go check` names one behind an install, bring its steps up to date before its next step runs (`RULE.DEVEX.WORKSPACE.779` · MUST · check:split-plan).
    When an arc lands, the lead runs `debug cost review` and raises each finding as a suggestion.
@@ -119,4 +120,6 @@ A helper told to write a page writes it by [`refs/devex/workspace/docs/writing-a
 - **The agent does not run again what already passed on the same code** (`RULE.DEVEX.WORKSPACE.761` · MUST · skill:spn-devex/execute)
 - **An approved proposal becomes detailed patches at once, execution runs in batches, and status is read from the rows** (`RULE.DEVEX.WORKSPACE.762` · MUST · skill:spn-devex/execute)
 - **The agent picks each entry's form, and the review checks the choice** (`RULE.DEVEX.WORKSPACE.773` · MUST · skill:spn-devex/execute)
+- **A decided rule is enforced the same day, and never waits for a release** (`RULE.DEVEX.WORKSPACE.783` · MUST · skill:spn-devex/execute)
+- **An agent improvement lands first, and the work that needs it waits for its install** (`RULE.DEVEX.WORKSPACE.784` · MUST · skill:spn-devex/execute)
 - **A run chooses its nodes from what changed, and the full run reruns only what changed since a node last passed** (`RULE.SUPPORT.APPS.371` · MUST · skill:spn-devex/execute)

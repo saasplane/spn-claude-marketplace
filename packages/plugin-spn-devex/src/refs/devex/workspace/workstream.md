@@ -15,11 +15,11 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "8b3dbfcd"
+        "seen": "89f78629"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "04e8aceb"
+        "seen": "90128f84"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -367,6 +367,10 @@ The map is workspace state and never a rule. It is rebuilt from these files on e
 `go write` writes each part's `phase`; `workstream go final <lead> --words "…"` records the developer's last review and opens the final phase, and `go show` prints the phase. Until then `go start` refuses a final part, and the test-run check refuses a whole suite, each naming the phase and that command. The steps of the loop are the `local-release-loop` runbook.
 
 **A change made after the final phase's full run needs the full run again in the repositories it touches, and the close gate refuses a full run older than the last commit** (`RULE.DEVEX.WORKSPACE.778` · MUST · check:split-plan). Each touched repository takes its next full run, `full-<repo>-2` and on; the gate reads the start of each repository's newest landed full run from the arc's log against the newest commit there that names the workstream and changes more than pins (the switch-back's pins commit is the final phase's own), and names the repository, both times and the next full run.
+
+**A decided rule is enforced the same day, and never waits for a release** (`RULE.DEVEX.WORKSPACE.783` · MUST · skill:spn-devex/execute). In the workspace that builds the plugins and `spnutils`, SaaS Plane's own, a direction the developer gives that changes how the agent works goes in this order, in the window that heard it: into the book on the workstream's branch, then into the plugin's check or command, then into this machine through the plugins' local release (`npm run release:plugins -- prepare <version> --local`, then `spnutils workspace agent-sync --local`), then into every open order it reaches (RULE.DEVEX.WORKSPACE.779). The registry release comes later and changes nothing the window already follows. The session start prints the open workstreams' standing directions, the developer's quoted words from the *Standing directions* section of each one's newest handover, so a new window reads them before it acts. The developer said, on 29 December 2026: *"i feel agent keep doing mistake because we discusss and idetae manything for it and remains in memory til u finish other and plugin release, so how agent can understand and work better even if not relesed and using new window"*.
+
+**An agent improvement lands first, and the work that needs it waits for its install** (`RULE.DEVEX.WORKSPACE.784` · MUST · skill:spn-devex/execute). Once a plugin check, a command or a skill step is decided, its parts go first in the go's plan; a part that depends on it waits for the local install and takes it up in the same window, and a new window is opened only where a skill's text must load again; a part that does not depend on it runs beside it. `workstream go write` orders the parts that way: the improvement parts, then their dependants, with the independent parts in parallel. This holds in the workspace that builds the agent. A partner's workspace receives improvements only as released plugin and CLI versions, so its work never waits on an agent change in the middle of a go, and `prepare --local` and `agent-sync --local` are tools for the plugins' builders. The developer said: *"so do you think for us as builder if we have agent improvemnt then we should taje that first and only have dep work in new window and only do other work whcih doesnt need it"*, and then: *"and this wont happpen to partner as we are building agent not them"*.
 
 ### Red-first tests
 
