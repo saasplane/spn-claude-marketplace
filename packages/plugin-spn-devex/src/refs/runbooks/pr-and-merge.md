@@ -6,7 +6,7 @@
   "stage": "deliver",
   "owner": "spn-devex",
   "version": 10,
-  "changedIn": "0.188.0",
+  "changedIn": "0.187.0-local.4",
   "triggers": [
     "a pushed branch needs a pull request",
     "a green pull request is ready to merge"
@@ -74,7 +74,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/pr-and-merge.md",
         "section": null,
-        "seen": "38d1d9a3"
+        "seen": "976198e2"
       }
     ]
   }
