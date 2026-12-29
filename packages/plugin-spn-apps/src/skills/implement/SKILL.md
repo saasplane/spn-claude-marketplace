@@ -21,7 +21,7 @@ description: THE requirement router for SaaS Plane TS repos. Use whenever the us
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/",
-        "seen": "c048b8fc"
+        "seen": "d1a3a44b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/03-widgets/",

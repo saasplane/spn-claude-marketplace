@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "3cd0631a"
+    "commit": "37897668"
   },
   "rules": [
     {
@@ -3548,6 +3548,30 @@
         {
           "plugin": "spn-devex",
           "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.244",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A tool-call hook adds at most 100 ms to a Bash call",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+      "heading": "The four token levers are hooks that refuse or note, not lines of prose",
+      "decision": "DEC.DEVEX.AGENT.244",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/agent.md",
+          "heading": "The four token levers are hooks that refuse or note, not lines of prose"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -21050,6 +21074,30 @@
         {
           "plugin": "spn-devex",
           "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.785",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A grant the developer wrote for the workspace reaches a worktree only when the developer asks for it",
+      "chapter": "04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
+      "heading": "The worktree set",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workspace.md",
+          "heading": "The workspace's working state — .spndevex/"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
