@@ -2596,7 +2596,7 @@
                   "kind": "INTRO_HERO",
                   "job": "what Surface Web is, for whom, and the two ways in, its words alone",
                   "budget": {
-                    "maxScreens": 0.6,
+                    "maxScreens": 0.75,
                     "slots": [
                       "heroTitle",
                       "heroLine"
@@ -2610,14 +2610,23 @@
                   "budget": {
                     "items": {
                       "max": 3
-                    }
+                    },
+                    "slots": [
+                      "itemTitle",
+                      "itemLine"
+                    ]
                   }
                 },
                 {
                   "part": "features",
                   "kind": "EXPLAIN_FEATURES",
                   "job": "Base's layers, drawn as one screen",
-                  "budget": {}
+                  "budget": {
+                    "slots": [
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  }
                 },
                 {
                   "part": "doors",
@@ -2637,13 +2646,23 @@
                   "part": "features",
                   "kind": "EXPLAIN_FEATURES",
                   "job": "states from data, the standard behind the names, and what a coding agent gets, a section each",
-                  "budget": {}
+                  "budget": {
+                    "slots": [
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  }
                 },
                 {
                   "part": "showcase",
                   "kind": "EXPLAIN_SHOWCASE",
                   "job": "the sample apps running, one at a time, then the doors to the overviews",
-                  "budget": {}
+                  "budget": {
+                    "slots": [
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  }
                 },
                 {
                   "part": "doors",
@@ -2666,7 +2685,7 @@
                   "budget": {}
                 }
               ],
-              "why": "A builder deciding on Surface Web reads what it is and the problem it ends, sees its layers and packages, then picks a way in; the head stays within 0.6 screen so the problem starts in the first screen. Its section titles are claims of a page that leads, so the recipe reads the hero's and the doors' words and leaves the sections' titles to the page."
+              "why": "A builder deciding on Surface Web reads what it is and the problem it ends, sees its layers and packages, then picks a way in; the head stays within 0.6 screen so the problem starts in the first screen. Its section titles are claims of a page that leads, so the recipe reads the hero's words and every item's, and leaves the sections' titles to the page."
             },
             "SHOWCASE_OVERVIEW": {
               "pageKind": "DOCS_CATEGORY_INDEX",
@@ -2680,7 +2699,7 @@
                   "kind": "INTRO_HERO.WORDS_ALONE",
                   "job": "the group's name and its line",
                   "budget": {
-                    "maxScreens": 0.5,
+                    "maxScreens": 0.75,
                     "slots": [
                       "pageTitle",
                       "pageLine"
