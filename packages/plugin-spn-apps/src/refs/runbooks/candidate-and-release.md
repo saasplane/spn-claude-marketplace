@@ -5,7 +5,7 @@
   "title": "Cut a candidate and release with consumer proof",
   "stage": "deliver",
   "owner": "spn-apps",
-  "version": 4,
+  "version": 5,
   "triggers": [
     "the developer gives the go for a release",
     "a candidate is due before a release"
@@ -56,7 +56,7 @@
     {
       "id": "promote",
       "do": "Promote develop to main, the branch a release is cut from, with --from naming qa or uat where the round went through one",
-      "command": "spnutils repo promote main [--from <branch>]",
+      "command": "spnutils repo promote main [--from <branch>] [--dry-run]",
       "rule": "RULE.DEVEX.FUNCTION.066"
     },
     {
@@ -91,7 +91,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/candidate-and-release.md",
         "section": null,
-        "seen": "5a1e28cd"
+        "seen": "e337ecc6"
       }
     ]
   }
@@ -100,7 +100,7 @@
 
 # Cut a candidate and release with consumer proof
 
-`Runbook: deliver · spn-apps · v4`
+`Runbook: deliver · spn-apps · v5`
 
 A release publishes every releasable project together, after a candidate has been proved by a consumer that pins it. The stack supplies the commands; this page orders the steps. An estate package is released by the `spn-infra` plugin's own release skill.
 
@@ -117,7 +117,7 @@ The developer has said go for a release, or a candidate is due before one. A maj
 5. Run `spnutils apps release <version> --dry-run` and read what it would publish.
 6. Publish a candidate with `spnutils apps release --candidate`, which writes `X.Y.Z-dev.N` from `develop` or `X.Y.Z-rc.N` from a `qa` or `uat` round under the registry tag `next`, and prove it in a consumer that pins it. [What a candidate is](../05-deliver.md#what-a-release-candidate-is) states both forms.
 7. A release is an outside change: the developer's approval comes first, the release goes on the ledger from the command's own success line, and a claim of released is checked against it.
-8. Promote `develop` to `main` with `spnutils repo promote main`, adding `--from <branch>` where the round went through `qa` or `uat`, since a release is cut from `main`.
+8. Promote `develop` to `main` with `spnutils repo promote main`, adding `--from <branch>` where the round went through `qa` or `uat` and `--dry-run` to see it first, since a release is cut from `main`.
 9. Release with `NX_DAEMON=false spnutils apps release <version> --approved`, the version the go names; the daemon hangs the build.
 10. Look at what was published: every package at one version, none empty.
 11. Log the [milestone](milestone.md).

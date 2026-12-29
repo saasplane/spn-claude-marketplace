@@ -5,7 +5,7 @@
   "title": "Open a pull request and merge it",
   "stage": "deliver",
   "owner": "spn-devex",
-  "version": 6,
+  "version": 7,
   "triggers": [
     "a pushed branch needs a pull request",
     "a green pull request is ready to merge"
@@ -14,13 +14,13 @@
     {
       "id": "name-both",
       "do": "Open the pull request for each repository of the release with the repository, written long as --repo, and the head branch named, never the working folder's guess; it is listed on the release's pullRequests",
-      "command": "gh pr create --repo <org>/<repo> --head <branch> --title \"…\" --body \"…\"",
+      "command": "gh pr create --repo <org>/<repo> --head <branch> [--title \"…\" --body \"…\"]",
       "rule": "RULE.DEVEX.WORKSPACE.616"
     },
     {
       "id": "diff",
       "do": "Compare the pull request's files with the tested commit before it merges",
-      "command": "spnutils repo promote <to> [--from <branch>]",
+      "command": "spnutils repo promote <to> [--from <branch>] [--dry-run]",
       "rule": "RULE.DEVEX.WORKSPACE.617"
     },
     {
@@ -67,7 +67,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/pr-and-merge.md",
         "section": null,
-        "seen": "cbbd922f"
+        "seen": "e076d33d"
       }
     ]
   }
@@ -76,7 +76,7 @@
 
 # Open a pull request and merge it
 
-`Runbook: deliver · spn-devex · v6`
+`Runbook: deliver · spn-devex · v7`
 
 A pull request carries exactly the commit that was tested, into the branch the ladder names, and is merged once. These are the ship steps of a release: one pull request for each repository, compared, merged when green, then swept and marked as a milestone.
 
@@ -86,11 +86,11 @@ A branch is pushed and its change should reach `develop`, or a promotion should 
 
 ## Steps
 
-1. Name the repository and the head branch on `gh pr create`: `gh pr create --repo <org>/<repo> --head <branch> --title "…" --body "…"`, with the repository written long as `--repo`, the same spelling the merge takes (the workstream's `feat/<nnn>-<subject>`, or `fix/<nnn>-<subject>` for a fix change), one pull request for each repository the release carries, each listed on the release's `pullRequests`. Without the names the command takes the working folder's current branch.
-2. Read the files the pull request changes and compare them with the tested commit. `spnutils repo promote <to> [--from <branch>]` opens one pull request, merges by merge commit, and says whether the files equal the tested commit; stop on a mismatch.
+1. Name the repository and the head branch on `gh pr create`: `gh pr create --repo <org>/<repo> --head <branch> [--title "…" --body "…"]`, with the repository written long as `--repo`, the same spelling the merge takes; a body from a file, `--body-file <file>`, a `--base`, `--draft` or `--label` may follow (the workstream's `feat/<nnn>-<subject>`, or `fix/<nnn>-<subject>` for a fix change), one pull request for each repository the release carries, each listed on the release's `pullRequests`. Without the names the command takes the working folder's current branch.
+2. Read the files the pull request changes and compare them with the tested commit. `spnutils repo promote <to> [--from <branch>] [--dry-run]` opens one pull request, merges by merge commit, and says whether the files equal the tested commit; stop on a mismatch.
 3. Check that every pull request this one depends on lands first.
 4. Run the change reviewer on the batch before the merge; ready needs the review report and a passing proof.
-5. Merge when the checks are green, by a merge commit, as `gh pr merge <n> --repo <org>/<repo> --merge --admin`: the number, then the repository written long as `--repo`, then `--merge`, then `--admin`, and nothing after. The agent merges it itself under the developer's grant, and the grant is a permission rule written as exactly that text, so `-R` or the flags in another order match no rule and the merge is refused (RULE.DEVEX.WORKSPACE.775). Then remove the worktree set once the branch is on origin.
+5. Merge when the checks are green, by a merge commit, as `gh pr merge <n> --repo <org>/<repo> --merge --admin`: the number, then the repository written long as `--repo`, then `--merge` (or `--rebase`, where the grant names it), then `--admin`, and nothing after, since the grant ends there. The agent merges it itself under the developer's grant, and the grant is a permission rule written as exactly that text, so `-R` or the flags in another order match no rule and the merge is refused (RULE.DEVEX.WORKSPACE.775). Then remove the worktree set once the branch is on origin.
 6. Log the [milestone](milestone.md).
 7. A pull request and a merge are outside changes: the developer's approval comes first, both go on the ledger from the command's own success line, and a claim of merged is checked against it.
 
@@ -98,7 +98,7 @@ A branch is pushed and its change should reach `develop`, or a promotion should 
 
 ## Done when
 
-Two checks read the typed calls before they run. `signature` refuses a `gh pr create` that names no repository, no head branch, or a body without its closing line, and `runbook-form` refuses a `gh pr create`, `gh pr merge` or `spnutils repo promote` written in any form but the one its step writes, naming that form (RULE.DEVEX.WORKSPACE.776).
+Two checks read the typed calls before they run. `signature` refuses a `gh pr create` that names no repository, no head branch, or a body without its closing line, and `runbook-form` refuses a `gh pr create`, `gh pr merge` or `spnutils repo promote` whose named parts are not written as its step writes them, a short `-R` or a part missing, naming that form (RULE.DEVEX.WORKSPACE.776).
 
 The artifact that counts is the list of changed files equal to the tested commit's, and it is yours to read.
 
