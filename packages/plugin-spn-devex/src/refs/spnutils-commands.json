@@ -91,7 +91,7 @@
     },
     {
       "command": "apps test",
-      "signature": "spnutils apps test [options] <tier> <run> <package>"
+      "signature": "spnutils apps test [options] <tier> <run> [package]"
     },
     {
       "command": "apps validate",
@@ -510,6 +510,10 @@
       "signature": "spnutils repo prove show [options] <commit>"
     },
     {
+      "command": "store install",
+      "signature": "spnutils store install [options] <package> [version]"
+    },
+    {
       "command": "store move",
       "signature": "spnutils store move [options]"
     },
@@ -532,6 +536,10 @@
     {
       "command": "workspace clock set",
       "signature": "spnutils workspace clock set [options]"
+    },
+    {
+      "command": "workspace env check",
+      "signature": "spnutils workspace env check [options]"
     },
     {
       "command": "workspace env comment",

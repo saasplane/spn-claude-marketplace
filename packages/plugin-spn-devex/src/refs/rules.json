@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "b115f43a"
+    "commit": "50c40d47"
   },
   "rules": [
     {
@@ -20974,6 +20974,25 @@
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.782",
+      "level": "MUST",
+      "params": {
+        "check": "confirmed"
+      },
+      "class": "checked",
+      "sentence": "The gate covers every way a file is written",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "The loop has seven states, and each one is held by something that runs",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Work is sized by its kind, and fixes gather into a round"
         }
       ]
     },

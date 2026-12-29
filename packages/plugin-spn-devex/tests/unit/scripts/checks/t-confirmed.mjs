@@ -80,22 +80,42 @@ const RETIRED_LINE = "— go.**";
 const asksForTheCommand = (text) => text.includes(RECORDS_A_GO) && !text.includes(RETIRED_LINE);
 
 let n = 0, failed = 0;
-function one(label, { status = "PROPOSED", lines = [opened], repos, sibling, other, own, sheets, path = "spn-support-ts/src/probe.ts", tool = "Write", names }, expect) {
+function one(label, { status = "PROPOSED", lines = [opened], repos, sibling, other, own, sheets, path = "spn-support-ts/src/probe.ts", tool = "Write", names, command = "ls", how }, expect) {
   n += 1;
   const root = build(`confirmed-${n}`, { status, lines, repos, sibling, other, sheets });
   const session = `s${n}`;
   // A window that works on one workstream is bound to it, as a prompt naming it binds it (RULE.DEVEX.WORKSPACE.236).
   if (own) bindNamed(root, session, own, "prompt");
   const payload = { tool_name: tool, cwd: root, session_id: session,
-                    tool_input: tool === "Bash" ? { command: "ls" } : { file_path: path, content: "x" } };
+                    tool_input: tool === "Bash" ? { command: typeof command === "function" ? command(root) : command } : { file_path: path, content: "x" } };
   const { kind, text } = verdictOf(ts(payload, root));
-  const worded = kind !== "deny" || (asksForTheCommand(text) && (!names || text.includes(names)));
+  const worded = kind !== "deny" || (asksForTheCommand(text) && (!names || text.includes(names)) && (!how || text.includes(how)));
   const ok = kind === expect && worded;
   if (!ok) failed += 1;
   console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}\n        expect ${expect} · ${kind}${kind === "deny" ? ` · names the command ${worded}` : ""}`);
   if (!ok && text) console.log(`        said: ${text.slice(0, 260)}`);
   return root;
 }
+
+console.log("\n=== confirmed — a shell write is a write (RULE.DEVEX.WORKSPACE.782)");
+const R782 = "[MKT.HOOKS.649] [RULE.DEVEX.WORKSPACE.782]";
+const PASS782 = "[MKT.HOOKS.650] [RULE.DEVEX.WORKSPACE.782]";
+one(`${R782} a heredoc redirected into a repository while its arc reads PROPOSED is refused, naming the redirection`,
+  { tool: "Bash", command: "cat > spn-support-ts/src/probe.ts <<'EOF'\nexport const a = 1;\nEOF", how: "a redirection" }, "deny");
+one(`${R782} a cp into a repository is refused`, { tool: "Bash", command: "cp /tmp/x.ts spn-support-ts/src/probe.ts", how: "cp" }, "deny");
+one(`${R782} a tee into a repository is refused`, { tool: "Bash", command: "echo x | tee spn-support-ts/src/probe.ts", how: "tee" }, "deny");
+one(`${R782} a cd then a redirection resolves from the folder it moved to`, { tool: "Bash", command: "cd spn-support-ts && echo x >> src/probe.ts", how: "a redirection" }, "deny");
+one(`${R782} an inline Python script that writes a repository path is refused`,
+  { tool: "Bash", command: (root) => `python3 - <<'EOF'\nopen('${root}/spn-support-ts/src/probe.ts','w').write('x')\nEOF`, how: "an inline script" }, "deny");
+one(`${PASS782} the same redirection passes once the arc holds a go`,
+  { tool: "Bash", status: "DECIDED", lines: [opened, go], command: "echo x > spn-support-ts/src/probe.ts" }, "silent");
+one(`${PASS782} a heredoc into .spndevex passes, because writing the plan earns the go`,
+  { tool: "Bash", command: `cat > .spndevex/${WORKSTREAMS}/open/${OWN}/notes.md <<'EOF'\nnotes\nEOF` }, "silent");
+one(`${PASS782} a write to a scratch folder outside every repository passes`, { tool: "Bash", command: "echo x > /tmp/spn-scratch-probe.txt" }, "silent");
+one(`${PASS782} a read of a repository passes`, { tool: "Bash", command: "cat spn-support-ts/src/existing.ts > /dev/null" }, "silent");
+one(`${PASS782} an arrow in an inline Node script is no redirection`, { tool: "Bash", command: "node -e \"[1].map((x) => x)\"" }, "silent");
+one(`${PASS782} a heredoc body is never read as shell: a '>' inside it writes nothing`,
+  { tool: "Bash", command: "cat <<'EOF'\n<div> > spn-support-ts/src/probe.ts </div>\nEOF" }, "silent");
 
 console.log("\n=== confirmed");
 // KNOWN-BAD — no go covers the write, so it is refused and the reason asks for the command.
