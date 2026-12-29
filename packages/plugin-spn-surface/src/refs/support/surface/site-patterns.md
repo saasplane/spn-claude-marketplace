@@ -13,7 +13,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/02-site-page-kinds.md",
-        "seen": "bd32a94f"
+        "seen": "044b529c"
       }
     ]
   }
@@ -81,6 +81,7 @@ The order matters. A grid of things that each open a page is `EXPLAIN_CATEGORIES
 - **Every set names its pages from the widest to the narrowest: `{SET}_HOME`, `{SET}_CATEGORY_INDEX`, `{SET}_CATEGORY`, `{SET}_AUTHOR_INDEX`, `{SET}_AUTHOR`, `{SET}_SEARCH`, then `{SET}_TOPIC`, each where the set holds it** (`RULE.SUPPORT.SURFACE.667` · MUST · skill:spn-surface/design). A page is named for the record it draws: one category's page is a `_CATEGORY`, the page of every category is the set's `_CATEGORY_INDEX`, the page of every author its `_AUTHOR_INDEX`, and a page read whole a `_TOPIC`. The docs set holds `DOCS_HOME`, `DOCS_CATEGORY_INDEX`, `DOCS_SEARCH` and `DOCS_TOPIC`; the guides, help centre and blog hold the same endings where they have them, and the changelog `CHANGELOG_HOME` and `CHANGELOG_TOPIC`. The containers keep their names, such as `TOPIC_HERO`, since they name what they show; `MAIN_GROUP` keeps its name, as no category stands behind it.
 - **The code of a page kind is the site type, an underscore and the page type, generated and never typed** (`RULE.SUPPORT.SURFACE.712` · MUST · skill:spn-surface/design). A hand-kept list of every pair would drift from the two enums it repeats.
 - **A resources site's Home is a hub only where it holds several sets, and a small product makes its one set the whole site** (`RULE.SUPPORT.SURFACE.617` · GUIDE): `RESOURCES_HOME` takes the case `HUB`, one search across every set, a `DSSearchBar` with a tab for each set as its scopes, a card for each set with how many pieces it holds, what is new across them, and *Still need help?*; or the case `ONE_SET`, the set's own home at the first level: `DOCS_HOME`, `GUIDE_HOME` or `HELP_HOME`. A resources site keeps no blog of its own: the Blog and its Articles are `MARKETING`'s.
+- **A page's review template is one JSON file of `docs/specs/surface/templates/`, read against its contract state, and the book's table is drawn from the files** (`RULE.SUPPORT.SURFACE.719` · MUST · skill:spn-surface/review). A template is named for its design language's recipe (`docs-article.json` holds `DOCS_ARTICLE`) and names the page kind it is built as (`DOCS_TOPIC`). It holds the box width, the shared edge, the head's role and greatest height at each captured width, the parts a page always shows, which parts draw a mark, its sections in order with a budget in screens and items, the words never cut, the gap before the footer and the room below it, and where each value comes from in `basis`. `spnutils data check` refuses a template that does not read, and `spnutils apps surface review` checks a captured page against its template.
 - **A site holds the floor's `COMMON_SERVER_ERROR` and `COMMON_MAINTENANCE` beside `COMMON_NOT_FOUND`** (`RULE.SUPPORT.SURFACE.605` · MUST · skill:spn-surface/design). `COMMON_SERVER_ERROR` stands in the site's layout where it can still be drawn, and `COMMON_MAINTENANCE` on `CANVAS`.
 - **The search of a site is a `DSSearchBar`, and the head of a page of results is the same bar folded.** The bar stands in `INTRO_HERO` or `BROWSE_SEARCH` with its fields, and tabs by vertical are its `scopes`; folded, it is one line that keeps the words asked, with the count of what answers them: the search head of `BLOG_SEARCH`, `DOCS_SEARCH`, `GUIDE_SEARCH`, `HELP_SEARCH` and `MARKET_SEARCH`. The filters of one list are `DSDataFilters`, not this bar.
 - **A checkout's payment step offers the ways of paying the site chooses to offer, and says where a payment stands.** A payment that failed comes back to the step as the case `FAILED` of `ACTION_CHECKOUT`, with what went wrong and the details kept, and never charges twice; a payment still on its way is the case `PENDING` of `ACTION_CONFIRMATION`, which says nothing is confirmed yet.
@@ -242,6 +243,7 @@ This ref states which shape a section of a site's page takes, how it is chosen f
 | `RULE.SUPPORT.SURFACE.236` | a feature with an `anchor` is pressed whole and takes no actions, so on the web a door or a grid cell is lit as one target |
 | `RULE.SUPPORT.SURFACE.667` | every set names its pages from the widest to the narrowest, by the record each draws |
 | `RULE.SUPPORT.SURFACE.712` | the code of a page kind is the site type, an underscore and the page type, generated and never typed |
+| `RULE.SUPPORT.SURFACE.719` | a page's review template is one JSON file of `docs/specs/surface/templates/`, read against its contract, and the book's table is drawn from the files |
 | `RULE.SUPPORT.SURFACE.691` | the pager at the end of a page is two doors, each saying which way it leads |
 | `RULE.SUPPORT.SURFACE.716` | a point's icon is bare, and a mark, the icon inside its tile, is a door's |
 
