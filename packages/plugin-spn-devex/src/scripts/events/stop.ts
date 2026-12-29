@@ -79,7 +79,7 @@
 
 import { cardsShown, checkCardBatch, checkCardRepeat, checkShortCard, checkLinksBlock, checkReplyTitle, checkRenderable, checkSpacing, checkCardStar, checkJoinedLines, checkProseInFence, checkReplySkeleton, checkWaitingEnd, replyKindOf, replyKindsOf } from "../lib/reply-kinds.ts";
 import { checkProposalCode } from "../lib/proposal-checks.ts";
-import { checkActClaims, checkChangeReviewed, checkShownFile, checkFileChangeTable, checkLiveNow, checkProposalMarks, checkTemplateReviewed, claimsDone, gatesOn, proposalMarkStats } from "../lib/review-gates.ts";
+import { checkActClaims, checkChangeReviewed, checkShownFile, checkFileChangeTable, checkLiveNow, checkProposalMarks, checkSurfaceReviewed, checkTemplateReviewed, claimsDone, gatesOn, proposalMarkStats } from "../lib/review-gates.ts";
 import { loopEvent, workName } from "../lib/loop-log.ts";
 import { readFileSync, readdirSync, rmSync, statSync, mkdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -2424,6 +2424,11 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     ...span({ group: "stop", action: "template-review" }, () => {
       if (event.agent_id || !gatesOn(root)) return [];
       try { return checkTemplateReviewed(reply, patchOf(root, session), true); } catch { return []; }
+    }),
+    // A SURFACE CHANGE IS READY ONLY AFTER A PASSING REVIEW RUN NEWER THAN ITS LAST COMMIT (RULE.SUPPORT.SURFACE.720): a main window only, the ledger and the run file only.
+    ...span({ group: "stop", action: "surface-review" }, () => {
+      if (event.agent_id || !gatesOn(root)) return [];
+      try { return checkSurfaceReviewed(reply, patchOf(root, session), true); } catch { return []; }
     }),
     ...span({ group: "stop", action: "changed-command" }, () => {
       if (event.agent_id || !gatesOn(root)) return [];

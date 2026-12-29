@@ -24,6 +24,7 @@
 //
 //   called by: events/stop.ts
 
+import { readFileSync } from "node:fs";
 import { isBuilderWorkspace } from "./builder.ts";
 
 type Warning = { check: string; message: string };
@@ -128,6 +129,7 @@ export type Ledger = {
   commits: ReadonlyArray<Commit>; reviewAt?: number; proofs?: ReadonlyArray<Proof>;
   templateReviews?: ReadonlyArray<{ at: number; page: string }>;
   commandRuns?: ReadonlyArray<{ at: number; words: string }>;
+  surfaceRuns?: ReadonlyArray<{ at: number; file: string }>;
   /** The work context's steps, and when each was gained. Absent where none was set, which reads as all four. */
   work?: { steps?: ReadonlyArray<string>; stepAt?: Partial<Record<string, number>> };
 };
@@ -235,6 +237,45 @@ export function checkTemplateReviewed(reply: string, ledger: Ledger, on: boolean
     "Before it is ready, read the page's template and the brief's section → present tables, look at the page itself in a browser, light and dark at 1440 and 390, " +
     "and finish only when the page matches its template; a clean check is not finished (RULE.DEVEX.AGENT.239). " +
     "Then say it once with the Ready table: build line first, a row for each page with what to look at and the full address last, and what is not ready apart." }];
+}
+
+/** A file a surface change is made in: a site's data, a design-system unit, a web app's source, or a page's styles. */
+const SURFACE_PATH = /(?:^|\/)data\/sites\/|(?:^|\/)packages\/support-web-ds[\w-]*\/src\/|(?:^|\/)apps\/web-[\w-]+\/src\/|\.(?:tsx|css)$/;
+
+/** A run file as the gate reads it: its verdict and the pages it read; null where it cannot be read. */
+export type SurfaceRun = { verdict: string; pages: string[] };
+export function readSurfaceRun(file: string): SurfaceRun | null {
+  try {
+    const run = JSON.parse(readFileSync(file, "utf8")) as { verdict?: unknown; pages?: Array<{ url?: unknown }> };
+    if (typeof run.verdict !== "string") return null;
+    return { verdict: run.verdict, pages: (run.pages ?? []).map((page) => String(page?.url ?? "")).filter(Boolean) };
+  } catch { return null; }
+}
+
+/**
+ * A surface change is ready only after a passing review run newer than its last commit (RULE.SUPPORT.SURFACE.720): a reply that says a page, a site
+ * or the showcase is ready, or claims ready, after this window committed a surface file, is sent back unless the newest `spnutils apps surface
+ * review` run recorded after that commit reads PASS and names the pages it read. A failing run is named with its file, so the fix starts there.
+ */
+export function checkSurfaceReviewed(reply: string, ledger: Ledger, on: boolean, read: (file: string) => SurfaceRun | null = readSurfaceRun): Warning[] {
+  if (!on) return [];
+  const prose = reply.replace(/```[\s\S]*?```/g, "");
+  const pageClaim = prose.split(/(?<=[.!?])\s+|\n+/).some((sentence) => PAGE_READY.test(sentence) && !READY_NOT.test(sentence));
+  if (!pageClaim && !claimsReady(reply)) return [];
+  const surface = owedCommits(ledger).filter((one) => one.paths.some((path) => SURFACE_PATH.test(path)));
+  if (!surface.length) return [];
+  const since = Math.max(...surface.map((one) => one.at));
+  const runs = (ledger.surfaceRuns ?? []).filter((one) => one.at >= since).sort((a, b) => b.at - a.at);
+  const newest = runs.length ? { file: runs[0].file, run: read(runs[0].file) } : null;
+  if (newest?.run && newest.run.verdict === "PASS" && newest.run.pages.length) return [];
+  const why = !newest ? "no `spnutils apps surface review` run was made after the window's last surface commit"
+    : !newest.run ? `the newest review run, ${newest.file}, cannot be read`
+    : newest.run.verdict !== "PASS" ? `the newest review run reads ${newest.run.verdict}: ${newest.file}`
+    : `the newest review run names no page: ${newest.file}`;
+  return [{ check: "surface-review", message:
+    `This reply calls a surface change ready, and ${why}. ` +
+    "Run `spnutils apps surface review <url…>` (or `--site <code>`) over the pages the change touched, fix what it fails, and say ready once a run reads PASS. " +
+    "The run file names every page it read, and the developer is shown those pages (RULE.SUPPORT.SURFACE.720)." }];
 }
 
 /** The acts a reply can claim, and the ledger kind that backs each. */

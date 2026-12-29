@@ -2437,7 +2437,7 @@
               "mainAction": "read on to the next page",
               "sections": [
                 {
-                  "part": "hero",
+                  "part": "head",
                   "kind": "DOC_HERO",
                   "job": "the title, the summary and when it was updated",
                   "budget": {
@@ -2589,7 +2589,7 @@
               "mainAction": "copy the usage",
               "sections": [
                 {
-                  "part": "hero",
+                  "part": "head",
                   "kind": "DOC_HERO",
                   "job": "the unit's name and one line on when to use it",
                   "budget": {

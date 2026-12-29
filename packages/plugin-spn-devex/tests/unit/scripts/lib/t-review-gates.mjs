@@ -3,7 +3,7 @@
 import { join } from "node:path";
 import { LIB } from "../../../helpers/harness.mjs";
 
-const { checkActClaims, actsClaimed, proposalMarkStats, checkLiveNow, checkTemplateReviewed, checkShownFile, checkFileChangeTable, checkProposalMarks, checkChangeReviewed, pastFloor, claimsDone, proposes, gatesOn, proofsMissing, patchCommits } = await import(join(LIB, "review-gates.ts"));
+const { checkActClaims, actsClaimed, proposalMarkStats, checkLiveNow, checkSurfaceReviewed, checkTemplateReviewed, checkShownFile, checkFileChangeTable, checkProposalMarks, checkChangeReviewed, pastFloor, claimsDone, proposes, gatesOn, proofsMissing, patchCommits } = await import(join(LIB, "review-gates.ts"));
 
 let total = 0, failed = 0;
 const ok = (label, condition, detail = "") => {
@@ -180,6 +180,31 @@ console.log("=== a page is not called ready before it was looked at against its 
   ok("[MKT.HOOKS.615] a site page called ready is held to it as well", checkTemplateReviewed("The pricing page is ready.", bare, true).length === 1);
   ok("[MKT.HOOKS.615] a plan, a wait and a reply about no page are not held", ["The page will be ready after the review.", "The showcase is not ready.", "Tests are green; the arc is ready to run."].every((text) => checkTemplateReviewed(text, bare, true).length === 0));
   ok("[MKT.HOOKS.615] a read-only window is not held, and nor is a window whose gates are off", checkTemplateReviewed("The page is ready.", { ...bare, work: { steps: ["read"] } }, true).length === 0 && checkTemplateReviewed("The page is ready.", bare, false).length === 0);
+}
+console.log("=== a surface change is ready only after a passing review run newer than its last commit");
+{
+  const R = "[MKT.HOOKS.653] [RULE.SUPPORT.SURFACE.720]";
+  const P = "[MKT.HOOKS.654] [RULE.SUPPORT.SURFACE.720]";
+  const surface = { commits: [{ at: 100, paths: ["data/sites/acme-docs/records/site-page/home.json"] }] };
+  const runs = { "/r/pass.json": { verdict: "PASS", pages: ["http://127.0.0.1:9421/"] }, "/r/fail.json": { verdict: "FAIL", pages: ["http://127.0.0.1:9421/"] }, "/r/empty.json": { verdict: "PASS", pages: [] } };
+  const read = (file) => runs[file] ?? null;
+  const say = "The docs site is ready for your review.";
+  const none = checkSurfaceReviewed(say, surface, true, read);
+  ok(`${R} known-bad: a site called ready after a surface commit with no review run is sent back, naming the command`, none.length === 1 && none[0].message.includes("spnutils apps surface review"), JSON.stringify(none));
+  const failing = checkSurfaceReviewed(say, { ...surface, surfaceRuns: [{ at: 200, file: "/r/fail.json" }] }, true, read);
+  ok(`${R} a run after the commit that reads FAIL is named with its file`, failing.length === 1 && failing[0].message.includes("reads FAIL: /r/fail.json"), JSON.stringify(failing));
+  ok(`${R} a passing run made before the last surface commit does not answer it`, checkSurfaceReviewed(say, { ...surface, surfaceRuns: [{ at: 50, file: "/r/pass.json" }] }, true, read).length === 1);
+  ok(`${R} a passing run that names no page does not answer it`, checkSurfaceReviewed(say, { ...surface, surfaceRuns: [{ at: 200, file: "/r/empty.json" }] }, true, read).length === 1);
+  ok(`${P} the newest run after the commit reading PASS with its pages lets the reply through`, checkSurfaceReviewed(say, { ...surface, surfaceRuns: [{ at: 150, file: "/r/fail.json" }, { at: 200, file: "/r/pass.json" }] }, true, read).length === 0);
+  ok(`${P} a window that committed no surface file, a reply that claims nothing, and gates off are not held`,
+    checkSurfaceReviewed(say, { commits: [{ at: 100, paths: ["packages/x/src/a.ts"] }] }, true, read).length === 0
+      && checkSurfaceReviewed("I changed the hero's gap.", surface, true, read).length === 0
+      && checkSurfaceReviewed(say, surface, false, read).length === 0);
+  const { surfaceRunFileOf } = await import(join(LIB, "window.ts"));
+  ok(`${P} the run file is read from a review's \`run:\` line, and from the path a FAIL names`,
+    surfaceRunFileOf("spnutils apps surface review http://x/", "PASS: 1 pages, templates t\nrun: /h/review/1/run.json\n") === "/h/review/1/run.json"
+      && surfaceRunFileOf("spnutils apps surface review --site d", "surface review: FAIL — 2 rules failed; the run is /h/review/2/run.json.") === "/h/review/2/run.json"
+      && surfaceRunFileOf("spnutils apps test", "run: /h/x/run.json") === null);
 }
 console.log("=== the commands a window ran, and the pages it looked at");
 {
