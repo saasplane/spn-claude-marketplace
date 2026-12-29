@@ -5,7 +5,7 @@
   "referenceDate": null,
   "owner": "FOUNDATION",
   "isActive": true,
-  "updatedAt": "2026-12-29T14:52:10.493Z",
+  "updatedAt": "2026-12-29T15:16:39.958Z",
   "sources": [
     {
       "path": "CONCEPT.md",
@@ -97,7 +97,7 @@
     },
     {
       "path": "docs/02-constructs/02-surface/04-scripts.md",
-      "hash": "0f9edd5784acbd8da0743ef43caeddf29036d08b589a581e74f96e062f1f99e7"
+      "hash": "6de59cda8082cf1017bf9dee4e6780f4f991570d9dcbfde0ed8caa105dda560b"
     },
     {
       "path": "docs/02-constructs/02-surface/05-refs.md",
@@ -317,11 +317,11 @@
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/02-hooks.md",
-      "hash": "d00f4e6b6372bac10b88b93d8c7adaa1bdea05d0833313af28364df41745e0a3"
+      "hash": "952d58ce676a25023951f97aebfbae99d0c106cad40baa6b8f61c946a6c855cf"
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/03-agents.md",
-      "hash": "492a57b337f255ede63b2219410d2a8eea2c1f23782763fe5e6240015c505bf0"
+      "hash": "a21c95d9b327d3256cf7037fd90fd91a81c0228bfc0f17343601d5c4eb17cd7a"
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/04-skills.md",
