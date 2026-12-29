@@ -510,6 +510,13 @@ same("[MKT.SCRIPTS.564] a pin on a SaaS Plane package is a registry pin: no pins
   [partnerGo.parts.some((one) => one.id.startsWith("pins-")), partnerGo.parts.every((one) => one.state === "ready" && one.waitsOn.every((id) => !/spn-/.test(id))), partnerGo.parts.find((one) => one.id === "release-a-platform-1").waitsOn.includes("full-a-platform")],
   [false, true, true]);
 
+const improving = workspaceMapOf(wsDir({
+  "spn-foundation": { type: "FOUNDATION" },
+  "aa-apps": { type: "APPS", stack: "TS" },
+  "zz-plugins": { type: "CLAUDE_MARKETPLACE", restates: ["spn-foundation/docs/a.md"] },
+}));
+same("[MKT.SCRIPTS.801] [RULE.DEVEX.WORKSPACE.784] the plugins' repository goes right after the foundation, ahead of a repository its folder name would put first", improving.order, ["spn-foundation", "zz-plugins", "aa-apps"]);
+
 const clients = workspaceMapOf(wsDir({
   "svc-a": { type: "APPS", stack: "TS", deps: { "@x/b-client": "1", "@spn/client-sample-api-ts": "1" } },
   "svc-b": { type: "APPS", stack: "TS", deps: { "@x/c-client": "1" }, nodes: { "packages/client": { kind: "CLIENT_API", name: "@x/b-client" } } },

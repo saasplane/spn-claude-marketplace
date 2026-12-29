@@ -35,7 +35,7 @@
       },
       {
         "path": "spn-foundation/CONCEPT.md",
-        "seen": "9fe921d1"
+        "seen": "76a03b2f"
       }
     ],
     "decisions": [

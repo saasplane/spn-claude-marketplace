@@ -2411,6 +2411,49 @@
                   "job": "each page of the category, its title and a whole summary",
                   "budget": {
                     "items": {
+                      "max": 36,
+                      "pagedAt": 36
+                    },
+                    "slots": [
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "footer",
+                  "kind": "COMMON_FOOTER",
+                  "job": "where everything else is, and who is behind the site",
+                  "budget": {}
+                }
+              ],
+              "why": "A category is a list to choose from, so its head is medium and its pages start in the first screen."
+            },
+            "DOCS_SEARCH": {
+              "pageKind": "DOCS_SEARCH",
+              "reader": "LEARNER",
+              "head": "MEDIUM",
+              "oneMessage": "what was asked and what answers it",
+              "mainAction": "open a result",
+              "sections": [
+                {
+                  "part": "hero",
+                  "kind": "INTRO_HERO",
+                  "job": "the page's name, what to do, and the search box with the words asked",
+                  "budget": {
+                    "maxScreens": 0.5,
+                    "slots": [
+                      "pageTitle",
+                      "pageLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "results",
+                  "kind": "BROWSE_RESULTS.PAGED_LIST",
+                  "job": "the matches, a count line over them; before a query every page of the set, newest first; with none found, what to try",
+                  "budget": {
+                    "items": {
                       "max": 24,
                       "pagedAt": 24
                     },
@@ -2427,7 +2470,52 @@
                   "budget": {}
                 }
               ],
-              "why": "A category is a list to choose from, so its head is medium and its pages start in the first screen."
+              "why": "A learner opens search to find one page, so the box stands in the first screen and the page is never empty under it: before a query it lists every page, newest first, as the home's latest shelf promises."
+            },
+            "DOCS_NOT_FOUND": {
+              "pageKind": "COMMON_NOT_FOUND",
+              "reader": "LEARNER",
+              "head": "MEDIUM",
+              "oneMessage": "this address leads nowhere, and here is where to go",
+              "mainAction": "open a category",
+              "sections": [
+                {
+                  "part": "hero",
+                  "kind": "INTRO_HERO.WORDS_ALONE",
+                  "job": "that the page is not here, in one short line, and the way back",
+                  "budget": {
+                    "maxScreens": 0.5,
+                    "slots": [
+                      "pageTitle",
+                      "pageLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "doors",
+                  "kind": "EXPLAIN_DOORS.DOOR_CARDS",
+                  "job": "the site's categories as doors, each its mark, its title and a whole line",
+                  "budget": {
+                    "maxScreens": 1.2,
+                    "items": {
+                      "max": 12
+                    },
+                    "slots": [
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  },
+                  "optional": true,
+                  "note": "only where two or more categories hold pages"
+                },
+                {
+                  "part": "footer",
+                  "kind": "COMMON_FOOTER",
+                  "job": "where everything else is, and who is behind the site",
+                  "budget": {}
+                }
+              ],
+              "why": "A reader who lands on a dead address wants the nearest right page, so the page says so in one line and shows the places to go, never an empty screen."
             },
             "DOCS_ARTICLE": {
               "pageKind": "DOCS_TOPIC",
@@ -3214,7 +3302,7 @@
                 "element": "FIRST_PARAGRAPH"
               },
               "words": {
-                "max": 25
+                "max": 30
               },
               "chars": {
                 "max": 160
@@ -3264,7 +3352,7 @@
                 "element": "PARAGRAPH"
               },
               "words": {
-                "max": 60
+                "max": 120
               },
               "clip": "NEVER"
             },

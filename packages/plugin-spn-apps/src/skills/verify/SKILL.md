@@ -17,7 +17,7 @@ description: Prove SaaS Plane TS work is sound by running gates. Use when the as
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/",
-        "seen": "c048b8fc"
+        "seen": "d1a3a44b"
       }
     ]
   }

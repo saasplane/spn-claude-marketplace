@@ -13,7 +13,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "aea7a0c2"
+        "seen": "5a6b6a71"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -43,7 +43,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "The worktree set",
-        "seen": "f4650a8c"
+        "seen": "e709710f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
@@ -63,7 +63,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "DevEx Workspace — One Window, Laws by Declaration",
-        "seen": "b7a6027c"
+        "seen": "bf99d2e7"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -225,6 +225,7 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 - **The set holds no `CLAUDE.md` — MUST NOT.** A window in the set reads the workspace's own as an ancestor, and a second copy would load the same text twice on every turn.
 - **The set is not a member — MUST.** A member is a folder directly under the root holding `sprepo.json` or `.git`, and `.worktrees/` holds neither. So `workspace status` and the plugin list the same members with or without a set, and the leading dot keeps the folder out of every reader that skips one.
 - **The set needs no new permission.** The workspace's settings already allow reads and edits under the root.
+- **A grant the developer wrote for the workspace reaches a worktree only when the developer asks for it** (`RULE.DEVEX.WORKSPACE.785` · MUST · skill:spn-devex/build). The developer's own grants live in the root's `.claude/settings.local.json`, and a window in a worktree reads the worktree's settings, never the root's. `spnutils workspace agent-sync --carry-grants` adds each of the root's permission entries a worktree's own `.claude/settings.local.json` lacks, and changes nothing else. A plain `agent-sync` writes no grant, and you never edit a permission file: until the developer says yes, name the gap with the lines that would close it.
 - **The main checkouts stay on `develop`, fetched, and the agent never commits in one — MUST.** A release is cut from the set's release checkout, so a main checkout is never switched for it.
 - **A release is cut from `<repo>-release`, the set's own release checkout** (`RULE.DEVEX.WORKSPACE.780` · MUST · skill:spn-devex/deliver). `spnutils workspace worktree add <NNN> --release <repo> [--on develop]` adds it to the open set on a detached HEAD at a fresh `origin/main` or `origin/develop`; it is owned and counted with the set and removed with it.
 - **`spnutils workspace worktree remove <NNN>` removes the set and refuses work that is not on origin — MUST.** It refuses while any worktree holds a commit that is not on origin or a change that is not committed. Once the repository's pull requests are merged, it deletes the branch on origin too.
