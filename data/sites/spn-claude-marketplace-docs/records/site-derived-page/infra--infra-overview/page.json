@@ -9,7 +9,7 @@
   "categoryCode": "INFRA",
   "language": "en-US",
   "title": "spn-infra",
-  "description": "The model behind the plugin every estate repository loads — the single guard standing between an edit and an estate file, the skills that change what an…",
+  "description": "The plugin every estate repository loads: the guard between an edit and an estate file, the skills that change an estate, and its vocabulary cards.",
   "tagCodes": [],
   "personaCodes": [],
   "authorCodes": [],
@@ -25,7 +25,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/README.md",
-      "seen": "4787624ba8bb31bc634f6e2d6630499a591e0d60"
+      "seen": "84107adcb2b3ae5c84d04ebf0065bdaa90a8b7d2"
     }
   ],
   "body": {

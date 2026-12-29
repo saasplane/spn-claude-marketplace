@@ -9,12 +9,12 @@
   "categoryCode": "DEVEX",
   "language": "en-US",
   "title": "Behaviors in spn-devex",
-  "description": "812 behaviors of spn-devex, 9 proven, 803 planned.",
+  "description": "831 behaviors of spn-devex, 9 proven, 822 planned.",
   "tagCodes": [],
   "personaCodes": [],
   "authorCodes": [],
   "relatedCodes": [],
-  "readingMinutes": 57,
+  "readingMinutes": 59,
   "keywords": [],
   "lenses": [
     "ARCHITECT",
@@ -28,35 +28,35 @@
   "restates": [
     {
       "path": "docs/03-behaviors/01-devex/01-plugin.md",
-      "seen": "49328bd63b48765033381c7e77dbdd364641b49b"
+      "seen": "311b6be0748088285c4ce2f6ebc08af4961dc4e1"
     },
     {
       "path": "docs/03-behaviors/01-devex/02-hooks.md",
-      "seen": "6e6678c9a7cdc28e69e590e57263927d94f253fa"
+      "seen": "9e0c0ff3d010dda4b02677c1e4408ec808c50d99"
     },
     {
       "path": "docs/03-behaviors/01-devex/03-agents.md",
-      "seen": "ba2fb568085caab177670ff756656dd0474b72ba"
+      "seen": "7d0b29b58ea54e5a31931c4eedabdcae84462c95"
     },
     {
       "path": "docs/03-behaviors/01-devex/04-skills.md",
-      "seen": "1c1edf71bf583d5e631cf53c72fb5bfdd7441426"
+      "seen": "a4fe781344cbbd0b6d10b2f67fbceb91113d6ab1"
     },
     {
       "path": "docs/03-behaviors/01-devex/05-scripts.md",
-      "seen": "013746ac4b3ecb67b95cdbe1f46bdee36ce855ef"
+      "seen": "bc2e26e0701bbb662358f259b592529b2cb8acf6"
     },
     {
       "path": "docs/03-behaviors/01-devex/06-refs.md",
-      "seen": "7fa6d7aab808e2b27a662ec5cee8edf87c85557a"
+      "seen": "9c225a199cbe4a7b8a18ab55a07e4ebca8722cc3"
     },
     {
       "path": "docs/03-behaviors/01-devex/07-providers.md",
-      "seen": "e6a6546cd0ce48126de6d9ef51837c54b1097bec"
+      "seen": "d2ce7a083211766138ddbb138f0611ef1f774810"
     },
     {
       "path": "docs/03-behaviors/01-devex/08-tests.md",
-      "seen": "350f325e926f74fe034b856b61406b1511685ce0"
+      "seen": "eebaba437f3a347e6e7862244e67ca3682b7b0d4"
     }
   ],
   "body": {
@@ -66,7 +66,7 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "9 proven, 799 planned, 4 pending; the newest stamp is 2026-12-20."
+            "text": "9 proven, 818 planned, 4 pending; the newest stamp is 2026-12-20."
           }
         ]
       },
@@ -8684,7 +8684,7 @@
             ]
           },
           {
-            "title": "Engineering Leader · 103 promises",
+            "title": "Engineering Leader · 112 promises",
             "isOpen": false,
             "facts": [
               {
@@ -8692,8 +8692,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 0,
-                "max": 103,
-                "text": "0/103",
+                "max": 112,
+                "text": "0/112",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -12673,7 +12673,7 @@
                     {
                       "text": "Be refused a pull request with no repository, branch or closing line",
                       "id": "MKT.HOOKS.602",
-                      "description": "A gh pr create with no -R, no --head, or a body that does not end with the 🤖 Generated with [Claude Code] line is refused; a body given inline, by heredoc or by file that ends with it passes",
+                      "description": "A gh pr create with no repository (--repo, or -R), no --head, or a body that does not end with the 🤖 Generated with [Claude Code] line is refused; a body given inline, by heredoc or by file that ends with it passes",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -13815,6 +13815,458 @@
                           "mtype": "CODE",
                           "label": "",
                           "text": "MKT.HOOKS.637"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be refused a runbook step written in another form, told the form, the runbook and my grant",
+                      "id": "MKT.HOOKS.640",
+                      "description": "Runbook-form refuses a gh pr create, gh pr merge or spnutils repo promote whose form's named parts are not written as written (a -R, also before the verb, a part missing, the parts out of order), and names each written form with its runbook and step, and the allow rule for the same command",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.640"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Run a runbook step as written with no verdict",
+                      "id": "MKT.HOOKS.641",
+                      "description": "A held act whose named parts are written as written passes runbook-form with any other option after them (--body-file, --base, --draft, --label, --from, --dry-run, a merge's --rebase); a push of any shape, --help, an act no runbook page writes, and a call when no runbook page or no settings file reads pass too; a form kept with a word its grant does not take is told, never refused",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.641"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be refused a push, a pull request, a merge, a promotion or a cloud command whose commits pin a local build, told the files and the switch-back",
+                      "id": "MKT.HOOKS.642",
+                      "description": "Local-pin reads HEAD's package.json files, pnpm-workspace.yaml and lockfile, never the working tree, and refuses a git push, gh pr create, gh pr merge, spnutils repo promote or a --cloud command whose commits name a -local. version or a machine-store path, naming each file and spnutils apps pins switch --to registry",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.642"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Push my feature branch for safety while a local switch sits uncommitted",
+                      "id": "MKT.HOOKS.643",
+                      "description": "Local-pin lets a registry pin, an uncommitted local switch, a repository with no manifest, a test fixture's manifest, a folder git cannot read and a dry run through",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.643"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be refused a commit that adds a required key the saasplane env lacks, told the env set that provisions it",
+                      "id": "MKT.HOOKS.644",
+                      "description": "Env-keys refuses a git commit whose staged lines add a # REQUIRED in shell profile key to an app's envs/.env while the keep region lacks it, naming the key, its file and spnutils workspace env set ; it reads key names only and prints no value",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.644"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Commit a key the keep region already holds",
+                      "id": "MKT.HOOKS.645",
+                      "description": "Env-keys lets a required key through that the keep region holds empty, set or commented out, a key not marked required, and any commit on a machine with no saasplane env",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.645"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be told after an env set to name the keys still unset",
+                      "id": "MKT.HOOKS.646",
+                      "description": "After a spnutils workspace env set or env rename, the PostToolUse note asks the reply for one Needs you line naming the keys still unset, by name and app, and never a list for me to add",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.646"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be offered a new window once after an install changes the plugins, while I am here",
+                      "id": "MKT.HOOKS.647",
+                      "description": "The Stop hook's window check compares the spn-devex version this window loaded with the newest install, and where they differ, I am PRESENT and have not said to stay, it asks at the clean point for one line offering a new window that names the version, with the handover first",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.647"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Not be offered a new window while away, told to stay, or with nothing installed",
+                      "id": "MKT.HOOKS.648",
+                      "description": "The install offer says nothing while I am AWAY or WATCHING, after I said to stay, when the versions agree, once it has been offered for that version, or while a row or a helper of the window runs",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.648"
                         },
                         {
                           "mtype": "BADGE",
@@ -17808,7 +18260,7 @@
         "size": "MD",
         "items": [
           {
-            "title": "Engineering Leader · 221 promises",
+            "title": "Engineering Leader · 231 promises",
             "isOpen": true,
             "facts": [
               {
@@ -17816,8 +18268,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 1,
-                "max": 221,
-                "text": "1/221",
+                "max": 231,
+                "text": "1/231",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -20698,6 +21150,496 @@
                   ],
                   [
                     {
+                      "text": "Keep a patch without losing a file in the shared worktree",
+                      "id": "MKT.SCRIPTS.786",
+                      "description": "Sheet patch never writes, removes or checks out a worktree file: a committed created file and a committed modified file keep their bytes and git status, and the refusal names their commits and the sheet edit   --landed  line; an uncommitted edit stays in the file and is kept in the diff",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.786"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "See every part of a go carry its phase",
+                      "id": "MKT.SCRIPTS.787",
+                      "description": "Go write writes each part's phase, build for a baseline, an apply and a code part and final for a full run, a release, a pins part and a proof; a plan with no phase reads it from the part's id; go show prints the go's phase",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.787"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Open the final phase with my words after my last review",
+                      "id": "MKT.SCRIPTS.788",
+                      "description": "Before go final  --words \"…\", go start refuses a final part naming the phase and the command; go final records my words, refuses a second time and without words, and deriving the plan again keeps it",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.788"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be refused a close whose full run is older than its last commit",
+                      "id": "MKT.SCRIPTS.789",
+                      "description": "Workstream close compares the start of each repository's newest landed full run, read from the arc's log, with the newest commit there that names the workstream, and refuses a later one naming the repository, both times and the next full run",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.789"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Close once every full run is newer than the work",
+                      "id": "MKT.SCRIPTS.790",
+                      "description": "A full run newer than the last commit, a repository with no commit naming the workstream, and a go whose full run has not landed pass the full-run check",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.790"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be told which open orders are behind the installed plugins",
+                      "id": "MKT.SCRIPTS.791",
+                      "description": "Go check and the session start name each open order with no writtenFor, and each written for an older spn-devex that cites a runbook whose changedIn is newer, with the runbook and its steps as they now read",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.791"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Not be told about a current order",
+                      "id": "MKT.SCRIPTS.792",
+                      "description": "A current order, an older one citing nothing that changed and an order with its report are named nowhere",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.792"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Stage the plugins locally while I review",
+                      "id": "MKT.SCRIPTS.793",
+                      "description": "Release:plugins -- prepare  --local stages the listing and every plugin at -local. with a release.json into the machine store, puts the manifests back, and commits and tags nothing; a second build takes the next number",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.793"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Have a local plugin build refused when it would sweep my edit",
+                      "id": "MKT.SCRIPTS.794",
+                      "description": "Prepare --local refuses a manifest or command list with an uncommitted change of its own, and a version that is not X.Y.Z",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.794"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "See the parts a review round adds named as the round's",
+                      "id": "MKT.SCRIPTS.795",
+                      "description": "Go write names review a build part the plan did not hold once a build part had landed, keeps a kept or final part's phase, marks nothing before a build part lands or once the final phase opened, and goFaults refuses a final that is not { at, words }",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.795"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
                       "text": "See how much went into each DevEx stage",
                       "id": "MKT.SCRIPTS.325",
                       "description": "Debug cost show  prints each arc's model time by the stage a row stores, with the stage its work gives it and then the window's last stage as fallbacks, from the book's one mapping, with IDEATE as planning and no stage where none of the three gives one",
@@ -22958,7 +23900,7 @@
                     {
                       "text": "Have an entry's diff taken, not written",
                       "id": "MKT.SCRIPTS.449",
-                      "description": "Sheet patch   writes the entry's diff against its facts' pin to patches/.diff and the entry's patch, and resets the file",
+                      "description": "Sheet patch   writes the entry's diff against its facts' pin to patches/.diff and the entry's patch, and leaves the file as it is in the worktree",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -26517,7 +27459,7 @@
                     {
                       "text": "Have a created file patched",
                       "id": "MKT.SCRIPTS.536",
-                      "description": "Sheet patch keeps the diff of a created file against nothing and resets it by removing the file, and the state check's message names patches/",
+                      "description": "Sheet patch keeps the diff of a created file against nothing and leaves the file in place, and the state check's message names patches/",
                       "titleFacts": [
                         {
                           "mtype": "CODE",

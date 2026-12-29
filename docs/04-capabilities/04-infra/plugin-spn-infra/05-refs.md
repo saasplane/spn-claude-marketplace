@@ -10,7 +10,7 @@
   "realizes": [
     "estate-refs"
   ],
-  "description": "The cards restating the estate's own vocabulary — which file declares what, which layer owns which act, how a name is composed from coordinates, the laws a…",
+  "description": "The cards restating the estate's own vocabulary — which file declares what, which layer owns which act, how a name is composed from coordinates.",
   "summary": "The cards restating the estate's own vocabulary — which file declares what, which layer owns which act, how a name is composed from coordinates, the laws a declaration must hold to, and what each cloud calls the things the model names.",
   "keywords": [
     "ref",

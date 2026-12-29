@@ -9,7 +9,7 @@
   "categoryCode": "SURFACE",
   "language": "en-US",
   "title": "spn-surface",
-  "description": "The model behind what a person sees and touches made concrete for an agent: the one write-time rule over the Figma connector, the design skill, the Surface…",
+  "description": "What a person sees and touches, made concrete for an agent: the Figma write rule, the design skill, the Surface refs and the proof the plugin owes.",
   "tagCodes": [],
   "personaCodes": [],
   "authorCodes": [],
@@ -25,7 +25,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/02-surface/README.md",
-      "seen": "b8dbd8f513bcf42caab847f212a1ccdeb689701f"
+      "seen": "238c39a953286465bc60af83999f8be0057e43b9"
     }
   ],
   "body": {

@@ -10,7 +10,7 @@
   "realizes": [
     "surface-plugin"
   ],
-  "description": "How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder,…",
+  "description": "How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder.",
   "summary": "How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder, and the version its first release publishes.",
   "keywords": [
     "plugin",

@@ -9,7 +9,7 @@
   "categoryCode": "APPS",
   "language": "en-US",
   "title": "spn-apps",
-  "description": "The model behind the apps world made concrete for TypeScript — the write-time rules only this stack has, the tools that read its own registers, the skills…",
+  "description": "The apps world made concrete for TypeScript: the stack's own write rules, the tools that read its registers, and the skills that build in it.",
   "tagCodes": [],
   "personaCodes": [],
   "authorCodes": [],
@@ -25,7 +25,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/03-apps/README.md",
-      "seen": "d84a60344f310d726295b7e6922757d7b8c86341"
+      "seen": "55e8fe29ae57ad61b50027bd3d5db9ec5f86e119"
     }
   ],
   "body": {

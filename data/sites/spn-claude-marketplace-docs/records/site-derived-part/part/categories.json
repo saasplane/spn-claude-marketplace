@@ -27,10 +27,18 @@
     "publishedAt": null,
     "updatedAt": null,
     "label": "spn-devex",
-    "look": null,
+    "look": {
+      "color": null,
+      "customColor": null,
+      "variant": null,
+      "shape": null,
+      "startIcon": "TERMINAL",
+      "endIcon": null,
+      "hue": "INDIGO"
+    },
     "parentCode": null,
     "image": null,
-    "description": "The model behind the plugin every SaaS Plane repository loads — the folder that delivers it, the code the runtime calls, the commands run by name, the page…",
+    "description": "The plugin every SaaS Plane repository loads: its folder, its code, its commands, its page production, and the skills and personas a session reads.",
     "banner": null
   },
   {
@@ -40,10 +48,18 @@
     "publishedAt": null,
     "updatedAt": null,
     "label": "spn-surface",
-    "look": null,
+    "look": {
+      "color": null,
+      "customColor": null,
+      "variant": null,
+      "shape": null,
+      "startIcon": "PALETTE",
+      "endIcon": null,
+      "hue": "PINK"
+    },
     "parentCode": null,
     "image": null,
-    "description": "The model behind what a person sees and touches made concrete for an agent: the one write-time rule over the Figma connector, the design skill, the Surface…",
+    "description": "What a person sees and touches, made concrete for an agent: the Figma write rule, the design skill, the Surface refs and the proof the plugin owes.",
     "banner": null
   },
   {
@@ -53,10 +69,18 @@
     "publishedAt": null,
     "updatedAt": null,
     "label": "spn-apps",
-    "look": null,
+    "look": {
+      "color": null,
+      "customColor": null,
+      "variant": null,
+      "shape": null,
+      "startIcon": "APP_WINDOW",
+      "endIcon": null,
+      "hue": "TEAL"
+    },
     "parentCode": null,
     "image": null,
-    "description": "The model behind the apps world made concrete for TypeScript — the write-time rules only this stack has, the tools that read its own registers, the skills…",
+    "description": "The apps world made concrete for TypeScript: the stack's own write rules, the tools that read its registers, and the skills that build in it.",
     "banner": null
   },
   {
@@ -66,10 +90,18 @@
     "publishedAt": null,
     "updatedAt": null,
     "label": "spn-infra",
-    "look": null,
+    "look": {
+      "color": null,
+      "customColor": null,
+      "variant": null,
+      "shape": null,
+      "startIcon": "CLOUD",
+      "endIcon": null,
+      "hue": "CYAN"
+    },
     "parentCode": null,
     "image": null,
-    "description": "The model behind the plugin every estate repository loads — the single guard standing between an edit and an estate file, the skills that change what an…",
+    "description": "The plugin every estate repository loads: the guard between an edit and an estate file, the skills that change an estate, and its vocabulary cards.",
     "banner": null
   }
 ]

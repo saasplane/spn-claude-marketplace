@@ -5,7 +5,7 @@
   "title": "Behaviors — Scripts",
   "lenses": ["SERVER_DEV", "QA"],
   "status": "PLANNING",
-  "description": "What this plugin's own code promises: a refusal about the edit rather than about the file, a repository left alone where no provider exists, a register found…",
+  "description": "What this plugin's own code promises: a refusal about the edit rather than about the file, a repository left alone where no provider exists.",
   "summary": "What this plugin's own code promises: a refusal about the edit rather than about the file, a repository left alone where no provider exists, a register found wherever it sits, and the join checked in both directions.",
   "keywords": ["gate", "subject", "register", "tier", "action", "rows"]
 }

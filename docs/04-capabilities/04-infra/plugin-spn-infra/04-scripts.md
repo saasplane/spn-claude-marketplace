@@ -10,7 +10,7 @@
   "realizes": [
     "estate-guard"
   ],
-  "description": "A dispatcher wired to every write, a gate that discovers which clouds judge it, and named rule bodies over what an estate edit would add — denying the ways…",
+  "description": "A dispatcher wired to every write, a gate that discovers which clouds judge it, and named rule bodies over what an estate edit would add.",
   "summary": "A dispatcher wired to every write, a gate that discovers which clouds judge it, and named rule bodies over what an estate edit would add — denying the ways one leaks a secret or pins something a driver should discover, and allowing the call on anything it cannot read.",
   "keywords": [
     "scripts",

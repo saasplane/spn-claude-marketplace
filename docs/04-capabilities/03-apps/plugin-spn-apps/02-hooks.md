@@ -10,7 +10,7 @@
   "realizes": [
     "apps-hooks"
   ],
-  "description": "One PreToolUse entry narrowed to the calls that change a file, behind which a single process resolves what to run from the repository's own declaration — and…",
+  "description": "One PreToolUse entry narrowed to the calls that change a file, behind which a single process resolves what to run from the repository's own declaration.",
   "summary": "One PreToolUse entry narrowed to the calls that change a file, behind which a single process resolves what to run from the repository's own declaration — and the measurement that made one entry the design rather than several.",
   "keywords": [
     "hook",

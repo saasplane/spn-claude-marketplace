@@ -9,7 +9,7 @@
   "categoryCode": "DEVEX",
   "language": "en-US",
   "title": "spn-devex",
-  "description": "The model behind the plugin every SaaS Plane repository loads — the folder that delivers it, the code the runtime calls, the commands run by name, the page…",
+  "description": "The plugin every SaaS Plane repository loads: its folder, its code, its commands, its page production, and the skills and personas a session reads.",
   "tagCodes": [],
   "personaCodes": [],
   "authorCodes": [],
@@ -25,7 +25,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/01-devex/README.md",
-      "seen": "8349cc5aaa4da5af6c67964a2eb8a9ae26eab222"
+      "seen": "41388d1a976a06d2a841813a0121e2cdf75d84d0"
     }
   ],
   "body": {

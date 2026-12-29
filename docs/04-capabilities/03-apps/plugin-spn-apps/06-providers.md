@@ -10,7 +10,7 @@
   "realizes": [
     "apps-providers"
   ],
-  "description": "One folder for the stack this domain serves, carrying both halves — the build steps and the material a core skill loads, and the two doors whose private rules…",
+  "description": "One folder for the stack this domain serves, carrying both halves — the build steps and the material a core skill loads.",
   "summary": "One folder for the stack this domain serves, carrying both halves — the build steps and the material a core skill loads, and the two doors whose private rules read this stack's own syntax.",
   "keywords": [
     "provider",

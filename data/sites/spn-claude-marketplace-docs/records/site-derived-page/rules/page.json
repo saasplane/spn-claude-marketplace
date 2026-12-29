@@ -7,7 +7,7 @@
   "categoryCode": "ROOT",
   "language": "en-US",
   "title": "Rules",
-  "description": "37 rules the book states, each with its weight, one line and the page that states it.",
+  "description": "42 rules the book states, each with its weight, one line and the page that states it.",
   "tagCodes": [],
   "personaCodes": [],
   "authorCodes": [],
@@ -42,7 +42,7 @@
             {
               "code": "devex",
               "label": "spn-devex",
-              "count": 37
+              "count": 42
             }
           ]
         },
@@ -99,6 +99,22 @@
               "href": "",
               "uses": [],
               "searchHref": "/search?q=RULE.DEVEX.AGENT.100"
+            },
+            {
+              "id": "rule-rule-devex-agent-103",
+              "word": "RULE.DEVEX.AGENT.103",
+              "title": "RULE.DEVEX.AGENT.103",
+              "eyebrow": "spn-devex · Agent",
+              "area": "devex",
+              "meaning": "Why — *a window runs on the hooks, skills, refs and runbooks it loaded, so only a new window follows an install* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.AGENT.103"
             },
             {
               "id": "rule-rule-devex-agent-113",
@@ -183,7 +199,41 @@
           ]
         },
         "fallback": {
-          "text": "RULE.DEVEX.AGENT.034, RULE.DEVEX.AGENT.100, RULE.DEVEX.AGENT.113, RULE.DEVEX.AGENT.163, RULE.DEVEX.AGENT.170, RULE.DEVEX.AGENT.238, RULE.DEVEX.AGENT.240"
+          "text": "RULE.DEVEX.AGENT.034, RULE.DEVEX.AGENT.100, RULE.DEVEX.AGENT.103, RULE.DEVEX.AGENT.113, RULE.DEVEX.AGENT.163, RULE.DEVEX.AGENT.170, RULE.DEVEX.AGENT.238, RULE.DEVEX.AGENT.240"
+        }
+      },
+      {
+        "mtype": "HEADING",
+        "id": "devex-function",
+        "level": 3,
+        "text": "Function"
+      },
+      {
+        "mtype": "EXTENSION",
+        "kind": "DEVEX.GLOSSARY_LETTER",
+        "data": {
+          "mtype": "GLOSSARY_LETTER",
+          "entries": [
+            {
+              "id": "rule-rule-devex-function-143",
+              "word": "RULE.DEVEX.FUNCTION.143",
+              "title": "RULE.DEVEX.FUNCTION.143",
+              "eyebrow": "spn-devex · Function",
+              "area": "devex",
+              "meaning": "Why — *nobody else has this machine's store, so a -local version or a store path that reaches a branch others build on breaks every build but this one* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.FUNCTION.143"
+            }
+          ]
+        },
+        "fallback": {
+          "text": "RULE.DEVEX.FUNCTION.143"
         }
       },
       {
@@ -213,11 +263,27 @@
               "href": "",
               "uses": [],
               "searchHref": "/search?q=RULE.DEVEX.UTILS.074"
+            },
+            {
+              "id": "rule-rule-devex-utils-548",
+              "word": "RULE.DEVEX.UTILS.548",
+              "title": "RULE.DEVEX.UTILS.548",
+              "eyebrow": "spn-devex · Utils",
+              "area": "devex",
+              "meaning": "Why — *the agent builds the app that reads a key, so it provisions the key and the developer only types values* (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.UTILS.548"
             }
           ]
         },
         "fallback": {
-          "text": "RULE.DEVEX.UTILS.074"
+          "text": "RULE.DEVEX.UTILS.074, RULE.DEVEX.UTILS.548"
         }
       },
       {
@@ -695,11 +761,43 @@
               "href": "",
               "uses": [],
               "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.762"
+            },
+            {
+              "id": "rule-rule-devex-workspace-775",
+              "word": "RULE.DEVEX.WORKSPACE.775",
+              "title": "RULE.DEVEX.WORKSPACE.775",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *a grant is a permission rule matched as text, so a step written another way matches no rule and is refused with nobody there to answer* (RULE.DEVEX.WORKSPACE.776",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.775"
+            },
+            {
+              "id": "rule-rule-devex-workspace-779",
+              "word": "RULE.DEVEX.WORKSPACE.779",
+              "title": "RULE.DEVEX.WORKSPACE.779",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *an order written before an install names the steps of the runbooks as they were* (",
+              "definedOn": {
+                "name": "Scripts in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.779"
             }
           ]
         },
         "fallback": {
-          "text": "RULE.DEVEX.WORKSPACE.058, RULE.DEVEX.WORKSPACE.069, RULE.DEVEX.WORKSPACE.117, RULE.DEVEX.WORKSPACE.142, RULE.DEVEX.WORKSPACE.187, RULE.DEVEX.WORKSPACE.189, RULE.DEVEX.WORKSPACE.197, RULE.DEVEX.WORKSPACE.206, RULE.DEVEX.WORKSPACE.207, RULE.DEVEX.WORKSPACE.212, RULE.DEVEX.WORKSPACE.228, RULE.DEVEX.WORKSPACE.229, RULE.DEVEX.WORKSPACE.233, RULE.DEVEX.WORKSPACE.238, RULE.DEVEX.WORKSPACE.239, RULE.DEVEX.WORKSPACE.247, RULE.DEVEX.WORKSPACE.251, RULE.DEVEX.WORKSPACE.307, RULE.DEVEX.WORKSPACE.318, RULE.DEVEX.WORKSPACE.320, RULE.DEVEX.WORKSPACE.328, RULE.DEVEX.WORKSPACE.469, RULE.DEVEX.WORKSPACE.471, RULE.DEVEX.WORKSPACE.472, RULE.DEVEX.WORKSPACE.554, RULE.DEVEX.WORKSPACE.753, RULE.DEVEX.WORKSPACE.756, RULE.DEVEX.WORKSPACE.757, RULE.DEVEX.WORKSPACE.762"
+          "text": "RULE.DEVEX.WORKSPACE.058, RULE.DEVEX.WORKSPACE.069, RULE.DEVEX.WORKSPACE.117, RULE.DEVEX.WORKSPACE.142, RULE.DEVEX.WORKSPACE.187, RULE.DEVEX.WORKSPACE.189, RULE.DEVEX.WORKSPACE.197, RULE.DEVEX.WORKSPACE.206, RULE.DEVEX.WORKSPACE.207, RULE.DEVEX.WORKSPACE.212, RULE.DEVEX.WORKSPACE.228, RULE.DEVEX.WORKSPACE.229, RULE.DEVEX.WORKSPACE.233, RULE.DEVEX.WORKSPACE.238, RULE.DEVEX.WORKSPACE.239, RULE.DEVEX.WORKSPACE.247, RULE.DEVEX.WORKSPACE.251, RULE.DEVEX.WORKSPACE.307, RULE.DEVEX.WORKSPACE.318, RULE.DEVEX.WORKSPACE.320, RULE.DEVEX.WORKSPACE.328, RULE.DEVEX.WORKSPACE.469, RULE.DEVEX.WORKSPACE.471, RULE.DEVEX.WORKSPACE.472, RULE.DEVEX.WORKSPACE.554, RULE.DEVEX.WORKSPACE.753, RULE.DEVEX.WORKSPACE.756, RULE.DEVEX.WORKSPACE.757, RULE.DEVEX.WORKSPACE.762, RULE.DEVEX.WORKSPACE.775, RULE.DEVEX.WORKSPACE.779"
         }
       }
     ]

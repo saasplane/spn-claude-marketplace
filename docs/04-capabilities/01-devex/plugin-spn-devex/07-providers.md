@@ -10,7 +10,7 @@
   "realizes": [
     "provider-set"
   ],
-  "description": "How the provider shape is realized across the four plugins — which of them carry provider folders, which halves each carries, and why spn-devex itself carries…",
+  "description": "How the provider shape is realized across the four plugins — which of them carry provider folders, which halves each carries.",
   "summary": "How the provider shape is realized across the four plugins — which of them carry provider folders, which halves each carries, and why spn-devex itself carries none.",
   "keywords": [
     "provider",

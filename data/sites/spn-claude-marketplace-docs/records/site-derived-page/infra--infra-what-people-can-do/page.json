@@ -27,31 +27,31 @@
   "restates": [
     {
       "path": "docs/03-behaviors/04-infra/01-plugin.md",
-      "seen": "e2cee4478331bcf8ada131b67de867dda8a2fe9a"
+      "seen": "9fbfda8eb5a911e3912090b8af9d29e1faf8e6e9"
     },
     {
       "path": "docs/03-behaviors/04-infra/02-hooks.md",
-      "seen": "7eb85ce53674fa264582ebfc7eef85b02ec02573"
+      "seen": "d03d1a15aa33c6766328ae95c789058d6c0abe5c"
     },
     {
       "path": "docs/03-behaviors/04-infra/03-skills.md",
-      "seen": "25f77ad0f602d95a803b2a5c49c27cc1be6d3d18"
+      "seen": "23ec41230c90f8d56b23be977a9c6e4897d77353"
     },
     {
       "path": "docs/03-behaviors/04-infra/04-scripts.md",
-      "seen": "336ca532fe5d7219826fd5641c355b90b436dd64"
+      "seen": "2375479c5d7499acc7e5c8494080efa5c8d76013"
     },
     {
       "path": "docs/03-behaviors/04-infra/05-refs.md",
-      "seen": "26e6d8ac1c4a2502531218ae5e6cba3497f56510"
+      "seen": "1cd622737d6e44e82e38c7ece40ac3efcc15f075"
     },
     {
       "path": "docs/03-behaviors/04-infra/06-providers.md",
-      "seen": "d7ed830c3b13929d35ae39ec0061c76d24ee6a19"
+      "seen": "b1d07b95001d0f28f65bba7f4381f3f2371a3748"
     },
     {
       "path": "docs/03-behaviors/04-infra/07-tests.md",
-      "seen": "e099e81e858b3ab408af52c390c9c6b73301126b"
+      "seen": "498d1a16e3945fdf842e531529c83cdd53c0312e"
     }
   ],
   "body": {

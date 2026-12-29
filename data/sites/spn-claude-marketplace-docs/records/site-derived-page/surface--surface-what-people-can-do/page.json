@@ -27,23 +27,23 @@
   "restates": [
     {
       "path": "docs/03-behaviors/02-surface/01-plugin.md",
-      "seen": "6c3d6a91a1ad04fc384bcdcc39055e027c3a02ea"
+      "seen": "4373ac8af1a1010a49ea570d5cb3b821b8cc862e"
     },
     {
       "path": "docs/03-behaviors/02-surface/02-hooks.md",
-      "seen": "ed2a0937704da30465218bf5bbfc64e62b0775ef"
+      "seen": "396df0c1891ab5996bc90fb2e08a1569dd0ab988"
     },
     {
       "path": "docs/03-behaviors/02-surface/03-skills.md",
-      "seen": "253fe1a7d8bd0ac7adb927ff1ec1d056ceebebbe"
+      "seen": "5a9f441f6fee3bfb4f45c18c2230f4d1873f82af"
     },
     {
       "path": "docs/03-behaviors/02-surface/04-scripts.md",
-      "seen": "d01271b73cc3ffb6ea305dbe0df2364276bb4c66"
+      "seen": "7d58c8ac26920227d14ed190ce84c4a90209524f"
     },
     {
       "path": "docs/03-behaviors/02-surface/05-refs.md",
-      "seen": "f07ad0c3247c01494e26a4a0e4b493d9d10ce117"
+      "seen": "46321f157d3472745156307eeae154953d5e0572"
     },
     {
       "path": "docs/03-behaviors/02-surface/06-tests.md",

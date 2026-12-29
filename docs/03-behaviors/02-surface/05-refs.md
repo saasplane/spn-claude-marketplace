@@ -5,7 +5,7 @@
   "title": "Behaviors — Refs",
   "lenses": ["UX", "ARCHITECT"],
   "status": "PLANNING",
-  "description": "What this plugin's restatements promise: a Surface rule readable with no book beside it, specs that are the book's own bytes, and a copy that reports itself…",
+  "description": "What this plugin's restatements promise: a Surface rule readable with no book beside it, specs that are the book's own bytes.",
   "summary": "What this plugin's restatements promise: a Surface rule readable with no book beside it, specs that are the book's own bytes, and a copy that reports itself when the book moves.",
   "keywords": ["ref", "restatement", "surface", "specs", "rows"]
 }

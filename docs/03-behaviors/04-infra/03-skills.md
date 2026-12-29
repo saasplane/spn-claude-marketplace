@@ -5,7 +5,7 @@
   "title": "Behaviors — Skills",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",
-  "description": "What the estate skills promise: a change read as one line per choice, a rendering read before any approval, a walk that names what is not a module, a version…",
+  "description": "What the estate skills promise: a change read as one line per choice, a rendering read before any approval, a walk that names what is not a module.",
   "summary": "What the estate skills promise: a change read as one line per choice, a rendering read before any approval, a walk that names what is not a module, a version that lives in one place, and the same walk on every cloud.",
   "keywords": ["declare", "plan", "module", "release", "door", "rows"]
 }

@@ -10,7 +10,7 @@
   "realizes": [
     "hook-set"
   ],
-  "description": "The five moments this plugin wires and the shared shapes every hook in the workspace is built on: a verdict that is returned rather than printed, one process…",
+  "description": "The five moments this plugin wires and the shared shapes every hook in the workspace is built on: a verdict that is returned rather than printed.",
   "summary": "The five moments this plugin wires and the shared shapes every hook in the workspace is built on: a verdict that is returned rather than printed, one process for the whole call chain, and an exit code that is always zero.",
   "keywords": [
     "hook",

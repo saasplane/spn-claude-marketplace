@@ -10,7 +10,7 @@
   "realizes": [
     "checks"
   ],
-  "description": "The stack-agnostic checks the dispatcher composes, the tools reached by their own path, and the library both read — including the renderer, the drawer and the…",
+  "description": "The stack-agnostic checks the dispatcher composes, the tools reached by their own path, and the library both read — including the renderer.",
   "summary": "The stack-agnostic checks the dispatcher composes, the tools reached by their own path, and the library both read — including the renderer, the drawer and the figure checker that produce every page in the workspace.",
   "keywords": [
     "script",

@@ -5,7 +5,7 @@
   "referenceDate": null,
   "owner": "FOUNDATION",
   "isActive": true,
-  "updatedAt": "2026-12-28T18:57:47.091Z",
+  "updatedAt": "2026-12-29T08:46:30.728Z",
   "sources": [
     {
       "path": "CONCEPT.md",
@@ -81,7 +81,7 @@
     },
     {
       "path": "docs/02-constructs/01-devex/README.md",
-      "hash": "65726ed97e75218a9119a02fc44405be68d3b0c3f908e2d02bc2b36257095b8e"
+      "hash": "8e89626f1a43d681a46b54b0df11111107103a3b20c59decc1e116779d5b6a67"
     },
     {
       "path": "docs/02-constructs/02-surface/01-plugin.md",
@@ -109,7 +109,7 @@
     },
     {
       "path": "docs/02-constructs/02-surface/README.md",
-      "hash": "8d29d559484d7da46a39b4eb415e90e612facc7275272453907b2da45e4baef8"
+      "hash": "8c0bcbe20c3289d830c03d6f683df012f6434f0f9e98394437472fa5c7b3f62e"
     },
     {
       "path": "docs/02-constructs/03-apps/01-plugin.md",
@@ -141,7 +141,7 @@
     },
     {
       "path": "docs/02-constructs/03-apps/README.md",
-      "hash": "54792760c8bc68d804e5383efc90021db90a0cf577706fc95f2e3839bb910cb7"
+      "hash": "295967cf6adf35cf5b094dc1b7e785060942e3ebd7e367c7ffa85bd8774815ac"
     },
     {
       "path": "docs/02-constructs/04-infra/01-plugin.md",
@@ -173,7 +173,7 @@
     },
     {
       "path": "docs/02-constructs/04-infra/README.md",
-      "hash": "42d7adc835b2823e89ac8819a87fe053a808f3055314888dceac348c749d3cf5"
+      "hash": "0567db30e315cd9e3a5d8445694e9115ca2063ec0aa502ddfa56d5c3eb6663c3"
     },
     {
       "path": "docs/02-constructs/README.md",
@@ -181,35 +181,35 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/01-plugin.md",
-      "hash": "58d544f92ac088561c430bcb97bdff5148b1db3481f05c1bf727889825c0814f"
+      "hash": "a85171da3e0fb4eef1fdd4fa6c5864c35c502f38eaf42a1903f6f02507b69883"
     },
     {
       "path": "docs/03-behaviors/01-devex/02-hooks.md",
-      "hash": "c1290eae26028b6e6c261af2406b2955a5e8bf56af3a2c3f02e04ef48a3fc6fb"
+      "hash": "16171b4478f72e23c52db70e9719c2ef22bdc199e1da84d94cf8ed1c092e6aa7"
     },
     {
       "path": "docs/03-behaviors/01-devex/03-agents.md",
-      "hash": "1b0570653402c011f070e190dfd94e33ab79b6f4ae2d4f7e4832eb5259dc654d"
+      "hash": "ae9c17314fdd7c83e9d79bdad77f810803b8ae1fe7f6e2031ce4e358e62eeec6"
     },
     {
       "path": "docs/03-behaviors/01-devex/04-skills.md",
-      "hash": "af9876520d01042b0917e8c3c3dac53f95a168db81198d15bfd0ac1923db1c91"
+      "hash": "8ae8f78f01cdf8556ad05285615bd1bb1f1dc7164e53d96e3aa3b6ab48d9547b"
     },
     {
       "path": "docs/03-behaviors/01-devex/05-scripts.md",
-      "hash": "a18384bd28bfca7d7610dfeab10c1066bd4d8268a2c12a273d1876270b09baf8"
+      "hash": "8ac246409ada4699db609a6278b5c4fa22f1d07d4bf8c6610b6dd31670280fb3"
     },
     {
       "path": "docs/03-behaviors/01-devex/06-refs.md",
-      "hash": "cdf59a722a453db435edd7e0f5f9469a9794764492ada5a85a9667aad4898900"
+      "hash": "d684a0f1bb6b278053587dc1448acd2364cf0e432e4189d33ecb84ead0a07005"
     },
     {
       "path": "docs/03-behaviors/01-devex/07-providers.md",
-      "hash": "62364a00933ae049bfc59ca0a323a35c4ebcf095c665ebdf6ad6a994650173ea"
+      "hash": "214410e920206ec955f779d775e06b86bdf9fed733e7dfc73e01e9124bde46d3"
     },
     {
       "path": "docs/03-behaviors/01-devex/08-tests.md",
-      "hash": "b3b9ec40a4b1ec20d3ece35c255d6c38f4c0f370b7d9d9d126f72af9cc792dfa"
+      "hash": "32a84b67b06feb59c26973e1962b0e258ca786aa70860c300c8f59af1f481003"
     },
     {
       "path": "docs/03-behaviors/01-devex/README.md",
@@ -217,23 +217,23 @@
     },
     {
       "path": "docs/03-behaviors/02-surface/01-plugin.md",
-      "hash": "f767c7421a6cf22a37051b6009bd06716a65263203940457a4a1e3591d324408"
+      "hash": "22074321ebd6c2b625f926f5525b6a06da57d13a0c9402751f8eb3a8a2339145"
     },
     {
       "path": "docs/03-behaviors/02-surface/02-hooks.md",
-      "hash": "9a3b856da5441241a6cec2eabd0ba7c0231f8bd8e2baa3bbd8d79381db599280"
+      "hash": "24264a8fb564b9902bea120c05f5bc540cdcc2f2623498d5b8f9cf02a7e24207"
     },
     {
       "path": "docs/03-behaviors/02-surface/03-skills.md",
-      "hash": "b9f016c771b6d4fc7cd1a2c8da0bfa5d36b4a860a260c49e41388e9e994ab9d1"
+      "hash": "f0036683a05678d0ddb88d51039bb80b54a88e71d6a52188be6e5963f68a6baf"
     },
     {
       "path": "docs/03-behaviors/02-surface/04-scripts.md",
-      "hash": "36b607912a8a200a2fdcf56f09d9a725184e9140722bdbf62da21654229cb2cd"
+      "hash": "75748888f0658bf88c9b7b98d2ba9af57e8b388d2c48228aafb25e57e93b41b0"
     },
     {
       "path": "docs/03-behaviors/02-surface/05-refs.md",
-      "hash": "60fcd273ee877e00e4b054b15c01c5007e7aaff580c19e6c8eb7fc8fc89cbac6"
+      "hash": "2a0c37e52c25819c0351e96bd5ce3e1ff703fc105bafc1c87923ce04ba8c7a29"
     },
     {
       "path": "docs/03-behaviors/02-surface/06-tests.md",
@@ -245,31 +245,31 @@
     },
     {
       "path": "docs/03-behaviors/03-apps/01-plugin.md",
-      "hash": "2da1273069fca2946e3436de4229d88bce5aae79ceb6679136573ba7822300aa"
+      "hash": "ca698521b51058be2f13af9dd28ca1fc7d489aa30725496f4682b0899c3a715c"
     },
     {
       "path": "docs/03-behaviors/03-apps/02-hooks.md",
-      "hash": "6b431832f5c4812f9cd6ad1b68fe82a13feb022bb5641e4cabe5b25b054fb616"
+      "hash": "aee33d1645a38261a47879e60383df18504c1687985e68f877960a535dedd4e2"
     },
     {
       "path": "docs/03-behaviors/03-apps/03-skills.md",
-      "hash": "9c1f9d5f99d362080e73ab8b105b5556426c415a1f3328156eae2132cb75f3fe"
+      "hash": "cdd23996a4024c4fd140abfec05410d2c1eca7cddc6f0b2b82e6c4bc5d4a57df"
     },
     {
       "path": "docs/03-behaviors/03-apps/04-scripts.md",
-      "hash": "218ef8dfe50b0eaace412c93e942b3fd18f7abab261cb376e73cef1f7502b3a6"
+      "hash": "884ded4b9bd54a8d466d54bdca999a0d37f69f02837c7c5488519380356b10d2"
     },
     {
       "path": "docs/03-behaviors/03-apps/05-refs.md",
-      "hash": "2970f2ea770f8814d41f7211848dce44df35c64676c09ef1a4acc6cfe13743b5"
+      "hash": "d859eee8820ef12ba4b6483e30c51be832b917c4ce51feb9ce5b0dec79e9b247"
     },
     {
       "path": "docs/03-behaviors/03-apps/06-providers.md",
-      "hash": "a29d0d7560d3d7e5fc5f8c72974f7dfe8d5ef95969d68662b9d478437cdf4f7c"
+      "hash": "5d2ae7f1d4001fb500a75bb9c0373d2550afa22489e8f69be933c0a056cccd98"
     },
     {
       "path": "docs/03-behaviors/03-apps/07-tests.md",
-      "hash": "c6aed22626e32392baa956e228f50ee682ce6d139234a8becf9da240738510bb"
+      "hash": "0869e008fdbcfda516c372a1b1e603d2594218b8f6f4f6ccfb01e72065cc3777"
     },
     {
       "path": "docs/03-behaviors/03-apps/README.md",
@@ -277,31 +277,31 @@
     },
     {
       "path": "docs/03-behaviors/04-infra/01-plugin.md",
-      "hash": "203981cf82e200e8da00a3c46fe3c166575a461aa29ae12fe000031bfdf3d025"
+      "hash": "c5a2d07617e498347082e0898f1dde17b64123c067ca14ce5c5870f5c45d5a90"
     },
     {
       "path": "docs/03-behaviors/04-infra/02-hooks.md",
-      "hash": "82a75d407b36805992a2aed8e083dff67348f2e195e20f1f0db4d2d81d8d2286"
+      "hash": "754f121b6c497865c0cac3f94ca5a81937ee60d3cfa9df3c6be37e310efd7914"
     },
     {
       "path": "docs/03-behaviors/04-infra/03-skills.md",
-      "hash": "eb8dffc2ab28ededa8408fa2d5c02cbb5ee227e4398fd3e1eaa99c2ddcc55c3a"
+      "hash": "b3d825afba2dcdab5136a682fd6f9729ac984376504ed149a2ec42982fbe5ada"
     },
     {
       "path": "docs/03-behaviors/04-infra/04-scripts.md",
-      "hash": "145f0f9b0545c0afe48752a5064b86f2e21e1546beae1e93b0dedc4067be951a"
+      "hash": "384d33566f579ed30a2d5c9c02ececfea4542a1503d4329b213e221dcae692de"
     },
     {
       "path": "docs/03-behaviors/04-infra/05-refs.md",
-      "hash": "de1e8554b84602172cfa02679fa4b6cf2d45080a16a21fe79ca48514896ec8de"
+      "hash": "f47285aec0fe0abcdc6c06d64a9edb664709a782c0cfbce127dbaf2d3320a72e"
     },
     {
       "path": "docs/03-behaviors/04-infra/06-providers.md",
-      "hash": "df982eae20d5571ee5aa22fb3a4501baf40dd308011ef15d42bf17ba21951d18"
+      "hash": "7bd19d7d5f06d50d6688dc5600ba2dbe4f68b7eb5aa81510ffcbc8844ab9c8a1"
     },
     {
       "path": "docs/03-behaviors/04-infra/07-tests.md",
-      "hash": "f65c19a8733cbad130fe0ed1a0bdd6f563ae1a5deb37788dcb67fc9ef0ce9812"
+      "hash": "d76dc82b2182cc3c0546147ef48c892eac6f192a66d3038fc08c44d61e289821"
     },
     {
       "path": "docs/03-behaviors/04-infra/README.md",
@@ -309,7 +309,7 @@
     },
     {
       "path": "docs/03-behaviors/README.md",
-      "hash": "65377048fa28409ad585dd9705f5fd72246cb46435dc9173f56c2bd6d3473c26"
+      "hash": "12ff07394802757d8b1b9341880bedd8390cb475e375af89a58b1c52dbde0a6d"
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/01-plugin.md",
@@ -317,43 +317,43 @@
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/02-hooks.md",
-      "hash": "4186ea62cf5bb75414b7b29034f0c6d7b386324c53b2a013578bb0f413a67dd2"
+      "hash": "c3115d5fdf1f30ec2d5db9d7b6a3f7e5131bb6b7b47b7a611f3467c79fde5749"
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/03-agents.md",
-      "hash": "76871ab4b20d0ee0a1a465770d7f23e16fd2c214f0357baf4539303f3b8d3cc5"
+      "hash": "a21c95d9b327d3256cf7037fd90fd91a81c0228bfc0f17343601d5c4eb17cd7a"
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/04-skills.md",
-      "hash": "68082c72cd2a021de0c1e43348108c6455e1e1a3b57666acb726eca03a889f60"
+      "hash": "b4a0677564224014e7f6daba3eea70ec430621397b7237a50ac0841014cc18d7"
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/05-scripts.md",
-      "hash": "19dfe8ca15726386deb613dde0f61944894e7058a06440e12d03630b767177e4"
+      "hash": "ac8eb23b924bf9d07f0801412b2d801cd0fe3347976850e112a8b66638e94ac4"
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/06-refs.md",
-      "hash": "793ebdbb98b77c8a3c56e2db12422841d5d445cae44eb2208711b97d29069803"
+      "hash": "925764a150beefc8b0dd274e1c7f79ab1e00a81926913a4c55bf236b3849db75"
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/07-providers.md",
-      "hash": "ff7f1e5d319feaadc9cd4ee7c1c4a54482899b90d98a8ad79fd79e19864242aa"
+      "hash": "10a78bc6caf0d00f9dec0c2e70c5aba0c1c841e7ba026f5c5c79c785093e9e4e"
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/08-tests.md",
-      "hash": "74d1fa361eb33b7ba8b8b12ac16d57e4e9e0bf13546fc2542e3a367c3cd92d01"
+      "hash": "620a20b8c52068a7bddd52bf10813ede50cc28bdc8a51e216a6d24df493a3c93"
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/README.md",
-      "hash": "c4d345756e83e002cd83df07e001db4456dad350ca78df592ce6174e977e3a03"
+      "hash": "c05831413ea118cd30091ff2b9bbd6f435539657adece4f3542f987960d8cbef"
     },
     {
       "path": "docs/04-capabilities/02-surface/plugin-spn-surface/01-plugin.md",
-      "hash": "38898aad7e961d28e4dd80369af74772d4a3ec6128b86877f018ccc042dc0ffb"
+      "hash": "da5704cad31a3aed122dd63076f2190de65cf01ff7403fc088d0f946ffada1f9"
     },
     {
       "path": "docs/04-capabilities/02-surface/plugin-spn-surface/02-hooks.md",
-      "hash": "67750809322c7fb14255299ed40e8ece1472dc12b8aac1c6559461e437e802ea"
+      "hash": "a3a03aaa216d5a2de6ba0abceff56515539660442f402ff8c20351902ef024c7"
     },
     {
       "path": "docs/04-capabilities/02-surface/plugin-spn-surface/03-skills.md",
@@ -361,7 +361,7 @@
     },
     {
       "path": "docs/04-capabilities/02-surface/plugin-spn-surface/04-scripts.md",
-      "hash": "53cc14fc6a04807ddf1cf0fc0e7a48166ce52a1a03dc10b28e6fe2a40245ef30"
+      "hash": "7a11cca5476ab2ee001ffa2999384e724bab53d8257d87d42b27c271616d0967"
     },
     {
       "path": "docs/04-capabilities/02-surface/plugin-spn-surface/05-refs.md",
@@ -377,71 +377,71 @@
     },
     {
       "path": "docs/04-capabilities/03-apps/plugin-spn-apps/01-plugin.md",
-      "hash": "a4954ac6ee3c8e0755ad3afd3ea3d6b4eca9c29fc3f10f7d1223bf6098ac56dd"
+      "hash": "504898d31ea1d27d717b9c4b4733282faff5bde99751b1c5296312440f0250ca"
     },
     {
       "path": "docs/04-capabilities/03-apps/plugin-spn-apps/02-hooks.md",
-      "hash": "d8311f2e837945c562a2fa479a6e6852228287d4ec4a0e6553cdecf410799018"
+      "hash": "d6a3216938657775d3b7e6652376588afa0494cfd725e731651519f7cbc21698"
     },
     {
       "path": "docs/04-capabilities/03-apps/plugin-spn-apps/03-skills.md",
-      "hash": "cb028b0c37eb1b87218fca5c76e6c0603639106cc9fcd18431636c7df83b1694"
+      "hash": "2ad96e7687ec40dffa185a26598550befa793d1e3e393e717b10902a2eb8a11a"
     },
     {
       "path": "docs/04-capabilities/03-apps/plugin-spn-apps/04-scripts.md",
-      "hash": "79c46a713b0ee19459d5aa870b0e59df7af9b5b864c45e32cb08b795071a7c72"
+      "hash": "b14aa4dd7172f1f1727fc8402058261209bce8ab577738102115285fae60418d"
     },
     {
       "path": "docs/04-capabilities/03-apps/plugin-spn-apps/05-refs.md",
-      "hash": "bb608b56562898285be4f4f19a9d901b66f6b03d95bfd1f8b7c908a5f76ae4a5"
+      "hash": "fabcf556b43d7cc530008393eb6795b1dd9b2ea78da74a6107f03e355ffc38f9"
     },
     {
       "path": "docs/04-capabilities/03-apps/plugin-spn-apps/06-providers.md",
-      "hash": "32d3897f73ff13a6a50505ca337ef76675c03d84a7592ca3ff3be65b8286e09f"
+      "hash": "31d84ced6dceabc1187e0b1e11e1cbf43fcbc34206567fa04184b383f0d6ced0"
     },
     {
       "path": "docs/04-capabilities/03-apps/plugin-spn-apps/07-tests.md",
-      "hash": "7bd653ac62996b1f586252fbe300d020ccc1fac752917f608fbf6033ad021105"
+      "hash": "ed3c307613e7b302e609e220ed46104855ad4275a8b126ddf486e5a03bf64939"
     },
     {
       "path": "docs/04-capabilities/03-apps/plugin-spn-apps/README.md",
-      "hash": "3ab54e346abec52428ef80c952186e72244c96c4a5909ac8e8a7bacebb6d073a"
+      "hash": "90f61490282545d7acca2bab6715fc6960c31da759edcfdba41377d2f292fa97"
     },
     {
       "path": "docs/04-capabilities/04-infra/plugin-spn-infra/01-plugin.md",
-      "hash": "b150921288760624f464c2d9b3b11dddc5720aff41a4c3659590dd09f1ebb459"
+      "hash": "2eda6dcf308dd82438e9e2d1226a27a88b9b5726b5fec74d216be31008143813"
     },
     {
       "path": "docs/04-capabilities/04-infra/plugin-spn-infra/02-hooks.md",
-      "hash": "31a29625def9d328d6e612a6ab4e3413e6419d1ee7529384b8a93b31e3dd85d9"
+      "hash": "22a30ba1b9b25208d286ed5594c7363977bf796cbf97e77597699b54ecd31bb6"
     },
     {
       "path": "docs/04-capabilities/04-infra/plugin-spn-infra/03-skills.md",
-      "hash": "819952cd7c4cfc57aa6d0f1501db34b65438472a51a80e734b682bb7abb1c92d"
+      "hash": "13129e3085e3dc9e5fd4be9038dac75531b40d84de199d69d78630d72a56bd56"
     },
     {
       "path": "docs/04-capabilities/04-infra/plugin-spn-infra/04-scripts.md",
-      "hash": "ea4ad3a1ea1a6932a17a084c44303bd7ff58e91a3354064540852a802cb039e3"
+      "hash": "f3e55b49701c8e757c29609cf565ea1cfaeb47e30fe0d9b900b9503fe74e0d8a"
     },
     {
       "path": "docs/04-capabilities/04-infra/plugin-spn-infra/05-refs.md",
-      "hash": "9f3c6ebc71ac378f35a2c1e89e113897234ecf6f3ef5436db0b7687135be21ca"
+      "hash": "1fa636ed04bd05a18b250aa5d32968d9ea3c102d5f58fbd060d7c204b9acd7fc"
     },
     {
       "path": "docs/04-capabilities/04-infra/plugin-spn-infra/06-providers.md",
-      "hash": "7a845313444560a7588f9e5f5e057e3cc51fea41f2dcda4fbc01de55a0f45380"
+      "hash": "358d9c9350f3c51ae68ac59bb352ac29414db1fc15fcf5957e4b200f228d1417"
     },
     {
       "path": "docs/04-capabilities/04-infra/plugin-spn-infra/07-tests.md",
-      "hash": "5d3fbe1529f602547dd6a216239fdafc74a2065e4c759827d936a400c2418fee"
+      "hash": "60e75e971b2e03e9f8c70e5c367db349852496650bfbf559d8305a0f452a86e2"
     },
     {
       "path": "docs/04-capabilities/04-infra/plugin-spn-infra/README.md",
-      "hash": "d1bf3bac8a1cb36663676a9928b9bcfdcee651888f6ac0e38f031f1bb5aabea8"
+      "hash": "580da5c299602117fa72848ef145047a12b69731de989911d8105e7d2ff61fde"
     },
     {
       "path": "docs/04-capabilities/README.md",
-      "hash": "7e980b62fbdb483ff01ac818a3858ddbf00536dc014d5fdfbfae049aef8c9cc3"
+      "hash": "fee74528215a4d4deb1df12e3821d990e4a10dc8c8a7688071468f3c081a666d"
     },
     {
       "path": "docs/assets/figures/027918566c93a1a0.svg",
@@ -613,7 +613,7 @@
     },
     {
       "path": "docs/registers/decisions.md",
-      "hash": "3f1c7c15115217bd007908a55a3e0307a96415c9e0dc52228670508583f41f8f"
+      "hash": "ad3fb2d0394f65086cbd6151fc86a4b4b7cf9962b0067851abbbe4436eb34d5e"
     },
     {
       "path": "sprepo.json",

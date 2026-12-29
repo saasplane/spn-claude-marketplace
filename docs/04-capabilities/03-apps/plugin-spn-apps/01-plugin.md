@@ -10,7 +10,7 @@
   "realizes": [
     "apps-plugin"
   ],
-  "description": "How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder,…",
+  "description": "How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder.",
   "summary": "How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder, and the version it shares with every other plugin here.",
   "keywords": [
     "plugin",

@@ -10,7 +10,7 @@
   "realizes": [
     "surface-hooks"
   ],
-  "description": "One PreToolUse entry for the Figma connector's script runner and for a write to Surface code, behind which one process reads the script or the file before the…",
+  "description": "One PreToolUse entry for the Figma connector's script runner and for a write to Surface code.",
   "summary": "One PreToolUse entry for the Figma connector's script runner and for a write to Surface code, behind which one process reads the script or the file before the call.",
   "keywords": [
     "hook",
