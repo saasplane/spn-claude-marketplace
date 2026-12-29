@@ -41,7 +41,7 @@ import { HELD_STATE, closing, moves, stateOf, subjectFolders, subjectPages, work
 import { begin, callOf, end, span, tagsOf } from "../../../../plugin-support-lib/src/lib/timing.ts";
 import { execFileSync } from "node:child_process";
 import { finishCommand, finishFile } from "../lib/bash-timing.ts";
-import { actOf, commandWordsOf, noteAct, noteCommandRun, noteCommit, noteProof, noteTemplateReview, patchOf, proofKind, projectOf } from "../lib/window.ts";
+import { actOf, commandWordsOf, noteAct, noteCommandRun, noteCommit, noteProof, noteSurfaceRun, noteTemplateReview, patchOf, proofKind, projectOf, surfaceRunFileOf } from "../lib/window.ts";
 import { loopEvent, workName } from "../lib/loop-log.ts";
 
 const STRUCTURE = new Set<string>([WORKSTREAMS, SESSIONS, ARCS, ...WORKSTREAM_STATES, ""]);
@@ -129,6 +129,9 @@ export function recordLedger(payload: Payload, failed: boolean): void {
   if (!root) return;
   const cwd = payload.cwd ?? process.cwd();
   const work = (): string => workName(patchOf(root, payload.session_id).work?.anchors[0]);
+  // A SURFACE REVIEW'S RUN FILE IS KEPT, PASSING OR FAILING: the stop gate reads the newest one after a surface commit (RULE.SUPPORT.SURFACE.720).
+  const runFile = surfaceRunFileOf(command, outputOf(payload));
+  if (runFile) noteSurfaceRun(root, payload.session_id, runFile);
   // A COMMAND THAT RAN AND SUCCEEDED IS KEPT BY ITS WORDS, so a changed command can be checked against a run of itself (RULE.DEVEX.AGENT.240);
   // a check or a look at a page is the template review a page needs before it is called ready (RULE.DEVEX.AGENT.239).
   if (!failed) {

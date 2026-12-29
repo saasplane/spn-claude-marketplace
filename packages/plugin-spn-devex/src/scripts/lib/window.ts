@@ -76,6 +76,8 @@ export type PatchLedger = {
   templateReviews?: Array<{ at: number; page: string }>;
   /** The commands this window ran that succeeded, as the words after the program: `workstream review open`. Kept to the last 40. */
   commandRuns?: Array<{ at: number; words: string }>;
+  /** The run files `spnutils apps surface review` wrote in this window, passing or failing, read back by the stop gate (RULE.SUPPORT.SURFACE.720). */
+  surfaceRuns?: Array<{ at: number; file: string }>;
   work?: WorkContext;
 };
 
@@ -495,7 +497,7 @@ export function fromWorkspace(root: string, path: string): string {
 }
 
 /** The most each ledger list keeps. */
-const KEEP = { commits: 40, read: 200, proofs: 30, reviewed: 20, acts: 30, templateReviews: 20, commandRuns: 40 };
+const KEEP = { commits: 40, read: 200, proofs: 30, reviewed: 20, acts: 30, templateReviews: 20, commandRuns: 40, surfaceRuns: 20 };
 
 /** Read the ledger, change it, and write the note back; a window with no note keeps nothing. */
 function amend(root: string, session: string | undefined, change: (ledger: PatchLedger) => void): void {
@@ -571,6 +573,17 @@ export function noteTemplateReview(root: string, session: string | undefined, pa
 }
 
 /** Record a command that ran and succeeded, as the words after its program, so a changed command can be checked against a run of itself. */
+/** Record the run file a surface review wrote, whatever its verdict: the stop gate reads the file itself (RULE.SUPPORT.SURFACE.720). */
+export function noteSurfaceRun(root: string, session: string | undefined, file: string): void {
+  amend(root, session, (ledger) => { ledger.surfaceRuns = [...(ledger.surfaceRuns ?? []), { at: Date.now(), file }].slice(-KEEP.surfaceRuns); });
+}
+
+/** The run file a `surface review` printed: its `run: <file>` line, or the path its FAIL names. Null where the output names none. */
+export function surfaceRunFileOf(command: string, output: string): string | null {
+  if (!/(?:^|[\s;&|(])spnutils\s+apps\s+surface\s+review\b/.test(command)) return null;
+  return /^run: (\S+run\.json)\s*$/m.exec(output)?.[1] ?? /the run is (\S+run\.json)/.exec(output)?.[1] ?? null;
+}
+
 export function noteCommandRun(root: string, session: string | undefined, words: string): void {
   amend(root, session, (ledger) => { ledger.commandRuns = [...(ledger.commandRuns ?? []), { at: Date.now(), words }].slice(-KEEP.commandRuns); });
 }

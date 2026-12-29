@@ -4,6 +4,7 @@
     "check": "allow",
     "language": "allow",
     "page": "allow",
+    "plan": "allow",
     "unit": "allow"
   },
   "commands": {}
