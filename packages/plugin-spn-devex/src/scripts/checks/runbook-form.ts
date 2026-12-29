@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md § Runbooks (RULE.DEVEX.WORKSPACE.776), and
 // docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md § the floor's git and GitHub rules (RULE.DEVEX.WORKSPACE.775), and
-// docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md (RULE.DEVEX.FUNCTION.146: a git operation runs as git or gh).
+// docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md (RULE.DEVEX.FUNCTION.146: a flow with rules runs through spnutils, gh is for reading).
 // The chapters are the source of truth; a rule change is edited there first, then here.
 //
-// Refuses a held act whose form's named parts are not written as written — a short spelling (`-R`), a part missing, the parts out of
-// order — and names the form, its runbook and step, and the allow rule. Every other option passes; the forms come from the runbook pages.
+// Refuses a raw `gh pr create`, `gh pr merge` or `aws`, naming the `spnutils` form that runs the flow in its place, and a held act whose
+// form's named parts are not written as written — a part missing, the parts out of order — naming the form, its runbook and step, and the
+// allow rule. Every other option passes; the forms come from the runbook pages.
 //
 //   called by: events/pretooluse.ts, on a Bash call
 
@@ -18,24 +19,26 @@ import { loadRunbooks, runbookRoots, type Runbook } from "../lib/runbooks.ts";
 import { readFloor, ruleMatches, type Floor } from "./command-shape.ts";
 
 /**
- * The acts the hook holds: the ones whose grant is a rule written for one form. `git push` is not held, because its grant is a
- * wildcard and its force is denied by the settings; a release is not held yet.
+ * The acts the hook holds: the pull request's two steps, whose form a runbook writes. `spnutils repo promote` and `repo backmerge` are
+ * not held, since their branch is any permanent one; `git push` is not held, because its grant is a wildcard and its force is denied by
+ * the settings; a release is not held yet.
  */
-export const HELD = ["gh pr create", "gh pr merge"] as const;
+export const HELD = ["spnutils repo pr open", "spnutils repo pr merge"] as const;
 
 /**
- * The `spnutils` wrappers a git operation is never run through (RULE.DEVEX.FUNCTION.146), each with the `gh` form its runbook writes in
- * its place. A call of one is refused whatever its options, so no form of it runs.
+ * The raw calls a flow never runs as (RULE.DEVEX.FUNCTION.146), each with the `spnutils` form that runs it in its place. A call of one is
+ * refused whatever its options, so no form of it runs; its help passes.
  */
-export const WRAPPERS: Record<string, string> = {
-  "spnutils repo promote": "a promotion is one pull request, `gh pr create --repo <org>/<repo> --base <to> --head <from>`, merged as `gh pr merge <n> --repo <org>/<repo> --merge --admin` once `git diff --stat <tested-commit> origin/<from>` prints nothing (runbook `pr-and-merge`)",
-  "spnutils repo backmerge": "a merge down is one pull request a branch, `main → uat`, `uat → qa`, then `qa → develop`, each `gh pr create --repo <org>/<repo> --base <lower> --head <upper>` merged as `gh pr merge <n> --repo <org>/<repo> --merge --admin` (runbook `pr-and-merge`)",
+export const RAW: Record<string, string> = {
+  "gh pr create": "`spnutils repo pr open [--base <branch>] [--title \"…\"] [--body \"…\"]`, which pushes the branch checked out and names the repository from origin and the head explicitly (runbook `pr-and-merge`, step `open`); a promotion is `spnutils repo promote <to> [--from <branch>]` and a merge down `spnutils repo backmerge <branch>`",
+  "gh pr merge": "`spnutils repo pr merge <n>`, which waits for the required checks and a review, merges by the base branch's method and says whether the base holds exactly the files of the tested commit (runbook `pr-and-merge`, step `merge`)",
+  aws: "`spnutils infra`, the one way AWS is touched: a layer by `spnutils infra <layer> up|down|status`, a key by `spnutils infra config`",
 };
 
-/** The short spellings of the flags a form names, each with the long one the form writes. */
+/** The short spellings of the flags a form may name, each with the long one the form writes; one typed short is refused. */
 const SHORT: Record<string, string> = { "-R": "--repo", "-H": "--head", "-m": "--merge", "-r": "--rebase", "-B": "--base" };
 
-/** A written flag the grant also takes in another word: a merge commit or a rebase, both named by the developer's rule. */
+/** A written flag a form also takes in another word: a merge commit or a rebase. */
 const EITHER: Record<string, string[]> = { "--merge": ["--merge", "--rebase"] };
 
 /** A named part of a form: a flag with the value it takes, if any, or a positional value. */
@@ -162,9 +165,9 @@ export function formVerdict(command: string, forms: readonly Form[], floor: Floo
   for (const words of segments(command)) {
     const typed = program(words);
     const text = typed.join(" ");
-    const wrapper = Object.keys(WRAPPERS).find((name) => text === name || text.startsWith(`${name} `));
-    if (wrapper && !typed.includes("--help") && !typed.includes("-h"))
-      return { deny: `Denied: \`${wrapper}\` is not used: a git operation runs as \`git\` or \`gh\`, never through a \`spnutils\` wrapper (RULE.DEVEX.FUNCTION.146). In its place, ${WRAPPERS[wrapper]}.` };
+    const raw = Object.keys(RAW).find((name) => text === name || text.startsWith(`${name} `));
+    if (raw && !typed.includes("--help") && !typed.includes("-h"))
+      return { deny: `Denied: \`${raw}\` is not run raw: a flow with rules runs through \`spnutils\`, and \`gh\` is for reading (RULE.DEVEX.FUNCTION.146). In its place, run ${RAW[raw]}.` };
     const held = heldOf(typed);
     if (!held || typed.includes("--help") || typed.includes("-h")) continue;
     const own = forms.filter((form) => form.held === held);
@@ -185,9 +188,9 @@ export function formVerdict(command: string, forms: readonly Form[], floor: Floo
   return null;
 }
 
-/** Whether a command could be a held act: a regular expression over the text, so every other call stops here. */
+/** Whether a command could be a raw call or a held act: a regular expression over the text, so every other call stops here. */
 export function applies(_path: string, command: string): boolean {
-  return /\bgh\b[^;&|\n]*\bpr\s+(?:create|merge)\b|\bspnutils\s+repo\s+(?:promote|backmerge)\b/.test(command);
+  return /\bgh\b[^;&|\n]*\bpr\s+(?:create|merge)\b|\bspnutils\s+repo\s+pr\s+(?:open|merge)\b|(?:^|[\s;&|(])aws(?:\s|$)/.test(command);
 }
 
 /** The folder of runbooks this plugin carries, found up from this file in the source and in the bundle alike; a warning where none is found. */
@@ -203,8 +206,8 @@ export function checkRunbookForm(payload: Payload): Verdict {
   if (payload.tool_name !== "Bash") return null;
   const command = payload.tool_input?.command;
   if (!command || !applies("", command)) return null;
+  // A raw call is refused with no runbook read; a held act with no form read passes.
   const forms = formsOf(loadRunbooks([...ownRunbooks(), ...runbookRoots()]));
-  if (!forms.length) return null;
   const root = workspaceRoot(payload.cwd ?? process.cwd());
   return formVerdict(command, forms, root ? readFloor(root) : { allow: [], ask: [], deny: [] });
 }

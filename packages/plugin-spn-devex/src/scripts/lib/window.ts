@@ -601,7 +601,8 @@ export function noteAct(root: string, session: string | undefined, kind: ActKind
 
 /**
  * The act a Bash command did, read from the command AND its own output, or null. A line of success is required, never the command alone:
- * a push shows the `a..b branch -> branch` line (or says everything is up to date), a pull request shows its address, a merge says it merged,
+ * a push shows the `a..b branch -> branch` line (or says everything is up to date), a pull request shows its address or the number
+ * `spnutils repo pr open` prints, a merge says it merged (gh's line, or the ledger line of `spnutils repo pr merge`, `promote` and `backmerge`),
  * a release says it published or shows the release address. A dry run, a preview and a failed call (which never reach PostToolUse) are no act.
  */
 export function actOf(command: string, output: string): { kind: ActKind; ref?: string } | null {
@@ -613,12 +614,15 @@ export function actOf(command: string, output: string): { kind: ActKind; ref?: s
     if (/Everything up-to-date/.test(output)) return { kind: "push" };
     return null;
   }
-  if (/\bgh\s+pr\s+create\b/.test(command)) {
+  if (/\bgh\s+pr\s+create\b|\bspnutils\s+repo\s+pr\s+open\b/.test(command)) {
     const url = /https:\/\/\S+\/pull\/\d+/.exec(output)?.[0];
-    return url ? { kind: "pr-open", ref: url } : null;
+    const own = /✓ pull request #(\d+)\s+\S+\s.*\b(?:opened|is already open)\b/.exec(output)?.[1];
+    return url ? { kind: "pr-open", ref: url } : own ? { kind: "pr-open", ref: `#${own}` } : null;
   }
-  if (/\bgh\s+pr\s+merge\b/.test(command)) {
-    const done = /(?:Merged|Squashed and merged|Rebased and merged)\s+pull request\s+\S*#?(\d+)|Pull request\s+\S*#?(\d+)\s+(?:was\s+)?merged/i.exec(output);
+  // A merge says it merged: gh's own line, or the one ledger line the spnutils merge step prints for a pull request, a promotion and a
+  // merge down alike (`✓ merged pull request #<n> <org>/<repo> <head> → <base> by <method> <sha>; …`).
+  if (/\bgh\s+pr\s+merge\b|\bspnutils\s+repo\s+(?:pr\s+merge|promote|backmerge)\b/.test(command)) {
+    const done = /(?:Merged|Squashed and merged|Rebased and merged)\s+pull request\s+\S*?#?(\d+)\b|Pull request\s+\S*?#?(\d+)\s+(?:was\s+)?merged/i.exec(output);
     return done ? { kind: "merge", ref: `#${done[1] ?? done[2]}` } : null;
   }
   if (/(?:^|[\s;&|(])git(?:\s+-C\s+\S+)?\s+merge\b/.test(command) && !/--abort|--continue/.test(command))

@@ -19,12 +19,12 @@ const ok = (label, condition, detail = "") => {
 const settings = (allow, ask = [], deny = []) => `${JSON.stringify({ permissions: { allow, ask, deny } }, null, 2)}\n`;
 // The builder's floor as this workspace keeps it on 30 October 2026, with the developer's own widening beside it.
 const BUILDER = workspace("runs-builder", {
-  ".claude/settings.json": settings(["Bash(git commit:*)", "Bash(gh pr create:*)", "Bash(gh pr view:*)"], [], ["Bash(git push --force:*)"]),
-  ".claude/settings.local.json": settings(["Bash(git push:*)", "Bash(gh pr merge * --repo saasplane/* --merge --admin)"]),
+  ".claude/settings.json": settings(["Bash(git commit:*)", "Bash(spnutils repo pr open:*)", "Bash(gh pr view:*)"], [], ["Bash(git push --force:*)"]),
+  ".claude/settings.local.json": settings(["Bash(git push:*)", "Bash(spnutils repo pr merge:*)"]),
 });
 // A partner's floor: a push and a merge ask (RULE.DEVEX.WORKSPACE.318).
 const PARTNER = workspace("runs-partner", {
-  ".claude/settings.json": settings(["Bash(git commit:*)", "Bash(gh pr create:*)"], ["Bash(git push:*)", "Bash(gh pr merge:*)"]),
+  ".claude/settings.json": settings(["Bash(git commit:*)", "Bash(spnutils repo pr open:*)"], ["Bash(git push:*)", "Bash(spnutils repo pr merge:*)"]),
 });
 
 console.log("=== a reply that asks how the work runs");
@@ -47,10 +47,10 @@ console.log("\n=== an act a standing grant already allows");
 {
   const merge = checkHowItRuns("Row 3 landed and the checks are green.\n\nShall I merge the pull request now?", BUILDER);
   ok("[MKT.HOOKS.117] an ask to merge, which settings.local.json allows, names the rule and its file",
-    merge.length === 1 && merge[0].message.includes("`gh pr merge * --repo saasplane/* --merge --admin` in `.claude/settings.local.json`"), merge[0]?.message);
+    merge.length === 1 && merge[0].message.includes("`spnutils repo pr merge:*` in `.claude/settings.local.json`"), merge[0]?.message);
   const open = checkHowItRuns("The branch is pushed. Want me to open the PR?", BUILDER);
   ok("[MKT.HOOKS.117] an ask to open the pull request, which settings.json allows, names that file",
-    open.length === 1 && open[0].message.includes("`gh pr create:*` in `.claude/settings.json`"), open[0]?.message);
+    open.length === 1 && open[0].message.includes("`spnutils repo pr open:*` in `.claude/settings.json`"), open[0]?.message);
   const push = checkHowItRuns("Committed by path. Let me know if you want me to push the branch.", BUILDER);
   ok("[MKT.HOOKS.117] a let-me-know is an ask too", push.length === 1 && push[0].message.includes("push, which `git push:*`"), push[0]?.message);
   const both = checkHowItRuns("Shall I open the PR and merge it once the checks pass?", BUILDER);

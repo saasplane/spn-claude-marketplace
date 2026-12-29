@@ -24,11 +24,10 @@ const LEAVE = /\b(?:shall I|should I|do you want me to|want me to|would you like
 /** An act a grant can allow: the words that name it in a reply, and plain commands the floor's rules are matched against. */
 type Act = { act: string; words: RegExp; commands: string[] };
 
-/** The acts a standing grant covers. A merge is tried in the form the developer's own rule allows, then plainer forms. */
+/** The acts a standing grant covers, each in the `spnutils` form a flow runs as (RULE.DEVEX.FUNCTION.146). */
 export const ACTS: Act[] = [
-  { act: "merge", words: /\bmerg(?:e|ing)\b/i,
-    commands: ["gh pr merge 1 --repo saasplane/x --merge --admin", "gh pr merge 1 --merge", "gh pr merge 1"] },
-  { act: "open the pull request", words: /\b(?:open|create|raise)\b[^.?!]{0,40}\b(?:PR|pull request)s?\b/i, commands: ["gh pr create"] },
+  { act: "merge", words: /\bmerg(?:e|ing)\b/i, commands: ["spnutils repo pr merge 1"] },
+  { act: "open the pull request", words: /\b(?:open|create|raise)\b[^.?!]{0,40}\b(?:PR|pull request)s?\b/i, commands: ["spnutils repo pr open"] },
   { act: "push", words: /\bpush(?:ing)?\b/i, commands: ["git push"] },
   { act: "commit", words: /\bcommit(?:ting)?\b(?!\s+to\b)/i, commands: ["git commit -m x"] },
 ];
