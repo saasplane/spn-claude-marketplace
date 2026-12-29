@@ -28,7 +28,9 @@
 
 `For: Engineering leader · Architect` · `Status: ✅ DONE` · `Realizes: Agents`
 
-Four markdown files sit under `packages/plugin-spn-devex/src/agents/`, each a persona a session convenes by name. Three read as themselves every time; one is handed a viewpoint name and reads that file first. The reason the folder exists at all is independence: **the context that wrote a change already agrees with every reason it gave itself**, so a second read has to come from somewhere that did not write it. What a reader should check first in any brief is its authority — what this persona may decide, and whether it may write anything at all. The second thing to know is that **a viewpoint is an argument passed to one brief, not a brief of its own**: the panel carries none of the viewpoints and reads the named file before it says anything.
+Four markdown files sit under `packages/plugin-spn-devex/src/agents/`, each a persona a session convenes by name. Three read as themselves every time; one is handed a viewpoint name and reads that file first. The reason the folder exists at all is independence: **the context that wrote a change already agrees with every reason it gave itself**, so a second read has to come from somewhere that did not write it.
+
+What a reader should check first in any brief is its authority — what this persona may decide, and whether it may write anything at all. The second thing to know is that **a viewpoint is an argument passed to one brief, not a brief of its own**: the panel carries none of the viewpoints and reads the named file before it says anything.
 
 ## Where
 

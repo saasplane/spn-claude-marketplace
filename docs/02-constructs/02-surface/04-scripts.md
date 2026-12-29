@@ -126,7 +126,9 @@ A partner holds the plugin and not the book, so the command never opens the book
 
 ### Lookup first — a Read of a unit's file is advised to run the lookup first
 
-A unit's file is named for the unit, so a `Read` of `ForgotPasswordStep.tsx` is a read of the unit `ForgotPasswordStep`. That holds under a module's `src/entry/ui/` and under the design system's `src/ui/` alike. **The read advice puts a note beside that Read**, naming `spn-surface unit show ForgotPasswordStep` and saying to read the source only for what it leaves out. Three rounds of asks found a module's unit by reading its source, because the design skill's words never reached the window at that moment; the note stands beside the call it is about. It advises and never refuses, since a window may need what the index does not carry, and it decides from the path's text alone. A search gets no note: its words name a task, and `unit find` answers those.
+A unit's file is named for the unit, so a `Read` of `ForgotPasswordStep.tsx` is a read of the unit `ForgotPasswordStep`. That holds under a module's `src/entry/ui/` and under the design system's `src/ui/` alike. **The read advice puts a note beside that Read**, naming `spn-surface unit show ForgotPasswordStep` and saying to read the source only for what it leaves out. Three rounds of asks found a module's unit by reading its source, because the design skill's words never reached the window at that moment; the note stands beside the call it is about.
+
+It advises and never refuses, since a window may need what the index does not carry, and it decides from the path's text alone. A search gets no note: its words name a task, and `unit find` answers those.
 
 ## Boundary
 
