@@ -128,11 +128,100 @@
       "kinds": null
     },
     "VOICE": {
-      "source": "NONE",
-      "why": "Surface's voice is not written yet, so no part of this language holds one.",
+      "source": "OWN",
+      "why": "Every page is written for one named reader in that reader's words, so the default says how a page speaks and what it never says, and a product's language adds its own readers and words.",
       "values": {
         "mtype": "VOICE",
-        "howItSpeaks": null
+        "howItSpeaks": {
+          "register": "PLAIN_AND_SPECIFIC_IN_THE_READERS_OWN_WORDS",
+          "order": "WHAT_THE_READER_CAME_FOR_THEN_THE_PROOF_THEN_THE_ACTION",
+          "headline": "ONE_CLAIM_THE_READER_WOULD_REPEAT",
+          "lineUnder": "ONE_SENTENCE_SAYING_WHAT_THE_HEADLINE_MEANS_FOR_THE_READER",
+          "buttons": "SAY_WHAT_HAPPENS_NEXT",
+          "case": "SENTENCE_CASE",
+          "claims": "TRUE_TODAY_WITH_NO_PLANNED_MARKER",
+          "missingContent": "A_SECTION_THE_PRODUCT_HAS_NO_CONTENT_FOR_IS_LEFT_OUT_AND_LISTED_NEVER_FAKED",
+          "neverSaid": [
+            "placeholder words",
+            "words written for the builder rather than the reader",
+            "a raw code, key or template hole",
+            "a word the product's own nouns replace"
+          ]
+        },
+        "readers": {
+          "from": "the people table of the product a page serves, docs/01-purpose/03-who.md in its lead repository; a page names one reader by its code, and the content check refuses a page with none",
+          "byCategory": {
+            "MARKETING": {
+              "person": "VISITOR",
+              "who": "someone who has not decided yet, weighing the product from its public site",
+              "needs": "what it is, what it changes for them, whether it is real, how to start",
+              "reads": "SKIMS_A_TITLE_AND_A_LINE_A_SECTION"
+            },
+            "MARKETPLACE": {
+              "person": "SEEKER",
+              "who": "someone who comes back to find one record and act on it",
+              "needs": "the records that fit, the facts that decide, the one action",
+              "reads": "SCANS_TITLES_AND_FACTS"
+            },
+            "RESOURCES": {
+              "person": "LEARNER",
+              "who": "someone who came with a question or to follow steps",
+              "needs": "where the answer lives, the answer, where next",
+              "reads": "READS_CLOSELY_ONCE_THE_PAGE_IS_FOUND",
+              "onSaaSPlanesOwnSites": {
+                "who": "a builder of any lens, a seat of the foundation's Builders table",
+                "from": "spn-foundation docs/01-purpose/03-who.md#builders"
+              }
+            },
+            "DASHBOARD": {
+              "person": "TEAM",
+              "who": "a member of the team that runs the product, at work",
+              "needs": "the state of the records they own, and the next action on each",
+              "reads": "SHORT_LABELS"
+            },
+            "PORTAL": {
+              "person": "INDIVIDUAL",
+              "who": "one person with an account of their own",
+              "needs": "where their own things stand, and what they can do now",
+              "reads": "SHORT_LABELS"
+            }
+          }
+        },
+        "refuse": {
+          "placeholders": [
+            "lorem",
+            "ipsum",
+            "todo",
+            "tbd",
+            "fixme",
+            "xxx",
+            "placeholder",
+            "coming soon",
+            "sample text",
+            "your text here",
+            "{{",
+            "}}",
+            "${"
+          ],
+          "developerWording": [
+            "contact support",
+            "contact your administrator",
+            "an error occurred",
+            "something went wrong",
+            "click here",
+            "not implemented"
+          ],
+          "rawValues": [
+            "undefined",
+            "null",
+            "nan",
+            "[object object]",
+            "true",
+            "false"
+          ],
+          "rawCodes": "A_CODE_IN_CAPITALS_JOINED_BY_UNDERSCORES_OUTSIDE_CODE",
+          "phrases": []
+        }
       },
       "kinds": null
     }
@@ -170,6 +259,590 @@
             "sizeStrongest": "LG",
             "onward": "THE_GROUPS_OWN_LINK_FIRST",
             "emphasisPerSection": "ONE"
+          },
+          "recipes": {
+            "MARKETING_HOME": {
+              "pageKind": "MAIN_HOME",
+              "reader": "VISITOR",
+              "head": "FULL",
+              "oneMessage": "what the product is and what it changes for the reader, in one claim",
+              "mainAction": "the product's one way to start, such as a sign-up or a demo",
+              "sections": [
+                {
+                  "part": "hero",
+                  "kind": "INTRO_HERO",
+                  "job": "the one claim and the line that says what it means for the reader, with the main action and one quieter one",
+                  "budget": {
+                    "maxScreens": 1,
+                    "slots": [
+                      "heroTitle",
+                      "heroLine",
+                      "buttonLabel"
+                    ]
+                  }
+                },
+                {
+                  "part": "claim",
+                  "kind": "PROOF_CLAIM",
+                  "job": "proof the product holds today: figures, a running view or a quote it can stand behind",
+                  "budget": {
+                    "maxScreens": 1.2,
+                    "items": {
+                      "max": 4
+                    },
+                    "slots": [
+                      "sectionTitle",
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  },
+                  "note": "left out, and listed, where the product holds no proof yet"
+                },
+                {
+                  "part": "steps",
+                  "kind": "EXPLAIN_STEPS",
+                  "job": "how it works, as the reader would do it",
+                  "budget": {
+                    "maxScreens": 1.2,
+                    "items": {
+                      "min": 3,
+                      "max": 4
+                    },
+                    "slots": [
+                      "sectionTitle",
+                      "sectionLine",
+                      "featureTitle",
+                      "featureLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "plans",
+                  "kind": "PRICE_PLANS",
+                  "job": "what it costs, plan beside plan",
+                  "budget": {
+                    "maxScreens": 1.2,
+                    "items": {
+                      "max": 3
+                    },
+                    "slots": [
+                      "sectionTitle",
+                      "itemTitle",
+                      "itemLine",
+                      "buttonLabel"
+                    ]
+                  },
+                  "optional": true,
+                  "note": "only where the product is sold at a stated price"
+                },
+                {
+                  "part": "faq",
+                  "kind": "COMMON_FAQ",
+                  "job": "what people ask before they start",
+                  "budget": {
+                    "maxScreens": 1.2,
+                    "items": {
+                      "max": 6
+                    },
+                    "slots": [
+                      "sectionTitle",
+                      "faqQuestion",
+                      "faqAnswer"
+                    ]
+                  },
+                  "note": "six shown, then See all or two columns"
+                },
+                {
+                  "part": "closing",
+                  "kind": "ACTION_CLOSING",
+                  "job": "the main action again, in the fewest words",
+                  "budget": {
+                    "maxScreens": 0.6,
+                    "slots": [
+                      "sectionTitle",
+                      "buttonLabel"
+                    ]
+                  }
+                },
+                {
+                  "part": "footer",
+                  "kind": "COMMON_FOOTER",
+                  "job": "where everything else is, and who is behind the site",
+                  "budget": {}
+                }
+              ],
+              "why": "A visitor decides in the order claim, proof, how, cost, doubts, action, so the home answers in that order and holds one message."
+            },
+            "MARKETING_INNER": {
+              "pageKind": "MAIN_TOPIC",
+              "reader": "VISITOR",
+              "head": "FULL",
+              "oneMessage": "what this part of the product does for the reader",
+              "mainAction": "the product's one way to start",
+              "sections": [
+                {
+                  "part": "hero",
+                  "kind": "INTRO_HERO.BESIDE",
+                  "job": "what this part is, beside the view of it",
+                  "budget": {
+                    "maxScreens": 1,
+                    "slots": [
+                      "heroTitle",
+                      "heroLine",
+                      "buttonLabel"
+                    ]
+                  }
+                },
+                {
+                  "part": "problem",
+                  "kind": "INTRO_PROBLEM",
+                  "job": "what today's way costs the reader",
+                  "budget": {
+                    "maxScreens": 1,
+                    "slots": [
+                      "sectionTitle",
+                      "sectionLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "features",
+                  "kind": "EXPLAIN_FEATURES",
+                  "job": "what the reader gets, one feature a cell",
+                  "budget": {
+                    "maxScreens": 1.2,
+                    "items": {
+                      "max": 6
+                    },
+                    "slots": [
+                      "sectionTitle",
+                      "featureTitle",
+                      "featureLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "steps",
+                  "kind": "EXPLAIN_STEPS",
+                  "job": "how it works, or the sample that shows it",
+                  "budget": {
+                    "maxScreens": 1.2,
+                    "items": {
+                      "max": 4
+                    },
+                    "slots": [
+                      "sectionTitle",
+                      "featureTitle",
+                      "featureLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "claim",
+                  "kind": "PROOF_CLAIM",
+                  "job": "proof the product holds today",
+                  "budget": {
+                    "maxScreens": 1.2,
+                    "items": {
+                      "max": 4
+                    },
+                    "slots": [
+                      "sectionTitle",
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "part": "doors",
+                  "kind": "EXPLAIN_DOORS.NEXT_TOPIC",
+                  "job": "where to read next",
+                  "budget": {
+                    "maxScreens": 1,
+                    "items": {
+                      "max": 3
+                    },
+                    "slots": [
+                      "sectionTitle",
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "closing",
+                  "kind": "ACTION_CLOSING",
+                  "job": "the main action again",
+                  "budget": {
+                    "maxScreens": 0.6,
+                    "slots": [
+                      "sectionTitle",
+                      "buttonLabel"
+                    ]
+                  }
+                },
+                {
+                  "part": "footer",
+                  "kind": "COMMON_FOOTER",
+                  "job": "where everything else is, and who is behind the site",
+                  "budget": {}
+                }
+              ],
+              "why": "An inner page answers one part's questions in the reader's order and hands on to the next part, so it never repeats the home."
+            },
+            "APP_HOME": {
+              "pageKind": "MAIN_HOME",
+              "reader": "VISITOR",
+              "head": "FULL",
+              "oneMessage": "what the app does for the reader, and the door that fits them",
+              "mainAction": "sign up, or sign in for a returning reader",
+              "sections": [
+                {
+                  "part": "hero",
+                  "kind": "INTRO_HERO",
+                  "job": "what the app is and who it is for, with the door that fits the reader",
+                  "budget": {
+                    "maxScreens": 1,
+                    "slots": [
+                      "heroTitle",
+                      "heroLine",
+                      "buttonLabel"
+                    ]
+                  }
+                },
+                {
+                  "part": "features",
+                  "kind": "EXPLAIN_FEATURES",
+                  "job": "what the reader can do in it",
+                  "budget": {
+                    "maxScreens": 1.2,
+                    "items": {
+                      "max": 6
+                    },
+                    "slots": [
+                      "sectionTitle",
+                      "featureTitle",
+                      "featureLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "steps",
+                  "kind": "EXPLAIN_STEPS",
+                  "job": "how a reader starts",
+                  "budget": {
+                    "maxScreens": 1,
+                    "items": {
+                      "max": 4
+                    },
+                    "slots": [
+                      "sectionTitle",
+                      "featureTitle",
+                      "featureLine"
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "part": "closing",
+                  "kind": "ACTION_CLOSING",
+                  "job": "the door again",
+                  "budget": {
+                    "maxScreens": 0.6,
+                    "slots": [
+                      "sectionTitle",
+                      "buttonLabel"
+                    ]
+                  }
+                },
+                {
+                  "part": "footer",
+                  "kind": "COMMON_FOOTER.SHORT",
+                  "job": "the way back and the policies, nothing more",
+                  "budget": {}
+                }
+              ],
+              "why": "An app's public home is a door: it says what the app does and sends each reader in, so it holds no pricing or story of its own."
+            },
+            "APP_ABOUT": {
+              "pageKind": "COMPANY_ABOUT",
+              "reader": "VISITOR",
+              "head": "MEDIUM",
+              "oneMessage": "who is behind the product and why it exists",
+              "mainAction": "reach the company, or read the product",
+              "sections": [
+                {
+                  "part": "hero",
+                  "kind": "INTRO_HERO.WORDS_ALONE",
+                  "job": "who we are, in one line",
+                  "budget": {
+                    "maxScreens": 0.6,
+                    "slots": [
+                      "heroTitle",
+                      "heroLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "statement",
+                  "kind": "INTRO_STATEMENT",
+                  "job": "why the company exists, read whole",
+                  "budget": {
+                    "maxScreens": 1,
+                    "slots": [
+                      "sectionTitle",
+                      "sectionLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "claim",
+                  "kind": "PROOF_CLAIM",
+                  "job": "facts about the company that are true today",
+                  "budget": {
+                    "maxScreens": 1,
+                    "items": {
+                      "max": 4
+                    },
+                    "slots": [
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "part": "team",
+                  "kind": "ABOUT_TEAM",
+                  "job": "the people",
+                  "budget": {
+                    "maxScreens": 1.2,
+                    "items": {
+                      "max": 8
+                    },
+                    "slots": [
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "part": "closing",
+                  "kind": "ACTION_CLOSING",
+                  "job": "where to reach us",
+                  "budget": {
+                    "maxScreens": 0.6,
+                    "slots": [
+                      "sectionTitle",
+                      "buttonLabel"
+                    ]
+                  }
+                },
+                {
+                  "part": "footer",
+                  "kind": "COMMON_FOOTER",
+                  "job": "where everything else is, and who is behind the site",
+                  "budget": {}
+                }
+              ],
+              "why": "A reader opens an about page to judge who they would deal with, so it gives the why and the facts and ends on how to reach the company."
+            },
+            "APP_CONTACT": {
+              "pageKind": "COMPANY_CONTACT",
+              "reader": "VISITOR",
+              "head": "MEDIUM",
+              "oneMessage": "who to reach, and how",
+              "mainAction": "send the message",
+              "sections": [
+                {
+                  "part": "hero",
+                  "kind": "INTRO_HERO.WORDS_ALONE",
+                  "job": "who answers, and how soon",
+                  "budget": {
+                    "maxScreens": 0.6,
+                    "slots": [
+                      "heroTitle",
+                      "heroLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "contact",
+                  "kind": "ACTION_CONTACT.CONTACT",
+                  "job": "the form, or the right address for each kind of question",
+                  "budget": {
+                    "maxScreens": 1.2,
+                    "items": {
+                      "max": 3
+                    },
+                    "slots": [
+                      "sectionTitle",
+                      "itemTitle",
+                      "itemLine",
+                      "buttonLabel"
+                    ]
+                  }
+                },
+                {
+                  "part": "faq",
+                  "kind": "COMMON_FAQ",
+                  "job": "what people ask before they write",
+                  "budget": {
+                    "maxScreens": 1.2,
+                    "items": {
+                      "max": 6
+                    },
+                    "slots": [
+                      "faqQuestion",
+                      "faqAnswer"
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "part": "footer",
+                  "kind": "COMMON_FOOTER",
+                  "job": "where everything else is, and who is behind the site",
+                  "budget": {}
+                }
+              ],
+              "why": "A reader on a contact page has already decided to write, so the form comes first and nothing stands before it."
+            },
+            "APP_LEGAL": {
+              "pageKind": "COMMON_POLICY",
+              "reader": "VISITOR",
+              "head": "COMPACT",
+              "oneMessage": "what the policy says, and when it changed",
+              "mainAction": "none: the page is read",
+              "sections": [
+                {
+                  "part": "hero",
+                  "kind": "INTRO_HERO.WORDS_ALONE",
+                  "job": "the policy's name and the date it took effect",
+                  "budget": {
+                    "maxScreens": 0.4,
+                    "slots": [
+                      "pageTitle",
+                      "pageLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "article",
+                  "kind": "READ_ARTICLE",
+                  "job": "the policy, under its headings",
+                  "budget": {
+                    "slots": [
+                      "paragraph"
+                    ]
+                  }
+                },
+                {
+                  "part": "footer",
+                  "kind": "COMMON_FOOTER.SHORT",
+                  "job": "the way back and the policies, nothing more",
+                  "budget": {}
+                }
+              ],
+              "why": "A policy is read to check one point, so its head is compact and the text starts in the first screen."
+            },
+            "APP_CAREERS": {
+              "pageKind": "CAREER_JOBS",
+              "reader": "VISITOR",
+              "head": "MEDIUM",
+              "oneMessage": "the open roles, and that the reader can find theirs",
+              "mainAction": "open a role",
+              "sections": [
+                {
+                  "part": "hero",
+                  "kind": "INTRO_HERO.WORDS_ALONE",
+                  "job": "the company's name and one line on working there",
+                  "budget": {
+                    "maxScreens": 0.6,
+                    "slots": [
+                      "heroTitle",
+                      "heroLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "results",
+                  "kind": "BROWSE_RESULTS",
+                  "job": "every open role, grouped and narrowed",
+                  "budget": {
+                    "items": {
+                      "max": 50,
+                      "pagedAt": 50
+                    },
+                    "slots": [
+                      "sectionTitle",
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "footer",
+                  "kind": "COMMON_FOOTER",
+                  "job": "where everything else is, and who is behind the site",
+                  "budget": {}
+                }
+              ],
+              "why": "A person on a careers page came for the list, so the head is short and the roles start in the first screen."
+            },
+            "APP_JOB": {
+              "pageKind": "CAREER_JOB",
+              "reader": "VISITOR",
+              "head": "COMPACT",
+              "oneMessage": "what the role is and what it asks",
+              "mainAction": "apply",
+              "sections": [
+                {
+                  "part": "hero",
+                  "kind": "INTRO_HERO.ARTICLE_HEAD",
+                  "job": "the role's title, its facts line and the apply button",
+                  "budget": {
+                    "maxScreens": 0.5,
+                    "slots": [
+                      "pageTitle",
+                      "itemLine",
+                      "buttonLabel"
+                    ]
+                  }
+                },
+                {
+                  "part": "article",
+                  "kind": "READ_ARTICLE",
+                  "job": "the role in the company's words, under headings",
+                  "budget": {
+                    "slots": [
+                      "sectionTitle",
+                      "paragraph"
+                    ]
+                  }
+                },
+                {
+                  "part": "closing",
+                  "kind": "ACTION_CLOSING",
+                  "job": "apply, again",
+                  "budget": {
+                    "maxScreens": 0.4,
+                    "slots": [
+                      "buttonLabel"
+                    ]
+                  }
+                },
+                {
+                  "part": "footer",
+                  "kind": "COMMON_FOOTER.SHORT",
+                  "job": "the way back and the policies, nothing more",
+                  "budget": {}
+                }
+              ],
+              "why": "A person reading a role decides on its facts, so the facts and the action come first and the action comes again at the end."
+            }
           }
         },
         "kinds": {
@@ -565,6 +1238,334 @@
               "errorMessage"
             ],
             "because": "THE_BOOK_SAYS_WHAT_AN_ERROR_HOLDS_NOT_HOW_LONG_IT_RUNS"
+          },
+          "slots": {
+            "measuredAt": 1440,
+            "eyebrow": {
+              "role": "EYEBROW",
+              "units": [
+                "DSFeature"
+              ],
+              "read": {
+                "kinds": [
+                  "section",
+                  "feature"
+                ],
+                "element": "EYEBROW"
+              },
+              "words": {
+                "max": 3
+              },
+              "chars": {
+                "max": 24
+              },
+              "clip": "NEVER"
+            },
+            "heroTitle": {
+              "role": "DISPLAY_HEADING",
+              "units": [
+                "DSSectionContainer",
+                "DSFeature"
+              ],
+              "read": {
+                "parts": [
+                  "hero"
+                ],
+                "kinds": [
+                  "section",
+                  "head",
+                  "hero"
+                ],
+                "element": "HEADING"
+              },
+              "words": {
+                "max": 8
+              },
+              "chars": {
+                "max": 60
+              },
+              "lines": {
+                "max": 2
+              },
+              "clip": "NEVER"
+            },
+            "heroLine": {
+              "role": "DESCRIPTION",
+              "units": [
+                "DSSectionContainer",
+                "DSFeature"
+              ],
+              "read": {
+                "parts": [
+                  "hero"
+                ],
+                "kinds": [
+                  "section",
+                  "head",
+                  "hero"
+                ],
+                "element": "FIRST_PARAGRAPH"
+              },
+              "words": {
+                "max": 30
+              },
+              "chars": {
+                "max": 180
+              },
+              "lines": {
+                "max": 2
+              },
+              "sentences": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "sectionTitle": {
+              "role": "TITLE",
+              "units": [
+                "DSSectionContainer",
+                "DSFeature"
+              ],
+              "read": {
+                "kinds": [
+                  "section"
+                ],
+                "notParts": [
+                  "hero",
+                  "footer"
+                ],
+                "element": "HEADING"
+              },
+              "words": {
+                "max": 8
+              },
+              "chars": {
+                "max": 60
+              },
+              "lines": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "sectionLine": {
+              "role": "DESCRIPTION",
+              "units": [
+                "DSSectionContainer",
+                "DSFeature"
+              ],
+              "read": {
+                "kinds": [
+                  "section"
+                ],
+                "notParts": [
+                  "hero",
+                  "footer"
+                ],
+                "element": "FIRST_PARAGRAPH"
+              },
+              "words": {
+                "max": 30
+              },
+              "chars": {
+                "max": 200
+              },
+              "lines": {
+                "max": 2
+              },
+              "sentences": {
+                "max": 2
+              },
+              "clip": "NEVER"
+            },
+            "featureTitle": {
+              "role": "TITLE",
+              "units": [
+                "DSFeature",
+                "DSFeatureCard"
+              ],
+              "read": {
+                "kinds": [
+                  "feature"
+                ],
+                "element": "HEADING"
+              },
+              "words": {
+                "max": 5
+              },
+              "chars": {
+                "max": 40
+              },
+              "lines": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "featureLine": {
+              "role": "DESCRIPTION",
+              "units": [
+                "DSFeature",
+                "DSFeatureCard"
+              ],
+              "read": {
+                "kinds": [
+                  "feature"
+                ],
+                "element": "FIRST_PARAGRAPH"
+              },
+              "words": {
+                "max": 16
+              },
+              "chars": {
+                "max": 120
+              },
+              "lines": {
+                "max": 2
+              },
+              "sentences": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "itemTitle": {
+              "role": "TITLE",
+              "units": [
+                "DSItemCard",
+                "DSItem",
+                "DSCard"
+              ],
+              "read": {
+                "kinds": [
+                  "card",
+                  "item",
+                  "door"
+                ],
+                "element": "HEADING"
+              },
+              "words": {
+                "max": 4
+              },
+              "chars": {
+                "max": 40
+              },
+              "lines": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "itemLine": {
+              "role": "DESCRIPTION",
+              "units": [
+                "DSItemCard",
+                "DSItem",
+                "DSCard"
+              ],
+              "read": {
+                "kinds": [
+                  "card",
+                  "item",
+                  "door"
+                ],
+                "element": "FIRST_PARAGRAPH"
+              },
+              "words": {
+                "max": 25
+              },
+              "chars": {
+                "max": 160
+              },
+              "lines": {
+                "max": 3
+              },
+              "sentences": {
+                "max": 2
+              },
+              "clip": "NEVER"
+            },
+            "buttonLabel": {
+              "role": "LABEL",
+              "units": [
+                "DSButton",
+                "DSLink"
+              ],
+              "read": {
+                "element": "BUTTON"
+              },
+              "words": {
+                "max": 3
+              },
+              "chars": {
+                "max": 24
+              },
+              "lines": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "paragraph": {
+              "role": "PARAGRAPH",
+              "units": [
+                "DSText",
+                "DSMarkdownView"
+              ],
+              "read": {
+                "parts": [
+                  "article",
+                  "description",
+                  "about",
+                  "notes",
+                  "statement"
+                ],
+                "element": "PARAGRAPH"
+              },
+              "words": {
+                "max": 60
+              },
+              "clip": "NEVER"
+            },
+            "faqQuestion": {
+              "role": "TITLE",
+              "units": [
+                "DSAccordion"
+              ],
+              "read": {
+                "parts": [
+                  "faq"
+                ],
+                "element": "SUMMARY"
+              },
+              "words": {
+                "max": 14
+              },
+              "chars": {
+                "max": 90
+              },
+              "lines": {
+                "max": 2
+              },
+              "sentences": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "faqAnswer": {
+              "role": "PARAGRAPH",
+              "units": [
+                "DSAccordion"
+              ],
+              "read": {
+                "parts": [
+                  "faq"
+                ],
+                "element": "DETAILS"
+              },
+              "words": {
+                "max": 60
+              },
+              "sentences": {
+                "max": 3
+              },
+              "clip": "NEVER"
+            }
           }
         },
         "kinds": {
@@ -1020,6 +2021,231 @@
               "errorMessage"
             ],
             "because": "THE_BOOK_SAYS_WHAT_AN_ERROR_HOLDS_NOT_HOW_LONG_IT_RUNS"
+          },
+          "slots": {
+            "measuredAt": 1440,
+            "heroTitle": {
+              "role": "DISPLAY_HEADING",
+              "units": [
+                "DSSectionContainer"
+              ],
+              "read": {
+                "parts": [
+                  "hero"
+                ],
+                "kinds": [
+                  "section",
+                  "head",
+                  "hero"
+                ],
+                "element": "HEADING"
+              },
+              "words": {
+                "max": 8
+              },
+              "chars": {
+                "max": 60
+              },
+              "lines": {
+                "max": 2
+              },
+              "clip": "NEVER"
+            },
+            "heroLine": {
+              "role": "DESCRIPTION",
+              "units": [
+                "DSSectionContainer"
+              ],
+              "read": {
+                "parts": [
+                  "hero"
+                ],
+                "kinds": [
+                  "section",
+                  "head",
+                  "hero"
+                ],
+                "element": "FIRST_PARAGRAPH"
+              },
+              "words": {
+                "max": 30
+              },
+              "chars": {
+                "max": 180
+              },
+              "lines": {
+                "max": 2
+              },
+              "sentences": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "sectionTitle": {
+              "role": "TITLE",
+              "units": [
+                "DSSectionContainer"
+              ],
+              "read": {
+                "kinds": [
+                  "section"
+                ],
+                "notParts": [
+                  "hero",
+                  "footer"
+                ],
+                "element": "HEADING"
+              },
+              "words": {
+                "max": 6
+              },
+              "chars": {
+                "max": 48
+              },
+              "lines": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "itemTitle": {
+              "role": "TITLE",
+              "units": [
+                "DSItemCard",
+                "DSItem"
+              ],
+              "read": {
+                "kinds": [
+                  "card",
+                  "item",
+                  "door"
+                ],
+                "element": "HEADING"
+              },
+              "words": {
+                "max": 8
+              },
+              "chars": {
+                "max": 64
+              },
+              "lines": {
+                "max": 2
+              },
+              "clip": "NEVER"
+            },
+            "itemLine": {
+              "role": "DESCRIPTION",
+              "units": [
+                "DSItemCard",
+                "DSItem",
+                "DSItemFacts"
+              ],
+              "read": {
+                "kinds": [
+                  "card",
+                  "item",
+                  "door"
+                ],
+                "element": "FIRST_PARAGRAPH"
+              },
+              "words": {
+                "max": 12
+              },
+              "chars": {
+                "max": 80
+              },
+              "lines": {
+                "max": 1
+              },
+              "sentences": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "buttonLabel": {
+              "role": "LABEL",
+              "units": [
+                "DSButton",
+                "DSLink"
+              ],
+              "read": {
+                "element": "BUTTON"
+              },
+              "words": {
+                "max": 4
+              },
+              "chars": {
+                "max": 28
+              },
+              "lines": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "paragraph": {
+              "role": "PARAGRAPH",
+              "units": [
+                "DSText",
+                "DSMarkdownView"
+              ],
+              "read": {
+                "parts": [
+                  "article",
+                  "description",
+                  "about",
+                  "notes",
+                  "statement"
+                ],
+                "element": "PARAGRAPH"
+              },
+              "words": {
+                "max": 60
+              },
+              "clip": "NEVER"
+            },
+            "faqQuestion": {
+              "role": "TITLE",
+              "units": [
+                "DSAccordion"
+              ],
+              "read": {
+                "parts": [
+                  "faq"
+                ],
+                "element": "SUMMARY"
+              },
+              "words": {
+                "max": 14
+              },
+              "chars": {
+                "max": 90
+              },
+              "lines": {
+                "max": 2
+              },
+              "sentences": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "faqAnswer": {
+              "role": "PARAGRAPH",
+              "units": [
+                "DSAccordion"
+              ],
+              "read": {
+                "parts": [
+                  "faq"
+                ],
+                "element": "DETAILS"
+              },
+              "words": {
+                "max": 60
+              },
+              "sentences": {
+                "max": 3
+              },
+              "clip": "NEVER"
+            }
           }
         },
         "kinds": {
@@ -1080,6 +2306,336 @@
             "sizeStrongest": "LG",
             "onward": "THE_GROUPS_OWN_LINK_FIRST",
             "emphasisPerSection": "ONE"
+          },
+          "recipes": {
+            "DOCS_HOME": {
+              "pageKind": "DOCS_HOME",
+              "reader": "LEARNER",
+              "head": "FULL",
+              "oneMessage": "what this place is, for whom, and where each answer lives",
+              "mainAction": "open a category",
+              "sections": [
+                {
+                  "part": "hero",
+                  "kind": "INTRO_HERO",
+                  "job": "the site's name and one line on what it holds and for whom",
+                  "budget": {
+                    "maxScreens": 1,
+                    "slots": [
+                      "heroTitle",
+                      "heroLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "featured",
+                  "kind": "BROWSE_FEATURED",
+                  "job": "the one idea a reader needs before choosing a category",
+                  "budget": {
+                    "maxScreens": 1,
+                    "items": {
+                      "max": 1
+                    },
+                    "slots": [
+                      "sectionTitle",
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  },
+                  "optional": true,
+                  "note": "only where the site has a concept to read first"
+                },
+                {
+                  "part": "doors",
+                  "kind": "EXPLAIN_DOORS.DOOR_CARDS",
+                  "job": "every category as a door, its mark, its title and a whole one-line summary",
+                  "budget": {
+                    "maxScreens": 1.2,
+                    "items": {
+                      "max": 12
+                    },
+                    "slots": [
+                      "sectionTitle",
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "shelf",
+                  "kind": "BROWSE_SHELF.BY_SHELF",
+                  "job": "what changed lately, newest first",
+                  "budget": {
+                    "maxScreens": 1,
+                    "items": {
+                      "max": 6
+                    },
+                    "slots": [
+                      "sectionTitle",
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "footer",
+                  "kind": "COMMON_FOOTER",
+                  "job": "where everything else is, and who is behind the site",
+                  "budget": {}
+                }
+              ],
+              "why": "A learner opens a docs home to find where an answer lives, so it says what the place is, shows each category whole, and keeps the catalogue's popular shelf out until the site counts reads."
+            },
+            "DOCS_CATEGORY": {
+              "pageKind": "DOCS_CATEGORY_INDEX",
+              "reader": "LEARNER",
+              "head": "MEDIUM",
+              "oneMessage": "what this category holds",
+              "mainAction": "open a page",
+              "sections": [
+                {
+                  "part": "hero",
+                  "kind": "INTRO_HERO.WORDS_ALONE",
+                  "job": "the category's name and its line",
+                  "budget": {
+                    "maxScreens": 0.5,
+                    "slots": [
+                      "pageTitle",
+                      "pageLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "doors",
+                  "kind": "EXPLAIN_DOORS.DOOR_CARDS",
+                  "job": "each page of the category, its title and a whole summary",
+                  "budget": {
+                    "items": {
+                      "max": 24,
+                      "pagedAt": 24
+                    },
+                    "slots": [
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "footer",
+                  "kind": "COMMON_FOOTER",
+                  "job": "where everything else is, and who is behind the site",
+                  "budget": {}
+                }
+              ],
+              "why": "A category is a list to choose from, so its head is medium and its pages start in the first screen."
+            },
+            "DOCS_ARTICLE": {
+              "pageKind": "DOCS_TOPIC",
+              "reader": "LEARNER",
+              "head": "COMPACT",
+              "oneMessage": "the answer this page gives",
+              "mainAction": "read on to the next page",
+              "sections": [
+                {
+                  "part": "hero",
+                  "kind": "DOC_HERO",
+                  "job": "the title, the summary and when it was updated",
+                  "budget": {
+                    "maxScreens": 0.4,
+                    "slots": [
+                      "pageTitle",
+                      "pageLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "article",
+                  "kind": "READ_ARTICLE",
+                  "job": "the reading",
+                  "budget": {
+                    "slots": [
+                      "sectionTitle",
+                      "paragraph"
+                    ]
+                  }
+                },
+                {
+                  "part": "doors",
+                  "kind": "EXPLAIN_DOORS",
+                  "job": "related pages",
+                  "budget": {
+                    "items": {
+                      "max": 3
+                    },
+                    "slots": [
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "part": "doors",
+                  "kind": "EXPLAIN_DOORS.PREVIOUS_AND_NEXT",
+                  "job": "the page before and after",
+                  "budget": {
+                    "items": {
+                      "max": 2
+                    },
+                    "slots": [
+                      "itemTitle"
+                    ]
+                  }
+                },
+                {
+                  "part": "footer",
+                  "kind": "COMMON_FOOTER",
+                  "job": "where everything else is, and who is behind the site",
+                  "budget": {}
+                }
+              ],
+              "why": "A learner came for the reading, so the head is compact and the text starts in the first screen; comments come only where the site takes them."
+            },
+            "SHOWCASE_HOME": {
+              "pageKind": "RESOURCES_HOME",
+              "reader": "LEARNER",
+              "head": "MEDIUM",
+              "oneMessage": "what the package holds and for whom",
+              "mainAction": "open a group of units",
+              "sections": [
+                {
+                  "part": "hero",
+                  "kind": "INTRO_HERO.WORDS_ALONE",
+                  "job": "the package's name and one line on what it holds",
+                  "budget": {
+                    "maxScreens": 0.6,
+                    "slots": [
+                      "heroTitle",
+                      "heroLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "doors",
+                  "kind": "EXPLAIN_DOORS.DOOR_CARDS",
+                  "job": "each group of units as a door, with a preview, a title and a whole line",
+                  "budget": {
+                    "maxScreens": 1.2,
+                    "items": {
+                      "max": 12
+                    },
+                    "slots": [
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "footer",
+                  "kind": "COMMON_FOOTER.SHORT",
+                  "job": "the way back and the policies, nothing more",
+                  "budget": {}
+                }
+              ],
+              "why": "A builder opens a package's home to find a unit, so the groups start in the first screen and the Playground is never first."
+            },
+            "SHOWCASE_OVERVIEW": {
+              "pageKind": "DOCS_CATEGORY_INDEX",
+              "reader": "LEARNER",
+              "head": "MEDIUM",
+              "oneMessage": "what this group of units is for",
+              "mainAction": "open a unit",
+              "sections": [
+                {
+                  "part": "hero",
+                  "kind": "INTRO_HERO.WORDS_ALONE",
+                  "job": "the group's name and its line",
+                  "budget": {
+                    "maxScreens": 0.5,
+                    "slots": [
+                      "pageTitle",
+                      "pageLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "doors",
+                  "kind": "EXPLAIN_DOORS.DOOR_CARDS",
+                  "job": "each unit with its preview, its name and a whole line",
+                  "budget": {
+                    "items": {
+                      "max": 36
+                    },
+                    "slots": [
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "footer",
+                  "kind": "COMMON_FOOTER.SHORT",
+                  "job": "the way back and the policies, nothing more",
+                  "budget": {}
+                }
+              ],
+              "why": "An overview is a list of units to choose from, each shown as it draws."
+            },
+            "SHOWCASE_UNIT": {
+              "pageKind": "DOCS_TOPIC",
+              "reader": "LEARNER",
+              "head": "COMPACT",
+              "oneMessage": "what the unit is for, shown as it draws",
+              "mainAction": "copy the usage",
+              "sections": [
+                {
+                  "part": "hero",
+                  "kind": "DOC_HERO",
+                  "job": "the unit's name and one line on when to use it",
+                  "budget": {
+                    "maxScreens": 0.4,
+                    "slots": [
+                      "pageTitle",
+                      "pageLine"
+                    ]
+                  }
+                },
+                {
+                  "part": "article",
+                  "kind": "READ_ARTICLE",
+                  "job": "the previews first, then the cases by prop category, then the usage",
+                  "budget": {
+                    "slots": [
+                      "sectionTitle",
+                      "sectionLine"
+                    ]
+                  },
+                  "note": "a page opens on its previews; the Playground is never first"
+                },
+                {
+                  "part": "doors",
+                  "kind": "EXPLAIN_DOORS",
+                  "job": "the units used with it",
+                  "budget": {
+                    "items": {
+                      "max": 4
+                    },
+                    "slots": [
+                      "itemTitle",
+                      "itemLine"
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "part": "footer",
+                  "kind": "COMMON_FOOTER.SHORT",
+                  "job": "the way back and the policies, nothing more",
+                  "budget": {}
+                }
+              ],
+              "why": "A builder judges a unit by how it draws, so the previews come before any words about it."
+            }
           }
         },
         "kinds": {
@@ -1418,6 +2974,344 @@
               "CODE"
             ],
             "width": "READING_WIDTH"
+          },
+          "slots": {
+            "measuredAt": 1440,
+            "eyebrow": {
+              "role": "EYEBROW",
+              "units": [
+                "DSFeature"
+              ],
+              "read": {
+                "kinds": [
+                  "section",
+                  "feature"
+                ],
+                "element": "EYEBROW"
+              },
+              "words": {
+                "max": 3
+              },
+              "chars": {
+                "max": 24
+              },
+              "clip": "NEVER"
+            },
+            "heroTitle": {
+              "role": "DISPLAY_HEADING",
+              "units": [
+                "DSSectionContainer",
+                "DSArtifactSitePage"
+              ],
+              "read": {
+                "parts": [
+                  "hero"
+                ],
+                "kinds": [
+                  "section",
+                  "head",
+                  "hero"
+                ],
+                "element": "HEADING"
+              },
+              "words": {
+                "max": 8
+              },
+              "chars": {
+                "max": 60
+              },
+              "lines": {
+                "max": 2
+              },
+              "clip": "NEVER"
+            },
+            "heroLine": {
+              "role": "DESCRIPTION",
+              "units": [
+                "DSSectionContainer",
+                "DSArtifactSitePage"
+              ],
+              "read": {
+                "parts": [
+                  "hero"
+                ],
+                "kinds": [
+                  "section",
+                  "head",
+                  "hero"
+                ],
+                "element": "FIRST_PARAGRAPH"
+              },
+              "words": {
+                "max": 30
+              },
+              "chars": {
+                "max": 180
+              },
+              "lines": {
+                "max": 2
+              },
+              "sentences": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "pageTitle": {
+              "role": "TITLE",
+              "units": [
+                "DSArtifactSitePage"
+              ],
+              "read": {
+                "parts": [
+                  "hero",
+                  "head"
+                ],
+                "kinds": [
+                  "head",
+                  "section"
+                ],
+                "element": "HEADING"
+              },
+              "words": {
+                "max": 8
+              },
+              "chars": {
+                "max": 60
+              },
+              "lines": {
+                "max": 2
+              },
+              "clip": "NEVER"
+            },
+            "pageLine": {
+              "role": "DESCRIPTION",
+              "units": [
+                "DSArtifactSitePage"
+              ],
+              "read": {
+                "parts": [
+                  "hero",
+                  "head"
+                ],
+                "kinds": [
+                  "head",
+                  "section"
+                ],
+                "element": "FIRST_PARAGRAPH"
+              },
+              "words": {
+                "max": 50
+              },
+              "chars": {
+                "max": 240
+              },
+              "lines": {
+                "max": 3
+              },
+              "sentences": {
+                "max": 2
+              },
+              "clip": "NEVER"
+            },
+            "sectionTitle": {
+              "role": "TITLE",
+              "units": [
+                "DSArtifactSection",
+                "DSSectionContainer"
+              ],
+              "read": {
+                "kinds": [
+                  "section"
+                ],
+                "notParts": [
+                  "hero",
+                  "footer"
+                ],
+                "element": "HEADING"
+              },
+              "words": {
+                "max": 5
+              },
+              "chars": {
+                "max": 48
+              },
+              "lines": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "sectionLine": {
+              "role": "DESCRIPTION",
+              "units": [
+                "DSArtifactSection",
+                "DSSectionContainer"
+              ],
+              "read": {
+                "kinds": [
+                  "section"
+                ],
+                "notParts": [
+                  "hero",
+                  "footer"
+                ],
+                "element": "FIRST_PARAGRAPH"
+              },
+              "words": {
+                "max": 25
+              },
+              "chars": {
+                "max": 160
+              },
+              "lines": {
+                "max": 2
+              },
+              "sentences": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "itemTitle": {
+              "role": "TITLE",
+              "units": [
+                "DSArtifactDoorsContainer",
+                "DSItemCard",
+                "DSItem",
+                "DSFeatureCard"
+              ],
+              "read": {
+                "kinds": [
+                  "card",
+                  "item",
+                  "door"
+                ],
+                "element": "HEADING"
+              },
+              "words": {
+                "max": 5
+              },
+              "chars": {
+                "max": 48
+              },
+              "lines": {
+                "max": 2
+              },
+              "clip": "NEVER"
+            },
+            "itemLine": {
+              "role": "DESCRIPTION",
+              "units": [
+                "DSArtifactDoorsContainer",
+                "DSItemCard",
+                "DSItem",
+                "DSFeatureCard"
+              ],
+              "read": {
+                "kinds": [
+                  "card",
+                  "item",
+                  "door"
+                ],
+                "element": "FIRST_PARAGRAPH"
+              },
+              "words": {
+                "max": 25
+              },
+              "chars": {
+                "max": 160
+              },
+              "lines": {
+                "max": 3
+              },
+              "sentences": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "buttonLabel": {
+              "role": "LABEL",
+              "units": [
+                "DSButton",
+                "DSLink"
+              ],
+              "read": {
+                "element": "BUTTON"
+              },
+              "words": {
+                "max": 3
+              },
+              "chars": {
+                "max": 24
+              },
+              "lines": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "paragraph": {
+              "role": "PARAGRAPH",
+              "units": [
+                "DSText",
+                "DSMarkdownView"
+              ],
+              "read": {
+                "parts": [
+                  "article",
+                  "description",
+                  "about",
+                  "notes",
+                  "statement"
+                ],
+                "element": "PARAGRAPH"
+              },
+              "words": {
+                "max": 60
+              },
+              "clip": "NEVER"
+            },
+            "faqQuestion": {
+              "role": "TITLE",
+              "units": [
+                "DSAccordion"
+              ],
+              "read": {
+                "parts": [
+                  "faq"
+                ],
+                "element": "SUMMARY"
+              },
+              "words": {
+                "max": 14
+              },
+              "chars": {
+                "max": 90
+              },
+              "lines": {
+                "max": 2
+              },
+              "sentences": {
+                "max": 1
+              },
+              "clip": "NEVER"
+            },
+            "faqAnswer": {
+              "role": "PARAGRAPH",
+              "units": [
+                "DSAccordion"
+              ],
+              "read": {
+                "parts": [
+                  "faq"
+                ],
+                "element": "DETAILS"
+              },
+              "words": {
+                "max": 60
+              },
+              "sentences": {
+                "max": 3
+              },
+              "clip": "NEVER"
+            }
           }
         },
         "kinds": {
