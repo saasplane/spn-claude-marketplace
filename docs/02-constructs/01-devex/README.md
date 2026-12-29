@@ -44,7 +44,7 @@ have to guess which plugin answers it. That risk does not arise here. A general 
 domain plugin; it is in the one every repository loads — for the hook, in
 [`spn-devex`'s hooks construct](02-hooks.md).
 
-### Instrument kinds are a shape
+### Instrument kinds — a shape, not a seat
 **Plugin · hook · skill · ref · agent are what an instrument can be**, and every one of them is
 defined once, in `spn-devex`. They are a vocabulary the four domains are written in rather than a
 division of the tree — which is why you will find *the hook set* as a chapter under `spn-devex` and
