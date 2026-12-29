@@ -6,7 +6,7 @@
   "stage": "deliver",
   "owner": "spn-apps",
   "version": 11,
-  "changedIn": "0.188.0",
+  "changedIn": "0.187.0-local.4",
   "triggers": [
     "the developer gives the go for a release",
     "a candidate is due before a release"
@@ -137,7 +137,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/candidate-and-release.md",
         "section": null,
-        "seen": "671e1088"
+        "seen": "8567e084"
       }
     ]
   }
