@@ -5,19 +5,19 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/01-library/",
-        "seen": "022f299b"
+        "seen": "c204fb86"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/05-names/",
-        "seen": "a9b13072"
+        "seen": "9a089536"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/04-containers/",
-        "seen": "45b00353"
+        "seen": "53c15af8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/05-layouts/",
-        "seen": "a96876fb"
+        "seen": "706b682c"
       }
     ]
   }

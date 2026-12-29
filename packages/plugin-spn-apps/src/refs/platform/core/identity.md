@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/02-identity/",
-        "seen": "4e23ea26"
+        "seen": "2402a53d"
       }
     ]
   }

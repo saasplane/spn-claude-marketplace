@@ -7,7 +7,8 @@ import { cli } from "../../../../helpers/workstream-fixture.mjs";
 import { idOfFolder } from "../../../../../src/scripts/lib/workstream-migrate.ts";
 
 let failed = 0;
-const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
+let total = 0;
+const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 const json = (value) => JSON.stringify(value);
 const lines = (rows) => `${rows.map(json).join("\n")}\n`;
 
@@ -73,4 +74,5 @@ console.log("\n=== --plan prints every move and writes nothing; the run writes t
   ok("[MKT.SCRIPTS.784] red: a name that is neither a folder nor a record is refused", ana("099-none").code !== 0);
 }
 
+console.log(failed ? `\n${failed} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

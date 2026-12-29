@@ -5,7 +5,8 @@ import { workspace } from "../../../../helpers/fixture.mjs";
 import { cli } from "../../../../helpers/workstream-fixture.mjs";
 
 let failed = 0;
-const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
+let total = 0;
+const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
 const root = workspace("records-lifecycle", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) });
 const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
@@ -59,5 +60,5 @@ r = run("handover", WS, "--continue", "finish the review", "--do-not-touch", "no
 ok("[MKT.SCRIPTS.773] the block names the running order, its runner and step, and the two lines", r.code === 0 && /O2 RUNNING by ana at step 2 of 2 \(REVIEW\)/.test(r.out) && /continue: finish the review/.test(r.out) && /do not touch: nothing/.test(r.out), r.out);
 ok("[MKT.SCRIPTS.773] and it is logged on the record", /"what":"handover"/.test(readFileSync(join(records, "workstreams-workstream", WS, "events.jsonl"), "utf8")));
 
-console.log(failed ? `\n${failed} failed` : "\nall passed");
+console.log(failed ? `\n${failed} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

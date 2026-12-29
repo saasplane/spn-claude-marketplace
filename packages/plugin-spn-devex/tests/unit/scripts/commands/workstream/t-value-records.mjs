@@ -5,7 +5,8 @@ import { workspace } from "../../../../helpers/fixture.mjs";
 import { cli, writeCatalogue } from "../../../../helpers/workstream-fixture.mjs";
 
 let failed = 0;
-const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
+let total = 0;
+const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
 const root = workspace("value-records", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) });
 writeCatalogue(root, [{ code: "PLT.MODULES" }, { code: "PLT.APPS" }]);
@@ -33,5 +34,5 @@ ok("[MKT.SCRIPTS.767] green: a dropped KPI stays inactive and a new one takes th
 r = as("ana", "--no-kpi", "an internal tool", "--why", "none moves");
 ok("[MKT.SCRIPTS.767] green: no KPI says why", r.code === 0 && read(join(records, "workstreams-value", "51-x.json")).noKpi === "an internal tool" && read(kpi("02")).isActive === false, r.out);
 
-console.log(failed ? `\n${failed} failed` : "\nall passed");
+console.log(failed ? `\n${failed} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

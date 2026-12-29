@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "9b6d234d"
+    "commit": "b5f84306"
   },
   "rules": [
     {
@@ -5431,6 +5431,11 @@
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/goals.md",
+          "heading": "Goals by shipped form"
         }
       ]
     },
@@ -5491,6 +5496,11 @@
         },
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/infra.md",
+          "heading": "Produces to"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "refs/devex/function/deliver.md",
           "heading": "Local releases, and the switch-back before anything leaves the machine"
         },
@@ -5503,6 +5513,11 @@
           "plugin": "spn-devex",
           "path": "skills/execute/SKILL.md",
           "heading": ""
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/release/SKILL.md",
+          "heading": "3 · Publish — the target is chosen, never derived"
         }
       ]
     },
@@ -6669,7 +6684,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/utils/spnutils.md",
-          "heading": "data and artifacts — datasets, sites and their build"
+          "heading": "data — datasets and sites, refreshed and checked"
         },
         {
           "plugin": "spn-devex",
@@ -6698,7 +6713,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/utils/spnutils.md",
-          "heading": "data and artifacts — datasets, sites and their build"
+          "heading": "data — datasets and sites, refreshed and checked"
         },
         {
           "plugin": "spn-devex",
@@ -6727,7 +6742,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/utils/spnutils.md",
-          "heading": "data and artifacts — datasets, sites and their build"
+          "heading": "workspace — the folder your day runs in"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/utils/spnutils.md",
+          "heading": "data — datasets and sites, refreshed and checked"
         },
         {
           "plugin": "spn-devex",
@@ -6767,6 +6787,11 @@
       "heading": "spnutils provisions the shape, and the agent manages the keys",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/bootstrap.md",
+          "heading": "The door, the ground, the foundation, the joining path"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/utils/spnutils.md",
@@ -20791,6 +20816,11 @@
         },
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "refs/devex/function/test.md",
           "heading": "Re-running only what a change can reach"
         },
@@ -20895,6 +20925,11 @@
           "plugin": "spn-apps",
           "path": "skills/release/SKILL.md",
           "heading": "When to reach for it, and when not"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/infra.md",
+          "heading": "Produces to"
         },
         {
           "plugin": "spn-devex",
@@ -24011,6 +24046,11 @@
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/analytics/measures.md",
+          "heading": "The rules"
         }
       ]
     },
@@ -31192,8 +31232,18 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/test.md",
+          "heading": "The selective loop — run the cases of what you touched"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/release/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
         }
       ]
     },
@@ -31211,8 +31261,18 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/test.md",
+          "heading": "The selective loop — run the cases of what you touched"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/release/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
         }
       ]
     },
@@ -31230,8 +31290,18 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/test.md",
+          "heading": "The selective loop — run the cases of what you touched"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/release/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
         }
       ]
     },
@@ -31249,8 +31319,18 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/test.md",
+          "heading": "The selective loop — run the cases of what you touched"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/release/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
         }
       ]
     },
@@ -31266,6 +31346,11 @@
       "heading": "The layouts",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "A dataset stays generic"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
@@ -31286,6 +31371,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "A dataset stays generic"
+        },
+        {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
@@ -31305,6 +31395,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "A dataset stays generic"
+        },
+        {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
@@ -31323,6 +31418,11 @@
       "heading": "Where run detail lives",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Known datasets, and a command's output"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
@@ -31344,8 +31444,18 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/test.md",
+          "heading": "The selective loop — run the cases of what you touched"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "refs/support/apps/tests.md",
           "heading": "The selective loop: what runs while work is under way"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
         },
         {
           "plugin": "spn-devex",
@@ -32779,7 +32889,13 @@
       "chapter": "02-constructs/02-support/05-infra/02-packages.md",
       "heading": "Releases and pins",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/packages.md",
+          "heading": "Locator rules"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.INFRA.068",
@@ -33024,6 +33140,11 @@
       "heading": "The key leads with its access class, and the class never changes",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/providers/local/06-organization.md",
+          "heading": "The organization level runs here too"
+        },
         {
           "plugin": "spn-infra",
           "path": "refs/support/infra/resources.md",
@@ -37191,6 +37312,11 @@
       "restated": [
         {
           "plugin": "spn-product",
+          "path": "refs/support/product/ships.md",
+          "heading": "How a product ships, and who consumes it"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -37208,6 +37334,11 @@
       "heading": "How a product ships, and who consumes it",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/ships.md",
+          "heading": "How a product ships, and who consumes it"
+        },
         {
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
@@ -37229,6 +37360,11 @@
       "restated": [
         {
           "plugin": "spn-product",
+          "path": "refs/support/product/goals.md",
+          "heading": "Goals by shipped form"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -37246,6 +37382,11 @@
       "heading": "Goals by shipped form",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/goals.md",
+          "heading": "Goals by shipped form"
+        },
         {
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",

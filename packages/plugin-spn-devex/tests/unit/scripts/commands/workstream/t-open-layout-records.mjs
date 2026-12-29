@@ -5,7 +5,8 @@ import { workspace } from "../../../../helpers/fixture.mjs";
 import { cli, writeCatalogue } from "../../../../helpers/workstream-fixture.mjs";
 
 let failed = 0;
-const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
+let total = 0;
+const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
 const root = workspace("open-records", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) });
 writeCatalogue(root, [{ code: "PLT.MODULES" }]);
@@ -47,5 +48,5 @@ ok("[MKT.SCRIPTS.769] an answer is a decision the section cites, and an event li
 r = cli(root, ["workstream", "layout", "check", "52-layout-model"], env);
 ok("[MKT.SCRIPTS.769] check refuses while a section is Pending", r.code !== 0 && /Pending/.test(r.out), r.out);
 
-console.log(failed ? `\n${failed} failed` : "\nall passed");
+console.log(failed ? `\n${failed} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

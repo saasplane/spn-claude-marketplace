@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/local/11-conformance.md",
-        "seen": "04f4dfe4"
+        "seen": "f3ece7d2"
       }
     ]
   }

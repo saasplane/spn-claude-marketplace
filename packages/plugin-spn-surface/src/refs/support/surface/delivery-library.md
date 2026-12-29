@@ -9,11 +9,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/01-library/",
-        "seen": "022f299b"
+        "seen": "c204fb86"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/03-providers/01-figma/",
-        "seen": "c95ec162"
+        "seen": "b9d5ffb3"
       }
     ]
   }

@@ -5,7 +5,8 @@ import { join } from "node:path";
 import { setOf, ownerOfSet, recordOwner, sweepFault } from "../../../../../src/scripts/lib/worktree-owner.ts";
 
 let failed = 0;
-const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
+let total = 0;
+const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
 const root = mkdtempSync(join(tmpdir(), "wt-"));
 ok("[MKT.SCRIPTS.775] green: the set is .worktrees/<nnn>-<subject>, padded and lowercase", setOf(root, "43-Search") === join(root, ".worktrees", "043-search"));
@@ -17,5 +18,5 @@ ok("[MKT.SCRIPTS.775] green: the first login to record owns the set", recordOwne
 ok("[MKT.SCRIPTS.775] red: another login cannot take it and is pointed to a set of their own", /ana's/.test(recordOwner(set, "bo", new Date()) ?? "") && ownerOfSet(set) === "ana");
 ok("[MKT.SCRIPTS.775] green: the owner sweeps; a set with no owner is anyone's", sweepFault(set, "ana") === null && sweepFault(join(root, "none"), "bo") === null);
 ok("[MKT.SCRIPTS.775] red: another's set is not swept", /ana's to sweep/.test(sweepFault(set, "bo") ?? ""));
-console.log(failed ? `\n${failed} FAILED` : "\nall passed");
+console.log(failed ? `\n${failed} FAILED` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

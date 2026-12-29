@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/02-translation/",
-        "seen": "d8a638c8"
+        "seen": "24e53883"
       }
     ]
   }

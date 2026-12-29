@@ -9,8 +9,16 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { installedFile } from "./work-map.ts";
 
-/** The version of spn-devex this window loaded: the `plugin.json` above the running hook, in the source and the bundle alike; null where none is found. */
-export function loadedVersion(from: string = dirname(fileURLToPath(import.meta.url))): string | null {
+/** The folder Claude Code installs plugins into: `<config>/plugins/`, where `CLAUDE_CONFIG_DIR` names the config, else `~/.claude`. */
+const pluginsHome = (): string => dirname(installedFile());
+
+/**
+ * The version of spn-devex this window loaded: the `plugin.json` above the running hook, read only where the hook runs from an
+ * installed copy under the plugins folder. A hook run from a checkout, as a suite or a source run does, loaded no install, so it
+ * reads null and the install offer says nothing.
+ */
+export function loadedVersion(from: string = dirname(fileURLToPath(import.meta.url)), home: string = pluginsHome()): string | null {
+  if (!from.startsWith(`${home}/`)) return null;
   let dir = from;
   for (let up = 0; up < 6; up += 1, dir = dirname(dir)) {
     const file = join(dir, ".claude-plugin", "plugin.json");

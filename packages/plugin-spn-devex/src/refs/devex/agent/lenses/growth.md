@@ -10,7 +10,7 @@
       },
       {
         "path": "spn-foundation/docs/03-behaviors/README.md",
-        "seen": "ea5ce378"
+        "seen": "94631614"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/04-patterns/01-common/02-flow-patterns.md",

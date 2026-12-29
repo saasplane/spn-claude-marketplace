@@ -9,15 +9,15 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/03-providers/",
-        "seen": "92c81263"
+        "seen": "a89f057b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/03-providers/02-ts/01-design-system.md",
-        "seen": "377a4cb4"
+        "seen": "e8022e9d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/04-patterns/",
-        "seen": "f42e9b6b"
+        "seen": "664ab41d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/03-widgets/",
@@ -25,7 +25,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/04-containers/",
-        "seen": "45b00353"
+        "seen": "53c15af8"
       }
     ]
   }

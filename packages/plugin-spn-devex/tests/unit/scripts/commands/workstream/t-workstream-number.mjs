@@ -7,7 +7,8 @@ import { nextNumber, numbersTaken } from "../../../../../src/scripts/lib/workstr
 import { shareRecords } from "../../../../../src/scripts/lib/record-share.ts";
 
 let failed = 0;
-const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
+let total = 0;
+const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 const git = (cwd, ...args) => execFileSync("git", ["-C", cwd, ...args], { encoding: "utf8" }).trim();
 
 ok("[MKT.SCRIPTS.777] green: one past the highest taken", nextNumber([3, 51, 12]) === 52 && nextNumber([]) === 1);
@@ -44,5 +45,5 @@ ok("[MKT.SCRIPTS.777] green: files and ids inside carry the new number, none the
 ok("[MKT.SCRIPTS.777] green: origin holds feat/053-second and no feat/052-second", git(recordsB, "ls-remote", "--heads", "origin", "feat/053-second") !== "" && git(recordsB, "ls-remote", "--heads", "origin", "feat/052-second") === "");
 const again = shareRecords(recordsB, "bo", "workstream open");
 ok("[MKT.SCRIPTS.777] green: nothing taken, nothing renumbered on the next write", again.length === 0);
-console.log(failed ? `\n${failed} FAILED` : "\nall passed");
+console.log(failed ? `\n${failed} FAILED` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

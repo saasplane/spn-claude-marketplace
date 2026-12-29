@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/01-kinds.md",
-        "seen": "7672ab1a"
+        "seen": "2a60c3f2"
       }
     ]
   }

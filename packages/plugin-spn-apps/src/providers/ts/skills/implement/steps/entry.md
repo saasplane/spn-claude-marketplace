@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/03-entry/01-api.md",
-        "seen": "904a509a"
+        "seen": "0f8346d2"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/03-entry/02-queue.md",
-        "seen": "66ce1771"
+        "seen": "a8c60159"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/03-entry/03-cli.md",
-        "seen": "1abb8414"
+        "seen": "a0e48db2"
       }
     ],
     "decisions": [],

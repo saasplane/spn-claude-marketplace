@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/01-shape/",
-        "seen": "b342fde8"
+        "seen": "b3061f2e"
       }
     ]
   }

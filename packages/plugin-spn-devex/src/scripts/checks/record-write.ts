@@ -22,11 +22,13 @@
 //   called by: events/pretooluse.ts, on a Write, Edit or MultiEdit call
 
 import { emit, readPayload, runAlone, type Payload, type Verdict } from "../lib/payload.ts";
+import { POCKET } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 
 /** A record file of a dataset or a site in git: `data/{datasets|sites}/<code>/records/<type>.json`, `…/<type>/<id>.json` or `…/<type>/<part>.jsonl`, at any depth. */
 const IN_GIT = /(?:^|\/)data\/(?:datasets|sites)\/([^/]+)\/(?:.*\/)?records\/(.+)\.(jsonl?)$/;
 /** A record file a built bundle carries: `artifacts/<root>/<code>/records/…`. */
-const IN_BUNDLE = /(?:^|\/)artifacts\/(?:.*\/)?([^/]+)\/records\/(.+)\.(jsonl?)$/;
+// nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp -- built from the docs tree's own pocket name
+const IN_BUNDLE = new RegExp(`(?:^|\\/)${POCKET.artifacts}\\/(?:.*\\/)?([^/]+)\\/records\\/(.+)\\.(jsonl?)$`);
 
 const WRITERS = new Set(["Write", "Edit", "MultiEdit"]);
 

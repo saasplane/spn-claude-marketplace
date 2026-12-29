@@ -6,7 +6,8 @@ import { join } from "node:path";
 import { branchFor, workstreamOfRecord, shareRecords, fetchRecords } from "../../../../../src/scripts/lib/record-share.ts";
 
 let failed = 0;
-const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
+let total = 0;
+const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 const git = (cwd, ...args) => execFileSync("git", ["-C", cwd, ...args], { encoding: "utf8" }).trim();
 
 console.log("\n=== the branch names");
@@ -54,5 +55,5 @@ git(ana, "branch", "-q", "--set-upstream-to=origin/feat/043-search");
 ok("[MKT.SCRIPTS.774] green: a fetch with nothing new says nothing", fetchRecords(records) === null);
 ok("[MKT.SCRIPTS.774] red: a checkout with no origin fetches nothing and says nothing", fetchRecords(join(mkdtempSync(join(tmpdir(), "nogit-")), "r")) === null);
 
-console.log(failed ? `\n${failed} FAILED` : "\nall passed");
+console.log(failed ? `\n${failed} FAILED` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

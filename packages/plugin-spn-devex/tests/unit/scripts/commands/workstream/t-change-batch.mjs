@@ -5,7 +5,8 @@ import { workspace } from "../../../../helpers/fixture.mjs";
 import { cli } from "../../../../helpers/workstream-fixture.mjs";
 
 let failed = 0;
-const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
+let total = 0;
+const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
 const root = workspace("change-batch", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) });
 const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
@@ -32,5 +33,5 @@ ok("[MKT.SCRIPTS.770] green: --dry-run counts and writes nothing", r.code === 0 
 r = batch("add the door | D1 | T1\n# note\nadd the sign | D1\n");
 ok("[MKT.SCRIPTS.770] green: one PLANNED change for each line", r.code === 0 && held() === 2, r.out);
 
-console.log(failed ? `\n${failed} failed` : "\nall passed");
+console.log(failed ? `\n${failed} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

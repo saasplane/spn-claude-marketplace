@@ -9,11 +9,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/05-measures/",
-        "seen": "52865f1d"
+        "seen": "b718ceff"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/07-providers/",
-        "seen": "48b131f3"
+        "seen": "e58af636"
       }
     ]
   }

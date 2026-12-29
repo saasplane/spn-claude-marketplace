@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "b9772dc7"
+        "seen": "fa28c488"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/README.md",
-        "seen": "60423c47"
+        "seen": "cae51d98"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/02-web/README.md",
-        "seen": "24b0a9db"
+        "seen": "2692a850"
       }
     ],
     "decisions": [],

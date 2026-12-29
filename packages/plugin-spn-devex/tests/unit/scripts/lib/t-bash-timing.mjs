@@ -362,7 +362,7 @@ console.log("\n=== a command's stage comes from the command (RULE.DEVEX.FUNCTION
   };
   const cases = [
     ["jest", "npx jest a.test.ts", "TEST"], ["tofu test", "tofu test", "TEST"],
-    ["push", "git push origin feat/x", "DELIVER"], ["pr create", `gh pr create -R o/r --head feat/x --body "b\n\n${PR_LINE}"`, "DELIVER"], ["pr merge", "gh pr merge 3 --merge", "DELIVER"],
+    ["push", "git push origin feat/x", "DELIVER"], ["pr create", `gh pr create --repo o/r --head feat/x --body "b\n\n${PR_LINE}"`, "DELIVER"], ["pr merge", "gh pr merge 3 --repo o/r --merge --admin", "DELIVER"],
     ["promote", "spnutils repo promote uat", "DELIVER"], ["release", "spnutils apps release --apply", "DELIVER"],
     ["commit", `git commit -m 'x\n\n${TRAILER}' -- a.ts`, "BUILD"], ["nx build", "nx run spn-x:build", "BUILD"], ["apps build", "spnutils apps build", "BUILD"],
   ];

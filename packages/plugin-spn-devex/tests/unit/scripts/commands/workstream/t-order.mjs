@@ -7,7 +7,8 @@ import { datasetWorkReadings, machineWorkReadings, datasetDeliveryRows } from ".
 import { claim, take, entryFaults, stepDone, usageLines, appendUsage, readUsage, allUsage, claimantFault, trailersFault, usageFile, briefText, briefFault, foldReport } from "../../../../../src/scripts/lib/order-records.ts";
 
 let failed = 0;
-const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
+let total = 0;
+const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
 const step = (kind) => ({ text: kind, kind, status: "TODO", by: null, at: null, proof: null });
 const base = { id: "51-x-O1", isActive: true, changeId: "51-x-C1", order: 1, title: "t", repo: "r", runner: null, claimedUntil: null, status: "PLANNED", dependsOn: [], steps: [step("WRITE"), step("REVIEW"), step("LAND")], ledger: [], brief: null, report: null };
@@ -157,5 +158,5 @@ console.log("\n=== the readings come from the shared records");
   ok("[MKT.SCRIPTS.759] green: lead time and a failed release come from the shipped release's records",
     delivery.find((r) => r.metricCode === "DVX.DELIVERY.LEAD_TIME")?.value === 4 && delivery.find((r) => r.metricCode === "DVX.DELIVERY.FAILED_RELEASES")?.value === 1, JSON.stringify(delivery));
 }
-console.log(failed ? `\n${failed} failed` : "\nall passed");
+console.log(failed ? `\n${failed} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

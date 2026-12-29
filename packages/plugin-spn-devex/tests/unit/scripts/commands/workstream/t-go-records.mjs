@@ -5,7 +5,8 @@ import { workspace } from "../../../../helpers/fixture.mjs";
 import { cli } from "../../../../helpers/workstream-fixture.mjs";
 
 let failed = 0;
-const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
+let total = 0;
+const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
 const root = workspace("go-records", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) });
 const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
@@ -46,5 +47,5 @@ r = run("ana", "go", "hold", WS, "--reason", "api change");
 ok("[MKT.SCRIPTS.776] green: the owner holds every running order", r.code === 0 && status(1) === "HELD", r.out);
 r = run("ana", "go", "resume", WS);
 ok("[MKT.SCRIPTS.776] green: resume runs the held orders again", r.code === 0 && status(1) === "RUNNING", r.out);
-console.log(failed ? `\n${failed} FAILED` : "\nall passed");
+console.log(failed ? `\n${failed} FAILED` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

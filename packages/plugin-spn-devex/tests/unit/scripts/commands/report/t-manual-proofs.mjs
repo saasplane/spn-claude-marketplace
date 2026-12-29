@@ -2,7 +2,8 @@
 import { PROVED_BY_HAND, manualRecordsOf, withManualProofs } from "../../../../../src/scripts/lib/manual-proofs.ts";
 
 let failed = 0;
-const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
+let total = 0;
+const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
 const hand = { id: "BHV-1", gap: PROVED_BY_HAND, reason: "Decided by ana because the browser walk passed", where: { path: "docs/x.md", line: 3, count: null } };
 const measured = { id: "BHV-2", gap: "PLANNED: no test names the behaviour" };
@@ -17,5 +18,5 @@ ok("[MKT.SCRIPTS.778] green: a measured record is not carried", !manualRecordsOf
 const measuredLater = { ...fresh, records: [{ id: "BHV-1", gap: "FAILED: a test of the behaviour fails" }] };
 ok("[MKT.SCRIPTS.778] red: a measured line of another source never overwrites a hand proof", withManualProofs(measuredLater, [old]).records.filter((one) => one.id === "BHV-1").every((one) => one.gap === PROVED_BY_HAND));
 ok("[MKT.SCRIPTS.778] green: another repository's or family's proofs are not carried", withManualProofs({ ...fresh, repo: "other" }, [old]).records.length === 1 && withManualProofs({ ...fresh, reportType: "SETUP" }, [old]).records.length === 1);
-console.log(failed ? `\n${failed} FAILED` : "\nall passed");
+console.log(failed ? `\n${failed} FAILED` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

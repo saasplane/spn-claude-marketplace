@@ -5,7 +5,8 @@ import { workspace } from "../../../../helpers/fixture.mjs";
 import { cli } from "../../../../helpers/workstream-fixture.mjs";
 
 let failed = 0;
-const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
+let total = 0;
+const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
 const root = workspace("record-verbs", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) });
 const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
@@ -74,5 +75,5 @@ console.log("\n=== a sweep is refused where the set is another's, and where the 
   ok("[MKT.SCRIPTS.775] red: a workstream that is no `<number>-<subject>` is refused", noId.code !== 0 && /not `<number>-<subject>`/.test(noId.out), noId.out);
   ok("[MKT.SCRIPTS.775] red: sweep names a workstream", ana("worktree", "sweep").code !== 0);
 }
-console.log(failed ? `\n${failed} failed` : "\nall passed");
+console.log(failed ? `\n${failed} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

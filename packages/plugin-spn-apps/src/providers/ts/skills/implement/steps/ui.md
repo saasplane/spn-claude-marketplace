@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/08-web.md",
-        "seen": "dace7da8"
+        "seen": "c0a6d457"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/02-web/README.md",
-        "seen": "24b0a9db"
+        "seen": "2692a850"
       }
     ],
     "decisions": [],

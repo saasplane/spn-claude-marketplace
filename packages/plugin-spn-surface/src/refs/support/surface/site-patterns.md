@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/04-site-container-kinds.md",
-        "seen": "789b7a18"
+        "seen": "3a70fa58"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/02-web/02-site-container-kinds.md",
-        "seen": "0a8c44e9"
+        "seen": "5fc4746d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/02-site-page-kinds.md",
-        "seen": "7be70f79"
+        "seen": "bd32a94f"
       }
     ]
   }

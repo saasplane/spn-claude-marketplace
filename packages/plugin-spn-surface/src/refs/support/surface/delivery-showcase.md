@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/02-showcase/",
-        "seen": "ec3ea5d1"
+        "seen": "3a0caabd"
       }
     ]
   }

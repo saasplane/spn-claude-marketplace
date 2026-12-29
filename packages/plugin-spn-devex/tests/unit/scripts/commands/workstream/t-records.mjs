@@ -7,7 +7,8 @@ import { cli } from "../../../../helpers/workstream-fixture.mjs";
 import { partMoveFault, deciderFault, parseBatch, nextId, appendLog, supportAtLeast, nextQuestion, SUPPORT_PIN } from "../../../../../src/scripts/lib/workstream-records.ts";
 
 let failed = 0;
-const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
+let total = 0;
+const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
 console.log("\n=== a part is DECIDED only with its lenses' findings");
 ok("[MKT.SCRIPTS.760] red: READY to DECIDED with no finding is refused, naming the lenses", /product, voice/.test(partMoveFault({ status: "READY" }, "PRODUCT", "DECIDED", []) ?? ""));
@@ -102,5 +103,5 @@ console.log("\n=== the commands write the dataset");
   const line = appendLog(records, "correction", "51-x", "ana", "2026-12-28", { v: 1, workstreamId: "51-x", said: "x", answeredBy: "book", ref: "a.md:1", work: "doc-page", at: "2026-12-28T00:00:00Z" });
   ok("[MKT.SCRIPTS.779] green: a correction line lands in the workstream's part of the corrections log with its id, and is listed", /^K20261228-ana-[12]$/.test(line) && readFileSync(join(records, "workstreams-correction", "51-x.jsonl"), "utf8").includes(`"id":"${line}"`) && readFileSync(join(records, "workstreams-correction", "files.jsonl"), "utf8").includes("51-x.jsonl"));
 }
-console.log(failed ? `\n${failed} failed` : "\nall passed");
+console.log(failed ? `\n${failed} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

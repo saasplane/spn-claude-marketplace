@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/06-modules/",
-        "seen": "fac9e906"
+        "seen": "b2c3112a"
       }
     ]
   }

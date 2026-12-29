@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/03-notifications/",
-        "seen": "adfad3b7"
+        "seen": "e83c8224"
       }
     ]
   }

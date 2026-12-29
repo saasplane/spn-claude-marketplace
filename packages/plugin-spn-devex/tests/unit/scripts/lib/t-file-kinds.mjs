@@ -92,7 +92,7 @@ ok("a path of each family resolves to its kind", kindOf("/r/p/dist/x.mjs")?.id =
 const owed = { ...by("server-repository"), card: "needs a card" };
 ok("a kind whose card is owed says so and is still found", cardOf(owed).includes("card is still owed") && by("server-repository").card === "full");
 ok("every kind the index holds has a full card", loadKinds().every((one) => one.card === "full"));
-ok("the place of an order brief names the row", placeOf(by("workstream-order"), "158").endsWith("/orders/158.md"));
+ok("the place of an order names its record, and its brief the record's folder", placeOf(by("workstream-order"), "158").endsWith("/workstreams-order/158.json") && placeOf(by("workstream-order"), "158", "brief").endsWith("/workstreams-order/158/brief.md"));
 ok("the place of a contract state names the entity", placeOf(by("contract-state"), "order-status").endsWith("/order-status.ts"));
 ok("a kind that states no place gives none", placeOf(by("concept")) === null);
 ok("the shipped index has no two kinds that claim one path", overlaps(shippedKinds).length === 0, overlaps(shippedKinds).join("; "));

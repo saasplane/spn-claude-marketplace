@@ -1,6 +1,6 @@
 // `events/stop.ts` — after an install changes the plugins this window loaded, the window offers a new window once, in one line naming the
 // version, only while the developer is PRESENT and has not said to stay, at the window's clean point (part of RULE.DEVEX.AGENT.103).
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { EVENTS } from "../../../helpers/harness.mjs";
@@ -42,7 +42,13 @@ writeFileSync(list, JSON.stringify({ plugins: {
   "spn-apps@saasplane": [{ version: "9.9.9", lastUpdated: "2030-01-01T00:00:00.000Z" }] } }));
 ok(`[MKT.HOOKS.648] [${R}] the installed version is spn-devex's newest install, never another plugin's`, installedVersion(list) === "0.186.0");
 ok(`[MKT.HOOKS.648] [${R}] no installed list reads as no version`, installedVersion(join(tmpdir(), "no-such-list.json")) === null);
-ok(`[MKT.HOOKS.648] [${R}] the loaded version is read from the plugin.json above the hook`, /^\d+\.\d+\.\d+/.test(loadedVersion() ?? ""), String(loadedVersion()));
+const home = mkdtempSync(join(tmpdir(), "spn-plugins-"));
+const installed = join(home, "cache", "saasplane", "spn-devex", "0.186.0");
+mkdirSync(join(installed, ".claude-plugin"), { recursive: true });
+mkdirSync(join(installed, "dist", "events"), { recursive: true });
+writeFileSync(join(installed, ".claude-plugin", "plugin.json"), JSON.stringify({ name: "spn-devex", version: "0.186.0" }));
+ok(`[MKT.HOOKS.648] [${R}] the loaded version is read from the plugin.json above an installed hook`, loadedVersion(join(installed, "dist", "events"), home) === "0.186.0");
+ok(`[MKT.HOOKS.648] [${R}] a hook run from a checkout loaded no install, and reads none, so a suite never hears the offer`, loadedVersion() === null);
 
 console.log(`\n${total - failed}/${total} passed`);
 if (failed) process.exit(1);

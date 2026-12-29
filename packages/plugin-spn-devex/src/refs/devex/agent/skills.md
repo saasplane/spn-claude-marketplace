@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/02-skills/01-skills.md",
-        "seen": "15941b39"
+        "seen": "014402eb"
       }
     ]
   }

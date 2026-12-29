@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/gcp/05-tagging.md",
-        "seen": "14de8bf3"
+        "seen": "bf4cccb9"
       }
     ]
   }

@@ -7,7 +7,8 @@ import { overviewFaults } from "../../../../../src/scripts/commands/workstream/o
 import { needsYou } from "../../../../../src/scripts/commands/workstream/status.ts";
 
 let failed = 0;
-const ok = (label, condition, detail = "") => { if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
+let total = 0;
+const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
 const good = ["Why", "What", "How it lands", "Done when", "What we decided and why", "Risks"].map((h) => `## ${h}\nWords for ${h}.\n`).join("\n");
 
@@ -52,5 +53,5 @@ console.log("\n=== the commands read and write the dataset");
   const status = as("ana", "status", "--me", "--since", "2026-12-28");
   ok("[MKT.SCRIPTS.766] green: status lists what needs the person, what runs and the decisions since", status.code === 0 && /needs you, ana: 2/.test(status.out) && /decided since 2026-12-28: 1/.test(status.out) && /ship it/.test(status.out), status.out);
 }
-console.log(failed ? `\n${failed} failed` : "\nall passed");
+console.log(failed ? `\n${failed} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);
