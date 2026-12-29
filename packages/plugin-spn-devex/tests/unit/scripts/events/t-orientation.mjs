@@ -984,7 +984,10 @@ console.log("\n=== orientation — the fetch, the behind-develop clause and the 
   const began = performance.now();
   for (let at = 0; at < 5; at += 1) orient(bare, bare);
   const share = (performance.now() - began) / 5;
-  says("the window-start work on its own takes a small share of the budget (under 300 ms on a fixture workspace)", share < 300, `${Math.round(share)} ms`);
+  // A FIFTH OF THE FIVE-SECOND BUDGET, NOT A FIGURE FROM AN IDLE MACHINE. The bound was 300 ms, which a quiet laptop meets by
+  // far and a machine running a release's five suites beside two builds does not, so the whole-set run failed on load
+  // alone (12-29, 0.187.0-local) while every single run passed.
+  says("the window-start work on its own takes a small share of the budget (under a fifth of it on a fixture workspace)", share < 1000, `${Math.round(share)} ms`);
   const parallel = fixture("fetch-parallel", { ".spndevex/README.md": "state\n" });
   for (const name of ["spn-a", "spn-b", "spn-c"]) {
     mkdirSync(join(parallel, name), { recursive: true });

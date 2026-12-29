@@ -39,6 +39,7 @@
 // fires was discarded. The port returns a verdict rather than printing one, which is why the same
 // mistake cannot be made again — there is no round trip to lose it in. Finding F9 in this arc.
 
+import { readFileSync } from "node:fs";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { windowWorkstreams } from "../lib/window.ts";
 import { arcIdsOf, arcRepos, logLinesOf, moveOf, readArc, readSheet } from "../lib/workstream.ts";
@@ -192,47 +193,132 @@ function repoOfWrite(root: string, path: string): string {
 // The tools whose `file_path` names a file they change.
 const FILE_WRITERS = new Set(["Edit", "Write", "MultiEdit", "NotebookEdit"]);
 
+/** The verdict on one write into `target`: a refusal where no go covers its repository, else null. `how` names the tool that writes it. */
+function goVerdict(root: string, target: string, payload: Payload, how: string): Verdict {
+  if (!isRepoWrite(root, target)) return null;
+  // THE GO MUST BE IN A WORKSTREAM THIS WINDOW WORKS ON (RULE.DEVEX.WORKSPACE.236). A go in another
+  // window's workstream licenses nothing here. A window that works on none has no workstream to
+  // name, so it is asked about the workspace as a whole and the refusal names no workstream.
+  const own = new Set(windowWorkstreams(root, payload.session_id));
+  const open = openWorkstreams(root);
+  const workstreams = own.size ? open.filter((folder) => own.has(basename(folder))) : open;
+  if (!workstreams.length) return null;
+  // A WORKTREE FILE A SHEET NAMES is written before the go: ideation keeps its change as a patch (MKT.HOOKS.498).
+  // A main checkout, and a file no entry names, wait for the go as before (MKT.HOOKS.499).
+  const inWorktree = worktreeWrite(root, target);
+  if (inWorktree && workstreamNamingFile(root, payload.session_id, inWorktree)) return null;
+  const repo = repoOfWrite(root, target);
+  const arcs = arcsOf(workstreams);
+  const naming = arcs.filter((one) => one.repos.includes(repo));
+  if ((naming.length ? naming : arcs).some((one) => arcHoldsGo(one.status, one.lines))) return null;
+  const waiting = naming.map((one) => `${basename(one.workstream)}/${one.arc} (${one.status})`);
+  const names = own.size ? workstreams.map((w) => basename(w)).join(" · ") : "";
+  const which = waiting.length
+    ? `${waiting.join(" · ")}, the ${waiting.length === 1 ? "arc that names it, holds" : "arcs that name it, hold"} no go`
+    : own.size ? `no workstream of this window records a go — ${names}` : "no open workstream records a go";
+  return {
+    deny:
+      `This write${how ? ` by ${how}` : ""} goes into ${repo}, and ${which}. Nothing is built on an arc before the developer's go: ` +
+      `show its preview, ask, and record their answer as the go — ` +
+      `\`workstream arc edit <arc> --status DECIDED --note "<the developer's words>"\`. ` +
+      `An arc holds a go when it reads DECIDED, RUNNING or LANDED and its log holds that line. ` +
+      `A go held only in the conversation ends with the window, and the next session cannot tell ` +
+      `a plan from an agreement (RULE.DEVEX.WORKSPACE.239, RULE.DEVEX.WORKSPACE.278). ` +
+      `The gate covers every way a file is written, a shell's included (RULE.DEVEX.WORKSPACE.782).`,
+  };
+}
+
+/** A heredoc's delimiter and what follows it on its line: `<<'EOF'`, `<<-EOF`, `<< "EOF"`. */
+const HEREDOC = /<<-?\s*['"]?([A-Za-z_][A-Za-z0-9_]*)['"]?/;
+/** What a script body writes with: Python's `open(…, 'w')` and `write_text`, and Node's `writeFileSync` and `appendFileSync`. */
+const WRITES_IN_BODY = /open\([^)]*,\s*['"][wa]|write_text\(|writeFileSync\(|appendFileSync\(/;
+/** An absolute path inside a script's text, stopping at a quote, a space or a bracket. */
+const ABSOLUTE = /\/(?:[\w.@+-]+\/)+[\w.@+-]+/g;
+
+/** A command split into its lines outside heredocs, and the heredoc bodies with the line that opened each. */
+function splitHeredocs(command: string): { lines: string[]; bodies: Array<{ opener: string; body: string }> } {
+  const lines: string[] = [];
+  const bodies: Array<{ opener: string; body: string }> = [];
+  const all = command.split("\n");
+  for (let at = 0; at < all.length; at += 1) {
+    lines.push(all[at]);
+    const opens = HEREDOC.exec(all[at]);
+    if (!opens) continue;
+    const body: string[] = [];
+    at += 1;
+    while (at < all.length && all[at].trim() !== opens[1]) { body.push(all[at]); at += 1; }
+    bodies.push({ opener: all[at - body.length - 1] ?? "", body: body.join("\n") });
+  }
+  return { lines, bodies };
+}
+
+/**
+ * Every file a shell command writes, as far as its text says, each with the tool that writes it: a redirection's target (`>`, `>>`,
+ * `&>`), `tee`'s files, the destination of `cp`, `mv`, `install` and `rsync`, `touch`'s files, and the absolute paths a Python or Node
+ * script names where its text writes a file, inline in a heredoc or in a file under a workstream's `notes/*\/scripts/`. A `cd` moves
+ * the folder a relative path is read from. A heredoc's body is never read as shell.
+ */
+export function bashWriteTargets(command: string, cwd: string, readFile: (path: string) => string | null = (path) => { try { return readFileSync(path, "utf8"); } catch { return null; } }): Array<{ path: string; how: string }> {
+  const out: Array<{ path: string; how: string }> = [];
+  const { lines, bodies } = splitHeredocs(command);
+  let dir = cwd;
+  for (const line of lines) {
+    for (const part of line.split(/&&|\|\||;|\|(?!\|)/)) {
+      const text = part.replace(HEREDOC, " ").trim();
+      const words = text.match(/"[^"]*"|'[^']*'|\S+/g)?.map((word) => word.replace(/^['"]|['"]$/g, "")) ?? [];
+      if (!words.length) continue;
+      if (words[0] === "cd" && words[1]) { dir = resolve(dir, words[1]); continue; }
+      // A `>` INSIDE QUOTES IS AN ARGUMENT, NOT A REDIRECTION: `node -e "[1].map((x) => x)"` writes nothing. The operators are
+      // found on the text with every quoted span blanked to its length, and the target is read from the text at the same place.
+      const bare = text.replace(/"[^"]*"|'[^']*'/g, (span) => `${span[0]}${" ".repeat(span.length - 2)}${span[span.length - 1]}`);
+      for (const match of bare.matchAll(/(?:^|[^<>&0-9=-])(?:&>|\d?>>?)\s*(?=\S)/g)) {
+        const at = match.index! + match[0].length;
+        const word = /^("[^"]*"|'[^']*'|[^\s<>&|;]+)/.exec(text.slice(at))?.[1] ?? "";
+        const target = word.replace(/^['"]|['"]$/g, "");
+        if (target && !target.startsWith("&") && target !== "/dev/null") out.push({ path: resolve(dir, target), how: "a redirection" });
+      }
+      const program = words[0];
+      const args = words.slice(1).filter((word) => !word.startsWith("-"));
+      if (program === "tee") for (const file of args) out.push({ path: resolve(dir, file), how: "tee" });
+      if (["cp", "mv", "install", "rsync"].includes(program) && args.length >= 2) out.push({ path: resolve(dir, args[args.length - 1]), how: program });
+      if (program === "touch") for (const file of args) out.push({ path: resolve(dir, file), how: "touch" });
+      if (/^(?:python3?|node|tsx)$/.test(program) && args[0] && /\/notes\/[^/]+\/scripts\//.test(resolve(dir, args[0]))) {
+        const script = readFile(resolve(dir, args[0]));
+        if (script && WRITES_IN_BODY.test(script)) for (const path of script.match(ABSOLUTE) ?? []) out.push({ path, how: `the script ${args[0]}` });
+      }
+    }
+  }
+  for (const { opener, body } of bodies) {
+    if (!/\b(?:python3?|node|tsx)\b/.test(opener) || !WRITES_IN_BODY.test(body)) continue;
+    for (const path of body.match(ABSOLUTE) ?? []) out.push({ path, how: "an inline script" });
+  }
+  return out;
+}
+
 /** Refuse a repository write that no go covers: the go on the arc that names the repository, or on any arc where none names it. */
 export function checkConfirmed(payload: Payload): Verdict {
   try {
+    const cwd = payload.cwd ?? process.cwd();
+    // A SHELL WRITE IS A WRITE (RULE.DEVEX.WORKSPACE.782): a redirection, `cp`, `mv`, `tee` or a script into a repository passes the
+    // same gate as an Edit, so the gate is not walked round by changing the tool.
+    if (payload.tool_name === "Bash") {
+      const command = payload.tool_input?.command ?? "";
+      if (!/[>]|\b(?:tee|cp|mv|install|rsync|touch|python3?|node|tsx)\b/.test(command)) return null;   // the fast path
+      const root = workspaceRoot(cwd);
+      if (!root) return null;
+      for (const write of bashWriteTargets(command, cwd)) {
+        const verdict = goVerdict(root, write.path, payload, write.how);
+        if (verdict) return verdict;
+      }
+      return null;
+    }
     const written = payload.tool_input?.file_path;
     if (!written) return null;
     // A `Read` carries a `file_path` too, and reading a repository is not writing to it.
     if (payload.tool_name && !FILE_WRITERS.has(payload.tool_name)) return null;
-    const cwd = payload.cwd ?? process.cwd();
     const root = workspaceRoot(cwd);
     if (!root) return null;
-    const target = resolve(cwd, written);
-    if (!isRepoWrite(root, target)) return null;
-    // THE GO MUST BE IN A WORKSTREAM THIS WINDOW WORKS ON (RULE.DEVEX.WORKSPACE.236). A go in another
-    // window's workstream licenses nothing here. A window that works on none has no workstream to
-    // name, so it is asked about the workspace as a whole and the refusal names no workstream.
-    const own = new Set(windowWorkstreams(root, payload.session_id));
-    const open = openWorkstreams(root);
-    const workstreams = own.size ? open.filter((folder) => own.has(basename(folder))) : open;
-    if (!workstreams.length) return null;
-    // A WORKTREE FILE A SHEET NAMES is written before the go: ideation keeps its change as a patch (MKT.HOOKS.498).
-    // A main checkout, and a file no entry names, wait for the go as before (MKT.HOOKS.499).
-    const inWorktree = worktreeWrite(root, target);
-    if (inWorktree && workstreamNamingFile(root, payload.session_id, inWorktree)) return null;
-    const repo = repoOfWrite(root, target);
-    const arcs = arcsOf(workstreams);
-    const naming = arcs.filter((one) => one.repos.includes(repo));
-    if ((naming.length ? naming : arcs).some((one) => arcHoldsGo(one.status, one.lines))) return null;
-    const waiting = naming.map((one) => `${basename(one.workstream)}/${one.arc}`);
-    const names = own.size ? workstreams.map((w) => basename(w)).join(" · ") : "";
-    const which = waiting.length
-      ? `${waiting.join(" · ")}, the ${waiting.length === 1 ? "arc that names it, holds" : "arcs that name it, hold"} no go`
-      : own.size ? `no workstream of this window records a go — ${names}` : "no open workstream records a go";
-    return {
-      deny:
-        `This write goes into ${repo}, and ${which}. Nothing is built on an arc before the developer's go: ` +
-        `show its preview, ask, and record their answer as the go — ` +
-        `\`workstream arc edit <arc> --status DECIDED --note "<the developer's words>"\`. ` +
-        `An arc holds a go when it reads DECIDED, RUNNING or LANDED and its log holds that line. ` +
-        `A go held only in the conversation ends with the window, and the next session cannot tell ` +
-        `a plan from an agreement (RULE.DEVEX.WORKSPACE.239, RULE.DEVEX.WORKSPACE.278).`,
-    };
+    return goVerdict(root, resolve(cwd, written), payload, "");
   } catch {
     return null;                                    // a check that throws is skipped, never fatal
   }

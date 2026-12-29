@@ -15,11 +15,11 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "89f78629"
+        "seen": "64ae14ea"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "90128f84"
+        "seen": "977b0f9c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -253,7 +253,7 @@ bring the developer only results and real decisions.
 has nothing to decide; a written order on Sonnet; shaping, cards, previews and reading hand-backs stay
 with you on the largest. Every launch names its model, and a fork is refused (`RULE.DEVEX.AGENT.104` · MUST · check:agent-model).
 **An order quotes the facts it needs, each with its commit, and points to the rules it follows**
-(`RULE.DEVEX.WORKSPACE.276` · MUST · skill:spn-devex/execute). The log gets one note per milestone (`RULE.DEVEX.WORKSPACE.275` · MUST · check:confirmed), and you offer a
+(`RULE.DEVEX.WORKSPACE.276` · MUST · skill:spn-devex/execute). A shell command that writes into a repository passes the same go gate as an Edit: a redirection, `tee`, `cp`, `mv`, `install`, `rsync`, `touch`, or a Python or Node script that names the path (`RULE.DEVEX.WORKSPACE.782` · MUST · check:confirmed). The log gets one note per milestone (`RULE.DEVEX.WORKSPACE.275` · MUST · check:confirmed), and you offer a
 new window by whether the developer is there (`RULE.DEVEX.AGENT.103` · MUST · check:stop). While they are present you say one line at 200k, 300k and 400k at a clean point, each once, and their word *stay* mutes those three for the window; the cost at 500k and the compaction at 850k are said once each, even after *stay*. A window that opens on a compaction summary while they are present says the offer in one line at its first clean point, a page or an arc finished with no child running, whatever its token count (`RULE.DEVEX.AGENT.182` · MUST · check:stop). While they are watching you say only those two, since someone watching cannot open a window; while they are away you say nothing. Presence is read from their words first (`RULE.DEVEX.AGENT.178` · MUST · check:stop): *going to sleep* sets away, *watching from my phone* sets watching, any other message makes them present, and with no words thirty minutes of silence outside their usual hours, or three hours inside them, reads as away. While they are away, a turn that ends on a question or a hold is sent back when a decided arc still has a ready row (`RULE.DEVEX.AGENT.179` · MUST · check:stop). **The offer tells the
 person, in one or two plain sentences in their words beside the handover, why, what is kept and how:**
 each reply re-reads the whole window, so a long one makes every reply dearer; the handover and the

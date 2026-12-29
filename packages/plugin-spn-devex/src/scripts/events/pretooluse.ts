@@ -210,7 +210,7 @@ const CHECKS: Check[] = [
     applies: (path, command) => Boolean(path || command) },
   { name: { group: "split-plan", action: "close" }, run: gateClose, needs: ["command"],
     applies: (path, command) => Boolean(path || command) },
-  { name: { group: "confirmed", action: "confirmed" }, run: checkConfirmed, needs: ["file_path"], applies: () => true },
+  { name: { group: "confirmed", action: "confirmed" }, run: checkConfirmed, needs: ["file_path", "command"], applies: () => true },
   // BEFORE the workspace walks below it, because a release is the one call in this list that cannot
   // be taken back. Its fast path is a regular expression over the command, so every edit pays that
   // and stops.
