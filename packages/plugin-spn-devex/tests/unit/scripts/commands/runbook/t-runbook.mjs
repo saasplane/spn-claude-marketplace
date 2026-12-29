@@ -29,7 +29,7 @@ writeFileSync(join(config, "plugins", "installed_plugins.json"), JSON.stringify(
 process.env.CLAUDE_CONFIG_DIR = config;
 
 const { loadRunbooks, findRunbook, momentOf, releaseGoOf, runbookFor, runbookNote } = await import("../../../../../src/scripts/lib/runbooks.ts");
-const { momentsOf, unmetMoments, readChecklist, markStep } = await import("../../../../../src/scripts/lib/runbooks.ts");
+const { momentsOf, unmetMoments, readChecklist, markStep, raiseChecklist, cutOf } = await import("../../../../../src/scripts/lib/runbooks.ts");
 const { withRunbook } = await import("../../../../../src/scripts/events/stop.ts");
 const { releaseGoReminder } = await import("../../../../../src/scripts/events/prompt.ts");
 
@@ -108,6 +108,26 @@ console.log("=== a hook names the runbook at its moment");
   const told = withRunbook(warning, "handover");
   ok("a handover finding at the stop hook also names the handover runbook", told[0].message.startsWith("the block is missing lines.") && told[0].message.includes("spn-devex runbook show handover"));
   ok("a finding of a runbook no plugin carries is left as it was", withRunbook(warning, "no-such-runbook")[0].message === "the block is missing lines." && withRunbook([], "handover").length === 0);
+}
+
+console.log("=== a release's checklist holds only its cut's steps (MKT.SCRIPTS.802)");
+{
+  const ws = join(BASE, "ws");
+  const release = { id: "cut-release", title: "t", stage: "deliver", owner: "spn-apps", version: 1, triggers: [], blocking: true, trust: true, file: "x",
+    doneWhen: { check: null, artifact: null },
+    steps: [{ id: "symbols", do: "d", command: null, rule: null }, { id: "dry-run", cut: "registry", do: "d", command: null, rule: null },
+      { id: "local-release", cut: "local", do: "d", command: null, rule: null }] };
+  const at = (command) => ({ tool_name: "Bash", tool_input: { command }, cwd: ws, session_id: "s11" });
+  ok("[MKT.SCRIPTS.802] a release command with --local is a local cut, any other a registry cut, and no other moment is a cut",
+    cutOf("candidate-and-release", at("spnutils apps release 31.0.0 --local")) === "local" && cutOf("candidate-and-release", at("spnutils apps release 31.0.0 --approved")) === "registry" && cutOf("pr-and-merge", at("gh pr merge 1")) === null);
+  raiseChecklist(ws, "s11", release, "local");
+  const local = readChecklist(ws, "s11")["cut-release"].steps;
+  ok("[MKT.SCRIPTS.802] a local cut raises its own and the shared steps open, and marks a registry step not this cut",
+    local.symbols.status === "open" && local["local-release"].status === "open" && local["dry-run"].status === "na", JSON.stringify(local));
+  markStep(ws, "s11", "cut-release", "symbols", "done", "ran", null); markStep(ws, "s11", "cut-release", "local-release", "done", "ran", null);
+  raiseChecklist(ws, "s11", release, "registry");
+  const registry = readChecklist(ws, "s11")["cut-release"].steps;
+  ok("[MKT.SCRIPTS.802] a registry cut marks the local steps not this cut", registry["dry-run"].status === "open" && registry["local-release"].status === "na", JSON.stringify(registry));
 }
 
 console.log(failed ? `\n  ${failed} of ${total} FAILED — t-runbook` : `\n  all ${total} passed — t-runbook`);

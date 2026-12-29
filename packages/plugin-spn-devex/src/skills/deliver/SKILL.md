@@ -13,7 +13,7 @@ description: How a change reaches a running setup - the delivery path and the br
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "0eb90330"
+        "seen": "895b2b30"
       }
     ]
   }
@@ -72,8 +72,8 @@ A change reaches a running setup by moving through setups, not by being rebuilt 
 - **A workstream commits on `feat/<nnn>-<subject>` (`fix/<nnn>-<subject>` for a fix change) in its worktree set, and one pull request per repository carries it into `develop`.** A commit on `develop`, `qa`, `uat` or `main` is refused, and the branch takes `origin/develop` at the start of each pass and again before each push and each pull request, rebasing where `develop` moved.
 - **A commit subject, a pull request title and a pull request body are written for a developer reviewing on GitHub** (`RULE.DEVEX.FUNCTION.069` · MUST · skill:spn-devex/deliver). They say what changed for someone using the code, in the words of the approach page and the preview, and name no workstream, arc, row, order or card number. A commit already pushed is not rewritten to fit this.
 - **Each check runs at the first step that can run it.** The push check asks `spnutils repo prove --plan` for the offline tiers and passes only when nothing is left to run; the stack tiers run on the pull request into `develop`; a promotion reruns nothing.
-- **The path to `main` is chosen at each promotion** with `spnutils repo promote <to> [--from <branch>]`, a merge commit each time. `main` takes merges from `develop`, `qa`, `uat` or a `hotfix/*`, never from a feature branch. A required job, `promotion-source`, refuses any other head into `qa`, `uat` or `main`, a fork's included, and names `spnutils repo promote`. The agent names the path and asks which branch a change goes to when the developer has not said.
-- **A fix takes its own path.** `hotfix/<subject>` is cut from `main`, `uat` or `qa`, never `develop`, is tested in its own pull request back into its source, and `spnutils repo backmerge <branch>` merges it down to `develop`.
+- **The path to `main` is chosen at each promotion**, one pull request a rung, `gh pr create --repo <org>/<repo> --base <to> --head <from>` merged as `gh pr merge <n> --repo <org>/<repo> --merge --admin`, a merge commit each time. A git operation runs as `git` or `gh`, never through a `spnutils` wrapper (RULE.DEVEX.FUNCTION.146). `main` takes merges from `develop`, `qa`, `uat` or a `hotfix/*`, never from a feature branch. A required job, `promotion-source`, refuses any other head into `qa`, `uat` or `main`, a fork's included, and names a pull request from the permanent branch below as the way in. The agent names the path and asks which branch a change goes to when the developer has not said.
+- **A fix takes its own path.** `hotfix/<subject>` is cut from `main`, `uat` or `qa`, never `develop`, is tested in its own pull request back into its source, and is then merged down to `develop`, one `gh` pull request a branch (`main → uat → qa → develop`), each merged by a merge commit.
 - **A release is cut only from `main`,** from a clean tree at `origin/main`.
 - **A red required check is fixed, never bypassed.** The checks ruleset has no bypass actor, so nobody merges past a failing check, administrators included.
 
@@ -101,11 +101,11 @@ Report: which gates ran with their actual output, what version was produced, wha
 - **The tool is released before the plugins are synced** (`RULE.DEVEX.AGENT.135` · MUST · skill:spn-devex/deliver)
 - **A plugins release that changes the ideate skill, the panel or the card grammar runs the fixed proposal cases first, and does not ship on a failed one** (`RULE.DEVEX.AGENT.169` · MUST · skill:spn-devex/deliver)
 - **The set is five plugins, and `spn-product` is loaded in every world beside `spn-devex`** (`RULE.DEVEX.AGENT.189` · MUST · skill:spn-devex/deliver)
-- **`spnutils repo promote <to> [--from <branch>]` moves a change up** (`RULE.DEVEX.FUNCTION.066` · MUST · skill:spn-devex/deliver)
+- **A promotion is one pull request `<from> → <to>`, merged by a merge commit once its required checks are met** (`RULE.DEVEX.FUNCTION.066` · MUST · skill:spn-devex/deliver)
 - **A release is cut only from `main`** (`RULE.DEVEX.FUNCTION.067` · MUST · skill:spn-devex/deliver)
 - **A commit subject, a pull request title and a pull request body are written for a developer reviewing on GitHub** (`RULE.DEVEX.FUNCTION.069` · MUST · skill:spn-devex/deliver)
 - **The checks are switched off until the cloud runs them** (`RULE.DEVEX.FUNCTION.070` · MUST · skill:spn-devex/deliver)
-- **A `hotfix/<subject>` is cut from `main` for production, or from `uat` or `qa` where only that environment needs the fix, never from `develop`. It merges by a pull request back into the branch it came from, and `spnutils repo backmerge <branch>` then merges it into each permanent branch below that one, in order, down to `develop`** (`RULE.DEVEX.FUNCTION.072` · MUST · skill:spn-devex/deliver)
+- **A `hotfix/<subject>` is cut from `main` for production, or from `uat` or `qa` where only that environment needs the fix, never from `develop`. It merges by a pull request back into the branch it came from, and is then merged down into each permanent branch below that one, in order, down to `develop`, one pull request each (`main → uat`, `uat → qa`, `qa → develop`), each merged by a merge commit** (`RULE.DEVEX.FUNCTION.072` · MUST · skill:spn-devex/deliver)
 - **Nothing lands in a person's own agent settings** (`RULE.DEVEX.FUNCTION.073` · MUST · skill:spn-devex/deliver)
 - **A check that cannot fail is not written** (`RULE.DEVEX.FUNCTION.074` · MUST · skill:spn-devex/deliver)
 - **Every action is pinned by its commit and every image by its digest, with its release written beside it** (`RULE.DEVEX.FUNCTION.075` · MUST · skill:spn-devex/deliver)

@@ -11,7 +11,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/01-core/01-common/01-standards.md",
         "section": "The words of a page, by what it is for",
-        "seen": "68d29af1"
+        "seen": "f1c261fb"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
@@ -19,11 +19,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-        "seen": "6477acfe"
+        "seen": "e61cdd4e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
-        "seen": "b00cf569"
+        "seen": "909e3828"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -78,7 +78,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
         "section": "Counting discipline",
-        "seen": "0c413a96"
+        "seen": "04b29370"
       }
     ],
     "decisions": [

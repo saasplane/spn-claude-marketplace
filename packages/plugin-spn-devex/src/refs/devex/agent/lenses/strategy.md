@@ -10,7 +10,7 @@
       },
       {
         "path": "spn-foundation/docs/01-purpose/05-how.md",
-        "seen": "601837c4"
+        "seen": "c76f46da"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/05-lifecycle/01-lifecycle.md",

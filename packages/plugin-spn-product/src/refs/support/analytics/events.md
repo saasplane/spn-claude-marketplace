@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/02-events.md",
-        "seen": "8e0f6710"
+        "seen": "a9edcb3b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/02-events/",

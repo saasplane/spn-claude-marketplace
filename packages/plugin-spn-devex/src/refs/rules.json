@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "37897668"
+    "commit": "b9e1df9e"
   },
   "rules": [
     {
@@ -3877,7 +3877,7 @@
         "skill": "spn-devex/deliver"
       },
       "class": "stated in a skill",
-      "sentence": "`spnutils repo promote <to> [--from <branch>]` moves a change up",
+      "sentence": "A promotion is one pull request `<from> → <to>`, merged by a merge commit once its required checks are met",
       "chapter": "04-capabilities/01-devex/01-lifecycle/03-build.md",
       "heading": "A workstream's branch, and its promotion",
       "decision": null,
@@ -4010,7 +4010,7 @@
         "skill": "spn-devex/deliver"
       },
       "class": "stated in a skill",
-      "sentence": "A `hotfix/<subject>` is cut from `main` for production, or from `uat` or `qa` where only that environment needs the fix, never from `develop`. It merges by a pull request back into the branch it came from, and `spnutils repo backmerge <branch>` then merges it into each permanent branch below that one, in order, down to `develop`",
+      "sentence": "A `hotfix/<subject>` is cut from `main` for production, or from `uat` or `qa` where only that environment needs the fix, never from `develop`. It merges by a pull request back into the branch it came from, and is then merged down into each permanent branch below that one, in order, down to `develop`, one pull request each (`main → uat`, `uat → qa`, `qa → develop`), each merged by a merge commit",
       "chapter": "02-constructs/01-devex/01-lifecycle/03-build.md",
       "heading": "Direction rules — rules that keep direction",
       "decision": null,
@@ -5600,6 +5600,25 @@
           "plugin": "spn-devex",
           "path": "skills/deliver/SKILL.md",
           "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.146",
+      "level": "MUST",
+      "params": {
+        "check": "runbook-form"
+      },
+      "class": "checked",
+      "sentence": "A git operation is run as `git` or `gh`, and never through a `spnutils` wrapper",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/03-build.md",
+      "heading": "A workstream's branch, and its promotion",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "How a change moves up"
         }
       ]
     },

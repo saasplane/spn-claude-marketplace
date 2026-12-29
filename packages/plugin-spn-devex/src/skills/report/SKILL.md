@@ -13,7 +13,7 @@ description: Write one of the four reports on a repository — progress (how far
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/05-docs-pages.md",
-        "seen": "f5b597f6"
+        "seen": "2acfbdf3"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
