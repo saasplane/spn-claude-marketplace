@@ -256,10 +256,13 @@ function copyTemplates(book) {
   return { written, pluginOnly: filesUnder(PLUGIN_TEMPLATES).filter((file) => !held.has(file)) };
 }
 
-/** The book's surface specs, and where spn-surface carries their exact copies (RULE.SUPPORT.SURFACE.601): the catalogue's folder and base's. */
+/**
+ * The book's surface specs, and where spn-surface carries their exact copies (RULE.SUPPORT.SURFACE.601): the catalogue's folder, base's,
+ * and the page templates (RULE.SUPPORT.SURFACE.719), which `spnutils apps surface review` reads where no checkout of the book stands.
+ */
 const BOOK_SPECS = join("docs", "specs", "surface");
 const PLUGIN_SPECS = join(PACKAGES, "plugin-spn-surface", "src", "refs", "specs", "surface");
-const SPEC_FOLDERS = ["catalogue", join("languages", "base")];
+const SPEC_FOLDERS = ["catalogue", join("languages", "base"), "templates"];
 
 /**
  * Each spec file against the contract's state for it, with the validators of @saasplane/support-contract-ts this build bundles,
@@ -272,6 +275,8 @@ async function specProblems(folder, files) {
   const schemaOf = (file) => {
     const name = file.split("/").pop();
     if (file.startsWith("catalogue/")) return name === "spcatalogue.json" ? contract.SPSurfaceCatalogueSchema : contract.SPSurfaceCatalogueCategoryFileSchema;
+    // A contract released before the templates has no schema for them: the file is copied, and read against the contract next release.
+    if (file.startsWith("templates/")) return contract.SPSurfacePageTemplateSchema ?? null;
     if (name === "spdl.json") return contract.SPSurfaceLanguageSchema;
     if (name === "types.json") return contract.SPSurfaceDataTypesSchema;
     if (name === "samples.json") return contract.SPSurfaceSamplesSchema;
@@ -281,7 +286,9 @@ async function specProblems(folder, files) {
   };
   const problems = [];
   for (const file of files.filter((one) => one.endsWith(".json"))) {
-    const parsed = support.prepareZodDocument(JSON.parse(readFileSync(join(folder, file), "utf8")), schemaOf(file));
+    const schema = schemaOf(file);
+    if (schema === null) continue;
+    const parsed = support.prepareZodDocument(JSON.parse(readFileSync(join(folder, file), "utf8")), schema);
     if (!parsed.success) problems.push(`${file}: ${parsed.error.issues.slice(0, 3).map((issue) => `${issue.path.join(".")} ${issue.message}`).join("; ")}`);
   }
   return problems;
