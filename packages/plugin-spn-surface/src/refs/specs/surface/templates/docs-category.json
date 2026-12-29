@@ -31,7 +31,7 @@
       "part": "doors",
       "container": "EXPLAIN_DOORS.DOOR_CARDS",
       "maxScreens": null,
-      "maxItems": 24
+      "maxItems": 36
     },
     {
       "part": "footer",
@@ -56,7 +56,7 @@
     {
       "value": "sections",
       "from": "LANGUAGE",
-      "ref": "the base language's recipe DOCS_CATEGORY (categories.RESOURCES.PAGES.values.recipes)"
+      "ref": "the base language's recipe DOCS_CATEGORY (categories.RESOURCES.PAGES.values.recipes); the doors hold at most 36, as SHOWCASE_OVERVIEW's do for the same page kind DOCS_CATEGORY_INDEX: the foundation's book holds 28 categories at three depths, every one a door A to Z on /categories (12-29 review)"
     },
     {
       "value": "requiredParts",

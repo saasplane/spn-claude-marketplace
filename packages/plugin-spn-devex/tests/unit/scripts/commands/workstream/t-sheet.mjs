@@ -228,7 +228,7 @@ console.log("\n=== check: the budgets a sheet can move, before and projected aft
 {
   const budgets = sheet("check", "N001");
   ok("[MKT.HOOKS.324] check prints the session start's size against its ceiling, as measured now", /session start +[\d,]+ of 9,600 characters now/.test(budgets.out), budgets.out);
-  ok("[MKT.HOOKS.324] and the tool-call hook's added time, as measured now", /tool-call hook +[\d.]+ ms added now/.test(budgets.out), budgets.out);
+  ok("[MKT.HOOKS.324] and the tool-call hook's added time, as measured now", /tool-call hook +[\d.]+ of 100 ms added now/.test(budgets.out), budgets.out);
   ok("[MKT.HOOKS.324] with no figure on the sheet the projection says it is unchanged", (budgets.out.match(/unchanged/g) ?? []).length === 2, budgets.out);
   const data = json(sheetFile);
   data.budgets = { sessionStart: 7000, toolHook: 90 };
@@ -239,8 +239,20 @@ console.log("\n=== check: the budgets a sheet can move, before and projected aft
   writeFileSync(sheetFile, JSON.stringify(data, null, 2));
   const over = sheet("check", "N001");
   ok("[MKT.HOOKS.324] a projection past the ceiling is a finding and exits 1", over.code === 1 && over.out.includes("12,000") && /past the 9,600 ceiling/.test(over.out), over.out);
+  // THE TOOL HOOK'S CEILING (RULE.DEVEX.AGENT.244), and the budget set by its own command rather than a whole-sheet write.
   delete data.budgets;
   writeFileSync(sheetFile, JSON.stringify(data, null, 2));
+  const R = "[MKT.SCRIPTS.800] [RULE.DEVEX.AGENT.244]";
+  const set = sheet("edit", "N001", "--budget", "toolHook=140");
+  ok(`${R} --budget sets one figure of the sheet's budgets, and nothing else`, set.code === 0 && json(sheetFile).budgets?.toolHook === 140 && json(sheetFile).entries.length === data.entries.length, set.out);
+  const hookOver = sheet("check", "N001");
+  ok(`${R} a projected tool-call hook past 100 ms is a finding and exits 1`, hookOver.code === 1 && /projected at 140 ms, past the 100 ms ceiling/.test(hookOver.out), hookOver.out);
+  ok(`${R} a budget with an entry, an unknown name, and a figure that is no number are refused`,
+    sheet("edit", "N001", "E1", "--budget", "toolHook=50").code !== 0 && sheet("edit", "N001", "--budget", "speed=5").out.includes("the budgets are sessionStart and toolHook")
+      && sheet("edit", "N001", "--budget", "toolHook=fast").out.includes("as no figure"), "");
+  const cleared = json(sheetFile);
+  delete cleared.budgets;
+  writeFileSync(sheetFile, JSON.stringify(cleared, null, 2));
 }
 
 console.log("\n=== drop");

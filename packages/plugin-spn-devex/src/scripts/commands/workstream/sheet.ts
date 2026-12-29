@@ -222,9 +222,25 @@ const EDIT_LISTS:Record<string, keyof SheetEntry> = {
 
 function edit(args: string[]): number {
   const words = readWords(args, {
-    what: VALUE, op: ENTRY_OPS, file: VALUE, "decided-by": VALUE, facts: VALUE, then: VALUE, rules: VALUE, callers: VALUE, docs: VALUE, book: VALUE, tiers: VALUE, credits: VALUE, trace: VALUE, judged: FLAG, mechanical: FLAG, kind: ENTRY_KINDS, command: VALUE, proof: VALUE, landed: VALUE,
+    what: VALUE, op: ENTRY_OPS, file: VALUE, "decided-by": VALUE, facts: VALUE, then: VALUE, rules: VALUE, callers: VALUE, docs: VALUE, book: VALUE, tiers: VALUE, credits: VALUE, trace: VALUE, judged: FLAG, mechanical: FLAG, kind: ENTRY_KINDS, command: VALUE, proof: VALUE, landed: VALUE, budget: VALUE,
   });
   const [ref, id, ...more] = words.paths;
+  // A BUDGET IS THE SHEET'S, NOT AN ENTRY'S (RULE.DEVEX.AGENT.244): `--budget <name>=<value>` sets one figure of the header's `budgets`.
+  const budget = words.value("budget");
+  if (budget !== null) {
+    if (id) throw new UsageFault("sets a budget on the sheet, not on an entry: `sheet edit <workstream>/<arc> --budget <name>=<value>`.");
+    const [name, value] = budget.split("=").map((part) => part.trim());
+    if (!BUDGET_NAMES.includes(name as (typeof BUDGET_NAMES)[number])) throw new UsageFault(`reads \`${name}\` as no budget: the budgets are ${BUDGET_NAMES.join(" and ")}.`);
+    const figure = Number(value);
+    if (!value || !Number.isFinite(figure) || figure < 0) throw new UsageFault(`reads \`${value ?? ""}\` as no figure: \`--budget ${name}=<a number>\`.`);
+    const { ws, arc } = arcNamed(ref);
+    const sheet = sheetOf(ws, arc);
+    const budgets = { ...(sheet.budgets && typeof sheet.budgets === "object" ? sheet.budgets : {}), [name]: figure };
+    save(ws, arc, { ...sheet, budgets });
+    logEvent(ws, arc, "sheet", null, `budgets.${name} set to ${figure}`);
+    console.log(`ok · ${arc} sheet · budgets.${name} = ${figure}`);
+    return 0;
+  }
   if (!id || more.length) throw new UsageFault("takes an arc and one entry: `sheet edit <workstream>/<arc> <E> [--what …] [--tiers …] …`.");
   const { ws, arc } = arcNamed(ref);
   const sheet = sheetOf(ws, arc);
@@ -824,6 +840,10 @@ export function sheetFindings(ws: string, arc: string): string[] {
 
 /** The session start's ceiling in characters; `events/orientation.ts` owns the number, and is not imported here because it is the heaviest module the commands could load. */
 const SESSION_START_CEILING = 9_600;
+/** The tool-call hook's ceiling: the median time it adds to a Bash call, in ms (RULE.DEVEX.AGENT.244). */
+export const TOOL_HOOK_CEILING_MS = 100;
+/** The budgets a sheet's header may give, each a figure `sheet edit --budget <name>=<value>` sets. */
+const BUDGET_NAMES = ["sessionStart", "toolHook"] as const;
 /** Files whose change can move each budget: the entries naming one of them have a figure to give. */
 const MOVES_SESSION_START = /(^|\/)(events\/orientation|lib\/builder|lib\/window)\.ts$|(^|\/)refs\//;
 const MOVES_TOOL_HOOK = /(^|\/)(events\/pretooluse|lib\/bash-timing|lib\/window|lib\/go-plan|lib\/workstream|lib\/command-reader)\.ts$|(^|\/)checks\/|plugin-support-lib\/src\/lib\/(command|timing)\.ts$/;
@@ -876,7 +896,13 @@ function budgetLines(root: string, sheet: Sheet): { lines: string[]; findings: s
   const runs = [0, 1, 2].map(() => runHook("pretooluse", [], { hook_event_name: "PreToolUse", tool_name: "Bash", tool_input: { command: "ls" } }, root));
   const times = runs.flatMap((run) => (run ? [run.ms] : [])).sort((a, b) => a - b);
   const hook = projection("toolHook", MOVES_TOOL_HOOK, " ms");
-  lines.push(`budgets · tool-call hook  ${times.length ? `${Math.round(times[Math.floor(times.length / 2)])} ms added now` : "not measured"} · ${hook.text}`);
+  const median = times.length ? Math.round(times[Math.floor(times.length / 2)]) : null;
+  lines.push(`budgets · tool-call hook  ${median === null ? "not measured" : `${median} of ${TOOL_HOOK_CEILING_MS} ms added now`} · ${hook.text}`);
+  // THE CEILING IS THE BUNDLE'S: the hook a window runs is `dist/events/pretooluse.mjs`, and the source form pays a type strip on every start,
+  // so a run from source reports its time and is held to no ceiling.
+  if (median !== null && median > TOOL_HOOK_CEILING_MS && hookFile("pretooluse")?.endsWith(".mjs"))
+    findings.push(`the tool-call hook adds ${median} ms to a Bash call, past the ${TOOL_HOOK_CEILING_MS} ms ceiling`);
+  if (hook.value !== null && hook.value > TOOL_HOOK_CEILING_MS) findings.push(`the tool-call hook is projected at ${hook.value} ms, past the ${TOOL_HOOK_CEILING_MS} ms ceiling`);
   return { lines, findings };
 }
 
@@ -899,7 +925,7 @@ function check(args: string[]): number {
 
 export const actions: Record<string, Action> = {
   write: { describe: "write the arc's whole sheet from a file, every entry validated and every fact one the arc holds", usage: "<workstream>/<arc> --file <sheet.json>", run: write },
-  edit: { describe: "change one entry of the sheet; a missing entry is refused, and `sheet write` is named", usage: "<workstream>/<arc> <E> [--what …] [--op …] [--file …] [--decided-by …] [--facts …] [--then …] [--rules …] [--callers …] [--docs …] [--book …] [--tiers unit=ID,ID;contract=ID] [--credits ID,ID|none] [--trace \"…\"] [--judged|--mechanical] [--kind change|step] [--command \"…\"] [--proof \"…\"] [--landed <sha,sha>|none]", run: edit },
+  edit: { describe: "change one entry of the sheet, or with --budget one figure of the sheet's budgets; a missing entry is refused, and `sheet write` is named", usage: "<workstream>/<arc> <E> [--what …] [--op …] [--file …] [--decided-by …] [--facts …] [--then …] [--rules …] [--callers …] [--docs …] [--book …] [--tiers unit=ID,ID;contract=ID] [--credits ID,ID|none] [--trace \"…\"] [--judged|--mechanical] [--kind change|step] [--command \"…\"] [--proof \"…\"] [--landed <sha,sha>|none] · <workstream>/<arc> --budget sessionStart|toolHook=<number>", run: edit },
   drop: { describe: "take an entry out of the sheet; --note carries why into its one log line", usage: "<workstream>/<arc> <E> --note \"…\"", run: drop },
   show: { describe: "print the sheet, or one row's or one go part's entries; --json prints every field", usage: "<workstream>/<arc> [--row <id>] [--part <part>] [--json]", run: show },
   patch: { describe: "keep an entry's uncommitted change as a diff against the commit its facts pin and name it in the entry; the worktree file is never changed, and a change already committed is refused with the `sheet edit --landed <shas>` line that names its commits; --trace and --judged/--mechanical are recorded with it", usage: "<workstream>/<arc> <E> [--trace \"…\"] [--judged|--mechanical]", run: patch },

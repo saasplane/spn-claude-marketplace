@@ -56,7 +56,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "The four token levers are hooks that refuse or note, not lines of prose",
-        "seen": "b110454c"
+        "seen": "a161e492"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -554,6 +554,8 @@ its `agent`, so the cost of a child is read from telemetry as a window's is (`RU
 | a file read | 20 KB | a `Read` of a file over 20 KB without a range passes with a one-line note that names the size and the ranged form to use: search first, then read the lines needed. It is a note and not a refusal, because the refusal taught what the next call had to do anyway and cost a retry |
 | a command's output | 10 KB | a command whose output passes 10 KB gets a note after the run, naming the form that writes the output to a file so the agent reads only the part it needs. It is a note and not a refusal, because the call has already run |
 | the session-start output | 9,500 characters | the harness's inline ceiling, chosen by need under it, as § *What every window carries before its first word is kept small* says |
+
+**A tool-call hook adds at most 100 ms to a Bash call** (`RULE.DEVEX.AGENT.244` · MUST · skill:spn-devex/build). The measure is the `PreToolUse` hook's whole process time on a Bash `ls`, the median of three runs, which `workstream sheet check` takes on every run. A sheet whose entries change the hook's files gives its projection as `budgets.toolHook`, set with `workstream sheet edit <arc> --budget toolHook=<ms>`, and the check refuses a measured or projected time past the ceiling.
 
 **A command group's usage is learned from the CLI's own usage error, and no check refuses a first write for want of reading it** (rule RULE.DEVEX.AGENT.163 · GUIDE). The error a command prints names the shape it wanted, so a check that sends the agent to read the usage first spends a call to say what the error says, and it refuses a read as a write when the word after the group is one it does not know. Every workspace command takes one address, `<NNN>/<arc>`, `<NNN>/q<nn>` or `<NNN>/s<nn>`, or the bare arc, `q<nn>` or `s<nn>` where the window holds one workstream, so the shape is learned once. An arc is `N<nnn>`, `ideate` or `follow-ups`, and no other value.
 

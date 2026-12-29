@@ -100,12 +100,15 @@ export function workspaceMapOf(root: string): WorkspaceMap {
     repos.push(out);
   }
   // A repository follows every repository it consumes, the foundation first, ties by folder name; a cycle is unplaced, both members.
+  // AN AGENT IMPROVEMENT LANDS FIRST (RULE.DEVEX.WORKSPACE.784): among the repositories free to go next, the plugins' repository goes right after the
+  // foundation and before the rest, so its parts lead the plan; a part that needs nothing of it still runs beside it, as its waits say.
   const placed = repos.filter((one) => !one.unread);
   const order: string[] = [];
   const unplaced = repos.filter((one) => one.unread).map((one) => one.repo);
   const waiting = new Set(placed.map((one) => one.repo));
+  const lead = (repo: string): number => { const world = placed.find((one) => one.repo === repo)?.world; return world === "FOUNDATION" ? 0 : world === "CLAUDE_MARKETPLACE" ? 1 : 2; };
   while (waiting.size) {
-    const next = [...waiting].sort((a, b) => Number(placed.find((one) => one.repo === b)?.world === "FOUNDATION") - Number(placed.find((one) => one.repo === a)?.world === "FOUNDATION") || a.localeCompare(b))
+    const next = [...waiting].sort((a, b) => lead(a) - lead(b) || a.localeCompare(b))
       .find((repo) => placed.find((one) => one.repo === repo)!.consumes.every((one) => !waiting.has(one.repo) || !members.includes(one.repo)));
     if (!next) { for (const repo of waiting) unplaced.push(repo); break; }
     order.push(next); waiting.delete(next);

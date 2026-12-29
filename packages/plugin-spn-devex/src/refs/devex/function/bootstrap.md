@@ -18,7 +18,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "aea7a0c2"
+        "seen": "5a6b6a71"
       }
     ]
   }

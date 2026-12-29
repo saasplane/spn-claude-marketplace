@@ -1,0 +1,106 @@
+{
+  "kind": "DOCS_NOT_FOUND",
+  "pageKind": "COMMON_NOT_FOUND",
+  "title": "Docs not found",
+  "category": "RESOURCES",
+  "maxContentWidth": 1400,
+  "isSharedEdge": true,
+  "head": {
+    "maxHeight": {
+      "1440": 450,
+      "390": 422
+    },
+    "role": "MEDIUM"
+  },
+  "requiredParts": [
+    "hero",
+    "footer"
+  ],
+  "marks": {
+    "category": "REQUIRED"
+  },
+  "sections": [
+    {
+      "part": "hero",
+      "container": "INTRO_HERO.WORDS_ALONE",
+      "maxScreens": 0.5,
+      "maxItems": null
+    },
+    {
+      "part": "doors",
+      "container": "EXPLAIN_DOORS.DOOR_CARDS",
+      "maxScreens": 1.2,
+      "maxItems": 12
+    },
+    {
+      "part": "footer",
+      "container": "COMMON_FOOTER",
+      "maxScreens": null,
+      "maxItems": null
+    }
+  ],
+  "text": {
+    "title": {
+      "clip": "NEVER",
+      "maxChars": null
+    },
+    "summary": {
+      "clip": "NEVER",
+      "maxChars": 160
+    }
+  },
+  "gapBeforeFooter": "section-*-room",
+  "maxBelowFooter": 0,
+  "basis": [
+    {
+      "value": "sections",
+      "from": "LANGUAGE",
+      "ref": "the base language's recipe DOCS_NOT_FOUND (categories.RESOURCES.PAGES.values.recipes), in the catalogue's COMMON_NOT_FOUND order for RESOURCES: INTRO_HERO words alone, EXPLAIN_DOORS, COMMON_FOOTER"
+    },
+    {
+      "value": "requiredParts",
+      "from": "LANGUAGE",
+      "ref": "the base language's recipe DOCS_NOT_FOUND: every section it does not mark optional; the doors are optional, since a site with fewer than two categories that hold pages draws none"
+    },
+    {
+      "value": "head.role",
+      "from": "LANGUAGE",
+      "ref": "the base language's recipe DOCS_NOT_FOUND (categories.RESOURCES.PAGES.values.recipes)"
+    },
+    {
+      "value": "head.maxHeight",
+      "from": "LANGUAGE",
+      "ref": "the base language's recipe DOCS_NOT_FOUND: the hero stands at most 0.5 screen, of 900 px at 1440 and 844 at 390, as DOCS_CATEGORY's does; measured 2026-12-29 on the foundation's docs site: 411 px at 1440"
+    },
+    {
+      "value": "text",
+      "from": "BOOK",
+      "ref": "RULE.SUPPORT.SURFACE.111: a line cuts nothing it draws, with no ellipsis and no clamp; a page's description is one sentence of at most 160 characters (the docs page header, 04-docs/02-document.md)"
+    },
+    {
+      "value": "isSharedEdge",
+      "from": "BOOK",
+      "ref": "RULE.SUPPORT.SURFACE.414: the words of every section and the bar's items share one edge at every width"
+    },
+    {
+      "value": "gapBeforeFooter",
+      "from": "BOOK",
+      "ref": "RULE.SUPPORT.SURFACE.414: a section owns its room and what it holds adds none, so the footer follows the last section's own room"
+    },
+    {
+      "value": "maxBelowFooter",
+      "from": "DECISION",
+      "ref": "the review-tool contract, 12-29: the 136 px band under a footer is a fault, so nothing stands below it"
+    },
+    {
+      "value": "maxContentWidth",
+      "from": "BOOK",
+      "ref": "RULE.SUPPORT.SURFACE.281: a public site's page stands in the XWIDE box, at most 1400 px"
+    },
+    {
+      "value": "marks.category",
+      "from": "DECISION",
+      "ref": "Q275 A: a Docs domain names its icon, and it shows wherever its door stands, the not-found page's doors among them"
+    }
+  ]
+}
