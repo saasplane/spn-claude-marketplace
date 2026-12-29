@@ -8984,7 +8984,7 @@
             },
             "where": "READ_ARTICLE: an article, a text page"
           },
-          "lengthSource": "the book's docs rules: a heading below a section's at most five words with no comma (RULE.DEVEX.WORKSPACE.451); a page's short name at most three words (05-pages.md, the short name); a paragraph gives a reason in at most 60 words and a list holds at most 7 items each under 25 words (06-blocks.md); one clause per sentence, none past twenty-five words (RULE.DEVEX.WORKSPACE.106)"
+          "lengthSource": "the book's docs rules: a heading a rail shows is a name of at most three words before its dash, four warned and five refused (RULE.DEVEX.WORKSPACE.518); a page's short name at most three words (05-pages.md, the short name); a paragraph gives a reason in at most 60 words and a list holds at most 7 items each under 25 words (06-blocks.md); one clause per sentence, none past twenty-five words (RULE.DEVEX.WORKSPACE.106)"
         },
         "status": "BUILT"
       },
@@ -9071,7 +9071,7 @@
               "max": 3
             }
           },
-          "lengthSource": "the book's docs rules: a heading below a section's at most five words with no comma (RULE.DEVEX.WORKSPACE.451); a page's short name at most three words (05-pages.md, the short name); a paragraph gives a reason in at most 60 words and a list holds at most 7 items each under 25 words (06-blocks.md); one clause per sentence, none past twenty-five words (RULE.DEVEX.WORKSPACE.106)"
+          "lengthSource": "the book's docs rules: a heading a rail shows is a name of at most three words before its dash, four warned and five refused (RULE.DEVEX.WORKSPACE.518); a page's short name at most three words (05-pages.md, the short name); a paragraph gives a reason in at most 60 words and a list holds at most 7 items each under 25 words (06-blocks.md); one clause per sentence, none past twenty-five words (RULE.DEVEX.WORKSPACE.106)"
         },
         "status": "BUILT"
       },
