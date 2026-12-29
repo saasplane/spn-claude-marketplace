@@ -1,7 +1,7 @@
 {
   "kind": "SHOWCASE_HOME",
   "pageKind": "RESOURCES_HOME",
-  "title": "Showcase home",
+  "title": "Showcase site Home",
   "category": "RESOURCES",
   "maxContentWidth": null,
   "isSharedEdge": true,
@@ -14,26 +14,59 @@
   },
   "requiredParts": [
     "hero",
+    "problem",
+    "features",
     "doors",
+    "showcase",
     "footer"
   ],
   "marks": {},
   "sections": [
     {
       "part": "hero",
-      "container": "INTRO_HERO.WORDS_ALONE",
+      "container": "INTRO_HERO",
       "maxScreens": 0.6,
       "maxItems": null
     },
     {
+      "part": "problem",
+      "container": "INTRO_PROBLEM",
+      "maxScreens": null,
+      "maxItems": 3
+    },
+    {
+      "part": "features",
+      "container": "EXPLAIN_FEATURES",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
       "part": "doors",
-      "container": "EXPLAIN_DOORS.DOOR_CARDS",
-      "maxScreens": 1.2,
-      "maxItems": 12
+      "container": "EXPLAIN_DOORS",
+      "maxScreens": null,
+      "maxItems": 4
+    },
+    {
+      "part": "features",
+      "container": "EXPLAIN_FEATURES",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "showcase",
+      "container": "EXPLAIN_SHOWCASE",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "doors",
+      "container": "EXPLAIN_DOORS",
+      "maxScreens": null,
+      "maxItems": 3
     },
     {
       "part": "footer",
-      "container": "COMMON_FOOTER.SHORT",
+      "container": "COMMON_FOOTER",
       "maxScreens": null,
       "maxItems": null
     }
@@ -69,7 +102,7 @@
     {
       "value": "head.maxHeight",
       "from": "LANGUAGE",
-      "ref": "the base language's recipe SHOWCASE_HOME (categories.RESOURCES.PAGES.values.recipes): the hero stands at most 0.6 screen, of 900 px at 1440 and 844 at 390; measured 2026-12-29 on the fixed sites at 1440x900 and 390x844: a package's Home head ends at 709 px on Base and 769 on Data at 1440"
+      "ref": "the base language's recipe SHOWCASE_HOME (categories.RESOURCES.PAGES.values.recipes): the site's Home, the page the showcase opens on; its hero stands at most 0.6 screen, of 900 px at 1440 and 844 at 390, so the problem it ends starts in the first screen (the lead, 12-29: the site Home takes SHOWCASE_HOME and its 540 px)"
     },
     {
       "value": "text",

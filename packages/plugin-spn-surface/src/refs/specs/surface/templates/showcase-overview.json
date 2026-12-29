@@ -26,6 +26,12 @@
       "maxItems": null
     },
     {
+      "part": "features",
+      "container": "EXPLAIN_FEATURES",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
       "part": "doors",
       "container": "EXPLAIN_DOORS.DOOR_CARDS",
       "maxScreens": null,
@@ -33,7 +39,7 @@
     },
     {
       "part": "footer",
-      "container": "COMMON_FOOTER.SHORT",
+      "container": "COMMON_FOOTER",
       "maxScreens": null,
       "maxItems": null
     }
@@ -54,7 +60,7 @@
     {
       "value": "sections",
       "from": "LANGUAGE",
-      "ref": "the base language's recipe SHOWCASE_OVERVIEW (categories.RESOURCES.PAGES.values.recipes)"
+      "ref": "the base language's recipe SHOWCASE_OVERVIEW (categories.RESOURCES.PAGES.values.recipes): the site's Packages, Sample apps and Resource sites, a package's Home (with its features, optional) and a group's or a unit's Overview"
     },
     {
       "value": "requiredParts",
