@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/README.md",
-        "seen": "28c5001e"
+        "seen": "485040b7"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "2627f069"
+        "seen": "bb6fe62b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -27,11 +27,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-        "seen": "4e03cec5"
+        "seen": "6477acfe"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
-        "seen": "b6755443"
+        "seen": "22e67682"
       },
       {
         "path": "spn-foundation/CONCEPT.md",
@@ -214,7 +214,7 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 | Repository kind | Public sites | Private sites |
 | --- | --- | --- |
 | WORKSPACE, one for each organization | `docs/`: the organization's site, with a page for each product | `insights/`: every repository's reports and dashboards |
-| FOUNDATION | none until SaaS Plane opens | `docs/`: the book · `guides/` · `changelog/` |
+| FOUNDATION | `docs/`: the book · `changelog/`: the standard's changes | `guides/` |
 | APPS, many | `guides/` · `changelog/`, and a platform's customer-facing `help/` and `blog/`, and a product's own sites, each under its own code | `docs/`, and a platform's `guides/` and `surface/` |
 | INFRA, one for each organization | `changelog/` once it releases its estate packages · `guides/` once one is written | `docs/` |
 | CLAUDE_MARKETPLACE | none | `docs/` · `guides/` |
@@ -224,7 +224,7 @@ A repository's reports are the workspace's Insights pages, so `reports` is no si
 
 **Each site has one purpose, and the repository's kind decides what it covers** (`RULE.DEVEX.WORKSPACE.730` · MUST · skill:spn-devex/build). `docs` is the repository's book, drawn from its `docs/`; `guides` the tasks of working with it, and in the foundation the stack-agnostic tasks of working the SaaS Plane way; `changelog` what changed, and in the foundation the standard's changes (`RULE.DEVEX.WORKSPACE.731` · MUST · skill:spn-devex/deliver).
 
-**A site is private when its words are for the team.** Support's docs and reports are private, and so are Platform's docs, guides and surface. The sites a customer or a visitor reads, a product's website, help, changelog and blog, become fully public at beta and not before: every site is private through alpha, and a site that stays internal stays private at every stage. Beta runs in the production environment and is closed, with no public sign-up page unless the developer, or a partner for its product, decides to open one; the website offers *request access* in place of *sign up*, and people come in by invitation. SaaS Plane follows the same pattern, with only its website and its legal pages public, and the Foundation's own sites, the book included, stay private until SaaS Plane opens. Every repository that keeps a docs tree, other than the foundation and the workspace, builds a private DOCS site, and the workspace's docs site stays public, so the organization's page for each product is the only docs a visitor reads (`RULE.DEVEX.WORKSPACE.656` · MUST · skill:spn-devex/build).
+**A site is private when its words are for the team.** Support's docs and reports are private, and so are Platform's docs, guides and surface. The sites a customer or a visitor reads, a product's website, help, changelog and blog, are public and go live at beta, and a site that stays internal is private at every stage. **A site's estate row declares the exposure the site is meant to have, and nothing is reachable until the cloud apply pushes it** (`RULE.DEVEX.WORKSPACE.781` · MUST · skill:spn-devex/build): the row is written once with the value it keeps, never with a temporary private value for alpha, and the stage decides when the apply runs, never what the row reads. Beta runs in the production environment and is closed, with no public sign-up page unless the developer, or a partner for its product, decides to open one; the website offers *request access* in place of *sign up*, and people come in by invitation. SaaS Plane follows the same pattern: its website, its legal pages, the book's docs site and the standard's changelog are public, and the Foundation's guides site is private. Every repository that keeps a docs tree, other than the foundation and the workspace, builds a private DOCS site, and the workspace's docs site stays public, so the organization's page for each product is the only docs a visitor reads (`RULE.DEVEX.WORKSPACE.656` · MUST · skill:spn-devex/build).
 
 **The base language's Surface site is Support's, and the foundation builds none** (`RULE.DEVEX.WORKSPACE.681` · MUST · skill:spn-devex/build). Support hosts the site that shows the foundation's `base` language and draws each of its page kinds from Support's showcase units on the Atelier dataset. Four repositories hold a Surface site, each at most one: Support, the platform, the hiring repository and Launchpad.
 

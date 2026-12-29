@@ -13,7 +13,7 @@ description: Open the door of an empty workspace and start a partner's new platf
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/00-bootstrap.md",
-        "seen": "0ecde882"
+        "seen": "552a484e"
       }
     ]
   }
@@ -59,7 +59,7 @@ The ground is what must exist before you can create a repository or stand an est
 1. **001, the organization and the first product, always made.** A conversation with no Docker: the purpose (written into the workspace's starter README, `refs/devex/workspace/docs/templates/docs/purpose/starter-template.md`, with Why › Industry the industry brief that the product plugin's `brief` skill writes from named, dated sources), the map of products with each one's planned repository, the industry brief, the brand basics, the team, the goals blueprint, and who pays with the model options. The first product is shaped in the same first conversation, because the industry and the product are understood together: its purpose and people, journeys and planned behaviours, domains with their boundaries, regulated data, plans and limits, and the design language once the founder has named two sites they like and one they do not.
 2. **002, that product's first build.** The repositories created from the product map, each concept written from the domains 001 decided, the contract, the dataset checked against it, the apps and the web module, the website draft and legal drafts, then the service, its migrations and the local estate, where Docker and the keys are checked, and a journey test. Each decided part lands as a commit, and only the sites it feeds are drawn again; alpha, beta and launch are release marks, never workstreams.
 
-After them the partner opens small workstreams and you suggest each next one; never lay the whole foundation out ahead of the answers. **Each workstream reads only its own part of the layout data.** Sites start private, and you advise when one turns public, by stage: customer-facing sites open at beta, with sign-up closed until the partner decides otherwise. The walk below, the parts, the read-back and the first build's acts, is the material those workstreams take from the layout data.
+After them the partner opens small workstreams and you suggest each next one; never lay the whole foundation out ahead of the answers. **Each workstream reads only its own part of the layout data.** Write each site's estate row with the exposure it will keep, public for a customer-facing site and private for the team's; nothing is reachable until the cloud apply pushes it, and customer-facing sites go live at beta, with sign-up closed until the partner decides otherwise. The walk below, the parts, the read-back and the first build's acts, is the material those workstreams take from the layout data.
 
 ### The chat questions, before anything is written
 

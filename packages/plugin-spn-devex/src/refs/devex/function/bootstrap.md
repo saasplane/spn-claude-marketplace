@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/00-bootstrap.md",
-        "seen": "0ecde882"
+        "seen": "552a484e"
       },
       {
         "path": "spn-foundation/docs/02-constructs/04-launchpad/01-control-plane.md",
@@ -18,7 +18,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "655399bf"
+        "seen": "16a107a1"
       }
     ]
   }
@@ -42,7 +42,7 @@ Follow this walk from an empty folder to one sample platform answering on the la
   - **001, the organization and its first product, is always made.** It holds the industry brief, the organization's purpose, people, functions, teams and measures, the map of products with each one's lead repository and owning team, the first product's purpose, people, journeys, goals and domains, the organization's estate, and the design language. It is a conversation and needs no Docker. It leaves the workspace repository's docs, the infra repository declaring the organization layer without standing it up, and the Workspace docs site opening on its Concept page.
   - **002 is that product's first build.** It creates the repositories from the product map and writes each concept from the domains 001 decided, then builds the contract and the units, the platform and its first module, the first environment and the first screens; Docker and the keys are checked there, the dataset is swapped for the service behind the same client, and release 0.1 feeds the Changelog, the Guides and the Reports.
   - **Each workstream takes its own part of the layout data**, which is `refs/devex/workspace/foundation-layout.json`; `spn-devex workstream layout` writes and keeps it (`refs/devex/workspace/workstream.md` § Written from a layout). A module's states, contract, schema and journeys are decided when that module's product is shaped.
-  - **Sites start private.** The agent advises when a site turns public, and by stage: customer-facing sites open at beta, with sign-up closed until the partner decides otherwise.
+  - **Sites are declared as they are meant to be.** The agent writes each site's estate row with the exposure it will keep, public for a customer-facing site and private for the team's, and nothing is reachable until the cloud apply pushes it (`RULE.DEVEX.WORKSPACE.781` · MUST · skill:spn-devex/build). The stage decides when that apply runs: customer-facing sites go live at beta, with sign-up closed until the partner decides otherwise.
   - **The brand is asked in the organization's workstream**, and every answer may be *not yet*.
 - **Each web app's surface categories are named** (`RULE.DEVEX.FUNCTION.109` · MUST · skill:spn-devex/bootstrap), `MARKETING`, `RESOURCES`, `MARKETPLACE`, `DASHBOARD` or `PORTAL`, and never only `SITE` or `APP`. They are read from the person the app is for, which the first questions already ask, so no new question is asked at day 0; the scaffold writes the app's `spsurface.json` naming the partner's language, and its `src/spn.surface.json` with a theme for each category, the app's own and never written from the language.
 - **The joining path asks one question, where the team lives** (`RULE.DEVEX.FUNCTION.107` · MUST · skill:spn-devex/bootstrap), then mints the workspace, clones and wires the repositories the estate declares, walks the sign-ins and the team's keys, runs the stack from the pinned versions, and closes on an onboarding read at the newcomer's first task. It asks no estate question and creates nothing beyond the local workspace.
