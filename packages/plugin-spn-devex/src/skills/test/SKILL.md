@@ -38,7 +38,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "The selective loop — what runs while work is under way",
-        "seen": "9d1be8e0"
+        "seen": "117117c5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/13-tests.md",
@@ -53,17 +53,17 @@ description: What proves a behaviour, at which tier, and what a passing suite do
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
         "section": "Guides — the site beside the tree",
-        "seen": "0c63f52c"
+        "seen": "587ae21f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "An order is one delegated execution, and every order follows the same rules",
-        "seen": "88c77a16"
+        "seen": "29a41b9f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "When a whole tier runs",
-        "seen": "d73b8e45"
+        "seen": "75262a88"
       }
     ]
   }
@@ -192,6 +192,8 @@ A **double** stands in for a collaborator and belongs to the unit tier only; a *
 
 **While work is under way, the agent runs the files of what it touched, and no whole tier** (`RULE.DEVEX.WORKSPACE.712` · MUST · skill:spn-devex/execute). A whole tier answers a question about every row a node holds, and a change to one module asks about a few of them. With a verdict for each file, the files the change did not reach are not run again, so the question the loop asks is which files lack a verdict. The loop holds for the unit, component, contract and integration tiers, in every kind. Journeys are not part of it, because they need a quiesced running stack.
 
+**A run chooses its nodes from what changed** (`RULE.SUPPORT.APPS.371` · MUST · skill:spn-devex/execute). While a workstream builds and the developer reviews, the iteration run is `spnutils apps test <tier> <run> --affected [--base <ref>]`: the changed nodes and every node that depends on one, with the skipped ones named in the run file. **The full runs wait for the developer's last review** (`RULE.DEVEX.WORKSPACE.777` · MUST · check:test-run): the go's final phase runs every node the workstream changed and its dependents once, at every tier it owes, reusing each matching green verdict, and a change after it takes the next full run (`RULE.DEVEX.WORKSPACE.778` · MUST · check:split-plan).
+
 **The plugin runs the loop on every write.** After the agent writes a source file, the post-write hook runs `spnutils repo prove --suite <that file's tests>` in the background and says the outcome in one line, on the next write. A file with no tests is skipped without a word, and the hook never blocks a write. The verdict a green file leaves is the same verdict the push gate and the release read, so a file proven here is not run again there.
 
 **An order's gate is `spnutils apps check` on each node it touched, and a part runs no test** (rule RULE.DEVEX.WORKSPACE.207 · MUST · check:doc-check). Documents come first, and then source. Then the agent type-checks each node it touched and stops. It runs no spec, no whole tier, no browser walk and no probe, because a tier run between passes repeats minutes of work for each defect it shows; every tier runs once, in the repository's full run, and a new case is shown red as the workstream chapter's Red-first tests section says. The arc's `PROOF` row keeps its place as the final re-check.
@@ -251,7 +253,7 @@ A path given to the runner is allowed here, because the node's own configuration
 - **A flake stays a finding until it is proven environmental.** A wider run is never the way to set one aside.
 - **For a partner, a whole tier means a whole tier of their own nodes.** A failure that points into a published package is a report to the platform, and not a wider run. A version move of the platform or of the toolchain changes every key and so reruns the files of every node, under one run name.
 
-**An arc's `PROOF` row is the one place inside an arc where the whole tiers are asked for** (`RULE.DEVEX.WORKSPACE.714` · MUST · skill:spn-devex/execute). It asks, on clean trees, that every tier of each node the arc touched is whole, so it runs only the files the arc's commits left without a verdict. The browser walks and the look run there too, once for the arc. An order runs none of them.
+**An arc's `PROOF` row is the one place inside an arc where the whole tiers are asked for** (`RULE.DEVEX.WORKSPACE.714` · MUST · skill:spn-devex/execute). It asks, on clean trees, that every tier of each node the arc touched is whole, so it runs only the files the arc's commits left without a verdict, and it lands on the full run of the go's final phase. The browser walks and the look run there too, once for the arc. An order runs none of them.
 
 **Before a push, each node the commits touch must have a verdict for every offline file it owes, at the tree being pushed.** The offline tiers are unit, component and integration without its live cases, and for an infra node its offline contract tier too. A source change touches every owed tier of its node, a case file touches its own tier, and a document touches none. A check refuses an agent's push when an owed file has no verdict for its key at `HEAD` (`RULE.DEVEX.WORKSPACE.281` · MUST · check:push-tiers): it asks `spnutils repo prove --plan` against the base, and the push passes only when the plan has nothing to run. On a refusal it names the packages and tiers whose files would run, and the command to prove them, `spnutils repo prove --base <base>`. A repository whose world has no `repo prove` yet, an estate node among them, keeps the older check, a whole, green run stamped on the tree at `HEAD`, and the refusal says so. The commit itself runs no test check of the agent's.
 

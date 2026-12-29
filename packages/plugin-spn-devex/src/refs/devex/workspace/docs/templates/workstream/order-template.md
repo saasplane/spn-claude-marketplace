@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/workstream/order-template.md",
         "section": null,
-        "seen": "e11ddf0b"
+        "seen": "845184fb"
       }
     ]
   },
@@ -85,6 +85,7 @@ model: {{sonnet}}                       # Sonnet for a written order; Opus only 
 claim: { by: "{{github login}}", until: "{{date}}" }   # who holds the order and until when; `order claim` and `order take` write it
 steps: [{{WRITE · GENERATE · REVIEW · TEST · PROVE · LAND, seeded from the runbooks the order runs}}]
 blockedBy: ["{{order id}}"]             # what must land first; [] when nothing
+writtenFor: { spn-devex: "{{0.186.0}}", spnutils: "{{31.0.0}}" }   # the versions the steps were written against; `go check` lists an order older than an install that changed its steps
 ---
 <!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An order's patch entries, and its life · § Usage lines, and what they build · § An order is one delegated execution, and every order follows the same rules
      and docs/04-capabilities/01-devex/01-lifecycle/runbooks/helper-order.md

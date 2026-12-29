@@ -17,6 +17,8 @@ import { type Places, refRoots } from "./work-map.ts";
 export type RunbookStep = { id: string; do: string; command: string | null; rule: string | null };
 export type Runbook = {
   id: string; title: string; stage: string; owner: string; version?: number;
+  /** The spn-devex version whose release changed the steps, where the head names one; an open order written before it is behind (RULE.DEVEX.WORKSPACE.779). */
+  changedIn?: string;
   triggers: string[]; steps: RunbookStep[];
   doneWhen: { check: string | null; artifact: string | null };
   blocking: boolean; trust: boolean;
@@ -37,6 +39,7 @@ export function parseRunbook(text: string, file: string): Runbook | null {
     if (typeof head.id !== "string" || typeof head.title !== "string" || !Array.isArray(head.triggers) || !Array.isArray(head.steps)) return null;
     return {
       id: head.id, title: head.title, stage: String(head.stage ?? ""), owner: String(head.owner ?? ""), version: head.version,
+      ...(typeof head.changedIn === "string" ? { changedIn: head.changedIn } : {}),
       triggers: head.triggers.map(String), steps: head.steps as RunbookStep[],
       doneWhen: { check: head.doneWhen?.check ?? null, artifact: head.doneWhen?.artifact ?? null },
       blocking: head.blocking === true, trust: head.trust === true, file,

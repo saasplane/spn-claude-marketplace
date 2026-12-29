@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "85d8989b"
+    "commit": "382e9296"
   },
   "rules": [
     {
@@ -1100,6 +1100,11 @@
       "heading": "A new window by presence",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/plugins.md",
+          "heading": "What a hook runs, and where its cache lives"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/agent/plugins.md",
@@ -5247,6 +5252,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "skills/release/SKILL.md",
+          "heading": "When to reach for it, and when not"
+        },
+        {
           "plugin": "spn-devex",
           "path": "skills/deliver/SKILL.md",
           "heading": "The rules this step holds"
@@ -5298,7 +5308,7 @@
         "skill": "spn-devex/deliver"
       },
       "class": "stated in a skill",
-      "sentence": "Four guards keep a local build out of everything that ships",
+      "sentence": "Five guards keep a local build out of everything that ships",
       "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
       "heading": "Local releases — a build handed to the next repository",
       "decision": null,
@@ -5458,6 +5468,98 @@
         {
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.143",
+      "level": "MUST",
+      "params": {
+        "check": "local-pin"
+      },
+      "class": "checked",
+      "sentence": "While a workstream iterates, its releases are local, and every local pin goes back to a registry release before anything leaves the machine",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/release/SKILL.md",
+          "heading": "When to reach for it, and when not"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "Local releases, and the switch-back before anything leaves the machine"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The gates, in order"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": ""
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.144",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "A plugin has a local release too",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "Local releases, and the switch-back before anything leaves the machine"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The gates, in order"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.145",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "A command-line build is installed from the store, and put back from the registry, by one command each",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "Local releases, and the switch-back before anything leaves the machine"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The gates, in order"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -6650,6 +6752,25 @@
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.UTILS.548",
+      "level": "MUST",
+      "params": {
+        "check": "env-keys"
+      },
+      "class": "checked",
+      "sentence": "A change that adds, renames or removes a key an app reads makes the same change in the keep region, in that change",
+      "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
+      "heading": "spnutils provisions the shape, and the agent manages the keys",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/utils/spnutils.md",
+          "heading": "The saasplane env — ~/.spnenv"
         }
       ]
     },
@@ -20599,7 +20720,7 @@
       "sentence": "A bookkeeping command never changes a file in a worktree",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "An arc keeps a change sheet, and only its commands write it",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.774",
       "restated": [
         {
           "plugin": "spn-devex",
@@ -20648,6 +20769,147 @@
           "plugin": "spn-devex",
           "path": "refs/devex/function/deliver.md",
           "heading": "Runbooks"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.777",
+      "level": "MUST",
+      "params": {
+        "check": "test-run"
+      },
+      "class": "checked",
+      "sentence": "A go's plan carries three phases, build and iterate, the review rounds and the final, and every part of it names its phase",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "The go's three phases",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/release/SKILL.md",
+          "heading": "When to reach for it, and when not"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/test.md",
+          "heading": "Re-running only what a change can reach"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The go's three phases"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The gates, in order"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": ""
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
+          "heading": "The selective loop: run the cases of what you touched"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.778",
+      "level": "MUST",
+      "params": {
+        "check": "split-plan"
+      },
+      "class": "checked",
+      "sentence": "A change made after the final phase's full run needs the full run again in the repositories it touches, and the close gate refuses a full run older than the last commit",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "The go's three phases",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/test.md",
+          "heading": "Re-running only what a change can reach"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The life of an arc, and every file it touches"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The go's three phases"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": ""
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
+          "heading": "The selective loop: run the cases of what you touched"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.779",
+      "level": "MUST",
+      "params": {
+        "check": "split-plan"
+      },
+      "class": "checked",
+      "sentence": "An order names its steps by the runbook and the command, and an open order takes the new steps when an install changes them",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "An order is one delegated execution, and every order follows the same rules",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "An order is one delegated execution, and every order follows the same rules"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": ""
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.780",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "A release is cut from `<repo>-release`, the set's own release checkout",
+      "chapter": "04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
+      "heading": "The worktree set",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/release/SKILL.md",
+          "heading": "When to reach for it, and when not"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "Local releases, and the switch-back before anything leaves the machine"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workspace.md",
+          "heading": "The workspace's working state — .spndevex/"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -23625,7 +23887,7 @@
         "skill": "spn-devex/report"
       },
       "class": "stated in a skill",
-      "sentence": "An organisation defines every KPI once, in one catalogue file",
+      "sentence": "An organisation defines every KPI once, in one catalogue",
       "chapter": "02-constructs/02-support/06-analytics/05-measures.md",
       "heading": "The organisation's catalogue",
       "decision": null,
@@ -31065,6 +31327,35 @@
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
           "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.371",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "A run chooses its nodes from what changed, and the full run reruns only what changed since a node last passed",
+      "chapter": "04-capabilities/02-support/04-apps/06-tests/README.md",
+      "heading": "The selective loop — what runs while work is under way",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/tests.md",
+          "heading": "The selective loop: what runs while work is under way"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
+          "heading": "The selective loop: run the cases of what you touched"
         }
       ]
     },

@@ -58,6 +58,10 @@
       "signature": "spnutils apps openapi [options] <action> <first> [second]"
     },
     {
+      "command": "apps pins switch",
+      "signature": "spnutils apps pins switch [options] [build]"
+    },
+    {
       "command": "apps promote",
       "signature": "spnutils apps promote [options] <target>"
     },
@@ -94,22 +98,6 @@
       "signature": "spnutils apps validate [options] [selector] [value]"
     },
     {
-      "command": "artifacts check",
-      "signature": "spnutils artifacts check [options] [code]"
-    },
-    {
-      "command": "artifacts gen",
-      "signature": "spnutils artifacts gen [options] [code]"
-    },
-    {
-      "command": "artifacts publish",
-      "signature": "spnutils artifacts publish [options] [code]"
-    },
-    {
-      "command": "artifacts readers",
-      "signature": "spnutils artifacts readers [options] [code]"
-    },
-    {
       "command": "data asset activate",
       "signature": "spnutils data asset activate [options] <dataset> <id>"
     },
@@ -124,6 +112,10 @@
     {
       "command": "data asset list",
       "signature": "spnutils data asset list [options] <dataset>"
+    },
+    {
+      "command": "data asset remove",
+      "signature": "spnutils data asset remove [options] <dataset> <id>"
     },
     {
       "command": "data asset update",
@@ -150,16 +142,48 @@
       "signature": "spnutils data dataset deactivate [options] <dataset>"
     },
     {
+      "command": "data dataset export",
+      "signature": "spnutils data dataset export [options] <dataset>"
+    },
+    {
+      "command": "data dataset expose",
+      "signature": "spnutils data dataset expose [options] <dataset> <exposure>"
+    },
+    {
+      "command": "data dataset import",
+      "signature": "spnutils data dataset import [options] <dataset>"
+    },
+    {
       "command": "data dataset list",
       "signature": "spnutils data dataset list [options]"
+    },
+    {
+      "command": "data dataset remove",
+      "signature": "spnutils data dataset remove [options] <dataset>"
+    },
+    {
+      "command": "data dataset restore",
+      "signature": "spnutils data dataset restore [options] <dataset>"
+    },
+    {
+      "command": "data dataset set",
+      "signature": "spnutils data dataset set [options] <dataset>"
     },
     {
       "command": "data dataset show",
       "signature": "spnutils data dataset show [options] <dataset>"
     },
     {
+      "command": "data dataset snapshot",
+      "signature": "spnutils data dataset snapshot [options] <dataset>"
+    },
+    {
       "command": "data dataset update",
       "signature": "spnutils data dataset update [options] <dataset>"
+    },
+    {
+      "command": "data dataset where",
+      "signature": "spnutils data dataset where [options] <dataset>"
     },
     {
       "command": "data definition activate",
@@ -206,12 +230,24 @@
       "signature": "spnutils data record append [options] <dataset> <definition>"
     },
     {
+      "command": "data record apply",
+      "signature": "spnutils data record apply [options] <dataset>"
+    },
+    {
       "command": "data record deactivate",
       "signature": "spnutils data record deactivate [options] <dataset> <definition> <id>"
     },
     {
+      "command": "data record fold",
+      "signature": "spnutils data record fold [options] <dataset> <definition>"
+    },
+    {
       "command": "data record get",
       "signature": "spnutils data record get [options] <dataset> <definition> <id>"
+    },
+    {
+      "command": "data record move",
+      "signature": "spnutils data record move [options] <dataset> <definition>"
     },
     {
       "command": "data record search",
@@ -238,6 +274,10 @@
       "signature": "spnutils data site page add [options] <site>"
     },
     {
+      "command": "data site refresh",
+      "signature": "spnutils data site refresh [options] [code]"
+    },
+    {
       "command": "infra app down",
       "signature": "spnutils infra app down [options] <package>"
     },
@@ -247,11 +287,11 @@
     },
     {
       "command": "infra artifacts deploy",
-      "signature": "spnutils infra artifacts deploy [options] <spc> <env>"
+      "signature": "spnutils infra artifacts deploy [options] [spc] [env]"
     },
     {
       "command": "infra artifacts rollback",
-      "signature": "spnutils infra artifacts rollback [options] <spc> <env>"
+      "signature": "spnutils infra artifacts rollback [options] [spc] [env]"
     },
     {
       "command": "infra bases publish",
@@ -292,6 +332,10 @@
     {
       "command": "infra console down",
       "signature": "spnutils infra console down [options] <console> [spc] [env]"
+    },
+    {
+      "command": "infra console refresh",
+      "signature": "spnutils infra console refresh [options] <console> [spc] [env]"
     },
     {
       "command": "infra console up",
@@ -336,6 +380,10 @@
     {
       "command": "infra ground up",
       "signature": "spnutils infra ground up [options]"
+    },
+    {
+      "command": "infra image push",
+      "signature": "spnutils infra image push [options] <image>"
     },
     {
       "command": "infra logs",
@@ -462,16 +510,20 @@
       "signature": "spnutils repo prove show [options] <commit>"
     },
     {
+      "command": "store move",
+      "signature": "spnutils store move [options]"
+    },
+    {
+      "command": "store show",
+      "signature": "spnutils store show [options]"
+    },
+    {
+      "command": "store sweep",
+      "signature": "spnutils store sweep [options]"
+    },
+    {
       "command": "workspace agent-sync",
       "signature": "spnutils workspace agent-sync [options]"
-    },
-    {
-      "command": "workspace artifacts serve",
-      "signature": "spnutils workspace artifacts serve [options] [code]"
-    },
-    {
-      "command": "workspace artifacts watch",
-      "signature": "spnutils workspace artifacts watch [options] [code]"
     },
     {
       "command": "workspace clock",

@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/04-apps/06-tests.md",
-        "seen": "27a37195"
+        "seen": "b2648e32"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/",
-        "seen": "eb033549"
+        "seen": "4846a563"
       }
     ]
   }
@@ -172,6 +172,8 @@ The one exception is the release that adds a kind: the installed tool does not k
 A failure that points outside the touched area is your judgement, and you say it as that. A flake stays a finding until it is proven environmental. **For a partner, a whole tier means a whole tier of their own nodes**: a failure that points into a published package is a report to the platform, and a version move of the platform or of the toolchain changes every key, so the files of every node run under one run name.
 
 **Verdicts live in three places, and whose verdict counts depends on who signed it.** The machine's cache, the team's notes (`refs/notes/spn-proof/<login>`) and the cloud's store hold the same verdict, one for each test file. Your own machine's verdict counts at the push gate and at your own release; a teammate's counts at the push gate only; the cloud runner's counts everywhere (`RULE.SUPPORT.APPS.338` · MUST · skill:spn-apps/implement). `spnutils repo prove show <commit>` says what is proven at a commit and by whom, `repo prove push` pushes your own notes ref, and `repo prove seed --from <run>` seeds verdicts from a clean run already made.
+
+**A run chooses its nodes from what changed, and the full run reruns only what changed since a node last passed** (`RULE.SUPPORT.APPS.371` · MUST · skill:spn-devex/execute). `spnutils apps test <tier> <run> --affected [--base <ref>]` runs the tier only in each changed node and each node that depends on one through the project graph, measured from `--base` or the merge base with `origin/develop`, and its `<run>.affected.json` names every node it skipped and why. It is the iteration run while a workstream builds and the developer reviews; the full run of the go's final phase asks the same graph and reuses each node's matching green verdict.
 
 ## What a run owes
 

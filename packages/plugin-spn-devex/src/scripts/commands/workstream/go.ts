@@ -25,7 +25,10 @@ import { PLUGIN_TEMPLATES } from "../../../../../plugin-support-lib/src/lib/docs
 import { passFindingOf, passTableOf } from "../../lib/passes.ts";
 import { refFile } from "../../lib/work-map.ts";
 import { arcDataDir, arcIdsOf, logEvent, logFileOf, notesDirOf, readArc, readJson, readJsonl, readSheet, unlandedItems, workspaceOf, writeWhole } from "../../lib/workstream.ts";
-import { DONE_STATES, GO_PART_SETTLED, renameDataToWork, type ArcData, type GoPart, type GoPlan, type SheetEntry } from "../../lib/workstream-schema.ts";
+import { behindLines, behindOrders } from "../../lib/order-versions.ts";
+import { loadRunbooks } from "../../lib/runbooks.ts";
+import { installedVersion } from "../../lib/plugin-version.ts";
+import { DONE_STATES, GO_PART_SETTLED, PHASE_WORDS, phaseOfGo, phaseOfPart, renameDataToWork, type ArcData, type GoPart, type GoPlan, type SheetEntry } from "../../lib/workstream-schema.ts";
 import { arcNamed, listOf, workstreamNamed } from "./_shared.ts";
 import { layoutFindings, readLayout, readLayoutOf } from "./layout.ts";
 import { all, ownerFault, save as saveRecord, writer } from "../../lib/workstream-records.ts";
@@ -424,7 +427,8 @@ function write(args: string[]): number {
     console.log(`Refused: the waits of the plan close a circle through a release, ${tangledParts(plan.parts).length} parts held in circles; the shortest through each release: ${circles.map((one) => one.join(" -> ")).join(" · ")}: run \`workstream sheet edit ${basename(ws)}/${held.replace("/", " ")} --then …\`. Nothing was written.`);
     return 1;
   }
-  save(ws, lead, plan);
+  // THE DEVELOPER'S LAST REVIEW IS KEPT (RULE.DEVEX.WORKSPACE.777): deriving the plan again never closes a final phase that has opened.
+  save(ws, lead, previous?.final ? { ...plan, final: previous.final } : plan);
   // ONE WORKFLOW FOR THE GO: every part of the plan across the arcs it covers, each after the parts it waits on.
   writeWhole(workflowFileOf(ws, lead), workflowOf(plan, sheets));
   // The lead carries an apply part out itself: it has no brief.
@@ -512,7 +516,7 @@ function show(args: string[]): number {
     return 0;
   }
   const ready = new Set(readyParts(plan).map((one) => one.id));
-  console.log([arc, `scope ${plan.scope.join(",")}`, `${plan.parts.length} parts`, `written ${plan.writtenAt}`].join(" · "));
+  console.log([arc, `scope ${plan.scope.join(",")}`, `${plan.parts.length} parts`, `written ${plan.writtenAt}`, `phase: ${PHASE_WORDS[phaseOfGo(plan)]}`].join(" · "));
   for (const part of parts) console.log(partLine(part, !ready.has(part.id), worktreeOf(ws, part, root)));
   console.log(nextStep(`${basename(ws)}/${arc}`, ws, plan));
   return 0;
@@ -540,6 +544,9 @@ export function checkGo(args: string[]): number {
   if (marked) { save(ws, arc, next); logEvent(ws, arc, "go", null, "check · held the parts whose entries changed"); }
   if (!findings.length) console.log(`${arc} go whole`);
   else { for (const line of findings) console.log(line); console.log(`${findings.length} finding${findings.length === 1 ? "" : "s"} · exit 1`); }
+  // AN OPEN ORDER TAKES THE NEW STEPS (RULE.DEVEX.WORKSPACE.779): each one behind the installed spn-devex is a note, never a finding that holds the go.
+  const installed = installedVersion();
+  for (const line of behindLines(behindOrders(plan.scope.map((one) => join(notesDirOf(ws, one), "orders")), installed, loadRunbooks()), installed)) console.log(line);
   console.log(nextStep(`${basename(ws)}/${arc}`, ws, next));
   return findings.length ? 1 : 0;
 }
@@ -611,6 +618,9 @@ function start(args: string[]): number {
   // A wait on a dropped part is settled, as a landed one is: the developer dropped it, so nothing will ever land it.
   const open = part.waitsOn.filter((wait) => !GO_PART_SETTLED.has(plan.parts.find((one) => one.id === wait)?.state ?? ""));
   if (open.length) return refuse(`${id} waits on ${open.join(", ")}, which has not landed`);
+  // THE FINAL PHASE OPENS ON THE DEVELOPER'S LAST REVIEW (RULE.DEVEX.WORKSPACE.777): until then a full run, a registry release or the switch-back waits.
+  const phaseHeld = finalHeld(`${basename(ws)}/${arc}`, plan, part);
+  if (phaseHeld) { console.log(phaseHeld); return 1; }
   // A full run, and the proof run after the releases, are taken on a tree that is not about to change, so the repository holds no uncommitted file.
   if (part.work === "RELEASE") {
     const held = releaseGate(ws, arc, plan, part, workspaceOf() ?? process.cwd());
@@ -627,6 +637,34 @@ function start(args: string[]): number {
   else if (isProofRun(part))
     console.log(`Next: run the whole tiers of ${part.repo} on what was released, then \`workstream row state ${basename(ws)}/${arc} <row> landed --run <name>\` for the arc's PROOF row, then \`workstream report write\` on it.`);
   else console.log(nextStep(`${basename(ws)}/${arc}`, ws, next).replace(/^Next: /, `Next: run the whole suite of ${part.repo}, then `));
+  return 0;
+}
+
+/**
+ * The refusal of a final part while the go has not reached its final phase, naming the phase and the command that opens it, or null
+ * (RULE.DEVEX.WORKSPACE.777). A plan written before phases reads each part's phase from its id.
+ */
+export function finalHeld(go: string, plan: GoPlan, part: GoPart): string | null {
+  if (phaseOfPart(part) !== "final" || plan.final) return null;
+  return `Refused: ${part.id} is a part of the final phase, and ${go} is in ${PHASE_WORDS[phaseOfGo(plan)]}.\n` +
+    `The final phase opens on the developer's last review: \`workstream go final ${go} --words "…"\` (RULE.DEVEX.WORKSPACE.777). Nothing was changed.`;
+}
+
+/** `go final <workstream>/<arc> --words "…"`: the developer's last review, recorded with their words, opens the final phase. */
+function final(args: string[]): number {
+  const words = readWords(args, { words: VALUE });
+  const [ref, ...more] = words.paths;
+  const said = words.value("words");
+  if (!ref || more.length || !said?.trim()) throw new UsageFault("takes an arc and the developer's words: `go final <workstream>/<arc> --words \"…\"`.");
+  const { ws, arc } = arcNamed(ref);
+  const plan = planOf(ws, arc);
+  if (plan.final) { console.log(`Refused: ${arc}'s final phase opened at ${plan.final.at}, on "${plan.final.words}". Nothing was changed.`); return 1; }
+  const next: GoPlan = { ...plan, final: { at: new Date().toISOString(), words: said.trim() } };
+  save(ws, arc, next);
+  logEvent(ws, arc, "go", null, `final phase opened · ${said.trim()}`);
+  const first = next.parts.find((one) => phaseOfPart(one) === "final" && one.state === "ready");
+  console.log(`ok · ${arc} is in the final phase: the affected full runs, the registry releases, the switch-back, the landings, then the close`);
+  console.log(first ? `Next: \`workstream go start ${basename(ws)}/${arc} ${first.id}\`.` : nextStep(`${basename(ws)}/${arc}`, ws, next));
   return 0;
 }
 
@@ -700,6 +738,7 @@ export const actions: Record<string, Action> = {
   show: { describe: "print the parts: their files, their tests, their measured time and what each waits on", usage: "<workstream>/<arc> [--part <id>] [--json]", run: show },
   check: { describe: "read the plan against the sheets: an entry no part holds, or a part whose entries changed since the plan was written, which it marks held; exits 1 on any", usage: "<workstream>/<arc>", run: checkGo },
   start: { describe: "on a DOMAINS workstream: `<workstream>` starts the approved release and prints the first wave; otherwise mark a baseline, a full run or a release as running; only a baseline or a full run lets the test-run check open the whole suite", usage: "<workstream>/<arc> <part>", run: start },
+  final: { describe: "record the developer's last review with their words as they typed them: the go enters its final phase, and its full runs, registry releases, switch-back and landings may start (RULE.DEVEX.WORKSPACE.777)", usage: "<workstream>/<arc> --words \"…\"", run: final },
   drop: { describe: "mark a part that has not landed and is not running `dropped`, with the developer's words as they typed them: a run, a release or a proof they decided will not happen; the close reads it as accounted for, and a part that waits on it is dropped by its own command", usage: "<workstream>/<arc> <part> --words \"…\"", run: drop },
   wait: { describe: "mark a part waiting on something outside the plan (a release, a sign-in, another window's hold), with the reason in plain words; `--clear` takes the wait off, and the part reads ready when what it waits on in the plan has landed", usage: "<workstream>/<arc> <part> (--on \"…\" | --clear)", run: wait },
 };

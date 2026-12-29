@@ -35,6 +35,7 @@
 
 import { basename, resolve } from "node:path";
 import { eventWorkspace, isDir, readPayload, runAlone, workspaceRoot, type Payload } from "../lib/payload.ts";
+import { envSetNote } from "../checks/env-keys.ts";
 import { ARCS, SESSIONS, WORKSTREAM_STATES, WORKSTREAMS } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { HELD_STATE, closing, moves, stateOf, subjectFolders, subjectPages, workstreamPlan } from "../checks/split-plan.ts";
 import { begin, callOf, end, span, tagsOf } from "../../../../plugin-support-lib/src/lib/timing.ts";
@@ -179,6 +180,10 @@ if (runAlone("closed.ts")) {
   if (!failed) finishFile(payload);
   // A failed call runs no check, so it writes no hook row and no whole-run line.
   end(null, failed, { out: responded });
-  if (message) console.log(JSON.stringify({ systemMessage: message }));
+  // After an `env set` or `env rename`, the agent is told to name the keys still unset in one Needs you line (RULE.DEVEX.UTILS.548).
+  let context: string | null = null;
+  if (!failed) { try { context = envSetNote(payload); } catch { context = null; } }
+  if (message || context) console.log(JSON.stringify({ ...(message ? { systemMessage: message } : {}),
+    ...(context ? { hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } } : {}) }));
   process.exit(0);
 }

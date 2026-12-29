@@ -91,6 +91,8 @@ import { applies as publishLockstepApplies, checkPublishLockstep } from "../chec
 import { applies as processListApplies, checkProcessList } from "../checks/process-list.ts";
 import { applies as worktreeAddApplies, checkWorktreeAdd } from "../checks/worktree-add.ts";
 import { applies as runbookFormApplies, checkRunbookForm } from "../checks/runbook-form.ts";
+import { applies as localPinApplies, checkLocalPin } from "../checks/local-pin.ts";
+import { applies as envKeysApplies, checkEnvKeys } from "../checks/env-keys.ts";
 import { applies as estateCardFirstApplies, checkEstateCardFirst } from "../checks/estate-card-first.ts";
 import { applies as recordWriteApplies, checkRecordWrite } from "../checks/record-write.ts";
 import { applies as seatPrintApplies, checkSeatPrint } from "../checks/seat-print.ts";
@@ -227,6 +229,12 @@ const CHECKS: Check[] = [
   // so a push they refuse is told their reason first. Its fast path is one regular expression; past it, the runbook pages are read.
   { name: { group: "runbook-form", action: "runbook-form" }, run: checkRunbookForm, needs: ["command"],
     applies: (path, command) => runbookFormApplies(path, command) },
+  // Nothing that names a local build leaves the machine (RULE.DEVEX.FUNCTION.143): one regular expression, then `git grep` over HEAD's manifests.
+  { name: { group: "local-pin", action: "local-pin" }, run: checkLocalPin, needs: ["command"],
+    applies: (path, command) => localPinApplies(path, command) },
+  // A required key an app's env file gains is provisioned in the same change (RULE.DEVEX.UTILS.548): one regular expression, then the staged diff.
+  { name: { group: "env-keys", action: "env-keys" }, run: (payload) => checkEnvKeys(payload), needs: ["command"],
+    applies: (path, command) => envKeysApplies(path, command) },
   // It reads the fragment it was handed and opens no file, so its whole cost is the path test above
   // it and a pass over the text being written.
   { name: { group: "comment-check", action: "comment-check" }, run: checkComments, needs: ["file_path"], applies: (path) => commentsApply(path) },

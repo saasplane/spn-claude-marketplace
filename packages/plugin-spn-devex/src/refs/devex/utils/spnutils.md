@@ -5,21 +5,21 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/04-utils/01-spnutils.md",
-        "seen": "7502f48e"
+        "seen": "37173f93"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "85397ff8"
+        "seen": "655399bf"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
         "section": "`infra` — the estate",
-        "seen": "e0c2dcdc"
+        "seen": "32dfe4d2"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
         "section": "The machine's own layout",
-        "seen": "34a9621a"
+        "seen": "bf02efbe"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
@@ -349,6 +349,8 @@ spnutils workspace env set <key> --value <value>
 ```
 
 `show` prints by region. The `producer` and `managed` regions hold nothing anyone typed, so their values print whole, and a `${VAR}` reference prints as written and is never resolved. Every typed value, in `devex`, `dev` or `keep`, shows as set or unset whatever its key is called, so the command never prints a secret and never has to guess which key holds one. `set` writes only the `keep` region and refuses a key that `producer`, `managed`, `devex` or `dev` holds. You type a secret in your own editor, and no command prompts for one.
+
+**A change that adds, renames or removes a key an app reads makes the same change in the keep region, in that change** (`RULE.DEVEX.UTILS.548` · MUST · check:env-keys). Add with `spnutils workspace env set <key>` (empty, as a secret is, or `--value <v>` where it is derived and not secret), rename with `env rename`, remove with `env delete`; an empty set never empties a key the region holds. Then name the keys still unset, by name and app, in one **Needs you** line, and never hand the developer a list of keys or a command. `spnutils workspace env check` names each required key missing or unset and each keep key no app reads, by app, and `workspace status` counts them.
 
 ## The two machine paths under `~/.saasplane`
 

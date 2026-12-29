@@ -209,6 +209,8 @@ console.log("\n=== a whole suite runs only while a baseline or full run of the g
   const named = checkTestRun(bash(ready, "node packages/plugin-spn-devex/tests/run.mjs"), NOW)?.deny ?? "";
   ok("[MKT.HOOKS.301] the refusal names the go and the part that starts the full run",
     named.includes("no full run of 036's go is running") && named.includes("`workstream go start 036/N004 full-spn-x`"), named);
+  ok("[MKT.HOOKS.301] [RULE.DEVEX.WORKSPACE.777] before the developer's last review the refusal names the phase and the go final that opens it",
+    named.includes("036/N004 is in build and iterate") && named.includes("`workstream go final 036/N004 --words \"…\"`"), named);
 
   const running = at("test-run-whole-running", goFiles("running"));
   for (const [what, command] of WHOLE)

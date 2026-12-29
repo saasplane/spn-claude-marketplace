@@ -14,7 +14,7 @@ import { nodeKindOf } from "../checks/push-tiers.ts";
 import { designTrackOf, type Pass } from "./passes.ts";
 import { logFiles, telemetryFolder } from "../../../../plugin-support-lib/src/lib/debug-store.ts";
 import {
-  DONE_STATES, entryWork, goFaults, GO_PART_SETTLED, GO_SCHEMA_VERSION,
+  DONE_STATES, entryWork, goFaults, GO_PART_SETTLED, GO_SCHEMA_VERSION, phaseOfPart,
   type ArcData, type GoPart, type GoPlan, type Sheet, type SheetEntry, type Work,
 } from "./workstream-schema.ts";
 import { arcDataDir, arcStatus, logLinesOf, readArc, readSheet } from "./workstream.ts";
@@ -1078,6 +1078,8 @@ export function deriveGo(scope: readonly ScopeSheet[], options: DeriveOptions = 
   }
   // A circle is looked for among the parts not yet landed: a landed part's recorded waits hold nothing, so a circle made only of
   // landed parts, as an old plan's kept parts can make, refuses no plan.
+  // EVERY PART NAMES ITS PHASE (RULE.DEVEX.WORKSPACE.777): a kept part keeps the one it has, and a new one reads it from its id.
+  for (const one of parts) one.phase = phaseOfPart(one);
   return {
     schemaVersion: GO_SCHEMA_VERSION, lead: scope[0]?.arc ?? "", scope: scope.map((one) => one.arc),
     writtenAt: options.writtenAt ?? new Date().toISOString(), parts, circles: releaseCircles(parts.filter((one) => one.state !== "landed")), ignored, later: [...provedLater.lines, ...notes.filter((one) => !one.startsWith("note · "))],

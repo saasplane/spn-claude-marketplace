@@ -408,7 +408,7 @@ You never write this page. The site draws it for any run from the run's own file
 - **Setup, Code and Docs are also the agent's repair list, and their target is no finding** (`RULE.DEVEX.WORKSPACE.718` · MUST · skill:spn-devex/report)
 - **Each dashboard type has its own sections, and a section that is neither Goals, Work nor evidence has no place on it** (`RULE.DEVEX.WORKSPACE.769` · MUST · skill:spn-devex/report)
 - **A measure whose source has not landed reads "not measured yet" and raises no card, as [RULE.DEVEX.FUNCTION.110](../../../01-devex/01-lifecycle/06-measure.md#every-measure-names-its-source) says** (`RULE.SUPPORT.ANALYTICS.022` · MUST · skill:spn-devex/report)
-- **An organisation defines every KPI once, in one catalogue file** (`RULE.SUPPORT.ANALYTICS.037` · MUST · skill:spn-devex/report)
+- **An organisation defines every KPI once, in one catalogue** (`RULE.SUPPORT.ANALYTICS.037` · MUST · skill:spn-devex/report)
 - **A reading is graded against the current bands, and a change of counting shows as a break** (`RULE.SUPPORT.ANALYTICS.038` · MUST · skill:spn-devex/report)
 - **A source code names its family, and REPO, NODE and TEAM are dimensions** (`RULE.SUPPORT.ANALYTICS.039` · MUST · skill:spn-devex/report)
 - **A KPI's catalogue entry names its collector: the `source` it reads, the `interval` it is read on and the `audience` its readings describe, and a measure with a performance or accessibility budget states the `budget` there** (`RULE.SUPPORT.ANALYTICS.042` · MUST · skill:spn-devex/report)

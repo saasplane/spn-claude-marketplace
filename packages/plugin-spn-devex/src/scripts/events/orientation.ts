@@ -60,7 +60,10 @@ import { clearTold, noteWelcome } from "../lib/window.ts";
 import { clockLine } from "../lib/presence.ts";
 import { ARCS, DEVEX, SESSIONS, WORKSTREAM_STATES, isApproachPage, isWorkspaceDevex, legacyWorkstreamsDir, workstreamsDir } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { isBuilderWorkspace } from "../lib/builder.ts";
-import { arcIdsOf, notesDirOf } from "../lib/workstream.ts";
+import { arcIdsOf, notesDirOf, workstreamsOf } from "../lib/workstream.ts";
+import { behindOrders } from "../lib/order-versions.ts";
+import { installedVersion } from "../lib/plugin-version.ts";
+import { loadRunbooks } from "../lib/runbooks.ts";
 import { readGo, readyParts } from "../lib/go-plan.ts";
 import { GO_PART_SETTLED } from "../lib/workstream-schema.ts";
 import type { RulesIndex } from "../../../../plugin-support-lib/src/lib/rule-mark.ts";
@@ -911,6 +914,19 @@ export function goLines(root: string, named: number = GOS_NAMED): string[] {
   return [...lines, ""];
 }
 
+/**
+ * One line counting the open orders behind the installed spn-devex, unversioned or citing a runbook changed since, with the command that
+ * names each (RULE.DEVEX.WORKSPACE.779); none where every open order is current.
+ */
+export function ordersBehindLine(root: string): string[] {
+  let count = 0;
+  try {
+    const folders = workstreamsOf(root, ["open"]).flatMap((ws) => arcIdsOf(ws).map((arc) => join(notesDirOf(ws, arc), "orders")));
+    count = behindOrders(folders, installedVersion(), loadRunbooks()).length;
+  } catch { return []; }
+  return count ? [`${count} open order${count === 1 ? " is" : "s are"} behind the installed plugins: \`spn-devex workstream go check <workstream>/<arc>\` names each, to bring up to date before its next step (RULE.DEVEX.WORKSPACE.779).`, ""] : [];
+}
+
 /** How many parked suggestions the start names; the rest are counted, so the lines stay inside the start's ceiling. */
 const PARKED_NAMED = 3;
 /** The longest title the start shows for a parked suggestion. */
@@ -1057,6 +1073,7 @@ export function orient(root: string, cwd: string, whole = true, now: number = Da
   if (resolve(cwd) !== root) lines.push(`Rooted in \`${relative(root, resolve(cwd))}\`.`, "");
   lines.push(...migrationLines(root));
   lines.push(...goLines(root, whole ? GOS_NAMED : 1));
+  lines.push(...ordersBehindLine(root));
   if (whole) lines.push(...parkedLines(root));
   lines.push(...closingLines(streams, others, who));
   const note = "\n---\nThe ground is read on asking: run `spnutils workspace status` for *where are we?*. " +

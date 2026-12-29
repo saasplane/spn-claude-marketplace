@@ -181,6 +181,12 @@
 **What** — `PostToolUse` on `Bash` reads the command's own `mv`, and when a workstream folder has actually moved into `closed/` it says what landed, counted from that page's split plan.
 **How** — the subject is taken from the source of the move, because `mv <subject> closed/` is how a close is typed and the destination is then only a structural name. It reads the same parser the close gate refused with, so both count the same table. `packages/plugin-spn-devex/src/scripts/events/closed.ts`.
 
+### An install that changes the plugins offers a new window
+
+**Why** — *a window runs on the hooks, skills, refs and runbooks it loaded, so only a new window follows an install* (RULE.DEVEX.AGENT.103 · MUST).
+**What** — the Stop hook's `window` check reads the spn-devex version this window loaded, from the `plugin.json` above the running hook, and the newest install the machine records. Where they differ, the developer is `PRESENT` by the same presence the window-size offer reads, has not said to stay, and no row or helper of the window runs, it asks the turn to write the handover and end with one line offering a new window, naming the version. It is offered once for each installed version, kept in the window's note, and never while the developer is away or watching.
+**How** — `packages/plugin-spn-devex/src/scripts/events/stop.ts` (`checkInstallOffer`), with the versions read by `lib/plugin-version.ts`.
+
 ### A window's tokens are held by hooks that refuse at the line
 
 **Why** — *each lever that keeps a window's tokens down is a hook that refuses the call at its line* (the book's RULE.DEVEX.AGENT.111). A line written in an order or a chapter is read once and forgotten a hundred turns later, and a child that ran past it spent the tokens before anyone saw. A hook is read on every call.
@@ -314,6 +320,18 @@
 **Why** — *a grant is a permission rule matched as text, so a step written another way matches no rule and is refused with nobody there to answer* (RULE.DEVEX.WORKSPACE.776, RULE.DEVEX.WORKSPACE.775 · MUST).
 **What** — `gh pr create`, `gh pr merge` and `spnutils repo promote`, whose grants are written for one form, are held to the named parts of the forms the runbook steps write, read from the runbook pages the plugins carry: the form's named parts are written as written; other options the command accepts may follow. A short spelling of a named part (`-R`, also written before the verb as `gh -R <repo> pr merge`), a part missing or the parts out of order is refused; the refusal names each written form with its runbook and step, and the allow rule in the workspace's settings that names the same command. A `<placeholder>` takes one word that is no flag, `"…"` any one word, a `[…]` part is not held, and a merge's `--merge` may be `--rebase`. A call that keeps its form but matches no allow rule written for it is told, never refused. `git push` is not held, since its grant is a wildcard and a forced push is denied by the settings, and a release is not held yet. With no runbook page or no settings file that reads, the check fails open, and a bundle with no `refs/runbooks` above it says so on stderr.
 **How** — `packages/plugin-spn-devex/src/scripts/checks/runbook-form.ts`.
+
+### Nothing that names a local build leaves the machine
+
+**Why** — *nobody else has this machine's store, so a `-local` version or a store path that reaches a branch others build on breaks every build but this one* (RULE.DEVEX.FUNCTION.143 · MUST).
+**What** — a `git push`, `gh pr create`, `gh pr merge`, `spnutils repo promote` or any command with `--cloud` is refused while the manifests `HEAD` holds (every `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`) name a `<x.y.z>-local.<n>` version or a path under `.saasplane/state/store/`. It reads the committed tree with `git grep`, never the working tree, so an uncommitted local switch passes and a committed one is refused. The refusal names each file and the switch-back, `spnutils apps pins switch --to registry`. A test fixture's manifest, a repository with no manifest, a dry run and a folder git cannot read pass.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/local-pin.ts`.
+
+### A required key is provisioned in the change that adds it
+
+**Why** — *the agent builds the app that reads a key, so it provisions the key and the developer only types values* (RULE.DEVEX.UTILS.548 · MUST).
+**What** — a `git commit` whose staged lines add a `# REQUIRED in shell profile` key to an app's `envs/*.env` is refused while the saasplane env's keep region lacks the key, naming it, its file and `spnutils workspace env set <key>`. Only key names are read from the keep region, and nothing prints the file. After an `env set` or `env rename`, the PostToolUse note asks the reply for one **Needs you** line naming the keys still unset.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/env-keys.ts`, with its note in `events/closed.ts`.
 
 ### Some files are never committed, and a merge is finished with `-i`
 

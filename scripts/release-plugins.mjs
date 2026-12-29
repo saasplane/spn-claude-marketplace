@@ -8,6 +8,7 @@
 // marketplace's release tag is that version.
 //
 //     npm run release:plugins -- prepare <version> [--skip-cases "<reason>"] [--all-suites]    write the version, build, test, run the proposal cases, commit
+//     npm run release:plugins -- prepare <version> --local     stage the plugins into the machine store at <version>-local.<n>; no commit, no tag
 //     npm run release:plugins -- tag                  print the five tags the release would cut, and the channel (the dry run: nothing is tagged)
 //     npm run release:plugins -- tag --dry-run        the same, named; it refuses to go with --push
 //     npm run release:plugins -- tag --push           cut them, push them, read them back
@@ -32,6 +33,13 @@
 // them annotated, pushes those five refs and no others, and reads them back from `origin`, failing
 // by name on any that did not land on `HEAD`.
 //
+// PREPARE --LOCAL STAGES A LOCAL BUILD (RULE.DEVEX.FUNCTION.144, spn-foundation 05-deliver.md § Local releases). Run in a worktree while the
+// developer reviews: it writes `<version>-local.<n>` into the manifests, builds, runs the suites whose inputs changed (every other package's
+// green run is reused), and copies the marketplace listing and each plugin's `src/` into the machine store,
+// `~/.saasplane/state/store/saasplane/plugin/saasplane/<version>-local.<n>/`, laid out as the repository lays them out, with a `release.json`.
+// Then it puts the manifests and the command lists back, so the worktree holds no local version. It refuses a manifest with an uncommitted
+// change of its own, makes no commit and no tag, and reaches no channel; `spnutils workspace agent-sync --local` installs the newest build.
+//
 // THE TEST RUN REUSES WHAT ALREADY PASSED ON THE SAME INPUTS (scripts/lib/package-scope.mjs): a package whose files, root scripts,
 // lockfile, restated book chapters and imported packages are as they were when its suite last passed reuses that green run, so a
 // release right after a green full run runs nothing again. Writing the version and rebuilding `dist/` change no input. The commit
@@ -44,9 +52,9 @@
 // The repository is the one the command runs in — `npm run` runs it at the marketplace root.
 
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { touchesProposalSurface } from "./lib/proposal-cases.mjs";
 import { greenFile, suitesLine } from "./lib/package-scope.mjs";
@@ -57,6 +65,7 @@ import {
 
 const USAGE = [
   "usage: npm run release:plugins -- prepare <version> [--skip-cases \"<reason>\"] [--all-suites]   (<version> is X.Y.Z, or X.Y.Z-rc.N for a candidate)",
+  "       npm run release:plugins -- prepare <version> --local   (stage <version>-local.<n> into the machine store; no commit, no tag)",
   "       npm run release:plugins -- tag [--push | --dry-run]",
 ].join("\n");
 
@@ -257,6 +266,71 @@ async function prepare(root, version, skipReason = null, allSuites = false) {
   console.log("next: the PRs to develop and then to main; on main, `npm run release:plugins -- tag`, then `-- tag --push`");
 }
 
+/** The machine store's root, as spnutils reads it: `SPN_STORE_ROOT` where a case names its own, else `<machine home>/state/store`. */
+const storeRoot = () => process.env.SPN_STORE_ROOT || join(process.env.SPN_MACHINE_HOME || join(homedir(), ".saasplane"), "state", "store");
+
+/** The next local version of `version` the store holds no folder for: `<version>-local.<n>`, numbered from 1. */
+function nextLocalVersion(folder, version) {
+  let names = [];
+  try { names = readdirSync(folder); } catch { names = []; }
+  const taken = names.map((name) => new RegExp(`^${version.replace(/\./g, "\\.")}-local\\.(\\d+)$`).exec(name)).filter(Boolean).map((m) => Number(m[1]));
+  return `${version}-local.${taken.length ? Math.max(...taken) + 1 : 1}`;
+}
+
+async function prepareLocal(root, version) {
+  if (!version) throw new Refusal(`prepare --local needs a version\n${USAGE}`);
+  if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Refusal(`"${version}" is not X.Y.Z — a local build is numbered from the release it leads to`);
+  const plugins = listedPlugins(root);
+  const files = [...plugins.map((plugin) => plugin.manifest), ...plugins.map((plugin) => join(dirname(dirname(plugin.manifest)), "refs", "commands.md"))]
+    .filter((path) => existsSync(join(root, path)));
+  const dirty = git(root, ["status", "--porcelain", "--", ...files]);
+  if (dirty) throw new Refusal(`a manifest or a command list holds an uncommitted change of its own, which the local build would put back — commit it first:\n${dirty}`);
+  const faults = await bookFaults(root);
+  if (faults.length > 0) throw new Refusal(`the book holds ${faults.length} parenthes(es) that do not read — nothing is built or staged:\n${faults.join("\n")}`);
+
+  const home = join(storeRoot(), "saasplane", "plugin", "saasplane");
+  const local = nextLocalVersion(home, version);
+  for (const plugin of plugins) {
+    const path = join(root, plugin.manifest);
+    writeFileSync(path, withVersion(readFileSync(path, "utf8"), local, plugin.manifest), "utf8");
+  }
+  const restore = () => git(root, ["checkout", "--", ...files]);
+  try {
+    run(root, "npm", ["run", "build:plugins"]);
+    rmSync(greenFile(root, "summary"), { force: true });
+    run(root, "npm", ["test"]);
+  } catch {
+    restore();
+    throw new Refusal("the build or the tests failed — the manifests are put back and nothing is staged");
+  }
+  // A WHOLE FOLDER OR NOTHING: the copy is made in a staging folder beside the version, then renamed into place.
+  const staging = join(home, `.staging-${local}`);
+  const target = join(home, local);
+  try {
+    rmSync(staging, { recursive: true, force: true });
+    mkdirSync(join(staging, ".claude-plugin"), { recursive: true });
+    cpSync(join(root, ".claude-plugin", "marketplace.json"), join(staging, ".claude-plugin", "marketplace.json"));
+    for (const plugin of plugins) {
+      const source = dirname(dirname(plugin.manifest));
+      cpSync(join(root, source), join(staging, source), { recursive: true, filter: (from) => !/[\\/]node_modules([\\/]|$)/.test(from) });
+    }
+    let summary = null;
+    try { summary = JSON.parse(readFileSync(greenFile(root, "summary"), "utf8")); } catch { /* none */ }
+    writeFileSync(join(staging, "release.json"), `${JSON.stringify({
+      kind: "plugin", name: "saasplane", version: local, repository: "spn-claude-marketplace", commit: git(root, ["rev-parse", "HEAD"]),
+      dirty: git(root, ["status", "--porcelain"]) !== "", plugins: plugins.map((plugin) => plugin.name), checks: suitesLine(summary) ?? "the touched suites", at: new Date().toISOString(),
+    }, null, 2)}\n`, "utf8");
+    renameSync(staging, target);
+  } catch (error) {
+    rmSync(staging, { recursive: true, force: true });
+    restore();
+    throw new Refusal(`the store could not take the build — nothing is staged: ${error.message}`);
+  }
+  restore();
+  console.log(`staged plugins ${local} into ${target} — the manifests are put back; nothing is committed or tagged`);
+  console.log("next: `spnutils workspace agent-sync --local` installs it, and a fresh window loads it");
+}
+
 function tag(root, push) {
   git(root, ["fetch", "-q", "origin"]);
   const head = git(root, ["rev-parse", "HEAD"]);
@@ -325,7 +399,8 @@ try {
     }
     const allSuites = rest.includes("--all-suites");
     if (allSuites) rest.splice(rest.indexOf("--all-suites"), 1);
-    await prepare(root, rest[0], skipReason, allSuites);
+    if (rest.includes("--local")) { rest.splice(rest.indexOf("--local"), 1); await prepareLocal(root, rest[0]); }
+    else await prepare(root, rest[0], skipReason, allSuites);
   }
   else if (action === "tag") {
     const unknown = rest.filter((arg) => arg !== "--push" && arg !== "--dry-run");

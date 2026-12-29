@@ -83,6 +83,7 @@ import { checkActClaims, checkChangeReviewed, checkShownFile, checkFileChangeTab
 import { loopEvent, workName } from "../lib/loop-log.ts";
 import { readFileSync, readdirSync, rmSync, statSync, mkdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
+import { installedVersion, loadedVersion } from "../lib/plugin-version.ts";
 import { createHash } from "node:crypto";
 import { CORPUS_MARKER, checkCorpus } from "../checks/corpus.ts";
 import { replayPanels } from "../lib/panel.ts";
@@ -2251,6 +2252,25 @@ export function checkCompactOffer(root: string, transcript: string, mine: Set<st
   return [{ check: "window", message }];
 }
 
+/**
+ * AN INSTALL THAT CHANGED THE PLUGINS OFFERS A NEW WINDOW, ONCE (part of RULE.DEVEX.AGENT.103). A window runs on the hooks, skills, refs and
+ * runbooks it loaded, so when the installed version differs from the loaded one, and the developer is PRESENT (the same `readPresence` the
+ * window-size offer reads) and has not said to stay, the next clean point offers a new window in one line naming the version, with the
+ * handover first. Away, watching, told to stay, already offered for that version, or no change: nothing.
+ *
+ * @param offered  the installed version this window was already offered a new window for, or null
+ */
+export { installedVersion, loadedVersion };
+export function checkInstallOffer(loaded: string | null, installed: string | null, presence: PresenceState, stays: boolean,
+                                  running: boolean, helper: boolean, offered: string | null): Warning[] {
+  if (!loaded || !installed || loaded === installed || offered === installed) return [];
+  if (presence !== "PRESENT" || stays || running || helper) return [];
+  const message = `The plugins were installed at spn-devex ${installed}, and this window still runs ${loaded}: its hooks, skills, refs and runbooks are the ones it loaded. ` +
+    "Write every open point and the handover first. Then end your reply with one line offering a new window, naming the version, so the next step runs on the new ones. " +
+    "The developer decides: if they say stay, say nothing more about it (RULE.DEVEX.AGENT.103). " + PERSON;
+  return [{ check: "window", message }];
+}
+
 // ---------------------------------------------------------------------------- the hook
 
 // MATCHES THE BUNDLED NAME TOO, BY EXACT BASENAME. This hook ships built as `dist/events/stop.mjs`,
@@ -2481,8 +2501,13 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
         const sized = checkWindow(root, transcript, mine, running, presence.state, stays);
         if (sized.length) return withRunbook(sized, "new-window-offer");
         const offer = checkCompactOffer(root, transcript, mine, running, presence.state, stays, windowCompactOffered(root, session));
-        if (offer.length) noteCompactOffered(root, session);
-        return offer;
+        if (offer.length) { noteCompactOffered(root, session); return offer; }
+        // AN INSTALL THAT CHANGED THE PLUGINS (RULE.DEVEX.AGENT.103): offered once for each installed version, at this window's clean point.
+        const installed = installedVersion();
+        const fresh = checkInstallOffer(loadedVersion(), installed, presence.state, stays, running, helperOut(transcript.split("\n")),
+          readWindow(root, session).told["install-offer"] ?? null);
+        if (fresh.length && installed) alreadyTold(root, session, "install-offer", installed);
+        return fresh.length ? withRunbook(fresh, "new-window-offer") : [];
       } catch { return []; }
     }),
   ];

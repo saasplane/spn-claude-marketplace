@@ -24,7 +24,7 @@ import { isRunnerRun, loadPrograms, readCommand, TEST_RUNNERS, type Reading } fr
 import { readGo } from "../lib/go-plan.ts";
 import { windowWorkstreams } from "../lib/window.ts";
 import { arcIdsOf, readJsonl, suggestionsFileOf, workstreamsOf } from "../lib/workstream.ts";
-import type { GoPart, GoPlan } from "../lib/workstream-schema.ts";
+import { PHASE_WORDS, phaseOfGo, type GoPart, type GoPlan } from "../lib/workstream-schema.ts";
 
 /**
  * The harness's longest timeout for a foreground Bash call, in milliseconds. A start file older than
@@ -221,6 +221,7 @@ export function checkWholeSuite(payload: Payload): Verdict {
   // A stamped spnutils run is read by one rule at every point of a go: it is admitted for a repository whose go holds any suite part
   // that is not dropped (running, ready, waiting or landed alike), since only `spnutils` leaves the stamp the push check reads
   // (RULE.DEVEX.WORKSPACE.281). A run through nx or a repository's own runner is admitted only while a suite part runs, above.
+  // A stamped run is one node's tier, which a touched project owes in every phase (RULE.DEVEX.WORKSPACE.777); a full run is never one.
   const stamped = whole.every((found) => found.script === "spnutils");
   if (stamped && plans.some(({ plan }) => plan.parts.some((part) => forRepo(part) && part.state !== "dropped"))) return null;
   const own = new Set(windowWorkstreams(root, payload.session_id));
@@ -242,7 +243,10 @@ export function checkWholeSuite(payload: Payload): Verdict {
   return { deny:
     `Refused: \`${quoted}\` runs the whole suite, and no ${proof ? "proof" : "full"} run of ${numberOf(named.ws)}'s go is running.\n` +
     `Run the part's own test files, or start the ${proof ? "proof" : "full"} run with \`workstream go start ${go} ${part?.id ?? `full-${repo ?? "<repo>"}`}\` ` +
-    `(RULE.DEVEX.WORKSPACE.207).` };
+    `(RULE.DEVEX.WORKSPACE.207).` +
+    // THE FULL RUNS WAIT FOR THE LAST REVIEW (RULE.DEVEX.WORKSPACE.777): before the final phase the refusal names the phase and what opens it.
+    (named.plan.final || proof ? "" : `\n${go} is in ${PHASE_WORDS[phaseOfGo(named.plan)]}: a change runs only the touched projects' specs and tiers, and the full runs ` +
+      `wait for the developer's last review, which \`workstream go final ${go} --words "…"\` records (RULE.DEVEX.WORKSPACE.777).`) };
 }
 
 /** A call as the words that name it: the program, group and action, never its arguments. */

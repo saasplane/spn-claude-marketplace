@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/01-workspace.md",
-        "seen": "77c4af5c"
+        "seen": "6096a32f"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "51cd31d5"
+        "seen": "8b3dbfcd"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "85397ff8"
+        "seen": "655399bf"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -43,7 +43,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "The worktree set",
-        "seen": "b5c6f52c"
+        "seen": "23426a1f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
@@ -63,7 +63,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "DevEx Workspace — One Window, Laws by Declaration",
-        "seen": "ff37288d"
+        "seen": "cd731812"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -225,7 +225,8 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 - **The set holds no `CLAUDE.md` — MUST NOT.** A window in the set reads the workspace's own as an ancestor, and a second copy would load the same text twice on every turn.
 - **The set is not a member — MUST.** A member is a folder directly under the root holding `sprepo.json` or `.git`, and `.worktrees/` holds neither. So `workspace status` and the plugin list the same members with or without a set, and the leading dot keeps the folder out of every reader that skips one.
 - **The set needs no new permission.** The workspace's settings already allow reads and edits under the root.
-- **The main checkouts stay on `develop`, fetched, and the agent never commits in one — MUST.** A release is the one time a main checkout is switched to `main`.
+- **The main checkouts stay on `develop`, fetched, and the agent never commits in one — MUST.** A release is cut from the set's release checkout, so a main checkout is never switched for it.
+- **A release is cut from `<repo>-release`, the set's own release checkout** (`RULE.DEVEX.WORKSPACE.780` · MUST · skill:spn-devex/deliver). `spnutils workspace worktree add <NNN> --release <repo> [--on develop]` adds it to the open set on a detached HEAD at a fresh `origin/main` or `origin/develop`; it is owned and counted with the set and removed with it.
 - **`spnutils workspace worktree remove <NNN>` removes the set and refuses work that is not on origin — MUST.** It refuses while any worktree holds a commit that is not on origin or a change that is not committed. Once the repository's pull requests are merged, it deletes the branch on origin too.
 - **A worktree has an owner, is counted at the start of a window, and goes when its work lands** (`RULE.DEVEX.WORKSPACE.673` · MUST · skill:spn-devex/execute). `spnutils workspace worktree add` records the workstream as the owner and the branch `feat/<nnn>-<subject>`, and a hook refuses a raw `git worktree add`. `workspace status` lists every copy as merged, unpushed or dirty and shows the count at the start of a window, and the close gate refuses a workstream whose merged worktrees still stand. A copy is merged as of the last fetch, so a branch that no commit has left yet is never swept as merged. `spnutils workspace worktree` is the group, with `worktrees` as an alias; its `list` shows the copies and its `sweep` removes the clean, merged and unused ones.
 - **Repositories in one workspace work together without a release** (`RULE.DEVEX.WORKSPACE.674` · MUST · skill:spn-devex/deliver). In a consumer, `spnutils workspace local on <repo>` links each package of a sibling checkout, or of one of its worktrees, that the consumer depends on to that package's built `dist/`, marked unreleased; while it is on, commit, push, release and CI are refused. A test run made while linked is stamped as not whole, so the push gate refuses it too, and the Support packages that both sides pin are one copy while linked, so both sides must pin one version of them.

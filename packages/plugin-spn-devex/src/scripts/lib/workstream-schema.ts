@@ -617,9 +617,28 @@ export type GoPart = {
   droppedWords?: string | null;
   /** The { tokens, minutes } a landed part measured. */
   cost?: Cost | null;
+  /** The phase the part runs in (RULE.DEVEX.WORKSPACE.777); a plan written before phases reads it from the part's id, `phaseOfPart`. */
+  phase?: GoPhase;
 };
+/** A go's three phases: build and iterate, the review rounds, and the final, which opens on the developer's last review (RULE.DEVEX.WORKSPACE.777). */
+export const GO_PHASES = ["build", "review", "final"] as const;
+export type GoPhase = (typeof GO_PHASES)[number];
+/** The developer's last review, which opens the final phase: when, and their words as they typed them. */
+export type GoFinal = { at: string; words: string };
 /** The plan of a go, written only by `go write` into the lead arc's folder: the arcs it covers and its parts in build order. */
-export type GoPlan = { schemaVersion: number; lead: string; scope: string[]; writtenAt: string; parts: GoPart[] };
+export type GoPlan = { schemaVersion: number; lead: string; scope: string[]; writtenAt: string; parts: GoPart[]; final?: GoFinal | null };
+
+/** The parts that run in the final phase, by their id: the full runs, the releases, the switch-back pins, the install and the proof after them. */
+const FINAL_PART = /^(?:full|release|pins|install|proof|publish|cloud-apply)-/;
+/** The phase a part runs in: its own where the plan wrote one, else read from its id. */
+export const phaseOfPart = (part: Pick<GoPart, "id" | "phase">): GoPhase => part.phase ?? (FINAL_PART.test(part.id) ? "final" : "build");
+/** The phase a go is in: final once the developer's last review is recorded, review rounds while a review part is open, else build and iterate. */
+export function phaseOfGo(plan: Pick<GoPlan, "final" | "parts">): GoPhase {
+  if (plan.final) return "final";
+  return plan.parts.some((part) => part.phase === "review" && part.state !== "landed" && part.state !== "dropped") ? "review" : "build";
+}
+/** A phase in the words a refusal or a line uses. */
+export const PHASE_WORDS: Record<GoPhase, string> = { build: "build and iterate", review: "its review rounds", final: "the final phase" };
 
 const GO_FIELDS: Record<string, Rule> = {
   lead: { kind: "string", required: true, pattern: ARC_ID }, scope: { kind: "strings", required: true, pattern: ARC_ID },
@@ -634,6 +653,7 @@ const GO_PART_FIELDS: Record<string, Rule> = {
   signature: { kind: "text", required: true }, state: { kind: "enum", required: true, values: GO_PART_STATES },
   pass: { kind: "text", required: false },
   waitingOn: { kind: "text", required: false }, droppedWords: { kind: "text", required: false },
+  phase: { kind: "enum", required: false, values: GO_PHASES },
 };
 
 /** Every fault of a go plan, read as JSON already. Empty where it holds to the schema. */

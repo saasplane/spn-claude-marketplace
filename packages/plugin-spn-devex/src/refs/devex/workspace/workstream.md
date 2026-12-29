@@ -15,11 +15,11 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "51cd31d5"
+        "seen": "8b3dbfcd"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "9bb12f87"
+        "seen": "034a5221"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -34,12 +34,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Closing a workstream is a check; closing a window is nothing",
-        "seen": "ebd14b35"
+        "seen": "d1b4b3b6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "An order is one delegated execution, and every order follows the same rules",
-        "seen": "88c77a16"
+        "seen": "29a41b9f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -63,7 +63,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "138d0fd5"
+        "seen": "2627f069"
       }
     ]
   }
@@ -217,7 +217,7 @@ files it writes, and a file a command owns is written only by that command.
 | release and land | the rows, by command, which work out `LANDED`; the book's rows; the references restated; *Plan* |
 | review fixes | `arc edit <ws>/<arc> --review-fixes --note "<their words>"` at the first fix after a landing; one row per fix, naming the arc it fixes |
 | carry, drop, delete | `CARRIED` or `DROPPED` and its reason, by command; an arc never decided, by `arc delete` |
-| close the workstream | on the developer's word, after the review links: the review-fixes arc's `LANDED`, by command; the close gate (`workstream close` runs it), which refuses an arc `PROPOSED` or `DECIDED`, a `follow-ups` arc that has not landed, any finding of `go check` and a part of the plan not landed (`RULE.DEVEX.WORKSPACE.463` · MUST · check:split-plan); once it passes, the command stamps the page `DONE` and the folder moves to `closed/` |
+| close the workstream | on the developer's word, after the review links: the review-fixes arc's `LANDED`, by command; the close gate (`workstream close` runs it), which refuses an arc `PROPOSED` or `DECIDED`, a `follow-ups` arc that has not landed, any finding of `go check`, a part of the plan not landed (`RULE.DEVEX.WORKSPACE.463` · MUST · check:split-plan) and a repository whose newest full run is older than the workstream's last commit there (`RULE.DEVEX.WORKSPACE.778` · MUST · check:split-plan); once it passes, the command stamps the page `DONE` and the folder moves to `closed/` |
 
 **Each fact you read while ideating is written as you read it, pinned to its commit — MUST**
 (`RULE.DEVEX.WORKSPACE.252` · MUST · short). Read your own knowledge first, then the plugin's references and the book,
@@ -263,6 +263,8 @@ count and no *clean point* it does not explain. **A small fix gets code and its 
 in one gate:** the whole test tiers, one restart of the showcase or the app, the walks and the look run
 once, in the arc's final re-check row before a release, and the look of each batch is shown to the
 developer as soon as the batch lands.
+
+**An install that changes the plugins is one more trigger of the same offer** (part of `RULE.DEVEX.AGENT.103`). When the installed spn-devex differs from the version this window loaded, and the developer is `PRESENT` and has not said to stay, write the handover first and offer a new window at the next clean point, once, in one line naming the version. Away, watching, or told not to ask, offer nothing: keep going on what the window loaded, and name the new window in the next handover.
 
 **A window that opens on a compaction summary while the developer is present offers a new window in one line at its first clean point** (`RULE.DEVEX.AGENT.182` · MUST · check:stop). A compaction keeps the work and drops detail, so a window compacted once is long whatever its token count says. Its first clean point is a page or an arc finished with no order of the window still running; the line is said there, once, follows the same presence table, and their word *stay* mutes it.
 
@@ -349,8 +351,22 @@ The map is workspace state and never a rule. It is rebuilt from these files on e
 | **The parts**: a pass split by files that do not overlap, so each part finishes within 45 measured minutes. A part holds eight entries only where no part of that kind ever landed. A repository's changes form one `apply-<repo>` part in their pass, carried by the lead with no brief and ordered by the same waits, and a step is a part of its own. A patched change never becomes a helper's part. Before it writes the plan, `go write` runs `git apply --3way --check` in the worktree, and an entry whose patch no longer applies is refused by name, with the word to patch it again against the new head. The apply part compares each patch's base with the worktree head, and a stale patch is redone against the new head. A go is one workflow, generated from the plan across every arc it covers: patches apply, steps run, independent parts run side by side, and the waits come from the plan. A connect step follows the apply. The `baseline-<repo>` part runs the repository's suite on the base once and records what already fails. After the web tests pass, a worktree at the base holding only the new test files runs each new case on a name the base has, and each must fail at its assertion; a case on a name new to the base is red by that name's absence. A part's proof is the one its pass names, the type-check of every project it touched, and the tiers run once per repository in the full run. A rerun after a fix reruns only what the fix reaches, and a node whose content is unchanged keeps its green verdict. The code pass runs the formatter before its proof. Releases go by scope: `go propose <workstream>` proposes each go's scope, arcs that share repositories run as one go with one baseline, one full run and one release per repository, and it states the full runs and releases it saves. | the files each entry names |
 | **The time of each part**: the cost that landed parts of the same kind of work in the same repository recorded, or, where this repository has none, the same kind of work in another repository, read as estimated from that repository. A full suite is priced from its last three timed runs | the timed commands and the cost of past orders |
 | **The tests each part runs**: none. A part edits and type-checks; every tier runs once, in the full run | the pass's proof, and the full runs below |
-| **The full runs**: one baseline run per repository before its code pass, and one full run at the end that every code change lands on. A repository whose code has all landed still gets its full run while an arc of the scope owes a proof there, and the proof of an arc that changes no repository lands on the named run its own check records in the arc's `work/` folder | the repositories the scope touches, and the proof steps that have not landed |
+| **The full runs**: one baseline run per repository before its code pass, and one full run in the final phase, after the developer's last review, that every code change lands on. A repository whose code has all landed still gets its full run while an arc of the scope owes a proof there, and the proof of an arc that changes no repository lands on the named run its own check records in the arc's `work/` folder | the repositories the scope touches, and the proof steps that have not landed |
 | **Each helper's brief**: its files, its changes, the decisions behind them and its test commands, written from the order template. The brief says a helper reads its own entries with `workstream sheet show <arc> --part <part>`, and its acceptance names each test id beside the file that holds it | the part's entries |
+
+### The go's three phases
+
+**A go's plan carries three phases, build and iterate, the review rounds and the final, and every part of it names its phase** (`RULE.DEVEX.WORKSPACE.777` · MUST · check:test-run). While the developer reviews, each change proves only what it touches and is handed on by a local release; the full runs come once, after the last review and before the close gate, and the registry releases follow them in chain order.
+
+| Phase | What runs, per repository in chain order | What proves it |
+| --- | --- | --- |
+| **Build and iterate** | build what the change touches, `spnutils apps release --local`, `spnutils apps pins switch --to local` in each consumer, then the next repository; the apps and sites go up for review as soon as they are built | the touched projects' specs and tiers only, `spnutils apps test <tier> <run> --affected` |
+| **Review rounds** | each round's changes take the same build, local release and pins loop | the same, and no full run |
+| **Final** | after the last review: the affected full run, the registry release, `spnutils apps pins switch --to registry` in each consumer with the pins committed, the landing pull requests and merges in their written forms, the close gate | every node the workstream changed and its dependents, at every tier it owes, with matching green verdicts reused |
+
+`go write` writes each part's `phase`; `workstream go final <lead> --words "…"` records the developer's last review and opens the final phase, and `go show` prints the phase. Until then `go start` refuses a final part, and the test-run check refuses a whole suite, each naming the phase and that command. The steps of the loop are the `local-release-loop` runbook.
+
+**A change made after the final phase's full run needs the full run again in the repositories it touches, and the close gate refuses a full run older than the last commit** (`RULE.DEVEX.WORKSPACE.778` · MUST · check:split-plan). Each touched repository takes its next full run, `full-<repo>-2` and on; the gate reads the start of each repository's newest landed full run from the arc's log against the newest commit there that names the workstream, and names the repository, both times and the next full run.
 
 ### Red-first tests
 
@@ -1204,6 +1220,8 @@ paste a report that drowns the next one.
 
 **A helper searches with `grep` in Bash, and its size stop counts from the context it starts with** (`RULE.DEVEX.WORKSPACE.478` · MUST · check:child-size). A helper has no Grep tool. The stop adds room set from the part's entries to that starting context: 60k, or 20k for each entry where that is more. A part of one entry is never stopped before its first edit.
 
+**An order names its steps by the runbook and the command, and an open order takes the new steps when an install changes them** (`RULE.DEVEX.WORKSPACE.779` · MUST · check:split-plan). Its front matter records `writtenFor: { spn-devex: <v>, spnutils: <v> }`. When an install changes a runbook, a rule or a command an open order uses, bring the order up to date in the same window before its next step runs: add the new steps, drop the retired ones, and write the new versions. `go check` and the session start name each open order that is unversioned, or written for an older spn-devex and citing a runbook whose `changedIn` is newer, with that runbook's steps as they now read.
+
 **A helper that meets a name, a shape or a construct no entry holds stops, and never invents it** (`RULE.DEVEX.WORKSPACE.495` · MUST · check:split-plan). Every order carries the line, whatever its form. The helper returns `needs-you` and lists what it met under the report's `unnamed:`, and `report write` refuses to land a part whose report lists one. A name a helper makes up becomes something every caller depends on.
 
 **Only judgement work longer than about 15 minutes gets an order** (`RULE.DEVEX.WORKSPACE.211` · MUST · short).
@@ -1218,7 +1236,7 @@ preparation of the next run. End the turn while it goes only where none of these
 one line that opens `Nothing unlocked is left:` with the reason. The Stop hook sends back a reply that
 ends waiting on a run and says neither.
 
-**While a go runs, a heartbeat every 20 minutes keeps it moving** (part of `RULE.DEVEX.WORKSPACE.499`). Each beat reads the plan and the newest output of every running run, stops a run that repeats the same failure and fixes its cause, and gives one short line on what landed. A turn never ends on a hold while unlocked work is open; where none is left, the reply opens `Nothing unlocked is left:` with the reason. Unlocked work is the repository's docs, another repository, the work's notes and the preparation of the next run. One heavy run goes at a time, a step that needs the developer is named while the rest finishes, and a journey run stops at the tenth failed case.
+**While a go runs, a heartbeat every 20 minutes keeps it moving** (part of `RULE.DEVEX.WORKSPACE.499`). Each beat reads the plan and the newest output of every running run, stops a run that repeats the same failure and fixes its cause, and gives one short line on what landed. Each beat reads the go's phase: before the final phase it runs only the touched specs and the local releases and never starts a full run; in the final phase it walks the full runs, the registry releases and the switch-back in chain order. A turn never ends on a hold while unlocked work is open; where none is left, the reply opens `Nothing unlocked is left:` with the reason. Unlocked work is the repository's docs, another repository, the work's notes and the preparation of the next run. One heavy run goes at a time, a step that needs the developer is named while the rest finishes, and a journey run stops at the tenth failed case.
 
 **Where a change must be seen to be judged, show one real before-and-after on the arc's preview and
 wait for a yes before any order goes out — MUST.** Take one real piece of the code the orders will

@@ -6,6 +6,7 @@
   "stage": "{{ideate · design · build · test · deliver · measure · operate · window}}",
   "owner": "{{the plugin that carries it: spn-devex, spn-apps or spn-infra}}",
   "version": 1,
+  "changedIn": "{{the plugin version whose release changed the steps; left out until one does}}",
   "triggers": [
     "{{what starts it, as the reader would say it}}"
   ],
@@ -30,7 +31,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/runbook/runbook-template.md",
         "section": null,
-        "seen": "2f955af1"
+        "seen": "d891bafa"
       }
     ]
   }
@@ -43,7 +44,8 @@
      moment that all four serve. The construct is stated once, in 02-constructs/01-devex/01-lifecycle/07-operate.md; incident
      response is one use of it.
      The head is versioned surface: `id`, `triggers`, step ids, `doneWhen` and `trust` change only with a new `version`, and a
-     window keeps the version it started with. The body is for the reader: the trigger in the reader's words, one action for each
+     window keeps the version it started with. `changedIn`, where the head carries it, names the plugin release whose steps changed, so
+     an open order written for an older one is named behind (RULE.DEVEX.WORKSPACE.779). The body is for the reader: the trigger in the reader's words, one action for each
      step, the closing message, the reason with the symptom of skipping it. A page points at its check by name and holds no
      check text. A trigger is claimed by one runbook only; two claims fail the merge.
      Not parts of a runbook: Who and Checks. Who is folded into Trigger, Checks into Done when. -->

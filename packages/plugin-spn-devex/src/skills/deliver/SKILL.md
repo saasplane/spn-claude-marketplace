@@ -13,7 +13,7 @@ description: How a change reaches a running setup - the delivery path and the br
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "4311c6bd"
+        "seen": "0eb90330"
       }
     ]
   }
@@ -35,6 +35,8 @@ description: How a change reaches a running setup - the delivery path and the br
 3. **Build, lint, and format are green** for what is being released, at the scope that is being released.
 4. **Every owed test file has a verdict for its key** — `spnutils repo prove --plan` reports nothing to run, and the counts are reported, ran and reused, not the color. A release is proven when every owed file of every owed tier has a verdict for the exact key it ships; the verdicts live in the machine's cache, the team's notes and the cloud's store, and a release never counts a teammate's.
 5. **The doc seat the change touched says what is now true.** A status that reads *implemented* for something in progress is the failure this gate exists to catch.
+
+**When the release runs, and what it is.** While a workstream iterates with the developer, a release is local: `spnutils apps release --local` in the producer, `spnutils apps pins switch --to local` in each consumer, a plugin by `npm run release:plugins -- prepare <version> --local` and `spnutils workspace agent-sync --local`, a tool by `spnutils store install <package> <version>`; only the touched projects' tests run (`RULE.DEVEX.FUNCTION.144` · MUST · skill:spn-devex/deliver) (`RULE.DEVEX.FUNCTION.145` · MUST · skill:spn-devex/deliver). The registry release comes once, in the go's final phase, after the developer's last review and the affected full run (`RULE.DEVEX.WORKSPACE.777` · MUST · check:test-run). Before anything leaves the machine, a push others build on, a pull request or merge into `develop` or `main`, a promotion, a deploy or a `--cloud` command, each producer is released to the registry in chain order, each consumer runs `spnutils apps pins switch --to registry`, and the pins are committed by path; a local switch is never committed (`RULE.DEVEX.FUNCTION.143` · MUST · check:local-pin). The steps are the `local-release-loop` runbook.
 
 Run the gates cheapest-first so a failure stops the run early. **Never report a gate you did not run**, and never infer one from another.
 
@@ -112,9 +114,11 @@ Report: which gates ran with their actual output, what version was produced, wha
 - **A local release goes to the machine store and never to a registry** (`RULE.DEVEX.FUNCTION.131` · MUST · skill:spn-devex/deliver)
 - **The machine store is `~/.saasplane/state/store/<org>/<kind>/<name>/<version>/`, one store for each organization** (`RULE.DEVEX.FUNCTION.132` · MUST · skill:spn-devex/deliver)
 - **A local pin lives only in the working tree** (`RULE.DEVEX.FUNCTION.133` · MUST · skill:spn-devex/deliver)
-- **Four guards keep a local build out of everything that ships** (`RULE.DEVEX.FUNCTION.134` · MUST · skill:spn-devex/deliver)
+- **Five guards keep a local build out of everything that ships** (`RULE.DEVEX.FUNCTION.134` · MUST · skill:spn-devex/deliver)
 - **The book names the stack's operations, and each stack's adapter implements them** (`RULE.DEVEX.FUNCTION.135` · MUST · skill:spn-devex/deliver)
 - **The store is cleaned at two points, and never while work is under way** (`RULE.DEVEX.FUNCTION.136` · MUST · skill:spn-devex/deliver)
+- **A plugin has a local release too** (`RULE.DEVEX.FUNCTION.144` · MUST · skill:spn-devex/deliver)
+- **A command-line build is installed from the store, and put back from the registry, by one command each** (`RULE.DEVEX.FUNCTION.145` · MUST · skill:spn-devex/deliver)
 - **spnutils and the plugin ship on their own trains, so Support 5.50.0 goes out first and plugins 0.89.0 after it** (`RULE.DEVEX.WORKSPACE.343` · MUST · skill:spn-devex/deliver)
 - **A bundle is stamped `X.Y.Z-dev.N` on develop, `X.Y.Z-rc.N` for each qa or uat round, and `X.Y.Z` at release, and the release is the candidate copied and never rebuilt** (`RULE.DEVEX.WORKSPACE.655` · MUST · skill:spn-devex/deliver)
 - **A pull request is previewed as a bundle, privately, and the preview goes with the request** (`RULE.DEVEX.WORKSPACE.659` · MUST · skill:spn-devex/deliver)
@@ -124,3 +128,4 @@ Report: which gates ran with their actual output, what version was produced, wha
 - **Every commit and pull request carries the session's signature, and a commit is made by path** (`RULE.DEVEX.WORKSPACE.756` · MUST · skill:spn-devex/deliver)
 - **Some files are never committed, and a few habits keep a commit whole** (`RULE.DEVEX.WORKSPACE.757` · MUST · skill:spn-devex/deliver)
 - **A pull request lands only after every pull request it depends on has landed** (`RULE.DEVEX.WORKSPACE.759` · MUST · skill:spn-devex/deliver)
+- **A release is cut from `<repo>-release`, the set's own release checkout** (`RULE.DEVEX.WORKSPACE.780` · MUST · skill:spn-devex/deliver)

@@ -19,7 +19,7 @@ import { logFiles, telemetryFolder } from "../../../../../plugin-support-lib/src
 import { rowArcAddress, rowInWorkstream, stageOf } from "../../../../../plugin-support-lib/src/lib/telemetry-values.ts";
 import { isTestCommand } from "../../checks/test-run.ts";
 import { closeValueRefusals } from "../../checks/workstream-state.ts";
-import { goFileOf } from "../../lib/go-plan.ts";
+import { goFileOf, readGo } from "../../lib/go-plan.ts";
 import { USAGE_LOG } from "../../lib/usage.ts";
 import { approachOf, arcIdsOf, logFileOf, readJson, readJsonl, suggestionName, suggestionOpen, suggestionsFileOf, suggestionsOf, unlandedItems, workspaceOf, writeJsonl, writeWhole } from "../../lib/workstream.ts";
 import { OUTCOMES, cardName, suggestionFaults, type Suggestion } from "../../lib/workstream-schema.ts";
@@ -333,6 +333,57 @@ export function worktreeRefusal(root: string, ws: string): string | null {
     "it never forces, and a recursive delete is never the way (F12.43)";
 }
 
+/** A repository's newest landed full run, with when it started, and the workstream's newest commit there; a stale run is the first older one. */
+export type StaleRun = { repo: string; part: string; started: string; commit: string; committed: string; arc: string };
+
+/**
+ * THE FULL RUN IS NEWER THAN THE LAST COMMIT (RULE.DEVEX.WORKSPACE.778). For each repository a go's full run has landed in, the start of its
+ * newest landed full part, read from the arc's log (`<part> started`), is compared with the newest commit in `<root>/<repo>` whose message
+ * names the workstream. A later commit is a change the full run did not prove. A repository git cannot read, or with no such commit, passes.
+ */
+export function staleFullRuns(root: string, ws: string, commitOf: (repo: string) => { sha: string; at: string } | null = (repo) => newestCommit(root, repo, basename(ws))): StaleRun[] {
+  const newest = new Map<string, { part: string; started: string; arc: string }>();
+  for (const arc of arcIdsOf(ws)) {
+    let plan; try { plan = readGo(ws, arc); } catch { plan = null; }
+    if (!plan) continue;
+    const startedAt = new Map<string, string>();
+    for (const line of readJsonl(logFileOf(ws, arc)) as Array<{ at?: string; kind?: string; note?: string }>) {
+      const match = line.kind === "go" && typeof line.note === "string" ? /^(full-\S+) started$/.exec(line.note) : null;
+      if (match && line.at) startedAt.set(match[1], line.at);
+    }
+    for (const part of plan.parts) {
+      if (part.work !== "TEST" || !part.id.startsWith("full-") || part.state !== "landed") continue;
+      const started = startedAt.get(part.id);
+      if (!started) continue;
+      const held = newest.get(part.repo);
+      if (!held || Date.parse(started) > Date.parse(held.started)) newest.set(part.repo, { part: part.id, started, arc });
+    }
+  }
+  const out: StaleRun[] = [];
+  for (const [repo, run] of newest) {
+    const commit = commitOf(repo);
+    if (commit && Date.parse(commit.at) > Date.parse(run.started)) out.push({ repo, ...run, commit: commit.sha, committed: commit.at });
+  }
+  return out;
+}
+
+/** The newest commit on any branch of `<root>/<repo>` whose message names the workstream, or null. */
+function newestCommit(root: string, repo: string, workstream: string): { sha: string; at: string } | null {
+  const line = gitOut(join(root, repo), ["log", "-1", "--all", "--format=%h %cI", "--fixed-strings", `--grep=${workstream}`]);
+  if (!line) return null;
+  const [sha, at] = line.split(" ");
+  return sha && at ? { sha, at } : null;
+}
+
+/** The refusal naming each repository whose newest full run is older than its last commit, and the next full run to start. */
+export function staleRefusal(ws: string, stale: readonly StaleRun[]): string | null {
+  if (!stale.length) return null;
+  const next = (run: StaleRun): string => { const n = /-(\d+)$/.exec(run.part); return `${run.part.replace(/-\d+$/, "")}-${n ? Number(n[1]) + 1 : 2}`; };
+  return stale.map((run) => `${run.repo}'s newest full run, ${run.part}, started ${run.started}, before its last commit for ${basename(ws)}, ${run.commit} at ${run.committed}; ` +
+    `derive the plan again and start its next full run, \`workstream go start ${basename(ws)}/${run.arc} ${next(run)}\``).join(" · ") +
+    " (RULE.DEVEX.WORKSPACE.778)";
+}
+
 /** The refusal naming each suggestion that reads raised or shaped, the retrospective's included, or null where none does. */
 function openRefusal(ws: string): string | null {
   const open = suggestionsOf(ws).filter(suggestionOpen);
@@ -403,6 +454,10 @@ export function run(args: string[]): number {
     if (!existsSync(goFileOf(ws, arc))) continue;
     if (checkGo([`${basename(ws)}/${arc}`]) !== 0) return refuse(`the go of ${arc} is not whole: \`workstream go write\` derives it again`);
   }
+
+  // A CHANGE AFTER THE FULL RUN IS NOT PROVED (RULE.DEVEX.WORKSPACE.778): a repository whose newest full run is older than its last commit refuses.
+  const stale = staleRefusal(ws, staleFullRuns(root, ws));
+  if (stale) return refuse(stale);
 
   // The retrospective runs before the gate: it only reads rows and raises suggestions, and a refused close keeps what it raised.
   const raised = retrospective(ws, root);
