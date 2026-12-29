@@ -10,7 +10,7 @@
   "realizes": [
     "apps-tests"
   ],
-  "description": "How this plugin proves itself — one tier, mirrored exactly on its own source, behind a runner that walks and judges on an exit code, and a harness that drives…",
+  "description": "How this plugin proves itself — one tier, mirrored exactly on its own source, behind a runner that walks and judges on an exit code.",
   "summary": "How this plugin proves itself — one tier, mirrored exactly on its own source, behind a runner that walks and judges on an exit code, and a harness that drives the real scripts against a throwaway tree without counting a single depth.",
   "keywords": [
     "tests",

@@ -16,12 +16,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/02-packages/01-manifests.md",
         "section": "Providers are a pattern, at both scopes",
-        "seen": "39ae767e"
+        "seen": "516bf5b9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/02-packages/01-manifests.md",
         "section": "One packages declaration; the registry derives",
-        "seen": "14f72855"
+        "seen": "7024feb3"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/04-resources/02-vendors.md",
@@ -44,8 +44,14 @@ The estate's keys — the `{SPC}_ORG_*` · `{SPC}_PLATFORM_*` · `{SPC}_RESOURCE
 ```text
 /organization/vars
 /organization/modules/{code}/vars
+/organization/apps/{app}/vars
+/organization/apps/{app}/deployments/{deployment}/vars
 /platform/vars
 /platform/modules/{code}/vars
+/shared/{workload}/vars
+/shared/{workload}/modules/{code}/vars
+/shared/{workload}/apps/{app}/vars
+/shared/{workload}/apps/{app}/deployments/{deployment}/vars
 /environments/{env}/vars
 /environments/{env}/spaces/{code}/vars
 /environments/{env}/modules/{code}/vars
@@ -53,7 +59,7 @@ The estate's keys — the `{SPC}_ORG_*` · `{SPC}_PLATFORM_*` · `{SPC}_RESOURCE
 /environments/{env}/apps/{app}/deployments/{deployment}/vars
 ```
 
-A module runs at one of three levels — the organization, a platform, or each environment — and its settings sit at the matching `modules/{code}/vars` seat. **An application is given a module's seat only when its row names the module** (`RULE.SUPPORT.INFRA.157` · MUST · skill:spn-infra/implement), because those settings may hold credentials; nothing else reaches it.
+A module runs at the level whose list declares it — `modules.organization`, `modules.shared` (once for each workload, `np` and `prod`) or `modules.environment` (the platform, or each environment, by its `layer`) — and its settings sit at the matching `modules/{code}/vars` seat. An app runs at the level whose `apps` list declares it, and its seats sit under that level's rung. An environment's composition carries its workload's `/shared/{workload}/vars` as globals. **An application is given a module's seat only when its row names the module** (`RULE.SUPPORT.INFRA.157` · MUST · skill:spn-infra/implement), because those settings may hold credentials; nothing else reaches it.
 
 The app plane — an application's own rung and the deployment seats beneath it — is **dev-authored; nothing lands there by machine**, with one composed exception: the deploy render supplies the published health-port default into the composition (`RULE.SUPPORT.INFRA.048` · MUST · skill:spn-infra/implement).
 
@@ -71,7 +77,7 @@ Nothing long-lived exists to store. Every provider-assigned value is **discovere
 
 Put **coordinates and intent** in a manifest: codes, regions, address index values (append-only, never reused), environments, sizes, hosting, deploy triggers, rows. Everything else is either **derived** (names, addresses) or **discovered** (identifiers) — written by tools, reviewed by nobody, regenerable at any moment.
 
-An environment states its `setup` and its `region` and stops there. It declares **neither its composed `{env}` name nor the cloud provider's own region string** (`RULE.SUPPORT.INFRA.098` · MUST · skill:spn-infra/implement): a stored copy of a computed value is a second source for one fact, and a published estate carrying `env: "in-prod"` beside `setup: "dev"` resolved as production with nothing to object.
+An environment states its `setup` and its `region` and stops there; `np` and `prod` are never a `setup`, because they name a platform's shared level (`RULE.SUPPORT.INFRA.177` · MUST · skill:spn-infra/implement). A platform states no `region` of its own: the organization and each shared level stand in `providers.cloud.home`. It declares **neither its composed `{env}` name nor the cloud provider's own region string** (`RULE.SUPPORT.INFRA.098` · MUST · skill:spn-infra/implement): a stored copy of a computed value is a second source for one fact, and a published estate carrying `env: "in-prod"` beside `setup: "dev"` resolved as production with nothing to object.
 
 > Defect: a derived name or discovered identifier typed into a reviewed file — it will drift the first time the derivation runs.
 

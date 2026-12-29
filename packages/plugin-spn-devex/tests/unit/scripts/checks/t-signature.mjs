@@ -42,17 +42,17 @@ console.log("=== a commit message ends with the session's trailer");
 console.log("\n=== a pull request names its repository and branch, and ends with the line");
 {
   const body = `fix it\n\n${LINE}`;
-  const full = `gh pr create -R saasplane/x --head feat/y --title "t" --body "${body}"`;
-  ok("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] a pull request with -R, --head and the closing line passes", kind(checkSignature(bash(full))) === "silent", JSON.stringify(checkSignature(bash(full))));
+  const full = `gh pr create --repo saasplane/x --head feat/y --title "t" --body "${body}"`;
+  ok("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] a pull request with --repo, --head and the closing line passes", kind(checkSignature(bash(full))) === "silent", JSON.stringify(checkSignature(bash(full))));
   const noRepo = checkSignature(bash(`gh pr create --head feat/y --title t --body "${body}"`));
-  ok("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] known-bad: a pull request with no -R is refused", kind(noRepo) === "deny" && noRepo.deny.includes("-R"), JSON.stringify(noRepo));
-  const noHead = checkSignature(bash(`gh pr create -R saasplane/x --title t --body "${body}"`));
+  ok("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] known-bad: a pull request with no --repo is refused, naming the long form", kind(noRepo) === "deny" && noRepo.deny.includes("--repo <org>/<repo>"), JSON.stringify(noRepo));
+  const noHead = checkSignature(bash(`gh pr create --repo saasplane/x --title t --body "${body}"`));
   ok("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] known-bad: a pull request with no --head is refused", kind(noHead) === "deny" && noHead.deny.includes("--head"), JSON.stringify(noHead));
-  ok("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] known-bad: a pull request body without the closing line is refused", kind(checkSignature(bash(`gh pr create -R saasplane/x --head feat/y --title t --body "fix it"`))) === "deny");
+  ok("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] known-bad: a pull request body without the closing line is refused", kind(checkSignature(bash(`gh pr create --repo saasplane/x --head feat/y --title t --body "fix it"`))) === "deny");
   const file = join(dir, "body.md");
   writeFileSync(file, body);
-  ok("[MKT.HOOKS.602] a body file that ends with the closing line passes", kind(checkSignature(bash(`gh pr create -R saasplane/x --head feat/y --title t --body-file ${file}`))) === "silent");
-  ok("[MKT.HOOKS.602] a heredoc body that ends with the closing line passes", kind(checkSignature(bash(`gh pr create -R saasplane/x --head feat/y --title t --body "$(cat <<'EOF'\n${body}\nEOF\n)"`))) === "silent");
+  ok("[MKT.HOOKS.602] a body file that ends with the closing line passes", kind(checkSignature(bash(`gh pr create --repo saasplane/x --head feat/y --title t --body-file ${file}`))) === "silent");
+  ok("[MKT.HOOKS.602] a heredoc body that ends with the closing line passes", kind(checkSignature(bash(`gh pr create --repo saasplane/x --head feat/y --title t --body "$(cat <<'EOF'\n${body}\nEOF\n)"`))) === "silent");
 }
 
 console.log(`\n${failed ? `${failed} of ${total} FAILED` : `all ${total} passed`}`);

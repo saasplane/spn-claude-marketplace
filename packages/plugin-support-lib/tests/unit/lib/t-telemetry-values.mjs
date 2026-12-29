@@ -50,7 +50,9 @@ console.log("\n=== skillValue and stageOf");
     ["DEVEX_EXECUTE", "DEVEX_EXECUTE", "APPS_VERIFY", "SURFACE_DESIGN"]);
   same("[MKT.SCRIPTS.329] a name the copy does not hold is null", [skillValue("spn-devex:nothing"), skillValue(7), skillValue(null)], [null, null, null]);
   same("[MKT.SCRIPTS.329] a stage skill gives its own stage", [stageOf("DEVEX_BUILD", null), stageOf("APPS_NEW", null), stageOf("INFRA_VERIFY", null), stageOf("APPS_RELEASE", null), stageOf("SURFACE_DESIGN", null)],
-    [SPDevExStageType.BUILD, SPDevExStageType.BUILD, SPDevExStageType.TEST, SPDevExStageType.DELIVER, SPDevExStageType.IDEATE]);
+    [SPDevExStageType.BUILD, SPDevExStageType.BUILD, SPDevExStageType.TEST, SPDevExStageType.DELIVER, SPDevExStageType.DESIGN]);
+  same("[MKT.SCRIPTS.329] Bootstrap is no stage, so its skill counts as Ideate, and a product skill is Ideate", [stageOf("DEVEX_BOOTSTRAP", null), stageOf("PRODUCT_SHAPE", null), stageOf("SURFACE_REVIEW", null)],
+    [SPDevExStageType.IDEATE, SPDevExStageType.IDEATE, SPDevExStageType.DESIGN]);
   same("[MKT.SCRIPTS.329] execute, check and report take the stage from the work",
     ["DOCS", "CODE", "GENERATED", "TEST", "PROOF", "RELEASE", "DESIGN", null].map((work) => stageOf("DEVEX_EXECUTE", work)),
     ["BUILD", "BUILD", "BUILD", "TEST", "TEST", "DELIVER", null, null]);

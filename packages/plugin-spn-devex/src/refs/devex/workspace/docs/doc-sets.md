@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/README.md",
-        "seen": "2a0090d2"
+        "seen": "485040b7"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "a3c551a3"
+        "seen": "bb6fe62b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -23,19 +23,19 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-        "seen": "ca3da106"
+        "seen": "1c2afcab"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-        "seen": "901974e4"
+        "seen": "6477acfe"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
-        "seen": "d8396313"
+        "seen": "22e67682"
       },
       {
         "path": "spn-foundation/CONCEPT.md",
-        "seen": "5aba1f0a"
+        "seen": "9fe921d1"
       }
     ],
     "decisions": [
@@ -187,7 +187,7 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 
 ## The docs site — drawn from the seats by one map
 
-**A repository's docs site is drawn from its `docs/` by one map, and nobody writes it by hand.** Two repositories with the same seats get the same menu. The site is `data/sites/docs/`, whose dataset holds its settings, its home's overrides and its figures and no pages: the pages come from `docs/`, and `artifacts gen docs` writes the built site, its data files and its figures into `artifacts/`.
+**A repository's docs site is drawn from its `docs/` by one map, and nobody writes it by hand.** Two repositories with the same seats get the same menu. The site is `data/sites/<code>/`, whose dataset holds its settings, its home's overrides and its figures and no pages written by hand: the pages come from `docs/`, and `data site refresh <code>` writes them, the site's parts and its figures as the site dataset's derived records.
 
 | Source file | Site page | Menu |
 | --- | --- | --- |
@@ -199,9 +199,9 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 | `02-constructs/<area>/<domain>/README.md` | the domain overview, with no counted line for the promises: the Behaviors entry in its menu carries the link | Area › Domain |
 | `02-constructs/…/NN-x.md` | the construct page, with no Behaviors section: the domain's Behaviors entry in the menu holds its promises | Area › Domain › x |
 | `03-behaviors/<area>/<domain>/` | one *Behaviors* page for each domain, last in its menu: a section for each construct, and each promise drawn as an item | Area › Domain |
-| `releases/versions/<version>.md` | one changelog page, built by `artifacts gen` | Changelog site |
+| `releases/versions/<version>.md` | one changelog page, drawn from its record by the viewer | Changelog site |
 | `releases/moves/<version>-<subject>.md` | not on a docs site: a move guide goes on the guide site, in its Moves group | none |
-| `04-capabilities/`, `registers/` | capability pages are on no docs site, they are for building; the Rules and Decisions pages are drawn from them, under Reference, by `artifacts gen`: the Rules page lists every rule id the book states with its weight and one line, grouped by area and domain, and the Decisions page lists every resolved row of `registers/decisions.md` | Reference › Rules, Decisions |
+| `04-capabilities/`, `registers/` | capability pages are on no docs site, they are for building; the Rules and Decisions pages are drawn from them, under Reference, by `data site refresh`: the Rules page lists every rule id the book states with its weight and one line, grouped by area and domain, and the Decisions page lists every resolved row of `registers/decisions.md` | Reference › Rules, Decisions |
 
 **A promise is drawn as an item, and the item carries only what a reader needs.** The person is the item's eyebrow, the outcome is its title, and what the person sees is its description. A badge appears only when the promise is proved or refused. The promise's id is an anchor and never shows as text.
 
@@ -209,12 +209,12 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 
 ### The sites by kind
 
-**Each repository kind builds the sites below and no others.** A site is built from its dataset in `data/sites/<site>/` and the repository's `data/datasets/`, and nothing in a built site's folder is written by hand. Each is a folder of `data/sites/` that holds a site's settings, and its estate row's `expose` puts the build in `public/` or `private/`. `data site add` refuses a site type the repository's kind does not take.
+**Each repository kind builds the sites below and no others.** A site is its dataset in `data/sites/<site>/` and the datasets of the repository it names, and nothing is built. Each is a folder of `data/sites/` that holds a site's settings, and its estate row's `expose` places it in the level's pair under `public/` or `private/`. `data site add` refuses a site type the repository's kind does not take.
 
-| Repository kind | `artifacts/public/` | `artifacts/private/` |
+| Repository kind | Public sites | Private sites |
 | --- | --- | --- |
 | WORKSPACE, one for each organization | `docs/`: the organization's site, with a page for each product | `insights/`: every repository's reports and dashboards |
-| FOUNDATION | none until SaaS Plane opens | `docs/`: the book · `guides/` · `changelog/` |
+| FOUNDATION | `docs/`: the book · `changelog/`: the standard's changes | `guides/` |
 | APPS, many | `guides/` · `changelog/`, and a platform's customer-facing `help/` and `blog/`, and a product's own sites, each under its own code | `docs/`, and a platform's `guides/` and `surface/` |
 | INFRA, one for each organization | `changelog/` once it releases its estate packages · `guides/` once one is written | `docs/` |
 | CLAUDE_MARKETPLACE | none | `docs/` · `guides/` |
@@ -224,19 +224,19 @@ A repository's reports are the workspace's Insights pages, so `reports` is no si
 
 **Each site has one purpose, and the repository's kind decides what it covers** (`RULE.DEVEX.WORKSPACE.730` · MUST · skill:spn-devex/build). `docs` is the repository's book, drawn from its `docs/`; `guides` the tasks of working with it, and in the foundation the stack-agnostic tasks of working the SaaS Plane way; `changelog` what changed, and in the foundation the standard's changes (`RULE.DEVEX.WORKSPACE.731` · MUST · skill:spn-devex/deliver).
 
-**A site is private when its words are for the team.** Support's docs and reports are private, and so are Platform's docs, guides and surface. The sites a customer or a visitor reads, a product's website, help, changelog and blog, become fully public at beta and not before: every site is private through alpha, and a site that stays internal stays private at every stage. Beta runs in the production environment and is closed, with no public sign-up page unless the developer, or a partner for its product, decides to open one; the website offers *request access* in place of *sign up*, and people come in by invitation. SaaS Plane follows the same pattern, with only its website and its legal pages public, and the Foundation's own sites, the book included, stay private until SaaS Plane opens. Every repository that keeps a docs tree, other than the foundation and the workspace, builds a private DOCS site, and the workspace's docs site stays public, so the organization's page for each product is the only docs a visitor reads (`RULE.DEVEX.WORKSPACE.656` · MUST · skill:spn-devex/build).
+**A site is private when its words are for the team.** Support's docs and reports are private, and so are Platform's docs, guides and surface. The sites a customer or a visitor reads, a product's website, help, changelog and blog, are public and go live at beta, and a site that stays internal is private at every stage. **A site's estate row declares the exposure the site is meant to have, and nothing is reachable until the cloud apply pushes it** (`RULE.DEVEX.WORKSPACE.781` · MUST · skill:spn-devex/build): the row is written once with the value it keeps, never with a temporary private value for alpha, and the stage decides when the apply runs, never what the row reads. Beta runs in the production environment and is closed, with no public sign-up page unless the developer, or a partner for its product, decides to open one; the website offers *request access* in place of *sign up*, and people come in by invitation. SaaS Plane follows the same pattern: its website, its legal pages, the book's docs site and the standard's changelog are public, and the Foundation's guides site is private. Every repository that keeps a docs tree, other than the foundation and the workspace, builds a private DOCS site, and the workspace's docs site stays public, so the organization's page for each product is the only docs a visitor reads (`RULE.DEVEX.WORKSPACE.656` · MUST · skill:spn-devex/build).
 
 **The base language's Surface site is Support's, and the foundation builds none** (`RULE.DEVEX.WORKSPACE.681` · MUST · skill:spn-devex/build). Support hosts the site that shows the foundation's `base` language and draws each of its page kinds from Support's showcase units on the Atelier dataset. Four repositories hold a Surface site, each at most one: Support, the platform, the hiring repository and Launchpad.
 
 ## The sources of a site — content, data and artifacts
 
-**Sites are built from three folders.** `data/sites/<code>/` is one site, a dataset of the site contract, `data/datasets/<code>/` is every other dataset, which sites and languages read as records, and `docs/` is the book a DOCS site draws. `data site add <code> --type <type>` writes the site, `artifacts gen <code>` builds `artifacts/public|private/<site>/`, and `artifacts check` reads everything gen refuses and finds a built file somebody edited by hand. Gen is the only writer of `artifacts/`. `artifacts.md` holds the agent's runbook.
+**Sites are read from three folders.** `data/sites/<code>/` is one site, a dataset of the site contract, `data/datasets/<code>/` is every other dataset, which sites and languages read as records, and `docs/` is the book a DOCS site draws. `data site add <code> --type <type>` writes the site, `data site refresh <code>` writes a Docs or Surface site's derived records, and `data site check` and `data dataset check` read what a site needs and refuse a derived site whose sources changed. Nothing is built: the viewer draws each site from these folders. `artifacts.md` holds the agent's runbook.
 
 | Path | Holds | Read by |
 | --- | --- | --- |
-| `data/sites/<code>/` | a site, as a dataset of the site contract: `SITE_SETTINGS` (the site's type, its product, its slots, the guard `privateOnly`, its look), `SITE_PAGE`, `SITE_MENU`, `SITE_PART` and, for Surface, `SITE_LOGIN`; no company, no address | `artifacts gen`, and the viewer through the bundle |
-| `records/<record-type>/<id>/body.md` of a site or an items dataset | a page's or an item's text, Markdown with no head | gen |
-| `data/datasets/<code>/` | one dataset: `dataset.json`, `definitions.json`, `records/` with a layout for each record type and the texts its fields reference, `assets/` and `assets.json`; a site's items and a language's sample records are examples | a site that links it as `dataset:{repo}/{code}/{record-type}/{id}` |
+| `data/sites/<code>/` | a site, as a dataset of the site contract: `SITE_SETTINGS` (the site's type, its product, its slots, the guard `privateOnly`, its look), `SITE_PAGE`, `SITE_MENU`, `SITE_PART` and, for Surface, `SITE_LOGIN`; no company, no address | the viewer, by the site's env line, and `data site refresh` for a derived site's records |
+| `records/<record-type>/<id>/body.md` of a site or an items dataset | a page's or an item's text, Markdown with no head | the viewer, and `data site refresh` |
+| `data/datasets/<code>/` | one dataset: `dataset.json`, `definitions.json`, `records/` with a layout for each record type and the texts its fields reference, `assets/` and `assets.json`; a site's items and a language's sample records are examples | a site that links it as `dataset:{code}/{record-type}/{id}`, the code leading with its level's codes |
 | `docs/specs/surface/languages/<name>/spdl.json` | a design language, the spec alone | a Surface site that names it, the showcase |
 | the workspace's `data/datasets/<org>/` and `data/datasets/<org>-workspace/` | the organization's records, the first public (the legal entity, the policies, the contact, the locale and each product's brand) and the second private (the organization model) | every site in every repository |
 
@@ -246,7 +246,7 @@ A repository's reports are the workspace's Insights pages, so `reports` is no si
 
 **A product is not a company.** A product says what a site speaks for; the company is one dataset of the workspace. **A built page carries no address**: the viewer builds the head from the address it is served at.
 
-**A link to another bundle names no version and no host, and each target binds through an environment key** (`RULE.DEVEX.WORKSPACE.654` · MUST · skill:spn-devex/build): `{APP}_REMOTE_ARTIFACT_{REPO}_{CODE}_ENDPOINTS`, with `VITE_` before it for a web app. `infra config` offers the derived value, which is the static pair's endpoint (`{SPC}_ORGANIZATION_STATIC_PUBLIC_ENDPOINTS` or `{SPC}_PLATFORM_STATIC_PUBLIC_ENDPOINTS`) plus the path and pointer. **A bundle is kept in a static bucket, a folder for each kind**: `{root}/artifacts/sites/{repo}/{code}/{version}/` for a site and `{root}/artifacts/datasets/{repo}/{code}/{version}/` for a dataset, with `{root}` `public` or `private`, and the pointer `{root}/artifacts/releases/{env}/{repo}/{code}` names the version an environment serves (`RULE.DEVEX.WORKSPACE.655` · MUST · skill:spn-devex/deliver). The organization's static pair holds the organization's bundles, and an environment's holds that environment's.
+**A link to another bundle names no version and no host, and each target binds through an environment key** (`RULE.DEVEX.WORKSPACE.654` · MUST · skill:spn-devex/build). A site or dataset code is unique in the organization and leads with its level's codes, so a link names no repository: a page is linked by its address, `site:spn-foundation-docs/guide/intro`; a site's home is its root and is linked with the trailing slash, `site:spn-foundation-docs/`, because no site holds a page keyed `home`. The key is `{APP}_REMOTE_ARTIFACT_{CODE}_ENDPOINTS`, with `VITE_` before it for a web app. `infra config` offers the derived value, which is the static pair's endpoint (`{SPC}_ORGANIZATION_STATIC_PUBLIC_ENDPOINTS`, `{SPC}_SHARED_STATIC_PUBLIC_ENDPOINTS` or `{SPC}_PLATFORM_STATIC_PUBLIC_ENDPOINTS`) plus the path and pointer. Each level's keys carry their own prefix: an organization app reads `{ORG}_…` keys (`SPN_…` for SaaS Plane's); a platform's settings that point at the organization's static pair use `{SPC}_ORGANIZATION_STATIC_…`; and the shared prefix `{SPC}_SHARED_…` resolves through each environment's composition to that environment's own workload's shared level, `np`'s for an `NP` environment and `prod`'s for a `PROD` one, so one key name serves both. **A bundle is kept in a static bucket, a folder for each kind**: `{root}/artifacts/sites/{code}/{version}/` for a site and `{root}/artifacts/datasets/{code}/{version}/` for a dataset, with `{root}` `public` or `private`, and the pointer `{root}/artifacts/releases/{env}/{code}` names the version an environment serves, a shared level's naming its workload (`RULE.DEVEX.WORKSPACE.655` · MUST · skill:spn-devex/deliver). Each level's static pair holds the bundles its `artifacts.{level}` lists: the organization's, a shared level's for each workload, and each environment's.
 
 ## Before the shape — `CONCEPT.md`
 
@@ -396,7 +396,7 @@ and a repository that cannot run a tier today may ship a runner tomorrow (`RULE.
 | `04-capabilities` | what must exist for that to be possible — in this book the standard for one topic; in a built repository **one chapter per construct per package that realizes it** | engineering content in the one voice (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check), and **normative wherever a consumer can violate the statement** — the sequence, the guard, the reason a rule exists (`RULE.DEVEX.WORKSPACE.098` · MUST · check:book-classes) (`RULE.DEVEX.WORKSPACE.133` · GUIDE); see the altitude note below |
 | `registers/` | the repository's own rules and decisions | lookup material, consulted rather than read start to end |
 
-**A repository's guides are a guide site, never a seat** (`RULE.DEVEX.WORKSPACE.074` · MUST · skill:spn-apps/new). The source is the guides site `data/sites/guides/` over a guides items dataset in `data/datasets/<code>/` — a `GUIDE_CATEGORY` record for each category, a `GUIDE_TASK` record and its `body.md` for each guide, each named as the task — and `artifacts gen guides` builds it. A guide is task-shaped — install, mount, configure, run. It carries no id and nothing tests it; the site's home is the adoption path in phases, each naming the guides it takes. **An app's design language guide is a page in that app's own docs, never the repository's** (`RULE.DEVEX.WORKSPACE.521` · GUIDE), because the apps of one repository serve different people; it says the pick in plain words, and the app's code holds the same pick as a data file.
+**A repository's guides are a guide site, never a seat** (`RULE.DEVEX.WORKSPACE.074` · MUST · skill:spn-apps/new). The source is the guides site `data/sites/guides/` over a guides items dataset in `data/datasets/<code>/` — a `GUIDE_CATEGORY` record for each category, a `GUIDE_TASK` record and its `body.md` for each guide, each named as the task — and the viewer draws it from those records. A guide is task-shaped — install, mount, configure, run. It carries no id and nothing tests it; the site's home is the adoption path in phases, each naming the guides it takes. **An app's design language guide is a page in that app's own docs, never the repository's** (`RULE.DEVEX.WORKSPACE.521` · GUIDE), because the apps of one repository serve different people; it says the pick in plain words, and the app's code holds the same pick as a data file.
 
 **A domain's pages run Overview, topics, Behaviors, and it keeps no glossary page.** Each topic carries its words in its own `Terms` table, three columns — the word a consumer uses, the term the contract uses, and what it means. The docs site builds one Glossary from every `Terms` table, A to Z, each word linked to its row and to the pages that use it, in the rail under Reference. A domain face and an overview carry no generated glossary block, and `docs face` takes one out where it finds it.
 
@@ -405,7 +405,7 @@ named a table in none of 252 rows measured; deleting it repaired the defect that
 the files could. Storage is read in the data model itself, which is grouped by table and says which
 constraint matters and why each index exists.
 
-**A domain's overview is its face in HTML**: it sits in `artifacts/public/docs/<domain>/` and links into the `constructs/` folder beside it.
+**A domain's overview is its face in HTML**: it sits in the domain's folder of the docs site and links to the construct pages beside it.
 
 **A domain overview may group its topics into reading paths, and the rail nests them** (`RULE.DEVEX.WORKSPACE.582` · MUST · skill:spn-devex/build). A path is a `##` heading, named before its colon, with its topics as `###` beneath it, each linking its construct file. Each path opens on an overview page of its own, built from its `##` section, and standing at `/<domain>/<path name>/`: it opens with a lead, then says who the path is for, what to unlearn on a first page and what you can decide after it, and it carries a figure where it walks three or more steps; each topic then gets two to four paragraphs in the path's order, a figure where one helps, its **Helps you decide** line and its door. The domain overview shows the path as one card (its name, its first paragraph, one door to the path's page); the rail shows the path as a group that opens on that page and lists it first as Overview, then the topics in order; and a domain whose overview names none stays flat. A path named as a topic of its domain stands at its name followed by `-overview`, and one whose address is still taken is refused at build. Topic addresses do not change. The rail label of a topic drops the name that already leads it (the path's, the domain's, or a word most of the domain's topics lead with), while the page title keeps every word.
 
@@ -452,29 +452,24 @@ The pocket holds what the node **authors** rather than derives, and its three au
 | Kind | Path | Holds | Earned when |
 | --- | --- | --- | --- |
 | **Concept** | `CONCEPT.md`, the repository root | the whole model, once — shape, never depth | the repo exists |
-| **Overview** | `artifacts/public/docs/<folder>/<name>-overview.html`; the Concept page is `artifacts/public/docs/concept-overview.html` | one source expanded to reading depth, one level down | the fixed set below names it |
-| **Construct page** | `artifacts/public/docs/<folder>/constructs/<slug>-construct.html` | one construct at reading depth, produced from its seat file | a construct exists |
+| **Overview** | the docs site, in its domain; the Concept page at the top of the docs site | one source expanded to reading depth, one level down | the fixed set below names it |
+| **Construct page** | the docs site, a page of its domain | one construct at reading depth, produced from its seat file | a construct exists |
 
 **A concept is not an artifact.** It sits at the repository root beside `README.md`, a scaffold marker written before `docs/` exists and read by somebody who may never open the tree. It is listed here because it is the first altitude of the progression, not because the pocket holds it.
 
-**`artifacts/public/docs/` mirrors the constructs seat folder for folder.** `<folder>` is the seat's folder path under `02-constructs/`, so the seat `02-constructs/<folder>/<slug>.md` gives the page `artifacts/public/docs/<folder>/constructs/<slug>-construct.html`, and **no folder inside the pocket holds a `README.md`**. An overview is named `<name>-overview.html`, with no `concept-` before the name, because its folder says which domain it belongs to. An overview that no single folder owns sits beside the Concept page. That is what lets the audit pair a page with its seat file by path alone, rather than by an index somebody maintains.
+**The docs site mirrors the constructs seat folder for folder.** `<folder>` is the seat's folder path under `02-constructs/`, so the seat `02-constructs/<folder>/<slug>.md` gives the docs site's page of that construct in the domain `<folder>`. An overview is named `<name>-overview`, with no `concept-` before the name, because its folder says which domain it belongs to. An overview that no single folder owns sits beside the Concept page. That is what lets the audit pair a page with its seat file by path alone, rather than by an index somebody maintains.
 
 **Four page kinds cover everything somebody writes by hand**, and each answers one reader: an **approach** for the person deciding, a **Concept page** for the person arriving, an **overview** for the person taking one reading path, and a **construct** for the person building against the model. Only the approach carries cards, and only the approach lives outside the pocket.
 
 **An argument does not live here.** An approach document belongs to **the workstream that argues it**, in the workspace's planning centre, and it closes with that workstream. The pocket holds what the repository *states* and what somebody *measured*; where a design was weighed is the workstream's record. A pocket that also held the arguments made the two impossible to tell apart, which is how a stale argument came to be read as a statement of today.
 
-**Two more kinds of page are produced by a command, and nobody writes them by hand** (`RULE.DEVEX.WORKSPACE.218` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.219` · MUST · check:doc-check). Each is produced from its source and equals that source, as a construct page does.
-
-| Kind | Path | Produced by | Produced from |
-| --- | --- | --- | --- |
-| **Guide page** | `artifacts/public/guides/<name>-guide.html` | `docs guide write <guide.md>` | the guide's markdown, the `body.md` of a `GUIDE_TASK` record, and `guide-template.html` |
-| **The index pages** | `artifacts/public/index.html` and `artifacts/private/index.html` | `docs index write <repository>` | the pages on disk, and `index-template.html` |
+**Two more kinds of page are not written as pages** (`RULE.DEVEX.WORKSPACE.218` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.219` · MUST · check:doc-check). A guide is a record of the guides dataset, its body Markdown written from `guide-template.md`, and the guides site draws it as a page of steps, so you change the guide's `body.md` and the site draws the page again. A repository's pages open from its site's menu and its home page, and no index file is written: each site, Docs, Guides and Changelog, carries a `site-menu` record and a home page (`site-page/home`), written from the pages the site holds, so nobody types an entry.
 
 **The pocket has two halves** (`RULE.DEVEX.WORKSPACE.221` · MUST · check:corpus). `public/` holds `docs/`, `guides/`, `changelog/` and `surface/` (a design language's samples home, in `surface/<language>/`), and `private/` holds `reports/` and `workstreams/`, each only where the repository's kind builds that site. Each half has an index page from the index template, and the pocket's `README.md` says which to open. A repository that still holds the earlier layout keeps `docs/`, `guides/` and `reports/` directly in the pocket until the rewrite pass moves them, and the page writer keeps writing there and says so in one line.
 
 **`public/` is self-contained** (`RULE.DEVEX.WORKSPACE.555` · MUST · check:doc-check). A public page links only inside `public/` or out of the repository, never into `private/` and never to a `.md` seat file; the page writer turns a seat link into the built page's link, or into the file's address on github.com, read from the git remote. **`private/` may link into `public/`** (`RULE.DEVEX.WORKSPACE.556` · GUIDE).
 
-**Every HTML page of the pocket and of an arc's notes starts from a docs template** (`RULE.DEVEX.WORKSPACE.554` · MUST · check:doc-check). A page of a kind with no template of its own uses `page-template.html`; a page with no template's frame is refused.
+**Every HTML page of the pocket and of an arc's notes starts from the frame the tool writes** (`RULE.DEVEX.WORKSPACE.554` · MUST · check:doc-check). `docs page new` writes an `arc` page or a `page` from a skeleton in its own code, since the book keeps no HTML template; a page with no frame is refused.
 
 **A page whose sidebar lists other pages is the index page, and it never has a sidebar of its own** (`RULE.DEVEX.WORKSPACE.550` · MUST · skill:spn-devex/ideate). A samples home, a set of previews and a set of reports are each an index of `index-template.html`, so a reader finds one rail and one set of tabs for any set of pages. **A design language's samples are one samples home, with each sample in a surface preview**, in `docs/artifacts/design-languages/<language>/`: `index.html` is the home, `shared/`, `site/` and `app/` hold one folder per group, each sample the page and its `<slot>.preview.html`, and `assets/` holds what the pages load; the list of samples is data beside the spec, `docs/specs/design-languages/<language>.samples.json`. **A design-language construct page holds its spec in a fold** (`RULE.DEVEX.WORKSPACE.551` · MUST · skill:spn-devex/ideate): a short opening states the language's picks, and one fold keeps the tables and drawings. **Done and landed read the Success badge**: border `--sds-success`, text `--on-success-subtle` and ground `--sds-success-soft`, in both themes, and the looks of `CATALOG`, `TABS`, group panels, the fold and a framed unit are the Docs look's.
 
@@ -643,16 +638,15 @@ Every page somebody writes by hand is copied from a template, and the templates 
 
 | Folder | Holds | Shapes |
 | --- | --- | --- |
-| `templates/docs/pages/` | `overview-template.html` · `construct-template.html` · `guide-template.html` · `index-template.html` · `page-template.html` · `report-template.html` · `blocks-template.html` | the page kinds a repository has — Concept page, overview, construct, guide and the index of artifacts — and the report; the blocks template shows every block and figure kind rendered |
 | `templates/docs/seats/` | `construct-seat-template.md` · `schema-template.sql` | what an author writes *inside* a seat: the markdown a construct page is produced from, and the authoritative data model |
-| `templates/workstream/` | `approach-template.html` · `arc-template.html` · `arc-record-template.md` · `order-template.md` · `handover-template.md` | the workstream's own files. **The approach document is here because an argument is a workstream's**, never a repository's |
+| `templates/workstream/` | `arc-record-template.md` · `order-template.md` · `handover-template.md` · `plan-template.md` | the workstream's own files. **The approach document is here because an argument is a workstream's**, never a repository's |
 | `templates/plugin/` | `skill-template.md` · `agent-template.md` · `lens-template.md` · `ref-template.md` · `hook-template.ts` | the agent's own files — hand-written too, and a kind with no template gets written from the last one its author happened to see |
 
 **The plugin and the CLI carry different sets, because they answer different moments.** `docs/pages/` and `docs/seats/` ship in both, since the agent copies one to write a page and `repo create` emits a started Concept page. `workstream/`, `surface/` and `plugin/` ship in the plugin alone: the CLI creates a workstream folder with `mkdir` and owes no shape, and it never writes a skill. The copies are stamped with the book's hash and exported on release, so a release whose copies disagree with the source fails rather than publishing drift.
 
 **A scaffold beats a template, a template beats a document, and a document beats a conversation.** Where the CLI creates a file, that scaffold *is* the template and none is kept in the book — a seat face, a behaviour file, a capability chapter and the glossary are all made that way.
 
-**The page templates, and the seat files behind them**: `overview-template.html` for one reading path, and for the Concept page, which is drawn from `CONCEPT.md` and whose sections follow `concept-template.md`, `construct-template.html` for a produced construct page (`docs page` copies its two lines that load the shared stylesheet and script into every page it produces), `guide-template.html` for a guide page that `docs guide` produces, `index-template.html` for the index that `docs index` produces, `approach-template.html` for a workstream's argument, `arc-template.html` for an arc's page in a workstream, `surface-page-template.html` for a surface page review (below), `page-template.html` for the bare frame every other template shares, and `report-template.html` for a report — one shell for all five report types. `construct-seat-template.md` is the seat file an author actually writes, and `capability-template.md` one capability chapter. `blocks-template.html` is copied into nothing: it shows every block and every figure kind rendered, and you consult it beside a page template. **The Concept page has no breadcrumb above its masthead** (`RULE.DEVEX.WORKSPACE.220` · MUST · check:corpus): it is the root, so no page sits above it for a link to lead back to.
+**The seat files behind the pages**: the Concept page is drawn from `CONCEPT.md`, and its sections follow `concept-template.md`. A construct and an overview page are records the docs site's refresh writes from their seat files, a guide is a record the guides site draws, and a site's menu and home page stand in for an index; an arc's page and any other hand page start from `docs page new arc` or `docs page new page`. `construct-seat-template.md` is the seat file an author actually writes, and `capability-template.md` one capability chapter. **The Concept page has no link in the masthead's first line** (`RULE.DEVEX.WORKSPACE.220` · MUST · check:corpus): it is the root, so no page sits above it for a link to lead back to.
 
 **A surface preview is one file, the surface page template in `templates/surface/`, for reviewing a site's or an app's pages, and only once the app's design language exists** (`RULE.DEVEX.WORKSPACE.534` · GUIDE). Reach for it when the developer asks to review the pages of a surface, and never before the design language the pages follow is written; until then the review is of the design language, on the arc's page. **The page holds a bar, the frame and the page's markup and nothing else**: the bar has the page's title, then the Case switch as labelled tabs where the page is a whole screen with cases, then the width switch (Desktop, Tablet, Phone), the mode switch (Light, Dark) and Notes, off by default, as icon buttons, and pads its sides by `--sds-page-pad`; the frame takes the stage's full width with the device's width scaled to fit; the markup stands in one `<template>` for each case, device and mode rendered, named `page-<MODE>-<DEVICE>` for the default case and `page-<CASE>-<MODE>-<DEVICE>` for each other, which is what `spnutils apps surface render` prints or the body of a copy of a running page, with no wrapper, aside or attribute added. The notes stand outside the page in `<script type="application/json" id="sample-notes">`, a list, or on a page with cases an object holding a list for each case, and a `#<id>` in the address scrolls the frame to that element. The markup is the work's own, so the sample rule (`RULE.DEVEX.WORKSPACE.267` · MUST · check:workstream-state) holds for it. **The page names the design system and the app's stylesheet in two metas, and the shared script builds the frame's document**: the `surface-ds` meta names the version of the design system the markup was drawn with, the `surface-app-css` meta names the app's stylesheet by a relative path, or is empty for Surface's own look, and the script links `design-system.css` from the published `assets/docs/<docs version>/design-system.css`, the folder it was served from, links the app's stylesheet, sets `data-mode` from the Light and Dark switch and sizes the frame by the width switch; the switches set the frame's own document directly, so no message and no meta in the markup is needed. `spn-devex docs check` refuses a surface page without the template, the two metas or the bar. **The frame's document, the metas, the template names and the notes list change only with a new stylesheet version**. **A group of previews reviews the app's top navigation and footer once**, in its layout sample `00-layout` with the menus open and the phone drawer; every other page shows its own content only.
 
@@ -915,7 +909,7 @@ One search for `sds-` finds every name of ours in a page, and no name of ours me
 utility. A name is a whole word: `sds-key`, never `sds-k`. A state that a script sets opens with
 `is-` or `has-`, such as `sds-is-current`. A result takes a status word. So the Summary is
 `p.sds-subtitle`, the Description is `p.sds-standfirst`, an open card is `div.sds-open`, and a decided
-card is `div.sds-card`. `blocks-template.html` shows every class rendered.
+card is `div.sds-card`. `blocks.md` lists every class.
 
 **A status is a set of classes of its own, and never a tone of the palette** (decision
 RULE.DEVEX.WORKSPACE.217). The statuses are `sds-info`, `sds-success`, `sds-warning` and `sds-error`,

@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/help/article-template.md",
         "section": null,
-        "seen": "3e7bd193"
+        "seen": "332153b3"
       }
     ]
   },
@@ -59,7 +59,7 @@
      restate-drift.ts reports this copy when its source moves. -->
 <!-- A HELP ARTICLE: one question a person who uses the product asks, answered in their words. Read this
      outline, collect, then add the `HELP_ARTICLE` record with slug <slug> in the help items dataset, a TOPIC page, and write its body file, in the product's
-     platform repository; `artifacts gen help` builds it.
+     platform repository; the viewer draws it from the record.
      Placeholders: {{QUESTION}} the task as the reader names it, such as "Move a candidate to another
      stage" · {{ANSWER}} the one sentence that answers it. -->
 # Help article

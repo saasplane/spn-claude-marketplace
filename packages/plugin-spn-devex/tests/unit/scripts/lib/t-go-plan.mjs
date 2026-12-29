@@ -9,7 +9,7 @@ import { join, resolve } from "node:path";
 import { PLUGIN } from "../../../helpers/harness.mjs";
 
 const lib = resolve(PLUGIN, "src", "scripts", "lib");
-const { deriveGo, unheldEntries, workflowOf, releaseCircles, tangledParts, fullRunMinutes, readyParts, clearWaiting, markDropped, markWaiting, ratesOf, boundOf, testFilesOf, entryHash, changedEntries, staleEntries, proposeScopes, workspaceMapOf, newCasesOf } = await import(join(lib, "go-plan.ts"));
+const { deriveGo, unheldEntries, workflowOf, releaseCircles, tangledParts, fullRunMinutes, readyParts, clearWaiting, markDropped, markWaiting, ratesOf, boundOf, testFilesOf, entryHash, changedEntries, staleEntries, proposeScopes, workspaceMapOf, newCasesOf, markReviewParts } = await import(join(lib, "go-plan.ts"));
 const { goFaults, entryWork } = await import(join(lib, "workstream-schema.ts"));
 
 let total = 0, failed = 0;
@@ -636,6 +636,22 @@ const themeOf = (file) => deriveGo([{ arc: "N1", sheet: sheet([entry("E1", file,
 const themed = themeOf("plat:docs/02-constructs/02-surfaces/03-design-language.md");
 same("[MKT.SCRIPTS.614] a design-language change adds no part that checks an app's theme: the language and the theme are kept apart (RULE.SUPPORT.SURFACE.576)",
   [themed.parts.some((p) => p.id.startsWith("theme-")), goFaults(themed)], [false, []]);
+
+// A PART A REVIEW ROUND ADDS IS `review` (RULE.DEVEX.WORKSPACE.777), and a plan's `final` is when and the words (MKT.SCRIPTS.795).
+{
+  const part = (id, state, phase) => ({ id, repo: "spn-x", work: "CODE", entries: [], tests: [], minutes: null, measuredFrom: null, waitsOn: [], model: "sonnet", signature: "", state, ...(phase ? { phase } : {}) });
+  const before = { parts: [part("apply-spn-x", "landed", "build"), part("full-spn-x", "ready", "final")], final: null };
+  const now = [part("apply-spn-x", "landed", "build"), part("apply-spn-x-2", "ready"), part("full-spn-x", "ready", "final"), part("full-spn-x-2", "ready")];
+  const marked = Object.fromEntries(markReviewParts(now, before).map((p) => [p.id, p.phase ?? null]));
+  same("[MKT.SCRIPTS.795] [RULE.DEVEX.WORKSPACE.777] a build part the plan did not hold, once a build part landed, is the review round's; a kept or final part keeps its phase",
+    marked, { "apply-spn-x": "build", "apply-spn-x-2": "review", "full-spn-x": "final", "full-spn-x-2": null });
+  same("[MKT.SCRIPTS.795] [RULE.DEVEX.WORKSPACE.777] before any build part lands, and once the final phase opened, nothing is marked",
+    [markReviewParts(now, { parts: [part("apply-spn-x", "ready", "build")], final: null }).some((p) => p.phase === "review"),
+      markReviewParts(now, { ...before, final: { at: "x", words: "y" } }).some((p) => p.phase === "review"), markReviewParts(now, null).length], [false, false, 4]);
+  const plan = { schemaVersion: 1, lead: "N001", scope: ["N001"], writtenAt: "x", parts: [] };
+  same("[MKT.SCRIPTS.795] [RULE.DEVEX.WORKSPACE.777] a plan's final is { at, words }: a malformed one is a fault, none or null is not",
+    [goFaults({ ...plan, final: { at: "x" } }).some((f) => f.includes("final")), goFaults({ ...plan, final: null }).length, goFaults(plan).length], [true, 0, 0]);
+}
 
 console.log(`\n${total - failed}/${total} passed`);
 process.exit(failed ? 1 : 0);

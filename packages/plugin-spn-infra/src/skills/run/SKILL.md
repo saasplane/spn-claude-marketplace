@@ -9,11 +9,11 @@ description: Realize the estate - bring a layer up, take it down, read its statu
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "827e9b30"
+        "seen": "d6afc946"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "182455b8"
+        "seen": "5adfdf55"
       }
     ]
   }
@@ -24,7 +24,7 @@ description: Realize the estate - bring a layer up, take it down, read its statu
 
 **Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
 
-**The layers are nouns and they come up in order** — `organization` → `platform` → `environment`, with `app` registered on top of a running local platform. A lower layer missing is the usual reason a higher one will not start. The estate model behind these commands is `refs/support/infra/shape.md`, in this plugin; read it rather than reasoning from the command names.
+**The layers are nouns and they come up in order** — `organization` → `platform` → `environment`, with `app` registered on top of a running local platform. A lower layer missing is the usual reason a higher one will not start. The estate model behind these commands is `refs/support/infra/shape/README.md`, in this plugin; read it rather than reasoning from the command names.
 
 ## Two flags decide everything
 
@@ -58,10 +58,22 @@ spnutils infra app down <package> [--clean]
 
 | Noun | Locally | In the cloud |
 | --- | --- | --- |
-| `organization` | the machine's trust bootstrap — the CA, its one trust prompt, the shared ingress | accounts, root guardrails, registry pairs, zones |
-| `platform` | the container group — engines plus each module's local rendering; converges the org-local prerequisites first | containers, workload accounts, policies, zone, instruments |
+| `organization` | the machine's trust bootstrap — the CA, its one trust prompt, the shared ingress — then the organization level: its static pair, its database when declared, and its `apps.organization` and `modules.organization` rows on its ports (9500–9999) | accounts, root guardrails, registry pairs, zones, the organization's static pair; its database when declared; its cluster and `{org}-obs` with its first app or module |
+| `platform` | the container group — engines plus each module's local rendering — for the one environment a laptop stands and one shared level beside it (its database as its own database on the local Postgres, its `apps.shared` on the platform's ports); converges the org-local prerequisites first | containers, workload accounts, policies, zone, instruments; each shared level, `np` and `prod`, in the home region |
 | `environment` | **no local form exists** — the machine is one environment, and targeting it locally is refused by name | network → resources → compute, in order |
 | `app` | the app's derived converge — schemas, certificates, the ingress vhost; no `/etc/hosts` line, because the local resolver answers every local domain | — deploys ride the pipeline |
+
+**Every level is realized locally.** A shipped app (a row with `source`) runs as its pinned image in Docker on its level's ports, resolved from the local registry first, its schema created on the local Postgres and its `lc-` hosts registered, so the partner tries it before anything reaches the cloud.
+
+**Which port a level's app takes locally:**
+
+| Level | Range | Parts |
+| --- | --- | --- |
+| organization apps and modules | the organization's, `9500`–`9999` | the platform part map: services from `9600` (health plus 50, remote plus 100), web apps from `9800`, modules from `9900` |
+| shared apps and modules | the platform's own five hundred | the same parts, each port declared on its `apps.shared` or `modules.shared` row |
+| a shared or an organization database | none | a database of its own on the local Postgres, with no new port and no new container |
+
+`infra artifacts deploy` runs the pipeline's steps locally at every level, and each artifact site then answers at its own `{subdomain}.lc-{domain}` host from the level's local static pair (`refs/support/infra/providers/local/06-organization.md`).
 
 `--reset-certs` belongs to the local `organization up` and is for one situation: the machine CA was lost. `trust-ca` trusts that CA in the system keychain on its own — what `up` already does as part of its bootstrap.
 
@@ -101,3 +113,4 @@ When a layer will not come up, `show` first: a path ref that resolves on one mac
 - **Production is gated by a tag, and the gate is a ruleset** (`RULE.SUPPORT.INFRA.156` · MUST · skill:spn-infra/run)
 - **One space or one module of a platform comes up or goes down alone** (`RULE.SUPPORT.INFRA.171` · MUST · skill:spn-infra/run)
 - **Locally, one machine-only host, `workspace-static.lc-{company domain}`, maps the workspace root and answers only the paths the workspace's rules allow, after a fixed deny list that no rule lifts, and iterating writes nothing to a bucket** (`RULE.SUPPORT.INFRA.174` · MUST · skill:spn-infra/run)
+- **The deployments layer deploys an app SaaS Plane ships in five steps, and a version bump is the only change that moves it** (`RULE.SUPPORT.INFRA.186` · MUST · skill:spn-infra/run)

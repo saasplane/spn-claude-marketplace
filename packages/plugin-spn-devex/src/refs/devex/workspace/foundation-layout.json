@@ -1,7 +1,7 @@
 {
   "layout": "foundation",
-  "version": 2,
-  "restates": "spn-foundation docs/02-constructs/01-devex/01-lifecycle/01-bootstrap.md § The short bootstrap · docs/04-capabilities/01-devex/01-lifecycle/01-bootstrap.md § The foundation workstream · docs/02-constructs/01-devex/05-workspace/02-workstream.md § Written from a layout",
+  "version": 3,
+  "restates": "spn-foundation docs/02-constructs/01-devex/01-lifecycle/00-bootstrap.md § The short bootstrap · docs/04-capabilities/01-devex/01-lifecycle/00-bootstrap.md § The foundation workstream · docs/02-constructs/01-devex/05-workspace/02-workstream.md § Written from a layout",
   "questions": [
     {
       "id": "path",
@@ -76,7 +76,7 @@
     {
       "id": "organization",
       "subject": "organization",
-      "title": "Organization",
+      "title": "The organization and its first product",
       "rounds": [
         {
           "id": "1",
@@ -231,6 +231,132 @@
           ]
         },
         {
+          "id": "A",
+          "title": "The first product, at the high level",
+          "startsWith": [
+            "STRATEGY",
+            "PRODUCT",
+            "BUSINESS",
+            "LEAD"
+          ],
+          "joinsWhen": [
+            "DATA",
+            "GROWTH",
+            "FINANCE"
+          ],
+          "sections": [
+            {
+              "id": "A.1",
+              "title": "Purpose and people",
+              "needed": "what the product is for and who uses it, each person in their own words",
+              "waitsOn": [],
+              "lands": [
+                "N004"
+              ]
+            },
+            {
+              "id": "A.2",
+              "title": "Journeys",
+              "needed": "each person's journeys through the product; for each category, how they arrive: registered, invited or created; vetted or not",
+              "waitsOn": [
+                "A.1"
+              ],
+              "lands": [
+                "N004"
+              ]
+            },
+            {
+              "id": "A.3",
+              "title": "Planned behaviours",
+              "needed": "what each person can do, written as planned",
+              "waitsOn": [
+                "A.2"
+              ],
+              "lands": [
+                "N004"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "title": "Its domains, regulated data, plans and limits",
+          "startsWith": [
+            "PRODUCT",
+            "ARCHITECT",
+            "DATA"
+          ],
+          "joinsWhen": [
+            "TRUST",
+            "PARTNER",
+            "AI",
+            "FINANCE"
+          ],
+          "sections": [
+            {
+              "id": "B.1",
+              "title": "Domains and boundaries",
+              "needed": "the domains against the platform's modules, existing or build, and the boundaries between them",
+              "waitsOn": [
+                "A.3"
+              ],
+              "lands": [
+                "N005"
+              ]
+            },
+            {
+              "id": "B.2",
+              "title": "Regulated data",
+              "needed": "the regulated data, and the regime or policy that governs it",
+              "waitsOn": [
+                "B.1"
+              ],
+              "lands": [
+                "N005"
+              ]
+            },
+            {
+              "id": "B.3",
+              "title": "Plans and limits",
+              "needed": "the plans the product sells and the limits each carries",
+              "waitsOn": [
+                "B.1"
+              ],
+              "lands": [
+                "N005"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "title": "The design language",
+          "startsWith": [
+            "UX",
+            "UI",
+            "PRODUCT"
+          ],
+          "joinsWhen": [
+            "MARKETING",
+            "VOICE",
+            "WEB_DEV",
+            "PARTNER"
+          ],
+          "sections": [
+            {
+              "id": "C.2",
+              "title": "The design language",
+              "needed": "the brand once and a row per app, each row naming its surface category, and each app's theme",
+              "waitsOn": [
+                "A.1"
+              ],
+              "lands": [
+                "N005"
+              ]
+            }
+          ]
+        },
+        {
           "id": "R",
           "title": "Read-back",
           "startsWith": [
@@ -247,7 +373,10 @@
                 "1.3",
                 "2.2",
                 "3.3",
-                "4.1"
+                "4.1",
+                "A.3",
+                "B.3",
+                "C.2"
               ],
               "lands": []
             }
@@ -291,65 +420,40 @@
             "the infra repository's organization package",
             "the organization node"
           ]
+        },
+        {
+          "id": "N004",
+          "title": "The first product's high level",
+          "subject": "first-product-high-level",
+          "landsIn": "the workspace repository's docs",
+          "goal": "The first product's purpose, people, journeys and planned behaviours, decided.",
+          "tree": [
+            "the first product's purpose and people",
+            "the journeys and the planned behaviours"
+          ]
+        },
+        {
+          "id": "N005",
+          "title": "The first product's domains and the design language",
+          "subject": "first-product-domains-and-language",
+          "landsIn": "the workspace repository's docs",
+          "goal": "The first product's domains against the platform's modules, the boundaries, the regulated data, the plans and limits, and the design language, decided.",
+          "tree": [
+            "a domain list with its boundaries",
+            "the regulated data, the plans and the limits",
+            "the design language: the brand once, a row per app naming its surface category"
+          ]
         }
       ]
     },
     {
-      "id": "product-shape",
-      "subject": "product-shape",
-      "title": "Product shape",
+      "id": "first-build",
+      "subject": "first-build",
+      "title": "The first build",
       "rounds": [
         {
-          "id": "A",
-          "title": "The high level",
-          "startsWith": [
-            "STRATEGY",
-            "PRODUCT",
-            "BUSINESS",
-            "LEAD"
-          ],
-          "joinsWhen": [
-            "DATA",
-            "GROWTH",
-            "FINANCE"
-          ],
-          "sections": [
-            {
-              "id": "A.1",
-              "title": "Purpose and people",
-              "needed": "what the product is for and who uses it, each person in their own words",
-              "waitsOn": [],
-              "lands": [
-                "N001"
-              ]
-            },
-            {
-              "id": "A.2",
-              "title": "Journeys",
-              "needed": "each person's journeys through the product; for each category, how they arrive: registered, invited or created; vetted or not",
-              "waitsOn": [
-                "A.1"
-              ],
-              "lands": [
-                "N001"
-              ]
-            },
-            {
-              "id": "A.3",
-              "title": "Planned behaviours",
-              "needed": "what each person can do, written as planned",
-              "waitsOn": [
-                "A.2"
-              ],
-              "lands": [
-                "N001"
-              ]
-            }
-          ]
-        },
-        {
           "id": "B",
-          "title": "Domains and the contract",
+          "title": "The contract",
           "startsWith": [
             "PRODUCT",
             "ARCHITECT",
@@ -363,49 +467,12 @@
           ],
           "sections": [
             {
-              "id": "B.1",
-              "title": "Domains and boundaries",
-              "needed": "the domains against the platform's modules, existing or build, and the boundaries between them",
-              "waitsOn": [
-                "A.3"
-              ],
-              "lands": [
-                "N002"
-              ]
-            },
-            {
-              "id": "B.2",
-              "title": "Regulated data",
-              "needed": "the regulated data, and the regime or policy that governs it",
-              "waitsOn": [
-                "B.1"
-              ],
-              "lands": [
-                "N002"
-              ]
-            },
-            {
-              "id": "B.3",
-              "title": "Plans and limits",
-              "needed": "the plans the product sells and the limits each carries",
-              "waitsOn": [
-                "B.1"
-              ],
-              "lands": [
-                "N002"
-              ]
-            },
-            {
               "id": "B.4",
               "title": "The contract",
               "needed": "the contract package, its validators, the API description and the client",
-              "waitsOn": [
-                "B.1",
-                "B.2",
-                "B.3"
-              ],
+              "waitsOn": [],
               "lands": [
-                "N002"
+                "N001"
               ]
             },
             {
@@ -416,14 +483,14 @@
                 "B.4"
               ],
               "lands": [
-                "N002"
+                "N001"
               ]
             }
           ]
         },
         {
           "id": "C",
-          "title": "Real units",
+          "title": "The units",
           "startsWith": [
             "UX",
             "UI",
@@ -441,22 +508,10 @@
               "title": "The apps and the web module",
               "needed": "for each audience: its own app, pages in another app, a tenant's domain, or embedded; for each app, its surface category, MARKETING, RESOURCES, MARKETPLACE, DASHBOARD or PORTAL, read from the person the app is for; its menus and links",
               "waitsOn": [
-                "A.1",
                 "B.4"
               ],
               "lands": [
-                "N003"
-              ]
-            },
-            {
-              "id": "C.2",
-              "title": "The design language",
-              "needed": "the brand once and a row per app, each row naming its surface category, and each app's theme",
-              "waitsOn": [
-                "C.1"
-              ],
-              "lands": [
-                "N003"
+                "N001"
               ]
             },
             {
@@ -467,78 +522,11 @@
                 "C.1"
               ],
               "lands": [
-                "N003"
+                "N001"
               ]
             }
           ]
         },
-        {
-          "id": "R",
-          "title": "Read-back",
-          "startsWith": [
-            "LEAD",
-            "ARCHITECT"
-          ],
-          "joinsWhen": [],
-          "sections": [
-            {
-              "id": "R.1",
-              "title": "The read-back",
-              "needed": "the hard-to-undo list first, then every decision, then what the skeletons will be; the founder's yes",
-              "waitsOn": [
-                "A.3",
-                "B.5",
-                "C.3"
-              ],
-              "lands": []
-            }
-          ]
-        }
-      ],
-      "arcs": [
-        {
-          "id": "N001",
-          "title": "The high level",
-          "subject": "the-high-level",
-          "landsIn": "the product repository",
-          "goal": "The product's purpose, people, journeys and planned behaviours, decided.",
-          "tree": [
-            "CONCEPT.md: purpose and people",
-            "docs/03-behaviors/: the journeys and the planned behaviours"
-          ]
-        },
-        {
-          "id": "N002",
-          "title": "Domains and the contract",
-          "subject": "domains-and-contract",
-          "landsIn": "the product repository",
-          "goal": "The domains against the platform's modules, the boundaries, the regulated data, the plans and limits, the contract package with its validators, API description and client, and a dataset checked against the contract, decided.",
-          "tree": [
-            "docs/02-constructs/: a construct per domain",
-            "the contract package: validators, the API description, the client",
-            "the dataset, checked against the contract"
-          ]
-        },
-        {
-          "id": "N003",
-          "title": "Real units",
-          "subject": "real-units",
-          "landsIn": "the product repository",
-          "goal": "The web module, each app with its surface category and theme, its menus and links, the design language, and a website draft and legal drafts marked for counsel, decided.",
-          "tree": [
-            "each web app: public pages under the site layout, signed-in pages under the app shell",
-            "its spsurface.json naming the language, and its own theme for each surface category in src/spn.surface.json",
-            "the design language: the brand once, a row per app naming its surface category",
-            "the website draft and the legal drafts"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "first-build",
-      "subject": "first-build",
-      "title": "First build",
-      "rounds": [
         {
           "id": "F",
           "title": "The first build",
@@ -560,7 +548,7 @@
               "needed": "the modules, the services mounted or remote, and the workloads",
               "waitsOn": [],
               "lands": [
-                "N001"
+                "N002"
               ]
             },
             {
@@ -571,7 +559,7 @@
                 "F.1"
               ],
               "lands": [
-                "N001"
+                "N002"
               ]
             },
             {
@@ -582,7 +570,7 @@
                 "F.1"
               ],
               "lands": [
-                "N002"
+                "N003"
               ]
             },
             {
@@ -594,7 +582,7 @@
                 "F.3"
               ],
               "lands": [
-                "N002"
+                "N003"
               ]
             },
             {
@@ -605,7 +593,7 @@
                 "F.4"
               ],
               "lands": [
-                "N002"
+                "N003"
               ]
             },
             {
@@ -616,7 +604,7 @@
                 "F.5"
               ],
               "lands": [
-                "N002"
+                "N003"
               ]
             }
           ]
@@ -625,6 +613,20 @@
       "arcs": [
         {
           "id": "N001",
+          "title": "The contract and the units",
+          "subject": "contract-and-units",
+          "landsIn": "the product repository",
+          "goal": "The repositories created from the product map, each concept written from the domains 001 decided, the contract package with its validators, API description and client, a dataset checked against the contract, the web module and each app with its surface category and theme, and a website draft and legal drafts marked for counsel, decided.",
+          "tree": [
+            "the product repository from its skeleton, CONCEPT.md from the domains",
+            "the contract package: validators, the API description, the client",
+            "the dataset, checked against the contract",
+            "each web app: public pages under the site layout, signed-in pages under the app shell, its spsurface.json and its theme for each surface category",
+            "the website draft and the legal drafts"
+          ]
+        },
+        {
+          "id": "N002",
           "title": "The service and its migrations",
           "subject": "service-and-migrations",
           "landsIn": "the product repository",
@@ -636,7 +638,7 @@
           ]
         },
         {
-          "id": "N002",
+          "id": "N003",
           "title": "The local estate and the journey",
           "subject": "local-estate-and-journey",
           "landsIn": "the product repository and the estate repository",

@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/blog/post-template.md",
         "section": null,
-        "seen": "9970981f"
+        "seen": "7b69616e"
       }
     ]
   },
@@ -59,7 +59,7 @@
      restate-drift.ts reports this copy when its source moves. -->
 <!-- A BLOG POST: what the organization shipped or learned, and why, for anyone. Read this outline, collect,
      then add the `BLOG_POST` record with slug <slug> in the blog items dataset, a POST page, and write its body file, in the repository that owns the blog;
-     `artifacts gen blog` builds it.
+     the viewer draws it from the record; nothing is built.
      Placeholders: {{TITLE}} what the post is about, in the reader's words · {{SUBTITLE}} its point in one
      sentence. -->
 # Blog post

@@ -10,7 +10,7 @@
   "realizes": [
     "surface-scripts"
   ],
-  "description": "Everything this plugin executes — the process behind the wired entry, the connector check, the Surface check, the command line that scans Surface code, and…",
+  "description": "Everything this plugin executes — the process behind the wired entry, the connector check, the Surface check, the command line that scans Surface code.",
   "summary": "Everything this plugin executes — the process behind the wired entry, the connector check, the Surface check, the command line that scans Surface code, and the shared helpers it imports.",
   "keywords": [
     "dispatcher",

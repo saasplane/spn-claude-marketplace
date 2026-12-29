@@ -1,0 +1,8 @@
+{
+  "id": "concept",
+  "isActive": true,
+  "path": "concept.page.json",
+  "areaCode": null,
+  "source": "CONCEPT.md",
+  "page": "file:page.json"
+}

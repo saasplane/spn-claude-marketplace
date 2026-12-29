@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/common/support-template.md",
         "section": null,
-        "seen": "9f76ee33"
+        "seen": "5fc7be2c"
       }
     ]
   },
@@ -20,26 +20,25 @@
     "rail": false,
     "sections": [
       {
-        "heading": "Overview",
+        "heading": null,
         "required": true,
-        "note": "What the site's support covers and who answers, in a short paragraph and the way to reach a person first.",
+        "note": "The opening: a paragraph before the first heading, saying what the site's support covers and who answers.",
         "depth": {
           "lines": 3
         }
       },
       {
-        "heading": "Ways to reach us",
-        "required": true,
-        "note": "Every way to reach a person, drawn from the product's and the company's contact records: a channel, its address, and when it answers.",
+        "heading": "When to write",
+        "required": false,
+        "note": "Which questions reach a person, by who asks them.",
         "depth": {
-          "items": 1,
-          "block": "dataset"
+          "lines": 3
         }
       },
       {
-        "heading": "Try first",
+        "heading": "Before you write",
         "required": false,
-        "note": "The pages that answer most questions before anyone is asked, as links.",
+        "note": "The pages of the product's other sites, its help centre and its guides, that answer the common questions, as links.",
         "depth": {
           "items": 3,
           "block": "list"
@@ -60,7 +59,7 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A SUPPORT PAGE: the page of a site that tells a reader every way to reach a person, then the pages to try first. Read this outline, collect, then write it as a page of the site with a TOPIC head. The channels are never typed by hand: the contact records hold them and a `::dataset` block draws them.
+<!-- A SUPPORT PAGE: the page of a custom site that tells a reader what support covers, every way to reach a person, then the pages to try first. The page writes only its words, the sections below, under a SUPPORT head. The viewer draws the rest from data, after the words: the ways to reach us from the product's and the company's contact records, then the pages to try first from the site's picks. So the body never types a channel and never writes a "Ways to reach us" or a "Try first" section, which would draw twice.
      Placeholders: {{PRODUCT}} the product or company the site speaks for · {{POINT}} what support covers, in one sentence. -->
 # Support page
 
@@ -81,22 +80,23 @@
 
 | Read | Gives |
 | --- | --- |
-| the product's and the company's contact records | every channel, its address and when it answers |
-| the site's help and guide pages | the pages to try first |
+| the product's and the company's contact records | who answers what, for the opening and When to write; the page draws the channels itself |
+| the product's help and guide sites | the pages for Before you write |
 
 ## Body
 
-<!-- The body's sections, in order, each a level-2 heading. -->
+<!-- The body's sections, in order: the opening, then each a level-2 heading. The ways to reach us and the site's
+     picks are drawn after them, never written. -->
 
-### Overview
+### The opening
 
-<!-- Heading: `Overview`. Blocks: a paragraph. Reader gets: what support covers for {{PRODUCT}} and who answers. -->
+<!-- No heading. Blocks: a paragraph. Reader gets: what support covers for {{PRODUCT}} and who answers. -->
 
-### Ways to reach us
+### When to write
 
-<!-- Heading: `Ways to reach us`. Blocks: a `::dataset` block over the contact record type, as items. Reader gets:
-     every way to reach a person, with nothing typed twice. -->
+<!-- Heading: `When to write`. Blocks: a paragraph. Reader gets: whether their question is one a person answers. -->
 
-### Try first
+### Before you write
 
-<!-- Heading: `Try first`. Blocks: a list of links. Reader gets: the pages that answer most questions, at once. -->
+<!-- Heading: `Before you write`. Blocks: a list of links to pages of the help and guide sites. Reader gets: the
+     answer to a common question without waiting. The site's own pages to try first are its picks, drawn last. -->

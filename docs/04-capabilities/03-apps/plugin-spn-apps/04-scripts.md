@@ -10,7 +10,7 @@
   "realizes": [
     "stack-checks"
   ],
-  "description": "Everything this plugin executes — the gate that resolves a write to the declared stack without naming one, the single process behind the wired entry, the…",
+  "description": "Everything this plugin executes — the gate that resolves a write to the declared stack without naming one, the single process behind the wired entry.",
   "summary": "Everything this plugin executes — the gate that resolves a write to the declared stack without naming one, the single process behind the wired entry, the shared reading and hashing both halves use, and the commands run by name over an apps repository's own registers.",
   "keywords": [
     "gate",

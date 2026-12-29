@@ -3,7 +3,7 @@
   "id": "door",
   "type": "RUNBOOK",
   "title": "Open the door of an empty workspace",
-  "stage": "bootstrap",
+  "stage": "ideate",
   "owner": "spn-devex",
   "version": 1,
   "triggers": [
@@ -56,7 +56,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/door.md",
         "section": null,
-        "seen": "64e6bd31"
+        "seen": "bb3cf327"
       }
     ]
   }
@@ -75,7 +75,7 @@ A person opens a window in a folder that holds no workspace. They may be startin
 
 ## Steps
 
-1. Offer the three paths and take the one the person names; the [bootstrap skill](../01-bootstrap.md#the-first-workstream) holds the questions of each.
+1. Offer the three paths and take the one the person names; the [bootstrap skill](../00-bootstrap.md#the-first-workstream) holds the questions of each.
 2. For a new platform run `spnutils workspace init <code>` from the folder, which mints the floor and the working state and makes or clones the organization's infra, workspace and devex repositories.
 3. Ask only the few questions that decide the first workstream, in chat, one at a time.
 4. Write the organization workstream from the layout data and the answers, as the [organization runbook](organization.md) orders.

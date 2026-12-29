@@ -2,6 +2,7 @@
 // is what its source builds, and a version that was cut holds the bytes it was cut with. A built file
 // that fell behind its source would be served to every page at the next cut, and a version that
 // changed would restyle every page that links it.
+import { INDEX_SHELL } from "../../src/scripts/commands/docs/_shells.ts";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -156,8 +157,8 @@ console.log("=== the index's brand — a link to the index itself, which opens i
   ok("[MKT.SCRIPTS.589] the index opens its default page, the first row of the tree, from one function, and the brand says which page that is: aria-label `Open <name>`",
     /function defaultRow\(\)\{return rows\[0\];\}/.test(index) && /show\(start\)/.test(index) && /var start=\(first\|\|defaultRow\(\)\)\.entry;/.test(index)
       && /var openName='Open '\+named\(defaultRow\(\)\.entry\);/.test(index) && /brand\.setAttribute\('aria-label',openName\)/.test(index));
-  ok("[MKT.SCRIPTS.589] the brand is a real link to index.html in the index template, so a click, a middle click and copy link give the index with no hash",
-    /<a class="sds-rail-brand" href="index\.html"/.test(readFileSync(join(PLUGIN, "src", "refs", "devex", "workspace", "docs", "templates", "docs", "pages", "index-template.html"), "utf8")));
+  ok("[MKT.SCRIPTS.589] the brand is a real link to index.html in the index shell, so a click, a middle click and copy link give the index with no hash",
+    /<a class="sds-rail-brand" href="index\.html"/.test(INDEX_SHELL));
 }
 
 console.log("=== a page opens at its start — no scroll at set-up, and no restored position");
@@ -179,7 +180,7 @@ console.log("=== the index shows one page at a time — no tab strip, and a door
 {
   const index = readFileSync(join(STYLES, "docs-index.js"), "utf8");
   const source = readFileSync(join(STYLES, "docs-language.src.css"), "utf8");
-  const template = readFileSync(join(PLUGIN, "src", "refs", "devex", "workspace", "docs", "templates", "docs", "pages", "index-template.html"), "utf8");
+  const template = INDEX_SHELL;
   ok("[MKT.SCRIPTS.589] the index script holds no tab: no strip, no close, no state of tabs, one frame, and the address is pushed by a click",
     !/sds-tab\b|sds-tab-|tablist|role','tab'|shut\(|tabs\.push|data\.tabs/.test(index) && /pushState\(null,'',hashOf\(entry\)\)/.test(index) && /addEventListener\('hashchange'/.test(index));
   ok("[MKT.SCRIPTS.589] the bar holds the page's name and three buttons in this order, theme, copy link and open in a new window, and no reload (the browser's own opens the same page again); the theme switch is no longer in the tree's head",
@@ -188,7 +189,7 @@ console.log("=== the index shows one page at a time — no tab strip, and a door
     /if\(held&&!unfilled\(entry\)\)return;/.test(index) && !/sds-tree-new/.test(index) && !/sds-tree-new/.test(source));
   ok("[MKT.SCRIPTS.589] the stylesheet holds no rule only the tab strip used, and keeps the bar's",
     !/\.sds-tabs\{|\.sds-tab\{|\.sds-tab-|\.sds-tab\./.test(source) && /\.sds-pagebar\{/.test(source) && /\.sds-bar-button\{/.test(source) && /\.sds-bar-copied\{/.test(source));
-  ok("[MKT.SCRIPTS.589] the index template has the bar and the frame's place and no tab strip, and its data holds no limit of tabs",
+  ok("[MKT.SCRIPTS.589] the index shell has the bar and the frame's place and no tab strip, and its data holds no limit of tabs",
     /id="index-bar"/.test(template) && /id="index-panes"/.test(template) && !/index-tabs|role="tablist"|"tabs"/.test(template));
   ok("[MKT.SCRIPTS.532] a door is one link: the arrow moves right on hover and focus, the border and the title turn to the accent, and focus draws the tree's ring",
     /a\.sds-door:hover \.sds-door-arrow,a\.sds-door:focus-visible \.sds-door-arrow\{transform:translateX\(\.25rem\)\}/.test(source)

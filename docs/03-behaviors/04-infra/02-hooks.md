@@ -5,7 +5,7 @@
   "title": "Behaviors — Hooks",
   "lenses": ["INFRA", "TRUST"],
   "status": "PLANNING",
-  "description": "What the wiring promises: every write read before it lands, nothing paid for any other call, a command that works wherever the plugin was installed, and a…",
+  "description": "What the wiring promises: every write read before it lands, nothing paid for any other call, a command that works wherever the plugin was installed.",
   "summary": "What the wiring promises: every write read before it lands, nothing paid for any other call, a command that works wherever the plugin was installed, and a rule change that needs no reinstall.",
   "keywords": ["hook", "PreToolUse", "matcher", "plugin root", "timeout", "rows"]
 }

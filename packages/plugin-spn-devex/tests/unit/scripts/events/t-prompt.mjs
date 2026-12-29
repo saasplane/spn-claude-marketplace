@@ -421,6 +421,7 @@ console.log("\n=== prompt — while a go runs, a heartbeat comes once in every 2
   same("[MKT.HOOKS.600] [RULE.DEVEX.WORKSPACE.499] no heartbeat before 20 minutes", at(19), "");
   const beat = at(21);
   same("[MKT.HOOKS.600] [RULE.DEVEX.WORKSPACE.499] one heartbeat after 20 minutes, naming the unlocked-work words", /Heartbeat/.test(beat) && /Nothing unlocked is left:/.test(beat) && /one short line on what landed/.test(beat), true);
+  same("[MKT.HOOKS.600] [RULE.DEVEX.WORKSPACE.777] the heartbeat reads the go's phase: no full run before the final phase", /go's phase/.test(beat) && /never start a full run/.test(beat) && /switch-back/.test(beat), true);
   same("[MKT.HOOKS.600] [RULE.DEVEX.WORKSPACE.499] and not another until 20 minutes after it", at(30), "");
   same("[MKT.HOOKS.600] [RULE.DEVEX.WORKSPACE.499] the next beat comes 20 minutes later", /Heartbeat/.test(at(42)), true);
   const idle = going("beat-idle", "landed");

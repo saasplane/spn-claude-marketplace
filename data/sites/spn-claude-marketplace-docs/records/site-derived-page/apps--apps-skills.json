@@ -1,0 +1,8 @@
+{
+  "id": "apps--apps-skills",
+  "isActive": true,
+  "path": "apps/apps-skills.page.json",
+  "areaCode": null,
+  "source": "docs/02-constructs/03-apps/03-skills.md",
+  "page": "file:page.json"
+}

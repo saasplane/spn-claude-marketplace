@@ -10,7 +10,7 @@
   "realizes": [
     "estate-hooks"
   ],
-  "description": "One wiring entry: the moment before a call runs, narrowed to writes and edits, naming this plugin's dispatcher against the plugin root, with an allowance…",
+  "description": "One wiring entry: the moment before a call runs, narrowed to writes and edits, naming this plugin's dispatcher against the plugin root.",
   "summary": "One wiring entry: the moment before a call runs, narrowed to writes and edits, naming this plugin's dispatcher against the plugin root, with an allowance generous enough for a cold run.",
   "keywords": [
     "hook",

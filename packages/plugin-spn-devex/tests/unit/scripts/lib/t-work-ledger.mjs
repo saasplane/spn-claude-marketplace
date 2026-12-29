@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { LIB, PLUGIN } from "../../../helpers/harness.mjs";
 
-const { atLeast, checkRows, describeNotes, ledgerReachable, ledgerRoot, ledgerRows, lastDayIn, provingRows, readLines, releaseRows, readReleaseTags, supportVersion } = await import(join(LIB, "work-ledger.ts"));
+const { atLeast, checkRows, describeNotes, ledgerReachable, ledgerRoot, ledgerRows, provingRows, readLines, releaseRows, readReleaseTags, supportVersion } = await import(join(LIB, "work-ledger.ts"));
 
 const git = (dir, ...args) => execFileSync("git", ["-C", dir, ...args], { stdio: "ignore" });
 let total = 0, failed = 0;
@@ -37,6 +37,20 @@ ok("a check line counts nothing", rows.every((r) => r.dimensions.DAY !== undefin
 ok("the rows pass the source's own check", checkRows(rows).length === 0, checkRows(rows).join(" · "));
 ok("a row with no day and a stage outside the set are refused", checkRows([{ metricCode: "DVX.WORK.TOKENS", value: 1, dimensions: { DAY: "", WORKSTREAM: "1", STAGE: "BOOTSTRAP" }, labels: null }]).length === 2);
 
+console.log("\n=== the stage list is the book's: Ideate, Design, Build, Test, Deliver, Measure, Operate, and Bootstrap is no stage");
+{
+  const staged = ledgerRows([
+    { mtype: "COMMAND", at: "2026-12-22T10:00:00Z", ms: 60000, workstream: 42, stage: "BOOTSTRAP" },
+    { mtype: "COMMAND", at: "2026-12-22T10:05:00Z", ms: 120000, workstream: 42, stage: "DESIGN" },
+  ]);
+  const at = (stage) => staged.rows.find((r) => r.metricCode === "DVX.WORK.COMMAND_MINUTES" && r.dimensions.STAGE === stage)?.value;
+  ok("a command tagged BOOTSTRAP counts as IDEATE work", at("IDEATE") === 1 && at("BOOTSTRAP") === undefined, JSON.stringify(staged.rows.map((r) => r.dimensions)));
+  ok("DESIGN is a stage of the ledger and is not noted as foreign", at("DESIGN") === 2 && staged.notes.foreignStage === 0, String(staged.notes.foreignStage));
+  const { STAGES, stageLabel } = await import(join(LIB, "..", "commands", "debug", "time.ts"));
+  ok("the time table runs Ideate, Design, Build, Test, Deliver, Measure, Operate, with no Bootstrap", STAGES.join(",") === "IDEATE,DESIGN,BUILD,TEST,DELIVER,MEASURE,OPERATE", STAGES.join(","));
+  ok("the time table counts a BOOTSTRAP line under IDEATE", stageLabel("BOOTSTRAP") === "IDEATE" && stageLabel("DESIGN") === "DESIGN");
+}
+
 console.log("\n=== cost");
 {
   const priced = ledgerRows([
@@ -62,9 +76,6 @@ try {
   ok("Support 25.1.1 is named as too early", /25\.1\.1/.test(ledgerReachable(root) ?? ""));
   writeFileSync(join(root, "spn-support-ts", "package.json"), JSON.stringify({ version: "25.3.0" }));
   ok("Support 25.3.0 reads it", ledgerReachable(root) === null);
-  const file = join(root, "DVX.WORK.jsonl");
-  writeFileSync(file, `${JSON.stringify({ rows })}\n`);
-  ok("the last day a file holds is the latest row's day", lastDayIn(file) === "2026-12-21");
 
   console.log("\n=== the ledger and Support are found at the workspace root, above the workspace repository");
   {
@@ -106,13 +117,6 @@ try {
     ok("only the days after the last one written are added", later.every((r) => r.dimensions.DAY === "2026-12-19") && later.length === 2, JSON.stringify(later));
     ok("a KPI reading passes the source's check, a day and a value", checkRows(kpi).length === 0, checkRows(kpi).join(" · "));
     ok("a KPI reading is a day and a value only", kpi.every((r) => Object.keys(r.dimensions).join() === "DAY" && r.labels === null));
-    const root2 = realpathSync(mkdtempSync(join(tmpdir(), "work-kpi-")));
-    try {
-      const file = join(root2, "DVX.WORK.jsonl");
-      writeFileSync(file, `${JSON.stringify({ rows: [...rows, ...kpi] })}\n`);
-      ok("the last day of a KPI is read apart from the ledger's", lastDayIn(file) === "2026-12-21" && lastDayIn(file, ["KPI.RELEASES"]) === "2026-12-19" && lastDayIn(file, ["KPI.PROVING_SHARE"]) === null);
-    } finally { rmSync(root2, { recursive: true, force: true }); }
-
     const ledger = ledgerRows([
       { mtype: "COMMAND", at: "2026-12-10T10:00:00Z", ms: 60000, workstream: 42, stage: "BUILD" },
       { mtype: "COMMAND", at: "2026-12-19T10:00:00Z", ms: 60000, workstream: 42, stage: "BUILD" },

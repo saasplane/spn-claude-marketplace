@@ -62,7 +62,7 @@ function datasetFindings(line: number, rest: string, next: string | undefined): 
   const out: Finding[] = [];
   const options = /\{(.*)\}\s*$/.exec(rest)?.[1] ?? "";
   const keys = [...options.matchAll(/(?:^|\s)([A-Za-z]+)=/g)].map((found) => found[1]);
-  if (!keys.includes("source")) out.push(["SOFT", `line ${line}: a \`::dataset\` leaf names its \`source="dataset:<repo>/<dataset>/<TYPE>"\` (RULE.DEVEX.WORKSPACE.733)`]);
+  if (!keys.includes("source")) out.push(["SOFT", `line ${line}: a \`::dataset\` leaf names its \`source="dataset:<dataset>/<TYPE>"\` (RULE.DEVEX.WORKSPACE.733)`]);
   for (const key of keys) if (!(DATASET_KEYS as readonly string[]).includes(key))
     out.push(["SOFT", `line ${line}: \`${key}=\` is no key of a \`::dataset\` leaf — the keys are ${DATASET_KEYS.join(", ")} (RULE.DEVEX.WORKSPACE.733)`]);
   const view = /\bview=([\w-]+)/.exec(options)?.[1];
@@ -199,7 +199,7 @@ export function spellingFindings(text: string, strict = true): Finding[] {
       continue;
     }
     if (name === "dataset") {
-      out.push(["SOFT", `line ${at + 1}: a dataset block has no body: write the leaf \`::dataset{source="dataset:<repo>/<dataset>/<TYPE>" view=table}\` on one line (RULE.DEVEX.WORKSPACE.733)`]);
+      out.push(["SOFT", `line ${at + 1}: a dataset block has no body: write the leaf \`::dataset{source="dataset:<dataset>/<TYPE>" view=table}\` on one line (RULE.DEVEX.WORKSPACE.733)`]);
       stack.push(count);
       continue;
     }

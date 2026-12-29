@@ -5,7 +5,7 @@
   "title": "Behaviors — Providers",
   "lenses": ["ARCHITECT", "LEAD"],
   "status": "PLANNING",
-  "description": "What a provider promises: a second realization joins by adding a folder rather than editing a gate, an absent half says something true, and a rule sits beside…",
+  "description": "What a provider promises: a second realization joins by adding a folder rather than editing a gate, an absent half says something true.",
   "summary": "What a provider promises: a second realization joins by adding a folder rather than editing a gate, an absent half says something true, and a rule sits beside the check that runs it.",
   "keywords": ["provider", "instance", "gate", "stack", "cloud", "rows"]
 }

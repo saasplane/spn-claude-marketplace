@@ -54,7 +54,7 @@ Beside them sit the checkers: programs that read a repository and report on it, 
 
 ### Guides
 
-[Install the plugins](../../data/datasets/foundation-guides/records/guide-task/01-install-the-plugins/body.md) puts the set into a workspace and proves it, and [Run the suites](../../data/datasets/foundation-guides/records/guide-task/02-run-the-hooks-tests/body.md) runs the suites that prove the plugins.
+[Install the plugins](../../data/datasets/spn-claude-marketplace-guides/records/guide-task/01-install-the-plugins/body.md) puts the set into a workspace and proves it, and [Run the suites](../../data/datasets/spn-claude-marketplace-guides/records/guide-task/02-run-the-hooks-tests/body.md) runs the suites that prove the plugins.
 
 ## Boundary
 

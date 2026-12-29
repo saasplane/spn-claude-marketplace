@@ -417,5 +417,32 @@ console.log("\n=== prepare runs no case when the diff touches none of them");
   } finally { f.cleanup(); }
 }
 
+console.log("\n=== prepare --local stages a local build in the machine store, and commits and tags nothing (RULE.DEVEX.FUNCTION.144)");
+{
+  const f = fixture();
+  try {
+    const store = join(f.home, "store");
+    const local = (...args) => spawnSync(process.execPath, [SCRIPT, "prepare", ...args], { cwd: f.work, env: { ...isolatedEnv(f.home), SPN_STORE_ROOT: store }, encoding: "utf8" });
+    const head = f.read(f.work, "rev-parse", "HEAD");
+    const first = local("0.76.0", "--local");
+    const folder = join(store, "saasplane", "plugin", "saasplane", "0.76.0-local.1");
+    ok("[MKT.SCRIPTS.793] [RULE.DEVEX.FUNCTION.144] the build is staged at <version>-local.1 with the listing, every plugin and its release.json",
+      first.status === 0 && existsSync(join(folder, ".claude-plugin", "marketplace.json")) && PLUGINS.every((name) => existsSync(join(folder, "packages", `plugin-${name}`, "src", ".claude-plugin", "plugin.json"))) &&
+      JSON.parse(readFileSync(join(folder, "release.json"), "utf8")).version === "0.76.0-local.1", said(first));
+    ok("[MKT.SCRIPTS.793] [RULE.DEVEX.FUNCTION.144] the staged manifests carry the local version",
+      JSON.parse(readFileSync(join(folder, "packages", "plugin-spn-devex", "src", ".claude-plugin", "plugin.json"), "utf8")).version === "0.76.0-local.1");
+    ok("[MKT.SCRIPTS.793] [RULE.DEVEX.FUNCTION.144] the worktree's manifests are put back, and nothing is committed or tagged",
+      f.versionOf("spn-devex") === "0.75.0" && f.read(f.work, "rev-parse", "HEAD") === head && !f.read(f.work, "tag", "--list", "v0.76.0*"), said(first));
+    const second = local("0.76.0", "--local");
+    ok("[MKT.SCRIPTS.793] [RULE.DEVEX.FUNCTION.144] a second local build takes the next number, and the first stays",
+      second.status === 0 && existsSync(join(store, "saasplane", "plugin", "saasplane", "0.76.0-local.2")) && existsSync(folder), said(second));
+    writeFileSync(join(f.work, "packages", "plugin-spn-devex", "src", ".claude-plugin", "plugin.json"), f.manifest("spn-devex").replace("fixture", "edited"), "utf8");
+    const dirty = local("0.76.0", "--local");
+    ok("[MKT.SCRIPTS.794] [RULE.DEVEX.FUNCTION.144] a manifest with an uncommitted change of its own is refused, and it stays as it was",
+      dirty.status === 1 && /uncommitted change of its own/.test(said(dirty)) && f.manifest("spn-devex").includes("edited"), said(dirty));
+    ok("[MKT.SCRIPTS.794] [RULE.DEVEX.FUNCTION.144] a version that is not X.Y.Z is refused", local("0.76.0-rc.1", "--local").status === 1);
+  } finally { f.cleanup(); }
+}
+
 console.log(`\n${failed ? `${failed} of ${total} FAILED` : `all ${total} passed`}`);
 process.exit(failed ? 1 : 0);

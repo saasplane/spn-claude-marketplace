@@ -1,0 +1,8 @@
+{
+  "id": "infra--infra-scripts",
+  "isActive": true,
+  "path": "infra/infra-scripts.page.json",
+  "areaCode": null,
+  "source": "docs/02-constructs/04-infra/04-scripts.md",
+  "page": "file:page.json"
+}

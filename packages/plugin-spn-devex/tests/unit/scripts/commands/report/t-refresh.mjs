@@ -7,13 +7,18 @@
 // as the real command would. It proves: the product map is read from the page, the measure is taken at the default-branch head through a detached worktree
 // that is removed, one report run for each family and one refresh are batched, a prove run file with a stamp becomes one test run, a release tag one
 // release (proved by a cold run at its commit), `check` writes nothing, a second write has nothing new and says so, the batches sit outside every
-// repository, the command writes no file of the workspace itself and refuses outside the workspace.
+// repository, the command writes no file of the workspace itself and refuses outside the workspace. The work readings' batch goes to the worklog
+// with its at, branch and commit where the workspace holds one, else to the insights dataset as it is, and a reading either holds is never batched again.
+// A delivery reading carries the audience its KPIs' catalogue entries (`WORKSPACE_KPI`, read through Support's provider) name, none where they
+// disagree or the catalogue cannot be read, and a null build origin, as the release tags are no build.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, readdirSync, existsSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, dirname, join, resolve } from "node:path";
 import { PLUGIN } from "../../../../helpers/harness.mjs";
 import { SEAT } from "../../../../../../plugin-support-lib/src/lib/docs-tree.ts";
+import { prepareWorkBatch } from "../../../../../src/scripts/commands/report/refresh.ts";
+import { providerPackage } from "../../../../../src/scripts/lib/kpis.ts";
 
 const TOOL = resolve(PLUGIN, "src", "scripts", "cli.ts");
 const kept = [];
@@ -92,15 +97,24 @@ const PRODUCT = (repos) => ["# Sample", "", "## Realized by", "", "| Repository 
   "## Other", "", "| Repository | Role |", "| --- | --- |", "| not-in-map | x |", ""].join("\n");
 
 /** A parent folder with the workspace and its sibling checkouts; `repos` names the siblings the product page lists. */
-const world = ({ listed = ["spn-sample-ts"], siblings = { "spn-sample-ts": sample() }, catalogue = CATALOGUE, product = null, type = "WORKSPACE" } = {}) => {
+const world = ({ listed = ["spn-sample-ts"], siblings = { "spn-sample-ts": sample() }, catalogue = CATALOGUE, product = null, type = "WORKSPACE", company = null, kpis = null } = {}) => {
   const parent = mkdtempSync(join(tmpdir(), "refresh-"));
   kept.push(parent);
   const workspace = join(parent, "spn-ws");
   mkdirSync(workspace);
   write(workspace, {
     "sprepo.json": JSON.stringify({ type: type, config: { mtype: type, org: "sample" } }),
-    "data/datasets/sample-workspace/records/catalogue.json": JSON.stringify(catalogue),
+    // A workspace on the KPI record type holds no `catalogue.json`: the provider refuses a file no record type names.
+    ...(kpis === null ? { "data/datasets/sample-workspace/records/catalogue.json": JSON.stringify(catalogue) } : {}),
     "data/datasets/sample-insights/dataset.json": JSON.stringify({ code: "sample-insights", name: "Sample insights" }),
+    ...(company === null ? {} : { "data/datasets/sample-workspace/records/workspace-repo.json": JSON.stringify(company) }),
+    // The KPI catalogue as the workspace dataset holds it: a WORKSPACE_KPI record type, read through Support's provider.
+    ...(kpis === null ? {} : {
+      "data/datasets/sample-workspace/dataset.json": JSON.stringify({ code: "sample-workspace", name: "Sample organization", description: null, referenceDate: null, isActive: true }),
+      "data/datasets/sample-workspace/definitions.json": JSON.stringify([{ code: "WORKSPACE_KPI", name: "KPI", description: null, isActive: true, mtype: "CONTRACT", contract: "SPDSTWorkspaceKpi",
+        layout: "ARRAY", partitionBy: null, item: { titleFieldCode: "name", descriptionFieldCode: "description", factFieldCodes: [], mediaFieldCode: null, sortFieldCode: null }, fields: [] }]),
+      "data/datasets/sample-workspace/records/workspace-kpi.json": JSON.stringify(kpis),
+    }),
     ...(product === null ? { "docs/02-constructs/01-products/01-sample.md": PRODUCT(listed) } : product),
   });
   GIT(workspace, "init", "-q", "-b", "develop");
@@ -136,7 +150,7 @@ const tree = (dir) => !existsSync(dir) ? [] : readdirSync(dir, { withFileTypes: 
 const FAMILIES = ["PROGRESS", "SETUP", "CODE", "DOCS"];
 const worktreesOf = (root) => GIT(root, "worktree", "list", "--porcelain").split("\n").filter((line) => line.startsWith("worktree "));
 /** A prove run file as `repo prove` writes it, with the stamp of #512; `commit` is the commit it proved. */
-const runFile = (run, commit, { isCold = false, isPlan = false, stamp = true } = {}) => JSON.stringify({
+const runFile = (run, commit, { isCold = false, isPlan = false, stamp = true, environment = "CI" } = {}) => JSON.stringify({
   run, base: "origin/develop", ranAt: "2026-12-24T09:00:00Z", isPlan, casesOnly: false, durationMs: 1200,
   rows: [
     { project: "store", tier: "UNIT", outcome: "RAN", files: [{ file: "a.spec.ts" }, { file: "b.spec.ts" }] },
@@ -144,7 +158,7 @@ const runFile = (run, commit, { isCold = false, isPlan = false, stamp = true } =
     { project: "web", tier: "UNIT", outcome: "NOT_AFFECTED", files: [] },
   ],
   ...(stamp ? { stamp: {
-    repo: "spn-sample-ts", branch: "develop", commit, trigger: "PROVE", environment: { code: "LOCAL", identity: null }, runner: { kind: "MACHINE", signer: "tester" },
+    repo: "spn-sample-ts", branch: "develop", commit, trigger: "PROVE", environment: { code: environment, identity: null }, runner: { kind: "MACHINE", signer: "tester" },
     isCold, counts: [{ project: "store", tier: "UNIT", files: 2, cases: 5, failed: 1 }], verdicts: [],
     failures: [{ outcome: "FAILED", titlePath: ["a case"], file: "a.spec.ts", tier: "UNIT", behaviourId: "COR.STORE.01", retries: 0, error: "boom", stack: null, attachments: [] }],
   } } : {}),
@@ -240,15 +254,16 @@ console.log("\n=== report refresh — a prove run is one test run, a release tag
     "tests/.output/prove/prove-cold.json": runFile("prove-cold", commit, { isCold: true }),
     "tests/.output/prove/prove-plan.json": runFile("prove-plan", commit, { isPlan: true }),
     "tests/.output/prove/prove-old.json": runFile("prove-old", commit, { stamp: false }),
+    "tests/.output/prove/prove-machine.json": runFile("prove-machine", commit, { environment: "LOCAL" }),
   });
   const ran = w.agent("write");
   const testRuns = held(w.workspace, "INSIGHTS_TEST_RUN");
   const one = testRuns[0];
   ok("[MKT.SCRIPTS.81] a run file with a stamp is one test run; a plan and a file before the stamp are left out",
-    ran.code === 0 && testRuns.length === 1 && one.id === "prove-cold", ran.out);
+    ran.code === 0 && testRuns.length === 2 && one.id === "prove-cold" && testRuns.some((r) => r.id === "prove-machine" && r.environment.code === "LOCAL" && r.runner.signer === "tester"), ran.out);
   ok("[MKT.SCRIPTS.81] the test run holds the run's own report (its moment with milliseconds, as the contract has it) and the stamp's members, and the link to its file",
     one?.run === "prove-cold" && one.ranAt === "2026-12-24T09:00:00.000Z" && one.base === "origin/develop" && one.durationMs === 1200 && one.rows.length === 3 && one.repo === "spn-sample-ts" && one.commit === commit && one.branch === "develop"
-      && one.trigger === "PROVE" && one.environment.code === "LOCAL" && one.runner.signer === "tester" && one.isCold === true && one.counts[0].cases === 5 && one.failures[0].behaviourId === "COR.STORE.01"
+      && one.trigger === "PROVE" && one.environment.code === "CI" && one.runner.signer === "tester" && one.isCold === true && one.counts[0].cases === 5 && one.failures[0].behaviourId === "COR.STORE.01"
       && one.link === "spn-sample-ts/tests/.output/prove/prove-cold.json" && !("stamp" in one), JSON.stringify(one));
   const release = held(w.workspace, "INSIGHTS_RELEASE")[0];
   ok("[MKT.SCRIPTS.81] a release tag is one release, with its commit and the day it was cut",
@@ -266,7 +281,31 @@ console.log("\n=== report refresh — a prove run is one test run, a release tag
   write(root, { "tests/.output/prove/prove-warm.json": runFile("prove-warm", commit) });
   w.agent("write");
   ok("[MKT.SCRIPTS.81] a later write appends the new run alone, and the run and release already held once only",
-    held(w.workspace, "INSIGHTS_TEST_RUN").map((r) => r.id).sort().join() === "prove-cold,prove-warm" && held(w.workspace, "INSIGHTS_RELEASE").length === 1);
+    held(w.workspace, "INSIGHTS_TEST_RUN").map((r) => r.id).sort().join() === "prove-cold,prove-machine,prove-warm" && held(w.workspace, "INSIGHTS_RELEASE").length === 1);
+}
+
+console.log("\n=== report refresh — a reading carries its KPI's audience and its build origin");
+{
+  // The provider the command reads the catalogue through is the installed Support's; where none is installed the audience reads null, never a guess.
+  const provided = providerPackage(PLUGIN, dirname(PLUGIN)) !== null;
+  const kpi = (id, source, audience) => ({ id, isActive: true, name: id, description: id, unit: "count", direction: "UP", owner: "ENGINEERING", source, interval: null, audience, budget: null });
+  const named = world({ kpis: [kpi("KPI.RELEASES", "DVX.DELIVERY", "INTERNAL"), kpi("KPI.REWORK", "DVX.DELIVERY", "INTERNAL"), kpi("KPI.CHURN", "None yet", "PARTNER")] });
+  GIT(named.roots["spn-sample-ts"], "tag", "-a", "v1.0.0", "-m", "release");
+  const ran = named.agent("write");
+  const delivery = held(named.workspace, "INSIGHTS_DELIVERY_READING")[0];
+  ok("[MKT.SCRIPTS.81] a delivery reading carries the audience every KPI of its source names, and a null build origin: the release tags are no build",
+    ran.code === 0 && delivery !== undefined && delivery.audience === (provided ? "INTERNAL" : null) && "buildOrigin" in delivery && delivery.buildOrigin === null, `${provided} ${JSON.stringify(delivery)}\n${ran.out}`);
+  const split = world({ kpis: [kpi("KPI.RELEASES", "DVX.DELIVERY", "INTERNAL"), kpi("KPI.REWORK", "DVX.DELIVERY", "PARTNER")] });
+  GIT(split.roots["spn-sample-ts"], "tag", "-a", "v1.0.0", "-m", "release");
+  split.agent("write");
+  const torn = held(split.workspace, "INSIGHTS_DELIVERY_READING")[0];
+  ok("[MKT.SCRIPTS.81] where the KPIs of a source name two audiences, its reading names none", torn !== undefined && "audience" in torn && torn.audience === null, JSON.stringify(torn));
+  const none = world();
+  GIT(none.roots["spn-sample-ts"], "tag", "-a", "v1.0.0", "-m", "release");
+  const bare = none.agent("write");
+  const unnamed = held(none.workspace, "INSIGHTS_DELIVERY_READING")[0];
+  ok("[MKT.SCRIPTS.81] with no KPI catalogue the reading still carries both fields, each null, and the run says the audience could not be read",
+    unnamed !== undefined && unnamed.audience === null && unnamed.buildOrigin === null && /! audience: the workspace's KPI catalogue could not be read/.test(bare.out), `${JSON.stringify(unnamed)}\n${bare.out}`);
 }
 
 console.log("\n=== report refresh — a workspace with no insights dataset");
@@ -286,12 +325,19 @@ console.log("\n=== report refresh — the product map and --repo");
   const one = w.agent("write", "--repo", "spn-other-ts");
   ok("[MKT.SCRIPTS.81] `--repo` measures that repo alone", one.code === 0 && held(w.workspace, "INSIGHTS_REPORT_RUN").every((r) => r.repo === "spn-other-ts") && held(w.workspace, "INSIGHTS_REPORT_RUN").length === 4, one.out);
   const unlisted = w.run("check", "--repo", "not-in-map");
-  ok("`--repo` names a repo no product page lists: refused with exit 1", unlisted.code === 1 && /no product page names this repo/.test(unlisted.out), unlisted.out);
+  ok("`--repo` names a repo no product page lists: refused with exit 1", unlisted.code === 1 && /no product page and no active company repo record names this repo/.test(unlisted.out), unlisted.out);
   const all = world({ listed: ["spn-sample-ts", "spn-other-ts"], siblings: { "spn-sample-ts": sample(), "spn-other-ts": sample() } });
   all.agent("write");
   ok("[MKT.SCRIPTS.81] without `--repo` every repo of the map is measured, and the refresh names them",
     reportRun(all.workspace, "spn-sample-ts", "PROGRESS") !== undefined && reportRun(all.workspace, "spn-other-ts", "PROGRESS") !== undefined && held(all.workspace, "INSIGHTS_REFRESH")[0].repos.length === 2);
   ok("a table that is not under `## Realized by` is not read: `not-in-map` is never measured", !held(all.workspace, "INSIGHTS_REPORT_RUN").some((r) => r.repo === "not-in-map"));
+
+  const free = world({ listed: ["spn-sample-ts"], siblings: { "spn-sample-ts": sample(), "spn-devex-like": sample() },
+    company: [{ id: "spn-sample-ts", isActive: true, productId: "SAMPLE" }, { id: "spn-devex-like", isActive: true, productId: null }, { id: "spn-retired", isActive: false, productId: null }] });
+  free.agent("write", "--repo", "spn-devex-like");
+  ok("a repository with no product page, listed in the company data, is measured: all four reports are written",
+    ["PROGRESS", "SETUP", "CODE", "DOCS"].every((code) => reportRun(free.workspace, "spn-devex-like", code) !== undefined));
+  ok("an inactive company repo is not in the map", free.run("check", "--repo", "spn-retired").code === 1);
 
   const folder = world({ product: { "docs/02-constructs/01-products/02-sample/README.md": PRODUCT(["spn-sample-ts"]) } });
   ok("a product page may be a folder's README.md", folder.run("check").code === 0 && /INSIGHTS_REPORT_RUN: 4 \(spn-sample-ts-/.test(folder.run("check").out));
@@ -357,6 +403,27 @@ console.log("\n=== report refresh — a design topic that names no path is recor
     topic !== undefined && typeof topic.where?.path === "string" && /02-cache/.test(topic.where.path)
       && /has no Where section/.test(topic.item.title) && !(progress?.records ?? []).some((one) => /undefined/.test(one.item.title) || one.where?.path === undefined),
     JSON.stringify(progress?.records));
+}
+
+// ---------------------------------------------------------------------------- the work readings' batch
+
+{
+  const day = (id) => ({ id, isActive: true, month: "2026-12", on: "2026-12-20", person: "dev", workstream: 42, arc: null, stage: "BUILD", agentMinutes: 1, tokens: 2, cost: 0.5 });
+  const readings = [day("a"), day("b"), day("c"), day("d")];
+  const held = { work: new Set(["a"]), worklog: new Set(["b"]) };
+  const written = { at: "2026-12-29T00:00:00.000Z", branch: "develop", commit: "f".repeat(40) };
+  const toWorklog = prepareWorkBatch(readings, held, true, written);
+  ok("[MKT.SCRIPTS.759] with a worklog, the fresh readings go to WORKLOG_ENTRY, each with at, branch and commit",
+    toWorklog.type === "WORKLOG_ENTRY" && toWorklog.records.map((one) => one.id).join() === "c,d"
+      && toWorklog.records.every((one) => one.at === written.at && one.branch === "develop" && one.commit === written.commit && one.workstream === 42),
+    JSON.stringify(toWorklog));
+  ok("[MKT.SCRIPTS.759] a reading held in either the insights dataset or the worklog is never batched again",
+    !toWorklog.records.some((one) => one.id === "a" || one.id === "b"), JSON.stringify(toWorklog.records.map((one) => one.id)));
+  const toInsights = prepareWorkBatch(readings, held, false, written);
+  ok("[MKT.SCRIPTS.759] with no worklog, the fresh readings go to INSIGHTS_WORK_READING as they are, with no at, branch or commit",
+    toInsights.type === "INSIGHTS_WORK_READING" && toInsights.records.map((one) => one.id).join() === "c,d"
+      && toInsights.records.every((one) => !("at" in one) && !("branch" in one) && !("commit" in one)),
+    JSON.stringify(toInsights));
 }
 
 console.log(failed ? `\n  ${failed} of ${total} FAILED — report refresh` : `\n  all ${total} passed — report refresh`);

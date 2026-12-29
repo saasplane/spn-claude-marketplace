@@ -9,15 +9,15 @@ description: Design a page of a SaaS Plane app from the blocks of the design sys
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "827e9b30"
+        "seen": "d6afc946"
       },
       {
-        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-        "seen": "315249c6"
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
+        "seen": "52fd4299"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "e529d15b"
+        "seen": "114ae06b"
       }
     ]
   }
@@ -279,7 +279,7 @@ The app page kind says where the parts of the page sit. A task pattern says how 
 | Intent | The person | Blocks that carry it | Task states |
 | --- | --- | --- | --- |
 | Move | goes to another place, and knows where they are | the layout · `DSNavList` · `DSNavMenu` · `DSNavBarSide` · `DSNavBarTop` · `DSTabs` · `DSBreadcrumb` · `DSLink` | working, then done or failed |
-| Find | searches, filters, sorts and pages through records | `DSFilterBar` · `DSDataTable` · `DSCommandPalette` · `DSPagination` | all six |
+| Find | searches, filters, sorts and pages through records | `DSDataFilters` · `DSDataTable` · `DSCommandPalette` · `DSPagination` | all six |
 | Read | reads records as a table, a list or a grid, or one record in detail | `DSTable` · `DSList` · `DSDataFieldView` · `DSEmpty` · `DSSkeleton` | all six |
 | Enter | fills fields, sees the check on each one, and sends the form | `DSForm` and the entry fields | idle, working, then done or failed |
 | Choose | picks one or many from a set | `DSSelect` · `DSRadioGroup` · `DSCheckboxGroup` · `DSToggleGroup` and the pickers; a record is chosen by `DSAutocomplete`, never a select (`RULE.SUPPORT.SURFACE.307` · GUIDE) | idle, then done. All six when the set is loaded |
@@ -335,8 +335,8 @@ Take each block from the tree by layer of the app page kind, and from the list i
 - **An icon takes `tone` as a text does, and `tone` wins over `color`** (`RULE.SUPPORT.SURFACE.303` · MUST · skill:spn-surface/design). A bare icon of an item line with no `color` and no `tone` draws muted; pass `color` `DEFAULT` for the colour of the title (`RULE.SUPPORT.SURFACE.304` · MUST · skill:spn-surface/design).
 - **Write no `variant` or `color` to make a mark, an avatar or a badge lighter on a coloured navigation or band.** A unit that is shown takes the lighter tints of the ground it stands on by itself, and a status badge keeps its hue (`architecture-core.md`).
 - **Write no duration, ease or animation.** Each unit enters and leaves by its role, at the theme's `motionSpeed` (`standards-core.md`, *Motion*). An icon moves only through what holds it: write `motion` and `hoverNode` on `DSIcon`, `startIconMotion` or `endIconMotion` on `DSButton`, or `iconMotion` on `DSMark`, where the movement says something, such as `NUDGE_START` on a way back.
-- **Give `DSDataTable` the layout that step 2 chose, and the `LIST` layout for a phone** (`RULE.SUPPORT.SURFACE.068` · GUIDE). Give `DSFilterBar` its fields, and say which stay in view. Never rearrange the bar (`RULE.SUPPORT.SURFACE.073` · MUST · skill:spn-surface/design).
-- **A search that starts the finding is `DSSearchBar`, and one that narrows a list is `DSFilterBar`.** The bar takes its fields as data and, where the search has verticals, its tabs as `scopes`; the head of a page of results is the same bar `folded`. It takes the shape of a mark, `shape`, of `DSMarkShapeType` (`CIRCLE`, `ROUNDED` or `SQUARE`), and a page writes none unless its design language asks for one.
+- **Give `DSDataTable` the layout that step 2 chose, and the `LIST` layout for a phone** (`RULE.SUPPORT.SURFACE.068` · GUIDE). Give `DSDataFilters` its filters, and say which are pinned, which are shown and which wait behind *More*. Never rearrange the row (`RULE.SUPPORT.SURFACE.073` · MUST · skill:spn-surface/design).
+- **A search that starts the finding is `DSSearchBar`, and one that narrows a list is `DSDataFilters`, the one unit that draws filters.** `DSDataFilters` draws the contract's filters, as a row above the records or a rail beside them, and shows back what is chosen; `DSSearchBar` takes its field kinds as data and, where the search has verticals, its tabs as `scopes`. It takes the shape of a mark, `shape`, of `DSMarkShapeType` (`CIRCLE`, `ROUNDED` or `SQUARE`), and a page writes none unless its design language asks for one.
 - **Where a ref says a unit does not do a thing yet, name it under *Missing*.** `architecture-components.md` says so plainly, under *Not there yet*. Write the tree as the pattern asks, and say which line waits for the unit.
 
 - **`variant`, `color` and `size` each mean one thing on every block.** `variant` is the surface treatment, `color` is the hue and `size` is the density step, read smallest to largest, `XS` to `XL`, with `SM` the default a theme sets. Every value comes from the vocabulary of its prop. `CUSTOM` is a value of `color` that means the caller owns the colour: a page sets a colour outside the theme only through it, as `customColor` on a block that takes it.
@@ -391,7 +391,7 @@ page  /orders · purpose: find an order · main action: New order · pattern: RE
             │   └── DSButton  color=PRIMARY "New order"                          Move · leads to /orders/new
             │       case: the main action, in a header (RULE.SUPPORT.SURFACE.390)
             ├── DSPanelContainer.Content
-            │   └── DSFilterBar                                                  Find
+            │   └── DSDataFilters                                                Find
             └── DSPanelContainer.Content  flush
                 └── DSDataTable                                                  Find · Read
 ```
@@ -419,7 +419,7 @@ A tree is complete with no drawing. Draw it where the window holds the Figma con
 
 The page is a use case, composed from the published library in a file that is not a library file. It is never put into a library file. Where the drawing needs a block or a value the library lacks, that is a gap of the design system, raised in words and never drawn by hand: it is built in the book and the code first. Never ask a developer to draw, rebind or confirm anything in Figma: the page is drawn through the connector, and the developer's step is naming it in their own file.
 
-**Of units, the library draws the core units only** (`RULE.SUPPORT.SURFACE.082` · MUST · skill:spn-surface/design). The book does not name a unit that a stack provides on its own, so the library holds no published component for one, and the order of a change does not bind it. Surface's core composites are `DSDataTable`, `DSFilterBar`, `DSFilterFacets`, `DSComparison`, `DSQuote` and `DSFeature`, and its core widget is `DSCardWidget`. The unit that places a list beside the detail of its chosen row is the web stack's own, `DSListDetail`, so the library holds none for it (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/design).
+**Of units, the library draws the core units only** (`RULE.SUPPORT.SURFACE.082` · MUST · skill:spn-surface/design). The book does not name a unit that a stack provides on its own, so the library holds no published component for one, and the order of a change does not bind it. Surface's core composites are `DSDataTable`, `DSDataFilters`, `DSComparison`, `DSQuote` and `DSFeature`, and its core widget is `DSCardWidget`. The unit that places a list beside the detail of its chosen row is the web stack's own, `DSListDetail`, so the library holds none for it (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/design).
 
 **The library draws nothing of a pattern** (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/design). It holds the core units with their properties and their cases, the icons, and the places of the layout. It holds no task pattern, no app page kind, no skeleton and no sample page: a page or a pattern is composed from the published units on request. A stack's own unit that every stack should build joins the book first, and the library draws it then.
 

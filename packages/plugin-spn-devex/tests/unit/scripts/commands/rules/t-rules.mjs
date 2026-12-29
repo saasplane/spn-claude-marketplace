@@ -49,7 +49,7 @@ ok("the answer says its folder exists", service.out.includes("its folder exists"
 const asked = typed(join(root, "spn-book"), "place", "docs-seat-page", "--for", "09-x");
 ok("a docs page is placed in the repository that holds docs, and a seat is a real folder", asked.code === 0 && asked.out.split("\n")[0] === join(root, "spn-book/docs/02-constructs/01-devex/09-x.md"), asked.out);
 const order = typed(root, "place", "workstream-order:report", "--for", "fix-1");
-ok("a named place is asked for as kind:name, and the workstream and arc are real", order.code === 0 && order.out.split("\n")[0] === join(root, ".spndevex/workstreams/open/007-demo/notes/N001/orders/fix-1.report.md"), order.out);
+ok("a named place is asked for as kind:name, stated in the workstreams dataset's record folder, and said as not derived where the workspace holds no such dataset", order.code === 0 && order.out.split("\n")[0] === "<records>/workstreams-order/fix-1/report.md" && order.out.includes("not derived"), order.out);
 ok("a place that is not stated for the kind is said, with the ones it has", typed(root, "place", "workstream-order:nope").out.includes("states no place named `nope`") && typed(root, "place", "workstream-order:nope").code === 1);
 ok("a kind that states no place says so and exits 1", typed(root, "place", "concept").code === 1 && typed(root, "place", "concept").out.includes("states no place yet"));
 ok("an unknown kind lists the kinds and exits 1", typed(root, "place", "no-such-kind").code === 1 && typed(root, "place", "no-such-kind").out.includes("the kinds are"));

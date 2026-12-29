@@ -9,11 +9,11 @@ description: Author an estate node - locate it, write the choices a person actua
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "827e9b30"
+        "seen": "d6afc946"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "182455b8"
+        "seen": "5adfdf55"
       }
     ]
   }
@@ -24,33 +24,50 @@ description: Author an estate node - locate it, write the choices a person actua
 
 **Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
 
-**The estate declares; it never implements what it declares.** A change to what exists is an edit to a `src/spestate.json` (or a `spinfrapkg.json`), and the whole change must read back as the small set of choices it makes. Read `refs/support/infra/packages.md`, in this plugin, for the manifest shapes and the locator rules; `refs/support/infra/laws.md` for the lines no edit may cross; `refs/support/infra/modules.md` for what a module is and where it may attach.
+**The estate declares; it never implements what it declares.** A change to what exists is an edit to a `src/spestate.json` (or a `spinfrapkg.json`), and the whole change must read back as the small set of choices it makes. Read `refs/support/infra/packages.md`, in this plugin, for the manifest shapes and the locator rules; `refs/support/infra/README.md` (the estate laws) for the lines no edit may cross; `refs/support/infra/apps.md` for app rows by level and shipped apps; `refs/support/infra/modules.md` for what a module is and where it may attach.
 
 ## 1 · Locate the node
 
-Find the node root by `spinfrapkg.json` and read the type from `src/spestate.json` — never infer it from the folder name. Organization-scoped choices (regions, packages, blueprint pin, org modules) belong to the `ORGANIZATION` node; platform-scoped ones (environments, apps, resources, platform modules) to the `PLATFORM` node. An edit landing in the wrong scope is the first finding.
+Find the node root by `spinfrapkg.json` and read the type from `src/spestate.json` — never infer it from the folder name. Organization-scoped choices (regions, packages, blueprint pin, and the `organization` level of `resources`, `apps`, `modules` and `artifacts`) belong to the `ORGANIZATION` node; platform-scoped ones (environments, and the `shared` and `environment` levels of the same four lists) to the `PLATFORM` node. An edit landing in the wrong scope, or in the wrong level, is the first finding.
+
+**Pick the level before the row** (`RULE.SUPPORT.INFRA.176` · MUST · skill:spn-infra/implement). Each level declares `resources`, `apps`, `artifacts` and `modules` in one grammar, and anything not declared is not created:
+
+| Level | Lists | Stood | Names lead with |
+| --- | --- | --- | --- |
+| organization | `resources.organization` · `apps.organization` · `modules.organization` · `artifacts.organization` | once, in the home region; its cluster and `{org}-obs` only with its first app or module | `{org}-` |
+| shared | `resources.shared` · `apps.shared` · `modules.shared` · `artifacts.shared` | once for each workload that has an environment, `np` and `prod`, in the home region, on the existing clusters | `{org}-{spc}-{workload}-` |
+| environment | `resources.environment` (with `spaces[]` inside) · `apps.environment` · `modules.environment` · `artifacts.environment` | in every environment | `{org}-{spc}-{env}-` |
+
+Something every environment of one workload reads alike (a product-wide bundle, a dataset service for the product) goes to `shared`; something the whole company reads goes to `organization`; everything that follows one environment stays in `environment`.
 
 ## 2 · Edit — a person writes choices, and nothing else
 
 | May be typed | Never typed |
 | --- | --- |
-| codes, regions, `networkIndex` values, environments, sizes, hosting, deploy triggers, schema rows, module rows, app grant rows, package refs, ports | derived names or addresses · discovered identifiers · secrets, ARNs, account ids · provider strings outside a cloud entry |
+| codes, regions, `networkIndex` values, environments, sizes, hosting, deploy triggers, schema rows, module rows, app grant rows, a shipped app's `source` pin, package refs, ports, a static bucket's `lifecycle` rules | derived names or addresses · discovered identifiers · secrets, ARNs, account ids · provider strings outside a cloud entry |
 
 - **`src/spestate.json` opens on `type`**, with `config` discriminated by its `mtype`. **`spinfrapkg.json` names the publishable artifact** — `name` · `version` (the semver) · `description` · `author` · `license` — and an infra tree holds no `package.json` (`RULE.SUPPORT.INFRA.066` · MUST · skill:spn-infra/implement).
 - **`networkIndex` is append-only, forever** — a freed index is never reused. An index places its region, platform or environment in the cloud address plan and says nothing about local ports.
-- **Every local port sits inside the hundred the platform declares in `providers.local.ports: { first, last }`, in the part of it that holds its kind of listener** (`RULE.SUPPORT.INFRA.062` · MUST · skill:spn-infra/implement) — engines `+00`–`14`, modules `+15`–`29`, services `+30`–`39`, health listeners `+40`–`49`, web apps `+50`–`69`, spaces `+70`–`99`. Module and space ports derive, so type one only as an override. `infra validate` refuses a port outside the range or in the wrong part of it.
+- **Every local port sits inside the five hundred the platform declares in `providers.local.ports: { first, last }`, in the part of it that holds its kind of listener** (`RULE.SUPPORT.INFRA.062` · MUST · skill:spn-infra/implement) — engines `+000`–`099` (the platform at `+000`, each space ten more), services `+100`–`149`, health at the service's port plus 50, remote at plus 100, web apps `+300`–`399`, modules and vendors `+400`–`449`. Module and space ports derive, so type one only as an override. `infra validate` refuses a port outside the range or in the wrong part of it.
+- **The organization and shared levels take ports by the same parts.** Organization apps and modules take the organization's range, `9500`–`9999`: services from `9600`, web apps from `9800`, modules from `9900`. Shared apps and modules take the platform's range, each port declared on its `apps.shared` or `modules.shared` row. A shared or an organization database is a database on the local Postgres, with no new port.
 - A module row's `source` is a locator: a path while iterating (`version: null`), a scoped package + semver once published. Keep `hosting` `null` unless there is a real pin to make.
-- **The `apps[]` rows are the cloud grant list** — deploy requires claim (`spkind.config.code`) ∧ grant (`kindCode`). Granting an app is a declaration change here, never anything in the app's own repo.
+- **The `apps.{level}` rows are the cloud grant list** — deploy requires claim (`spkind.config.code`) ∧ grant (`kindCode`). Granting an app is a declaration change here, never anything in the app's own repo. One row shape at every level: `kindCode`, its source, `domain`, `grants`, `deployments`. `domain` is required: an organization app binds the company domain, and a shared or an environment app binds `{spd}` unless its `domain` names another of the organization's domains (`refs/support/infra/apps.md` § *The row*).
+- **A row names its source one way, never both** (`RULE.SUPPORT.INFRA.179` · MUST · skill:spn-infra/implement): `repo`, one of the organization's own repositories, built by its pipeline; or `source: { package, version }`, an app SaaS Plane ships (`DSETS`, `DSETW`, `ARTFW`, `SMPLS`), pulled by version. `source` is the partner's form; SaaS Plane's own estate names these apps by `repo`, since it builds them. `infra validate` checks a `source` row against the shipped app's manifest (deployment types, the schema its level must declare, its settings keys). Shipped kinds are reserved to the repository that defines them. The renderer is an `apps.environment` row for `ARTFW` with `source`; there is no `artifacts.renderer`.
+- **SaaS Plane's signer is derived, never written.** The organization layer's admission always trusts the organization's own pipeline and SaaS Plane's release signer, whose public key ships with the blueprints package version the organization pins (`RULE.SUPPORT.INFRA.183` · MUST · skill:spn-infra/implement). Nothing about either is written in the estate and bootstrap sets nothing, so a `source` row needs no trust edit.
+- **An image no repository of yours builds is the partner's choice**: an app row with `source` when it is a shipped app that speaks the app contract, or a module (`infra-module-<purpose>`, pinned by digest, in `vnd`, `PRIVATE` or `INTERNAL`) when it must be adapted. Never an app row for an external image. See *Authoring a lifecycle module* below and `refs/support/infra/modules.md` § *An image you do not build*.
+- **The template writes each level's `static` block** (`{ "public": { "lifecycle": [] }, "private": { "lifecycle": [] } }`); `infra validate` refuses a level without it. A database at the organization or shared level is added only for a need, with its schemas (a shipped app's schema, such as `datasets`, among them).
+- **`artifacts.{level}` lists only what deploy copies from a repository**: `sites: [{ repo, code, expose, subdomains, port }]` and `datasets: [{ repo, code, expose }]`, each `code` leading with its level's codes. Data kept in storage or the dataset service has no row; its readers name it in their env files.
+- **`np` and `prod` are reserved** (`RULE.SUPPORT.INFRA.177` · MUST · skill:spn-infra/implement): never an environment's `setup`, because they name the shared level. A platform writes no `region`; the shared level stands in `providers.cloud.home`, and `infra validate` refuses an `apps.shared` row when no production environment stands in the home region.
 - **A renamed or removed name or field is removed in the same change** (`RULE.DEVEX.FUNCTION.129` · MUST · skill:spn-devex/build): no `@deprecated` alias and no alias kept for a major version, and stored data is reset, not migrated.
 - `setup` is free text and **nothing derives from it** — never encode posture in a name; posture is `workload`.
 
-The declaration change rides a pull request — **PRs plan, merges apply** (see `refs/support/infra/laws.md`, plan-is-the-review). Before asking anyone to look at it, run the `verify` skill, then present it with the `review` skill's one-line-per-choice form.
+The declaration change rides a pull request — **PRs plan, merges apply** (see `refs/support/infra/README.md`, plan-is-the-review). Before asking anyone to look at it, run the `verify` skill, then present it with the `review` skill's one-line-per-choice form.
 
 ---
 
 # Authoring a lifecycle module
 
-**A module is a package attached to the layer lifecycle** — the estate's one extension point. It consumes only the outputs published at its named step, runs under that scope's credentials, and publishes into `/environments/{env}/modules/{code}/*` and the config plane. Its supply reaches apps as configured values, never as new vocabulary. The tri-law binds everything below (`refs/support/infra/laws.md` §6).
+**A module is a package attached to the layer lifecycle** — the estate's one extension point. It consumes only the outputs published at its named step, runs under that scope's credentials, and publishes into `/environments/{env}/modules/{code}/*` and the config plane. Its supply reaches apps as configured values, never as new vocabulary. The tri-law binds everything below (`refs/support/infra/README.md` §6).
 
 A vendor reached over the network is **not** a module — that is application configuration behind a support seam, and the estate never sees it.
 
@@ -60,7 +77,7 @@ The code is a **purpose, never a product** — `idp`, not a vendor name — so s
 
 ## 4 · The identity-only manifest
 
-`src/spestate.json` is `{ "type": "MODULE", "config": null }`; `spinfrapkg.json` gives `name: "@{org}/infra-module-{code}"` with `version` the module's **semver**, plus `description` · `author` · `license` — and no `package.json` beside it (`RULE.SUPPORT.INFRA.066` · MUST · skill:spn-infra/implement). **Usage stays on the referencing `modules[]` row** — the module defines its variables; the declaring row values them. Nothing about a consumer ever enters the module.
+`src/spestate.json` is `{ "type": "MODULE", "config": null }`; `spinfrapkg.json` gives `name: "@{org}/infra-module-{code}"` with `version` the module's **semver**, plus `description` · `author` · `license` — and no `package.json` beside it (`RULE.SUPPORT.INFRA.066` · MUST · skill:spn-infra/implement). **Usage stays on the referencing `modules.{level}` row** — the module defines its variables; the declaring row values them. Nothing about a consumer ever enters the module.
 
 ## 5 · Renderings derive from the tree
 
@@ -81,15 +98,20 @@ You never pass a key or a name — the library composes them. A module's workloa
 
 ## 7 · Wire the consuming row — path locator while iterating
 
-On the consuming platform's `modules[]`: `code` · `layer` · `after` (a named step that publishes outputs) · `source: ./packages/infra-module-<code>` · `version: null` · `hosting: null` unless a real pin · `config` values. That edit is §1 and §2 above.
+On the consuming level's list — `modules.environment` (or `modules.shared`, or the organization's `modules.organization`): `code` · `layer` · `after` (a named step that publishes outputs) · `source: ./packages/infra-module-<code>` · `version: null` · `hosting: null` unless a real pin · `config` values. That edit is §1 and §2 above.
+
+**An image you do not build** follows the same steps: the package pins it by digest, never `latest`; its renderings map the module's variables to the image's own names (compose `environment:` locally, the deployment's environment in the cloud), so the image never reads the stores; its release copies, scans and attests the image so admission accepts it.
 
 ## 8 · Prove
 
 ```text
 spnutils infra validate module        # tree to type, manifest to contract
 spnutils infra test <run> <package>   # the render harness — templates plan against fixtures
-spnutils infra platform up <spc> --plan   # the rendering, locally
+spnutils infra organization up --plan     # the organization level, locally
+spnutils infra platform up <spc> --plan   # the shared and environment levels, locally
 ```
+
+**Every level is realized locally before the cloud sees it**: the organization's and a shared level's static pair, database and apps stand on the machine — organization rows on `9500`–`9999`, shared rows on the platform's range, each level's database on the local Postgres with no new port — and a shipped app runs as its pinned image in Docker, resolved from the local registry first (`refs/support/infra/providers/local/06-organization.md`).
 
 **A cloud plan refuses the path-resolved ref by name — that is the correct gate**, not a failure to fix around; it opens when the pin exists. See the `verify` skill for what each green run proves.
 
@@ -106,6 +128,7 @@ Use the `release` skill (bump `version` in `spinfrapkg.json` → `spnutils infra
 <!-- Generated by the plugins build from `spn-devex/src/refs/rules.json`. Change the book, never these lines. -->
 
 - **The warehouse sits behind one provider seam with ClickHouse as the first engine, and only the analytics module reads it** (`RULE.SUPPORT.ANALYTICS.027` · MUST · skill:spn-infra/implement)
+- **The dataset service is one app that Support ships, `DSETS`, turned on by an app row at the level that needs it, and its public deployment reads public datasets through a database role that cannot see a private row** (`RULE.SUPPORT.APPS.362` · MUST · skill:spn-infra/implement)
 - **SCM and CLOUD are the two ports a blueprint library fills** (`RULE.SUPPORT.INFRA.007` · MUST · skill:spn-infra/implement)
 - **A capability is either typed and created by SaaS Plane, or it sits outside the estate completely. There is no third answer** (`RULE.SUPPORT.INFRA.012` · MUST · skill:spn-infra/implement)
 - **shipped, not authored** (`RULE.SUPPORT.INFRA.013` · MUST · skill:spn-infra/implement)
@@ -133,7 +156,7 @@ Use the `release` skill (bump `version` in `spinfrapkg.json` → `spnutils infra
 - **So an environment is derived, and only what its own row declares may vary** (`RULE.SUPPORT.INFRA.064` · MUST · skill:spn-infra/implement)
 - **singular for the whole company** (`RULE.SUPPORT.INFRA.065` · MUST · skill:spn-infra/implement)
 - **an estate repository carries no `package.json`** (`RULE.SUPPORT.INFRA.066` · MUST · skill:spn-infra/implement)
-- **A resource world's schemas are its own named baseline plus what it declares, which adds and never replaces, and no resource passes from the platform's resources to a space's** (`RULE.SUPPORT.INFRA.077` · MUST · skill:spn-infra/implement)
+- **A resource world's schemas are its own named baseline plus what it declares, which adds and never replaces, and no resource passes from the environment resources to a space's** (`RULE.SUPPORT.INFRA.077` · MUST · skill:spn-infra/implement)
 - **Every object key leads with `public/` or `private/`** (`RULE.SUPPORT.INFRA.080` · MUST · skill:spn-infra/implement)
 - **A customer's hostname is issued and bound when the request to serve it arrives, through the edge seam, and never by an apply** (`RULE.SUPPORT.INFRA.084` · MUST · skill:spn-infra/implement)
 - **Every declared domain stands a public zone `{domain}` and a private zone `internal.{domain}`. The private zone is a child name, never the apex** (`RULE.SUPPORT.INFRA.086` · MUST · skill:spn-infra/implement)
@@ -170,9 +193,19 @@ Use the `release` skill (bump `version` in `spinfrapkg.json` → `spnutils infra
 - **The organization keeps its name and a structured legal part** (`RULE.SUPPORT.INFRA.162` · MUST · skill:spn-infra/implement)
 - **Each replica is one estate record, `{env}-{host}-database-ro-{n}`, in the private zone** (`RULE.SUPPORT.INFRA.164` · MUST · skill:spn-infra/implement)
 - **A size also sets the pool a pod keeps to the database** (`RULE.SUPPORT.INFRA.165` · MUST · skill:spn-infra/implement)
-- **The organization and each platform environment hold a static pair, a public bucket and a private one, as each level's default, and nothing declares them** (`RULE.SUPPORT.INFRA.166` · MUST · skill:spn-infra/implement)
-- **An estate lists the artifact bundles it hosts, and a bundle's hosting has no owner** (`RULE.SUPPORT.INFRA.167` · MUST · skill:spn-infra/implement)
-- **The organization declares only `home`, one code of its `regions`, and `providers.local.ports { first: 9500, last: 9999 }`, and `infra organization up` stands the rest** (`RULE.SUPPORT.INFRA.168` · MUST · skill:spn-infra/implement)
+- **Each level also holds a static pair, a public bucket and a private one, and the template writes its `static` block** (`RULE.SUPPORT.INFRA.166` · MUST · skill:spn-infra/implement)
+- **An estate lists, at each level, the sites and datasets that deploy copies from a repository into that level's static pair, and a bundle's hosting has no owner** (`RULE.SUPPORT.INFRA.167` · MUST · skill:spn-infra/implement)
+- **For its network the organization declares only `home`, one code of its `regions`, and `providers.local.ports { first: 9500, last: 9999 }`, and `infra organization up` stands the rest** (`RULE.SUPPORT.INFRA.168` · MUST · skill:spn-infra/implement)
 - **No bucket name takes a random suffix** (`RULE.SUPPORT.INFRA.170` · MUST · skill:spn-infra/implement)
-- **A bundle's exposure is a fact of the estate row, never of the bundle: each deployment says `expose`, `PUBLIC` or `PRIVATE`, and a bundle that says `privateOnly` is refused a `PUBLIC` deployment** (`RULE.SUPPORT.INFRA.172` · MUST · skill:spn-infra/implement)
+- **A bundle's exposure is a fact of the estate row, never of the bundle: each row says `expose`, `PUBLIC` or `PRIVATE`, and a bundle that says `privateOnly` is refused a `PUBLIC` row** (`RULE.SUPPORT.INFRA.172` · MUST · skill:spn-infra/implement)
 - **The cloud's test verdicts and run reports live in the private static buckets under `private/devex/proving/`, and only the runner's identity writes there** (`RULE.SUPPORT.INFRA.173` · MUST · skill:spn-infra/implement)
+- **An estate declares what it runs at three levels, and each level speaks one grammar** (`RULE.SUPPORT.INFRA.176` · MUST · skill:spn-infra/implement)
+- **`np` and `prod` are reserved, and no environment's `setup` may take either** (`RULE.SUPPORT.INFRA.177` · MUST · skill:spn-infra/implement)
+- **The organization and shared levels stand in the layers that already own their accounts, and only the organization may add a cluster** (`RULE.SUPPORT.INFRA.178` · MUST · skill:spn-infra/implement)
+- **A row names its source as `repo`, one of the organization's own repositories, or as `source: { package, version }`, an app SaaS Plane ships, and never both** (`RULE.SUPPORT.INFRA.179` · MUST · skill:spn-infra/implement)
+- **An image that speaks the app contract is an app row; an image that does not is wrapped in a module, and which one an image becomes is the partner's choice** (`RULE.SUPPORT.INFRA.180` · MUST · skill:spn-infra/implement)
+- **An app row sits in `apps.organization`, `apps.shared` or `apps.environment`, one row shape at every level, and the level decides where the app runs and how it reaches production** (`RULE.SUPPORT.INFRA.181` · MUST · skill:spn-infra/implement)
+- **The config tree has a seat for every level an app or a module runs at, and an environment's composition carries its workload's shared facts as globals** (`RULE.SUPPORT.INFRA.182` · MUST · skill:spn-infra/implement)
+- **An organization's admission always trusts exactly two signers, its own pipeline and SaaS Plane's release signer, and both are derived, never written** (`RULE.SUPPORT.INFRA.183` · MUST · skill:spn-infra/implement)
+- **Only what deploy copies from a repository has a row** (`RULE.SUPPORT.INFRA.184` · MUST · skill:spn-infra/implement)
+- **A shared store is read only by the environments of its own workload, and no level reaches across the boundaries the levels draw** (`RULE.SUPPORT.INFRA.185` · MUST · skill:spn-infra/implement)

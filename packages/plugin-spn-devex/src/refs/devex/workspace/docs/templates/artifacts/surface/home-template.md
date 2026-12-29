@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/home-template.md",
         "section": null,
-        "seen": "2417d171"
+        "seen": "71ab9552"
       }
     ]
   },
@@ -54,7 +54,7 @@
      restate-drift.ts reports this copy when its source moves. -->
 <!-- A SURFACE HOME PAGE: what the site shows: its design language, its modules and its apps. A written page of a SURFACE
      site. Read this outline, collect, then write the home page record of data/sites/surface/, a HOME page, in the repository that
-     owns the site; `artifacts check` refuses a broken link.
+     owns the site; `data site check` refuses a broken link.
      Placeholders: {{LANGUAGE}} the design language's name · {{CAPTION}} one of the three captions. -->
 # Surface home page
 

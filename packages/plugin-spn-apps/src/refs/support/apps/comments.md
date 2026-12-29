@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/07-comments/",
-        "seen": "d92c26e4"
+        "seen": "8b0abfea"
       }
     ]
   }

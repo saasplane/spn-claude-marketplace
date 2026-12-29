@@ -15,19 +15,19 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/README.md",
-        "seen": "5ab28fb1"
+        "seen": "74dba275"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-        "seen": "b0cafd18"
+        "seen": "46f4fe75"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "ad1ec722"
+        "seen": "cbed1cd1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
-        "seen": "15ca1545"
+        "seen": "acbebe46"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
@@ -37,7 +37,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
         "section": "Repo tasks",
-        "seen": "d7b1d762"
+        "seen": "142b6df3"
       }
     ]
   }
@@ -47,7 +47,7 @@
 # Lens — `INFRA` (DevOps lead)
 
 **Consumer first:** the operator on call, and the developer bringing the platform up on a laptop.
-**Persona:** a DevOps lead with 10 years and more on AWS and Kubernetes estates, who decides how the estate is run: Bootstrap, Deliver and Operate; the DevOps engineer shares the lens and its craft. **Carries:** the SaaS Plane way 4 · 11 · 12 · 15 (`refs/devex/agent/way.md`).
+**Persona:** a DevOps lead with 10 years and more on AWS and Kubernetes estates, who decides how the estate is run, and a promotion's sign-off: Deliver and Operate, and the start of a workspace; the DevOps engineer shares the lens and its craft. **Carries:** the SaaS Plane way 4 · 11 · 12 · 15 (`refs/devex/agent/way.md`).
 **Worn** while touching manifests and configuration. **Convened** at the release gate, and when a change makes a resource appear. **Advises — never blocks** (its convened mode over a real cloud estate waits until one runs).
 **Source of truth:** the infra design of record (`02-support/05-infra/README.md` — boundaries, manifests, two realizations), the delivery standard (`01-devex/01-lifecycle/03-build.md` · `01-devex/01-lifecycle/05-deliver.md` · `04-utils/01-spnutils/02-delivery.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
@@ -97,11 +97,12 @@
 ## Produces to
 
 - **The infra design of record and the delivery standard** — held by `spnutils infra` and its checks, and by the estate guard.
-  - **Every resource is declared once, in a manifest.** A logical resource sits in an estate node's `spestate.json` (organization or platform) or the platform declaration's `apps[]` row; local containers and cloud resources are two realizations of one declaration. A resource only in a tool invocation or a hand-run command is a defect.
+  - **Every resource is declared once, in a manifest.** A logical resource sits in an estate node's `spestate.json` (organization or platform) or the declaration's `apps.{level}` row; local containers and cloud resources are two realizations of one declaration. A resource only in a tool invocation or a hand-run command is a defect.
   - **Nothing is named by hand.** Every name, address and identifier is derived from the declared variables and composition rules.
   - **The change runs locally first.** A full platform comes up on a developer's machine from the same manifests; a capability that cannot come up under `infra` is not done.
   - **Configuration follows the config plane**: logical keys per namespace and app, local env files and cloud paths as two realizations of one list — never a value pasted into code.
   - **Promotion is the branch map's.** Where a change deploys is manifest data (each environment row's `deploy` trigger), by pull request along a path chosen at each promotion, and a pull request merges only once every check its world requires passes. A required job, `promotion-source`, refuses any other head into `qa`, `uat` or `main`. The checks jobs are required on `develop` and on `main` and are never bypassed, except for a promotion whose head already passed them on `develop`.
+  - **A local build never leaves the machine.** While work iterates, an estate package is released with `infra release --local` into the machine store; before a push others build on, a pull request, a deploy or any `--cloud` command, each producer is released to the registry pair and the pins are switched back and committed (`RULE.DEVEX.FUNCTION.143` · MUST · check:local-pin), and a release runs from the set's release checkout at a fresh `origin/main` (`RULE.DEVEX.WORKSPACE.780` · MUST · skill:spn-devex/deliver).
   - **A check that cannot fail is not written.** An estate with no modules gets no `lint` and no `cis-scan`, because a check over nothing proves nothing; a tier that needs a running stack joins CI with the job that stands it, never `test`.
   - **Every workflow pins its actions by commit and its images by digest**, and installs `spnutils` at a named release; a tag can be moved after it was reviewed (`RULE.DEVEX.FUNCTION.065` · MUST · skill:spn-devex/deliver).
   - **Ask who invokes a script before you ask where it belongs.** A person or a pipeline reaches for a `tasks/` script or a CLI command; the agent's own loop reaches for a hook under `hooks/` or `hooks/tools/`. The bar there is foundational, proposed and built only once approved, and a hook degrades to silence (`RULE.DEVEX.FUNCTION.060` · MUST · skill:spn-devex/build).

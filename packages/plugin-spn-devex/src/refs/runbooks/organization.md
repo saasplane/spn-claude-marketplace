@@ -3,7 +3,7 @@
   "id": "organization",
   "type": "RUNBOOK",
   "title": "Write the organization workstream",
-  "stage": "bootstrap",
+  "stage": "ideate",
   "owner": "spn-devex",
   "version": 1,
   "triggers": [
@@ -43,7 +43,7 @@
     },
     {
       "id": "next",
-      "do": "Suggest the next one or two workstreams and let the partner plan the rest",
+      "do": "Suggest the first-build workstream, and after it let the partner plan the rest",
       "command": null,
       "rule": "RULE.DEVEX.AGENT.193"
     }
@@ -61,7 +61,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/organization.md",
         "section": null,
-        "seen": "c7e733d1"
+        "seen": "4f26e591"
       }
     ]
   }
@@ -83,7 +83,7 @@ The door has been walked and the first answers are in. The organization is the f
 1. Read the layout data and take only the part this workstream needs.
 2. Read the stage from the organization's record. A record with no stage is asked once, and the answer is recorded.
 3. Write the purpose, the map of products with each one's planned repository, the brand basics (each may be *not yet*), the team, the goals blueprint, and who pays with the model options.
-4. Research the industry brief with the [brief skill](../01-bootstrap.md#the-first-workstream), lens by lens, from named and dated sources.
+4. Research the industry brief with the [brief skill](../00-bootstrap.md#the-first-workstream), lens by lens, from named and dated sources.
 5. Mark each figure with its source; a figure with none is left out.
 6. Suggest the next one or two workstreams, and stop there. The partner plans the rest.
 

@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",
-        "seen": "02cbbd34"
+        "seen": "dfd212a8"
       }
     ]
   }
@@ -289,7 +289,7 @@ These rules of the book bind how a language's data, files and parts are written.
 | `RULE.SUPPORT.SURFACE.637` | a web module's pages keep the structure their owner designed, and the host app gives them its frame, menu, theme, words and records |
 | `RULE.SUPPORT.SURFACE.638` | a design comes before its build, and the repository is where it is made: people, then data, then pages and flows, then the code |
 | `RULE.SUPPORT.SURFACE.639` | every design starts from the node's language, in any tool |
-| `RULE.SUPPORT.SURFACE.641` | a web package says what it ships: `shippedLanguages` in its `spsurface.json` names each language its build carries |
+| `RULE.SUPPORT.SURFACE.641` | a web package says what it ships: `shippedLanguages` in its `spsurface.json` names each language its build carries, copied whole into `dist/surface/languages/<name>/` from the `spdl.json` asset of the repository's Surface site that names it (`language.assetId` in the site's settings); a listed name no Surface site names fails the build |
 | `RULE.SUPPORT.SURFACE.643` | the base site is laid out by the catalogue's categories in one shape: Shared, then each category's Layouts, Pages, Containers, Widgets, Media, Motion and Words |
 | `RULE.SUPPORT.SURFACE.645` | a record carries the media its definition has, as IMAGE fields holding asset ids listed in `assets.json` |
 | `RULE.SUPPORT.SURFACE.646` | a language's samples carry the record counts that make a page read as real |

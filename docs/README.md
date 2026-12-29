@@ -1,10 +1,10 @@
 <!-- spn:doc
 {
   "id": "spn-claude-marketplace-docs",
-  "title": "Docs — spn-claude-marketplace",
+  "title": "Claude marketplace docs",
   "lenses": ["ARCHITECT"],
   "status": "PLANNING",
-  "description": "The docs tree of spn-claude-marketplace — its five seats, and what each answers.",
+  "description": "The plugins every SaaS Plane repository loads, spn-devex, spn-surface, spn-apps and spn-infra, for the builders whose agent works with them.",
   "summary": "The public marketplace that delivers the instruments of the SaaS Plane agent. The foundation states the rules; this repository carries the machinery that reads them — and `plugins/` is source, so the capabilities seat mirrors it folder for folder."
 }
 -->
@@ -20,7 +20,7 @@
 | [03-behaviors/](03-behaviors/README.md) | **What** — what a person can do, in the consumer's own words |
 | [04-capabilities/](04-capabilities/README.md) | **What** — what must exist for those behaviours to be possible |
 
-The tree has four seats. **How** is the repository's [guide site](../data/sites/guides/records/site-page/home.json), whose source is `data/sites/guides/`: [install the plugins](../data/datasets/foundation-guides/records/guide-task/01-install-the-plugins/body.md) and [run the suites](../data/datasets/foundation-guides/records/guide-task/02-run-the-hooks-tests/body.md).
+The tree has four seats. **How** is the repository's [guide site](../data/sites/spn-claude-marketplace-guides-site/records/site-page/home.json), whose source is `data/sites/spn-claude-marketplace-guides-site/`: [install the plugins](../data/datasets/spn-claude-marketplace-guides/records/guide-task/01-install-the-plugins/body.md) and [run the suites](../data/datasets/spn-claude-marketplace-guides/records/guide-task/02-run-the-hooks-tests/body.md).
 
 Two folders sit beside the seats. They are **pockets**: you look something up in a pocket rather than read it from start to end, which is why the pockets carry no number. `registers/` holds this repository's own rules and decisions, and [`artifacts/`](artifacts/README.md) holds its overview and construct pages and the reports somebody asked for.
 

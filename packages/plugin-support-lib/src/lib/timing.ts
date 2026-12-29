@@ -267,6 +267,10 @@ const depth = (tags: Place) => (tags.order ? 3 : tags.arc ? 2 : 1);
 // A Bash call that starts a part names it: `workstream go start <ws>/N<nnn> <part>`; a bare `<NNN>` names no workstream folder.
 const GO_START = /\bworkstream\s+go\s+start\s+["']?(?:(\d{3}-[a-z0-9][a-z0-9-]*)|\d{3})\/(N\d{3}|ideate|follow-ups)["']?\s+["']?([a-z0-9][a-z0-9-]*)/;
 
+// A Bash call that works under an order names it: `workstream order claim|take|entry add|step done|step drop|hold|stop <ws>-O<n>`. The order command is how a claimant says so,
+// so the line's `part` is the order id and its usage reaches the order's own folder (`workstream order usage`).
+const ORDER_CALL = /\bworkstream\s+order\s+(?:claim|take|hold|stop|entry\s+add|step\s+(?:done|drop))\s+["']?((\d+-[a-z0-9][a-z0-9-]*)-O\d+)["']?/;
+
 /** The work a part's id stands for, from its prefix: `baseline-` and `full-` are TEST, and `docs-`, `code-`, `generated-`, `design-`, `release-` and `proof-` are their own. */
 export function workOfPart(part: string | null | undefined): SPDevExWorkstreamWorkType | null {
   const prefix = typeof part === "string" ? /^([a-z]+)-/.exec(part)?.[1] : undefined;
@@ -310,7 +314,13 @@ export function tagsOf(payload: { tool_input?: unknown; cwd?: string; agent_id?:
       const said = GO_START.exec(text);
       if (said) { started = { workstream: said[1] ?? null, arc: said[2], part: said[3] }; break; }
     }
+    let ordered: { workstream: string; order: string } | null = null;
+    for (const text of strings) {
+      const said = ORDER_CALL.exec(text);
+      if (said) { ordered = { workstream: said[2], order: said[1] }; break; }
+    }
     const found = best as Place | null;
+    if (!found && ordered) return { workstream: ordered.workstream, arc: null, part: ordered.order, agent };
     if (found) return { workstream: found.workstream, arc: found.arc ?? started?.arc ?? null, part: found.order ?? started?.part ?? null, agent };
     if (started) return { workstream: started.workstream, arc: started.arc, part: started.part, agent };
     return { ...none, agent };

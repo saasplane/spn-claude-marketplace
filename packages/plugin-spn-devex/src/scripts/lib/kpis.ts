@@ -84,12 +84,28 @@ const memo = new Map<string, Catalogue | null>();
 /** The folder that holds a repository's dataset folders: `data/datasets/`, and the earlier `data/` of a repository not yet moved. */
 export const datasetsRootOf = (repo: string): string => existsSync(join(repo, "data", "datasets")) ? join(repo, "data", "datasets") : join(repo, "data");
 
-/** The workspace's dataset folder: `data/datasets/<org>-workspace` of the workspace repository. Null where there is none. */
-export const workspaceDataset = (repo: string): string | null => {
-  const root = datasetsRootOf(repo);
-  const names = (() => { try { return readdirSync(root); } catch { return []; } })();
-  return names.sort().find((name) => name.endsWith("-workspace") && existsSync(join(root, name, "dataset.json"))) ?? null;
+/**
+ * The dataset folder of `root` that defines a record type: a code leads with its level and names its purpose
+ * (`spn-org`, `spn-metrics`), so a dataset is found by what it holds first. Where none defines it, a folder is found by
+ * the suffix codes carried before codes by level (`<org>-workspace`, `<org>-insights`).
+ */
+export const datasetDefining = (root: string, recordType: string, suffix: string): string | null => {
+  const names = (() => { try { return readdirSync(root).sort(); } catch { return []; } })();
+  const defines = (name: string): boolean => {
+    try {
+      const definitions = JSON.parse(readFileSync(join(root, name, "definitions.json"), "utf8"));
+      return Array.isArray(definitions) && definitions.some((one) => one?.code === recordType);
+    } catch {
+      return false;
+    }
+  };
+  return names.find((name) => existsSync(join(root, name, "dataset.json")) && defines(name))
+    ?? names.find((name) => name.endsWith(suffix) && (existsSync(join(root, name, "dataset.json")) || existsSync(join(root, name, "records"))))
+    ?? null;
 };
+
+/** The workspace's dataset folder: the one of the workspace repository that defines `WORKSPACE_KPI` (`spn-org`). Null where there is none. */
+export const workspaceDataset = (repo: string): string | null => datasetDefining(datasetsRootOf(repo), "WORKSPACE_KPI", "-workspace");
 
 /** Every KPI the catalogue holds, by code, read from the workspace's dataset through `SPDatasetProviderFile`; null where the workspace has no dataset or Support 27.1.0 is not installed. */
 export function kpiCatalogue(root: string): Catalogue | null {
@@ -110,6 +126,52 @@ export function kpiCatalogue(root: string): Catalogue | null {
   }
   memo.set(key, out);
   return out;
+}
+
+/** What a reading takes from its KPI's catalogue entry, by KPI code: the `source` its collector reads and the `audience` its readings carry, null where the entry names none. */
+export type KpiCollectors = Map<string, { source: string | null; audience: string | null }>;
+
+/** What runs in a child process: the provider of the installed package reads the `WORKSPACE_KPI` records as the files hold them and prints each one's code, source and audience. */
+const COLLECTOR_READER = `
+const { createRequire } = require("node:module");
+const [pkg, data, dataset] = process.argv.slice(1);
+const { SPDatasetProviderFile } = createRequire(pkg + "/package.json")("./index.cjs");
+const provider = new SPDatasetProviderFile({ root: data });
+(async () => {
+  const out = [];
+  for (const one of await provider.getDatasetRawRecords({ dataset, recordType: "WORKSPACE_KPI" }))
+    if (typeof one.id === "string") out.push({ code: one.id, source: typeof one.source === "string" && one.source ? one.source : null, audience: typeof one.audience === "string" ? one.audience : null });
+  process.stdout.write(JSON.stringify(out));
+})().catch((fault) => { process.stderr.write(String(fault && fault.message || fault)); process.exit(1); });
+`;
+
+/**
+ * Every KPI's collector facts, `WORKSPACE_KPI` of the workspace repository's dataset (`spn-org`) read through `SPDatasetProviderFile`
+ * (RULE.SUPPORT.ANALYTICS.042: a catalogue entry names its collector, its `source` and its `audience`). `repo` is the workspace
+ * repository and `root` the folder above it. Null where the workspace has no dataset, Support 27.1.0 is not installed, or the read fails;
+ * a reading then carries no audience, never a guessed one.
+ */
+export function kpiCollectors(repo: string, root: string): KpiCollectors | null {
+  const dataset = workspaceDataset(repo);
+  if (!dataset) return null;
+  const pkg = providerPackage(repo, root);
+  if (!pkg) return null;
+  try {
+    const text = execFileSync(process.execPath, ["-e", COLLECTOR_READER, pkg, datasetsRootOf(repo), dataset], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 60000 });
+    const out: KpiCollectors = new Map();
+    for (const one of JSON.parse(text) as Array<{ code: string; source: string | null; audience: string | null }>) out.set(one.code, { source: one.source, audience: one.audience });
+    return out;
+  } catch { return null; }
+}
+
+/**
+ * The audience a reading of a source carries: the one every KPI naming that source gives (`DVX.DELIVERY` is read for
+ * `KPI.RELEASES` and its kin). Null where no KPI names the source, where they name none, or where they disagree, so a reading is
+ * never shown as the experience of an audience its catalogue does not name.
+ */
+export function audienceOfSource(collectors: KpiCollectors | null, source: string): string | null {
+  const named = new Set([...(collectors?.values() ?? [])].filter((one) => one.source === source).map((one) => one.audience));
+  return named.size === 1 ? ([...named][0] ?? null) : null;
 }
 
 /** The edit distance between two words. */

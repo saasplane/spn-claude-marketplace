@@ -22,9 +22,14 @@
 // `spnutils data dataset check <dataset>`. The record types:
 //   INSIGHTS_REPORT_RUN       one for each repo and family;
 //   INSIGHTS_REFRESH          one for the run;
-//   INSIGHTS_WORK_READING     the ledger's finished days (`DVX.WORK`);
+//   INSIGHTS_WORK_READING     one person's finished day on a workstream at a stage (`DVX.WORK`), where the workspace holds no worklog;
+//   WORKLOG_ENTRY             the same day in the worklog dataset (`<org>-worklog`, `spn-worklog`) where one defines it, with the
+//                             moment, branch and commit of the workspace it was written from;
 //   INSIGHTS_KPI_READING      one for each KPI and finished day the ledger and the release tags answer;
 //   INSIGHTS_DELIVERY_READING the releases of each repo (`DVX.DELIVERY`);
+//   each reading carries the `audience` its KPI's catalogue entry names (`WORKSPACE_KPI` of the workspace dataset, read through
+//   Support's provider; null where the entry names none) and its `buildOrigin`, null for all of these: they read the ledger and the
+//   release tags, never a build, so none is a local build counted as a release (RULE.DEVEX.FUNCTION.138, .141, .142);
 //   INSIGHTS_RELEASE          each release tag a repo holds, with the cold run that proved it where one was kept;
 //   INSIGHTS_TEST_RUN         one for each `repo prove` run file that carries a stamp, built from that file alone.
 // A record whose id the dataset already holds is left out, so a second refresh has only what is new; with nothing new it writes nothing and says so. Data is append-only and
@@ -39,7 +44,12 @@ import { dirname, join, resolve } from "node:path";
 import { type Action, VALUE, readWords, repositoryOf, UsageFault } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { constructsDir, docsOf } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { withOffset } from "../../lib/clock.ts";
-import { KPI_METRICS, LEDGER_COST, checkRows, describeNotes, ledgerReachable, ledgerRoot, ledgerRows, lastDayIn, provingRows, readLines, readReleaseTags, releaseRows } from "../../lib/work-ledger.ts";
+import { KPI_METRICS, checkRows, describeNotes, ledgerReachable, ledgerRoot, ledgerRows, provingRows, readLines, readReleaseTags, releaseRows } from "../../lib/work-ledger.ts";
+import { datasetDeliveryRows, datasetWorkReadings, machineWorkReadings } from "../../lib/usage-rows.ts";
+import { recordsOf } from "../../lib/order-records.ts";
+import { audienceOfSource, datasetDefining, kpiCollectors } from "../../lib/kpis.ts";
+import { currentPerson } from "../../lib/person.ts";
+import { PROVED_BY_HAND, withManualProofs } from "../../lib/manual-proofs.ts";
 import { foundationAbsence as testsAbsence, measure as measureTests } from "../behaviours/coverage.ts";
 import { foundationAbsence as coverageAbsence, levelRows, measure as measureCoverage } from "../coverage/measure.ts";
 
@@ -104,6 +114,8 @@ const CAUSES: Record<string, { short: string; group: Group; reason: string }> = 
     reason: "a Where row for a built seat is closed by the agent; no code changes" },
   "Where rows that name a whole folder": { short: "WHER", group: { count: "{n} row(s)", count2: null, facts: null },
     reason: "a Where row that names a layer folder is closed by naming the files in it; no code changes" },
+  [PROVED_BY_HAND]: { short: "HAND", group: { count: "{n} behaviour(s)", count2: "{n} behaviour(s)", facts: null },
+    reason: "a proof made by hand is kept by the person who made it, who says where it was made and why it holds; a measured run does not close it" },
   "Ids used twice": { short: "DUPL", group: { count: "{n} id(s)", count2: null, facts: null },
     reason: "giving a row an id of its own is local and the book states it" },
 };
@@ -417,9 +429,8 @@ function atDefaultHead<T>(root: string, use: (folder: string, commit: string, br
 /** How a run tells the lead repo from the others: the product map, read from each product page. */
 function productRepos(workspace: string): string[] {
   const base = join(constructsDir(docsOf(workspace)), "01-products");
-  if (!existsSync(base)) return [];
   const repos: string[] = [];
-  for (const name of readdirSync(base).sort()) {
+  for (const name of existsSync(base) ? readdirSync(base).sort() : []) {
     const full = join(base, name);
     const page = statSync(full).isDirectory() ? join(full, "README.md") : full;
     if (!/\.md$/.test(page) || name === "README.md" || !existsSync(page)) continue;
@@ -437,7 +448,24 @@ function productRepos(workspace: string): string[] {
       if (repo && !repos.includes(repo)) repos.push(repo);
     }
   }
+  // A repository that belongs to no product (the devex repo, the workspace) has no product page, but the company data lists it: the map is every active repo there too.
+  for (const repo of companyRepos(workspace)) if (!repos.includes(repo)) repos.push(repo);
   return repos;
+}
+
+/** The active repositories of the organization's company data: the records of the workspace dataset (the one that defines `WORKSPACE_REPO`), `workspace-repo.json` or a `repos/` folder. */
+function companyRepos(workspace: string): string[] {
+  const out: string[] = [];
+  for (const base of [join(workspace, "data", "datasets"), join(workspace, "data")]) {
+    const found = datasetDefining(base, "WORKSPACE_REPO", "-workspace");
+    for (const name of found === null ? [] : [found]) {
+      const records = join(base, name, "records");
+      if (!existsSync(records)) continue;
+      const rows = readJSON(join(records, "workspace-repo.json"));
+      for (const row of Array.isArray(rows) ? rows : []) if (row?.isActive !== false && typeof row?.id === "string" && !out.includes(row.id)) out.push(row.id);
+    }
+  }
+  return out;
 }
 
 /**
@@ -514,8 +542,10 @@ function measureRepo(root: string, repo: string, family: Family, catalogue: any,
 /** The insights dataset's record types, and the names their folders carry under `records/`. */
 const REPORT_RUN = "INSIGHTS_REPORT_RUN", REFRESH = "INSIGHTS_REFRESH", WORK_READING = "INSIGHTS_WORK_READING", KPI_READING = "INSIGHTS_KPI_READING",
   DELIVERY_READING = "INSIGHTS_DELIVERY_READING", RELEASE = "INSIGHTS_RELEASE", TEST_RUN = "INSIGHTS_TEST_RUN";
+/** The worklog's one record type: a work reading with the moment, branch and commit it was written from. */
+const WORKLOG_ENTRY = "WORKLOG_ENTRY";
 /** Written in this order: a release names the run that proved it, so the runs go first. */
-const APPEND_ORDER = [TEST_RUN, REPORT_RUN, RELEASE, DELIVERY_READING, KPI_READING, WORK_READING, REFRESH];
+const APPEND_ORDER = [TEST_RUN, REPORT_RUN, RELEASE, DELIVERY_READING, KPI_READING, WORK_READING, WORKLOG_ENTRY, REFRESH];
 const typeFolder = (code: string): string => code.toLowerCase().replace(/_/g, "-");
 
 /** A record id: letters, digits and `. _ -`, the rest of a name made into `-`. */
@@ -523,13 +553,34 @@ const idOf = (...parts: string[]): string => parts.join("-").replace(/[^A-Za-z0-
 /** A moment as an id carries it: `2026-12-16T17:54+05:30` is `2026-12-16T17-54-0530`. */
 const stampOf = (at: string): string => at.replace(/[+-](\d\d):(\d\d)$/, "-$1$2").replace(/:/g, "-");
 
-/** The workspace's insights dataset: the folder `<org>-insights` of `data/datasets/`, or of `data/` before the folders moved. Null where there is none. */
+/** The workspace's insights dataset: the folder of `data/datasets/` (or of `data/` before the folders moved) that defines `INSIGHTS_REPORT_RUN`, `spn-metrics` for SaaS Plane. Null where there is none. */
 function insightsDataset(workspace: string): { code: string; folder: string } | null {
   for (const base of [join(workspace, "data", "datasets"), join(workspace, "data")]) {
-    const name = existsSync(base) ? readdirSync(base).sort().find((one) => one.endsWith("-insights") && existsSync(join(base, one, "dataset.json"))) : undefined;
-    if (name !== undefined) return { code: name, folder: join(base, name) };
+    const name = datasetDefining(base, "INSIGHTS_REPORT_RUN", "-insights");
+    if (name !== null) return { code: name, folder: join(base, name) };
   }
   return null;
+}
+
+/**
+ * The work readings a refresh appends, and where: a reading already held in either the insights dataset or the worklog is
+ * left out, and the rest go to the worklog (`WORKLOG_ENTRY`, each with the moment, branch and commit it is written from)
+ * where the workspace holds one, else to the insights dataset (`INSIGHTS_WORK_READING`) as they are.
+ */
+export function prepareWorkBatch<T extends { id: string }>(
+  readings: T[], held: { work: Set<string>; worklog: Set<string> }, hasWorklog: boolean,
+  written: { at: string; branch: string | null; commit: string | null },
+): { type: string; records: Record<string, unknown>[] } {
+  const fresh = readings.filter((one) => !held.work.has(one.id) && !held.worklog.has(one.id));
+  return hasWorklog
+    ? { type: WORKLOG_ENTRY, records: fresh.map((one) => ({ ...one, at: written.at, branch: written.branch, commit: written.commit })) }
+    : { type: WORK_READING, records: fresh };
+}
+
+/** The workspace's worklog: the folder beside the insights dataset that defines `WORKLOG_ENTRY`, `spn-worklog` for SaaS Plane. Null where there is none. */
+function worklogDataset(dataDir: string): { code: string; folder: string } | null {
+  const name = datasetDefining(dataDir, WORKLOG_ENTRY, "-worklog");
+  return name === null ? null : { code: name, folder: join(dataDir, name) };
 }
 
 /** The lines of every part file of a record type, read to know what the dataset already holds (never to change it). */
@@ -578,6 +629,10 @@ function runFilesOf(root: string): any[] {
   return [...byRun.values()];
 }
 
+/** The environments whose runs the workspace records. LOCAL is a run on a machine: it is recorded and labelled, and never proves an environment. */
+const RECORDED_ENVIRONMENTS = new Set(["LOCAL", "CI", "DEV", "QA", "UAT"]);
+const ENVIRONMENT_PROOF = new Set(["CI", "DEV", "QA", "UAT"]);
+
 /** The reading of one prove run, from its run file alone: the run's own report and its stamp, and the link to the file. */
 function testRunRecord(file: any): Record<string, unknown> {
   const { stamp, ...report } = file;
@@ -623,11 +678,11 @@ function run(args: string[], write: boolean): number {
   if (words.paths.length > 0) throw new UsageFault("takes no path; it runs from the workspace and reads the product map.");
   const workspace = workspaceOf();
   const insights = insightsDataset(workspace);
-  if (insights === null) { console.error("the workspace holds no insights dataset (a folder `<org>-insights` under `data/datasets/`): make it with `spnutils data dataset add`, then refresh"); return 1; }
+  if (insights === null) { console.error("the workspace holds no insights dataset (a folder under `data/datasets/` that defines INSIGHTS_REPORT_RUN, `<org>-metrics`): make it with `spnutils data dataset add <org>-metrics --known insights`, then refresh"); return 1; }
   // The organization model: the catalogue, the teams and each product's repositories sit in the records of the private
-  // `<org>-workspace` dataset (the one dataset folder whose name ends in `-workspace`), beside the insights dataset.
+  // workspace dataset (the one that defines WORKSPACE_REPO, `<org>-org`), beside the insights dataset.
   const dataDir = dirname(insights.folder);
-  const datasetName = readdirSync(dataDir).filter((name) => name.endsWith("-workspace") && existsSync(join(dataDir, name, "records"))).sort()[0];
+  const datasetName = datasetDefining(dataDir, "WORKSPACE_REPO", "-workspace") ?? undefined;
   const records = join(dataDir, datasetName ?? "-workspace", "records");
   const catalogue = readJSON(join(records, "catalogue.json"));
   const productsDir = join(records, "products");
@@ -639,12 +694,16 @@ function run(args: string[], write: boolean): number {
   const teamsDigest = digestOf({ teams: readJSON(join(records, "teams.json"))?.teams ?? [], products });
   const map = productRepos(workspace);
   const named = words.value("repo");
-  if (named !== null && !map.includes(named)) { console.error(`${named}: no product page names this repo in its \`## Realized by\` table`); return 1; }
+  if (named !== null && !map.includes(named)) { console.error(`${named}: no product page and no active company repo record names this repo`); return 1; }
   const repos = named === null ? map : [named];
   const at = withOffset(new Date());
   const caller = git(workspace, "config", "user.name") || process.env.USER || "unknown";
   const dataCommit = git(workspace, "rev-parse", "HEAD");
-  const held = Object.fromEntries(APPEND_ORDER.map((type) => [type, heldRecords(insights.folder, type)]));
+  // The work readings go to the worklog where the workspace holds one, each carrying the workspace's branch and commit.
+  const worklog = worklogDataset(dataDir);
+  const datasetOf = (type: string): { code: string; folder: string } => (type === WORKLOG_ENTRY && worklog !== null ? worklog : insights);
+  const branch = git(workspace, "rev-parse", "--abbrev-ref", "HEAD") || "unknown";
+  const held = Object.fromEntries(APPEND_ORDER.map((type) => [type, heldRecords(datasetOf(type).folder, type)]));
   const heldIds = (type: string): Set<string> => new Set(held[type].map((one) => String(one.id)));
   const pending: Record<string, any[]> = Object.fromEntries(APPEND_ORDER.map((type) => [type, []]));
   const add = (type: string, ...more: any[]) => { const ids = heldIds(type); for (const one of more) if (!ids.has(one.id) && !pending[type].some((other) => other.id === one.id)) pending[type].push(one); };
@@ -662,11 +721,14 @@ function run(args: string[], write: boolean): number {
     measured.push(repo);
     roots.push(root);
     tagsOf.set(repo, tags);
-    add(REPORT_RUN, ...made);
+    // A behaviour proved by hand in an earlier run is carried into this one, never overwritten by the measure (F2.92).
+    add(REPORT_RUN, ...made.map((one) => withManualProofs(one as any, held[REPORT_RUN] as any[])));
     // The test runs of `repo prove`, each read from its run file alone; a cold run is the proof of the release at its commit.
-    const files = runFilesOf(root);
+    // A local run is recorded with environment LOCAL, so it is never mixed with an environment's run (F2.90 item 2, changed 12-28).
+    const files = runFilesOf(root).filter((file) => RECORDED_ENVIRONMENTS.has(file.stamp.environment?.code));
     add(TEST_RUN, ...files.map(testRunRecord));
-    const cold = files.filter((file) => file.stamp.isCold === true && file.stamp.commit);
+    // A local run never counts as an environment's proof of a release.
+    const cold = files.filter((file) => file.stamp.isCold === true && file.stamp.commit && ENVIRONMENT_PROOF.has(file.stamp.environment?.code));
     add(RELEASE, ...tags.map((tag) => {
       const proof = cold.find((file) => file.stamp.commit === tag.commit);
       return { id: idOf(repo, tag.tag), isActive: true, repo, tag: tag.tag, commit: tag.commit, releasedAt: tag.releasedAt, caller, title: null,
@@ -678,22 +740,38 @@ function run(args: string[], write: boolean): number {
   // The releases, cut by repository: the tags are the whole record of them. The lead time and the failed releases name no source here, so they are not read.
   const releaseRowsOf = measured.filter((repo) => (tagsOf.get(repo) ?? []).length > 0)
     .map((repo) => ({ metricCode: "DVX.DELIVERY.RELEASES", value: (tagsOf.get(repo) ?? []).length, dimensions: { REPO: repo }, labels: null }));
-  if (releaseRowsOf.length > 0) add(DELIVERY_READING, { id: idOf("DVX.DELIVERY", digestOf(releaseRowsOf).slice(7, 19)), isActive: true, source: "DVX.DELIVERY", measuredAt: at, caller, rows: releaseRowsOf });
+  const sharedRecords = ledgerRoot(workspace) === null ? null : recordsOf(ledgerRoot(workspace) as string);
+  if (sharedRecords !== null) releaseRowsOf.push(...datasetDeliveryRows(sharedRecords));
+  // Whose experience each reading describes is the catalogue's word, never this command's: a KPI's entry names its audience, and a
+  // reading of the ledger or the release tags reads no build, so its build origin is null (the contract's `SPDSTInsightsBuildOriginType`).
+  const collectors = kpiCollectors(workspace, dirname(workspace));
+  if (collectors === null) notes.push("! audience: the workspace's KPI catalogue could not be read through Support's provider, so the readings carry no audience");
+  const audienceOf = (kpi: string): string | null => collectors?.get(kpi)?.audience ?? null;
+  if (releaseRowsOf.length > 0) add(DELIVERY_READING, { id: idOf("DVX.DELIVERY", digestOf(releaseRowsOf).slice(7, 19)), isActive: true, source: "DVX.DELIVERY", measuredAt: at, caller, rows: releaseRowsOf,
+    audience: audienceOfSource(collectors, "DVX.DELIVERY"), buildOrigin: null });
   // THE TIME LEDGER, `DVX.WORK`: the days of the hooks' telemetry after the last day the dataset holds, written only where the Support checkout reads them.
   // The ledger and the Support checkout sit at the workspace root, one folder above the workspace repository, found the way every command finds it.
   // Beside the ledger go the KPI readings that the ledger and the release tags answer (`KPI_METRICS`); a KPI with no such source writes nothing.
-  const workFile = join(insights.folder, "records", typeFolder(WORK_READING), "DVX.WORK.jsonl");
   const ledgerFolder = ledgerRoot(workspace);
   const unreachable = ledgerReachable(workspace) ?? (ledgerFolder === null ? "no workspace root (a folder with the workspace's `.spndevex`) above the workspace repository, so there is no ledger to read" : null);
   if (unreachable !== null || ledgerFolder === null) notes.push(`! DVX.WORK: not written; ${unreachable}`);
   else {
-    const today = at.slice(0, 10), after = lastDayIn(workFile), afterCost = lastDayIn(workFile, [LEDGER_COST]);
-    const all = ledgerRows(readLines(ledgerFolder));
-    // The cost was added after the other metrics, so its own last day decides which of its days are new: the days already written for time and tokens get their cost once.
-    const fresh = all.rows.filter((row) => { const since = row.metricCode === LEDGER_COST ? afterCost : after; return row.dimensions.DAY < today && (since === null || row.dimensions.DAY > since); });
-    const refused = checkRows(fresh);
-    if (refused.length) notes.push(`! DVX.WORK: not written; ${refused[0]}`);
-    else if (fresh.length) add(WORK_READING, { id: idOf("DVX.WORK", stamp), isActive: true, source: "DVX.WORK", measuredAt: at, caller, rows: fresh, note: describeNotes(all.notes) });
+    const today = at.slice(0, 10);
+    // A reading is one person's day on a workstream at a stage (Support's `SPDSTInsightsWorkReading`). This machine's ledger gives the signed-in person's days with their
+    // workstream; the shared usage log adds the other logins' days, which name no workstream until Support 30.0.1 holds the field (MKT.SCRIPTS.759).
+    const shared = recordsOf(ledgerFolder);
+    const machine = ledgerRows(readLines(ledgerFolder));
+    const all = { notes: machine.notes, rows: machine.rows };
+    const person = currentPerson(ledgerFolder);
+    const finished = machine.rows.filter((row) => row.dimensions.DAY < today);
+    const readings = [...(shared === null ? [] : datasetWorkReadings(shared, today, person)), ...(person === null ? [] : machineWorkReadings(finished, person))];
+    if (person === null && finished.length) notes.push("! DVX.WORK: this machine's own days are not written; no signed-in person could be read (set `git config user.email`)");
+    const batch = prepareWorkBatch(readings, { work: heldIds(WORK_READING), worklog: heldIds(WORKLOG_ENTRY) }, worklog !== null,
+      { at: new Date().toISOString(), branch, commit: dataCommit });
+    if (batch.records.length) {
+      add(batch.type, ...batch.records);
+      const said = describeNotes(all.notes); if (said) notes.push(said);
+    }
     else notes.push("! DVX.WORK: no finished day to add");
     const last = (code: string) => lastKpiDay(held[KPI_READING], code);
     const kpis = [
@@ -702,7 +780,8 @@ function run(args: string[], write: boolean): number {
     ];
     const bad = checkRows(kpis);
     if (bad.length) notes.push(`! KPI readings not written; ${bad[0]}`);
-    else add(KPI_READING, ...kpis.map((row) => ({ id: idOf(row.metricCode, row.dimensions.DAY), isActive: true, kpi: row.metricCode, measuredAt: at, caller, value: row.value, dimensions: { DAY: row.dimensions.DAY } })));
+    else add(KPI_READING, ...kpis.map((row) => ({ id: idOf(row.metricCode, row.dimensions.DAY), isActive: true, kpi: row.metricCode, measuredAt: at, caller, value: row.value, dimensions: { DAY: row.dimensions.DAY },
+      audience: audienceOf(row.metricCode), buildOrigin: null, folded: null })));
     const unread = KPI_METRICS.filter((code) => !kpis.some((row) => row.metricCode === code) && last(code) === null);
     if (unread.length) notes.push(`! KPI: no reading yet for ${unread.join(", ")}; they stay "Not measured yet"`);
   }
@@ -717,13 +796,13 @@ function run(args: string[], write: boolean): number {
   const commands: string[] = [];
   for (const type of types) {
     console.log(`  ${type}: ${pending[type].length} (${pending[type].slice(0, 3).map((one) => one.id).join(", ")}${pending[type].length > 3 ? ", …" : ""})`);
-    commands.push(`spnutils data record append ${insights.code} ${type} --file ${folder === null ? `<batch of ${type}>` : writeBatch(folder, type, pending[type])}`);
+    commands.push(`spnutils data record append ${datasetOf(type).code} ${type} --file ${folder === null ? `<batch of ${type}>` : writeBatch(folder, type, pending[type])}`);
   }
   for (const note of notes) console.log(note);
   if (total > 0) {
     console.log(folder === null ? "run, in this order, after a write:" : `batches written to ${folder}; run, in this order, from the workspace:`);
     for (const command of commands) console.log(`  ${command}`);
-    console.log(`then: spnutils data dataset check ${insights.code}`);
+    console.log(`then: spnutils data dataset check ${insights.code}${pending[WORKLOG_ENTRY].length > 0 && worklog !== null ? ` and spnutils data dataset check ${worklog.code}` : ""}`);
   }
   return 0;
 }

@@ -9,6 +9,7 @@ import { arcData, cli, ownPlugins, dataWorkspace as bareWorkspace, put } from ".
 
 // `go write` finds the passes through installed_plugins.json: this repository's own refs speak, never the installed copy.
 import { arcFromWire, lineFromWire } from "../../../../../src/scripts/lib/workstream-wire.ts";
+import { phaseOfPart } from "../../../../../src/scripts/lib/workstream-schema.ts";
 const putBackConfig = ownPlugins();
 
 // `go write` reads the workspace map and refuses a repository it cannot place: spn-x is placed here as a GENERAL repository
@@ -300,6 +301,24 @@ console.log("\n=== start: a full run is refused on a tree that holds uncommitted
   cli(dirty.root, ["workstream", "go", "write", "N001"]);
   const file = join(dirty.ws, "arcs", "N001", "go.json");
   const stateOfFull = () => json(file).parts.find((p) => p.id === "full-spn-x")?.state;
+  // THE GO'S THREE PHASES (RULE.DEVEX.WORKSPACE.777): every part names its phase, and a final part waits for the developer's last review.
+  const phases = Object.fromEntries(json(file).parts.map((p) => [p.id, p.phase]));
+  ok("[MKT.SCRIPTS.787] [RULE.DEVEX.WORKSPACE.777] go write names each part's phase: the full run, the release and the proof are final",
+    Object.keys(phases).length > 0 && Object.values(phases).every((phase) => phase === "final"), JSON.stringify(phases));
+  ok("[MKT.SCRIPTS.787] [RULE.DEVEX.WORKSPACE.777] a part a plan wrote no phase for reads it from its id: a baseline, an apply and a code part build, a pins part final",
+    ["baseline-spn-x", "apply-spn-x", "code-spn-x-1"].every((id) => phaseOfPart({ id }) === "build") && phaseOfPart({ id: "pins-spn-x" }) === "final" && phaseOfPart({ id: "code-spn-x-2", phase: "review" }) === "review");
+  const early = cli(dirty.root, ["workstream", "go", "start", "N001", "full-spn-x"]);
+  ok("[MKT.SCRIPTS.787] [RULE.DEVEX.WORKSPACE.777] before the developer's last review a full run is refused, naming the phase and the command that opens the final",
+    early.code === 1 && early.out.includes("build and iterate") && early.out.includes("workstream go final") && stateOfFull() === "ready", early.out);
+  ok("[MKT.SCRIPTS.787] [RULE.DEVEX.WORKSPACE.777] go show names the phase", cli(dirty.root, ["workstream", "go", "show", "N001"]).out.includes("phase: build and iterate"));
+  const wordless = cli(dirty.root, ["workstream", "go", "final", "N001"]);
+  ok("[MKT.SCRIPTS.788] [RULE.DEVEX.WORKSPACE.777] go final with no words is refused, and the phase stays", wordless.code !== 0 && !json(file).final, wordless.out);
+  const opened = cli(dirty.root, ["workstream", "go", "final", "N001", "--words", "all good, do the full runs"]);
+  ok("[MKT.SCRIPTS.788] [RULE.DEVEX.WORKSPACE.777] go final records the words as typed and opens the final phase",
+    opened.code === 0 && json(file).final?.words === "all good, do the full runs" && cli(dirty.root, ["workstream", "go", "show", "N001"]).out.includes("phase: the final phase"), opened.out);
+  ok("[MKT.SCRIPTS.788] [RULE.DEVEX.WORKSPACE.777] a second go final is refused, naming when the phase opened", cli(dirty.root, ["workstream", "go", "final", "N001", "--words", "again"]).code === 1);
+  cli(dirty.root, ["workstream", "go", "write", "N001"]);
+  ok("[MKT.SCRIPTS.788] [RULE.DEVEX.WORKSPACE.777] deriving the plan again keeps the final phase", json(file).final?.words === "all good, do the full runs");
   writeFileSync(join(dirty.repo, "pending.ts"), "export const b = 2;\n");
   writeFileSync(join(dirty.repo, "a.ts"), "export const a = 3;\n");
   const refused = cli(dirty.root, ["workstream", "go", "start", "N001", "full-spn-x"]);
@@ -321,6 +340,7 @@ console.log("\n=== start: a ready proof part, after the releases, is taken, and 
   cli(proving.root, ["workstream", "go", "write", "N001"]);
   // The plan as it stands once the code and the releases have landed: every part landed but the proof, which is ready.
   const file = join(proving.ws, "arcs", "N001", "go.json");
+  cli(proving.root, ["workstream", "go", "final", "N001", "--words", "reviewed"]);
   const plan = json(file);
   const held = plan.parts.filter((p) => !p.id.startsWith("proof-")).map((p) => ({ ...p, state: "landed" }));
   const proof = plan.parts.find((p) => p.id === "proof-spn-x")
@@ -408,7 +428,7 @@ console.log("\n=== a panel's verdict on record gates a go's first plan and a rel
   ok("[MKT.SCRIPTS.389] deriving an existing plan again is never refused", run("write", "N001").code === 0);
 
   const parts = json(plan).parts;
-  writeFileSync(plan, JSON.stringify({ ...json(plan), parts: parts.map((p) => ({ ...p, state: p.id === "release-spn-x-1" ? "ready" : "landed" })) }, null, 2));
+  writeFileSync(plan, JSON.stringify({ ...json(plan), final: { at: "2026-12-29T10:00:00.000Z", words: "reviewed" }, parts: parts.map((p) => ({ ...p, state: p.id === "release-spn-x-1" ? "ready" : "landed" })) }, null, 2));
   const refusal = run("start", "N001", "release-spn-x-1");
   ok("[MKT.SCRIPTS.390] go start of a release part with no panel on record is refused, naming the part, the arc and the rule",
     refusal.code === 1 && refusal.out.includes("spn-devex:spn-panel") && refusal.out.includes("release-spn-x-1") && refusal.out.includes(`${name}/N001`) && refusal.out.includes("RULE.DEVEX.WORKSPACE.485")
@@ -795,7 +815,7 @@ console.log("\n=== start: a wait on a dropped part is settled (MKT.SCRIPTS.560)"
   const release = written.parts.find((one) => one.work === "RELEASE");
   // the plan's code part is dropped by the developer's words, and the release waits on it alone
   const code = written.parts.find((one) => one.work === "CODE");
-  writeFileSync(planFile, JSON.stringify({ ...written, parts: written.parts.map((one) => (one.id === release?.id ? { ...one, waitsOn: [code.id] } : one.id === code?.id ? { ...one, state: "dropped", droppedWords: "not wanted" } : one)) }, null, 2));
+  writeFileSync(planFile, JSON.stringify({ ...written, final: { at: "2026-12-29T10:00:00.000Z", words: "reviewed" }, parts: written.parts.map((one) => (one.id === release?.id ? { ...one, waitsOn: [code.id] } : one.id === code?.id ? { ...one, state: "dropped", droppedWords: "not wanted" } : one)) }, null, 2));
   const started = release ? cli(world.root, ["workstream", "go", "start", "N001", release.id], { SPN_TELEMETRY: "off" }) : { code: 1, out: "no release part" };
   ok("[MKT.SCRIPTS.560] go start lets a release through whose only wait was dropped", started.code === 0 && !started.out.includes("has not landed"), started.out);
 }

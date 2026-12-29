@@ -5,7 +5,7 @@
   "title": "Hold a helper to its rules",
   "stage": "build",
   "owner": "spn-devex",
-  "version": 1,
+  "version": 2,
   "triggers": [
     "a helper is carrying out an order",
     "a helper's commits are checked"
@@ -20,7 +20,7 @@
     {
       "id": "commit",
       "do": "Commit by path, never `git add -A`, never `git stash`, one commit for each patch, with the trailer the session names",
-      "command": "git commit -m \"…\" -- <paths>",
+      "command": "git commit -F <file> -- <paths>",
       "rule": "RULE.DEVEX.WORKSPACE.314"
     },
     {
@@ -61,7 +61,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/helper-rules.md",
         "section": null,
-        "seen": "124e7fdd"
+        "seen": "06ccef03"
       }
     ]
   }
@@ -70,7 +70,7 @@
 
 # Hold a helper to its rules
 
-`Runbook: build · spn-devex · v1`
+`Runbook: build · spn-devex · v2`
 
 The rules a helper works under while it carries out an order, and how the lead checks them.
 
@@ -81,7 +81,7 @@ A helper works in a worktree on the order's branch while you coordinate. These a
 ## Steps
 
 1. The helper works only in the worktree the order names.
-2. It commits by path, one commit for each patch, with the trailer the session names; it never adds everything and never stashes.
+2. It commits by path with `git commit -F <file> -- <paths>`, the form the [commit runbook](commit-and-push.md) writes, one commit for each patch, with the trailer the session names; it never adds everything and never stashes.
 3. It never commits a file that holds a secret, such as an `.env` or a credentials file.
 4. Before a pull request, it checks that every pull request this one depends on has landed.
 5. It runs only the unit tests of the projects the patch touches, never two heavy runs at once.

@@ -114,10 +114,11 @@ ok("the newest version of the shared styles is 1.17.6, which serves design-syste
 ok("and 1.10.0 serves the Terms shares: a fixed layout, and the stacked rows under 40rem",
   /table\.sds-terms\{table-layout:fixed\}|table\.sds-terms\s*\{[^}]*table-layout:\s*fixed/.test(readFileSync(resolve(HERE, "..", "..", "public", "assets", "docs", "1.10.0", "sds-docs.css"), "utf8"))
   && readFileSync(resolve(HERE, "..", "..", "public", "assets", "docs", "1.10.0", "sds-docs.css"), "utf8").includes("max-width:40rem"));
-for (const name of ["construct", "overview", "blocks"]) {
-  const template = readFileSync(resolve(HERE, "src", "refs", "devex", "workspace", "docs", "templates", "docs", "pages", `${name}-template.html`), "utf8");
-  ok(`the ${name} template links 1.17.6, the version every page writer links, with its hash`,
-    template.includes(linesFor("1.17.6", undefined, integrityTable(STYLES_HOME)["1.17.6"]).stylesheet) && !template.includes("/1.15.0/"));
+// The book keeps no HTML template (F2.14): the shells the tool writes the index and the guide from are in its code, and the construct page's two lines are the newest cut's.
+const { INDEX_SHELL, GUIDE_SHELL } = await import(pathToFileURL(resolve(HERE, "src", "scripts", "commands", "docs", "_shells.ts")).href);
+for (const [name, shell] of [["index", INDEX_SHELL], ["guide", GUIDE_SHELL]]) {
+  ok(`the ${name} shell links 1.17.6, the version every page writer links, with its hash`,
+    shell.includes(linesFor("1.17.6", undefined, integrityTable(STYLES_HOME)["1.17.6"]).stylesheet) && !shell.includes("/1.15.0/"));
 }
 const binds = rowsOf(produced(table(["Rule", "What it decides", "Weight"], ["`RD.X.1`", "what every provider delivers", "MUST"])), "<thead>");
 ok("Binds keeps the Weight a reader compares down, and folds what a rule decides into the rule's cell",

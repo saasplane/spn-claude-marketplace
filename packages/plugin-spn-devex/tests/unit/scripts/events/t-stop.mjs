@@ -2350,6 +2350,17 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
     check("[MKT.HOOKS.427] green: a number that holds a record passes", check1(`Q1 records this.\n\n${table}`).length === 0, JSON.stringify(check1(`Q1 records this.\n\n${table}`)));
     cli(root, ["workstream", "suggestion", "add", "031/N001", "a better way"]);
     check("[MKT.HOOKS.427] green: and so does a suggestion's number", check1(`S1 records this.\n\n${list}`).length === 0);
+    // A workstream of records holds its cards as QUESTION decisions, and its `Q<n>` is their count.
+    {
+      const rec = workspace("proposal-record-records", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) });
+      mkdirSync(join(rec, ".spndevex", "workstreams", "open", "051-x"), { recursive: true });
+      const dir = join(rec, "devex", "data", "datasets", "spn-workstreams", "records");
+      mkdirSync(join(dir, "workstreams-decision"), { recursive: true });
+      const asked = (reply) => stopModule.checkProposalRecorded(reply, rec, new Set(["051-x"]));
+      check("[MKT.HOOKS.427] red: a record workstream with no question decision holds no Q1", asked(`Q1 records this.\n\n${table}`).length === 1);
+      writeFileSync(join(dir, "workstreams-decision", "D20261228-ana-1.json"), JSON.stringify({ id: "D20261228-ana-1", workstreamId: "51-x", kind: "QUESTION", status: "PROPOSED" }));
+      check("[MKT.HOOKS.427] green: a question decision of the record workstream holds its Q1, and the fix names `decision add`", asked(`Q1 records this.\n\n${table}`).length === 0 && asked(table)[0].message.includes("decision add"), JSON.stringify(asked(table)));
+    }
     check("[MKT.HOOKS.427] green: a reply with no lettered options owes no number", check1("The page is written and the checks are green. See A. Smith's note.").length === 0);
     check("[MKT.HOOKS.427] green: a fenced list is a quotation and sets out nothing", check1("The block:\n\n```\nA. one\nB. two\n```").length === 0);
     check("[MKT.HOOKS.427] the check is about the reply", payloadLib.REPLY_CHECKS.has("proposal-record"));
@@ -2458,6 +2469,21 @@ console.log("\n=== stop — close-format, decided-anchor, template-review, chang
     one("[MKT.HOOKS.631] the same reply with the card it rests on is not sent back",
       build("stop-decided-anchor-ok"), "silent", { reply: "The developer decided the layout on Q12, so I built it.", ...none });
 
+    // F4.19: a quoted direction with no decision recorded is sent back once; with a decision recorded it passes.
+    {
+      const records = (root) => join(root, "devex", "data", "datasets", "spn-workstreams", "records");
+      const seed = (decision) => (root) => {
+        mkdirSync(join(records(root), "workstreams-workstream"), { recursive: true });
+        writeFileSync(join(records(root), "workstreams-workstream", "51-x.json"), JSON.stringify({ id: "51-x", shape: "DOMAINS", status: "OPEN", owner: "ana" }));
+        if (decision) { mkdirSync(join(records(root), "workstreams-decision"), { recursive: true }); writeFileSync(join(records(root), "workstreams-decision", "D1.json"), JSON.stringify({ id: "D1", isActive: true, words: decision })); }
+      };
+      const dataRoot = (name, decision) => { const root = workspace(name, { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) }); seed(decision)(root); return root; };
+      const said = "You said \"Drop the arc for new workstreams\", so I will.";
+      one("[MKT.HOOKS.635] [F4.19] direction-recorded: a reply that quotes a direction no decision holds is sent back",
+        dataRoot("stop-direction", null), "warns", { says: "[direction-recorded]", reply: said, session: "t-dr-1", ...none });
+      one("[MKT.HOOKS.635] the same reply, with the decision recorded, is not sent back",
+        dataRoot("stop-direction-ok", "Drop the arc for new workstreams?"), "silent", { reply: said, session: "t-dr-2", ...none });
+    }
     one("[MKT.HOOKS.632] [RULE.DEVEX.AGENT.239] template-review reaches the turn: a page called ready when none was reviewed against its template",
       build("stop-template-review"), "warns", { says: "[template-review]", reply: "The showcase page is ready for your review.", session: "t-tr-1", ...none });
 

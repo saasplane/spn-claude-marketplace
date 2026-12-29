@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/03-blueprints.md",
-        "seen": "3367693d"
+        "seen": "841a01c4"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/03-blueprints/",
-        "seen": "098291f2"
+        "seen": "a9ab3d55"
       }
     ]
   }
@@ -37,10 +37,12 @@ The command surface **resolves and drives**; the blueprint library **creates**. 
 | # | Layer noun | Level | Stands up |
 | --- | --- | --- | --- |
 | 0 | `GROUND` | company | the estate's state store, its key, its bucket and its lock table, and nothing else — it checks what was brought and discovers its coordinates |
-| 1 | `ORGANIZATION` | company | provider accounts, root guardrails, billing boundaries, and the output store as its first act |
-| 2 | `PLATFORM` | product | the product's containers, its two workload accounts, its control accounts and the trust graph between them, its policies, its zone — and what SaaS Plane installs into them: scanners, the runner fleet, and one observability stack per workload |
+| 1 | `ORGANIZATION` | company | provider accounts, root guardrails, billing boundaries, and the output store as its first act — and the organization level's own state: its static pair and, when declared, its database, and with the first organization app or module the organization cluster and `{org}-obs` |
+| 2 | `PLATFORM` | product | the product's containers, its two workload accounts, its control accounts and the trust graph between them, its policies, its zone — and what SaaS Plane installs into them: scanners, the runner fleet, and one observability stack per workload — and each workload's shared level: its static pair and, when declared, its database, in that workload's account |
 | 3 | `ENVIRONMENT` | environment | in order — the network, then the resources that sit in it, then the compute beside them, then under `CLUSTER` the engines on that compute, and last each world's users and published facts |
 | 4 | `DEPLOYMENTS` | environment | what actually runs |
+
+**The organization and shared levels stand in the layers that already own their accounts, and only the organization may add a cluster** (`RULE.SUPPORT.INFRA.178` · MUST · skill:spn-infra/implement). The organization layer stands no cluster until the first organization app or module is declared, so an organization that runs nothing of its own pays for no compute. A shared level stands only for a workload that has an environment, `np` in the non-production account and `prod` in the production account, both in the home region, and adds no cluster: its apps run on the clusters the workload already has. A fresh estate with `dev` alone stands three static pairs, the organization's, the `np` shared pair and `dev`'s, and no `prod` shared level until a `PROD` environment is declared. Under `np` a shared database follows the environments' hosting (pods in a `shared` namespace of the NP cluster under `CLUSTER`); otherwise, and always under `prod`, it is managed.
 
 **The cloud names a deployment `{app}-{deployment}` in lower case**, and that name is the one every Kubernetes object, service account trust and AWS role of the deployment carries: the app `PLATS` with the deployments `api` and `processor` runs as `plats-api` and `plats-processor`. The image repository is `{platform}/apps/{lower(app)}`. The config rung, the releases path, the key prefix and `deployment_kind_code` keep the app code, `PLATS`.
 

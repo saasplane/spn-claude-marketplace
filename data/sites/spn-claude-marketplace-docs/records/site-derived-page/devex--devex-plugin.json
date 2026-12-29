@@ -1,0 +1,8 @@
+{
+  "id": "devex--devex-plugin",
+  "isActive": true,
+  "path": "devex/devex-plugin.page.json",
+  "areaCode": null,
+  "source": "docs/02-constructs/01-devex/01-plugin.md",
+  "page": "file:page.json"
+}

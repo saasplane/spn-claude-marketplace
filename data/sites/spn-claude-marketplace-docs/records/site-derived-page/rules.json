@@ -1,0 +1,8 @@
+{
+  "id": "rules",
+  "isActive": true,
+  "path": "rules.page.json",
+  "areaCode": null,
+  "source": null,
+  "page": "file:page.json"
+}

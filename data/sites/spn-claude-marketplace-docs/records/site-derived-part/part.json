@@ -1,0 +1,8 @@
+{
+  "id": "part",
+  "isActive": true,
+  "categories": "file:categories.json",
+  "nav": "file:nav.json",
+  "areas": "file:areas.json",
+  "navFolders": []
+}

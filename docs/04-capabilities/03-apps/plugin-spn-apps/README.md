@@ -7,7 +7,7 @@
     "WEB_DEV"
   ],
   "status": "DONE",
-  "description": "The four constructs of the TypeScript stack domain, one chapter each: the write-time checks, the two register tools, the five skills, and the single planning…",
+  "description": "The four constructs of the TypeScript stack domain, one chapter each: the write-time checks, the two register tools, the five skills.",
   "summary": "The four constructs of the TypeScript stack domain, one chapter each: the write-time checks, the two register tools, the five skills, and the single planning layer a stack-agnostic skill loads.",
   "keywords": [
     "spn-apps",

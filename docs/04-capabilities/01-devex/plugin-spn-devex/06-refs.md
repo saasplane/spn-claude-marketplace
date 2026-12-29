@@ -10,7 +10,7 @@
   "realizes": [
     "ref-set"
   ],
-  "description": "Restatements a reader with no book checkout can still read in full, filed by the part of the book they restate and each stamped with the hash of what it last…",
+  "description": "Restatements a reader with no book checkout can still read in full.",
   "summary": "Restatements a reader with no book checkout can still read in full, filed by the part of the book they restate and each stamped with the hash of what it last saw, and the one parser two different drift checks share.",
   "keywords": [
     "ref",

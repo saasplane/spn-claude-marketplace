@@ -4,7 +4,9 @@
   "title": "spn-infra",
   "lenses": ["INFRA", "ARCHITECT"],
   "status": "PLANNING",
-  "description": "The model behind the plugin every estate repository loads — the single guard standing between an edit and an estate file, the skills that change what an…",
+  "description": "The plugin every estate repository loads: the guard between an edit and an estate file, the skills that change an estate, and its vocabulary cards.",
+  "hue": "CYAN",
+  "icon": "CLOUD",
   "summary": "The model behind the plugin every estate repository loads — the single guard standing between an edit and an estate file, the skills that change what an estate is, and the cards holding the estate's own vocabulary."
 }
 -->

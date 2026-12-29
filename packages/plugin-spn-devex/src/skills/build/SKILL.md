@@ -24,7 +24,9 @@ description: The contract-first build loop and the repository standard it is bui
 
 **Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
 
-**When the work writes or refreshes a docs site's pages, read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md).** It holds the site types and the page types each takes, `data site add`, `data site page add`, `artifacts gen` and `artifacts check`, and how a page that restates a doc is kept current. A page of any kind starts from its template: the Pick table of [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) names it.
+**When the work writes or refreshes a docs site's pages, read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md).** It holds the site types and the page types each takes, `data site add`, `data site page add`, `data site refresh` for a Docs or Surface site and `data site check`, and how a page that restates a doc is kept current. A page of any kind starts from its template: the Pick table of [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) names it.
+
+**When an app or a site reads a live dataset, it names that dataset in its own `envs/<env>.env`**, with where it lives, and `infra config` composes its provider: `FILES` over a static pair, or `API` through the dataset service's client. Only the CLI derives the service from the estate, through `@saasplane/client-datasets-api-ts`, which spnutils carries as a lockstep dependency, so nothing is fetched at run time. A record is written by `spnutils data record …`, never by hand. While the dataset service is in development its private API and console have no sign-in, and the private network is the gate. [`refs/devex/utils/spnutils.md`](../../refs/devex/utils/spnutils.md) § `data` holds the commands.
 
 **Write the contract before the code implementing it.** Not as ceremony: the contract is what generates the validators, the specification, the client, and the tool definitions, so writing it first is what makes those derivations possible at all. Code written before its contract has to be retrofitted into one, and the retrofit is where shapes go wrong.
 
@@ -187,8 +189,9 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **A repo with no claim gets the core plugin and never a stack's** (`RULE.DEVEX.UTILS.083` · MUST · skill:spn-devex/build)
 - **The allow tier is derived, never learned** (`RULE.DEVEX.UTILS.084` · MUST · skill:spn-devex/build)
 - **Authoring a dataset or a site is the `data` group's, never `repo`'s** (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build)
-- **Every `data` and `artifacts` command takes `--store <name>`** (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build)
-- **Building is the `artifacts` group's, and it is not `repo`'s** (`RULE.DEVEX.UTILS.546` · MUST · skill:spn-devex/build)
+- **Every `data` command works on a dataset in any of its three places, and `--in git|storage|service` names the place outright** (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build)
+- **A site is never built, so no command group builds one** (`RULE.DEVEX.UTILS.546` · MUST · skill:spn-devex/build)
+- **The machine store sits under `state/`, never `cache/`, one store for each organization** (`RULE.DEVEX.UTILS.547` · MUST · skill:spn-devex/build)
 - **A workspace is minted by a command; its members are discovered** (`RULE.DEVEX.WORKSPACE.036` · MUST · skill:spn-devex/build)
 - **So the rails sit on the floor, and the tier a command sits in is a property of the command rather than of the repo somebody typed it in** (`RULE.DEVEX.WORKSPACE.040` · MUST · skill:spn-devex/build)
 - **A permission rule names only a command form the CLI accepts, and the tier writer proves each one against the command table** (`RULE.DEVEX.WORKSPACE.046` · MUST · skill:spn-devex/build)
@@ -198,7 +201,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **A file that carries a rule it does not own is a restatement, and the command that reads it is `restates`** (`RULE.DEVEX.WORKSPACE.118` · MUST · skill:spn-devex/build)
 - **The place is read from the repository itself** (`RULE.DEVEX.WORKSPACE.178` · MUST · skill:spn-devex/build)
 - **A telemetry row holds ids, times, counts and the names of things, never what was typed, and a field off its pattern is written as null** (`RULE.DEVEX.WORKSPACE.185` · MUST · skill:spn-devex/build)
-- **The `workstreams` node holds only what the folder tree cannot show** (`RULE.DEVEX.WORKSPACE.190` · MUST · skill:spn-devex/build)
+- **In the old shape the `workstreams` node holds only what the folder tree cannot show; the new shape has no such node** (`RULE.DEVEX.WORKSPACE.190` · MUST · skill:spn-devex/build)
 - **Every level that has a box is outlined and carries its name, and holds its own header. The navigation's chosen entry is the page's own.** (`RULE.DEVEX.WORKSPACE.268` · MUST · skill:spn-devex/build)
 - **The default frame of a container is one dotted extent with an unframed header, and one thin rounded box round its content and its footer** (`RULE.DEVEX.WORKSPACE.269` · MUST · skill:spn-devex/build)
 - **A skeleton draws a rail shut to its icons on every device, desktop included, so the content gets the room** (`RULE.DEVEX.WORKSPACE.270` · MUST · skill:spn-devex/build)
@@ -237,6 +240,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **`spnutils workspace worktree remove <NNN>` removes the set and refuses work that is not on origin** (`RULE.DEVEX.WORKSPACE.349` · MUST · skill:spn-devex/build)
 - **The window itself is never tracked here** (`RULE.DEVEX.WORKSPACE.350` · MUST · skill:spn-devex/build)
 - **Every workstream folder carries a number, assigned once in creation order** (`RULE.DEVEX.WORKSPACE.355` · MUST · skill:spn-devex/build)
+- **The next workstream number is the highest number in the `<org>-workstreams` dataset on origin plus one, and no counter lives on the machine** (`RULE.DEVEX.WORKSPACE.356` · MUST · skill:spn-devex/build)
 - **A command validates each entry as it is written, so a gap is refused where it is made** (`RULE.DEVEX.WORKSPACE.359` · MUST · skill:spn-devex/build)
 - **The progress block shows what is built** (`RULE.DEVEX.WORKSPACE.377` · MUST · skill:spn-devex/build)
 - **A milestone is committed, not left in the working tree** (`RULE.DEVEX.WORKSPACE.382` · MUST · skill:spn-devex/build)
@@ -260,7 +264,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **An organization keeps one workspace repository, and each of its products is a construct in the workspace's one Products domain, never a domain and never an area** (`RULE.DEVEX.WORKSPACE.602` · MUST · skill:spn-devex/build)
 - **A repository's docs site is drawn from its `docs/` by one map, and nobody writes it by hand** (`RULE.DEVEX.WORKSPACE.603` · MUST · skill:spn-devex/build)
 - **A domain's Behaviors page groups its promises by topic and then by person, and each person's promises are one table** (`RULE.DEVEX.WORKSPACE.604` · MUST · skill:spn-devex/build)
-- **Each repository kind builds the sites below and no others** (`RULE.DEVEX.WORKSPACE.605` · MUST · skill:spn-devex/build)
+- **Each repository kind holds the sites below and no others** (`RULE.DEVEX.WORKSPACE.605` · MUST · skill:spn-devex/build)
 - **`releases/` holds two folders, `versions/` and `moves/`, and nothing in either is numbered** (`RULE.DEVEX.WORKSPACE.606` · MUST · skill:spn-devex/build)
 - **A workstream's page, its approach and its arc pages, has the same reader as a repository's `docs/`, and it follows the same four rules whole** (`RULE.DEVEX.WORKSPACE.607` · MUST · skill:spn-devex/build)
 - **A figure is its `dg` block, and the drawing is an asset a site places** (`RULE.DEVEX.WORKSPACE.625` · MUST · skill:spn-devex/build)
@@ -268,7 +272,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **An app's construct page says what the app is, and its capability chapter holds the code of its addresses** (`RULE.DEVEX.WORKSPACE.650` · MUST · skill:spn-devex/build)
 - **A repository's sites and datasets are kept in folders that each hold one thing, and read nothing else** (`RULE.DEVEX.WORKSPACE.651` · MUST · skill:spn-devex/build)
 - **A SURFACE site shows one design language, then the apps and modules its owner lists, drawn live on sample data, and its unit and screen pages are generated from the code and never written** (`RULE.DEVEX.WORKSPACE.652` · MUST · skill:spn-devex/build)
-- **A link to another bundle is written `site:{repo}/{code}/{page}` or `dataset:{repo}/{code}/{record-type}/{id}`, with no version and no host, and a link inside one bundle is relative** (`RULE.DEVEX.WORKSPACE.654` · MUST · skill:spn-devex/build)
+- **A link to another bundle is written `site:{code}/{page}` or `dataset:{code}/{record-type}/{id}`, with no version and no host, and a link inside one bundle is relative** (`RULE.DEVEX.WORKSPACE.654` · MUST · skill:spn-devex/build)
 - **Every repository that keeps a docs tree, other than the foundation and the workspace, builds a private DOCS site** (`RULE.DEVEX.WORKSPACE.656` · MUST · skill:spn-devex/build)
 - **A docs site draws the reader's pages and never the engineering ones** (`RULE.DEVEX.WORKSPACE.657` · MUST · skill:spn-devex/build)
 - **The artifact capability owns every site, and the workspace capability keeps only the pages it builds from a repository's files** (`RULE.DEVEX.WORKSPACE.658` · MUST · skill:spn-devex/build)
@@ -287,8 +291,8 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **Each site type states the contract its items take, and `CUSTOM` builds every page from content blocks** (`RULE.DEVEX.WORKSPACE.723` · MUST · skill:spn-devex/build)
 - **A type's SEARCH page names the record types and fields it searches, and a result has one shape whether the search is static or live** (`RULE.DEVEX.WORKSPACE.724` · MUST · skill:spn-devex/build)
 - **An artifact site is a dataset of the site contract, and nothing in it copies another record** (`RULE.DEVEX.WORKSPACE.725` · MUST · skill:spn-devex/build)
-- **A site is drawn live by `DSArtifactSite`, and `artifacts publish` writes the site's keys as the run-time file `spn.artifact.env.json` beside its pages and renders each page's HTML for search engines and link previews** (`RULE.DEVEX.WORKSPACE.726` · MUST · skill:spn-devex/build)
-- **An app never reads a built site's pages** (`RULE.DEVEX.WORKSPACE.727` · MUST · skill:spn-devex/build)
+- **A site is drawn live by `DSArtifactSite`, and a site's host serves the viewer beside a copy of the site's datasets, with env lines, `spn.env`, that name the site and each dataset's address** (`RULE.DEVEX.WORKSPACE.726` · MUST · skill:spn-devex/build)
+- **An app never reads a site's pages** (`RULE.DEVEX.WORKSPACE.727` · MUST · skill:spn-devex/build)
 - **An area is drawn by the site type from records, by `DSArtifactSite`, and it is never stored in a dataset or a bundle** (`RULE.DEVEX.WORKSPACE.728` · MUST · skill:spn-devex/build)
 - **Each site has one purpose, and the repository's kind decides what it covers** (`RULE.DEVEX.WORKSPACE.730` · MUST · skill:spn-devex/build)
 - **The workstreams of the devex repository are records of the known dataset `<org>-workstreams`, written only by the workstream commands through the seam, and the check refuses a hand edit.** (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build)
@@ -299,7 +303,15 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **A page's updated date is the last commit's date, a shallow clone refuses the build and names the fetch, and a cover is `assets/covers/<slug>`** (`RULE.DEVEX.WORKSPACE.765` · MUST · skill:spn-devex/build)
 - **Alpha removes: nothing is frozen or deprecated, and a name that goes is removed everywhere** (`RULE.DEVEX.WORKSPACE.766` · MUST · skill:spn-devex/build)
 - **DevEx reads Artifact, and Artifact never reads DevEx** (`RULE.DEVEX.WORKSPACE.768` · MUST · skill:spn-devex/build)
+- **A site's estate row declares the exposure the site is meant to have, and nothing is reachable until the cloud apply pushes it** (`RULE.DEVEX.WORKSPACE.781` · MUST · skill:spn-devex/build)
 - **Each standard measure has one word, and a lens file, a goal and a report use that word and no other for it** (`RULE.SUPPORT.ANALYTICS.020` · MUST · skill:spn-devex/build)
-- **A target lives in Product › Goals, as [RULE.SUPPORT.PRODUCT.021](../../01-product/08-goals/01-goals.md) says, and Lifecycle › Measure reads the measure against it** (`RULE.SUPPORT.ANALYTICS.023` · MUST · skill:spn-devex/build)
+- **A target lives in Product › Goals, as [RULE.SUPPORT.PRODUCT.021](../../01-product/08-goals/01-goals.md) says, and Lifecycle › Measure reads the measure against it; a budget, which is no target, is the catalogue's** (`RULE.SUPPORT.ANALYTICS.023` · MUST · skill:spn-devex/build)
 - **A dataset's labels, option names and record type names use the words an end user would use, never modelling words.** (`RULE.SUPPORT.APPS.355` · MUST · skill:spn-devex/build)
 - **A dataset is sized by the scenarios its journeys play, in a fixed base layer for tests and named scenario layers for the demo.** (`RULE.SUPPORT.APPS.356` · MUST · skill:spn-devex/build)
+- **A dataset's code, and a site's, leads with the codes of the level it belongs to, is unique in the organization, and is the name of its folder** (`RULE.SUPPORT.APPS.358` · MUST · skill:spn-devex/build)
+- **A dataset lives in one of three places, git by default, and only a dataset published from a repository has an estate row** (`RULE.SUPPORT.APPS.359` · MUST · skill:spn-devex/build)
+- **Commands are the one writer of a dataset in every place, and a hand edit of a record's JSON is refused** (`RULE.SUPPORT.APPS.360` · MUST · skill:spn-devex/build)
+- **One command set works on a dataset in every place, through the one seam and its providers** (`RULE.SUPPORT.APPS.361` · MUST · skill:spn-devex/build)
+- **A write to a file is atomic: the provider writes a temporary file beside it, then renames it into place** (`RULE.SUPPORT.APPS.367` · MUST · skill:spn-devex/build)
+- **Two writers of one git dataset never collide: a writer holds a claim on what it writes until the write is done** (`RULE.SUPPORT.APPS.368` · MUST · skill:spn-devex/build)
+- **One to three records are written by `data record` commands; a larger batch, and every script or generator, writes through `data record apply` or the library** (`RULE.SUPPORT.APPS.369` · MUST · skill:spn-devex/build)

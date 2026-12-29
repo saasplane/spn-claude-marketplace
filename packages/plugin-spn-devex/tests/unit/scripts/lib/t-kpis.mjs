@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { writeCatalogue } from "../../../helpers/workstream-fixture.mjs";
 
-const { kpiCatalogue, codeFaults, nearestCode } = await import("../../../../src/scripts/lib/kpis.ts");
+const { kpiCatalogue, codeFaults, nearestCode, datasetDefining } = await import("../../../../src/scripts/lib/kpis.ts");
 
 let n = 0, failed = 0;
 const check = (label, ok, detail = "") => { n += 1; if (!ok) failed += 1; console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok || !detail ? "" : `\n        ${detail}`}`); };
@@ -57,6 +57,25 @@ console.log("\n=== RULE.DEVEX.WORKSPACE.623 — a typo is given the nearest live
   check("[MKT.SCRIPTS.751] [RULE.DEVEX.WORKSPACE.623] passed: the case of the word does not move the nearest", nearestCode("kpi.churm", catalogue) === "KPI.CHURN");
   check("[MKT.SCRIPTS.751] [RULE.DEVEX.WORKSPACE.623] refused: a retired code is never offered as the nearest, though it is the closest", nearestCode("KPI.ACTIVATOR", catalogue) === "KPI.ACTIVATION");
   check("[MKT.SCRIPTS.751] [RULE.DEVEX.WORKSPACE.623] refused: a retired code says it is retired, and names the nearest live one", codeFaults(["KPI.ACTIVATOR"], catalogue).join() === "the KPI `KPI.ACTIVATOR` is retired; the nearest is `KPI.ACTIVATION`", codeFaults(["KPI.ACTIVATOR"], catalogue).join());
+}
+
+console.log("\n=== a dataset is found by the record type it defines, its code by level (data-renames-1228)");
+{
+  const root = fresh();
+  const dataset = (code, types) => {
+    mkdirSync(join(root, code), { recursive: true });
+    writeFileSync(join(root, code, "dataset.json"), JSON.stringify({ code }));
+    writeFileSync(join(root, code, "definitions.json"), JSON.stringify(types.map((one) => ({ code: one }))));
+  };
+  dataset("spn-company", ["ORGANIZATION"]);
+  dataset("spn-metrics", ["INSIGHTS_REPORT_RUN"]);
+  dataset("spn-org", ["WORKSPACE_KPI", "WORKSPACE_REPO"]);
+  check("[MKT.SCRIPTS.750] passed: the workspace dataset is the one that defines WORKSPACE_KPI, whatever its code ends with", datasetDefining(root, "WORKSPACE_KPI", "-workspace") === "spn-org");
+  check("[MKT.SCRIPTS.750] passed: the insights dataset is the one that defines INSIGHTS_REPORT_RUN", datasetDefining(root, "INSIGHTS_REPORT_RUN", "-insights") === "spn-metrics");
+  const old = fresh();
+  mkdirSync(join(old, "acme-workspace", "records"), { recursive: true });
+  check("[MKT.SCRIPTS.750] passed: where none defines it, a folder named before codes by level is found by its suffix", datasetDefining(old, "WORKSPACE_KPI", "-workspace") === "acme-workspace");
+  check("[MKT.SCRIPTS.750] refused: no folder defines it or carries the suffix", datasetDefining(root, "WORKSTREAMS_PART", "-workstreams") === null);
 }
 
 console.log(failed ? `\n  ${failed} FAILED` : `\n  all ${n} passed`);

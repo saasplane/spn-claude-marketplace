@@ -10,7 +10,7 @@
   "realizes": [
     "estate-plugin"
   ],
-  "description": "The estate plugin as a delivery unit — the manifest that names it, the description a session matches against, the version it carries in step with its two…",
+  "description": "The estate plugin as a delivery unit — the manifest that names it, the description a session matches against.",
   "summary": "The estate plugin as a delivery unit — the manifest that names it, the description a session matches against, the version it carries in step with its two siblings, and the construct folders it ships.",
   "keywords": [
     "plugin",

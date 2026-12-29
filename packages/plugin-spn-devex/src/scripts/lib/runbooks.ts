@@ -5,7 +5,7 @@
 // plugin that owns it under `refs/runbooks/`; this reads those copies and authors nothing. `spn-devex runbook list|show` print them, and the hooks
 // name one at its moment through `momentOf` and `runbookLine`.
 
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { resolve } from "node:path";
 import { workstreamsDir } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
@@ -17,6 +17,8 @@ import { type Places, refRoots } from "./work-map.ts";
 export type RunbookStep = { id: string; do: string; command: string | null; rule: string | null };
 export type Runbook = {
   id: string; title: string; stage: string; owner: string; version?: number;
+  /** The spn-devex version whose release changed the steps, where the head names one; an open order written before it is behind (RULE.DEVEX.WORKSPACE.779). */
+  changedIn?: string;
   triggers: string[]; steps: RunbookStep[];
   doneWhen: { check: string | null; artifact: string | null };
   blocking: boolean; trust: boolean;
@@ -37,6 +39,7 @@ export function parseRunbook(text: string, file: string): Runbook | null {
     if (typeof head.id !== "string" || typeof head.title !== "string" || !Array.isArray(head.triggers) || !Array.isArray(head.steps)) return null;
     return {
       id: head.id, title: head.title, stage: String(head.stage ?? ""), owner: String(head.owner ?? ""), version: head.version,
+      ...(typeof head.changedIn === "string" ? { changedIn: head.changedIn } : {}),
       triggers: head.triggers.map(String), steps: head.steps as RunbookStep[],
       doneWhen: { check: head.doneWhen?.check ?? null, artifact: head.doneWhen?.artifact ?? null },
       blocking: head.blocking === true, trust: head.trust === true, file,
@@ -159,7 +162,60 @@ function readMoments(root: string, session: string | undefined): Record<string, 
 function recordMoment(root: string, session: string | undefined, id: string): void {
   const file = momentsFile(root, session);
   if (!file) return;
-  try { writeFileSync(file, JSON.stringify({ ...readMoments(root, session), [id]: Date.now() })); } catch { /* a window that cannot keep it hears less */ }
+  try { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, JSON.stringify({ ...readMoments(root, session), [id]: Date.now() })); } catch { /* a window that cannot keep it hears less */ }
+}
+
+/** A step's standing in the window's checklist. */
+export type StepStatus = "open" | "done" | "waived" | "na";
+export type ChecklistStep = { status: StepStatus; evidence?: string; words?: string };
+/** One runbook's checklist for a window: the version it was raised at, and each step by id. */
+export type Checklist = { version: number | null; raised: number; steps: Record<string, ChecklistStep> };
+
+function checklistFile(root: string, session: string | undefined): string | null {
+  const note = windowFile(root, session);
+  return note ? join(dirname(note), "checklist.json") : null;
+}
+
+/** The window's checklist on disk: per runbook, per step, its status and evidence (RULE.DEVEX.WORKSPACE operate: a blocking step is not skipped). */
+export function readChecklist(root: string, session: string | undefined): Record<string, Checklist> {
+  const file = checklistFile(root, session);
+  if (!file) return {};
+  try { return JSON.parse(readFileSync(file, "utf8")) as Record<string, Checklist>; } catch { return {}; }
+}
+
+function writeChecklist(root: string, session: string | undefined, all: Record<string, Checklist>): void {
+  const file = checklistFile(root, session);
+  if (!file) return;
+  try { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, JSON.stringify(all, null, 2)); } catch { /* a window that cannot keep it is not refused by it */ }
+}
+
+/**
+ * Raise a blocking runbook's checklist when its moment passes: every step open. A checklist already raised stays as it is while a step is open or
+ * the runbook's version has not changed; once every step is resolved, the next passing raises it afresh.
+ */
+export function raiseChecklist(root: string, session: string | undefined, one: Runbook): void {
+  if (!one.blocking) return;
+  const all = readChecklist(root, session);
+  const held = all[one.id];
+  const resolved = held && Object.values(held.steps).every((step) => step.status !== "open");
+  if (held && !resolved && held.version === (one.version ?? null)) return;
+  all[one.id] = { version: one.version ?? null, raised: Date.now(), steps: Object.fromEntries(one.steps.map((step) => [step.id, { status: "open" as StepStatus }])) };
+  writeChecklist(root, session, all);
+}
+
+/** Mark one step of a runbook's checklist; a waiver needs the developer's words. Returns the refusal, or null once written. */
+export function markStep(root: string, session: string | undefined, id: string, step: string, status: Exclude<StepStatus, "open">, evidence: string | null, words: string | null): string | null {
+  const all = readChecklist(root, session);
+  const list = all[id];
+  if (!list) return `no checklist of ${id} is raised in this window; it is raised when the runbook's moment passes.`;
+  const ids = Object.keys(list.steps);
+  const key = /^\d+$/.test(step) ? ids[Number(step) - 1] : step;
+  if (!key || !list.steps[key]) return `${id} has no step "${step}"; its steps are ${ids.join(", ")}.`;
+  if (status === "waived" && !words) return "a waiver needs the developer's words (--words \"…\").";
+  if (status === "done" && !evidence) return "a step is done with its evidence (--evidence \"…\"): the command run, the file, the result.";
+  list.steps[key] = { status, ...(evidence ? { evidence } : {}), ...(words ? { words } : {}) };
+  writeChecklist(root, session, all);
+  return null;
 }
 
 /** The newest write to any arc's log under the open workstreams, in milliseconds; 0 where none. */
@@ -189,6 +245,14 @@ export function unmetMoments(root: string, session: string | undefined): { check
     const one = runbookFor("milestone");
     if (one) out.push({ check: "runbook-milestone", message: `A milestone passed this window (a pull request merged, a release shipped or a tag was pushed) and no arc's log has a note after it. ${runbookLine(one)} Its done-when: ${one.doneWhen.artifact ?? "its steps done"}.` });
   }
+  // A BLOCKING RUNBOOK WITH A STEP STILL OPEN stops the reply, once for each set of open steps; a step is done with evidence, waived with the developer's words, or not applicable.
+  for (const [id, list] of Object.entries(readChecklist(root, session))) {
+    const one = runbookFor(id);
+    if (!one?.blocking) continue;
+    const open = Object.entries(list.steps).filter(([, step]) => step.status === "open").map(([key]) => key);
+    if (!open.length || alreadyTold(root, session, `checklist|${id}`, open.join(","))) continue;
+    out.push({ check: "runbook-step-open", message: `Runbook \`${id}\` is blocking and its moment passed this window; steps still open: ${open.join(", ")}. Do them, then \`spn-devex runbook step ${id} <step> done --evidence "…"\` (or \`waive --words "the developer's words"\`, or \`na --evidence "why"\`). \`spn-devex runbook show ${id}\` prints the checklist.` });
+  }
   return out;
 }
 
@@ -203,7 +267,7 @@ export function runbookNote(payload: Payload): string | null {
   for (const id of eventMoments(payload)) {
     const found = runbookFor(id);
     if (!found) continue;
-    if (root && payload.session_id) recordMoment(root, payload.session_id, id);
+    if (root && payload.session_id) { recordMoment(root, payload.session_id, id); raiseChecklist(root, payload.session_id, found); }
     if (root && payload.session_id && alreadyTold(root, payload.session_id, `runbook|${found.id}`, found.id)) continue;
     lines.push(runbookLine(found));
   }

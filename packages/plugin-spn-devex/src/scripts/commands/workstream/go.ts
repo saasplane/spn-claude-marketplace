@@ -18,16 +18,22 @@ import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import {
-  changedEntries, clearWaiting, deriveGo, workflowOf, fullRunMinutes, goFileOf, isApplyPart, landedEntries, landedOrder, landedMeasures, markDropped, markWaiting, planScope, proposeScopes, readGo, readyParts, newCasesOf, ratesOf, workspaceMapOf, staleEntries, tangledParts, unheldEntries,
+  changedEntries, clearWaiting, deriveGo, workflowOf, fullRunMinutes, goFileOf, isApplyPart, landedEntries, landedOrder, landedMeasures, markDropped, markReviewParts, markWaiting, planScope, proposeScopes, readGo, readyParts, newCasesOf, ratesOf, workspaceMapOf, staleEntries, tangledParts, unheldEntries,
   type ScopeSheet,
 } from "../../lib/go-plan.ts";
 import { PLUGIN_TEMPLATES } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { passFindingOf, passTableOf } from "../../lib/passes.ts";
 import { refFile } from "../../lib/work-map.ts";
 import { arcDataDir, arcIdsOf, logEvent, logFileOf, notesDirOf, readArc, readJson, readJsonl, readSheet, unlandedItems, workspaceOf, writeWhole } from "../../lib/workstream.ts";
-import { DONE_STATES, GO_PART_SETTLED, renameDataToWork, type ArcData, type GoPart, type GoPlan, type SheetEntry } from "../../lib/workstream-schema.ts";
+import { behindLines, behindOrders } from "../../lib/order-versions.ts";
+import { loadRunbooks } from "../../lib/runbooks.ts";
+import { installedVersion } from "../../lib/plugin-version.ts";
+import { DONE_STATES, GO_PART_SETTLED, PHASE_WORDS, phaseOfGo, phaseOfPart, renameDataToWork, type ArcData, type GoPart, type GoPlan, type SheetEntry } from "../../lib/workstream-schema.ts";
 import { arcNamed, listOf, workstreamNamed } from "./_shared.ts";
-import { layoutFindings, readLayout } from "./layout.ts";
+import { layoutFindings, readLayout, readLayoutOf } from "./layout.ts";
+import { all, ownerFault, save as saveRecord, writer } from "../../lib/workstream-records.ts";
+import { isRecordWorkstream, moveOrders, planLines, releasePlan, startFault, writeBriefs } from "../../lib/record-lifecycle.ts";
+import { recordsOf } from "../../lib/order-records.ts";
 import { sizedStop } from "../../checks/child-size.ts";
 import { panelOnRecord, panelsVisible } from "../../checks/split-plan.ts";
 import { patchOwed, renameFirstRead, sheetFindings, stepIsWhole } from "./sheet.ts";
@@ -315,8 +321,59 @@ function patchApplies(ws: string, arc: string, entry: SheetEntry, root: string):
   try { gitIn(dir, ["apply", "--3way", "--check", patchFileOf(ws, arc, entry)]); return true; } catch { return false; }
 }
 
+/** The records folder where the first word names a DOMAINS workstream (no `/<arc>`), else null: the arc-shaped go runs. */
+function recordsFor(ref: string | undefined): string | null {
+  if (!ref || ref.includes("/")) return null;
+  const records = recordsOf(workspaceOf() ?? process.cwd());
+  return records !== null && isRecordWorkstream(records, ref) ? records : null;
+}
+
+/** `go write <workstream> [--model <m> --limits <text>]` on a DOMAINS workstream: the plan is checked as `go plan` checks it, and each waiting order that has no brief gets one. */
+function writeRecords(workstream: string, args: string[]): number {
+  const words = readWords(args, { model: VALUE, limits: VALUE });
+  const layout = readLayoutOf(workstream);
+  const waits = layout ? layoutFindings(layout) : [];
+  if (waits.length) { console.log(`Refused: the go waits on ${waits.length} section${waits.length === 1 ? "" : "s"} of the layout: ${waits.join(" · ")}. Nothing was written.`); return 1; }
+  const { records, login } = writer();
+  const made = writeBriefs(records, workstream, { model: words.value("model") ?? "", limits: words.value("limits") ?? "" }, login);
+  if ("fault" in made) { console.log(`Refused: ${made.fault} Nothing was written.`); return 1; }
+  console.log(made.written.length ? `ok · briefs written for ${made.written.join(", ")}` : "nothing to write: every waiting order has its brief");
+  return 0;
+}
+
+/** `go start <workstream>` on a DOMAINS workstream: refused unless the release is APPROVED; prints the first wave to claim, and logs the start on the release. */
+function startRecords(workstream: string): number {
+  const { records, login } = writer();
+  const fault = startFault(records, workstream);
+  if (fault) { console.log(`Refused: ${fault} Nothing was changed.`); return 1; }
+  const plan = releasePlan(records, workstream);
+  if ("fault" in plan) { console.log(`Refused: ${plan.fault}`); return 1; }
+  const release = all<any>(records, "release").find((one) => one.workstreamId === workstream && one.status === "APPROVED" && one.isActive !== false);
+  saveRecord(records, "release", release, login, "start", { workstream });
+  console.log(`ok · ${release.id} starts: claim each order of the first wave with \`workstream order claim\``);
+  for (const line of planLines(plan.waves.slice(0, 1))) console.log(line);
+  return 0;
+}
+
+/** `go hold|resume <workstream>` on a DOMAINS workstream: the owner moves every running order to HELD, or every held order back to RUNNING, in one write. */
+const moveRecords = (to: "HELD" | "RUNNING") => (args: string[]): number => {
+  const words = readWords(args, { reason: VALUE });
+  const [workstream] = words.paths;
+  if (!workstream) throw new UsageFault("needs a workstream, as its dataset id.");
+  if (to === "HELD" && !words.value("reason")) throw new UsageFault("needs a `--reason`.");
+  const { records, login } = writer();
+  if (!isRecordWorkstream(records, workstream)) throw new UsageFault(`${workstream} is no DOMAINS workstream; an arc's parts are held with \`go wait\`.`);
+  const fault = ownerFault(records, workstream, login, to === "HELD" ? "a hold" : "a resume");
+  if (fault) throw new UsageFault(fault);
+  const moved = moveOrders(records, workstream, to === "HELD" ? "RUNNING" : "HELD", to, login, words.value("reason"));
+  console.log(moved.length ? `ok · ${moved.join(", ")} ${to === "HELD" ? "held" : "running again"}` : `nothing to ${to === "HELD" ? "hold" : "resume"}`);
+  return 0;
+};
+
 function write(args: string[]): number {
-  const words = readWords(args, { scope: VALUE, "after-close": FLAG });
+  const words = readWords(args, { scope: VALUE, "after-close": FLAG, model: VALUE, limits: VALUE });
+  const records = recordsFor(words.paths[0]);
+  if (records !== null) return writeRecords(words.paths[0], args);
   const [ref, ...more] = words.paths;
   if (more.length) throw new UsageFault("takes one arc.");
   const { ws, arc: lead } = arcNamed(ref);
@@ -370,7 +427,10 @@ function write(args: string[]): number {
     console.log(`Refused: the waits of the plan close a circle through a release, ${tangledParts(plan.parts).length} parts held in circles; the shortest through each release: ${circles.map((one) => one.join(" -> ")).join(" · ")}: run \`workstream sheet edit ${basename(ws)}/${held.replace("/", " ")} --then …\`. Nothing was written.`);
     return 1;
   }
-  save(ws, lead, plan);
+  // THE DEVELOPER'S LAST REVIEW IS KEPT (RULE.DEVEX.WORKSPACE.777): deriving the plan again never closes a final phase that has opened.
+  // A PART A REVIEW ROUND ADDS IS `review` (RULE.DEVEX.WORKSPACE.777): read against the plan as it stood before this derivation.
+  plan.parts = markReviewParts(plan.parts, previous);
+  save(ws, lead, previous?.final ? { ...plan, final: previous.final } : plan);
   // ONE WORKFLOW FOR THE GO: every part of the plan across the arcs it covers, each after the parts it waits on.
   writeWhole(workflowFileOf(ws, lead), workflowOf(plan, sheets));
   // The lead carries an apply part out itself: it has no brief.
@@ -458,7 +518,7 @@ function show(args: string[]): number {
     return 0;
   }
   const ready = new Set(readyParts(plan).map((one) => one.id));
-  console.log([arc, `scope ${plan.scope.join(",")}`, `${plan.parts.length} parts`, `written ${plan.writtenAt}`].join(" · "));
+  console.log([arc, `scope ${plan.scope.join(",")}`, `${plan.parts.length} parts`, `written ${plan.writtenAt}`, `phase: ${PHASE_WORDS[phaseOfGo(plan)]}`].join(" · "));
   for (const part of parts) console.log(partLine(part, !ready.has(part.id), worktreeOf(ws, part, root)));
   console.log(nextStep(`${basename(ws)}/${arc}`, ws, plan));
   return 0;
@@ -486,6 +546,9 @@ export function checkGo(args: string[]): number {
   if (marked) { save(ws, arc, next); logEvent(ws, arc, "go", null, "check · held the parts whose entries changed"); }
   if (!findings.length) console.log(`${arc} go whole`);
   else { for (const line of findings) console.log(line); console.log(`${findings.length} finding${findings.length === 1 ? "" : "s"} · exit 1`); }
+  // AN OPEN ORDER TAKES THE NEW STEPS (RULE.DEVEX.WORKSPACE.779): each one behind the installed spn-devex is a note, never a finding that holds the go.
+  const installed = installedVersion();
+  for (const line of behindLines(behindOrders(plan.scope.map((one) => join(notesDirOf(ws, one), "orders")), installed, loadRunbooks()), installed)) console.log(line);
   console.log(nextStep(`${basename(ws)}/${arc}`, ws, next));
   return findings.length ? 1 : 0;
 }
@@ -544,6 +607,7 @@ function startApply(ws: string, arc: string, plan: GoPlan, part: GoPart, refuse:
 
 function start(args: string[]): number {
   const words = readWords(args);
+  if (recordsFor(words.paths[0]) !== null) return startRecords(words.paths[0]);
   const [ref, id, ...more] = words.paths;
   if (!id || more.length) throw new UsageFault("takes an arc and one part: `go start <workstream>/<arc> <part>`.");
   const { ws, arc } = arcNamed(ref);
@@ -556,6 +620,9 @@ function start(args: string[]): number {
   // A wait on a dropped part is settled, as a landed one is: the developer dropped it, so nothing will ever land it.
   const open = part.waitsOn.filter((wait) => !GO_PART_SETTLED.has(plan.parts.find((one) => one.id === wait)?.state ?? ""));
   if (open.length) return refuse(`${id} waits on ${open.join(", ")}, which has not landed`);
+  // THE FINAL PHASE OPENS ON THE DEVELOPER'S LAST REVIEW (RULE.DEVEX.WORKSPACE.777): until then a full run, a registry release or the switch-back waits.
+  const phaseHeld = finalHeld(`${basename(ws)}/${arc}`, plan, part);
+  if (phaseHeld) { console.log(phaseHeld); return 1; }
   // A full run, and the proof run after the releases, are taken on a tree that is not about to change, so the repository holds no uncommitted file.
   if (part.work === "RELEASE") {
     const held = releaseGate(ws, arc, plan, part, workspaceOf() ?? process.cwd());
@@ -572,6 +639,34 @@ function start(args: string[]): number {
   else if (isProofRun(part))
     console.log(`Next: run the whole tiers of ${part.repo} on what was released, then \`workstream row state ${basename(ws)}/${arc} <row> landed --run <name>\` for the arc's PROOF row, then \`workstream report write\` on it.`);
   else console.log(nextStep(`${basename(ws)}/${arc}`, ws, next).replace(/^Next: /, `Next: run the whole suite of ${part.repo}, then `));
+  return 0;
+}
+
+/**
+ * The refusal of a final part while the go has not reached its final phase, naming the phase and the command that opens it, or null
+ * (RULE.DEVEX.WORKSPACE.777). A plan written before phases reads each part's phase from its id.
+ */
+export function finalHeld(go: string, plan: GoPlan, part: GoPart): string | null {
+  if (phaseOfPart(part) !== "final" || plan.final) return null;
+  return `Refused: ${part.id} is a part of the final phase, and ${go} is in ${PHASE_WORDS[phaseOfGo(plan)]}.\n` +
+    `The final phase opens on the developer's last review: \`workstream go final ${go} --words "…"\` (RULE.DEVEX.WORKSPACE.777). Nothing was changed.`;
+}
+
+/** `go final <workstream>/<arc> --words "…"`: the developer's last review, recorded with their words, opens the final phase. */
+function final(args: string[]): number {
+  const words = readWords(args, { words: VALUE });
+  const [ref, ...more] = words.paths;
+  const said = words.value("words");
+  if (!ref || more.length || !said?.trim()) throw new UsageFault("takes an arc and the developer's words: `go final <workstream>/<arc> --words \"…\"`.");
+  const { ws, arc } = arcNamed(ref);
+  const plan = planOf(ws, arc);
+  if (plan.final) { console.log(`Refused: ${arc}'s final phase opened at ${plan.final.at}, on "${plan.final.words}". Nothing was changed.`); return 1; }
+  const next: GoPlan = { ...plan, final: { at: new Date().toISOString(), words: said.trim() } };
+  save(ws, arc, next);
+  logEvent(ws, arc, "go", null, `final phase opened · ${said.trim()}`);
+  const first = next.parts.find((one) => phaseOfPart(one) === "final" && one.state === "ready");
+  console.log(`ok · ${arc} is in the final phase: the affected full runs, the registry releases, the switch-back, the landings, then the close`);
+  console.log(first ? `Next: \`workstream go start ${basename(ws)}/${arc} ${first.id}\`.` : nextStep(`${basename(ws)}/${arc}`, ws, next));
   return 0;
 }
 
@@ -619,12 +714,33 @@ function drop(args: string[]): number {
   return 0;
 }
 
+/** `go plan <workstream>` on a DOMAINS workstream: the release plan from its orders, in dependency order, printed; nothing is written (the dry plan). */
+function planRecords(args: string[]): number {
+  const [workstream] = readWords(args).paths;
+  if (!workstream) throw new UsageFault("needs a workstream, as its dataset id.");
+  const { records } = writer();
+  const layout = readLayoutOf(workstream);
+  const waits = layout ? layoutFindings(layout) : [];
+  if (waits.length) { console.log(`Refused: the go waits on ${waits.length} section${waits.length === 1 ? "" : "s"}.`); for (const line of waits) console.log(`  ${line}`); return 1; }
+  const open = all<any>(records, "release").filter((one) => one.workstreamId === workstream && one.status !== "SHIPPED" && one.isActive);
+  const plan = releasePlan(records, workstream);
+  if ("fault" in plan) { console.log(`Refused: ${plan.fault}`); return 1; }
+  if (!plan.waves.length) { console.log("nothing to plan: no order is waiting"); return 0; }
+  if (open.length) console.log(`note · ${open[0].id} is ${open[0].status}: one release is open at a time (a release of fixes alone may ship beside it)`);
+  for (const line of planLines(plan.waves)) console.log(line);
+  return 0;
+}
+
 export const actions: Record<string, Action> = {
-  write: { describe: "after the go: derive the plan from the scope's sheets and the telemetry, and write every part's brief; run again it keeps landed and running parts; an arc is N<nnn>, ideate or follow-ups, and --scope takes a mixed list; --after-close makes the lead carry an after-close batch itself, as one part", usage: "<workstream>/<arc> --scope <arc>,… [--after-close]", run: write },
+  hold: { describe: "on a DOMAINS workstream (the owner): hold every running order mid-run, with the reason", usage: "<workstream> --reason <why>", run: moveRecords("HELD") },
+  resume: { describe: "on a DOMAINS workstream (the owner): run the held orders again", usage: "<workstream>", run: moveRecords("RUNNING") },
+  plan: { describe: "on a DOMAINS workstream: print the release plan from its orders in dependency order (Product, Apps, Infra, Surface, Analytics), writing nothing", usage: "<workstream>", run: planRecords },
+  write: { describe: "after the go (a DOMAINS workstream: `<workstream> [--model --limits]` writes each waiting order its brief): derive the plan from the scope's sheets and the telemetry, and write every part's brief; run again it keeps landed and running parts; an arc is N<nnn>, ideate or follow-ups, and --scope takes a mixed list; --after-close makes the lead carry an after-close batch itself, as one part", usage: "<workstream>/<arc> --scope <arc>,… [--after-close]", run: write },
   propose: { describe: "before the go: print each proposed scope, the decided arcs that share a repository grouped in chain order, with the full runs and releases the grouping saves", usage: "<workstream>", run: propose },
   show: { describe: "print the parts: their files, their tests, their measured time and what each waits on", usage: "<workstream>/<arc> [--part <id>] [--json]", run: show },
   check: { describe: "read the plan against the sheets: an entry no part holds, or a part whose entries changed since the plan was written, which it marks held; exits 1 on any", usage: "<workstream>/<arc>", run: checkGo },
-  start: { describe: "mark a baseline, a full run or a release as running; only a baseline or a full run lets the test-run check open the whole suite", usage: "<workstream>/<arc> <part>", run: start },
+  start: { describe: "on a DOMAINS workstream: `<workstream>` starts the approved release and prints the first wave; otherwise mark a baseline, a full run or a release as running; only a baseline or a full run lets the test-run check open the whole suite", usage: "<workstream>/<arc> <part>", run: start },
+  final: { describe: "record the developer's last review with their words as they typed them: the go enters its final phase, and its full runs, registry releases, switch-back and landings may start (RULE.DEVEX.WORKSPACE.777)", usage: "<workstream>/<arc> --words \"…\"", run: final },
   drop: { describe: "mark a part that has not landed and is not running `dropped`, with the developer's words as they typed them: a run, a release or a proof they decided will not happen; the close reads it as accounted for, and a part that waits on it is dropped by its own command", usage: "<workstream>/<arc> <part> --words \"…\"", run: drop },
   wait: { describe: "mark a part waiting on something outside the plan (a release, a sign-in, another window's hold), with the reason in plain words; `--clear` takes the wait off, and the part reads ready when what it waits on in the plan has landed", usage: "<workstream>/<arc> <part> (--on \"…\" | --clear)", run: wait },
 };

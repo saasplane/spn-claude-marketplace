@@ -74,8 +74,8 @@ const has = (s) => (got) => String(got).includes(s);
 const lacks = (s) => (got) => !String(got).includes(s);
 
 const kind = JSON.stringify({ kind: "MODULE_SERVER", name: "Pkg", config: { code: "pkg" } });
-// The people table, `01-purpose/03-people.md`. An actor is a ROLE unless it is written `[KIND] name`.
-const PEOPLE = `docs/${SEAT.purpose}/03-people.md`;
+// The people table, `01-purpose/03-who.md`. An actor is a ROLE unless it is written `[KIND] name`.
+const PEOPLE = `docs/${SEAT.purpose}/03-who.md`;
 const personas = (actors) => doc(
   { id: "p", variant: "behaviors", title: "People", lenses: ["QA"], status: "PLANNING" },
   "## Overview\n\nWho it is for, and who acts in it.\n\n| Kind | Who | Group |\n| --- | --- | --- |\n" +
@@ -216,7 +216,7 @@ console.log("\n=== every Who resolves to the people table, and every role is nam
   one("rows carrying a Who with no people table beside them is a finding",
       run(repo({ [`docs/${SEAT.constructs}/01-core/01-boot.md`]: seat("boot"),
                  [`docs/${SEAT.behaviors}/01-core/01-boot.md`]: rows("A web developer") }), ["parity", "check", "."]),
-      has("name a person and there is no `01-purpose/03-people.md`"));
+      has("name a person and there is no `01-purpose/03-who.md`"));
 
   one("the people table's own explanatory tables are not read as actors",
       run(repo({ ...tree("A web developer", ["A web developer"]),
@@ -245,12 +245,12 @@ console.log("\n=== every Who resolves to the people table, and every role is nam
     "## Overview\n\nx\n\n" + body) });
   const T = "| Kind | Who | Group |\n| --- | --- | --- |\n";
 
-  one("a Who that is an AUDIENCE row is reported",
-      run(repo(people(T + "| AUDIENCE | A web developer | Engineering |\n")), ["parity", "check", "."]),
-      has("`A web developer` is a `Who` and the people table lists it as an AUDIENCE"));
+  one("a Who that is a CUSTOMER row is reported",
+      run(repo(people(T + "| CUSTOMER | A web developer | Engineering |\n")), ["parity", "check", "."]),
+      has("`A web developer` is a `Who` and the people table lists it as a CUSTOMER"));
 
-  one("an audience no row names is not a finding, only a role is checked in reverse",
-      run(repo(people(T + "| ROLE | A web developer | Engineering |\n| AUDIENCE | Engineering leader | Leadership |\n| PERSON | Visitor | Public |\n| SYSTEM | Deployment | Systems |\n")), ["parity", "check", "."]),
+  one("a customer or builder no row names is not a finding, only a role is checked in reverse",
+      run(repo(people(T + "| ROLE | A web developer | Engineering |\n| BUILDER | Engineering leader | Leadership |\n| PERSON | Visitor | Public |\n| SYSTEM | Deployment | Systems |\n")), ["parity", "check", "."]),
       lacks("Engineering leader") );
 
   one("a Who may name a PERSON or a SYSTEM row",
@@ -263,24 +263,24 @@ console.log("\n=== every Who resolves to the people table, and every role is nam
       run(repo(people(T + "| ROLE | A web developer | Engineering |\n| PERSON | A web developer | Public |\n")), ["parity", "check", "."]),
       has("`A web developer` is named in 2 rows of the people table"));
 
-  one("a row with no Kind from the four is reported",
+  one("a row with no Kind from the five is reported",
       run(repo(people(T + "| ROLE | A web developer | Engineering |\n| ACTOR | Somebody | Team |\n")), ["parity", "check", "."]),
-      has("`Somebody` has the Kind `ACTOR`, and a Kind is one of AUDIENCE, ROLE, PERSON, SYSTEM"));
+      has("`Somebody` has the Kind `ACTOR`, and a Kind is one of CUSTOMER, BUILDER, ROLE, PERSON, SYSTEM"));
 
   one("a row with no Group is reported",
       run(repo(people(T + "| ROLE | A web developer |  |\n")), ["parity", "check", "."]),
       has("`A web developer` has no Group"));
 
   one("a cited row counts as a local row and is not checked in reverse",
-      run(repo(people(T + "| ROLE | A web developer | Engineering |\n| ROLE | [Chief executive](../../spn-foundation/docs/01-purpose/03-people.md#chief-executive) | Leadership |\n")), ["parity", "check", "."]),
+      run(repo(people(T + "| ROLE | A web developer | Engineering |\n| ROLE | [Chief executive](../../spn-foundation/docs/01-purpose/03-who.md#chief-executive) | Leadership |\n")), ["parity", "check", "."]),
       lacks("Chief executive"));
 
   one("a Who that is a cited row resolves",
-      run(repo(people(T + "| ROLE | [A web developer](../../spn-foundation/docs/01-purpose/03-people.md) | Engineering |\n")), ["parity", "check", "."]), lacks("personas"));
+      run(repo(people(T + "| ROLE | [A web developer](../../spn-foundation/docs/01-purpose/03-who.md) | Engineering |\n")), ["parity", "check", "."]), lacks("personas"));
 
   one("a personas.md left in the behaviours seat says where it moved",
       run(repo({ ...tree("A web developer", ["A web developer"]), [`docs/${SEAT.behaviors}/personas.md`]: "# old\n" }), ["parity", "check", "."]),
-      has("personas.md moved to docs/01-purpose/03-people.md"));
+      has("personas.md moved to docs/01-purpose/03-who.md"));
 
   // EVERY NEW CHECK SHIPS SOFT. An agent once read a rule off a buggy check and renamed a page.
   one("every set-check finding is SOFT while the corpus crosses",

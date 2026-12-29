@@ -1,0 +1,8 @@
+{
+  "id": "devex--devex-refs",
+  "isActive": true,
+  "path": "devex/devex-refs.page.json",
+  "areaCode": null,
+  "source": "docs/02-constructs/01-devex/06-refs.md",
+  "page": "file:page.json"
+}

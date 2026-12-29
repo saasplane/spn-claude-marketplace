@@ -10,7 +10,7 @@
   "realizes": [
     "apps-providers"
   ],
-  "description": "One folder for the stack this domain serves, carrying both halves — the build steps and the material a core skill loads, and the two doors whose private rules…",
+  "description": "One folder for the stack this domain serves, carrying both halves — the build steps and the material a core skill loads.",
   "summary": "One folder for the stack this domain serves, carrying both halves — the build steps and the material a core skill loads, and the two doors whose private rules read this stack's own syntax.",
   "keywords": [
     "provider",
@@ -40,6 +40,7 @@ One folder sits under `packages/plugin-spn-apps/src/providers/`, named for the s
 | The tests door | `src/providers/ts/scripts/checks/tests.ts` | the same, for the subject that reads a test file |
 | The enablement grammar | `src/providers/ts/scripts/checks/_src/enablement-grammar.ts` | prefix, verb, noun, and no hardcoded organization types; a ceiling names the three org types (`PLATFORM`, `ENTERPRISE`, `CONSUMER`), and a category code in it is refused by name |
 | The SQL grammar | `src/providers/ts/scripts/checks/_src/sql-grammar.ts` | reads a module's `**/migrations/*.ts` beside the enablement grammar and refuses four things by name: a table not `{prefix}_{entity}`, snake_case and singular, or naming no schema; a table outside the schema its owner's flavour holds; an enum type not ending `_type`, an index not starting `idx_{table}_`, a unique constraint not `uq_{table}_` or a JSON column not ending `_json`; a business table whose audit tail is not `created_at`, `updated_at`, `created_by`, `updated_by`, less the pairs its shape drops; the four rules live once in the support library and the check in spn-devex calls the same ones |
+| A migration states a table once | `src/providers/ts/scripts/checks/_src/migration-fresh.ts` | reads the sibling migrations of a migration being written and refuses an `ALTER TABLE`, a `RENAME` included, over a table another migration of the module creates; it names the creating migration, the book's alpha sentence (a clean reset and an edit to an existing migration are allowed) and the way out, editing the creating migration; it judges only the SQL the write introduces |
 | The naming rule | `src/providers/ts/scripts/checks/_src/read-verb-naming.ts` | reads the naming chapter on every `.ts` file under `src/` (`RULE.SUPPORT.APPS.232`, MUST): a method opens with a verb, a boolean reads yes or no, an enum type ends in `_type`, a reference column is `<table>_id`; it also keeps the read-method name, a read returning a list type under a plural name |
 | The app-style note | `src/providers/ts/scripts/checks/_src/app-style.ts` | notes a forced `!` utility, or a colour or spacing set by hand, on a design-system unit in an app, and names the app's stylesheet and the surface context |
 | The sequencing rule | `src/providers/ts/scripts/checks/_src/await-sequencing.ts` | a chained continuation in a server node's source |

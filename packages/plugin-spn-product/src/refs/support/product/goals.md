@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/01-product/08-goals.md",
-        "seen": "360dd7c9"
+        "seen": "50545986"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/08-goals/",
-        "seen": "8199915b"
+        "seen": "262d843f"
       }
     ]
   }
@@ -38,7 +38,7 @@ Write or check a product's Goals page. A purpose says where a product is going. 
 
 **A goal is what a product aims for in a period, judged by its KPIs with their direction, a target where a number is held, and a wrong-if reading** (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief).
 
-**A goal refers to a measure by the word and definition Analytics gives it, and does not define one itself, and a target lives in goals, never inside a measure's definition** (`RULE.SUPPORT.PRODUCT.021` · MUST · skill:spn-product/brief). The business part of Ideate, how the product earns and the measures that say it works, ends here as goals.
+**A goal refers to a measure by the word and definition Analytics gives it, and does not define one itself, and a target lives in goals, never inside a measure's definition** (`RULE.SUPPORT.PRODUCT.021` · MUST · skill:spn-product/brief). A release budget, which is no target, sits with the measure in the catalogue (decision 53-goals-and-measures-d9). The business part of Ideate, how the product earns and the measures that say it works, ends here as goals.
 
 **A goal is written in the words a leader would use to describe where the product stands** (`RULE.SUPPORT.PRODUCT.022` · GUIDE).
 
@@ -49,6 +49,21 @@ Write or check a product's Goals page. A purpose says where a product is going. 
 **Every KPI of the blueprint carries a definition, a direction, an owner, the stage it becomes active and its source** (`RULE.SUPPORT.PRODUCT.046` · MUST · skill:spn-product/shape). The stage is alpha, beta or open. The source is the work ledger, Analytics, Payments, a CRM, a tagged bill or monitoring.
 
 **The stage decides what is measured and in front, not what exists** (`RULE.SUPPORT.PRODUCT.047` · MUST · skill:spn-product/shape). A KPI that is not active yet shows what it will be, such as "starts at beta, from Analytics", and is never an empty cell.
+
+## Goals by shipped form
+
+**A product's goals start from the set for its shipped form, picked from its scorecard, adapted to its purpose and never copied across forms** (`RULE.SUPPORT.PRODUCT.061` · MUST · skill:spn-product/shape). The scorecard holds every KPI a product may read, and the form a product ships in (see Ships) picks its starting set:
+
+| Form | The starting set |
+| --- | --- |
+| `BOOK` | every engineering area has a standard; the standard is enforced and its findings and stale pages fall; trust is designed in; the docs read well; day one is fast |
+| `PLUGINS` | the agent works cheaply and right: its cost, its rework, its share of value, its refusals and what it left unrecorded |
+| `LIBRARIES` | standards are supported; every capability is proved; trust frameworks are carried; secure by default; speed of proofs, builds, the loop and the runtime; guided upgrades; adoption |
+| `MODULES` | standards; trust frameworks met; proved packages; speed and safety of releases; API speed; its consumers stay green |
+| `HOSTED_DEMO` | fresh and working; shows the platform; people try it, finish the story and it leads somewhere; runs like a real product |
+| `SAAS` | the scorecard's seven areas, decided with the product |
+
+**Goals follow the organization's stage** (`RULE.SUPPORT.PRODUCT.062` · MUST · skill:spn-product/shape). In alpha a goal reads from internal sources; a goal whose readings need partners, visitors or the cloud shows the stage it starts in, as a KPI not active yet does. **A trust goal says *supported* and never *certified* before an audit** (`RULE.DEVEX.FUNCTION.140` · MUST · skill:spn-devex/report): a framework reads supported when its control-map rows are met with a case, and certified waits for an audit in a running estate.
 
 ## The scorecard and the goals
 
@@ -62,7 +77,7 @@ A goal's record holds `node` (the product or function it sits at), `owner` (the 
 
 **A KPI's code is `<PRODUCT>.<WORD>`, and its name, description, direction and unit are required** (`RULE.SUPPORT.PRODUCT.055` · MUST · skill:spn-product/shape). The word is one word; a second joins with `_` only against a clash, and at most 12 letters stand after the dot. Goals and KPIs are records in datasets and are never written into the book: a page names a code, and the build reads the record.
 
-**A workspace KPI is `CATALOGUE.NAME` and names the source it reads in `reads`; an app measure is a source and its metric; no KPI code equals a source code; and only goal-named product totals reach the workspace** (`RULE.SUPPORT.PRODUCT.057` · MUST · skill:spn-product/shape). The catalogue is the group the KPI belongs to, such as `KPI`, and `reads` holds the source code, such as `DVX.DELIVERY`, so a KPI's question and its source's measurement can each be renamed alone. An app's own measure is a source and its metric and stays in the app: the workspace takes a product's total only when a goal names it, so a partner's figures are never copied across wholesale.
+**A workspace KPI is `CATALOGUE.NAME` and names the collector it reads in `source`; an app measure is a source and its metric; no KPI code equals a source code; and only goal-named product totals reach the workspace** (`RULE.SUPPORT.PRODUCT.057` · MUST · skill:spn-product/shape). The catalogue is the group the KPI belongs to, such as `KPI`, and `source` names the collector it reads, such as `BOOK` or `CONFORMANCE` (decision 53-goals-and-measures-d1), so a KPI's question and its source's measurement can each be renamed alone. An app's own measure is a source and its metric and stays in the app: the workspace takes a product's total only when a goal names it, so a partner's figures are never copied across wholesale.
 
 **A health measure is an INTERNAL goal that keeps, with a bound as its target, and a node holds one to three of them** (`RULE.SUPPORT.PRODUCT.056` · MUST · skill:spn-product/shape). A KPI sits in at most one goal in a period, so a health measure and a growth goal never share a KPI. A catalogue KPI that no active goal uses is a soft finding of the check, never a failure.
 

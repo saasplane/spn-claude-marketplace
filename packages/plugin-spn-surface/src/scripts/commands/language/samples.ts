@@ -17,8 +17,8 @@ import { basename, dirname, join, relative, resolve } from "node:path";
 import { DOCS, surfacePagesDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { type Action, FLAG, UsageFault, VALUE, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { readCarriedCatalogue, specsRoot } from "../catalogue/show.ts";
-import { templateBeside } from "../page/copy.ts";
-import { bookFrom, findLanguage, loadData, type LanguageData } from "./_folder.ts";
+import { surfaceShell } from "../page/copy.ts";
+import { bookFrom, datasetFolder, findLanguage, loadData, type LanguageData } from "./_folder.ts";
 import { unnamedTypes } from "./_trees/data.ts";
 import { INDEX_SHELL } from "./_trees/index-shell.ts";
 import { type Catalogue, type Spec, localize, pagesOf, run as draw, screensOf, wrapperOf } from "./_trees/draw.ts";
@@ -59,13 +59,12 @@ function write(args: string[]): number {
   if (!catalogue) throw new UsageFault(`found no catalogue at ${catalogueFolder}; name its folder with \`--catalogue <folder>\`.`);
   const out = resolve(words.value("out") ?? (book ? join(surfacePagesDir(join(book, DOCS)), language) : ""));
   if (!out || out === resolve("/")) throw new UsageFault("needs `--out <dir>`, because no book was found to put the samples in.");
-  const templateFile = words.value("template") ?? templateBeside();
-  if (!templateFile || !existsSync(templateFile)) throw new UsageFault("found no surface page template; name it with `--template <file>`.");
+  const shell = surfaceShell(words.value("template"));
   const spec = JSON.parse(readFileSync(specFile, "utf8")) as Spec;
   const quiet = words.given("quiet");
   // The words the trees draw come from `--words <file>`; a language holds no samples.json now. The records are a dataset's: none here.
   const options: Parameters<typeof draw>[0] & { data: ReturnType<typeof loadData>["data"] | null } = {
-    indexShell: INDEX_SHELL, language, catalogue, spec, out, template: readFileSync(templateFile, "utf8"), ds: words.value("ds") ?? installedVersion(), theme: { app: words.value("app") ?? null, theme: words.value("theme") ? resolve(words.value("theme") as string) : null },
+    indexShell: INDEX_SHELL, language, catalogue, spec, out, template: shell, ds: words.value("ds") ?? installedVersion(), theme: { app: words.value("app") ?? null, theme: words.value("theme") ? resolve(words.value("theme") as string) : null },
     assets: words.value("assets") ? resolve(words.value("assets") as string) : null, place: words.value("place") ?? `SaaS Plane · ${book ? resolve(book).split("/").pop() : language}`,
     only: words.value("only"), log: (line) => { if (!quiet) console.log(line); },
     data: located?.folder && (existsSync(join(located.folder, "data")) || existsSync(join(located.folder, "dataset.json"))) ? loadData(located.folder).data : null,
@@ -98,15 +97,20 @@ function listSurfacePages(dir: string): string[] {
   return found.sort();
 }
 
-/** The records of a screen's `dataset:{repo}/{code}/{file}` links, read from `data/datasets/<code>/<file>` of the site's repository, as the data a drawer takes. */
+/**
+ * The records of a screen's `dataset:<code>/<file>` links, the dataset named by its code alone and found in the site's repository or the
+ * workspace beside it (`data/datasets/<code>/` or `data/sites/<code>/`), as the data a drawer takes.
+ */
 function recordsOf(repoRoot: string, links: string[], where: string): LanguageData {
   const files: LanguageData["files"] = {};
   for (const link of links) {
-    const found = /^dataset:([A-Za-z0-9._-]+)\/([A-Za-z0-9._-]+)\/(.+)$/.exec(link);
-    if (!found) throw new UsageFault(`${where}: \`${link}\` is no \`dataset:{repo}/{code}/{file}\` link.`);
-    const file = join(repoRoot, "data", "datasets", found[2], ...found[3].split("/"));
+    const found = /^dataset:([a-z0-9]+(?:-[a-z0-9]+)*)\/(.+)$/.exec(link);
+    if (!found) throw new UsageFault(`${where}: \`${link}\` is no \`dataset:<code>/<file>\` link.`);
+    const folder = datasetFolder(found[1], repoRoot);
+    if (folder === null) throw new UsageFault(`${where}: ${link} names the dataset '${found[1]}', which no repository of the workspace holds.`);
+    const file = join(folder, ...found[2].split("/"));
     if (!existsSync(file)) throw new UsageFault(`${where}: ${link} reaches no file (${relative(repoRoot, file)}).`);
-    const stem = found[3].replace(/^.*\//, "").replace(/\.json$/, "");
+    const stem = found[2].replace(/^.*\//, "").replace(/\.json$/, "");
     files[stem] = JSON.parse(readFileSync(file, "utf8"));
   }
   return { folder: repoRoot, index: null, files, types: {}, assets: null, sources: null };

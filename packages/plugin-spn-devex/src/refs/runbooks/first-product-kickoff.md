@@ -3,7 +3,7 @@
   "id": "first-product-kickoff",
   "type": "RUNBOOK",
   "title": "Kick off the first product",
-  "stage": "bootstrap",
+  "stage": "ideate",
   "owner": "spn-devex",
   "version": 1,
   "triggers": [
@@ -55,7 +55,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/first-product-kickoff.md",
         "section": null,
-        "seen": "08c2aad5"
+        "seen": "5cfbc4e4"
       }
     ]
   }
@@ -66,11 +66,11 @@
 
 `Runbook: bootstrap · spn-devex · v1`
 
-The second and third workstreams of a new platform: one product's shape, then its first build.
+The first product's decided domains, and then its first build.
 
 ## Trigger
 
-The organization is written and the partner picks one product to shape. Its first build is where Docker and the keys are checked.
+The first product's purpose, journeys and domains are decided in the organization's first conversation. The first build is where Docker and the keys are checked.
 
 ## Steps
 

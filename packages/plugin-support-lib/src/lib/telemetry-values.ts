@@ -216,7 +216,7 @@ export function rowArcAddress(row: { arcType?: unknown; arc?: unknown }): string
 /** The workstream, arc, part and retry patterns a row's free-text fields are held to; the first three are the contract's own. */
 export const WORKSTREAM_PATTERN = /^\d{3}-[a-z0-9][a-z0-9-]*$/;
 export const ARC_PATTERN = /^(N\d{3}|ideate|follow-ups)$/;
-export const PART_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
+export const PART_PATTERN = /^[a-z0-9][a-z0-9-]*(?:-O\d+)?$/;
 /** A row's id, or the id of the row a retry points at: a message id or a short random id. */
 export const ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
 /** A hook check's name, and a test run's project id. */
@@ -245,13 +245,13 @@ export function skillValue(name: unknown): SPDevExAgentSkillType | null {
 /**
  * The one mapping from a row's skill and work to a DevEx stage, written when the row is written (the
  * skills construct). A devex stage skill gives its own stage; a provider's NEW gives BUILD, VERIFY TEST, IMPLEMENT,
- * REVIEW and RUN BUILD, RELEASE DELIVER, and a surface or product skill IDEATE; every other skill, and no skill, takes it from the work: DOCS, CODE and GENERATED are BUILD, TEST and PROOF are TEST, RELEASE is DELIVER; no
+ * REVIEW and RUN BUILD, RELEASE DELIVER, a surface skill DESIGN, and a product skill and DEVEX_BOOTSTRAP IDEATE; every other skill, and no skill, takes it from the work: DOCS, CODE and GENERATED are BUILD, TEST and PROOF are TEST, RELEASE is DELIVER; no
  * work, no stage.
  */
 export function stageOf(skill: string | null | undefined, work: string | null | undefined): SPDevExStageType | null {
   const S = SPDevExStageType;
   switch (skill) {
-    case "DEVEX_BOOTSTRAP": return S.BOOTSTRAP;
+    case "DEVEX_BOOTSTRAP": return S.IDEATE;      // Bootstrap is no stage: the first workstream it names is the organization's shape
     case "DEVEX_IDEATE": return S.IDEATE;
     case "DEVEX_BUILD": return S.BUILD;
     case "DEVEX_TEST": return S.TEST;
@@ -261,8 +261,8 @@ export function stageOf(skill: string | null | undefined, work: string | null | 
     case "APPS_VERIFY": case "INFRA_VERIFY": return S.TEST;
     case "APPS_IMPLEMENT": case "INFRA_IMPLEMENT": case "APPS_REVIEW": case "INFRA_REVIEW": case "APPS_RUN": case "INFRA_RUN": return S.BUILD;
     case "APPS_RELEASE": case "INFRA_RELEASE": return S.DELIVER;
-    case "SURFACE_DESIGN": case "SURFACE_LANGUAGE": case "SURFACE_LIBRARY": case "PRODUCT_BRIEF": case "PRODUCT_SHAPE": return S.IDEATE;
-    case "SURFACE_REVIEW": case "PRODUCT_REVIEW": return S.IDEATE;
+    case "SURFACE_DESIGN": case "SURFACE_LANGUAGE": case "SURFACE_LIBRARY": case "SURFACE_REVIEW": return S.DESIGN;
+    case "PRODUCT_BRIEF": case "PRODUCT_SHAPE": case "PRODUCT_REVIEW": return S.IDEATE;
     default: {
       // A skill that gives no stage of its own (or none) takes it from the work.
       const W = SPDevExWorkstreamWorkType;

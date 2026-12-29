@@ -36,7 +36,8 @@ export type ParentLink = { name: string; link: string | null };
 
 /**
  * The parent a spec's `extends` names. Either a bare name: `base`; `base@1` and `surface` for one release more. Or a link, like a JSON Schema
- * `$ref`: the internal form `dataset:<repo>/<path>/<name>/spdl.json` (or `site:`), or a full URL ending in `<name>/spdl.json`. A link carries no
+ * `$ref`: the internal form `dataset:<code>/<path>/<name>/spdl.json` (or `site:<code>/<file>`, a file of a site; the site itself is
+ * `site:<code>`), the dataset or site named by its code alone, or a full URL ending in `<name>/spdl.json`. A link carries no
  * version. Null for a language with no parent, and for text that is neither.
  */
 export function parentOf(extendsRef: unknown): ParentLink | null {
@@ -53,19 +54,35 @@ export function parentName(extendsRef: unknown): string | null {
 }
 
 /**
- * The file an internal link points at, read from the workspace the repository sits in: `dataset:spn-foundation/surface/.../spdl.json` is that
- * path under the workspace root, the folder beside the repository. A URL is never fetched here, and a link whose file is not there is null,
- * so the name resolves the way a bare name does.
+ * The folder of a dataset or a site by its code, in the repository named or any repository of the workspace beside it: `data/datasets/<code>/`
+ * or `data/sites/<code>/` (a code is unique in the organization, so the first found is the one). Null where none holds it.
  */
-export function linkedFile(link: string | null, book: string | null): string | null {
-  const internal = link ? /^(?:site|dataset):(.+)$/.exec(link) : null;
-  if (!internal || !book) return null;
-  const path = internal[1].replace(/^\/+/, "");
-  for (const root of [dirname(resolve(book)), resolve(book)]) {
-    const file = join(root, path);
-    if (existsSync(file)) return file;
+export function datasetFolder(code: string, repository: string): string | null {
+  const repo = resolve(repository);
+  const workspace = dirname(repo);
+  const repos = [repo, ...(existsSync(workspace) ? readdirSync(workspace, { withFileTypes: true }).filter((one) => one.isDirectory() && !one.name.startsWith(".")).map((one) => join(workspace, one.name)) : [])];
+  for (const root of repos) {
+    for (const kind of ["datasets", "sites"]) {
+      const folder = join(root, "data", kind, code);
+      if (existsSync(join(folder, "dataset.json"))) return folder;
+    }
   }
   return null;
+}
+
+/**
+ * The file an internal link points at: `dataset:<code>/<path>` (or `site:<code>/<file>`, a file of a site, whose reference alone is
+ * `site:<code>`) is that path in the dataset's folder, found by its
+ * code in the repository or the workspace beside it (`datasetFolder`). A URL is never fetched here, and a link whose file is not there is
+ * null, so the name resolves the way a bare name does.
+ */
+export function linkedFile(link: string | null, book: string | null): string | null {
+  const internal = link ? /^(?:site|dataset):([a-z0-9]+(?:-[a-z0-9]+)*)\/(.+)$/.exec(link) : null;
+  if (!internal || !book) return null;
+  const folder = datasetFolder(internal[1], book);
+  if (folder === null) return null;
+  const file = join(folder, ...internal[2].split("/"));
+  return existsSync(file) ? file : null;
 }
 
 /**

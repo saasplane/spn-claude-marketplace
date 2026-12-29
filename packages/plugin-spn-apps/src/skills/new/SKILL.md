@@ -9,11 +9,11 @@ description: Scaffold SaaS Plane TS artifacts. Use when the user wants to create
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "827e9b30"
+        "seen": "d6afc946"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "4311c6bd"
+        "seen": "0eb90330"
       }
     ]
   }
@@ -70,7 +70,7 @@ Then:
 | `module-server` | `MODULE_SERVER` | server | `packages/module-server-<mod>-ts` — the contract/app/entry triad (the contract moves to the module's `module-contract-<mod>-ts` package where it has one) + `migrations/` + module wiring (`interface.ts`, `<mod>Module.ts`, `<MOD>RuntimeModuleManager.ts`, and a `remote/` folder holding `<MOD>RemoteModuleManager.ts`) + a `README.md`; its mirrors, `data-model.md` and `schema.sql` land in the repository's own tree under its domain (see **Target: app-module § Docs**) | `spnutils apps gen-validators <pkg>` (after states) · `gen-barrel <pkg>` |
 | `module-web` | `MODULE_WEB` | web | `packages/module-web-<mod>-ts` — `src/entry/ui/{pages,containers,components,hooks,utils}`, with `widgets/` where the module ships embeddable units, and a sibling `assets/` (the browser is a transport, so the UI is the module's **entry**; `contract/` and `app/` arrive beside it only once the module owns client-side rules), named exports only | `spnutils apps gen-barrel <pkg>` |
 | `client-api` | `CLIENT_API` | universal | `packages/client-<usecase>-api-ts` — the **shell** is scaffolded like any kind (manifest, tsconfigs, lint, tests, generator config, hand-written barrel). Only `src/generated/` is emitted, from the document `spnutils apps openapi emit` writes for the service; hand edits there are lost by design | `pnpm --filter <app> gen:client` |
-| `app-server` | `APP_SERVER` | server | `apps/service-<usecase>-ts` — bootstrap `index.ts`, `<CODE>AppManager.ts`, `interface.ts`, `modules/`, `envs/` (`local.env`, `cloud.env` — no secrets), the platform declaration's `apps[]` row | `spnutils infra app up <app>` · `pnpm migrate:up` |
+| `app-server` | `APP_SERVER` | server | `apps/service-<usecase>-ts` — bootstrap `index.ts`, `<CODE>AppManager.ts`, `interface.ts`, `modules/`, `envs/` (`local.env`, `cloud.env` — no secrets), the platform declaration's `apps.environment` row | `spnutils infra app up <app>` · `pnpm migrate:up` |
 | `app-web` | `APP_WEB` | web | `apps/web-<usecase>-ts` — root holds only `index.tsx` · `interface.ts` · `<code>App.ts` · `<CODE>AppManager.ts`, with its stylesheets in `src/assets/styles/` (the entry is `assets/styles/index.css`); the shell (`AppRouter`, `nav`, app context) lives in `src/modules/boot/entry/ui/`, and vite carries per-module `manualChunks` | `spnutils infra app up <app>` |
 | `app-utility` | `APP_UTILITY` | server | `apps/utility<-usecase>-ts` — the layers of a module, the frame of an app; `src/index.ts` is the executable a user invokes (`#!/usr/bin/env node`), so **never run `gen-barrel` against it** | — |
 | `app-module` | (the module's own) | — | A module folder inside an app — see **Target: app-module** below | |
@@ -108,8 +108,8 @@ writing a word into either.
 ```text
 <repository>/docs/
 ├── README.md              the tree's face — the seats, and the map
-├── 01-purpose/            WHY — six pages: 01-why · 02-vision · 03-people · 04-what · 05-how · 06-goals,
-│                          each opening on `## Overview`; 03-people.md is the one people table (Kind · Who · Group)
+├── 01-purpose/            WHY — six pages: 01-why · 02-vision · 03-who · 04-what · 05-how · 06-goals,
+│                          each opening on `## Overview`; 03-who.md (Who) draws the one people table (Kind · Who · Group)
 ├── 02-constructs/         WHAT, the model — one file per construct, under a folder per domain
 ├── 03-behaviors/          WHAT, as product — rows under a folder per domain, in the consumer's
 │                          own words, each carrying an id and a status
@@ -120,7 +120,7 @@ writing a word into either.
 └── artifacts/             pocket — the overview and construct pages, and deliberate reports
 ```
 
-- **The guides are a guide site, never a seat of this tree** (`RULE.DEVEX.WORKSPACE.074` · MUST · skill:spn-apps/new). Their source is a guides site, `data/sites/guides/`, over a guides items dataset in `data/datasets/<code>/` — a `GUIDE_CATEGORY` record for each category, a `GUIDE_TASK` record and its `body.md` for each guide, named as the task — started by `spnutils data site add guides --type GUIDE` and `spnutils data dataset add <code> --known guide`, and built by `spnutils artifacts gen guides` (`sprepo.json` carries no site list: the sites are the folders of `data/sites/`).
+- **The guides are a guide site, never a seat of this tree** (`RULE.DEVEX.WORKSPACE.074` · MUST · skill:spn-apps/new). Their source is a guides site, `data/sites/<code>/`, over a guides items dataset in `data/datasets/<code>/` — a `GUIDE_CATEGORY` record for each category, a `GUIDE_TASK` record and its `body.md` for each guide, named as the task — started by `spnutils data site add <code> --type GUIDE --main <dataset>` and `spnutils data dataset add <dataset> --known guide`, and drawn by the viewer from those records, with nothing built (`sprepo.json` carries no site list: the sites are the folders of `data/sites/`).
 
 - **What a scaffolded node contributes lands under the domain it belongs to, in the repository's
   own tree** — never in a tree beside the node. A new module's rows go into

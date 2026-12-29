@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/delivery-template.md",
         "section": null,
-        "seen": "17f763ae"
+        "seen": "814d6a89"
       }
     ]
   },
@@ -80,7 +80,7 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- SECTIONS ARE WRITTEN OR DRAWN. A WRITTEN section is Markdown in the file the page reads (overview.md, body.md, a part's today.md or proposed.md, a release's note.md), and only the blocks its row lists. A DRAWN section is never written: the site build draws it from the records, each as an EXTENSION block whose data the build counts and stores nowhere else. `workstream part write`, `workstream overview write` and `repo artifacts check` read the written sections against this file. -->
+<!-- SECTIONS ARE WRITTEN OR DRAWN. A WRITTEN section is Markdown in the file the page reads (overview.md, body.md, a part's today.md or proposed.md, a release's note.md), and only the blocks its row lists. A DRAWN section is never written: the site build draws it from the records, each as an EXTENSION block whose data the build counts and stores nowhere else. `workstream part write`, `workstream overview write` and `data site check` read the written sections against this file. -->
 <!-- A DELIVERY PAGE: a DOMAINS workstream's delivery, a data page drawn wholly from the Change, Order and Release records, as the Insights site draws a data page. Nothing on it is written by hand except each release's note, a field of the Release record (`note`, Markdown by reference). Every figure is counted at build from the records and stored nowhere. It is named Delivery, not Progress: Progress is the Insights report of how much of a repository is written, built and proved. -->
 # Delivery page
 

@@ -484,11 +484,11 @@ console.log("\n=== arc edit — an arc opens whole: its data, its preview, its W
     && opened.out.includes("  approach.html · Plan       row N002 written, its preview linked\n"), opened.out);
   ok("the data holds the goal, PROPOSED, and the fixed preview", json(join(arcOf("N002"), "state.json")).goal === goal && json(join(arcOf("N002"), "state.json")).status === "PROPOSED");
   const preview = readFileSync(noteOf("N002"), "utf8");
-  ok("the preview is the template with its masthead filled: title, the eyebrow's breadcrumb, title, arc, badge",
-    preview.includes("<title>N002 Evidence export</title>") && preview.includes('&middot; <a href="../../approach.html#N002">031 Probe</a> &middot; N002 Evidence export</span>') && !preview.includes("sds-crumb")
-      && preview.includes("<h1>N002 Evidence export</h1>") && preview.includes('href="../../approach.html#N002">N002</a>') && preview.includes("sds-status sds-proposed")
-      && !preview.includes("{{NNN}}") && !preview.includes("{{nnn}}") && !preview.includes("{{THE PREVIEW NAME}}") && !preview.includes("RESTATES"), preview.slice(0, 1500));
-  ok("the subtitle and the description stay slots for the agent", preview.includes("{{SUBTITLE}}") && preview.includes("{{LEAD}}"));
+  // The book carries no arc template since F2.14: a new preview is the document header, the arc's numbered name and its status.
+  ok("the preview is the document header, the arc's numbered name and its status, written whole",
+    preview.includes('"variant": "preview"') && preview.includes('"title": "N002 Evidence export"') && preview.includes("<h1>N002 Evidence export</h1>")
+      && preview.includes("031 Probe · proposed ·") && !preview.includes("RESTATES"), preview.slice(0, 1500));
+  ok("the preview holds no slot: nothing the agent has yet to write", !preview.includes("{{"));
   const after = readFileSync(page, "utf8");
   const entry = '  <h4 id="N002-what">Evidence export</h4>\n  <p>Each control\'s evidence leaves as one file an auditor can read, named for the control.</p>\n  <p>Read the arc page &rarr; <a href="notes/N002/arc.html">Evidence export</a></p>\n  <h3 id="d2">';
   ok("the What entry stands at the end of d1's part, before d2, with the title, the goal and the link", after.includes(entry), after);
@@ -509,7 +509,7 @@ console.log("\n=== arc edit — an arc opens whole: its data, its preview, its W
   rmSync(noteOf("N003"));
   const filled = write("031/N003");
   ok("a bare write fills the preview it finds missing and keeps the entry and the row", filled.code === 0 && filled.out.startsWith("ok · N003 · preview written from the template · What entry kept · Plan row kept"), filled.out);
-  ok("the fresh preview is the template again, and the page is as it was", readFileSync(noteOf("N003"), "utf8").includes("<title>N003 Second export</title>") && readFileSync(page, "utf8") === bytes);
+  ok("the fresh preview is written whole again, and the page is as it was", readFileSync(noteOf("N003"), "utf8").includes("<h1>N003 Second export</h1>") && readFileSync(page, "utf8") === bytes);
   const twice = write("031/N003");
   ok("and a second bare write finds it whole", twice.out.startsWith("ok · N003 · whole: nothing written") && readFileSync(page, "utf8") === bytes, twice.out);
 
@@ -836,6 +836,40 @@ console.log("\n=== workstream close — an arc whose provedBy row never landed h
   ok("[MKT.SCRIPTS.551] a provedBy row carried to a successor that exists closes as carried", carried.code === 0 && existsSync(closed) && !existsSync(w.ws), carried.out);
 }
 
+console.log("\n=== workstream close — a worktree of the workstream that still stands holds the close and names the removal command (F12.43)");
+{
+  const w = await dataWorkspace("close-worktree");
+  writeClosingBlock(w.ws);
+  const closed = join(w.root, ".spndevex", "workstreams", "closed", "031-probe");
+  const tree = join(w.root, ".worktrees", "031-probe", "spn-x");
+  const at = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  const identity = ["-c", "user.name=t", "-c", "user.email=t@t"];
+  // A bare remote, one clone of it standing as the workstream's worktree, with a commit the remote already holds.
+  const remote = join(w.root, "remote.git");
+  mkdirSync(remote, { recursive: true });
+  at(remote, "init", "--bare", "-q", "-b", "develop");
+  mkdirSync(join(w.root, ".worktrees", "031-probe"), { recursive: true });
+  at(w.root, "clone", "-q", remote, tree);
+  writeFileSync(join(tree, "a.txt"), "a\n");
+  at(tree, "add", "a.txt");
+  at(tree, ...identity, "commit", "-q", "-m", "a");
+  const refusedUnpushed = cli(w.root, ["workstream", "close", "031"]);
+  ok("[MKT.SCRIPTS.754] red: a worktree holding an unpushed commit holds the close, and the folder stays",
+    refusedUnpushed.code === 1 && /holds commits no remote branch has/.test(refusedUnpushed.out) && existsSync(w.ws) && !existsSync(closed), refusedUnpushed.out);
+  at(tree, "push", "-q", "origin", "HEAD:develop");
+  writeFileSync(join(tree, "b.txt"), "b\n");
+  const refusedDirty = cli(w.root, ["workstream", "close", "031"]);
+  ok("[MKT.SCRIPTS.754] red: a worktree with uncommitted work holds the close", refusedDirty.code === 1 && /has uncommitted changes/.test(refusedDirty.out), refusedDirty.out);
+  rmSync(join(tree, "b.txt"));
+  const refusedClean = cli(w.root, ["workstream", "close", "031"]);
+  ok("[MKT.SCRIPTS.754] red: a merged and clean worktree still holds the close and names `spnutils workspace worktree remove 031`",
+    refusedClean.code === 1 && /is merged and clean/.test(refusedClean.out) && refusedClean.out.includes("spnutils workspace worktree remove 031"), refusedClean.out);
+  rmSync(tree, { recursive: true });
+  const passed = cli(w.root, ["workstream", "close", "031"]);
+  // The fixture's arc is not terminal, so the gate may still hold the close; what is asserted is that the worktree no longer does.
+  ok("[MKT.SCRIPTS.754] green: with the set removed the close no longer names a worktree", !/worktree/.test(passed.out), passed.out);
+}
+
 console.log("\n=== a proof row lands on a full run of the same tree; on a moved tree the refusal names only the entries whose files changed");
 {
   const proof = (id, title) => ({ id, parent: "N001", title, kind: "change", repo: "spn-x", work: "PROOF", blockedBy: [], touches: [], state: "ready" });
@@ -1136,7 +1170,8 @@ console.log("\n=== go start — a release part starts, a helper's part does not 
   const refusedHelper = cli(rel.root, ["workstream", "go", "start", "031/N001", helper.id]);
   ok("[MKT.SCRIPTS.326] red: a helper's part is refused, and nothing changes", refusedHelper.code === 1 && /DOCS part/.test(refusedHelper.out) && json(goFile).parts.find((one) => one.id === helper.id).state === helper.state, refusedHelper.out);
   // a release waits on its repository's parts (E3), so they have landed before it is ready
-  writeFileSync(goFile, JSON.stringify({ ...plan, parts: plan.parts.map((one) => (one.work === "RELEASE" || one.state === "landed" ? one : { ...one, state: "landed" })) }, null, 2));
+  // the developer's last review has opened the final phase (RULE.DEVEX.WORKSPACE.777), so a release part may start
+  writeFileSync(goFile, JSON.stringify({ ...plan, final: { at: "2026-12-29T10:00:00.000Z", words: "reviewed" }, parts: plan.parts.map((one) => (one.work === "RELEASE" || one.state === "landed" ? one : { ...one, state: "landed" })) }, null, 2));
   const started = cli(rel.root, ["workstream", "go", "start", "031/N001", release.id]);
   ok("[MKT.SCRIPTS.326] a ready release part starts: running, and the next step is the release", started.code === 0 && json(goFile).parts.find((one) => one.id === release.id).state === "running" && /Next: release spn-x/.test(started.out), started.out);
   const twice = cli(rel.root, ["workstream", "go", "start", "031/N001", release.id]);

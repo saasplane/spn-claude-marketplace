@@ -14,7 +14,7 @@ const ok = (label, condition, detail = "") => {
 const read = (rel) => readFileSync(join(PLUGIN, "src", "refs", rel), "utf8");
 const needs = {
   "runbooks/challenge-round.md": [/Today/, /nearest existing construct/, /panel's verdict/],
-  "runbooks/helper-order.md": [/workstream fact write/, /owner/, /diff tree/, /fresh review/],
+  "runbooks/helper-order.md": [/workstream fact add/, /owner/, /diff tree/, /fresh review/],
   "runbooks/commit-and-push.md": [/ledger/, /changed lines/, /claim of pushed/],
   "runbooks/milestone.md": [/change reviewer/, /passing proof/],
   "runbooks/pr-and-merge.md": [/approval/, /ledger/, /claim of merged/],
@@ -22,7 +22,7 @@ const needs = {
   "runbooks/new-window-offer.md": [/welcomed short/],
   "runbooks/close-and-retire.md": [/closing moments/, /ask mark/],
   "runbooks/correction.md": [/owner/, /scope/, /backwards pass/],
-  "runbooks/read-and-record.md": [/reused/, /workstream fact write/, /reread/i],
+  "runbooks/read-and-record.md": [/reused/, /workstream fact add/, /reread/i],
 };
 for (const [file, patterns] of Object.entries(needs)) {
   let text = "";

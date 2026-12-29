@@ -10,7 +10,7 @@
   "realizes": [
     "skill-set"
   ],
-  "description": "One folder per stack-agnostic DevEx stage, each holding a single SKILL.md whose description is written to be matched against a turn's work rather than browsed…",
+  "description": "One folder per DevEx stage, each holding a single SKILL.md whose description is matched against a turn's work.",
   "summary": "One folder per stack-agnostic DevEx stage, each holding a single SKILL.md whose description is written to be matched against a turn's work rather than browsed by a person.",
   "keywords": [
     "skill",

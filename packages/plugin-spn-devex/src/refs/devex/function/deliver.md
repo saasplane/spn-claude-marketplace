@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "4311c6bd"
+        "seen": "0eb90330"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "ad1ec722"
+        "seen": "cbed1cd1"
       }
     ]
   }
@@ -99,7 +99,7 @@ feat/NNN-subject · fix/* · chore/*  ──►  develop  ──►  qa  ──�
 
 ### How a change moves up
 
-1. Open the worktree set. `spnutils workspace worktree add <NNN>` cuts the workstream's branch, `feat/<NNN>-<subject>`, from `origin/develop` in each repository the workstream's rows name. The set lives at `.worktrees/<NNN>-<subject>/` in the workspace, and the main checkouts stay on `develop`.
+1. Open the worktree set. `spnutils workspace worktree add <NNN>` cuts the workstream's branch, `feat/<nnn>-<subject>`, from `origin/develop` in each repository the workstream's rows name. The set lives at `.worktrees/<NNN>-<subject>/` in the workspace, and the main checkouts stay on `develop`.
 2. Commit on the workstream's branch. Every arc of the workstream commits there, by path. A commit on `develop`, `qa`, `uat` or `main` is refused. A commit subject, a pull request title and a pull request body are written for a developer reviewing on GitHub (`RULE.DEVEX.FUNCTION.069` · MUST · skill:spn-devex/deliver): they say what changed for someone using the code (the feature, the behaviour, the upgrade and the proof), in the words of the approach page and the preview, and they name no workstream, arc, row, order or card number. A commit already pushed is not rewritten to fit this.
 3. Take `develop`, then push. The branch takes `origin/develop` at the start of each pass (the agent fetches, and rebases where `develop` moved) and again before each push and each pull request, so the pull request merges clean (`RULE.DEVEX.FUNCTION.071` · MUST · skill:spn-devex/deliver). After a rebase the owed tiers run again only where it changed a node's content, as the stamp's content hash says. The agent's push is checked for the offline test tiers of each node it carries and, in a TypeScript repository, for the formatting of every file it adds or changes: the repository's own pinned Prettier runs `--check`, and a failure names the files and `pnpm exec prettier --write <files>`.
 4. Open the pull request into `develop`. The first push opens one pull request for the repository, and it stays open for the workstream. At least one approval is required, and new commits dismiss stale approvals. Every check the repository's world requires runs on the pull request, and it cannot merge while one fails.
@@ -216,6 +216,16 @@ A release candidate is a build of the version that is not yet released, publishe
 
 **The two suffixes are not yet settled as one rule.** The agreed form is `-rc.N` from the `qa` and `uat` rounds and `-dev.N` from `develop`. In practice the one candidate of a release has so far been published from `develop` as `-dev.N` and released from it, with no `qa` or `uat` round, so a release candidate in the strict sense has not been cut yet. Until a decision names one form, both suffixes are valid and both mean a candidate; neither is released to production.
 
+## Local releases, and the switch-back before anything leaves the machine
+
+**While a workstream iterates, its releases are local, and every local pin goes back to a registry release before anything leaves the machine** (`RULE.DEVEX.FUNCTION.143` · MUST · check:local-pin). While iterating, each producer runs `spnutils apps release --local` and each consumer `spnutils apps pins switch --to local`; a local switch is never committed, and the feature branch's own commits are still pushed for safety around it. Before a push of a branch others build on, a pull request or a merge into `develop` or `main`, a promotion, a deploy or any `--cloud` command, release each producer to the registry in chain order, run `spnutils apps pins switch --to registry` in each consumer, and commit the pins by path. `local-pin` reads the commits that are leaving, `HEAD`'s manifests and lockfile, never the working tree, and refuses a `-local` version or a machine-store path, naming the files and the switch-back. The steps are the `local-release-loop` runbook.
+
+**A plugin has a local release too** (`RULE.DEVEX.FUNCTION.144` · MUST · skill:spn-devex/deliver). `npm run release:plugins -- prepare <version> --local` in the marketplace's worktree stages every plugin at `<version>-local.<n>` into the machine store with only the touched suites run, commits and tags nothing, and `spnutils workspace agent-sync --local` installs the newest build; a plain `agent-sync` puts the published plugins back.
+
+**A command-line build is installed from the store, and put back from the registry, by one command each** (`RULE.DEVEX.FUNCTION.145` · MUST · skill:spn-devex/deliver). A global install applies no overrides, so `spnutils store install <package> <version>` installs a local tool build with its lockstep set, and `spnutils store install <package> --registry` puts the release back.
+
+**A release is cut from the set's own release checkout** (`RULE.DEVEX.WORKSPACE.780` · MUST · skill:spn-devex/deliver). `spnutils workspace worktree add <number> --release <repo> [--on develop]` adds `<repo>-release` on a detached HEAD at a fresh `origin/main` or `origin/develop`; the release runs there, and a main checkout is never switched for it.
+
 ## Runbooks
 
 The moments that deliver a change are runbooks, the construct Operate states, shaped by `refs/devex/workspace/docs/templates/runbook/runbook-template.md`. **A runbook orders the steps and names the command, the rule and the check for each, and it states no rule of its own.** Each page is owned by the plugin that fills its release step.
@@ -223,8 +233,9 @@ The moments that deliver a change are runbooks, the construct Operate states, sh
 | Moment | Runbook | Stage | What it orders |
 | --- | --- | --- | --- |
 | Commit and push | `refs/runbooks/commit-and-push.md` | deliver | gates on the tree, commit by path, one push from the typed command |
-| Pull request and merge | `refs/runbooks/pr-and-merge.md` | deliver | name the repository and head, compare the files with the tested commit, merge on green |
-| Candidate and release with consumer proof | `candidate-and-release` | deliver | the go, symbols, dry run, a candidate proved by a consumer, the release |
+| Pull request and merge | `refs/runbooks/pr-and-merge.md` | deliver | the switch-back, the final phase's full run, name the repository and head, compare the files with the tested commit, merge on green |
+| Candidate and release with consumer proof | `candidate-and-release` | deliver | the release checkout, the go, symbols, the final phase's full run, the switch-back, dry run, a candidate proved by a consumer, the release |
+| Local-release loop | `local-release-loop` | deliver | a local release, the consumers' switch to it, the touched tests, then the registry release and the switch-back before anything leaves the machine |
 | Milestone | `refs/runbooks/milestone.md` | build | stamp rows, a log note, a progress line, one warm line; called by the three above and by a close |
 | Helper order | `refs/runbooks/helper-order.md` | build | the brief from a plan part, its template and limits, the report folded |
 | Challenge round | `refs/runbooks/challenge-round.md` | ideate | the problem first, fresh lenses, then the draft cut |
@@ -232,6 +243,8 @@ The moments that deliver a change are runbooks, the construct Operate states, sh
 The moments of a window, a handover and a close among them, are in the workspace chapter. Other stages hold moments that are named and not yet written as pages: in bootstrap the door, the organization workstream and the first product kickoff; in ideate the proposal reply and recording a decision; in build the helper's own rules and folding a report; in test the proof run and stamping rows; in measure the report refresh. Site regeneration and publishing is a delivery moment of the same kind. Each is written as a page when its turn comes, and until then its steps stay in the skill and the rules they live in today.
 
 A bare `gh pr create`, `git push` or publish is a step taken outside its runbook. The checks that read the typed call refuse some of them; a call inside a script is not read, so a script that ships a change follows the same runbook step for step.
+
+**A step a runbook names is run with the runbook's own command, in its written form** (`RULE.DEVEX.WORKSPACE.776` · MUST · check:runbook-form). Print it with `spn-devex runbook show <id>` and run it as written: each placeholder filled, the flags long (`--repo`, never `-R`) and in the step's order. The form's named parts are written as written; other options the command accepts may follow. Where the workspace's allow list holds a form of the command, the runbook writes that same form. Never invent a command or a variant for a step a runbook covers; a step whose command cannot run as written, or that names none, is raised with the developer. The hook refuses a `gh pr create`, `gh pr merge` or `spnutils repo promote` whose named parts are not written as written, naming the form, the runbook and step, and the allow rule; a `git push` is not held, its grant being a wildcard. A merge is `gh pr merge <n> --repo <org>/<repo> --merge --admin`, by the agent under the developer's grant once green (`RULE.DEVEX.WORKSPACE.775` · MUST · check:runbook-form).
 
 ## The boundary
 

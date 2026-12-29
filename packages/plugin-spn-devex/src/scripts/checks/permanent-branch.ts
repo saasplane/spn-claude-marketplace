@@ -43,7 +43,7 @@ export function checkPermanentBranch(payload: Payload): Verdict {
     return {
       deny:
         `Denied: this commit is on \`${branch}\`, a permanent branch. Work reaches develop, qa, uat and main only by a pull request.\n` +
-        `Commit on the workstream's branch, in its worktree set: \`feat/<NNN>-<subject>\`.`,
+        `Commit on the workstream's branch, in its worktree set: \`feat/<nnn>-<subject>\` (\`fix/<nnn>-<subject>\` for a fix change).`,
     };
   }
   return null;

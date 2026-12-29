@@ -29,7 +29,7 @@ writeFileSync(join(config, "plugins", "installed_plugins.json"), JSON.stringify(
 process.env.CLAUDE_CONFIG_DIR = config;
 
 const { loadRunbooks, findRunbook, momentOf, releaseGoOf, runbookFor, runbookNote } = await import("../../../../../src/scripts/lib/runbooks.ts");
-const { momentsOf, unmetMoments } = await import("../../../../../src/scripts/lib/runbooks.ts");
+const { momentsOf, unmetMoments, readChecklist, markStep } = await import("../../../../../src/scripts/lib/runbooks.ts");
 const { withRunbook } = await import("../../../../../src/scripts/events/stop.ts");
 const { releaseGoReminder } = await import("../../../../../src/scripts/events/prompt.ts");
 
@@ -68,10 +68,27 @@ console.log("=== a runbook whose moment passed and whose done-when is unmet stop
   writeFileSync(log, "");
   const old = new Date(Date.now() - 600000); utimesSync(log, old, old);
   runbookNote({ tool_name: "Bash", tool_input: { command: "gh pr merge 3 --admin" }, cwd: ws, session_id: "s9" });
-  const unmet = unmetMoments(ws, "s9");
+  const unmet = unmetMoments(ws, "s9").filter((one) => one.check !== "runbook-step-open");
   ok("a merge with no log note after it is named at the stop", unmet.length === 1 && unmet[0].check === "runbook-milestone" && unmet[0].message.includes("milestone"), JSON.stringify(unmet));
   appendFileSync(log, "{}\n");
   ok("a log note written after the merge meets the done-when", unmetMoments(ws, "s9").length === 0);
+}
+
+console.log("=== a blocking runbook's checklist is on disk, and an open step stops the reply once (MKT.SCRIPTS.781)");
+{
+  const ws = join(BASE, "ws");
+  runbookNote({ tool_name: "Bash", tool_input: { command: "git commit -m x -- a" }, cwd: ws, session_id: "s10" });
+  const list = readChecklist(ws, "s10")["commit-and-push"];
+  ok("the moment raises the checklist with every step open, at the runbook's version", list?.version === 1 && list.steps.s?.status === "open", JSON.stringify(list));
+  const first = unmetMoments(ws, "s10").filter((one) => one.check === "runbook-step-open");
+  ok("an open step of a blocking runbook is refused, naming the step and the command", first.length === 1 && first[0].message.includes("commit-and-push") && first[0].message.includes("runbook step commit-and-push"), JSON.stringify(first));
+  ok("the same open steps are said once", unmetMoments(ws, "s10").filter((one) => one.check === "runbook-step-open").length === 0);
+  ok("a step is not done without evidence, nor waived without the developer's words", markStep(ws, "s10", "commit-and-push", "s", "done", null, null) !== null && markStep(ws, "s10", "commit-and-push", "s", "waived", null, null) !== null);
+  ok("a step that does not exist is refused with the ids", /has no step/.test(markStep(ws, "s10", "commit-and-push", "zz", "done", "x", null) ?? ""));
+  ok("a waiver with the developer's words passes", markStep(ws, "s10", "commit-and-push", "1", "waived", null, "skip it") === null && readChecklist(ws, "s10")["commit-and-push"].steps.s.status === "waived");
+  ok("no open step, nothing refused", unmetMoments(ws, "s10").filter((one) => one.check === "runbook-step-open").length === 0);
+  runbookNote({ tool_name: "Bash", tool_input: { command: "git commit -m y -- b" }, cwd: ws, session_id: "s10" });
+  ok("the next passing after every step is resolved raises it afresh", readChecklist(ws, "s10")["commit-and-push"].steps.s.status === "open");
 }
 
 console.log("=== a hook names the runbook at its moment");

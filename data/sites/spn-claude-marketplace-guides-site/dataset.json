@@ -1,0 +1,9 @@
+{
+  "code": "spn-claude-marketplace-guides-site",
+  "name": "Marketplace guides guides",
+  "description": "The guides site of spn-claude-marketplace: its settings and its own pages. Its items are in foundation-guides.",
+  "referenceDate": null,
+  "owner": "FOUNDATION",
+  "isActive": true,
+  "updatedAt": "2026-12-28T18:48:15.472Z"
+}

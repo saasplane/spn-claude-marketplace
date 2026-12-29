@@ -10,11 +10,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/11-generation.md",
-        "seen": "477b9ee5"
+        "seen": "fdab0642"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/05-app/01-server/01-lifecycle.md",
-        "seen": "6538d7d2"
+        "seen": "654fb73b"
       }
     ],
     "decisions": []

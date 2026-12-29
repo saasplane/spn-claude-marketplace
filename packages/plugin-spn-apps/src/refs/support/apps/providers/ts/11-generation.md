@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/11-generation.md",
-        "seen": "477b9ee5"
+        "seen": "fdab0642"
       }
     ]
   }
@@ -58,4 +58,4 @@
 - Two operations of one module with one method name are refused, naming both.
 - The document names each schema the contract exports (`export const <Name>Schema`, in a contract's validators and in the shared contract's) under `components/schemas/<Name>` and refers to it, so the generated `types.gen.ts` exports `Order`, `OrderStatus` and the rest by those names, and no client package holds a hand-written file. Both emit paths do it with one registry (`prepareSchemaNames` and `prepareNamedJSONSchema` in `support-ts`): the contract package's `openapi.json` and the service's merged document.
 - The package's `exports` names each door (source in `exports`, the built files in `distExports`, `typesVersions` for a `node` resolver), and the build makes every door in one bundle so the fetch `client` is one instance. `modules.json` beside the manifest maps each function to its module.
-- The package root no longer exports the flat function names: the module entries are the only path. `client-per-module.cjs` (the Support repo, `apps/utility-ts/scripts/`) moves a repository's imports to the entries.
+- The package root holds types, enums and the client's options, and no function: there is no alias file and no flat function name, so a module's entry is the only path to its operations. `client-per-module.cjs` (the Support repo → `apps/utility-ts/scripts/`) moves a repository's imports to the entries.

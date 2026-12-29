@@ -10,19 +10,19 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/README.md",
-        "seen": "bd2dee64"
+        "seen": "72988ab4"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
-        "seen": "5ededf6b"
+        "seen": "296cf4e8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/03-surfaces/03-service-namespaces.md",
-        "seen": "a2e13a1d"
+        "seen": "319035e0"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-        "seen": "b0cafd18"
+        "seen": "46f4fe75"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
@@ -32,7 +32,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
         "section": "Repo tasks",
-        "seen": "d7b1d762"
+        "seen": "142b6df3"
       }
     ]
   }

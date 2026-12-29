@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/aws/06-organization.md",
-        "seen": "0ed5eaee"
+        "seen": "7b91c461"
       }
     ]
   }

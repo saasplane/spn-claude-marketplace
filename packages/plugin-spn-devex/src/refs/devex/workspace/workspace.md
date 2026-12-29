@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/01-workspace.md",
-        "seen": "9828183d"
+        "seen": "6096a32f"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "1f926cb1"
+        "seen": "89f78629"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "6467debf"
+        "seen": "16a107a1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -33,17 +33,17 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "Two dot-homes",
-        "seen": "96091410"
+        "seen": "86a5cb32"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "The state file has a node for each owner",
-        "seen": "e68250f5"
+        "seen": "d8341233"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "The worktree set",
-        "seen": "91d6dde8"
+        "seen": "f4650a8c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
@@ -63,7 +63,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "DevEx Workspace — One Window, Laws by Declaration",
-        "seen": "f584b7fc"
+        "seen": "b7a6027c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -215,7 +215,7 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 
 | In the set | What it is |
 | --- | --- |
-| a worktree, for each repository the workstream's orders name (in the old shape, its rows) | on `feat/<NNN>-<subject>`, cut from a fresh `origin/develop` |
+| a worktree, for each repository the workstream's orders name (in the old shape, its rows) | on `feat/<nnn>-<subject>` (`fix/<nnn>-<subject>` for a fix change), cut from a fresh `origin/develop` |
 | a link, for each other member | to the member's main checkout, so a sibling path such as `../spn-infra` still resolves |
 | `.spndevex` | a link to the workspace's one store, so every window reads the same workstreams |
 | `.claude/settings.json` | written by the writer `workspace init` uses |
@@ -225,9 +225,10 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 - **The set holds no `CLAUDE.md` — MUST NOT.** A window in the set reads the workspace's own as an ancestor, and a second copy would load the same text twice on every turn.
 - **The set is not a member — MUST.** A member is a folder directly under the root holding `sprepo.json` or `.git`, and `.worktrees/` holds neither. So `workspace status` and the plugin list the same members with or without a set, and the leading dot keeps the folder out of every reader that skips one.
 - **The set needs no new permission.** The workspace's settings already allow reads and edits under the root.
-- **The main checkouts stay on `develop`, fetched, and the agent never commits in one — MUST.** A release is the one time a main checkout is switched to `main`.
+- **The main checkouts stay on `develop`, fetched, and the agent never commits in one — MUST.** A release is cut from the set's release checkout, so a main checkout is never switched for it.
+- **A release is cut from `<repo>-release`, the set's own release checkout** (`RULE.DEVEX.WORKSPACE.780` · MUST · skill:spn-devex/deliver). `spnutils workspace worktree add <NNN> --release <repo> [--on develop]` adds it to the open set on a detached HEAD at a fresh `origin/main` or `origin/develop`; it is owned and counted with the set and removed with it.
 - **`spnutils workspace worktree remove <NNN>` removes the set and refuses work that is not on origin — MUST.** It refuses while any worktree holds a commit that is not on origin or a change that is not committed. Once the repository's pull requests are merged, it deletes the branch on origin too.
-- **A worktree has an owner, is counted at the start of a window, and goes when its work lands** (`RULE.DEVEX.WORKSPACE.673` · MUST · skill:spn-devex/execute). `spnutils workspace worktree add` records the workstream, the arc and the branch, and a hook refuses a raw `git worktree add`. `workspace status` lists every copy as merged, unpushed or dirty and shows the count at the start of a window, and the close gate refuses a workstream whose merged worktrees still stand. A copy is merged as of the last fetch, so a branch that no commit has left yet is never swept as merged. `spnutils workspace worktree` is the group, with `worktrees` as an alias; its `list` shows the copies and its `sweep` removes the clean, merged and unused ones.
+- **A worktree has an owner, is counted at the start of a window, and goes when its work lands** (`RULE.DEVEX.WORKSPACE.673` · MUST · skill:spn-devex/execute). `spnutils workspace worktree add` records the workstream as the owner and the branch `feat/<nnn>-<subject>`, and a hook refuses a raw `git worktree add`. `workspace status` lists every copy as merged, unpushed or dirty and shows the count at the start of a window, and the close gate refuses a workstream whose merged worktrees still stand. A copy is merged as of the last fetch, so a branch that no commit has left yet is never swept as merged. `spnutils workspace worktree` is the group, with `worktrees` as an alias; its `list` shows the copies and its `sweep` removes the clean, merged and unused ones.
 - **Repositories in one workspace work together without a release** (`RULE.DEVEX.WORKSPACE.674` · MUST · skill:spn-devex/deliver). In a consumer, `spnutils workspace local on <repo>` links each package of a sibling checkout, or of one of its worktrees, that the consumer depends on to that package's built `dist/`, marked unreleased; while it is on, commit, push, release and CI are refused. A test run made while linked is stamped as not whole, so the push gate refuses it too, and the Support packages that both sides pin are one copy while linked, so both sides must pin one version of them.
 - **The set is removed before its workstream closes, and a set left behind is named at session start** (`RULE.DEVEX.WORKSPACE.325` · MUST · check:split-plan). The close gate refuses while the set is on disk, and the session's status line names each set whose workstream is in `closed/`, or whose name no workstream folder carries, with the command that removes it.
 

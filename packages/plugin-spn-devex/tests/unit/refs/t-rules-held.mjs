@@ -37,6 +37,8 @@ const walk = (dir, keep) => {
 };
 
 const index = JSON.parse(readFileSync(resolve(import.meta.dirname, "../../../src/refs/rules.json"), "utf8"));
+// A BUILD NEVER SHIPS AN EMPTY INDEX (F11.9): `build-plugins.mjs` stops on a book that gives 0 rules, and this reads what it committed.
+ok("the rules index holds rules, so the holder check below reads something", Array.isArray(index.rules) && index.rules.length > 0);
 const held = index.rules.filter((rule) => rule.params?.check !== undefined);
 const known = knownHolders(ROOT);
 

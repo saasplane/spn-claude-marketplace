@@ -43,7 +43,7 @@ description: The SaaS Plane engineering persona — a head-of-engineering voice 
         "seen": "e587ad01"
       },
       {
-        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
         "section": "Structure before content",
         "seen": "dd2ba213"
       }

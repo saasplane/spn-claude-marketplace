@@ -1,6 +1,6 @@
 ---
 name: bootstrap
-description: Open the door of an empty workspace and start a partner's new platform short - three paths (start a new platform, join an existing one, just look around); for a new platform a few questions in chat, then the organization workstream written from the layout data, one product's shape and its first build when the partner takes them, the ground's accounts checked when the work first needs each, and each answer recorded once; at the first build the acts that bring the organization up, make and release the estate, create the platform repo and its skeletons, name the provider keys and run the stack; for a joiner one question, then the workspace, the clones, the sign-ins, the running stack and an onboarding read. Use when the workspace holds no sprepo.json at all, when someone is starting a new organization or platform from nothing, when a new developer is joining a team's platform from a fresh workspace, or when the session orientation reports day-0 mode. Interactive by design - you ask, they answer, and no act runs on an answer nobody gave. Stack-agnostic. It also brings the local stack up again after a reset (the layers in order, a hosted vendor as a module, the destructive operations, diagnosing) and wires the workspace one level above the repo (workspace commands, the saasplane env, when work earns a workstream).
+description: Open the door of an empty workspace and start a partner's new platform short - three paths (start a new platform, join an existing one, just look around); for a new platform a few questions in chat, then 001, the organization and its first product, written from the layout data, and 002, that product's first build, when the partner takes it, the ground's accounts checked when the work first needs each, and each answer recorded once; at the first build the acts that bring the organization up, make and release the estate, create the platform repo and its skeletons, name the provider keys and run the stack; for a joiner one question, then the workspace, the clones, the sign-ins, the running stack and an onboarding read. Use when the workspace holds no sprepo.json at all, when someone is starting a new organization or platform from nothing, when a new developer is joining a team's platform from a fresh workspace, or when the session orientation reports day-0 mode. Interactive by design - you ask, they answer, and no act runs on an answer nobody gave. Stack-agnostic. It also brings the local stack up again after a reset (the layers in order, a hosted vendor as a module, the destructive operations, diagnosing) and wires the workspace one level above the repo (workspace commands, the saasplane env, when work earns a workstream).
 ---
 <!-- spn:plugin
 {
@@ -9,11 +9,11 @@ description: Open the door of an empty workspace and start a partner's new platf
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "827e9b30"
+        "seen": "d6afc946"
       },
       {
-        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
-        "seen": "891983b5"
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/00-bootstrap.md",
+        "seen": "552a484e"
       }
     ]
   }
@@ -48,19 +48,18 @@ The ground is what must exist before you can create a repository or stand an est
 
 - **An item turns Done only when its check passes.** `gh auth status`, `spnutils workspace status`, a registry read as the person, `spnutils workspace env show` for the keys. Their word that it is done is not the check.
 - **A cloud read waits for their yes at that step.** The cloud account, Organizations, the quota case and the identity seat are read only, each on the developer's approval at that step, and no AWS read happens before it. Ask each time.
-- **The first build waits only on the items marked `GO`.** The organization and a product's shape need Node and `spnutils` only, and Docker, keys and the local stack are checked at the first build. A founder with no domain or cloud account yet finishes both, and the `CLOUD` items carry to the cloud walk.
+- **The first build waits only on the items marked `GO`.** The organization and the first product's shape need Node and `spnutils` only, and Docker, keys and the local stack are checked at the first build. A founder with no domain or cloud account yet finishes both, and the `CLOUD` items carry to the cloud walk.
 - **The cloud is the partner's own account, never one Launchpad hosts.** Launchpad never vends or manages a partner's AWS account, so the ground's cloud items name the partner's own account and the role they grant, and each apply waits for their approval; there is no vended or managed-account mode. Before AWS is connected the work runs with no cloud: the bootstrap pages and the runner's local estate.
 - **The decisions stay in the workstreams.** The domain's name, the cloud and the region are the founder's answers, never the ground's; the ground only says whether what was decided exists yet.
 
 ## A new platform — a short bootstrap, and the partner plans the rest
 
-**A new platform starts in two to three short workstreams, the organization first, and the partner plans the rest** (`RULE.DEVEX.AGENT.193` · MUST · skill:spn-devex/bootstrap). `workspace init` makes the three repositories every organization has, and bootstrap also writes the organization's Compass, the page that links every address the organization has; each product's Compass appears with the product.
+**A new platform starts in two short workstreams, the organization and its first product first, then the first build, and the partner plans the rest** (`RULE.DEVEX.AGENT.193` · MUST · skill:spn-devex/bootstrap). `workspace init` makes the three repositories every organization has, and bootstrap also writes the organization's Compass, the page that links every address the organization has; each product's Compass appears with the product.
 
-1. **The organization, always made.** A conversation with no Docker: the purpose (written into the workspace's starter README, `refs/devex/workspace/docs/templates/docs/purpose/starter-template.md`, with Why › Industry the industry brief that the product plugin's `brief` skill writes from named, dated sources), the map of products with each one's planned repository, the industry brief, the brand basics, the team, the goals blueprint, and who pays with the model options.
-2. **One product's shape, optional.** The product repository from its skeleton, in three chunks: A the high level, B the domains and the contract, C real units. Each chunk is a commit, and only the sites it feeds are drawn again.
-3. **That product's first build.** The service, its migrations and the local estate, where Docker and the keys are checked, and a journey test.
+1. **001, the organization and the first product, always made.** A conversation with no Docker: the purpose (written into the workspace's starter README, `refs/devex/workspace/docs/templates/docs/purpose/starter-template.md`, with Why › Industry the industry brief that the product plugin's `brief` skill writes from named, dated sources), the map of products with each one's planned repository, the industry brief, the brand basics, the team, the goals blueprint, and who pays with the model options. The first product is shaped in the same first conversation, because the industry and the product are understood together: its purpose and people, journeys and planned behaviours, domains with their boundaries, regulated data, plans and limits, and the design language once the founder has named two sites they like and one they do not.
+2. **002, that product's first build.** The repositories created from the product map, each concept written from the domains 001 decided, the contract, the dataset checked against it, the apps and the web module, the website draft and legal drafts, then the service, its migrations and the local estate, where Docker and the keys are checked, and a journey test. Each decided part lands as a commit, and only the sites it feeds are drawn again; alpha, beta and launch are release marks, never workstreams.
 
-After them the partner opens small workstreams and you suggest each next one; never lay the whole foundation out ahead of the answers. **Each workstream reads only its own part of the layout data.** Sites start private, and you advise when one turns public, by stage: customer-facing sites open at beta, with sign-up closed until the partner decides otherwise. The walk below, the parts, the read-back and the first build's acts, is the material those workstreams take from the layout data.
+After them the partner opens small workstreams and you suggest each next one; never lay the whole foundation out ahead of the answers. **Each workstream reads only its own part of the layout data.** Write each site's estate row with the exposure it will keep, public for a customer-facing site and private for the team's; nothing is reachable until the cloud apply pushes it, and customer-facing sites go live at beta, with sign-up closed until the partner decides otherwise. The walk below, the parts, the read-back and the first build's acts, is the material those workstreams take from the layout data.
 
 ### The chat questions, before anything is written
 
@@ -76,11 +75,11 @@ spnutils workspace init <code> --name "<Name>" [--github <org>]
 
 ### Write the workstream from the layout data
 
-**Read the number, never type one.** `spnutils workspace status` prints `next free number NNN`. The subject is the part's: `organization`, then `product-shape` and `first-build` when the partner takes them.
+**Read the number, never type one.** `spnutils workspace status` prints `next free number NNN`. The subject is the part's: `organization` for 001, then `first-build` for 002 when the partner takes it.
 
 ```
 .spndevex/workstreams/open/{NNN}-organization/
-  approach.html                     the page, from the plugin's template: masthead, Why, What, Plan, Open
+  approach.html                     the page, written by `workstream open`: masthead, Why, What, Plan, Open
   arcs/
     ideate/                         the flow: its layout.json holds every section of the part, and the answers
       layout.json                   written by `workstream layout write`, changed only by the layout commands
@@ -93,35 +92,37 @@ spnutils workspace init <code> --name "<Name>" [--github <org>]
 
 Write these in order, before the founder is asked anything more (`RULE.DEVEX.FUNCTION.108` · MUST · skill:spn-devex/bootstrap):
 
-1. **The page.** Copy `refs/devex/workspace/docs/templates/workstream/approach-template.html` to `approach.html`. Its masthead reads `{NNN} - Organization`; its Why quotes the product sentence; its What has one entry per arc.
-2. **The role arcs**, `spn-devex workstream arc edit {NNN}/ideate` and `spn-devex workstream arc edit {NNN}/follow-ups`.
-3. **The sections**, with what the chat questions told as Known:
+1. **The page.** `spn-devex workstream open` writes `approach.html`. Its masthead reads `{NNN} - Organization`; its Why quotes the product sentence; its What has one entry per arc.
+2. **The sections**, with what the chat questions told as Known:
 
    ```sh
    spn-devex workstream layout write {NNN} --part organization --known "1.1=<who it is for, in their words>" --known "1.2=<the product sentence>"
    ```
 
-   Every other section is written `PENDING` with its Needed and its Waits on. The command prints one `arc edit` line for each arc of the part.
-4. **The arcs**, by the lines it printed, each with `{NNN}` in place of `<workstream>`. Each `--note` says the layout opened it, which is the ideate arc's proposal (`RULE.DEVEX.WORKSPACE.539` · MUST · skill:spn-devex/bootstrap). None of them is empty, because every section names what it waits on.
-5. **The previews.** The ideate preview holds the Ground table and the flow round by round, each section with Known, Needed and Waits on; each arc's preview holds its tree of where it lands, each leaf `— not yet decided`. Copy `arc-template.html` for each and take out every slot they do not fill.
+   Every other section is written `PENDING` with its Needed and its Waits on. The layout is kept beside the workstream's record, and the command prints one `spn-devex workstream page add {NNN} --title … --summary …` line for each part of the layout.
+3. **The pages**, by the lines it printed, each run as printed. Each part of a page is added after by `workstream part add <page-id> --kind <kind> --title <text>`. A partner's older arc-shaped workstream, which `open` still reads, prints `arc edit` lines instead, and those are run the old way.
+4. **The decisions**, one `spn-devex workstream decision add {NNN} --kind DIRECTION --words <text> --part <part-id>` for each part, saying the layout opened it, which is the ideate proposal (`RULE.DEVEX.WORKSPACE.539` · MUST · skill:spn-devex/bootstrap). None of them is empty, because every section names what it waits on.
+5. **The previews.** The ideate preview holds the Ground table and the flow round by round, each section with Known, Needed and Waits on; each arc's preview holds its tree of where it lands, each leaf `— not yet decided`. Start each with `spn-devex docs page new arc <path>` and take out every slot it does not fill.
 6. **The Plan rows**: `spn-devex docs cycles write {NNN}`. No stamp is kept on a Plan row, and `spn-devex workstream state check {NNN}` then reads no finding.
 
-**The second and third workstreams are written the same way**, when the partner takes them, with `--part product-shape` and `--part first-build` and their own subjects. **The layout is read-only.** The parts, rounds, sections, views and arcs come from the data, never from you; a change to them is a change to the book and the plugins (`RULE.DEVEX.WORKSPACE.540` · MUST · skill:spn-devex/bootstrap). A part that does not apply is struck, not deleted.
+**The second workstream, 002, is written the same way**, when the partner takes it, with `--part first-build` and its own subject. **The layout is read-only.** The parts, rounds, sections, views and arcs come from the data, never from you; a change to them is a change to the book and the plugins (`RULE.DEVEX.WORKSPACE.540` · MUST · skill:spn-devex/bootstrap). A part that does not apply is struck, not deleted.
 
 ### The rounds, one section at a time
 
 | Part | Round · starts with · joins when | Sections |
 | --- | --- | --- |
-| Organization | 1 Purpose and products · STRATEGY, PRODUCT, BUSINESS, LEAD · GROWTH, FINANCE | who it is for, the product in one sentence and the vision, the map of products with each one's planned repository |
+| 001, organization and first product | 1 Purpose and products · STRATEGY, PRODUCT, BUSINESS, LEAD · GROWTH, FINANCE | who it is for, the product in one sentence and the vision, the map of products with each one's planned repository |
 | | 2 Industry and brand · STRATEGY, MARKETING, VOICE · GROWTH, UX | the industry brief, the brand basics |
 | | 3 Team, goals and who pays · LEAD, FINANCE, BUSINESS · TRUST, GROWTH | the team, the goals blueprint, who pays with the model options |
 | | 4 The organization layer · INFRA, TRUST, LEAD · FINANCE | organization and hosting |
 | | R Read-back · LEAD, ARCHITECT | the read-back |
-| Product shape | A The high level · STRATEGY, PRODUCT, BUSINESS, LEAD · DATA, GROWTH, FINANCE | purpose and people, journeys, planned behaviours |
-| | B Domains and the contract · PRODUCT, ARCHITECT, DATA · TRUST, PARTNER, AI, FINANCE | domains and boundaries, regulated data, plans and limits, the contract, a dataset checked against it |
-| | C Real units · UX, UI, PRODUCT · MARKETING, VOICE, WEB_DEV, PARTNER | the apps and the web module, the design language, a website draft and legal drafts |
+| | A The first product, at the high level · STRATEGY, PRODUCT, BUSINESS, LEAD · DATA, GROWTH, FINANCE | purpose and people, journeys, planned behaviours |
+| | B Its domains, regulated data, plans and limits · PRODUCT, ARCHITECT, DATA · TRUST, PARTNER, AI, FINANCE | domains and boundaries, regulated data, plans and limits |
+| | C The design language · UX, UI, PRODUCT · MARKETING, VOICE | the design language |
 | | R Read-back · LEAD, ARCHITECT | the read-back |
-| First build | F The first build · ARCHITECT, SERVER_DEV, INFRA · TRUST, FINANCE, PARTNER, AI | the service, migrations and stores, the local estate, the dataset swapped for the service, a journey test, release 0.1 |
+| First build (002) | B The contract · PRODUCT, ARCHITECT, DATA · TRUST, PARTNER, AI, FINANCE | the contract, a dataset checked against it |
+| | C The units · UX, UI, PRODUCT · MARKETING, VOICE, WEB_DEV, PARTNER | the apps and the web module, a website draft and legal drafts |
+| | F The first build · ARCHITECT, SERVER_DEV, INFRA · TRUST, FINANCE, PARTNER, AI | the service, migrations and stores, the local estate, the dataset swapped for the service, a journey test, release 0.1 |
 
 **The founder's own words come first.** Take the next section whose Waits on is answered, in the round's order, and bring the views the round starts with; a view that joins comes in when the section's question reaches it. No round convenes all of them.
 
@@ -148,11 +149,11 @@ Name every section the answer fills, across rounds and arcs, so it is cited wher
 
 **The foundation leaves each module's inside to when that module is built.** A module's states, contract, schema and journeys are decided then, and the follow-ups arc names the workstreams that take them.
 
-**The brand is asked in the organization's workstream**, section 2.2: colour, greys, typefaces, references and media kinds, and every answer may be *not yet*. The product shape's read-back then names each app's colours, or *the design system's own look until you have one*. Each web app's surface categories, `MARKETING`, `RESOURCES`, `MARKETPLACE`, `DASHBOARD` or `PORTAL`, are read from the person the app is for (no new question is asked); the scaffold writes its `spsurface.json` naming the partner's language, and its `src/spn.surface.json` with a theme for each category, the app's own and never written from the language.
+**The brand is asked in the organization's workstream**, section 2.2: colour, greys, typefaces, references and media kinds, and every answer may be *not yet*. The first product's read-back then names each app's colours, or *the design system's own look until you have one*. Each web app's surface categories, `MARKETING`, `RESOURCES`, `MARKETPLACE`, `DASHBOARD` or `PORTAL`, are read from the person the app is for (no new question is asked); the scaffold writes its `spsurface.json` naming the partner's language, and its `src/spn.surface.json` with a theme for each category, the app's own and never written from the language.
 
 ## The estate and product questions, asked in their own workstreams
 
-Get these wrong and you rename accounts, package scopes and every code prefix after the code exists. They are the sections of the organization workstream (1.3, 3.1, 3.3 and 4.1), of the product shape (A.2, B.1, C.1 and C.3) and of the first build (F.1 and F.3), each asked in the workstream that holds it and never ahead of it. Ask them one at a time, and record each with `layout answer` as it arrives.
+Get these wrong and you rename accounts, package scopes and every code prefix after the code exists. They are the sections of the organization workstream (1.3, 3.1, 3.3 and 4.1), of the first product in 001 (A.2 and B.1) and of the first build (C.1, C.3, F.1 and F.3), each asked in the workstream that holds it and never ahead of it. Ask them one at a time, and record each with `layout answer` as it arrives.
 
 **Most of what the scaffold needs is derived rather than asked.** Your job is to know the whole inventory and ask only the part nobody can work out. The two tables below are that split, and the second one is the longer of the two on purpose.
 
@@ -188,8 +189,10 @@ The repositories the first build makes follow these answers, so they are asked i
 | The category tree the platform declares | the business models | the table below, unioned, duplicates collapsed |
 | The apps, and so the surface set | the categories | one app per category that signs in, plus the `IDENTITY` app. `www` is a host the estate deploys, never an app row |
 | Both repository names | `{org}`, `{spc}` and the stack | `{org}-infra` and `{org}-{spc}-{stack}` |
-| `apps[].repo` and `apps[].kindCode` | the surfaces | declared data, which is why the read-back reads the names back |
-| `modules[].code`, `.layer`, `.after` | the service domains | the module set the domains imply |
+| `apps.environment[].repo` and `.kindCode` | the surfaces | declared data, which is why the read-back reads the names back |
+| `modules.environment[].code`, `.layer`, `.after` | the service domains | the module set the domains imply |
+| Each level's blocks in both estate files | nothing — the template writes them | the static pair at every level, and empty `apps`, `modules` and `artifacts` by level (below) |
+| Whom the organization's admission trusts | nothing — it is derived | its own pipeline and SaaS Plane's release signer, whose public key ships with the pinned blueprints package version; nothing is written and bootstrap sets nothing |
 | `networkIndex` and `network.index` | position | `0` for the first |
 | `blueprint.package` and `.version` | the published blueprints | the current pin |
 | The setup, and so the environment | nothing — it is defaulted | `dev`, giving one environment named `{region}-dev` |
@@ -239,7 +242,7 @@ The answer is a category tree. Each model is made from categories and the apps t
 
 ## The read-back, and the go
 
-Each of the organization's and the product shape's workstreams ends on its read-back: show every section as it now stands, and then show what you derived. This is the last cheap moment: after the go the organization code is in a repository name, and soon after in a published package.
+The organization's workstream, 001, ends on its read-back, which covers the first product too: show every section as it now stands, and then show what you derived. This is the last cheap moment: after the go the organization code is in a repository name, and soon after in a published package.
 
 **Read back in this order.**
 
@@ -255,11 +258,11 @@ Each of the organization's and the product shape's workstreams ends on its read-
 
 **The names are derived and read back, never typed.** `{spc}` is permanent — three lowercase letters, never renamed — and the repository name inherits that permanence. Showing it is how a wrong `{spc}` gets caught while it still costs nothing.
 
-**The go is refused while a section is Pending or out of date** (`RULE.DEVEX.WORKSPACE.542` · MUST · skill:spn-devex/execute). Run `spn-devex workstream layout check {NNN}`; it names each section still `PENDING`, and each citing a decision newer than itself, and `workstream go write` refuses the same way. Once it passes and the founder says yes, record the go on each arc with `spn-devex workstream arc edit {NNN}/<arc> --status DECIDED --note "<their words>"`, then follow the `execute` skill: the change sheets are written arc by arc and the plan derives the running order itself, estate packages and pins first.
+**The go is refused while a section is Pending or out of date** (`RULE.DEVEX.WORKSPACE.542` · MUST · skill:spn-devex/execute). Run `spn-devex workstream layout check {NNN}`; it names each section still `PENDING`, and each citing a decision newer than itself, and `workstream go write` refuses the same way. Once it passes and the founder says yes, record the go on each decision with `spn-devex workstream decision decide <decision-id> --decided "<their words>"`, open the change with `workstream change open {NNN} --decision <id>`, then follow the `execute` skill: the orders are written from the changes and the plan derives the running order itself, estate packages and pins first.
 
 ## The first build's acts, and their order is forced rather than chosen
 
-The acts run in the first build workstream, after the organization's and the product shape's go. The repositories come from the answers, not always two. The usual shape, one team and no infra material of its own, makes two, and the estate one comes first. It carries a package for the organization and one for the platform.
+The acts run in the first build workstream, after 001's go. The repositories come from the answers, not always two. The usual shape, one team and no infra material of its own, makes two, and the estate one comes first. It carries a package for the organization and one for the platform.
 
 ```
 {org}-infra/                        sprepo.json  { type: INFRA }
@@ -275,13 +278,41 @@ The acts run in the first build workstream, after the organization's and the pro
 | --- | --- | --- | --- |
 | 5 | Bring the organization up, then make the estate folder and mint it | `spnutils infra organization up`, then `mkdir <org>-infra`, `git init` and `spnutils infra scaffold repo` inside it | The book's utils chapter runs the organization layer once, before any `repo create`, and `repo create` refuses by name until it has. The estate repository exists only as a folder until act 7 has written its organization node |
 | 6 | Wire it | `spnutils repo agent-sync` | Without it the session has no `implement`, no `review`, no `release` |
-| 7 | The two estate packages, organization first, then the estate repository created and pushed | `spnutils infra scaffold`, then `implement` to fill `providers.scm.org` and the rest, then `spnutils repo create <org>-infra` from inside the folder, `git remote add origin`, `git push` | The platform package names the organization it belongs to. `repo create` reads the GitHub organization from the organization node that reaches the folder, refuses before the node exists or while `providers.scm.org` is empty, and refuses when that GitHub organization does not exist. It opens no checkout, so the folder is the repository and `origin` is added by hand |
+| 7 | The two estate packages, organization first, then the estate repository created and pushed | `spnutils infra scaffold`, then `implement` to fill `providers.scm.org` and the rest, then `spnutils repo create <org>-infra` from inside the folder, `git remote add origin`, `git push origin <branch>` | The platform package names the organization it belongs to. `repo create` reads the GitHub organization from the organization node that reaches the folder, refuses before the node exists or while `providers.scm.org` is empty, and refuses when that GitHub organization does not exist. It opens no checkout, so the folder is the repository and `origin` is added by hand |
 | 8 | Release them and stage the pins | `spnutils infra release --local` | The platform repo pins a version, and it cannot pin a working tree |
 | 9 | The platform repository | a new folder and `git init`, then `repo create <org>-<spc>-<stack> --from <organization package>@<version>`, then `apps scaffold repo` | The scaffold takes both pins as arguments, so act 8 has to have happened. The pin it writes does not exist yet when `repo create` runs, so the command takes `--from`, the estate node answering which organization's SCM (`package@version` or a path) |
-| 10 | Its concept, then its skeletons | `CONCEPT.md` from the product shape's decisions, then `apps scaffold <kind>` once for each module and app the arcs decided | The concept decides which kinds exist. Scaffolding first is deciding by accident. A module is scaffolded one at a time with the existing scaffold |
+| 10 | Its concept, then its skeletons | `CONCEPT.md` from the domains 001 decided, then `apps scaffold <kind>` once for each module and app the arcs decided | The concept decides which kinds exist. Scaffolding first is deciding by accident. A module is scaffolded one at a time with the existing scaffold |
 | 11 | The provider keys | — you name them, they fill `~/.spnenv` | The provider registry fails fast at boot when a type or key is missing. A walk that ends in a running stack cannot defer this |
 | 12 | Bring the platform up | `spnutils infra platform up <spc>` | The platform layer reads what the organization layer wrote at act 5 |
 | 13 | Run the stack, and say what they should see | the domain plugin's run skill | This is the acceptance. The go ends on a platform that answers, not on a filled page |
+
+### The two estate files, by level
+
+**The scaffold writes both files in the three-level form, and a person adds rows only for a need** (`RULE.SUPPORT.INFRA.176` · MUST · skill:spn-infra/implement). Each level declares `resources`, `apps`, `modules` and `artifacts` in one grammar; the template writes each level's static pair, and every list starts empty. Nothing that is not declared is created, so a fresh estate costs only its static pairs.
+
+```jsonc
+// packages/infra-organization/src/spestate.json — the organization level
+"resources": { "organization": { "static": { "public": { "lifecycle": [] }, "private": { "lifecycle": [] } } } },
+"apps":      { "organization": [] },
+"modules":   { "organization": [] },
+"artifacts": { "organization": { "sites": [], "datasets": [] } }
+
+// packages/infra-platform-{spc}/src/spestate.json — the shared level (once for each workload) and each environment
+"resources": { "shared":      { "static": { "public": { "lifecycle": [] }, "private": { "lifecycle": [] } } },
+               "environment": { "database": {…}, "cache": {…}, "queue": {…}, "storage": {…},
+                                "static": { "public": { "lifecycle": [] }, "private": { "lifecycle": [] } },
+                                "spaces": [] } },
+"apps":      { "shared": [], "environment": [ …one row for each derived app… ] },
+"modules":   { "shared": [], "environment": [ …the module set the domains imply… ] },
+"artifacts": { "shared":      { "sites": [], "datasets": [] },
+               "environment": { "sites": [], "datasets": [] } }
+```
+
+- **The derived app and module rows go to the `environment` level.** The organization's `apps` and `modules` are written empty, as are the shared lists; a row lands there later, when something the whole company or a whole workload reads is asked for. The first organization app stands the organization cluster and `{org}-obs` (`RULE.SUPPORT.INFRA.178` · MUST · skill:spn-infra/implement), so an empty list is what keeps a fresh organization free of compute.
+- **A shared level stands only for a workload that has an environment.** The defaulted estate, `dev` alone, is one `NP` environment, so it stands three static pairs: the organization's, the `np` shared pair and `dev`'s own. No `prod` shared level stands until a `PROD` environment is declared.
+- **`np` and `prod` are never an environment's setup** (`RULE.SUPPORT.INFRA.177` · MUST · skill:spn-infra/implement), because they name the shared level. The defaulted `dev` is safe.
+- **SaaS Plane's signer is derived, never written.** The organization layer's admission always trusts the organization's own pipeline and SaaS Plane's release signer, whose public key ships with the blueprints package version the organization pins (`RULE.SUPPORT.INFRA.183` · MUST · skill:spn-infra/implement). Nothing about it is written in the estate and bootstrap sets nothing, so an app SaaS Plane ships runs later with nothing set per app. It is not asked, because no answer changes it, and it is read back with the derived set.
+- **The dataset service is a later choice, never a default.** Do not add a `DSETS` row, or a database for it, at bootstrap. Offer it in the follow-ups, when the partner has data to keep outside git: the `DSETS` and `DSETW` rows at that level with `source: { package, version }`, and the level's database with its `datasets` schema, added through the `spn-infra` `implement` skill, tried locally before the cloud. Declared at the organization, it stands the organization's cluster and stack, which has a monthly cost the plan names before anything applies.
 
 - **Act 6 is where day zero used to stop.** A partner's first repository is an estate repo, it carries no `package.json`, and that is precisely the case the wiring command refused. If you meet that refusal, say so plainly and name it as the known blocker rather than working around it by hand.
 - **A partner holds no marketplace checkout, and nothing has to be said about it.** The mode follows from where they are standing, so the same command wires the published source. Their plugins resolve from the published marketplace, and the book reaches them as a published rendering rather than a path they can open.
@@ -332,7 +363,7 @@ Then say, in plain words, what they are looking at:
 
 ## Closing the first build
 
-**It closes when the platform runs and they have seen it answer**, and the follow-ups arc names what the partner plans next: one workstream per module, the design language rounds on the running apps, and the cloud walk with the ground's `CLOUD` items. Each of the three short workstreams closes through the workspace chapter's close gate. Say in one line what landed: the two repository names, the two package versions, the surfaces that came up, and where the decisions now live. **The decisions outlive the workstream inside `CONCEPT.md` and the constructs**, which the go writes, so closing loses nothing.
+**It closes when the platform runs and they have seen it answer**, and the follow-ups arc names what the partner plans next: one workstream per module, the design language rounds on the running apps, the cloud walk with the ground's `CLOUD` items, and, as an offer and never a default, the dataset service at the level that needs it. Each of the three short workstreams closes through the workspace chapter's close gate. Say in one line what landed: the two repository names, the two package versions, the surfaces that came up, and where the decisions now live. **The decisions outlive the workstream inside `CONCEPT.md` and the constructs**, which the go writes, so closing loses nothing.
 
 ## The joining path
 
@@ -384,7 +415,7 @@ A repo is wired by `repo`; the folder the repos sit in is minted by `workspace`.
 | `workspace init` | mints the folder — the permission floor, the marketplace, the state directory, the engine check | the workspace root |
 | `workspace agent-sync` | brings the floor back to what the members imply | the workspace root |
 | `workspace status` | the orientation — members, world, wiring, every workstream, and any split-plan row still unlanded | reads only |
-| `workspace worktree add <NNN>` · `remove <NNN>` | opens and removes the workstream's worktree set, `.worktrees/<NNN>-<subject>/`, with the branch `feat/<NNN>-<subject>` cut from `origin/develop` in each repository its rows name (`--from <branch>` cuts a fix's set from `main`, `uat` or `qa`) | the set, never a member |
+| `workspace worktree add <NNN>` · `remove <NNN>` | opens and removes the workstream's worktree set, `.worktrees/<NNN>-<subject>/`, with the branch `feat/<nnn>-<subject>` cut from `origin/develop` in each repository its rows name (`--from <branch>` cuts a fix's set from `main`, `uat` or `qa`) | the set, never a member |
 
 **The saasplane env sits one level above again: `~/.spnenv`, one file for every SaaS Plane value.** `init` and `sync` provision its **shape** — five marked regions, the producer and managed regions rewritten whole, the devex region's two tokens written once when missing, the keep region laid out. **They derive no key from a declaration.** You add a key when you build what needs it, and the developer supplies the value. The tool writes no shell profile, and you never edit one either. **Never print or expand a value from that file** — test that a key is set, and nothing more. Run `init` inside a scratch folder and it rewrites the real saasplane env, so point `HOME` at a temp directory for a demo. Read `refs/devex/workspace/workspace.md` § The saasplane env for the regions, the layout and the namespacing rule.
 
@@ -477,13 +508,13 @@ Wear `refs/devex/agent/lenses/infra.md` throughout — a resource that is not de
 
 <!-- Generated by the plugins build from `spn-devex/src/refs/rules.json`. Change the book, never these lines. -->
 
-- **A new platform starts in two to three short workstreams, and the partner plans the rest** (`RULE.DEVEX.AGENT.193` · MUST · skill:spn-devex/bootstrap)
-- **Bootstrap is a stage of its own, it reads first, before ideate, and it is what `DEVEX_BOOTSTRAP` serves** (`RULE.DEVEX.FUNCTION.063` · MUST · skill:spn-devex/bootstrap)
+- **A new platform starts in two short workstreams, and the partner plans the rest** (`RULE.DEVEX.AGENT.193` · MUST · skill:spn-devex/bootstrap)
+- **Bootstrap is no stage: it comes before the seven, and `DEVEX_BOOTSTRAP` is a skill that reads at ideate** (`RULE.DEVEX.FUNCTION.063` · MUST · skill:spn-devex/bootstrap)
 - **The local stack keeps one domain for each app and one database, and a workstream resets and migrates it rather than registering a second host or database** (`RULE.DEVEX.FUNCTION.080` · MUST · skill:spn-devex/bootstrap)
 - **Bootstrap opens on a door with three paths — start a new platform, join an existing platform, or just look around — and only the first two create anything; after the one install and `spnutils workspace init`, every skill and every `spnutils` command is the agent's to run** (`RULE.DEVEX.FUNCTION.105` · MUST · skill:spn-devex/bootstrap)
 - **The accounts and sign-ins no tool can create are the foundation workstream's Ground section, each item with the check that says it is already done; the agent checks the ground and never decides it, an item turns Done only when its check passes, and a check that reads a cloud account runs only with the developer's approval at that step** (`RULE.DEVEX.FUNCTION.106` · MUST · skill:spn-devex/bootstrap)
 - **The joining path asks one question, where the team lives — its GitHub organization or its estate repository — then mints the workspace, clones and wires the repositories the estate declares, walks the sign-ins and the team's provider keys, runs the local stack from the pinned versions, and closes on an onboarding read; it asks no estate question and creates nothing beyond the local workspace** (`RULE.DEVEX.FUNCTION.107` · MUST · skill:spn-devex/bootstrap)
-- **A new platform's first workstream, the organization, is written from bootstrap's layout data after a few questions in chat — the path, the workspace's name, who the platform is for and the product in one sentence — and the next one or two, one product's shape and its first build, are written from the same data when the partner takes them; the partner plans the rest** (`RULE.DEVEX.FUNCTION.108` · MUST · skill:spn-devex/bootstrap)
+- **A new platform's first workstream, 001, the organization and its first product, is written from bootstrap's layout data after a few questions in chat — the path, the workspace's name, who the platform is for and the product in one sentence — and the second, 002, the first build, is written from the same data when the partner takes it; the partner plans the rest** (`RULE.DEVEX.FUNCTION.108` · MUST · skill:spn-devex/bootstrap)
 - **Each web app's surface categories are named, `MARKETING`, `RESOURCES`, `MARKETPLACE`, `DASHBOARD` or `PORTAL`, and never only `SITE` or `APP`** (`RULE.DEVEX.FUNCTION.109` · MUST · skill:spn-devex/bootstrap)
 - **The workspace repository's `data/<org>-workspace/records/functions.json` seats the people who decide each function, by the `login` listed in `people.json`, and the person who ran `init` is seated on LEADERSHIP, PRODUCT and ENGINEERING** (`RULE.DEVEX.TEAM.016` · MUST · skill:spn-devex/bootstrap)
 - **`workspace init` takes a code and a name on every run, and `--github` only to share** (`RULE.DEVEX.UTILS.537` · MUST · skill:spn-devex/bootstrap)

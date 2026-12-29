@@ -7,8 +7,8 @@
 // as a note in the log of the arc that is running (or the lead of the newest go, else the first open arc), and prints it. The agent's own words are the two it cannot
 // read from the data: what to continue, and what not to touch.
 
-import { existsSync } from "node:fs";
-import { basename, join } from "node:path";
+import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
 import { VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import {
   arcIdsOf, arcStatus, builtOf, factsFileOf, firstOpenArc, logEvent, notesDirOf, openQuestions, readArc, readJsonl, readQuestions,
@@ -18,6 +18,25 @@ import { readGo } from "../../lib/go-plan.ts";
 import { cardName, type ArcData, type GoPlan } from "../../lib/workstream-schema.ts";
 import { HANDOVER_COLUMN } from "../../events/stop.ts";
 import { workstreamNamed } from "./_shared.ts";
+import { handoverText } from "../../lib/record-lifecycle.ts";
+import { recordsOf } from "../../lib/order-records.ts";
+import { workspaceOf } from "../../lib/workstream.ts";
+import { writer } from "../../lib/workstream-records.ts";
+
+/** The dataset's records folder where `ref` is a DOMAINS workstream's id, else null. */
+function recordsFor(ref: string | undefined): string | null {
+  const root = workspaceOf();
+  const records = root ? recordsOf(root) : null;
+  return ref && records && existsSync(join(records, "workstreams-workstream", `${ref}.json`)) ? records : null;
+}
+
+/** The day of the workstream's last handover, which the next one counts decisions from; null for none. */
+function lastHandover(records: string, ref: string): string | null {
+  const log = join(records, "workstreams-workstream", ref, "events.jsonl");
+  if (!existsSync(log)) return null;
+  const days = readFileSync(log, "utf8").split("\n").filter(Boolean).flatMap((line) => { try { const one = JSON.parse(line); return one.what === "handover" ? [String(one.at).slice(0, 10)] : []; } catch { return []; } });
+  return days.at(-1) ?? null;
+}
 
 export const describe = "the handover block, written from the rows, the cards, the live orders and the pins into the arc's log, and printed";
 export const usage = "<workstream> [--continue \"…\"] [--do-not-touch \"…\"]";
@@ -112,6 +131,16 @@ export function handoverBlock(ws: string, said: { continue?: string; doNotTouch?
 export function run(args: string[]): number {
   const words = readWords(args, { continue: VALUE, "do-not-touch": VALUE });
   if (words.paths.length > 1) throw new UsageFault("takes one workstream.");
+  const records = recordsFor(words.paths[0]);
+  if (records) {
+    const { records: dir, login } = writer();
+    const text = handoverText(dir, words.paths[0], lastHandover(dir, words.paths[0]), { continue: words.value("continue") ?? undefined, doNotTouch: words.value("do-not-touch") ?? undefined });
+    const log = join(dir, "workstreams-workstream", words.paths[0], "events.jsonl");
+    mkdirSync(dirname(log), { recursive: true });
+    appendFileSync(log, `${JSON.stringify({ at: new Date().toISOString(), by: login, what: "handover", note: text })}\n`);
+    console.log(`\`\`\`text\n${text}\n\`\`\``);
+    return 0;
+  }
   const ws = workstreamNamed(words.paths[0]);
   const { lead, text, block } = handoverBlock(ws, { continue: words.value("continue") ?? undefined, doNotTouch: words.value("do-not-touch") ?? undefined });
   logEvent(ws, lead, "note", null, text);

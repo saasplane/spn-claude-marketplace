@@ -7,7 +7,7 @@
     "SERVER_DEV"
   ],
   "status": "DONE",
-  "description": "The ten constructs of the core domain, one chapter each: the plugin that delivers them, the hook frame and the five moments it wires, the checks and tools,…",
+  "description": "The ten constructs of the core domain, one chapter each: the plugin that delivers them, the hook frame and the five moments it wires, the checks and tools.",
   "summary": "The ten constructs of the core domain, one chapter each: the plugin that delivers them, the hook frame and the five moments it wires, the checks and tools, the page production, and the skills, refs, lenses and agent briefs a session loads.",
   "keywords": [
     "spn-devex",

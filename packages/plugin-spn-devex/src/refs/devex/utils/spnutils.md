@@ -5,26 +5,26 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/04-utils/01-spnutils.md",
-        "seen": "e9f33a40"
+        "seen": "37173f93"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "6467debf"
+        "seen": "16a107a1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
         "section": "`infra` — the estate",
-        "seen": "e0c2dcdc"
+        "seen": "32dfe4d2"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
         "section": "The machine's own layout",
-        "seen": "34a9621a"
+        "seen": "bf02efbe"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "The state file has a node for each owner",
-        "seen": "e68250f5"
+        "seen": "d8341233"
       }
     ],
     "decisions": [
@@ -79,7 +79,7 @@ work around by hand.
 **`spnutils` is a declared contract.** The foundation states the signatures; the Support repository
 realizes them. A realization may extend the contract and may never narrow it.
 
-## Six groups, one per subject, each with its own door
+## Seven groups, one per subject, each with its own door
 
 | Group | Changes | Door — which repos it runs in |
 | --- | --- | --- |
@@ -89,6 +89,7 @@ realizes them. A realization may extend the contract and may never narrow it.
 | `artifacts` | building and publishing those sites and datasets | any repository |
 | `apps` | the apps domain's nodes — scaffolds, generated sources, a tier's run, release | repositories declaring the apps world |
 | `infra` | the estate — layers, apps, config, estate packages | authoring in estate repositories; realization wherever a declaration resolves |
+| `store` | the machine store of local builds — show, sweep, move, and install a tool's local build | anywhere — it reads the machine, not a repository |
 
 **A command exists where its subject lives, and refuses by name everywhere else.** The repository's
 own `sprepo.json` is the door; nobody types which set applies. One command per domain *mints* the
@@ -177,11 +178,7 @@ tier classifies cannot disagree.
 states; you make the folder, `status` lists what is open, and a write-time check holds the close
 gate. A command refusing to move a folder is theatre — the agent can move the folder anyway.
 
-**`workspace artifacts` builds and serves the repository's sites and datasets.** `serve [code]` previews them on a
-port of the folder's own, 9500 to 9999, and `--watch` builds again when a source changes; it is for a machine with
-no local estate, because where the estate is up the ingress serves each site's built bundle and `serve` no longer
-answers a site's host. `watch [code]` builds the bundles, or one site's or dataset's, then again on every source
-change, and runs no server and binds no port: the ingress of the local estate serves what it builds.
+**A site is never built, so no command group builds one** (`RULE.DEVEX.UTILS.546` · MUST · skill:spn-devex/build). A site is the viewer and its datasets: `data site add`, `data site page add`, `data site refresh` and `data site check` write and check a site's records in the `data` group, `infra artifacts deploy` and `rollback` move them to a level in `infra`, and the `repo` group holds repository-level change only. Locally the ingress serves each site and dataset from its checked folder, so nothing is served from a build. A derived site whose sources changed since its refresh is refused by `data dataset check`, naming `data site refresh <code>`.
 
 ## `repo` — the repository and its remote
 
@@ -194,13 +191,21 @@ core half (`sprepo.json`) reads no stack's file and always runs; the node invent
 stack half runs only where the claim names that stack. A `∗`-door command reaching past those three
 is broken rather than fussy.
 
-## `data` and `artifacts` — datasets, sites and their build
+## `data` — datasets and sites, refreshed and checked
 
-**Authoring a dataset or a site is the `data` group's, never `repo`'s** (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build). The `repo` group means repository-level change and never the content of code, tests or documents. `data dataset list|show|add|update|activate|deactivate|check`, `data definition add|update|activate|deactivate`, `data field add|update|activate|deactivate`, `data record search|get|add|append|update|activate|deactivate` (`append <dataset> <record-type> --file <json|jsonl>` adds records to a LOG record type and refuses an id already held, writing nothing) and `data asset list|add|update|activate|deactivate` keep a repository's datasets in `data/datasets/` (`create` is named `add`). A dataset's `update` changes its name, description, reference date or `privateOnly`; `definition add --from-state <State>` writes the fields once from a contract State; a field's type never changes; an asset's id never changes; a command writes real values and needs the id, and a date relative to the reference date is written by editing the file, then `data dataset check`. `data dataset add <code> --known <contract>` makes a dataset of exactly the record types of a known contract. Nothing is deleted. `data check [code]` checks every dataset and site, or the one named, and `data dataset check [dataset]` reports everything the seam refuses, hand edits included, and writes a clean dataset's files back in their fixed form. A site is a dataset of the site contract: `data site add <code> --kind <site type> --main <dataset>` makes one in `data/sites/<code>/`, its settings in the new shape with `datasets.org` filled from the workspace, `data site page add <site> --kind <page type> --id <id> --title <title>` adds one page record, `data site list` names the sites, and `data site check [site]` reads what the site's type needs; `data site add` refuses a site type the repository's kind does not take.
+**Authoring a dataset or a site is the `data` group's, never `repo`'s** (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build). The `repo` group means repository-level change and never the content of code, tests or documents. `data dataset list|show|where|add|update|activate|deactivate|export|import --into|remove --from|expose|grant|snapshot|restore|check`, each taking `--in git|storage|service`, `data definition add|update|activate|deactivate`, `data field add|update|activate|deactivate`, `data record search|get|add|append|update|activate|deactivate` (`append <dataset> <record-type> --file <json|jsonl>` adds records to a LOG record type and refuses an id already held, writing nothing) and `data asset list|add|update|activate|deactivate` keep a repository's datasets in `data/datasets/` (`create` is named `add`). A dataset's `update` changes its name, description, reference date or `privateOnly`; `definition add --from-state <State>` writes the fields once from a contract State; a field's type never changes; an asset's id never changes; a command writes real values and needs the id, and a date relative to the reference date is written by `data record update` in the `ref` form, which keeps it as written and writes the stamps. A hand edit of a record's JSON is refused in every place, by the `record-write` hook and by the check. `data dataset add <code> --known <contract>` makes a dataset of exactly the record types of a known contract. Nothing is deleted. `data check [code]` checks every dataset and site, or the one named, and `data dataset check [dataset]` reports everything the seam refuses, hand edits included, and writes a clean dataset's files back in their fixed form. A site is a dataset of the site contract: `data site add <code> --kind <site type> --main <dataset>` makes one in `data/sites/<code>/`, its settings in the new shape with `datasets.org` filled from the workspace, `data site page add <site> --kind <page type> --id <id> --title <title>` adds one page record, `data site list` names the sites, and `data site check [site]` reads what the site's type needs; `data site add` refuses a site type the repository's kind does not take.
 
-**Every `data` and `artifacts` command takes `--store <name>`** (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build). `local`, the default, is this checkout's `data/`, and any other is a store the estate declares for an environment, reached through the same seam with the token `spnutils login` writes.
+**Every `data` command works on a dataset in any of its three places, and `--in git|storage|service` names the place outright** (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build). Without `--in`, the command finds the dataset as a reader does, from the workspace's env lines, and `git` is this checkout's `data/`. A storage write uses the level's writer role, and a service write uses the dataset service's private API; `data dataset export`, `import --into git|storage|service` and `remove --from git|storage|service` move a dataset between places, and `expose <code> PUBLIC|PRIVATE` publishes its reads.
 
-**Building is the `artifacts` group's, and it is not `repo`'s** (`RULE.DEVEX.UTILS.546` · MUST · skill:spn-devex/build). `artifacts gen [code]` builds each site from its dataset, the datasets its settings' `datasets` name and the organization's, `artifacts publish [code] [--plan] [--local]` builds and stamps each bundle for delivery, `artifacts check [code]` says everything gen refuses and each built file a hand edit changed (exit 1 on any finding), and `artifacts readers [code]` lists the link keys a reader owes, `VITE_` first for a web app. `infra artifacts deploy` and `rollback` stay in `infra`, and `workspace artifacts serve` and `watch` stay in `workspace`, reading `data/`.
+**spnutils carries the dataset service's client and derives where the service is from the estate.**
+
+- **The client ships inside spnutils.** `@saasplane/client-datasets-api-ts` is a lockstep dependency of spnutils, released with Support, so installing spnutils installs it; nothing is fetched at run time.
+- **`--in service` derives the base URL.** The dataset's code names its level (`spn-metrics` the organization, `spn-dmo-…` the demo platform), and the command reads that level's `DSETS` row from the estate repository: locally `datasets.lc-{domain}`, with `--cloud` the private host `datasets.internal.{domain}` over the VPN. At the shared level `--workload np|prod` picks the store, since a shared dataset's code is the platform's and never names the workload; at an environment `--env <code>`.
+- **`--endpoint <url>` or `SPN_DATASETS_ENDPOINT` overrides it**, the flag before the variable. `GET /about` gives the version: a different major is refused, a different minor warned.
+- **The CLI derives; a reader names.** An app or a site names the live dataset it reads in its own `envs/<env>.env`, as every reader does, and never asks the CLI.
+- **No sign-in while the service is in development.** The private API and the console are gated by the private network alone (the VPN, `operatorCidrs` or the developer's machine); the level's sign-in, through `spnutils login`, is added before any cloud deploy.
+
+**A site is never built, so no command group builds one** (`RULE.DEVEX.UTILS.546` · MUST · skill:spn-devex/build). A site is the viewer and its datasets: `data site add`, `data site page add`, `data site refresh [code] [--force]` (a Docs or Surface site's derived records, from the source its settings name) and `data site check` write and check a site's records in the `data` group, `infra artifacts deploy` and `rollback` move them to a level in `infra`, and the `repo` group holds repository-level change only. `data dataset check` refuses a derived site whose sources changed since its refresh, naming `data site refresh <code>`.
 
 ## `repo prove` — the one proving command
 
@@ -285,8 +290,9 @@ one Kafka UI, `spnutils-queue-console`, showing every running world's broker as 
 
 ## `login` and `help`
 
-`login` is one sign-in: a cloud session plus a short-lived token per registry endpoint, started through
-the sign-in portal the organization declaration holds, `providers.cloud.signIn`. `help`
+A person needs GitHub alone to sign in. `login` is the registry sign-in, run only where a registry token is missing or
+expired: a cloud session plus a short-lived token per registry endpoint, started through the sign-in portal the
+organization declaration holds, `providers.cloud.signIn`. `help`
 lists every runnable command, and `--json` gives each one as data: its path, intent, signature,
 arguments and options. `-v` prints this build and the standards range it implements.
 
@@ -340,6 +346,8 @@ spnutils workspace env set <key> --value <value>
 ```
 
 `show` prints by region. The `producer` and `managed` regions hold nothing anyone typed, so their values print whole, and a `${VAR}` reference prints as written and is never resolved. Every typed value, in `devex`, `dev` or `keep`, shows as set or unset whatever its key is called, so the command never prints a secret and never has to guess which key holds one. `set` writes only the `keep` region and refuses a key that `producer`, `managed`, `devex` or `dev` holds. You type a secret in your own editor, and no command prompts for one.
+
+**A change that adds, renames or removes a key an app reads makes the same change in the keep region, in that change** (`RULE.DEVEX.UTILS.548` · MUST · check:env-keys). Add with `spnutils workspace env set <key>` (empty, as a secret is, or `--value <v>` where it is derived and not secret), rename with `env rename`, remove with `env delete`; an empty set never empties a key the region holds. Then name the keys still unset, by name and app, in one **Needs you** line, and never hand the developer a list of keys or a command. `spnutils workspace env check` names each required key missing or unset and each keep key no app reads, by app, and `workspace status` counts them.
 
 ## The two machine paths under `~/.saasplane`
 

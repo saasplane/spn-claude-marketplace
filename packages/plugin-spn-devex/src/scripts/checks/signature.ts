@@ -5,7 +5,7 @@
 //
 // Refuses two calls that leave the machine unsigned or unaddressed:
 //   - a `git commit` whose message does not end with the session's trailer, `Co-Authored-By: Claude <model> <noreply@anthropic.com>`;
-//   - a `gh pr create` that names no repository (`-R`) or no branch (`--head`), or whose body does not end with the line
+//   - a `gh pr create` that names no repository (`--repo`, or its short `-R`) or no branch (`--head`), or whose body does not end with the line
 //     `🤖 Generated with [Claude Code]`. A pull request made without them lands on the wrong repository or the wrong branch.
 //
 // The message is read from the call's own words: `-m "…"` (a heredoc inside it is part of the word) or the file `-F` names. A
@@ -103,7 +103,7 @@ function commitRefusal(rest: string[], cwd: string): string | null {
 /** The refusal for a `gh pr create`'s words, or null. */
 function prRefusal(rest: string[], cwd: string): string | null {
   if (valueOf(rest, ["-R", "--repo"]) === undefined)
-    return "`gh pr create` without `-R <owner>/<repo>` opens the pull request on whatever repository the folder resolves to. Name it with `-R` and the branch with `--head` (RULE.DEVEX.WORKSPACE.756).";
+    return "`gh pr create` without `--repo <org>/<repo>` opens the pull request on whatever repository the folder resolves to. Write `gh pr create --repo <org>/<repo> --head <branch>`, the repository long as `--repo`, the same spelling a merge takes (RULE.DEVEX.WORKSPACE.756, .775).";
   if (valueOf(rest, ["--head", "-H"]) === undefined)
     return "`gh pr create` without `--head <branch>` takes the branch the folder happens to be on. Name it with `--head` (RULE.DEVEX.WORKSPACE.756).";
   const file = valueOf(rest, ["--body-file", "-F"]);

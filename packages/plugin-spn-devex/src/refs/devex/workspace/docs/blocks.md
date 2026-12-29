@@ -11,7 +11,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "The blocks — what a page reaches for instead of prose",
-        "seen": "b83bc9f5"
+        "seen": "ea80bac1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -46,7 +46,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "A dataset in a page",
-        "seen": "b489158a"
+        "seen": "3e3aba3c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -112,7 +112,7 @@ The first pass is the page kind's sections and, under each subsection, its topic
 plain sentences with no block chosen. The second pass takes each subsection in turn, reads what its content is,
 picks the block from the table in *What you type, block by block*, and writes it in its own form. A seat file's blocks are the
 spellings in this file, and `docs page write` renders them; an approach page and a preview take the same blocks
-as HTML from `blocks-template.html`. Then run `docs page check` or `docs audit`, whose SOFT findings name each
+as HTML from this chapter's table. Then run `docs page check` or `docs audit`, whose SOFT findings name each
 paragraph that should have been a block. The check runs on the saved file at every Stop and in `docs check`, not only on Write and Edit, so a page written any other way is checked too.
 
 ## Every block has a rule
@@ -178,7 +178,7 @@ A container opens on a line of three or more colons and closes on a line of the 
 | Divider | a change of subject in one section | `---` |
 | List | loose points, or steps in order | `- item`, `1. item` (a start number is kept), `- [ ]` and `- [x]`, `- ❌` |
 | Items | a set of things with a name, a line and facts | `:::items{view=rows\|grid\|table\|facts\|pager}` over bullets |
-| Dataset | a page shows a record type's records, as a table, items or facts | `::dataset{source="dataset:<repo>/<dataset>/<TYPE>" view=table\|rows\|grid\|facts columns=… sort=… limit=… filter=…}`, no body; the rows are filled from the seam at build or read live |
+| Dataset | a page shows a record type's records, as a table, items or facts | `::dataset{source="dataset:<dataset>/<TYPE>" view=table\|rows\|grid\|facts columns=… sort=… limit=… filter=…}`, no body; the rows are filled from the seam at build or read live |
 | Table | conditions, five or more things, numbers | a pipe table; `:---:` aligns a column; a line `Table: caption words` directly under it is its caption |
 | Facts | a record's head: status, owner, date | `:::items{view=facts display=line}` over `- Key: value` |
 | Doors | pages a reader might go to next | `:::items{view=grid}` over `- [**Title**](page.md) — line`; a `cards` fence (`Title \| line \| link`) reads as the same block |
@@ -293,7 +293,7 @@ A word the reader does not know stops the build and is named in the error. A vie
 
 ## A dataset in a page
 
-**A `::dataset` block draws a dataset's records as the table, items or facts block, has no body, and is filled from the seam** (`RULE.DEVEX.WORKSPACE.733` · MUST · check:doc-check). A page that shows records of a dataset needs no copy of them: `::dataset{source="dataset:<repo>/<dataset>/<TYPE>" view=table columns=name,stage sort=name limit=10}`. The keys are `source` (the dataset link to a record type), `view` (`table`, `rows`, `grid` or `facts`), `columns` (the field codes shown, in order), and `sort`, `limit` and `filter`. A static site's build fills the rows through the seam and refuses a private dataset in a public site, a field the record type does not hold and a link whose target is gone; an app reads the published bundle live. `:::items` draws a list a writer types by hand, and `::dataset` draws records somebody else keeps.
+**A `::dataset` block draws a dataset's records as the table, items or facts block, has no body, and is filled from the seam** (`RULE.DEVEX.WORKSPACE.733` · MUST · check:doc-check). A page that shows records of a dataset needs no copy of them: `::dataset{source="dataset:<dataset>/<TYPE>" view=table columns=name,stage sort=name limit=10}`. The keys are `source` (the dataset link to a record type), `view` (`table`, `rows`, `grid` or `facts`), `columns` (the field codes shown, in order), and `sort`, `limit` and `filter`. A static site's build fills the rows through the seam and refuses a private dataset in a public site, a field the record type does not hold and a link whose target is gone; an app reads the published bundle live. `:::items` draws a list a writer types by hand, and `::dataset` draws records somebody else keeps.
 
 ## Figures, and when a section earns one
 
