@@ -16,7 +16,7 @@
 // judged as it was before sheets, so `show` and `check` say so and exit 0, and `write` creates the file.
 
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, utimesSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -387,7 +387,14 @@ function patch(args: string[]): number {
   const env = { GIT_INDEX_FILE: join(scratch, "index") };
   try {
     const own = gitIn(where.dir, ["rev-parse", "--path-format=absolute", "--git-path", "index"]).trim();
-    if (existsSync(own)) copyFileSync(own, env.GIT_INDEX_FILE);
+    // THE COPY KEEPS THE INDEX'S OWN TIME. Git trusts an entry's cached stat unless the file changed no earlier than the index was
+    // written (its racy check); a copy stamped now would make an edit of the same size, made in the index's second, read as clean,
+    // so `a = 1` edited to `a = 2` would diff as nothing. The private copy carries the original's times, and git checks it as it would.
+    if (existsSync(own)) {
+      copyFileSync(own, env.GIT_INDEX_FILE);
+      const times = statSync(own);
+      utimesSync(env.GIT_INDEX_FILE, times.atime, times.mtime);
+    }
     if (created) {
       gitWith(where.dir, ["add", "-N", "--", where.rel], env);
       const renamed = gitWith(where.dir, ["diff", "-M", "--name-status", pinned.commit], env).split("\n")

@@ -697,9 +697,11 @@ console.log("\n=== stack: the kept patches ahead of an entry, in the sheet's ord
   const sheetPath = join(w.ws, "arcs", "N001", "sheet.json");
   writeFileSync(sheetPath, JSON.stringify(sheetOf([entry("E1", { file: "spn-x:a.ts" }), entry("E2", { op: "create", file: "spn-x:b.ts" }), entry("E3", { file: "spn-x:a.ts" })]), null, 2));
   writeFileSync(join(tree, "a.ts"), "export const a = 2;\n");
-  run("patch", "N001", "E1");
+  const keptE1 = run("patch", "N001", "E1");
+  ok("[MKT.SCRIPTS.534] the first entry's patch is kept", keptE1.code === 0 && json(sheetPath).entries[0].patch?.file === "patches/E1.diff", keptE1.out);
   writeFileSync(join(tree, "b.ts"), "export const b = 1;\n");
-  run("patch", "N001", "E2");
+  const keptE2 = run("patch", "N001", "E2");
+  ok("[MKT.SCRIPTS.534] the created file's patch is kept, and the first entry's still is", keptE2.code === 0 && existsSync(join(w.ws, "arcs", "N001", "patches", "E2.diff")) && json(sheetPath).entries.filter((one) => one.patch).length === 2, `${keptE2.out}\n${JSON.stringify(json(sheetPath).entries.map((one) => [one.id, one.patch ?? null]))}`);
   // sheet patch leaves its files as they are, so the worktree is put back by hand here, as a fresh worktree would stand.
   gitAt(tree, "checkout", "-q", "--", "a.ts");
   unlinkSync(join(tree, "b.ts"));
