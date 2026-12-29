@@ -3,35 +3,43 @@
 # SaaS Plane rules — spn-claude-marketplace
 
 Version-matched inventory of this repo for agents. Standards and flows ship with the
-saasplane plugins (spn-devex); this file pins what this repo uses.
+saasplane plugins (spn-devex, spn-product); this file pins what this repo uses.
 
-This repository declares **GENERAL** in `sprepo.json`, and everything
+This repository declares **CLAUDE_MARKETPLACE** in `sprepo.json`, and everything
 below is read from a SaaS Plane manifest. A stack's own files are read only where the claim
 names that stack.
 
 ## Nodes
 
-| Node | Declares | Version |
-| --- | --- | --- |
-| packages/plugin-spn-apps/tests/fixtures/repo/apps/api | APP_SERVER | — |
+| Node | Declares | Version | Language |
+| --- | --- | --- | --- |
+| packages/plugin-spn-apps/tests/fixtures/repo/apps/api | APP_SERVER | — | — |
 
 ## Commands you run here
 
-The `spnutils` groups this repository's world (`GENERAL`) uses — `repo` — read from the program itself. `<x>` is required, `[x]` is optional; `spnutils <command> --help` lists every option. Where an argument or option takes a closed set of values, the line under the command lists them.
+The `spnutils` groups this repository's world (`CLAUDE_MARKETPLACE`) uses — `repo` — read from the program itself. `<x>` is required, `[x]` is optional; `spnutils <command> --help` lists every option. Where an argument or option takes a closed set of values, the line under the command lists them.
 
 - `spnutils repo agent-sync` — Converges this repo for SaaS Plane agents and its delivery path: the marketplace registration, the plugins its sprepo.json implies, the managed CLAUDE.md block and the generated rules beside it, the checks workflow, CODEOWNERS and SECURITY.md its world gets, and any installed plugin that has drifted from the marketplace. One path, whether the repo was wired before or not
 - `spnutils repo backmerge <branch>` — Merge the branch named into each permanent branch below it, in order, down to develop — main to uat, uat to qa, qa to develop — one pull request each, merged by a merge commit; one that already holds the fix is skipped; a conflict stops the command
 - `spnutils repo create <name>` — Create the repository in the bound SCM if absent, then converge it — branches, protections, the checks its world requires, team access
+- `spnutils repo docs concept` — Make CONCEPT.md from the six Purpose pages and the domain READMEs: the sections it owns are written again, the head and the sections after Domains stay as they are
+- `spnutils repo docs split <file> <heading>` — Write a section that outgrew a screen to a page of its own beside it, leave a link where it stood, and make CONCEPT.md again
 - `spnutils repo promote <to>` — Promote to the branch named from develop, or from the branch --from names — one pull request, merged by a merge commit once its required checks are met; then say whether its files equal the tested commit, so a release may be cut
+- `spnutils repo prove` — Prove a change at the cost of what it touches: name the packages it reaches, run only the owed test files whose key has no verdict, reuse the rest, start the stack and apps a tier needs first, and print per package and tier what ran, what was reused, what was not affected and what was skipped and why
+  - `--tier <tier>` is one of `unit` · `component` · `contract` · `integration` · `package` · `journey`
+- `spnutils repo prove prune` — Remove the run reports of this machine past the newest 50, each with its logs and attachments; the verdicts and the notes are never touched
+- `spnutils repo prove push` — Write this machine's results for HEAD into your own note and push your own notes ref, and no other, to the remote. Pushing notes is your act: nothing else does it
+- `spnutils repo prove seed --from <run>` — Seed the verdict store from a run the nodes already hold, so a test file whose key is the same now as at that run's commit is not run again. A run written from a tree that was not clean is refused; the stack-bound tiers are not seeded
+- `spnutils repo prove show <commit>` — List what a commit holds in results and every key fault open on this machine
 
 ## How this repository is tested
 
-_This repository has no Test and verify guide — none matches `docs/05-guides/*-test-and-verify.md`._
+_This repository has no Test and verify guide — none matches `content/guides/pages/<category>/*-test-and-verify.md`._
 
 ## Standing rules
 
 - Generated files are never hand-edited — barrels, validators, and api clients are regenerated via `spnutils`.
 - Contracts are the only cross-module surface.
-- Standards ship with the spn plugins (spn-devex); do not restate them per repo.
+- Standards ship with the spn plugins (spn-devex, spn-product); do not restate them per repo.
 
 _Refresh this file anytime with `spnutils repo agent-sync` — a pure reference refresh from this repo's sprepo.json; it never parses code._
