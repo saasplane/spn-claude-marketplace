@@ -13,7 +13,7 @@ description: Read an estate plan or a declaration diff back before anything appl
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "5adfdf55"
+        "seen": "51c8eb61"
       }
     ]
   }

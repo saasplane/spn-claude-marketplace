@@ -15,7 +15,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/07-comments/01-intent.md",
-        "seen": "c1999bd4"
+        "seen": "56470542"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/08-agent-surface/README.md",

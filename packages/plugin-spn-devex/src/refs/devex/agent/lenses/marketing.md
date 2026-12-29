@@ -11,7 +11,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/01-core/01-common/01-standards.md",
         "section": "The words of a page, by what it is for",
-        "seen": "68d29af1"
+        "seen": "f1c261fb"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/01-surface-types.md",
@@ -21,7 +21,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/02-site-page-kinds.md",
         "section": "The kinds of page, by level",
-        "seen": "fce93fbe"
+        "seen": "0ec4ae72"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/04-site-container-kinds.md",
@@ -30,7 +30,7 @@
       },
       {
         "path": "spn-foundation/docs/01-purpose/04-what.md",
-        "seen": "d8169b32"
+        "seen": "0195a49d"
       }
     ]
   }

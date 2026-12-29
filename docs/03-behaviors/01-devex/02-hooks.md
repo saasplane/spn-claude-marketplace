@@ -326,6 +326,7 @@ Every row below is declared and none is claimed: a run writes the last two cells
 | MKT.HOOKS.652 | Engineering Leader | not see an empty heading | a handover with no standing directions section, or none in any open workstream, prints nothing (RULE.DEVEX.WORKSPACE.783) | POSITIVE | UNIT | PLANNED | — |
 | MKT.HOOKS.653 | Engineering Leader | not be told a surface change is ready before it passed a review run | after the window committed a site's data, a design-system unit, a web app's source or a page's styles, a reply that calls a page, a site or the showcase ready is sent back unless the newest `spnutils apps surface review` run after that commit reads PASS and names its pages; a failing run is named with its file (RULE.SUPPORT.SURFACE.720) | NEGATIVE | UNIT | PLANNED | — |
 | MKT.HOOKS.654 | Engineering Leader | be told ready once the review run passed | the same reply passes once that run reads PASS, and a window that committed no surface file, a reply that claims nothing and a window with its gates off are not held; the run file is read from the review's own output (RULE.SUPPORT.SURFACE.720) | POSITIVE | UNIT | PLANNED | — |
+| MKT.HOOKS.655 | Engineering Leader | have a git operation run as git or gh, never through a spnutils wrapper | the tool-call check refuses `spnutils repo promote` and `spnutils repo backmerge` whatever their options, naming the `gh pr create` and `gh pr merge` forms the pr-and-merge runbook gives; their help and other `repo` commands pass (RULE.DEVEX.FUNCTION.146) | NEGATIVE | UNIT | PLANNED | — |
 
 ## Retired ids
 

@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/02-data/README.md",
-        "seen": "28e13803"
+        "seen": "8d62b4c4"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/02-data/README.md",

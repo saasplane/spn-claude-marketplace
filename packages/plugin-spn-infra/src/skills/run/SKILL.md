@@ -13,7 +13,7 @@ description: Realize the estate - bring a layer up, take it down, read its statu
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "5adfdf55"
+        "seen": "51c8eb61"
       }
     ]
   }

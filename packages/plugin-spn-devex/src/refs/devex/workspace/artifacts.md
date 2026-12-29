@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The sources of a site — data and artifacts",
-        "seen": "5be1b5d9"
+        "seen": "b1f35efd"
       }
     ],
     "decisions": [],

@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/03-entry/01-api.md",
-        "seen": "0f8346d2"
+        "seen": "b2aaaef5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/03-entry/02-queue.md",

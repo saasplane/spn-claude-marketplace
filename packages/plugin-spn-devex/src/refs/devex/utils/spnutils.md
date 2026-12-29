@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/04-utils/01-spnutils.md",
-        "seen": "37173f93"
+        "seen": "c2c6363c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "5a6b6a71"
+        "seen": "82936636"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -19,7 +19,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
         "section": "The machine's own layout",
-        "seen": "bf02efbe"
+        "seen": "62a6efb6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
@@ -323,7 +323,7 @@ the machine nobody can regenerate. Five regions, one writer each, read top to bo
 | # | Region | Writer | Holds |
 | --- | --- | --- | --- |
 | 1 | `producer` | derived | what only a producer workspace has, `SPN_DEVEX_AGENT_WORKSPACE` — absent from a partner's file |
-| 2 | `devex` | `spnutils` writes each key once, when missing; you supply the value | the DevEx tooling's tokens, `SPN_DEVEX_AGENT_GITHUB_TOKEN` (for `repo create`, `repo promote` and `repo backmerge`) and `SPN_DEVEX_AGENT_FIGMA_TOKEN` |
+| 2 | `devex` | `spnutils` writes each key once, when missing; you supply the value | the DevEx tooling's tokens, `SPN_DEVEX_AGENT_GITHUB_TOKEN` (for `repo create`) and `SPN_DEVEX_AGENT_FIGMA_TOKEN` |
 | 3 | `managed` | derived | the local dev CA block, the module-facts pattern |
 | 4 | `dev` | **you, entirely** | your own keys — no run writes between these markers |
 | 5 | `keep` | agent writes the key, you supply the value | every key a piece of built work needs |

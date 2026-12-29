@@ -36,7 +36,7 @@ const kind = (v) => (v?.deny ? "deny" : v?.note ? "note" : "silent");
 
 console.log("=== the forms are read from the runbooks");
 ok(`[MKT.HOOKS.640] [${R}] the runbooks write a form for each held act`,
-  ["gh pr create", "gh pr merge", "spnutils repo promote"].every((held) => forms.some((form) => form.held === held)), JSON.stringify(forms.map((f) => f.text)));
+  ["gh pr create", "gh pr merge"].every((held) => forms.some((form) => form.held === held)) && !forms.some((form) => /spnutils repo/.test(form.text)), JSON.stringify(forms.map((f) => f.text)));
 ok(`[MKT.HOOKS.641] [${R}] a push and a release are not held`, !forms.some((form) => /^(?:git push|.*apps release)/.test(form.text)) && heldOf(["git", "push", "-u", "origin", "x"]) === null);
 
 console.log("\n=== a near-miss is refused, naming the form, the runbook, the step and the allow rule");
@@ -60,7 +60,6 @@ for (const [command, form] of [
   ["gh pr create -R acme/x --head feat/y --title t --body b", "gh pr create --repo <org>/<repo> --head <branch>"],
   ["gh pr create --repo acme/x --title t --body b", "gh pr create --repo <org>/<repo> --head <branch>"],
   ["gh pr create --head feat/y --repo acme/x --title t --body b", "gh pr create --repo <org>/<repo> --head <branch>"],
-  ["spnutils repo promote --from qa", "spnutils repo promote <to>"],
 ]) {
   const v = verdict(command);
   ok(`[MKT.HOOKS.640] [${R}] known-bad: \`${command}\` is refused, naming \`${form}\``, kind(v) === "deny" && v.deny.includes(form), JSON.stringify(v));
@@ -73,10 +72,6 @@ for (const command of [
   "gh pr create --repo acme/x --head feat/042-x --title \"a title with spaces\" --body \"b\"",
   "gh pr create --repo acme/x --head feat/042-x --title t --body-file /tmp/body.md",
   "gh pr create --repo acme/x --head feat/042-x --base develop --draft --label bug --title t --body b",
-  "spnutils repo promote main",
-  "spnutils repo promote main --from qa",
-  "spnutils repo promote main --dry-run",
-  "spnutils repo promote --from qa main --dry-run",
   "git push -u origin feat/042-x",
   "git push origin v1.2.3",
   "git push origin --tags",
@@ -93,6 +88,20 @@ for (const command of [
   ok(`[MKT.HOOKS.641] [${R}] a merge that keeps its form but adds a word the grant does not take is told, never refused`,
     kind(v) === "note" && v.note.includes("matches no allow rule") && v.note.includes("`gh pr merge * --repo acme/* --merge --admin`"), JSON.stringify(v));
 }
+
+console.log("\n=== a git operation runs as git or gh, never through a spnutils wrapper");
+for (const [command, form] of [
+  ["spnutils repo promote main", "gh pr create --repo <org>/<repo> --base <to> --head <from>"],
+  ["spnutils repo promote main --from qa --dry-run", "gh pr create --repo <org>/<repo> --base <to> --head <from>"],
+  ["cd /w/r && spnutils repo backmerge main", "--base <lower> --head <upper>"],
+  ["spnutils repo backmerge qa --dry-run", "qa → develop"],
+]) {
+  const v = formVerdict(command, [], floor);
+  ok(`[MKT.HOOKS.655] [RULE.DEVEX.FUNCTION.146] known-bad: \`${command}\` is refused whatever its options, naming the gh form`,
+    kind(v) === "deny" && v.deny.includes("never through a `spnutils` wrapper") && v.deny.includes(form) && v.deny.includes("pr-and-merge"), JSON.stringify(v));
+}
+ok("[MKT.HOOKS.655] [RULE.DEVEX.FUNCTION.146] a wrapper's help and another repo command pass",
+  kind(formVerdict("spnutils repo promote --help", forms, floor)) !== "deny" && kind(formVerdict("spnutils repo agent-sync", forms, floor)) !== "deny");
 
 console.log("\n=== fails open");
 ok(`[MKT.HOOKS.641] [${R}] with no runbook page, nothing is refused`, formVerdict("gh pr merge 602 -R acme/x --merge --admin", [], floor) === null);

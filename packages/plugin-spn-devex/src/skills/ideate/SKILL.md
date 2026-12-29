@@ -13,7 +13,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "52fd4299"
+        "seen": "a3a0e8ce"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
