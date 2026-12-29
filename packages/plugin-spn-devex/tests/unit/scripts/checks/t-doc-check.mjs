@@ -913,10 +913,6 @@ console.log("\n=== doc-check — an approach page or a preview keeps nothing of 
   const closing = "<!-- spn:closing\n  The closing block goes here. -->\n";
   const kept = call("templateShape", approach, `<h2>Why</h2><p>The page.</p>\n${closing}`, `<!-- spn:doc {} -->\n${closing}<h2>Why</h2>\n`);
   say("[MKT.HOOKS.411] green: the approach template's spn:closing comment is kept until the close replaces it, and is no template comment left in", kept.length === 0, JSON.stringify(kept));
-  const tpl = readFileSync(join(PLUGIN, "src", "refs", "devex", "workspace", "docs", "templates", "workstream", "approach-template.html"), "utf8");
-  const under = tpl.slice(tpl.indexOf("</header>"));
-  say("[MKT.SCRIPTS.399] the approach template carries the closing block's shape as a comment right under the masthead, saying it is written at the close and the close refuses without it",
-    /^<\/header>\s*<!-- spn:closing/.test(under) && ["sds-note", "What we delivered", "What we learned", "Thank you", "&nbsp;", "written at the close", "refuses a page without it"].every((word) => under.slice(0, 1500).includes(word)), under.slice(0, 300));
   const onApproach = call("templateShape", approach, "<h2>Why</h2><p>{{why}}</p>", "");
   say("[MKT.HOOKS.130] red: an approach page keeping a slot is refused too", onApproach.length === 1 && onApproach[0][1].startsWith("approach.html still holds 1 template slot"), JSON.stringify(onApproach));
   const written = docCheck.check(preview, page("<p>{{the overview}}</p>"));
@@ -1145,7 +1141,7 @@ console.log("\n=== doc-check — every page from a template, a shown command, an
   const sample = join(stream(TMP, "097-x", "open"), "notes", "N001", "samples", "home.html");
   const FRAME = '<div class="sds-page"><div class="sds-wrap"><div class="sds-masthead"></div></div></div>';
   const frames = (path, text) => docCheck.check(path, text).filter(([, m]) => m.includes("RULE.DEVEX.WORKSPACE.554"));
-  say("[MKT.HOOKS.529] red: a bare page of the public pocket is named, with the page template", frames(bare, `<!doctype html>${STYLES.stylesheet}<p>bare</p>`).length === 1 && frames(bare, `<!doctype html>${STYLES.stylesheet}<p>bare</p>`)[0][1].includes("page-template.html"));
+  say("[MKT.HOOKS.529] red: a bare page of the public pocket is named, with the page template", frames(bare, `<!doctype html>${STYLES.stylesheet}<p>bare</p>`).length === 1 && frames(bare, `<!doctype html>${STYLES.stylesheet}<p>bare</p>`)[0][1].includes("docs page new page"));
   say("[MKT.HOOKS.529] green: a page with the frame is silent on that", frames(framed, `<!doctype html>${STYLES.stylesheet}${FRAME}`).length === 0);
   say("[MKT.HOOKS.529] red: a page in an arc's own notes needs the frame too", frames(notes, `<!doctype html>${STYLES.stylesheet}<p>bare</p>`).length === 1);
   say("[MKT.HOOKS.529] green: a sample under samples/ is a view of the work, never a docs page", frames(sample, `<!doctype html>${STYLES.stylesheet}<p>bare</p>`).length === 0);

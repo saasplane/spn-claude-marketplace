@@ -10,7 +10,7 @@
   "realizes": [
     "agent-set"
   ],
-  "description": "The briefs a session can convene — one fixed engineering persona, one reviewer parameterized by a viewpoint, a rewrite and review pair in which only the…",
+  "description": "The briefs a session can convene — one fixed engineering persona, one reviewer parameterized by a viewpoint.",
   "summary": "The briefs a session can convene — one fixed engineering persona, one reviewer parameterized by a viewpoint, a rewrite and review pair in which only the rewriter may edit, and the viewpoint files the parameterized one reads by name.",
   "keywords": [
     "agent",

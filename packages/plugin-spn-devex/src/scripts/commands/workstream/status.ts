@@ -1,0 +1,56 @@
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An order's `patch/` holds entries (RULE.DEVEX.WORKSPACE.326)
+// The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
+//
+//   spn-devex workstream status [--me] [--since <yyyy-mm-dd>]
+//
+// Reads the records of the workstreams dataset and nothing else (no transcript): what needs the signed-in person (PROPOSED decisions whose decider they are, or whose workstream
+// they own where none is named, oldest first, at most three in full and then "and N more"), what is in flight (the orders running, with their runners and claim expiry, and the
+// changes not yet shipped), and the decisions made since a day.
+
+import { FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { all, writer } from "../../lib/workstream-records.ts";
+import { fetchRecords } from "../../lib/record-share.ts";
+import { ordersOf, readOrder } from "../../lib/order-records.ts";
+
+export const describe = "what needs you, what is in flight and what was decided since, read from the workstreams dataset";
+
+const SHOWN = 3;
+
+/** The PROPOSED decisions `login` is to answer: named as decider, or the owner of the workstream where none is named. Oldest first. */
+export function needsYou(decisions: readonly any[], ownerOf: (workstream: string) => string | null, login: string): any[] {
+  return decisions.filter((one) => one.isActive !== false && one.status === "PROPOSED" && (one.decider ?? ownerOf(one.workstreamId)) === login)
+    .sort((a, b) => String(a.said).localeCompare(String(b.said)) || String(a.id).localeCompare(String(b.id)));
+}
+
+export const usage = "[--me] [--since <yyyy-mm-dd>]";
+
+export function run(args: string[]): number {
+  const words = readWords(args, { me: FLAG, since: VALUE });
+  const since = words.value("since");
+  if (since !== null && !/^\d{4}-\d{2}-\d{2}$/.test(since)) throw new UsageFault("`--since` takes a day, as `2026-12-28`.");
+  const { records, login } = writer();
+  const stale = fetchRecords(records);
+  if (stale !== null) console.log(`note: ${stale}`);
+  const workstreams = all(records, "workstream") as any[];
+  const owner = (id: string): string | null => workstreams.find((one) => one.id === id)?.owner ?? null;
+  const decisions = all(records, "decision");
+  const mine = words.given("me") || since === null;
+  if (mine) {
+    const asks = needsYou(decisions, owner, login);
+    console.log(`needs you, ${login}: ${asks.length}`);
+    for (const one of asks.slice(0, SHOWN)) console.log(`  ${one.id} · ${one.kind} · ${one.workstreamId} · ${one.words}${one.neededFor ? ` · needed for ${one.neededFor}` : ""}`);
+    if (asks.length > SHOWN) console.log(`  and ${asks.length - SHOWN} more`);
+  }
+  const running = workstreams.flatMap((ws) => ordersOf(records, ws.id)).map((id) => readOrder(records, id)).filter((one): one is NonNullable<typeof one> => one !== null && one.status === "RUNNING");
+  console.log(`in flight: ${running.length} order(s) running`);
+  for (const one of running) console.log(`  ${one.id} · ${one.title} · ${one.runner ?? "no one"}${one.claimedUntil ? ` until ${one.claimedUntil.slice(0, 10)}` : ""}`);
+  const open = (all(records, "change") as any[]).filter((one) => one.status !== "SHIPPED");
+  console.log(`  ${open.length} change(s) not yet shipped`);
+  if (since !== null) {
+    const made = decisions.filter((one: any) => one.status === "DECIDED" && one.decided && String(one.decided) >= since)
+      .sort((a: any, b: any) => String(a.decided).localeCompare(String(b.decided)));
+    console.log(`decided since ${since}: ${made.length}`);
+    for (const one of made) console.log(`  ${one.decided} · ${one.id} · ${one.workstreamId} · ${one.words}${one.decider ? ` · by ${one.decider}` : ""}`);
+  }
+  return 0;
+}

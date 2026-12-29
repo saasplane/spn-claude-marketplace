@@ -1,0 +1,292 @@
+[
+  {
+    "mtype": "ITEM",
+    "label": "Home",
+    "href": "/",
+    "startIcon": "HOME"
+  },
+  {
+    "mtype": "ITEM",
+    "label": "Concept",
+    "href": "/concept",
+    "startIcon": "BRAIN"
+  },
+  {
+    "mtype": "GROUP",
+    "label": "Purpose",
+    "isOpen": false,
+    "entries": [
+      {
+        "mtype": "ITEM",
+        "label": "Why",
+        "href": "/purpose/why"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "What",
+        "href": "/purpose/what"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "How",
+        "href": "/purpose/how"
+      }
+    ],
+    "link": {
+      "label": "Purpose",
+      "href": "/purpose/why"
+    },
+    "startIcon": "LAYOUT_GRID"
+  },
+  {
+    "mtype": "GROUP",
+    "label": "Reference",
+    "isOpen": false,
+    "entries": [
+      {
+        "mtype": "ITEM",
+        "label": "Glossary",
+        "href": "/glossary"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Rules",
+        "href": "/rules"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Decisions",
+        "href": "/decisions"
+      }
+    ],
+    "startIcon": "LAYOUT_GRID"
+  },
+  {
+    "mtype": "GROUP",
+    "label": "spn-devex",
+    "isOpen": false,
+    "entries": [
+      {
+        "mtype": "ITEM",
+        "label": "Overview",
+        "href": "/devex/"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "The Plugin",
+        "href": "/devex/plugin"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Hooks",
+        "href": "/devex/hooks"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Agents",
+        "href": "/devex/agents"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Skills",
+        "href": "/devex/skills"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Scripts",
+        "href": "/devex/scripts"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Refs",
+        "href": "/devex/refs"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Providers",
+        "href": "/devex/providers"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Tests",
+        "href": "/devex/tests"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Behaviors",
+        "href": "/devex/behaviors"
+      }
+    ],
+    "link": {
+      "label": "spn-devex",
+      "href": "/devex/"
+    },
+    "startIcon": "LAYOUT_GRID"
+  },
+  {
+    "mtype": "GROUP",
+    "label": "spn-surface",
+    "isOpen": false,
+    "entries": [
+      {
+        "mtype": "ITEM",
+        "label": "Overview",
+        "href": "/surface/"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "The Plugin",
+        "href": "/surface/plugin"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Hooks",
+        "href": "/surface/hooks"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Skills",
+        "href": "/surface/skills"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Scripts",
+        "href": "/surface/scripts"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Refs",
+        "href": "/surface/refs"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Tests",
+        "href": "/surface/tests"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Behaviors",
+        "href": "/surface/behaviors"
+      }
+    ],
+    "link": {
+      "label": "spn-surface",
+      "href": "/surface/"
+    },
+    "startIcon": "LAYOUT_GRID"
+  },
+  {
+    "mtype": "GROUP",
+    "label": "spn-apps",
+    "isOpen": false,
+    "entries": [
+      {
+        "mtype": "ITEM",
+        "label": "Overview",
+        "href": "/apps/"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "The Plugin",
+        "href": "/apps/plugin"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Hooks",
+        "href": "/apps/hooks"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Skills",
+        "href": "/apps/skills"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Scripts",
+        "href": "/apps/scripts"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Refs",
+        "href": "/apps/refs"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Providers",
+        "href": "/apps/providers"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Tests",
+        "href": "/apps/tests"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Behaviors",
+        "href": "/apps/behaviors"
+      }
+    ],
+    "link": {
+      "label": "spn-apps",
+      "href": "/apps/"
+    },
+    "startIcon": "LAYOUT_GRID"
+  },
+  {
+    "mtype": "GROUP",
+    "label": "spn-infra",
+    "isOpen": false,
+    "entries": [
+      {
+        "mtype": "ITEM",
+        "label": "Overview",
+        "href": "/infra/"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Plugin",
+        "href": "/infra/plugin"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Hooks",
+        "href": "/infra/hooks"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Skills",
+        "href": "/infra/skills"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Scripts",
+        "href": "/infra/scripts"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Refs",
+        "href": "/infra/refs"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Providers",
+        "href": "/infra/providers"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Tests",
+        "href": "/infra/tests"
+      },
+      {
+        "mtype": "ITEM",
+        "label": "Behaviors",
+        "href": "/infra/behaviors"
+      }
+    ],
+    "link": {
+      "label": "spn-infra",
+      "href": "/infra/"
+    },
+    "startIcon": "LAYOUT_GRID"
+  }
+]

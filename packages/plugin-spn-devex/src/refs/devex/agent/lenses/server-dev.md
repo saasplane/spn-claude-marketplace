@@ -10,11 +10,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/README.md",
-        "seen": "60423c47"
+        "seen": "cae51d98"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/07-comments/README.md",
-        "seen": "31da7966"
+        "seen": "be3c14da"
       }
     ]
   }

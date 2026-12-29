@@ -10,7 +10,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/01-shape/README.md",
-        "seen": "795ce67a"
+        "seen": "1fdcf566"
       },
       {
         "path": "spn-foundation/docs/02-constructs/README.md",
@@ -18,11 +18,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/README.md",
-        "seen": "1c53b237"
+        "seen": "5ee04f84"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/README.md",
-        "seen": "71b27b9b"
+        "seen": "f5b3d0c2"
       },
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
@@ -30,7 +30,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/02-app/01-services.md",
-        "seen": "d2d0faa5"
+        "seen": "d9c29faa"
       }
     ]
   }

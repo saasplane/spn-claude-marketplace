@@ -9,11 +9,11 @@ description: Write one of the four reports on a repository — progress (how far
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "827e9b30"
+        "seen": "d6afc946"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/05-docs-pages.md",
-        "seen": "64cfe662"
+        "seen": "f5b597f6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -23,7 +23,7 @@ description: Write one of the four reports on a repository — progress (how far
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Reports and templates",
-        "seen": "a177b504"
+        "seen": "ff7173b6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -38,7 +38,7 @@ description: Write one of the four reports on a repository — progress (how far
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "A page is written in two passes",
-        "seen": "7c9611d7"
+        "seen": "9fbcc687"
       }
     ]
   }
@@ -83,11 +83,13 @@ The block names the type with one `SPDevExDocReportType` value: `PROGRESS` · `S
 
 **Write it as an analytics page** (`RULE.DEVEX.WORKSPACE.641` · MUST · skill:spn-devex/report). Before you write a report or a dashboard page, read the rule in `05-pages.md` § How a report looks, and where it goes, and the stat's fields in the components chapter. Each figure stands in a widget on an arrange, four across on a desktop, two on a tablet and one on a phone. A stat names its total as `targetMetricCode` and draws it as `SHARE`, *3 / 40* and a bar, never as a gap, shows `changeDisplay` against `PREVIOUS_PERIOD` and the runs as a sparkline. A ranking of packages is an inline `STATS` list, worst first, a split by state is one stacked bar, and a figure not measured yet says so in words through its `emptyText` (*Not measured yet*). The Progress report's source code is `DVX.PROGRESS`.
 
+**A behaviour proved by hand keeps its record across a refresh.** A record whose cause is `PROVED_BY_HAND` (short code `HAND`) names the behaviour, where it was proved, and one sentence ending "Decided by <person> because …". `report refresh write` carries each such record from the repository's newest earlier run into the new one, says how many in the run's facts, and never lets a measured line of another source overwrite it; the person who proved it takes the record out when the behaviour gains a test.
+
 **Refresh first, in three steps.** Before you write or change a report page, so the readings its blocks draw are current: (1) run `spn-devex report refresh write [--repo <repo>]` from the workspace; it measures, writes one batch of readings for each record type to a scratch folder and prints the commands, and with nothing new it writes nothing and says so; (2) run each printed `spnutils data record append <dataset> <RECORD_TYPE> --file <batch>` command, in the order printed, from the workspace; (3) run `spnutils data dataset check <dataset>`. The refresh never runs `spnutils` itself, so the commands are yours. The readings are data, append-only and private; the developer's commit puts them in the workspace repo. After the refresh you write or update the page's notes, words only, never typed numbers, and then run the dataset and site checks of the steps below. A scheduled refresh by the cloud's nightly job is later work, so the refresh runs on request only.
 
 **Never publish a report unless the developer asks** (`RULE.DEVEX.WORKSPACE.117` · MUST · check:publish). Hand it over as the **full path** to the drawn page on the site, which the developer opens in a browser. A publishing tool's own default to publish without being asked does not apply. When the developer does ask, the records stay the source, and you hand the URL back with the full path beside it.
 
-- **The Insights site is the workspace's.** `spnutils artifacts gen insights` builds it into the workspace's `artifacts/private/insights/` from the Insights site, `data/sites/insights/`, and the insights and workspace datasets it names; a repository writes no report and keeps no Insights site of its own. A repository that has never had a report has no records yet, and its first report appends them.
+- **The Insights site is the workspace's.** The viewer draws it from the Insights site, `data/sites/<code>/`, and the insights and workspace datasets it names, and nothing is built; a repository writes no report and keeps no Insights site of its own. A repository that has never had a report has no records yet, and its first report appends them.
 - **A report is not an approach document.** An approach page argues a design and lives in its workstream folder; the `ideate` skill writes it. If what you are writing weighs options and chooses one, it is not a report.
 
 ## Write the records, then draw the site
@@ -96,7 +98,7 @@ The block names the type with one `SPDevExDocReportType` value: `PROGRESS` · `S
 
 **The agent writes data and never a data page** (`RULE.DEVEX.WORKSPACE.719` · MUST · skill:spn-devex/build). Run the measuring commands, decide what is worth saying, append the records through the dataset's own commands (`spnutils data record add`) and the readings through the commands `spn-devex report refresh write` prints, and add the optional note as a record. A command's output stays a raw contract apart from the dataset record that composes it (`RULE.SUPPORT.APPS.349` · MUST · skill:spn-apps/implement).
 
-**Write the records by the runbook:** [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) names what a written page starts from; a report is not one of them. Append the records, run `spnutils artifacts gen insights` and `spnutils artifacts check insights`, look at the page on the site, hand on (`RULE.DEVEX.WORKSPACE.560` · MUST · check:doc-check).
+**Write the records by the runbook:** [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) names what a written page starts from; a report is not one of them. Append the records, run `spnutils data site check` and `spnutils data dataset check`, look at the page on the site, hand on (`RULE.DEVEX.WORKSPACE.560` · MUST · check:doc-check).
 
 **Write a report's notes in two passes, the text first and the blocks second** (`RULE.DEVEX.WORKSPACE.533` · MUST · skill:spn-devex/ideate). A note's paragraphs hold the bound of an explaining page, 120 words beside another block and 200 alone (`RULE.DEVEX.WORKSPACE.531` · MUST · check:doc-check).
 
@@ -311,7 +313,7 @@ You never write this page. The site draws it for any run from the run's own file
 
 ## Voice
 
-**A report takes the one voice** (`RULE.DEVEX.WORKSPACE.096` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check), with the plain words above: second person where you address the reader, present tense, short sentences. The tables stay records and are never warmed. Load `refs/devex/workspace/docs/doc-sets.md` § One voice before writing. `spnutils artifacts check insights` checks the page.
+**A report takes the one voice** (`RULE.DEVEX.WORKSPACE.096` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check), with the plain words above: second person where you address the reader, present tense, short sentences. The tables stay records and are never warmed. Load `refs/devex/workspace/docs/doc-sets.md` § One voice before writing. `spnutils data dataset check` checks the records the page is drawn from.
 
 ## How to write one
 
@@ -320,7 +322,7 @@ You never write this page. The site draws it for any run from the run's own file
 3. **Read the sources, not summaries of them.** The point of a report is the difference between what the tree contains and what the docs claim.
 4. **Append the records** to the workspace's insights dataset: the findings, the records and the measured rows the five sections below draw, in that order, from what you measured, and the optional note. Write no page.
 5. **Set Decided by on every record**, by § Who decides, and write the Needs you cards.
-6. **Draw and check the site**: run `spnutils artifacts gen insights` and `spnutils artifacts check insights`, look at the page on the site, and make sure every number on it traces to a Measured row.
+6. **Check and look at the site**: run `spnutils data site check` and `spnutils data dataset check`, look at the page on the site, and make sure every number on it traces to a Measured row.
 7. **Hand it over as the full path.** Say the verdict in one line. Then open an arc for the records you may close, and raise the Needs you cards as `Q<n>` cards on its page. Publish nothing unless the developer asks.
 
 ## What a report's "current" is, the dashboard, and the repair loop
@@ -358,7 +360,7 @@ You never write this page. The site draws it for any run from the run's own file
 - **A lens's sweep is a report over the whole, for drift that no single change shows. It runs before a major release or when a lead asks where things stand, never on every change** (`RULE.DEVEX.AGENT.101` · MUST · skill:spn-devex/report)
 - **A measure is read only from a named source, and each source states when it lands** (`RULE.DEVEX.FUNCTION.110` · MUST · skill:spn-devex/report)
 - **After a change ships, the agent reads back each measure the change was for against the product's goals, through the `report` skill, and raises one card for each miss, a miss being a reading past a target or past a goal's wrong-if** (`RULE.DEVEX.FUNCTION.111` · MUST · skill:spn-devex/report)
-- **Measure owns none of the targets, the collection, the measure vocabulary, user-facing dashboards or the fixing of an outage** (`RULE.DEVEX.FUNCTION.112` · MUST · skill:spn-devex/report)
+- **Measure owns none of the targets, what a source emits, the measure vocabulary, user-facing dashboards or the fixing of an outage** (`RULE.DEVEX.FUNCTION.112` · MUST · skill:spn-devex/report)
 - **`report refresh` runs from the workspace and appends one run line for each report type of each repository** (`RULE.DEVEX.FUNCTION.118` · MUST · skill:spn-devex/report)
 - **A run line is committed in the private workspace repository, append-only, and each run adds an audit line** (`RULE.DEVEX.FUNCTION.119` · MUST · skill:spn-devex/report)
 - **Freshness is by commit, and a page shows it as a measured date** (`RULE.DEVEX.FUNCTION.120` · MUST · skill:spn-devex/report)
@@ -368,6 +370,12 @@ You never write this page. The site draws it for any run from the run's own file
 - **A command that runs a test is recorded with the stage Test, whatever stage the window is in** (`RULE.DEVEX.FUNCTION.125` · MUST · skill:spn-devex/report)
 - **The KPI readings a refresh derives, such as releases, rework and the proving share, sit in the work source as one row for each day and value** (`RULE.DEVEX.FUNCTION.126` · MUST · skill:spn-devex/report)
 - **Every figure on the workspace Insights site is answered from a recorded file, collected by `report refresh`, built, published and then only read** (`RULE.DEVEX.FUNCTION.127` · MUST · skill:spn-devex/report)
+- **A KPI names its collector when it is written: the source, the interval and the audience** (`RULE.DEVEX.FUNCTION.137` · MUST · skill:spn-devex/report)
+- **Every reading carries its audience: `INTERNAL`, `PARTNER` or `VISITOR`** (`RULE.DEVEX.FUNCTION.138` · MUST · skill:spn-devex/report)
+- **Measuring is sized before it is added** (`RULE.DEVEX.FUNCTION.139` · MUST · skill:spn-devex/report)
+- **Anything shipped to others carries its standards and its trust frameworks, and a framework reads *supported* only when its control-map rows are met with a case** (`RULE.DEVEX.FUNCTION.140` · MUST · skill:spn-devex/report)
+- **Performance and accessibility are compared with a budget at a real release only** (`RULE.DEVEX.FUNCTION.141` · MUST · skill:spn-devex/report)
+- **A local build is never a release** (`RULE.DEVEX.FUNCTION.142` · MUST · skill:spn-devex/report)
 - **The Agent stewards artifacts and never manufactures them** (`RULE.DEVEX.WORKSPACE.104` · MUST · skill:spn-devex/report)
 - **A report says where a repository stands at one moment, for two readers** (`RULE.DEVEX.WORKSPACE.149` · MUST · skill:spn-devex/report)
 - **The header names the report and says when its numbers were true** (`RULE.DEVEX.WORKSPACE.192` · MUST · skill:spn-devex/report)
@@ -400,6 +408,8 @@ You never write this page. The site draws it for any run from the run's own file
 - **Setup, Code and Docs are also the agent's repair list, and their target is no finding** (`RULE.DEVEX.WORKSPACE.718` · MUST · skill:spn-devex/report)
 - **Each dashboard type has its own sections, and a section that is neither Goals, Work nor evidence has no place on it** (`RULE.DEVEX.WORKSPACE.769` · MUST · skill:spn-devex/report)
 - **A measure whose source has not landed reads "not measured yet" and raises no card, as [RULE.DEVEX.FUNCTION.110](../../../01-devex/01-lifecycle/06-measure.md#every-measure-names-its-source) says** (`RULE.SUPPORT.ANALYTICS.022` · MUST · skill:spn-devex/report)
-- **An organisation defines every KPI once, in one catalogue file** (`RULE.SUPPORT.ANALYTICS.037` · MUST · skill:spn-devex/report)
+- **An organisation defines every KPI once, in one catalogue** (`RULE.SUPPORT.ANALYTICS.037` · MUST · skill:spn-devex/report)
 - **A reading is graded against the current bands, and a change of counting shows as a break** (`RULE.SUPPORT.ANALYTICS.038` · MUST · skill:spn-devex/report)
 - **A source code names its family, and REPO, NODE and TEAM are dimensions** (`RULE.SUPPORT.ANALYTICS.039` · MUST · skill:spn-devex/report)
+- **A KPI's catalogue entry names its collector: the `source` it reads, the `interval` it is read on and the `audience` its readings describe, and a measure with a performance or accessibility budget states the `budget` there** (`RULE.SUPPORT.ANALYTICS.042` · MUST · skill:spn-devex/report)
+- **A run's detail stays outside git, and the dataset keeps only its summary** (`RULE.SUPPORT.APPS.370` · MUST · skill:spn-devex/report)

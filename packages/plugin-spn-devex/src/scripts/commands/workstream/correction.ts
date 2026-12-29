@@ -5,6 +5,8 @@
 //   spn-devex workstream correction write <workstream>/<arc> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind>
 //       [--owner <path> --reason "…" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners>]
 //
+//   spn-devex workstream correction add <workstream> …     (a DOMAINS workstream: one line of its part of the `workstreams-correction` log)
+//
 // A correction the developer makes on something the book, the code or a saved review already answered is one line on the arc's log.
 // The command prints the work map's row, or the reference, that should have held the answer, so the agent amends it in the same work.
 // `none` records a decision nothing had answered, and does not count.
@@ -19,9 +21,10 @@
 
 import { type Action, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { arcIdsOf, logEvent, logLinesOf } from "../../lib/workstream.ts";
-import { ANSWERED_BY, CORRECTION_KIND, type LogLine } from "../../lib/workstream-schema.ts";
+import { ANSWERED_BY, CORRECTION_KIND, RECORD_VERSION, type LogLine } from "../../lib/workstream-schema.ts";
 import { mapRows, rowOf } from "../../lib/work-map.ts";
 import { arcNamed } from "./_shared.ts";
+import { SUPPORT_PIN, all, appendLog, supportAtLeast, today, writer } from "../../lib/workstream-records.ts";
 import { loopEvent } from "../../lib/loop-log.ts";
 import { workspaceRoot } from "../../../../../plugin-support-lib/src/lib/timing.ts";
 
@@ -106,6 +109,32 @@ function write(args: string[]): number {
   return 0;
 }
 
+/**
+ * A correction on a DOMAINS workstream: one line of the workstream's part of the corrections log (`workstreams-correction/<workstream>.jsonl`), the contract's members and no
+ * other. Support 30.0.1 adds the `WORKSTREAMS_CORRECTION` type, so the verb writes it once the plugin pins that release or its dev build (`SUPPORT_PIN`, 30.0.1). The arc shape's `write` above keeps a correction of an old arc-shaped workstream.
+ */
+function add(args: string[]): number {
+  const words = readWords(args, { said: VALUE, "answered-by": ANSWERED_BY, ref: VALUE, work: VALUE, decision: VALUE, owner: VALUE, reason: VALUE, scope: SCOPES, strength: STRENGTHS, breaks: VALUE });
+  const [workstream, ...more] = words.paths;
+  if (!workstream || more.length) throw new UsageFault("takes one workstream, as its dataset id.");
+  const said = words.value("said"), by = words.value("answered-by"), ref = words.value("ref"), work = words.value("work");
+  if (!said?.trim() || !by || !ref?.trim() || !work?.trim()) throw new UsageFault("needs `--said`, `--answered-by`, `--ref` and `--work`: what you said, what answered it, the file and line, and the kind of work.");
+  const rows = mapRows();
+  if (!rowOf(rows, work)) throw new UsageFault(`finds no kind of work \`${work}\` in the work map: ${rows.map((one) => one.work).join(", ")}.`);
+  const scope = words.value("scope") as (typeof SCOPES)[number] | null, strength = words.value("strength"), owner = words.value("owner"), reason = words.value("reason"), breaks = words.value("breaks");
+  if (scope && (!owner?.trim() || !reason?.trim())) throw new UsageFault("a `--scope` needs `--owner <path>` and `--reason \"…\"`.");
+  if (scope && scope !== "NONE" && !strength) throw new UsageFault("a `--scope` past NONE needs `--strength RULE|GUIDANCE`.");
+  if (!scope && (owner || reason || strength || breaks)) throw new UsageFault("`--owner`, `--reason`, `--strength` and `--breaks` go with a `--scope NONE|PRODUCT|STACK|BOOK`.");
+  if (!supportAtLeast(30, 0, 1)) throw new UsageFault(`the correction record type arrives with Support 30.0.1, and nothing is written until the plugin pins it (it pins ${SUPPORT_PIN}).`);
+  const { records, login } = writer();
+  if (!all(records, "workstream").some((one: { id: string }) => one.id === workstream)) throw new UsageFault(`finds no workstream \`${workstream}\` in the dataset.`);
+  const id = appendLog(records, "correction", workstream, login, today(), { v: RECORD_VERSION, workstreamId: workstream, said, answeredBy: by, ref, work, decisionId: words.value("decision"), owner: owner ?? null, reason: reason ?? null,
+    scope: scope ?? null, strength: strength ?? null, breaks: breaks ? breaks.split(",").map((one) => one.trim()).filter(Boolean) : [], at: new Date().toISOString() });
+  console.log(by === "none" ? `${id} · decided by nothing written · does not count` : `${id} · answered by the ${by} · counts as 1${scope === "NONE" ? ` · a decision of ${owner}, nothing suggested for the book or the plugins` : ""}`);
+  return 0;
+}
+
 export const actions: Record<string, Action> = {
   write: { describe: "log a correction you made on something already answered, and print the map row or reference to amend", usage: "<workstream>/<arc> --said \"…\" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--owner <path> --reason \"…\" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners> --reply-kind <kind>]", run: write },
+  add: { describe: "a correction on a DOMAINS workstream, one line of its corrections log", usage: "<workstream> --said \"…\" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--decision <id> --owner <path> --reason \"…\" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners>]", run: add },
 };

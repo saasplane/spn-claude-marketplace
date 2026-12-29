@@ -9,11 +9,11 @@ description: Ideate stage - read a product's shape back against the book before 
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "827e9b30"
+        "seen": "d6afc946"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/09-ships/",
-        "seen": "6dc703b2"
+        "seen": "ad1c2de6"
       }
     ]
   }
@@ -60,7 +60,7 @@ A reading that must be able to block is a fresh `spn-panel` convened with the PR
 
 - **A decision is added to its register in the workspace repository by pull request.** (`RULE.SUPPORT.PRODUCT.009` · MUST · skill:spn-product/review)
 - **Only a design tree that has been approved enters the build.** (`RULE.SUPPORT.PRODUCT.019` · MUST · skill:spn-product/review)
-- **Build starts from approved pages, as [RULE.DEVEX.FUNCTION.114](../../../01-devex/01-lifecycle/02-ideate.md#the-products-whole-shape) says.** (`RULE.SUPPORT.PRODUCT.024` · MUST · skill:spn-product/review)
+- **Build starts from approved pages, as [RULE.DEVEX.FUNCTION.114](../../../01-devex/01-lifecycle/01-ideate.md#the-products-whole-shape) says.** (`RULE.SUPPORT.PRODUCT.024` · MUST · skill:spn-product/review)
 - **A page is reviewed in the workspace repository by the deciders the organization model seats for its area.** (`RULE.SUPPORT.PRODUCT.025` · MUST · skill:spn-product/review)
 - **No measure, tile or dashboard is split by person** (`RULE.SUPPORT.PRODUCT.038` · MUST · skill:spn-product/review)
 - **A reading names the source it came from, which is the work ledger, Analytics, Payments, a CRM, a tagged bill or monitoring, and the date it was read; a figure with no source is never stated on a page.** (`RULE.SUPPORT.PRODUCT.050` · MUST · skill:spn-product/review)

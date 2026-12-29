@@ -9,14 +9,14 @@ description: Decide what a node IS, and design a requirement inside that shape -
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "827e9b30"
+        "seen": "d6afc946"
       },
       {
-        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-        "seen": "315249c6"
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
+        "seen": "52fd4299"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
         "section": "The challenge round",
         "seen": "66dd6f81"
       },
@@ -33,7 +33,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "A page is written in two passes",
-        "seen": "7c9611d7"
+        "seen": "9fbcc687"
       }
     ]
   }
@@ -220,7 +220,7 @@ The full text of all three is in [`refs/devex/workspace/workstream.md`](../../re
 
 ## What you hand over, and what you never do
 
-`FRAME` reads **only `AGREED` sections** and writes the seats: `Why` → `01-purpose` (the six pages: why, vision, people, what, how, goals), `Who` → `01-purpose/03-people.md`, the outcomes → behavior rows with ids. Those sections then flip to `REALIZED`.
+`FRAME` reads **only `AGREED` sections** and writes the seats: `Why` → `01-purpose` (the six pages: why, vision, who, what, how, goals), `Who` → `01-purpose/03-who.md`, the outcomes → behavior rows with ids. Those sections then flip to `REALIZED`.
 
 - **Never write into `docs/`.** One file, at the repository root.
 - **Never design.** Fields, tables, signatures are `plan` and later.
@@ -249,7 +249,7 @@ The full text of all three is in [`refs/devex/workspace/workstream.md`](../../re
 - **An approach page or a preview follows the blocks ref.** Its blocks and figures follow [`refs/devex/workspace/docs/blocks.md` and `refs/devex/workspace/docs/figures.md`](../../refs/devex/workspace/docs/blocks.md), read before the first block is written. A passage of three or more steps, relations, states or layers gains a matching figure beside it (`RULE.DEVEX.WORKSPACE.548` · GUIDE), a command a page shows is one the command line accepts (`RULE.DEVEX.WORKSPACE.557` · MUST · check:doc-check), and the doc-check hook's hints on what was written are acted on before the page is finished. A page that already exists gets its block pass file by file: `spn-devex docs blocks units <file>`, then the `spn-block-rewriter` agent (`RULE.DEVEX.WORKSPACE.558` · GUIDE).
 - **A workstream's approach and arc pages are the pages the developer reads and approves, so each is written to its outline and ends with a block check and a reader pass** (`RULE.DEVEX.WORKSPACE.694` · MUST · check:doc-check). A workstream has four pages: the approach, the ideate part, each build part and the follow-ups part, each in three zones (a drawn head, the written content, drawn containers after it). Start each from its template, `workstreams/workstream-template.md`, `arc-ideate-template.md`, `arc-build-template.md` or `arc-follow-ups-template.md` under `refs/devex/workspace/docs/templates/artifacts/`, and write only the sections it says are written: the approach writes *Why* and *What*, a build part writes *Today* and *Proposed*, the follow-ups part writes *Outcome* at close, and the ideate part writes nothing. Each written section is one `###` for each domain, a heading is a noun of one or two words, the head, GOALS and every container after the content are drawn and never typed, and the status is the floating bar, never a widget in the side column. Say *part*, *step*, *tests* and *affects*, show an id only small, and never show the agent's own records, hours, tokens or cost. Then run `spn-devex docs blocks units <file>` and give each section the block that fits it best (the `spn-devex:spn-block-rewriter` agent does the form change, never the words), and end with a reader pass: read the page as the developer who decides, section by section, and fill any section that says what without why or names a thing it does not show.
 - **Write a page by the runbook:** a page the developer will open is written by [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md): pick the template, start it with `docs page write` or `docs page new`, fill every slot and section, check, look, hand on (RULE.DEVEX.WORKSPACE.560). Its Pick table has a row for every kind of page you write here, `CONCEPT.md`, a domain or subdomain README, a seat chapter, a guide, a register and a workstream file among them, each with its template, the command that starts it and where it lives.
-- **A go on an arc that is not decided, or whose sheet is not whole, is recorded with `workstream decision write`.** The patches, the sheet and the preview come first, then the arc is decided (`workstream arc edit --status DECIDED`), then `execute` runs; `go write` refuses an arc that is PROPOSED.
+- **A go on a decision that is not decided is recorded first.** The patches and the preview come first, then each decision is decided (`workstream decision decide <decision-id> --decided <text>`; `decision batch <workstream> <file>` records every direction of a reply at once) and the change is opened (`workstream change open <workstream> --decision <id>`), then `execute` runs. An old arc-shaped workstream is decided by `workstream arc edit --status DECIDED` instead, and `go write` refuses an arc that is PROPOSED.
 - **A proposal carries its settled choices and ends with its open questions in full** (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). Write each choice you settled as *decided in this proposal: X, because …*. End with an **Open questions** section holding each card the developer must answer, in full: its `Q<n>`, why, the views, the lettered options with what each does and costs, and your recommendation with its reason, then the question asked once. Approving the recommendations answers every listed card, or the developer picks a letter per card. The cards are still raised as `Q<n>` first; never put a separate list of open questions beside the proposal or reduce a card to a one-line mention.
 - **Place the proposal where it is read** (`RULE.DEVEX.FUNCTION.097` · MUST · skill:spn-devex/ideate). The chat holds what was asked for, the approach page one line a part, the preview what is judged.
 - **A proposal shown in chat is laid out by a preview's layers, and its flow shows its steps** (`RULE.DEVEX.WORKSPACE.504` · MUST · skill:spn-devex/ideate). Answer in the order the preview reads: *Shape* first, then *Server* by module, *Web*, *Surface*, *Plugins* and *Estate* for the layers that change. Each block names its file and shows today's code beside the proposed. Draw a flow as a figure with its steps, never as prose alone, so the chat reads as the preview will.
@@ -264,7 +264,7 @@ The full text of all three is in [`refs/devex/workspace/workstream.md`](../../re
 When the arc changes code, the idea is worked in the code itself, one connected batch at a time.
 
 1. **Read, change, validate, record.** Read the files the idea touches, make the change, validate it with one trace line, and record it with `sheet patch --trace --judged`. Validation here is typecheck and lint only; the suites run later, at the go.
-2. **No patch while a shape is discussed; the stack once an arc or a preview is asked for.** In chat you talk and change no file. When the developer asks for the arc or the preview to be prepared, write every change as a patch, in the workstream's worktree and only on a file an entry names, in release order and, inside a repository, in the order the work builds: the book and docs, config and env files, migrations, contract, server, client codegen, web, tests. `sheet patch` resets its file, so run `sheet stack` before each entry to apply the kept patches ahead of it. A generated file is a step that runs its generator and is kept as no patch. A step carries its `command` and its `proof`. The preview shows an outline of the changes and a code block only for an entry marked `judged`, drawn from its patch; tests are named by behaviour id, never as a range.
+2. **No patch while a shape is discussed; the stack once an arc or a preview is asked for.** In chat you talk and change no file. When the developer asks for the arc or the preview to be prepared, write every change as a patch, in the workstream's worktree and only on a file an entry names, in release order and, inside a repository, in the order the work builds: the book and docs, config and env files, migrations, contract, server, client codegen, web, tests. `sheet patch` keeps an uncommitted change and leaves its file as it is, and refuses a change already committed, naming the `sheet edit --landed <sha,…>` line that records it; run `sheet stack` before each entry to apply the kept patches ahead of it that the worktree does not hold yet. A generated file is a step that runs its generator and is kept as no patch. A step carries its `command` and its `proof`. The preview shows an outline of the changes and a code block only for an entry marked `judged`, drawn from its patch; tests are named by behaviour id, never as a range.
 3. **One helper per connected batch.** Send the contract first, then what depends on it. Size each batch by measured tokens, never by a guess.
 4. **Where an idea goes.** It joins the running arc only when that arc's goal needs it. While the shape is discussed it is a find on the ideate arc and no build arc opens for it (see below). Otherwise the developer chooses: its own arc, or the follow-ups.
 5. **A later change shows `sheet reach` first.** Run `sheet reach` and show what the change reaches before you change anything.
@@ -279,7 +279,7 @@ Read `refs/devex/workspace/workstream.md` for where the page lives and how the a
 
 ## While the shape is discussed, a find stays on the ideate arc
 
-**A find is a section of the ideate arc's preview, with its facts and its cards on the ideate arc, and no build arc opens until the ideate arc proposes it** (`RULE.DEVEX.WORKSPACE.519` · MUST · skill:spn-devex/ideate). `workstream arc edit` refuses a numbered arc the ideate arc has not proposed, unless the developer's own words in `--note` open it; its refusal says the line stays in How until then.
+**A find is a section of the ideate arc's preview, with its facts and its cards on the ideate arc, and no build arc opens until the ideate arc proposes it** (`RULE.DEVEX.WORKSPACE.519` · MUST · skill:spn-devex/ideate). On a workstream of records, a find is a `decision add <workstream> --kind QUESTION|SUGGESTION|DIRECTION` and a part of a page (`part add <page-id>`), and no change opens until its decision is decided. On an old arc-shaped workstream, `workstream arc edit` refuses a numbered arc the ideate arc has not proposed, unless the developer's own words in `--note` open it; its refusal says the line stays in How until then.
 
 - **Record each find the developer shares, and propose its fix.** A screenshot and a few words become one sample page under the ideate arc's samples index: the screenshot as it is, the proposed look drawn beside it, the code it changes and its case line. The next find adds a page, and nothing already reviewed is rewritten.
 - **Several drawn pages are samples under one index** (`RULE.DEVEX.WORKSPACE.520` · GUIDE). The index is `notes/<arc>/samples/index.html`, written by `spn-devex docs index write` from the pages on disk and never typed. The arc's preview links it once, says what each group holds and keeps the decisions. An arc of one page, or with no drawn page, keeps everything on its preview.
@@ -377,6 +377,7 @@ Read `refs/devex/workspace/workstream.md` for where the page lives and how the a
 - **A design-language construct page holds its spec in a fold** (`RULE.DEVEX.WORKSPACE.551` · MUST · skill:spn-devex/ideate)
 - **A docs page has four regions, and each one behaves the same on every page** (`RULE.DEVEX.WORKSPACE.553` · MUST · skill:spn-devex/ideate)
 - **A workstream is one reason, and every change it needs** (`RULE.DEVEX.WORKSPACE.589` · MUST · skill:spn-devex/ideate)
+- **A bookkeeping command never changes a file in a worktree** (`RULE.DEVEX.WORKSPACE.774` · MUST · skill:spn-devex/ideate)
 - **Registering is optional, and the chain is complete without it.** (`RULE.LAUNCHPAD.CONTROL_PLANE.001` · MUST · skill:spn-devex/ideate)
 - **Launchpad is built at the partner stage, on the same backbone and with the same stack every adopter gets. It consumes the published packages rather than reading around them.** (`RULE.LAUNCHPAD.CONTROL_PLANE.002` · MUST · skill:spn-devex/ideate)
 - **Launchpad is a stage, not a sixth domain.** (`RULE.LAUNCHPAD.CONTROL_PLANE.003` · MUST · skill:spn-devex/ideate)

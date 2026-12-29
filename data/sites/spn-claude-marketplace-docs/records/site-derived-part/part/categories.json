@@ -1,0 +1,107 @@
+[
+  {
+    "code": "PURPOSE",
+    "slug": "purpose",
+    "status": "PUBLISHED",
+    "publishedAt": null,
+    "updatedAt": null,
+    "label": "Purpose",
+    "look": {
+      "color": null,
+      "customColor": null,
+      "variant": null,
+      "shape": null,
+      "startIcon": "TARGET",
+      "endIcon": null,
+      "hue": null
+    },
+    "parentCode": null,
+    "image": null,
+    "description": "What spn-claude-marketplace is for: the plugins that carry Foundation's standards into an agent's session.",
+    "banner": null
+  },
+  {
+    "code": "DEVEX",
+    "slug": "devex",
+    "status": "PUBLISHED",
+    "publishedAt": null,
+    "updatedAt": null,
+    "label": "spn-devex",
+    "look": {
+      "color": null,
+      "customColor": null,
+      "variant": null,
+      "shape": null,
+      "startIcon": "TERMINAL",
+      "endIcon": null,
+      "hue": "INDIGO"
+    },
+    "parentCode": null,
+    "image": null,
+    "description": "The plugin every SaaS Plane repository loads: its folder, its code, its commands, its page production, and the skills and personas a session reads.",
+    "banner": null
+  },
+  {
+    "code": "SURFACE",
+    "slug": "surface",
+    "status": "PUBLISHED",
+    "publishedAt": null,
+    "updatedAt": null,
+    "label": "spn-surface",
+    "look": {
+      "color": null,
+      "customColor": null,
+      "variant": null,
+      "shape": null,
+      "startIcon": "PALETTE",
+      "endIcon": null,
+      "hue": "PINK"
+    },
+    "parentCode": null,
+    "image": null,
+    "description": "What a person sees and touches, made concrete for an agent: the Figma write rule, the design skill, the Surface refs and the proof the plugin owes.",
+    "banner": null
+  },
+  {
+    "code": "APPS",
+    "slug": "apps",
+    "status": "PUBLISHED",
+    "publishedAt": null,
+    "updatedAt": null,
+    "label": "spn-apps",
+    "look": {
+      "color": null,
+      "customColor": null,
+      "variant": null,
+      "shape": null,
+      "startIcon": "APP_WINDOW",
+      "endIcon": null,
+      "hue": "TEAL"
+    },
+    "parentCode": null,
+    "image": null,
+    "description": "The apps world made concrete for TypeScript: the stack's own write rules, the tools that read its registers, and the skills that build in it.",
+    "banner": null
+  },
+  {
+    "code": "INFRA",
+    "slug": "infra",
+    "status": "PUBLISHED",
+    "publishedAt": null,
+    "updatedAt": null,
+    "label": "spn-infra",
+    "look": {
+      "color": null,
+      "customColor": null,
+      "variant": null,
+      "shape": null,
+      "startIcon": "CLOUD",
+      "endIcon": null,
+      "hue": "CYAN"
+    },
+    "parentCode": null,
+    "image": null,
+    "description": "The plugin every estate repository loads: the guard between an edit and an estate file, the skills that change an estate, and its vocabulary cards.",
+    "banner": null
+  }
+]

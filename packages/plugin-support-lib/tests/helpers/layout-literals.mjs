@@ -145,9 +145,13 @@ export function layoutPatterns({ numbered, distinctive, common }) {
 export function layoutLiterals(source, names) {
   const patterns = layoutPatterns(names);
   const found = [];
-  for (const literal of literalsOf(source))
+  for (const literal of literalsOf(source)) {
+    // An HTML comment inside a template string, a shell's `<!-- RESTATES: … -->` head and the notes on its slots, is prose, as a `//`
+    // comment is: it cites a chapter or tells the writer where a page sits, and names no path the code reads.
+    const text = literal.text.replace(/<!--[\s\S]*?(?:-->|$)/g, "");
     for (const { name, pattern } of patterns)
-      if (pattern.test(literal.text)) found.push({ line: literal.line, name, text: literal.text });
+      if (pattern.test(text)) found.push({ line: literal.line, name, text: literal.text });
+  }
   return found;
 }
 

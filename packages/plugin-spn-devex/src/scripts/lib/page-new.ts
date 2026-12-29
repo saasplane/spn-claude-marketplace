@@ -8,33 +8,51 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PLUGIN_TEMPLATES, workstreamDirOf } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
-import { INDEX_SCRIPT, PAGE_SCRIPT, STYLESHEET, anyNameOf, integrityFor, linesFor, nameIn, stylesDir } from "../../../../plugin-support-lib/src/lib/page-styles.ts";
+import { workstreamDirOf } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
+import { PAGE_SCRIPT, STYLESHEET, anyNameOf, integrityFor, linesFor, nameIn, stylesDir } from "../../../../plugin-support-lib/src/lib/page-styles.ts";
 import { KEPT_COMMENT } from "../checks/doc-check.ts";
 import { newestCut, Refusal, escaped } from "../commands/docs/_pages.ts";
 import { now, titleCase, workstreamName } from "./workstream.ts";
 
-/** Each kind of page `page new` starts: where its template sits under the plugin's copies, and the script it loads. */
-export const PAGE_KINDS: Record<string, { template: string; script: string }> = {
-  approach: { template: "workstream/approach-template.html", script: PAGE_SCRIPT },
-  arc: { template: "workstream/arc-template.html", script: PAGE_SCRIPT },
-  index: { template: "docs/pages/index-template.html", script: INDEX_SCRIPT },
-  "surface-page": { template: "surface/surface-page-template.html", script: PAGE_SCRIPT },
-  construct: { template: "docs/pages/construct-template.html", script: PAGE_SCRIPT },
-  overview: { template: "docs/pages/overview-template.html", script: PAGE_SCRIPT },
-  guide: { template: "docs/pages/guide-template.html", script: PAGE_SCRIPT },
-  blocks: { template: "docs/pages/blocks-template.html", script: PAGE_SCRIPT },
-  page: { template: "docs/pages/page-template.html", script: PAGE_SCRIPT },
-};
+const PAGE_SKELETON = `<!-- Placeholders:
+  {{TITLE}}  the page's heading, the promise the page makes
+  {{NAME}}   the page's short name, at most three words, in the title and the eyebrow
+  {{STANDFIRST}}  one sentence under the heading: what the page gives the reader
+  {{SECTION}}  a section's heading, one word where it can be
+  {{TEXT}}  the section's words, in the block that fits them
+  {{WORKSPACE}}  the workspace's name; the tool fills it
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{NAME}}</title>
+<link rel="stylesheet" href="docs-language.css">
+</head>
+<body>
+<div class="sds-page">
+<header><p class="sds-eyebrow"><span class="sds-line1">{{WORKSPACE}}</span></p>
+<h1>{{TITLE}}</h1>
+<p class="sds-standfirst">{{STANDFIRST}}</p></header>
+<main>
+<section><div class="sds-section-head"><h2>{{SECTION}}</h2></div>
+<p>{{TEXT}}</p></section>
+</main>
+</div>
+<script src="docs-page.js"></script>
+</body>
+</html>
+`;
 
-/** The plugin's copy of the templates, found up from this file in source or in a bundle. */
-function templatesDir(): string {
-  for (let dir = dirname(fileURLToPath(import.meta.url)); dirname(dir) !== dir; dir = dirname(dir)) {
-    const found = join(dir, PLUGIN_TEMPLATES);
-    if (existsSync(found)) return found;
-  }
-  throw new Refusal("finds no templates among the plugin's references");
-}
+const ARC_SKELETON = PAGE_SKELETON.replace("<body>", `<body id="ws-{{NNN}}-{{slug}}-{{preview-slug}}">`)
+  .replace("</header>", `<p><a href="../../approach.html#{{arc}}">{{WORKSTREAM}} · {{arc}}</a></p></header>`)
+  .replace("{{STANDFIRST}}  one sentence under the heading: what the page gives the reader", "{{STANDFIRST}}  one sentence under the heading: what the arc changes and why a reader should care");
+
+/** Each kind of page `page new` starts: the skeleton the tool writes from (the book keeps no HTML template), and the script it loads. A construct, overview or guide page is written from its seat, an approach page by `workstream open` and a site's pages by `repo artifacts add`. */
+export const PAGE_KINDS: Record<string, { skeleton: string; script: string }> = {
+  arc: { skeleton: ARC_SKELETON, script: PAGE_SCRIPT },
+  page: { skeleton: PAGE_SKELETON, script: PAGE_SCRIPT },
+};
 
 /** What a page of a workstream is told: its folder, its numbered name and its arc. */
 export type Where = { workstream?: string; arc?: string; name?: string };
@@ -70,7 +88,7 @@ function workspaceName(folder: string | null): string {
 export function pageFromKind(kind: string, path: string, where: Where): { text: string; left: Array<{ slot: string; count: number; why: string }> } {
   const entry = PAGE_KINDS[kind];
   if (!entry) throw new Refusal(`\`${kind}\` is no kind of page. The kinds: ${Object.keys(PAGE_KINDS).join(" · ")}`);
-  const source = readFileSync(join(templatesDir(), entry.template), "utf8");
+  const source = entry.skeleton;
   const why = explanations(source);
   // Comments: the template's notes to its author are left out; a page keeps only what every page keeps.
   let text = source.replace(/<!--([\s\S]*?)-->/g, (whole, body: string) => (KEPT_COMMENT.test(body.replace(/\s+/g, " ").trim()) && !/^\s*RESTATES:/.test(body) ? whole : "")).replace(/^\s*\n/, "");

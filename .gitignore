@@ -15,7 +15,8 @@ __pycache__/
 #    a plugin's src/ imports only Node built-ins, and its dist/ bundles are committed ──
 node_modules/
 
-# the built artifacts: `spnutils repo artifacts gen` builds them
+# Built site folders left from before sites were datasets: nothing writes them now, and the running ingress still mounts
+# some; this entry goes with the folders once the ingress no longer mounts them.
 /artifacts/
 
 # ── screenshots taken while reviewing a page: a review leaves them, nothing ships them ──

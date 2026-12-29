@@ -83,6 +83,7 @@ import { checkActClaims, checkChangeReviewed, checkShownFile, checkFileChangeTab
 import { loopEvent, workName } from "../lib/loop-log.ts";
 import { readFileSync, readdirSync, rmSync, statSync, mkdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
+import { installedVersion, loadedVersion } from "../lib/plugin-version.ts";
 import { createHash } from "node:crypto";
 import { CORPUS_MARKER, checkCorpus } from "../checks/corpus.ts";
 import { replayPanels } from "../lib/panel.ts";
@@ -96,6 +97,8 @@ import { ARC_FILE, PREVIEW_FILE, approachOf, arcDataDir, arcStatus, stepsMayStar
 import { findWorkingDetail } from "../lib/working-detail.ts";
 import { checkCloseFormat } from "../checks/close-format.ts";
 import { checkDecidedAnchor } from "../checks/decided-anchor.ts";
+import { checkDirectionRecorded } from "../checks/direction-recorded.ts";
+import { recordsOf } from "../lib/order-records.ts";
 import { checkChangedCommand } from "../checks/changed-command.ts";
 import { checkApprovalPatches } from "../checks/split-plan.ts";
 import { readAreas, type AreaViews } from "../lib/areas.ts";
@@ -114,6 +117,7 @@ import { cacheState, goStandings, welcome } from "./orientation.ts";
 import { begin, span, end, settle, tagsOf } from "../../../../plugin-support-lib/src/lib/timing.ts";
 import { recordUsage, windowSize } from "../lib/usage.ts";
 import { outsideStageNote } from "../lib/person.ts";
+import { all as allRecords } from "../lib/workstream-records.ts";
 import { alreadyTold, deskReviewOf, runningNow, takeTold, arcsWrittenSince, fromWorkspace, named, noteCompactOffered, patchOf, readWindow, reposWritten, visitedWorkstreams, windowCompactOffered, windowGoes, windowSet, windowStays } from "../lib/window.ts";
 import { type PresenceState, readPresence } from "../lib/presence.ts";
 import { runbookFor, runbookLine, unmetMoments } from "../lib/runbooks.ts";
@@ -1827,6 +1831,16 @@ export function checkProposalRecorded(reply: string, root: string, mine: Set<str
   const named = [...new Set(withoutFences(reply).match(/\b[QSqs]\d+\b/g) ?? [])].map((one) => one.toLowerCase());
   const folders = scoped(openWorkstreamFolders(root), mine);
   const held = new Set<string>();
+  // A workstream of records holds its cards as QUESTION decisions, and their `Q<n>` is the count in order, shown by `decision add` and never written.
+  const dataset = recordsOf(root);
+  if (dataset !== null) {
+    const decisions = allRecords<{ workstreamId: string; kind: string }>(dataset, "decision");
+    for (const ws of folders) {
+      // The folder is padded (`051-x`) and the record's id is not (`51-x`).
+      const name = basename(ws).replace(/^0+(?=\d)/, "");
+      for (let n = 1; n <= decisions.filter((one) => one.workstreamId === name && one.kind === "QUESTION").length; n++) held.add(`q${n}`);
+    }
+  }
   for (const ws of folders) {
     for (const record of readQuestions(ws)) held.add(record.id);
     // A workstream argued before the records held its cards as anchors on the approach page.
@@ -1834,7 +1848,7 @@ export function checkProposalRecorded(reply: string, root: string, mine: Set<str
     if (page) { try { for (const found of readFileSync(page, "utf8").matchAll(/\bid="([qs]\d+)"/g)) held.add(found[1]); } catch { /* an unreadable page holds none */ } }
     for (const line of readJsonl(suggestionsFileOf(ws))) { const id = (line as { id?: unknown } | undefined)?.id; if (typeof id === "string") held.add(id); }
   }
-  const fix = "Record the proposal first: `spn-devex workstream question raise <workstream>/N<nnn> --file card.json` for a card, or `spn-devex workstream suggestion add <workstream>/N<nnn> \"<title>\"` for a suggestion, and name its number in this reply (RULE.DEVEX.WORKSPACE.493). A proposal puts each card in full under an **Open questions** heading at its end instead (RULE.DEVEX.WORKSPACE.711).";
+  const fix = "Record the proposal first: `spn-devex workstream decision add <workstream> --kind QUESTION --words \"<the question>\"` for a card, or `--kind SUGGESTION` for a suggestion (an old arc-shaped workstream: `question raise <workstream>/N<nnn> --file card.json` or `suggestion add <workstream>/N<nnn> \"<title>\"`), and name its number in this reply (RULE.DEVEX.WORKSPACE.493). A proposal puts each card in full under an **Open questions** heading at its end instead (RULE.DEVEX.WORKSPACE.711).";
   if (!named.length)
     return [{ check: "proposal-record", message: `This reply sets out lettered options and names no Q<n> or S<n> that records them. ${fix}` }];
   const missing = named.filter((one) => !held.has(one));
@@ -2238,6 +2252,33 @@ export function checkCompactOffer(root: string, transcript: string, mine: Set<st
   return [{ check: "window", message }];
 }
 
+/** The two versions the install offer compares, re-exported so the offer's cases read them beside it. */
+export { installedVersion, loadedVersion };
+
+/**
+ * AN INSTALL THAT CHANGED THE PLUGINS OFFERS A NEW WINDOW, ONCE (part of RULE.DEVEX.AGENT.103). A window runs on the hooks, skills, refs and
+ * runbooks it loaded, so when the installed version differs from the loaded one, and the developer is PRESENT (the same `readPresence` the
+ * window-size offer reads) and has not said to stay, the next clean point offers a new window in one line naming the version, with the
+ * handover first. Away, watching, told to stay, already offered for that version, or no change: nothing.
+ *
+ * @param loaded     the spn-devex version this window loaded, `loadedVersion()`
+ * @param installed  the newest install the machine records, `installedVersion()`
+ * @param presence   whether the developer is here, away or watching, as `readPresence` reads it
+ * @param stays      whether the developer said to stay in this window
+ * @param running    whether a row of this window's arcs is in progress: the offer waits for the clean point
+ * @param helper     whether a background helper of this window is out: the offer waits for it too
+ * @param offered    the installed version this window was already offered a new window for, or null
+ */
+export function checkInstallOffer(loaded: string | null, installed: string | null, presence: PresenceState, stays: boolean,
+                                  running: boolean, helper: boolean, offered: string | null): Warning[] {
+  if (!loaded || !installed || loaded === installed || offered === installed) return [];
+  if (presence !== "PRESENT" || stays || running || helper) return [];
+  const message = `The plugins were installed at spn-devex ${installed}, and this window still runs ${loaded}: its hooks, skills, refs and runbooks are the ones it loaded. ` +
+    "Write every open point and the handover first. Then end your reply with one line offering a new window, naming the version, so the next step runs on the new ones. " +
+    "The developer decides: if they say stay, say nothing more about it (RULE.DEVEX.AGENT.103). " + PERSON;
+  return [{ check: "window", message }];
+}
+
 // ---------------------------------------------------------------------------- the hook
 
 // MATCHES THE BUNDLED NAME TOO, BY EXACT BASENAME. This hook ships built as `dist/events/stop.mjs`,
@@ -2349,6 +2390,12 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     ...span({ group: "stop", action: "proposal-record" }, () => (deskOpen ? [] : checkProposalRecorded(reply, root, mine))),
     // A DECISION IS LOOKED UP AND NEVER INVENTED (RULE.DEVEX.AGENT.100): words that say the developer decided cite what holds it; a main window only.
     ...span({ group: "stop", action: "decided-anchor" }, () => (event.agent_id ? [] : checkDecidedAnchor(reply))),
+    // EVERY DIRECTION THE DEVELOPER GIVES IS A DECISION IN THE REPLY THAT QUOTES IT (F4.19): sent back once; a main window only.
+    ...span({ group: "stop", action: "direction-recorded" }, () => {
+      if (event.agent_id) return [];
+      const found = checkDirectionRecorded(reply, recordsOf(root));
+      return found.length && alreadyTold(root, session, "direction-recorded", found[0].message) ? [] : found;
+    }),
     // GATE 0, A FORM CHECK, AND GATE 2, A CLAIM OF DONE OR READY AFTER A COMMIT NO CHANGE REVIEW FOLLOWED (RULE.DEVEX.AGENT.202, .205, .206).
     // A main window only: the transcript is read only when the reply claims the work done, so an ordinary turn pays one pattern.
     ...span({ group: "stop", action: "proposal-marks" }, () => {
@@ -2462,8 +2509,13 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
         const sized = checkWindow(root, transcript, mine, running, presence.state, stays);
         if (sized.length) return withRunbook(sized, "new-window-offer");
         const offer = checkCompactOffer(root, transcript, mine, running, presence.state, stays, windowCompactOffered(root, session));
-        if (offer.length) noteCompactOffered(root, session);
-        return offer;
+        if (offer.length) { noteCompactOffered(root, session); return offer; }
+        // AN INSTALL THAT CHANGED THE PLUGINS (RULE.DEVEX.AGENT.103): offered once for each installed version, at this window's clean point.
+        const installed = installedVersion();
+        const fresh = checkInstallOffer(loadedVersion(), installed, presence.state, stays, running, helperOut(transcript.split("\n")),
+          readWindow(root, session).told["install-offer"] ?? null);
+        if (fresh.length && installed) alreadyTold(root, session, "install-offer", installed);
+        return fresh.length ? withRunbook(fresh, "new-window-offer") : [];
       } catch { return []; }
     }),
   ];

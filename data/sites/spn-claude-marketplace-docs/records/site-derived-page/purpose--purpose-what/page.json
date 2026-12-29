@@ -1,0 +1,628 @@
+{
+  "code": "PURPOSE_WHAT",
+  "slug": "what",
+  "status": "PUBLISHED",
+  "publishedAt": "2026-12-28T16:34:23.000Z",
+  "updatedAt": "2026-12-28T16:34:23.000Z",
+  "name": "What",
+  "mtype": "SEAT",
+  "categoryCode": "PURPOSE",
+  "language": "en-US",
+  "title": "What",
+  "description": "What you get from the marketplace: five plugins, each a mix of five kinds of instrument, installed from one public repository.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 4,
+  "keywords": [
+    "purpose",
+    "what",
+    "plugins",
+    "hooks",
+    "skills",
+    "refs",
+    "lenses"
+  ],
+  "summary": "What you get from the marketplace: five plugins, each a mix of five kinds of instrument (hooks, skills, references, lenses and agent briefs), the checkers that read a repository, and what the repository refuses to hold.",
+  "lenses": [
+    "ARCHITECT"
+  ],
+  "type": "PURPOSE_WHAT",
+  "docStatus": "DONE",
+  "restates": [
+    {
+      "path": "docs/01-purpose/04-what.md",
+      "seen": "8ecb2e5d85ca47a4f0c6a10407c181291a9a8a2d"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "What do you get from the marketplace? Five plugins that your agent loads, and the checkers that read a repository and report on it. This page holds what that gives you, the plugins and the five kinds of instrument, and what the repository refuses to hold."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "benefits",
+        "level": 2,
+        "text": "Benefits"
+      },
+      {
+        "mtype": "LIST",
+        "marker": "BULLET",
+        "items": [
+          {
+            "textParts": [
+              {
+                "mtype": "TEXT",
+                "text": "The standard is in the session.",
+                "style": {
+                  "marks": [
+                    "STRONG"
+                  ]
+                }
+              },
+              {
+                "mtype": "TEXT",
+                "text": " A rule fires at the moment a write would land, when a window opens or when a turn ends, because a hook is wired to that moment."
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "TEXT",
+                "text": "A skill carries its own steps.",
+                "style": {
+                  "marks": [
+                    "STRONG"
+                  ]
+                }
+              },
+              {
+                "mtype": "TEXT",
+                "text": " It loads when the work matches its description, so the standard for a task is in front of the agent when the task starts."
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "TEXT",
+                "text": "A restated rule does not drift unnoticed.",
+                "style": {
+                  "marks": [
+                    "STRONG"
+                  ]
+                }
+              },
+              {
+                "mtype": "TEXT",
+                "text": " A checker compares every file that carries one against the book."
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "TEXT",
+                "text": "A partner is served the same way.",
+                "style": {
+                  "marks": [
+                    "STRONG"
+                  ]
+                }
+              },
+              {
+                "mtype": "TEXT",
+                "text": " Every instrument reaches a partner through the public repository, with no grant to the book."
+              }
+            ],
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "domains",
+        "level": 2,
+        "text": "Domains"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The repository divides by plugin, and each plugin has its constructs in the "
+          },
+          {
+            "mtype": "LINK",
+            "text": "constructs",
+            "href": "page:DEVEX_OVERVIEW"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " seat."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "plugins-five",
+        "level": 3,
+        "text": "Plugins — five"
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "plugin",
+            "title": "Plugin"
+          },
+          {
+            "code": "carries",
+            "title": "Carries"
+          },
+          {
+            "code": "loaded-by",
+            "title": "Loaded by"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spn-devex"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The stage skills, the review panel and its lenses, the document checks and the orientation a window opens with",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "Every repository",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spn-product"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The skills that research an industry, shape a product's pages, render its business documents and review the pages before Build",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "Every repository, beside "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "spn-devex"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spn-surface"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The design, language and review skills, the surface standards and the guard over the Figma connector's scripts",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "An "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "APPS"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " repository"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spn-apps"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The apps skills and the write-time guards over naming and what proves a change",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "An "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "APPS"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " repository claiming "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "TS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "spn-infra"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The estate skills, the manifest and naming cards, and the guard over secrets and account identifiers",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "textParts": [
+                {
+                  "mtype": "TEXT",
+                  "text": "An "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "INFRA"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " repository"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
+        "foot": []
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Which plugins a repository loads follows from what it declares in "
+          },
+          {
+            "mtype": "CODE",
+            "text": "sprepo.json"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", so nobody picks by hand. The "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spnutils"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " command line reads the marketplace, installs the plugins and keeps the installed copies matching the source."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "instruments-five-kinds",
+        "level": 3,
+        "text": "Instruments — five kinds"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A plugin carries any mix of a hook, a skill, a reference, a lens and an agent brief."
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "instrument",
+            "title": "Instrument"
+          },
+          {
+            "code": "what-it-is",
+            "title": "What it is"
+          },
+          {
+            "code": "when-you-meet-it",
+            "title": "When you meet it"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "text": "A hook",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "Code the runtime calls for you, wired to a moment in the session",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "When a write would land, when a window opens, when a turn ends",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "text": "A skill",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "A stage's steps, loaded once the work matches its description",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "When you ask for the thing it covers, or name it directly",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "text": "A ref",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "A chapter restated as Markdown, stamped with what it read",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "When a skill loads it, or when you read one for the vocabulary",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "text": "A lens",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "One reviewer's viewpoint, with the authority that viewpoint carries",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "When a review is convened at a gate",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "text": "An agent brief",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "A persona a session can convene, bound by the tools it declares",
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "When work is delegated to a fresh context",
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
+        "foot": []
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Beside them sit the checkers: programs that read a repository and report on it, such as the document checks, the contract cycle check and the restatement drift check."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "guides",
+        "level": 3,
+        "text": "Guides"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Install the plugins puts the set into a workspace and proves it, and Run the suites runs the suites that prove the plugins."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "boundary",
+        "level": 2,
+        "text": "Boundary"
+      },
+      {
+        "mtype": "LIST",
+        "marker": "BULLET",
+        "items": [
+          {
+            "textParts": [
+              {
+                "mtype": "TEXT",
+                "text": "Not a place a rule is authored.",
+                "style": {
+                  "marks": [
+                    "STRONG"
+                  ]
+                }
+              },
+              {
+                "mtype": "TEXT",
+                "text": " A rule true of every repository belongs to the foundation book. What sits here restates a chapter and names it, so a checker can tell you when the two part company."
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "TEXT",
+                "text": "Not a package anything runs on.",
+                "style": {
+                  "marks": [
+                    "STRONG"
+                  ]
+                }
+              },
+              {
+                "mtype": "TEXT",
+                "text": " Nothing here is imported by a service or shipped to a consumer. The "
+              },
+              {
+                "mtype": "CODE",
+                "text": "@saasplane"
+              },
+              {
+                "mtype": "TEXT",
+                "text": " packages, the platform modules and the blueprint library travel through granted registries."
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "TEXT",
+                "text": "Not a repository with nodes.",
+                "style": {
+                  "marks": [
+                    "STRONG"
+                  ]
+                }
+              },
+              {
+                "mtype": "TEXT",
+                "text": " It declares "
+              },
+              {
+                "mtype": "CODE",
+                "text": "CLAUDE_MARKETPLACE"
+              },
+              {
+                "mtype": "TEXT",
+                "text": " in "
+              },
+              {
+                "mtype": "CODE",
+                "text": "sprepo.json"
+              },
+              {
+                "mtype": "TEXT",
+                "text": ", a world with no stack in it, so the apps and estate commands decline it by name, which is the right answer and not a gap."
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "TEXT",
+                "text": "Not a second copy of the book.",
+                "style": {
+                  "marks": [
+                    "STRONG"
+                  ]
+                }
+              },
+              {
+                "mtype": "TEXT",
+                "text": " A session gets the rules as far as it needs them; for the full argument a ref names the chapter and you read it there."
+              }
+            ],
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "It is for developers, who meet the plugins through their agent and never have to open them, and for "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spnutils"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", which reads the marketplace as a machine. It is not for somebody looking for the standards themselves, who reads the foundation book, nor for a team that wants to run SaaS Plane code, nor for a repository outside a SaaS Plane workspace."
+          }
+        ]
+      }
+    ]
+  }
+}

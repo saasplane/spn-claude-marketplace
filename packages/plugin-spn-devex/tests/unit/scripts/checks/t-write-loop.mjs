@@ -1,5 +1,5 @@
 // `checks/write-loop.ts` — after the agent writes a source file, Prettier, `spnutils apps check` and the tests its key reaches
-// (`spnutils repo prove --node <package> --tier unit,component`, or `--suite <file>` for a test file written) run in the
+// (`spnutils repo prove --node <package> --tier unit`, then `--tier component` — the CLI takes one tier at a time — or `--suite <file>` for a test file written) run in the
 // background, and the outcome comes back as one line (RULE.DEVEX.WORKSPACE.712, RULE.DEVEX.UTILS.542).
 //
 // Each case builds a throwaway TypeScript repository with a node in it and puts a stand-in `spnutils`
@@ -114,8 +114,8 @@ console.log("\n=== a written file is checked, and the tests its key reaches run,
   const note = await outcome(top, first.session_id);
   ok("[MKT.HOOKS.96] the outcome comes back as one line naming the file and the result", typeof note === "string" && !note.includes("\n") && note.includes("pkg/src/app/tested.ts") && /passed/.test(note), String(note));
   const calls = logOf("with-tests");
-  ok("[MKT.HOOKS.95] it asked `apps check` for the package and `repo prove --node <package> --tier unit,component` for the tests whose key reaches the file, from the top",
-    calls.length === 2 && calls.every((call) => realpathSync(call.split("|")[0]) === top) && calls[0].split("|")[1] === "apps check pkg" && calls[1].split("|")[1] === "repo prove --node pkg --tier unit,component", JSON.stringify(calls));
+  ok("[MKT.HOOKS.95] it asked `apps check` for the package and `repo prove --node <package> --tier unit` and `--tier component` (one tier each, as the CLI takes) for the tests whose key reaches the file, from the top",
+    calls.length === 3 && calls.every((call) => realpathSync(call.split("|")[0]) === top) && calls[0].split("|")[1] === "apps check pkg" && calls[1].split("|")[1] === "repo prove --node pkg --tier unit" && calls[2].split("|")[1] === "repo prove --node pkg --tier component", JSON.stringify(calls));
   ok("[MKT.HOOKS.96] the line is said once", writeLoopNote({ tool_name: "Write", hook_event_name: "PostToolUse", cwd: top, session_id: first.session_id, tool_input: { file_path: join(top, "pkg/README.md") } }, WORKER) === null);
 
   const testFile = repo("test-file");
@@ -136,7 +136,7 @@ console.log("\n=== a package that fails `apps check` is reported in the one line
   const note = await outcome(top, call.session_id);
   ok("[MKT.HOOKS.96] a failed `apps check` is FAILED in the one line, naming the first line the tool said and the package it ran on",
     typeof note === "string" && !note.includes("\n") && /FAILED/.test(note) && note.includes("check (error TS2322: Type 'string' is not assignable to type 'number'.)") && note.includes("pkg/src/app/tested.ts"), String(note));
-  ok("[MKT.HOOKS.96] the line names the command that proves the tests, so the failure is rerun by hand", typeof note === "string" && note.includes("spnutils repo prove --node pkg --tier unit,component"), String(note));
+  ok("[MKT.HOOKS.96] the line names the command that proves the tests, so the failure is rerun by hand", typeof note === "string" && note.includes("spnutils repo prove --node pkg --tier unit and spnutils repo prove --node pkg --tier component"), String(note));
   ok("[MKT.HOOKS.95] the failed check was asked for the package, from the top", logOf("check-fails")[0]?.split("|")[1] === "apps check pkg", JSON.stringify(logOf("check-fails")));
 
   const old = repo("check-unknown");

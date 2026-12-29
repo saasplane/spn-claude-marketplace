@@ -1,0 +1,355 @@
+{
+  "code": "DEVEX_OVERVIEW",
+  "slug": "overview",
+  "status": "PUBLISHED",
+  "publishedAt": "2026-12-29T08:48:42.000Z",
+  "updatedAt": "2026-12-29T08:48:42.000Z",
+  "name": "spn-devex",
+  "mtype": "CATEGORY",
+  "categoryCode": "DEVEX",
+  "language": "en-US",
+  "title": "spn-devex",
+  "description": "The plugin every SaaS Plane repository loads: its folder, its code, its commands, its page production, and the skills and personas a session reads.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 3,
+  "keywords": [],
+  "summary": "The model behind the plugin every SaaS Plane repository loads — the folder that delivers it, the code the runtime calls, the commands run by name, the page production, and the skills, restatements, viewpoints and personas a session reads.",
+  "lenses": [
+    "ARCHITECT",
+    "SERVER_DEV"
+  ],
+  "docStatus": "PLANNING",
+  "restates": [
+    {
+      "path": "docs/02-constructs/01-devex/README.md",
+      "seen": "41388d1a976a06d2a841813a0121e2cdf75d84d0"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The model for the plugin every repository loads, whatever world it declares. One file per construct, in an order where nothing appears before something it depends on."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Read the first two before anything else. The plugin is the container, and the hook is the shape every piece of running code here takes. Everything below them is one kind of thing that container can hold."
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "construct",
+            "title": "Construct"
+          },
+          {
+            "code": "what-it-is",
+            "title": "What it is"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "The Plugin",
+                  "href": "page:DEVEX_PLUGIN"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "One folder holds everything a rule needs to reach a running session.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Hooks",
+                  "href": "page:DEVEX_HOOKS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "A hook is how a rule gets asked again, every single time, instead of trusted from memory.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Refs",
+                  "href": "page:DEVEX_REFS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "A copy of a rule that says the moment it has fallen behind.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Agents",
+                  "href": "page:DEVEX_AGENTS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "A second reader, convened for just one turn, who holds only what its own file grants it.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Skills",
+                  "href": "page:DEVEX_SKILLS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "A skill only loads when the work in front of you actually matches it.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Scripts",
+                  "href": "page:DEVEX_SCRIPTS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "Every file a plugin can run lives in one folder, sorted by what calls it.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Providers",
+                  "href": "page:DEVEX_PROVIDERS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "Everything that changes with a stack or a cloud lives in one folder, and nowhere else.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Tests",
+                  "href": "page:DEVEX_TESTS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "A suite sits at the same path as the file it proves, so nothing has to be searched for.",
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
+        "foot": []
+      },
+      {
+        "mtype": "HEADING",
+        "id": "devex",
+        "level": 2,
+        "text": "devex"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "A grammar shared by all four lives here, and the domain plugins restate none of it.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " The same hook grammar governs a check here and one in "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-apps"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", so a question about "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "what a hook is",
+            "style": {
+              "marks": [
+                "EMPHASIS"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " has one answer and one place: "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-devex"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "'s hook set. A domain plugin's chapter says what its own checks decide, never what a check is."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "That is what keeps the division by plugin from splitting one concept across four plugins.",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " Dividing by delivery has one risk: a reader with a general question, such as "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "what is a hook?",
+            "style": {
+              "marks": [
+                "EMPHASIS"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", might have to guess which plugin answers it. That risk does not arise here. A general answer is never in a domain plugin; it is in the one every repository loads — for the hook, in "
+          },
+          {
+            "mtype": "LINK",
+            "text": "`spn-devex`'s hooks construct",
+            "href": "page:DEVEX_HOOKS"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "the-five-instrument-kinds-are-a-shape-not-a-seat",
+        "level": 3,
+        "text": "The five instrument kinds are a shape, not a seat"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Plugin · hook · skill · ref · agent are what an instrument can be",
+            "style": {
+              "marks": [
+                "STRONG"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", and every one of them is defined once, in "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-devex"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". They are a vocabulary the four domains are written in rather than a division of the tree — which is why you will find "
+          },
+          {
+            "mtype": "TEXT",
+            "text": "the hook set",
+            "style": {
+              "marks": [
+                "EMPHASIS"
+              ]
+            }
+          },
+          {
+            "mtype": "TEXT",
+            "text": " as a chapter under "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-devex"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and never as a folder of its own."
+          }
+        ]
+      }
+    ]
+  }
+}

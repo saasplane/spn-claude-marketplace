@@ -5,7 +5,7 @@
   "title": "Mark a milestone",
   "stage": "build",
   "owner": "spn-devex",
-  "version": 2,
+  "version": 3,
   "triggers": [
     "a pull request merges",
     "a release ships",
@@ -16,13 +16,13 @@
     {
       "id": "stamp",
       "do": "Stamp the orders, changes and releases the milestone moved",
-      "command": "spn-devex workstream order step done",
+      "command": "spn-devex workstream order step done <order-id> <n> --proof \"…\"",
       "rule": "RULE.DEVEX.WORKSPACE.275"
     },
     {
       "id": "event",
       "do": "Write the milestone as an event line on the workstream",
-      "command": "spn-devex workstream release ship",
+      "command": "spn-devex workstream release ship <release-id> --version <repo>=<version> [--pr <repo>=<url>]",
       "rule": "RULE.DEVEX.WORKSPACE.275"
     },
     {
@@ -57,7 +57,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/milestone.md",
         "section": null,
-        "seen": "41bf2410"
+        "seen": "1ea07885"
       }
     ]
   }
@@ -66,7 +66,7 @@
 
 # Mark a milestone
 
-`Runbook: build · spn-devex · v2`
+`Runbook: build · spn-devex · v3`
 
 A step called by the [pull request](pr-and-merge.md), the [release](candidate-and-release.md) and the close, so that a moment of progress leaves a record on the workstream.
 
@@ -76,13 +76,11 @@ A pull request has merged, a release has shipped, an order has landed or a works
 
 ## Steps
 
-1. Stamp the orders, changes and releases the moment moved: `spn-devex workstream order step done <order> <n> --proof …` for a step, `spn-devex workstream release ship` for a release.
+1. Stamp the orders, changes and releases the moment moved: `spn-devex workstream order step done <order> <n> --proof …` for a step, `spn-devex workstream release ship <release-id> --version <repo>=<version> [--pr <repo>=<url>]` for a release.
 2. Write the milestone as an event line on the workstream; the command that moved the record writes it.
 3. Delivery redraws from the records at build, so no progress line is typed.
 4. Say it to the developer in one warm line.
 5. After a group of changes, run the change reviewer before the work is called ready; ready needs that review and a passing proof.
-
-**A workstream of the old shape** stamps rows with `spn-devex workstream row state`, writes the note in the arc's log with `spn-devex workstream row note`, and writes the progress line with `spn-devex workstream progress write`.
 
 ## Done when
 
@@ -90,4 +88,4 @@ No check reads whether a release or a pull request left an event line. `confirme
 
 ## Why
 
-Releases, pull requests and planned workstreams can pass with no log note, no stamped row and no warm line when the work runs inside scripts, because nothing then triggers `row state` or `report write`, and a rule that lives only in prose is not read.
+Releases, pull requests and planned workstreams can pass with no event line, no stamped order step and no warm line when the work runs inside scripts, because nothing then triggers `order step done` or `release ship`, and a rule that lives only in prose is not read.

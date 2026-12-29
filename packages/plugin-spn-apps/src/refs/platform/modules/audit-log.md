@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/07-audit-log/",
-        "seen": "c14a9a4d"
+        "seen": "678a31d8"
       }
     ]
   }

@@ -385,28 +385,27 @@ const withAreas = () => repo({
     filesUnder(join(root, ARTIFACTS)).filter((path) => path.endsWith(".html") && path !== ARTIFACT_INDEX).sort());
 }
 
-// ---------------------------------------------------------------------------- a template of the form before
+// ---------------------------------------------------------------------------- the shell is the tool's own, and the styles must be cut
 
 {
+  // The book keeps no HTML template (F2.14), so the index shell is held in the tool's code and no template folder is read: a missing or
+  // empty SPN_TEMPLATES changes nothing.
   const root = withAreas();
-  const templates = join(BASE, "templates-before");
-  mkdirSync(join(templates, "docs", "pages"), { recursive: true });
-  writeFileSync(join(templates, "docs", "pages", "index-template.html"), "<title>Index</title>\n<style>.tree{}</style>\n<div class=\"index\"></div>\n");
-  const refused = index(["write", root], { SPN_TEMPLATES: templates });
-  ok("a template that links no shared stylesheet is refused in the one wording, and no index is written",
-    refused.code === 1 && refused.out.includes(OWN_COPY) && !existsSync(join(root, INDEX)), refused.out);
+  const missing = index(["write", root], { SPN_TEMPLATES: join(BASE, "templates-not-there") });
+  ok("the index is written from the tool's own shell, whatever SPN_TEMPLATES names", missing.code === 0 && existsSync(join(root, INDEX)), missing.out);
 
   const none = join(BASE, "styles-none");
   mkdirSync(none);
   const unpinned = join(BASE, "styles-unpinned");
   mkdirSync(unpinned);
   writeFileSync(join(unpinned, "versions.json"), JSON.stringify({ "4.0.0": {} }));
-  const noHash = index(["write", root], { SPN_STYLES: unpinned });
+  const fresh = withAreas();
+  const noHash = index(["write", fresh], { SPN_STYLES: unpinned });
   ok("[MKT.SCRIPTS.178] a version with no integrity hash is refused by name, and no index is written",
-    noHash.code === 1 && noHash.out.includes("version 4.0.0 has no integrity hash") && !existsSync(join(root, INDEX)), noHash.out);
-  const uncut = index(["write", root], { SPN_STYLES: none });
+    noHash.code === 1 && noHash.out.includes("version 4.0.0 has no integrity hash") && !existsSync(join(fresh, INDEX)), noHash.out);
+  const uncut = index(["write", fresh], { SPN_STYLES: none });
   ok("with no version cut the command stops and writes no index",
-    uncut.code === 1 && uncut.out.includes("no version of the shared styles was cut") && !existsSync(join(root, INDEX)), uncut.out);
+    uncut.code === 1 && uncut.out.includes("no version of the shared styles was cut") && !existsSync(join(fresh, INDEX)), uncut.out);
 }
 
 console.log("\n=== the head card opens the index itself, at its default page");

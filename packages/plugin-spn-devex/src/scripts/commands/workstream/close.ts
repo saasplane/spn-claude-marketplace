@@ -9,7 +9,8 @@
 // Runs the retrospective, then the close gate, stamps the approach page DONE and moves the folder into `closed/`. A go that `go check` finds
 // anything in refuses the close before the gate runs, and a refused close leaves the page and the folder as they were.
 
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { workstreamsDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
@@ -18,13 +19,15 @@ import { logFiles, telemetryFolder } from "../../../../../plugin-support-lib/src
 import { rowArcAddress, rowInWorkstream, stageOf } from "../../../../../plugin-support-lib/src/lib/telemetry-values.ts";
 import { isTestCommand } from "../../checks/test-run.ts";
 import { closeValueRefusals } from "../../checks/workstream-state.ts";
-import { goFileOf } from "../../lib/go-plan.ts";
+import { goFileOf, readGo } from "../../lib/go-plan.ts";
 import { USAGE_LOG } from "../../lib/usage.ts";
 import { approachOf, arcIdsOf, logFileOf, readJson, readJsonl, suggestionName, suggestionOpen, suggestionsFileOf, suggestionsOf, unlandedItems, workspaceOf, writeJsonl, writeWhole } from "../../lib/workstream.ts";
 import { OUTCOMES, cardName, suggestionFaults, type Suggestion } from "../../lib/workstream-schema.ts";
 import { readSplit, type SplitRow } from "../debug/cost.ts";
 import { checkGo, renameGo } from "./go.ts";
 import { workstreamNamed } from "./_shared.ts";
+import { closeFaults } from "../../lib/record-lifecycle.ts";
+import { recordsOf } from "../../lib/order-records.ts";
 
 export const describe = "close a workstream: run the close gate, stamp the approach page DONE, and move the folder into closed/";
 export const usage = "<workstream>";
@@ -290,6 +293,109 @@ function retrospective(ws: string, root: string): string[] {
   return raised;
 }
 
+/** One worktree of the workstream's set: its folder, and what it holds that a removal would lose. */
+export type WorktreeState = { path: string; dirty: boolean; unpushed: boolean };
+
+const gitOut = (cwd: string, args: string[]): string | null => {
+  try { return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; }
+};
+
+/**
+ * THE WORKTREES OF A WORKSTREAM ARE REMOVED BEFORE IT CLOSES (F12.43). The set stands in `<workspace>/.worktrees/<workstream folder>/<repository>`.
+ * Each member is read: `git status --porcelain` for uncommitted work, and whether its HEAD is reachable from a remote branch
+ * (`git branch -r --contains HEAD`); no remote holding it means the commits are unpushed. A member that is clean and pushed is merged work that
+ * only needs removing. Nothing here removes anything and nothing is forced: removal is `spnutils workspace worktree remove <number>`.
+ */
+export function worktreesOf(root: string, ws: string): WorktreeState[] {
+  const set = join(root, ".worktrees", basename(ws));
+  if (!existsSync(set)) return [];
+  return readdirSync(set)
+    .map((name) => join(set, name))
+    .filter((path) => existsSync(join(path, ".git")))
+    .map((path) => ({
+      path,
+      dirty: (gitOut(path, ["status", "--porcelain"]) ?? "x") !== "",
+      unpushed: (gitOut(path, ["branch", "-r", "--contains", "HEAD"]) ?? "") === "",
+    }));
+}
+
+/** The refusal naming each worktree still standing and what it holds, or null where none stands. */
+export function worktreeRefusal(root: string, ws: string): string | null {
+  const standing = worktreesOf(root, ws);
+  if (!standing.length) return null;
+  const number = basename(ws).split("-")[0];
+  const what = (one: WorktreeState): string =>
+    one.dirty ? "has uncommitted changes: save them as a patch under the arc's work folder, commit or drop them first"
+      : one.unpushed ? "holds commits no remote branch has: push them first"
+        : "is merged and clean";
+  return `${standing.length === 1 ? "a worktree of this workstream still stands" : `${standing.length} worktrees of this workstream still stand`}: ` +
+    `${standing.map((one) => `${one.path} ${what(one)}`).join(" · ")}. Remove the set with \`spnutils workspace worktree remove ${number}\` once each one is clean and pushed; ` +
+    "it never forces, and a recursive delete is never the way (F12.43)";
+}
+
+/** A repository's newest landed full run, with when it started, and the workstream's newest commit there; a stale run is the first older one. */
+export type StaleRun = { repo: string; part: string; started: string; commit: string; committed: string; arc: string };
+
+/**
+ * THE FULL RUN IS NEWER THAN THE LAST COMMIT (RULE.DEVEX.WORKSPACE.778). For each repository a go's full run has landed in, the start of its
+ * newest landed full part, read from the arc's log (`<part> started`), is compared with the newest commit in `<root>/<repo>` whose message
+ * names the workstream. A later commit is a change the full run did not prove. A repository git cannot read, or with no such commit, passes.
+ */
+export function staleFullRuns(root: string, ws: string, commitOf: (repo: string) => { sha: string; at: string } | null = (repo) => newestCommit(root, repo, basename(ws))): StaleRun[] {
+  const newest = new Map<string, { part: string; started: string; arc: string }>();
+  for (const arc of arcIdsOf(ws)) {
+    let plan; try { plan = readGo(ws, arc); } catch { plan = null; }
+    if (!plan) continue;
+    const startedAt = new Map<string, string>();
+    for (const line of readJsonl(logFileOf(ws, arc)) as Array<{ at?: string; kind?: string; note?: string }>) {
+      const match = line.kind === "go" && typeof line.note === "string" ? /^(full-\S+) started$/.exec(line.note) : null;
+      if (match && line.at) startedAt.set(match[1], line.at);
+    }
+    for (const part of plan.parts) {
+      if (part.work !== "TEST" || !part.id.startsWith("full-") || part.state !== "landed") continue;
+      const started = startedAt.get(part.id);
+      if (!started) continue;
+      const held = newest.get(part.repo);
+      if (!held || Date.parse(started) > Date.parse(held.started)) newest.set(part.repo, { part: part.id, started, arc });
+    }
+  }
+  const out: StaleRun[] = [];
+  for (const [repo, run] of newest) {
+    const commit = commitOf(repo);
+    if (commit && Date.parse(commit.at) > Date.parse(run.started)) out.push({ repo, ...run, commit: commit.sha, committed: commit.at });
+  }
+  return out;
+}
+
+/** A file the switch-back writes: a manifest, the workspace file or the lockfile, anywhere in the repository. */
+const PINS_FILE = /(?:^|\/)(?:package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml)$/;
+
+/**
+ * The newest commit on any branch of `<root>/<repo>` whose message names the workstream and that changes more than pins, or null.
+ * A commit that only moves the manifests and the lockfile is the switch-back the final phase makes after its full run
+ * (RULE.DEVEX.FUNCTION.143), so it is no change the full run had to prove.
+ */
+export function newestCommit(root: string, repo: string, workstream: string): { sha: string; at: string } | null {
+  const lines = gitOut(join(root, repo), ["log", "--all", "--format=%h %cI", "--fixed-strings", `--grep=${workstream}`]);
+  for (const line of (lines ?? "").split("\n").filter(Boolean)) {
+    const [sha, at] = line.split(" ");
+    if (!sha || !at) continue;
+    const files = (gitOut(join(root, repo), ["show", "--name-only", "--format=", sha]) ?? "").split("\n").filter(Boolean);
+    if (files.length > 0 && files.every((file) => PINS_FILE.test(file))) continue;
+    return { sha, at };
+  }
+  return null;
+}
+
+/** The refusal naming each repository whose newest full run is older than its last commit, and the next full run to start. */
+export function staleRefusal(ws: string, stale: readonly StaleRun[]): string | null {
+  if (!stale.length) return null;
+  const next = (run: StaleRun): string => { const n = /-(\d+)$/.exec(run.part); return `${run.part.replace(/-\d+$/, "")}-${n ? Number(n[1]) + 1 : 2}`; };
+  return stale.map((run) => `${run.repo}'s newest full run, ${run.part}, started ${run.started}, before its last commit for ${basename(ws)}, ${run.commit} at ${run.committed}; ` +
+    `derive the plan again and start its next full run, \`workstream go start ${basename(ws)}/${run.arc} ${next(run)}\``).join(" · ") +
+    " (RULE.DEVEX.WORKSPACE.778)";
+}
+
 /** The refusal naming each suggestion that reads raised or shaped, the retrospective's included, or null where none does. */
 function openRefusal(ws: string): string | null {
   const open = suggestionsOf(ws).filter(suggestionOpen);
@@ -298,10 +404,33 @@ function openRefusal(ws: string): string | null {
     "Decide, park or drop each with `workstream suggestion state` before the workstream closes (RULE.DEVEX.WORKSPACE.489)";
 }
 
+/** `close` on a DOMAINS workstream: the gate reads the records; where it holds, the record is stamped CLOSED with the day. */
+function closeRecord(records: string, ref: string, root: string): number {
+  const faults = closeFaults(records, ref);
+  const standing = worktreeRefusal(root, ref);
+  if (standing) faults.push(standing);
+  if (faults.length) return refuse(`${ref} is not ready to close: ${faults.join("; ")}`);
+  const file = join(records, "workstreams-workstream", `${ref}.json`);
+  const held = JSON.parse(readFileSync(file, "utf8"));
+  const day = new Date().toISOString().slice(0, 10);
+  writeWhole(file, `${JSON.stringify({ ...held, status: "CLOSED", closedAt: day, updatedAt: day }, null, 2)}\n`);
+  mkdirSync(join(records, "workstreams-workstream", ref), { recursive: true });
+  appendFileSync(join(records, "workstreams-workstream", ref, "events.jsonl"), `${JSON.stringify({ at: new Date().toISOString(), what: "close" })}\n`);
+  console.log(`ok · ${ref} closed`);
+  return 0;
+}
+
 export function run(args: string[]): number {
   const words = readWords(args);
   const [ref, ...more] = words.paths;
   if (more.length) throw new UsageFault("takes one workstream.");
+  const dataset = (() => { const where = workspaceOf(); return where ? recordsOf(where) : null; })();
+  if (ref && dataset && existsSync(join(dataset, "workstreams-workstream", `${ref}.json`))) {
+    const where = workspaceOf();
+    if (!where) throw new UsageFault("runs inside a workspace.");
+    if (JSON.parse(readFileSync(join(dataset, "workstreams-workstream", `${ref}.json`), "utf8")).status === "CLOSED") return refuse(`${ref} is already closed`);
+    return closeRecord(dataset, ref, where);
+  }
   const ws = workstreamNamed(ref);
   const root = workspaceOf();
   if (!root) throw new UsageFault("runs inside a workspace.");
@@ -313,6 +442,10 @@ export function run(args: string[]): number {
   // A SUGGESTION LEFT OPEN IS A CHOICE NOBODY MADE (RULE.DEVEX.WORKSPACE.489): the close names each one, before anything is stamped, raised or moved.
   const undecided = openRefusal(ws);
   if (undecided) return refuse(undecided);
+
+  // A WORKTREE LEFT STANDING IS SPACE NOBODY WILL CLAIM BACK (F12.43): the close names each one and the command that removes the set.
+  const standing = worktreeRefusal(root, ws);
+  if (standing) return refuse(standing);
 
   // A DECISION IS MADE ONCE, IN A DOCUMENT (RULE.DEVEX.WORKSPACE.676): a decided card or suggestion with no `landedIn` refuses the close.
   const unlanded = unlandedItems(ws);
@@ -333,6 +466,10 @@ export function run(args: string[]): number {
     if (!existsSync(goFileOf(ws, arc))) continue;
     if (checkGo([`${basename(ws)}/${arc}`]) !== 0) return refuse(`the go of ${arc} is not whole: \`workstream go write\` derives it again`);
   }
+
+  // A CHANGE AFTER THE FULL RUN IS NOT PROVED (RULE.DEVEX.WORKSPACE.778): a repository whose newest full run is older than its last commit refuses.
+  const stale = staleRefusal(ws, staleFullRuns(root, ws));
+  if (stale) return refuse(stale);
 
   // The retrospective runs before the gate: it only reads rows and raises suggestions, and a refused close keeps what it raised.
   const raised = retrospective(ws, root);

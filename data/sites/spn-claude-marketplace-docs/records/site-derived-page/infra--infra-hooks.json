@@ -1,0 +1,8 @@
+{
+  "id": "infra--infra-hooks",
+  "isActive": true,
+  "path": "infra/infra-hooks.page.json",
+  "areaCode": null,
+  "source": "docs/02-constructs/04-infra/02-hooks.md",
+  "page": "file:page.json"
+}

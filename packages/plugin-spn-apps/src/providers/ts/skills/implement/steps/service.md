@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/02-app/01-services.md",
-        "seen": "d2d0faa5"
+        "seen": "d9c29faa"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/02-app/02-repositories.md",
-        "seen": "18bb7bad"
+        "seen": "063a3b6f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/06-service.md",
@@ -21,7 +21,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/03-structure.md",
-        "seen": "95f206c3"
+        "seen": "8f149388"
       }
     ]
   }

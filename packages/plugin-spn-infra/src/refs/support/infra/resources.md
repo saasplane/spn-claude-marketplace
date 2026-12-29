@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/04-resources.md",
-        "seen": "d72c9479"
+        "seen": "264dca6d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/04-resources/",
-        "seen": "3d55df4a"
+        "seen": "bb3129a8"
       }
     ]
   }
@@ -20,13 +20,50 @@
 
 **Source of truth:** the foundation book's `docs/02-constructs/02-support/05-infra/04-resources.md` and `docs/04-capabilities/02-support/05-infra/04-resources/`. Read this card as the restatement; the book governs.
 
+## Three levels, one grammar
+
+**Resources are declared at three levels, each keyed by its level** (`RULE.SUPPORT.INFRA.176` · MUST · skill:spn-infra/implement). The organization's file holds `resources.organization`; a platform's holds `resources.shared` and `resources.environment`, with the spaces inside the environment's. Anything not declared is not created.
+
+| | Organization | Shared (once per workload) | Environment | Space |
+| --- | --- | --- | --- | --- |
+| declared in | `resources.organization` | `resources.shared` | `resources.environment` | `resources.environment.spaces[]` |
+| stood | once, in the home region (`providers.cloud.home`) | once for each workload that has an environment, `np` and `prod`, in the home region | in every environment | in its environment |
+| static pair | `{org}-s3-static[-private]` | `{org}-{spc}-{workload}-s3-static[-private]` | `{org}-{spc}-{env}-s3-static[-private]` | — |
+| database | only when declared: `{org}-rds-main` | only when declared: `{org}-{spc}-{workload}-rds-main` | always, total with the other three engines | when the space declares one |
+| baseline schemas | `migration` | `migration` | `migration`, `platform`, `product` | `migration` |
+| key prefix | `{ORG}_` | `{SPC}_SHARED_` | `{SPC}_` | `{SPC}_{SPACE}_` |
+| read by | the organization's apps and modules | the environments of that workload alone; an app adds the shared keys in its env file | that environment | rows with `space` |
+
+The three levels stand in the accounts and clusters the estate already has; only the organization ever adds a cluster:
+
+```text
+level         account                            cluster                                  holds
+────────────  ─────────────────────────────────  ───────────────────────────────────────  ─────────────────────────────────────────
+organization  its internal account, home region  {org}-internal-{region} and {org}-obs,   static pair · database if declared ·
+                                                 only with the first org app or module    apps.organization · modules.organization
+shared np     {org}-{spc}-np, home region        the non-production cluster               np static pair · database if declared ·
+                                                 (none of its own)                        apps.shared np copies
+shared prod   {org}-{spc}-prod, home region      a production environment's cluster       prod static pair · database if declared ·
+                                                 in the home region (none of its own)     apps.shared prod copies
+environment   its workload's account             NP: the shared non-production cluster ·  static pair · engines · spaces ·
+                                                 PROD: the environment's own              apps.environment
+```
+
+Read it down the cluster column: every level but the organization runs on a cluster a workload already pays for, so a shared level costs its pods and its pair, and a fresh organization costs no compute until its first app.
+
+- **Each level's keys carry their own prefix.** An organization app reads `{ORG}_…` keys (`SPN_…` for SaaS Plane's). A platform's settings that point at the organization's static pair use `{SPC}_ORGANIZATION_STATIC_…`. The shared prefix `{SPC}_SHARED_…` resolves through each environment's composition to that environment's own workload's shared level, so one key name serves `np` and `prod`.
+- **The template writes each level's `static` block**, and `infra validate` refuses a level without one; a database or any other family is added only for a need.
+- **Boundaries hold** (`RULE.SUPPORT.INFRA.185` · MUST · skill:spn-infra/implement). The organization never routes to a platform; platforms share nothing; `NP` never writes into `PROD`; each environment keeps its own keys, roles and database; a shared store is read only by the environments of its own workload.
+- **Hosting at the shared level:** under `np` with `CLUSTER` environments the shared database runs as pods in a `shared` namespace of the NP cluster, otherwise it is managed; under `prod` it is managed. The shared level adds no cluster.
+- **Locally** every level stands on the machine: the organization's static pair on its own MinIO, a shared level's on the platform's, and a declared organization or shared database as a database of its own on the machine's Postgres, with no new port.
+
 ## What a resource is
 
 A resource is a backing service that holds state: a database, a cache, a queue, or object storage. A running process can be restarted; a lost row cannot — that is why the estate treats resources differently from everything else it stands up.
 
 **A platform declares which engine fills each family, and at what version — that is the whole ask.** The four engine families are the **platform baseline, total by contract**: every family is present, and no application selects among them (decision `DEC.SUPPORT.INFRA.050`). Declaring an engine buys its **baseline interior** — the invariant SaaS Plane ships with the blueprint: the role architecture and its per-application factory, the access model, the disabled default users, the naming policy. That interior versions with the blueprint pin and is identical on a laptop and in the cloud.
 
-| Type (`SPEstateResourceType`, one family per key on `SPInfraEstateResourcesPlatform`) | The estate supplies | The app's derived share |
+| Type (`SPEstateResourceType`, one family per key on `SPInfraEstateResourcesEnvironment`) | The estate supplies | The app's derived share |
 | --- | --- | --- |
 | `DATABASE` | the server; the platform, product and migration schemas; the default role groups | a role set at its own coordinate; its migrations own its DDL |
 | `CACHE` | one instance, one logical database, read-write and read-only groups | a key prefix at its own coordinate |
@@ -67,7 +104,7 @@ A shared schema joins the default group. **A `dedicated` schema mints its own se
 
 ## Resource spaces — the second extension axis
 
-Beside the platform resources, a platform may declare named per-need data worlds:
+Inside `resources.environment`, beside the environment's engines, a platform may declare named per-need data worlds in `spaces[]`:
 
 ```ts
 export interface SPInfraEstateSpace {
@@ -79,7 +116,7 @@ export interface SPInfraEstateSpace {
 }
 ```
 
-**A space is per-need where the platform resources are total.** A family absent from a space is not stood at all. Its database family speaks the baseline's own grammar — the same `schemas` rows, the same `users` grant rows. A space's storage is the default store alone unless it names more, as `"storage": { "mtype": "OBJECT" }`. A space owns no applications, no accounts, no domains; an application binds to one by the `space` key on its registration row, and an absent key means the platform resources answer. A row that names a space may also keep the platform, and its deployment is then given both sets of settings. An application still declares no demand — selecting a space is passing a code.
+**A space is per-need where the environment resources are total.** A family absent from a space is not stood at all. Its database family speaks the baseline's own grammar — the same `schemas` rows, the same `users` grant rows. A space's storage is the default store alone unless it names more, as `"storage": { "mtype": "OBJECT" }`. A space owns no applications, no accounts, no domains; an application binds to one by the `space` key on its registration row, and an absent key means the platform resources answer. A row that names a space may also keep the platform, and its deployment is then given both sets of settings. An application still declares no demand — selecting a space is passing a code.
 
 **A space carries its platform's code** (`RULE.SUPPORT.INFRA.112` · MUST · skill:spn-infra/implement). Every name the estate publishes for a space starts with the platform's code and then the space's code.
 
@@ -100,7 +137,7 @@ A prefix is one word for a platform and two words for a space. A space's code mu
 
 ## A module owns its own world
 
-A module's resources are its own engine instances, in its own world, under the module's own purpose code — **never databases or schemas inside the platform's engines** (`RULE.SUPPORT.INFRA.053` · MUST · skill:spn-infra/implement). A module that migrates itself is structurally the administrator of *something*, so it owns the whole world its administrator role reaches. **The estate standardizes the boundary — the world code, its host labels, the local ports it derives inside the platform's declared range, its placement, a private configuration seat, a ledger seat, and the standing guardrails — and never the interior.** Which resources a module stands, and how its blueprint stands them, is the module's own business. A module's placement is `layer`, `after` and `hosting` on its `modules[]` entry; its config vocabulary is its own, free-form through the entry's `config: {}`, with no standardized module config variables and no estate-declared families, and a module never carries a `space` key. How a module reaches applications through the configuration plane is a separate topic, restated in the modules card.
+A module's resources are its own engine instances, in its own world, under the module's own purpose code — **never databases or schemas inside the platform's engines** (`RULE.SUPPORT.INFRA.053` · MUST · skill:spn-infra/implement). A module that migrates itself is structurally the administrator of *something*, so it owns the whole world its administrator role reaches. **The estate standardizes the boundary — the world code, its host labels, the local ports it derives inside the platform's declared range, its placement, a private configuration seat, a ledger seat, and the standing guardrails — and never the interior.** Which resources a module stands, and how its blueprint stands them, is the module's own business. A module's placement is `layer`, `after` and `hosting` on its `modules.{level}` entry; its config vocabulary is its own, free-form through the entry's `config: {}`, with no standardized module config variables and no estate-declared families, and a module never carries a `space` key. How a module reaches applications through the configuration plane is a separate topic, restated in the modules card.
 
 **One space or one module comes up or goes down alone** (`RULE.SUPPORT.INFRA.171` · MUST · skill:spn-infra/run): the platform commands take `--space <code>` or `--module <code>`, and `down` names the apps that would lose the group.
 
@@ -190,7 +227,7 @@ Not everything a platform runs is something SaaS Plane wrote, and third parties 
 | over the network — a payment processor, a mail sender | application configuration | a support seam; the estate never sees it |
 | by running it yourself — an identity server, a search engine | a **module** | the vendor namespace (`VND`), internal only |
 
-**A hosted vendor is a module whose purpose is a running thing, declared as a `modules[]` row so its existence is intent under review.** Its files are an estate package of its own (`infra-module-<code>`), and its purpose lives in the package name — `infra-module-idp`, never the product it renders — and in no second mechanism. It runs in the `VND` namespace, reachable internally and never publicly, and modules are that namespace's only writers. The estate hands it a credential at its coordinate and never learns what it creates inside.
+**A hosted vendor is a module whose purpose is a running thing, declared as a `modules.{level}` row so its existence is intent under review.** Its files are an estate package of its own (`infra-module-<code>`), and its purpose lives in the package name — `infra-module-idp`, never the product it renders — and in no second mechanism. It runs in the `VND` namespace, reachable internally and never publicly, and modules are that namespace's only writers. The estate hands it a credential at its coordinate and never learns what it creates inside.
 
 **The blueprint's baseline machinery is exposed to module renderings as a library** — functions that mint a resource, a database, a host, that publish a fact, that apply the tag set. A module composes them rather than reimplementing any of it, so it is as capable as a blueprint step. **But the library is scoped by the caller's identity: a module mints only into its own world, and no function it holds reaches platform ground** — nothing alters a platform schema, joins a default group, overwrites an engine's published fact, or enters another module's world.
 
@@ -198,7 +235,7 @@ Not everything a platform runs is something SaaS Plane wrote, and third parties 
 
 > Additive in its own space — always. Mutating platform ground — never, whatever the temptation. Needing to — a blueprint feature, not a module power.
 
-**SaaS Plane provides the shape and never a catalogue — MUST NOT.** There is no per-vendor code anywhere in the tooling; a vendor you add is a `modules[]` row and a module package, and a vendor that requires a tooling release to add is a vendor a partner cannot add at all. Reached through a seam, replacing a vendor is a configuration change a caller never sees; reached through its own API directly, every caller is now coupled to a product the company does not own — an identity server placed behind an interface can be swapped by configuration, and the same server reached directly is vendor lock-in wearing an infrastructure costume.
+**SaaS Plane provides the shape and never a catalogue — MUST NOT.** There is no per-vendor code anywhere in the tooling; a vendor you add is a `modules.{level}` row and a module package, and a vendor that requires a tooling release to add is a vendor a partner cannot add at all. Reached through a seam, replacing a vendor is a configuration change a caller never sees; reached through its own API directly, every caller is now coupled to a product the company does not own — an identity server placed behind an interface can be swapped by configuration, and the same server reached directly is vendor lock-in wearing an infrastructure costume.
 
 ## What a resource costs to change
 
@@ -223,22 +260,24 @@ Not everything a platform runs is something SaaS Plane wrote, and third parties 
 
 Try it: `spnutils infra config render dmo in-dev api` — it composes one application's environment and masks every secret.
 
-## The static pair stands at each level, and no declaration names it
+## The static pair stands at each level, and the template writes it
 
-**The organization and each platform environment hold a static pair, a public bucket and a private one, as each level's default, and nothing declares them** (`RULE.SUPPORT.INFRA.166` · MUST · skill:spn-infra/implement). No `need` is written, and the pair is the infra's and not a resource, so its keys sit in the estate's `ORGANIZATION` and `PLATFORM` scopes and no declaration, family or `providers.storages` entry names it. A platform's web apps and its artifacts share the environment's pair, and the environment's `app` bucket stays the default store of its services.
+**The organization, each platform's shared level and each platform environment hold a static pair, a public bucket and a private one, written by the template as the level's `static` block** (`RULE.SUPPORT.INFRA.166` · MUST · skill:spn-infra/implement). The block holds only each bucket's `lifecycle` rules; the names and hosts derive from the level's codes, and `infra validate` refuses a level without the block. No `providers.storages` entry names the pair. A platform's web apps and its artifacts share the environment's pair, and the environment's `app` bucket stays the default store of its services.
 
 | Level | Bucket | Read by | Holds |
 | --- | --- | --- | --- |
-| Organization | `{org}-s3-static` | anyone, through its CDN at `static.{company domain}` | `public/artifacts/…` |
-| | `{org}-s3-static-private` | staff on the organization's VPN, through the internal load balancer at `static.internal.{company domain}` | `private/artifacts/…` |
+| Organization | `{org}-s3-static` | anyone, through its CDN at `static.{company domain}` | `public/artifacts/…`, `public/datasets/…` |
+| | `{org}-s3-static-private` | staff on the organization's VPN, through the internal load balancer at `static.internal.{company domain}` | `private/artifacts/…`, `private/datasets/…` |
+| Shared, for each workload | `{org}-{spc}-{workload}-s3-static` | anyone, through its CDN at `{workload}-{spc}-static.{spd}` | `public/artifacts/…`, `public/datasets/…` |
+| | `{org}-{spc}-{workload}-s3-static-private` | the environments of that workload and staff, through the internal load balancer at `{workload}-{spc}-static.internal.{spd}` | `private/artifacts/…`, `private/datasets/…` |
 | Platform environment | `{org}-{spc}-{env}-s3-static` | anyone, through its CDN at `{env}-{spc}-static.{spd}` | `public/webapps/…`, `public/artifacts/…` |
 | | `{org}-{spc}-{env}-s3-static-private` | staff and apps on the platform network, through the internal load balancer at `{env}-{spc}-static.internal.{spd}` | `private/webapps/…`, `private/artifacts/…` |
 | | `{org}-{spc}-{env}-s3-app` | the platform's services, and its `public/` root through the store host at `{env}-{world}-storage-app.{spd}` | every module's files, DOC included |
 | Each space | `{org}-{spc}-{space}-{env}-s3-app` | that space's services | its modules' files |
 
-Inside a static bucket a folder says what an object is, and every key leads with its root (`public` or `private`): `{root}/webapps/{app}/releases/{hash}/**` (retention: the last 10), `{root}/artifacts/sites/{repo}/{code}/{version}/**`, `{root}/artifacts/datasets/{repo}/{code}/{version}/**` and `{root}/artifacts/releases/{env}/{repo}/{code}` for the pointers. An artifact is a path inside a static bucket, never a bucket of its own. A web app's pointer stays in the platform's route store (`{spc}-routes`, `releases/{env}/{app}`); only the origin changes, to the environment's `-s3-static` with the origin path `/public/webapps`, and under `CLUSTER` the storage route with the path `/<the static bucket>/public/webapps`.
+Inside a static bucket a folder says what an object is, and every key leads with its root (`public` or `private`): `{root}/webapps/{app}/releases/{hash}/**` (retention: the last 10), `{root}/artifacts/sites/{code}/{version}/**`, `{root}/artifacts/datasets/{code}/{version}/**` and `{root}/artifacts/releases/{env}/{code}` for the pointers (a shared level's pointer names its workload), and `{root}/datasets/{code}/**` for a dataset kept in storage, with its `dataset.json` beside its records. An artifact is a path inside a static bucket, never a bucket of its own. A web app's pointer stays in the platform's route store (`{spc}-routes`, `releases/{env}/{app}`); only the origin changes, to the environment's `-s3-static` with the origin path `/public/webapps`, and under `CLUSTER` the storage route with the path `/<the static bucket>/public/webapps`.
 
-Storage follows ownership and cost, never exposure: the organization's buckets are not counted under a platform's cost, a platform's own sites stay in its pair, and no network fronts another estate's bucket. The infra stands both pairs by default, and the public bucket is read only through its CDN's origin identity, never anonymously. Every bucket call names the owning account: the blueprints set the expected bucket owner on each bucket resource and the storage provider passes `ExpectedBucketOwner` on every read and write (`RULE.SUPPORT.INFRA.169` · MUST · skill:spn-infra/implement). Locally the pair is the machine's own MinIO, one for the organization (`spn-minio`) and one for each platform (`spn-dmo-minio`), answering at `static.lc-{company domain}` and `{spc}-static.lc-{domain}` with `.internal.` twins. A workspace's files are answered by the host in the next section, which is for iterating and is not a store. Each bucket's endpoint is a configuration fact of the platform's own prefix: `{SPC}_ORGANIZATION_STATIC_PUBLIC_ENDPOINTS` and `_STATIC_ENDPOINTS`, `{SPC}_PLATFORM_STATIC_PUBLIC_ENDPOINTS` and `_STATIC_ENDPOINTS`, and the app bucket's `{SPC}_RESOURCE_STORAGE_APP_…` with `_PUBLIC_ENDPOINTS`; a web app adds `VITE_` before each. The `_DOCS_` keys and `providers.storages.docs` are gone. Nothing migrates: stored data is reset, and the new buckets start empty.
+Storage follows ownership and cost, never exposure: the organization's buckets are not counted under a platform's cost, a platform's own sites stay in its pair, and no network fronts another estate's bucket. The infra stands both pairs by default, and the public bucket is read only through its CDN's origin identity, never anonymously. Every bucket call names the owning account: the blueprints set the expected bucket owner on each bucket resource and the storage provider passes `ExpectedBucketOwner` on every read and write (`RULE.SUPPORT.INFRA.169` · MUST · skill:spn-infra/implement). Locally the pair is the machine's own MinIO, one for the organization (`spn-minio`) and one for each platform (`spn-dmo-minio`), answering at `static.lc-{company domain}` and `{spc}-static.lc-{domain}` with `.internal.` twins; a laptop stands one shared level beside its one environment, on the platform's MinIO. A workspace's files are answered by the host in the next section, which is for iterating and is not a store. Each bucket's endpoint is a configuration fact of the platform's own prefix: `{SPC}_ORGANIZATION_STATIC_PUBLIC_ENDPOINTS` and `_STATIC_ENDPOINTS`, `{SPC}_PLATFORM_STATIC_PUBLIC_ENDPOINTS` and `_STATIC_ENDPOINTS`, the shared level's `{SPC}_SHARED_STATIC_PUBLIC_ENDPOINTS` and `{SPC}_SHARED_STATIC_ENDPOINTS` (the shared prefix resolves through each environment's composition to its own workload's shared level, `np`'s or `prod`'s, carried as globals), and the app bucket's `{SPC}_RESOURCE_STORAGE_APP_…` with `_PUBLIC_ENDPOINTS`; a web app adds `VITE_` before each. The `_DOCS_` keys and `providers.storages.docs` are gone. Nothing migrates: stored data is reset, and the new buckets start empty.
 
 **The cloud's test verdicts and run reports live in the private static buckets under `private/devex/proving/`, and only the runner's identity writes there** (`RULE.SUPPORT.INFRA.173` · MUST · skill:spn-infra/implement). A verdict, or a report with no deployed environment, is the organization's, in `{org}-s3-static-private` at `private/devex/proving/<repo>/verdicts/<tier>/<key>.json` and `private/devex/proving/<repo>/runs/<run>/`; a report against a deployed environment is that platform environment's, in its own private static bucket, and goes with the environment. Retention is a lifecycle rule on the prefix: verdicts have no expiry, report files a year, attachments 30 days and 90 for a failing case. A developer reads them through the private site hosting and its sign-in, and `repo prove show --cloud` reads the verdicts under a read-only role on the prefix. The bucket, the prefix, the lifecycle rules, the runner's key and the read-only role are planned, and `devex` is a new area name below `private/`, to be confirmed with the estate's naming.
 
@@ -250,9 +289,9 @@ While a site or a dataset is being written, the machine needs the files over HTT
 | --- | --- |
 | The host | `workspace-static.lc-{company domain}`, one for the workspace, on the machine alone |
 | What it maps | the workspace root: the URL path is the file's path in the workspace |
-| What it answers | the paths the workspace's rules allow, `*/data/*` and `*/artifacts/*` to start, where a `*` is one path segment, the repository |
+| What it answers | the paths the workspace's rules allow, `*/data/*` to start, where a `*` is one path segment, the repository |
 | What it never answers | the fixed deny list, checked first, which no rule lifts: `.env*`, `.git/`, `.spndevex/`, `.claude/`, `node_modules/` and key and certificate files |
-| Who reads it | a reader's artifact key, `{APP}_REMOTE_ARTIFACT_{REPO}_{CODE}_ENDPOINTS`, which takes the host plus the repository's folder as its local base URL, derived at configure |
-| What fills it | `workspace artifacts watch`, which rebuilds the sites into `artifacts/` and writes nothing to a bucket |
+| Who reads it | a reader's artifact key, `{APP}_REMOTE_ARTIFACT_{CODE}_ENDPOINTS`, which takes the host plus the repository's folder as its local base URL, derived at configure |
+| What fills it | the checkouts themselves: a site's and a dataset's folders as they are, a derived site's records as its last `data site refresh` wrote them, and nothing written to a bucket |
 
-**Locally, one machine-only host, `workspace-static.lc-{company domain}`, maps the workspace root and answers only the paths the workspace's rules allow, after a fixed deny list that no rule lifts, and iterating writes nothing to a bucket** (`RULE.SUPPORT.INFRA.174` · MUST · skill:spn-infra/run). Anything no rule names is not answered. The word `workspace-static` is a reserved host word, like `static` and `{world}-static`, so the estate's subdomain check refuses a site row that takes it. A site is served from its built `artifacts/` folder, and a dataset from its own checked folder with no build, so a site carries no dataset file and reads each dataset live by its key. A reader's key takes the host plus the repository's folder as its local base URL, so a bundle's links stay relative and work under it as under a bucket's. In the cloud `artifacts publish` checks and copies the dataset's folder as it is, and a public one is served behind the CDN. Publishing into the local organization or platform buckets, with their versions and pointers, and pointing a key at them stay an independent choice, made by `artifacts publish` and `infra artifacts deploy` as in the cloud.
+**Locally, one machine-only host, `workspace-static.lc-{company domain}`, maps the workspace root and answers only the paths the workspace's rules allow, after a fixed deny list that no rule lifts, and iterating writes nothing to a bucket** (`RULE.SUPPORT.INFRA.174` · MUST · skill:spn-infra/run). Anything no rule names is not answered. The word `workspace-static` is a reserved host word, like `static` and `{world}-static`, so the estate's subdomain check refuses a site row that takes it. A site and a dataset are each served from their own checked folder with no build, and the viewer reads each by its key. A reader's key takes the host plus the repository's folder as its local base URL, so a site's links stay relative and work under it as under a bucket's. Deploying into the local organization, shared or environment buckets, with their versions and pointers, and pointing a site's host at them stay an independent choice, made by `infra artifacts deploy` as in the cloud.

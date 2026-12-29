@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/02-events/",
-        "seen": "5ef999fe"
+        "seen": "33f7cb95"
       }
     ]
   }

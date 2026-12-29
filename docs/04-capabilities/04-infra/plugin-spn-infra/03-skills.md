@@ -10,7 +10,7 @@
   "realizes": [
     "estate-skills"
   ],
-  "description": "The skills an estate repository answers to — standing a node up, declaring what the estate is, reading a plan before it is approved, running a layer, proving…",
+  "description": "The skills an estate repository answers to — standing a node up, declaring what the estate is, reading a plan before it is approved, running a layer.",
   "summary": "The skills an estate repository answers to — standing a node up, declaring what the estate is, reading a plan before it is approved, running a layer, proving it, and publishing a package — none of which mutates a cloud",
   "keywords": [
     "skill",

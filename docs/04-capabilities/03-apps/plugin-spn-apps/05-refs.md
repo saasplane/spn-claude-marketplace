@@ -10,7 +10,7 @@
   "realizes": [
     "stack-refs"
   ],
-  "description": "What this plugin carries from the foundation book — one folder per book domain, a leaf complete enough to read with no book beside it, one folder per stack…",
+  "description": "What this plugin carries from the foundation book — one folder per book domain, a leaf complete enough to read with no book beside it.",
   "summary": "What this plugin carries from the foundation book — one folder per book domain, a leaf complete enough to read with no book beside it, one folder per stack answering the same questions under the same file names, and the one file a command writes.",
   "keywords": [
     "ref",

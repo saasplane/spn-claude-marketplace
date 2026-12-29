@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "5426ae89"
+    "commit": "c395efc2"
   },
   "rules": [
     {
@@ -121,7 +121,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "02-constructs/01-devex/01-lifecycle/01-ideate.md",
       "heading": "Model",
       "decision": null,
       "restated": [
@@ -732,7 +732,7 @@
       "params": {},
       "class": "guidance",
       "sentence": "Before the agent produces content, it designs the structure that content will live in and shows it to you",
-      "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "02-constructs/01-devex/01-lifecycle/01-ideate.md",
       "heading": "Structure before content",
       "decision": null,
       "restated": [
@@ -1100,6 +1100,11 @@
       "heading": "A new window by presence",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/plugins.md",
+          "heading": "What a hook runs, and where its cache lives"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/agent/plugins.md",
@@ -1697,7 +1702,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A plugin's cache lives in the machine store, under `~/.saasplane/cache/plugins/<name>/`, keyed by content, and never in the shared workspace folder",
+      "sentence": "A plugin's cache lives in the machine home, under `~/.saasplane/cache/plugins/<name>/`, keyed by content, and never in the shared workspace folder",
       "chapter": "04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md",
       "heading": "What a hook runs, and where its cache lives",
       "decision": null,
@@ -2654,7 +2659,7 @@
         "skill": "spn-devex/bootstrap"
       },
       "class": "stated in a skill",
-      "sentence": "A new platform starts in two to three short workstreams, and the partner plans the rest",
+      "sentence": "A new platform starts in two short workstreams, and the partner plans the rest",
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "The ground, the stage and the order of design",
       "decision": null,
@@ -2684,7 +2689,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The design of a page comes after the contract, in real units",
-      "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "02-constructs/01-devex/01-lifecycle/01-ideate.md",
       "heading": "Design landing — what the design lands as",
       "decision": null,
       "restated": [
@@ -2713,7 +2718,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Every term a construct page defines has its term in the contract, and the contract holds nothing a construct did not decide",
-      "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "02-constructs/01-devex/01-lifecycle/01-ideate.md",
       "heading": "Construct to contract — The Contract term column is the bridge",
       "decision": null,
       "restated": [
@@ -3555,7 +3560,7 @@
       },
       "class": "stated in a skill",
       "sentence": "spec-first",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "The design is the docs, never a document beside them",
       "decision": null,
       "restated": [
@@ -3643,7 +3648,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "02-constructs/01-devex/01-lifecycle/01-ideate.md",
       "heading": "Named ends — both ends are named",
       "decision": null,
       "restated": []
@@ -3723,7 +3728,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The DevEx stages are seven, and this phase covers both deciding a node's shape and designing a requirement inside it",
-      "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "02-constructs/01-devex/01-lifecycle/01-ideate.md",
       "heading": "Model",
       "decision": null,
       "restated": [
@@ -3751,8 +3756,8 @@
         "skill": "spn-devex/bootstrap"
       },
       "class": "stated in a skill",
-      "sentence": "Bootstrap is a stage of its own, it reads first, before ideate, and it is what `DEVEX_BOOTSTRAP` serves",
-      "chapter": "02-constructs/01-devex/01-lifecycle/01-bootstrap.md",
+      "sentence": "Bootstrap is no stage: it comes before the seven, and `DEVEX_BOOTSTRAP` is a skill that reads at ideate",
+      "chapter": "02-constructs/01-devex/01-lifecycle/00-bootstrap.md",
       "heading": "Overview",
       "decision": null,
       "restated": [
@@ -4142,7 +4147,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The local stack keeps one domain for each app and one database, and a workstream resets and migrates it rather than registering a second host or database",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
       "heading": "The local stack",
       "decision": null,
       "restated": [
@@ -4305,7 +4310,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": "DEC.DEVEX.FUNCTION.090",
       "restated": [
@@ -4329,7 +4334,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": "DEC.DEVEX.FUNCTION.091",
       "restated": [
@@ -4353,7 +4358,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": "DEC.DEVEX.FUNCTION.092",
       "restated": [
@@ -4377,7 +4382,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": "DEC.DEVEX.FUNCTION.093",
       "restated": [
@@ -4401,7 +4406,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": "DEC.DEVEX.FUNCTION.094",
       "restated": [
@@ -4425,7 +4430,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": "DEC.DEVEX.FUNCTION.095",
       "restated": [
@@ -4449,7 +4454,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": null,
       "restated": [
@@ -4473,7 +4478,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": null,
       "restated": [
@@ -4497,7 +4502,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A partner's or developer's idea is unfolded in one order, the one their own words lead",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How an idea is unfolded on day zero",
       "decision": null,
       "restated": [
@@ -4531,7 +4536,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": null,
       "restated": [
@@ -4555,7 +4560,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": null,
       "restated": [
@@ -4579,7 +4584,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": null,
       "restated": [
@@ -4603,7 +4608,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": null,
       "restated": [
@@ -4627,7 +4632,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "How a first proposal is shaped",
       "decision": null,
       "restated": [
@@ -4670,7 +4675,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Bootstrap opens on a door with three paths — start a new platform, join an existing platform, or just look around — and only the first two create anything; after the one install and `spnutils workspace init`, every skill and every `spnutils` command is the agent's to run",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
       "heading": "The door",
       "decision": null,
       "restated": [
@@ -4699,7 +4704,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The accounts and sign-ins no tool can create are the foundation workstream's Ground section, each item with the check that says it is already done; the agent checks the ground and never decides it, an item turns Done only when its check passes, and a check that reads a cloud account runs only with the developer's approval at that step",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
       "heading": "The ground",
       "decision": null,
       "restated": [
@@ -4728,7 +4733,7 @@
       },
       "class": "stated in a skill",
       "sentence": "The joining path asks one question, where the team lives — its GitHub organization or its estate repository — then mints the workspace, clones and wires the repositories the estate declares, walks the sign-ins and the team's provider keys, runs the local stack from the pinned versions, and closes on an onboarding read; it asks no estate question and creates nothing beyond the local workspace",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
       "heading": "The joining path",
       "decision": null,
       "restated": [
@@ -4756,8 +4761,8 @@
         "skill": "spn-devex/bootstrap"
       },
       "class": "stated in a skill",
-      "sentence": "A new platform's first workstream, the organization, is written from bootstrap's layout data after a few questions in chat — the path, the workspace's name, who the platform is for and the product in one sentence — and the next one or two, one product's shape and its first build, are written from the same data when the partner takes them; the partner plans the rest",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
+      "sentence": "A new platform's first workstream, 001, the organization and its first product, is written from bootstrap's layout data after a few questions in chat — the path, the workspace's name, who the platform is for and the product in one sentence — and the second, 002, the first build, is written from the same data when the partner takes it; the partner plans the rest",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
       "heading": "The first workstream",
       "decision": null,
       "restated": [
@@ -4786,7 +4791,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Each web app's surface categories are named, `MARKETING`, `RESOURCES`, `MARKETPLACE`, `DASHBOARD` or `PORTAL`, and never only `SITE` or `APP`",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/01-bootstrap.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
       "heading": "The first workstream",
       "decision": null,
       "restated": [
@@ -4847,7 +4852,7 @@
         "skill": "spn-devex/report"
       },
       "class": "stated in a skill",
-      "sentence": "Measure owns none of the targets, the collection, the measure vocabulary, user-facing dashboards or the fixing of an outage",
+      "sentence": "Measure owns none of the targets, what a source emits, the measure vocabulary, user-facing dashboards or the fixing of an outage",
       "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
       "heading": "What Measure never owns",
       "decision": null,
@@ -4878,7 +4883,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "02-constructs/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "02-constructs/01-devex/01-lifecycle/01-ideate.md",
       "heading": "The product's whole shape — what this phase decides for a product",
       "decision": null,
       "restated": [
@@ -4897,7 +4902,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A proposal with one sign of complexity or more goes to one fresh panel before you see it",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "The challenge round",
       "decision": null,
       "restated": [
@@ -4931,7 +4936,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Before any card is raised, at any number of signs, the agent asks whether what you have already said in the exchange answers it",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "The challenge round",
       "decision": null,
       "restated": [
@@ -4960,7 +4965,7 @@
       },
       "class": "stated in a skill",
       "sentence": "A docs finding in a file the turn wrote is sent back and fixed before the reply",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "The challenge round",
       "decision": null,
       "restated": [
@@ -5184,7 +5189,7 @@
       },
       "class": "stated in a skill",
       "sentence": "Before a change opens on a new shape, the agent draws the model whole, its constructs, its boundaries, its domains, what each owns and how they compose, and walks every reader through it on paper.",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "A new shape is drawn whole before a change opens",
       "decision": null,
       "restated": [
@@ -5231,6 +5236,346 @@
           "plugin": "spn-infra",
           "path": "skills/implement/SKILL.md",
           "heading": "2 · Edit — a person writes choices, and nothing else"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.131",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "A local release goes to the machine store and never to a registry",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/release/SKILL.md",
+          "heading": "When to reach for it, and when not"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.132",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "The machine store is `~/.saasplane/state/store/<org>/<kind>/<name>/<version>/`, one store for each organization",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.133",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "A local pin lives only in the working tree",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.134",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "Five guards keep a local build out of everything that ships",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.135",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "The book names the stack's operations, and each stack's adapter implements them",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.136",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "The store is cleaned at two points, and never while work is under way",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.137",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A KPI names its collector when it is written: the source, the interval and the audience",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Collectors, audience and sizing",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.138",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "Every reading carries its audience: `INTERNAL`, `PARTNER` or `VISITOR`",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Collectors, audience and sizing",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.139",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "Measuring is sized before it is added",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Collectors, audience and sizing",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.140",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "Anything shipped to others carries its standards and its trust frameworks, and a framework reads *supported* only when its control-map rows are met with a case",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Collectors, audience and sizing",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/goals.md",
+          "heading": "Goals by shipped form"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.141",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "Performance and accessibility are compared with a budget at a real release only",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Collectors, audience and sizing",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.142",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A local build is never a release",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
+      "heading": "Collectors, audience and sizing",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.143",
+      "level": "MUST",
+      "params": {
+        "check": "local-pin"
+      },
+      "class": "checked",
+      "sentence": "While a workstream iterates, its releases are local, and every local pin goes back to a registry release before anything leaves the machine",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/release/SKILL.md",
+          "heading": "When to reach for it, and when not"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/infra.md",
+          "heading": "Produces to"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "Local releases, and the switch-back before anything leaves the machine"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The gates, in order"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": ""
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/release/SKILL.md",
+          "heading": "3 · Publish — the target is chosen, never derived"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.144",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "A plugin has a local release too",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "Local releases, and the switch-back before anything leaves the machine"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The gates, in order"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.145",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "A command-line build is installed from the store, and put back from the registry, by one command each",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Local releases — a build handed to the next repository",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "Local releases, and the switch-back before anything leaves the machine"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The gates, in order"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -6339,7 +6684,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/utils/spnutils.md",
-          "heading": "data and artifacts — datasets, sites and their build"
+          "heading": "data — datasets and sites, refreshed and checked"
         },
         {
           "plugin": "spn-devex",
@@ -6355,10 +6700,10 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "Every `data` and `artifacts` command takes `--store <name>`",
+      "sentence": "Every `data` command works on a dataset in any of its three places, and `--in git|storage|service` names the place outright",
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "heading": "data — the datasets a repository holds",
-      "decision": null,
+      "decision": "DEC.DEVEX.UTILS.545",
       "restated": [
         {
           "plugin": "spn-apps",
@@ -6368,7 +6713,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/utils/spnutils.md",
-          "heading": "data and artifacts — datasets, sites and their build"
+          "heading": "data — datasets and sites, refreshed and checked"
         },
         {
           "plugin": "spn-devex",
@@ -6389,20 +6734,68 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "Building is the `artifacts` group's, and it is not `repo`'s",
+      "sentence": "A site is never built, so no command group builds one",
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-      "heading": "artifacts — building and publishing sites and datasets",
+      "heading": "Sites — refreshed by data, deployed by infra",
       "decision": null,
       "restated": [
         {
           "plugin": "spn-devex",
           "path": "refs/devex/utils/spnutils.md",
-          "heading": "data and artifacts — datasets, sites and their build"
+          "heading": "workspace — the folder your day runs in"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/utils/spnutils.md",
+          "heading": "data — datasets and sites, refreshed and checked"
         },
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.UTILS.547",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "The machine store sits under `state/`, never `cache/`, one store for each organization",
+      "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
+      "heading": "The machine's own layout",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.UTILS.548",
+      "level": "MUST",
+      "params": {
+        "check": "env-keys"
+      },
+      "class": "checked",
+      "sentence": "A change that adds, renames or removes a key an app reads makes the same change in the keep region, in that change",
+      "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
+      "heading": "spnutils provisions the shape, and the agent manages the keys",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/bootstrap.md",
+          "heading": "The door, the ground, the foundation, the joining path"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/utils/spnutils.md",
+          "heading": "The saasplane env — ~/.spnenv"
         }
       ]
     },
@@ -8300,7 +8693,7 @@
       },
       "class": "stated in a skill",
       "sentence": null,
-      "chapter": "04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "Classify the altitude before you classify the change",
       "decision": null,
       "restated": []
@@ -8693,7 +9086,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "The `workstreams` node holds only what the folder tree cannot show",
+      "sentence": "In the old shape the `workstreams` node holds only what the folder tree cannot show; the new shape has no such node",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "The number is assigned once",
       "decision": null,
@@ -11648,7 +12041,7 @@
         "check": "permanent-branch"
       },
       "class": "checked",
-      "sentence": "A workstream commits on one branch in each repository its rows name, `feat/<NNN>-<subject>`, and every arc commits on it by path",
+      "sentence": "A workstream commits on one branch in each repository its rows name, `feat/<nnn>-<subject>` (`fix/<nnn>-<subject>` for a fix change), and every arc commits on it by path",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A workstream works on one branch per repository",
       "decision": "DEC.DEVEX.WORKSPACE.314",
@@ -11889,6 +12282,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "An arc keeps a change sheet, and only its commands write it"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the number, the patch entries and the usage lines"
         }
       ]
     },
@@ -12362,6 +12760,30 @@
       "heading": "The number is assigned once",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.356",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "The next workstream number is the highest number in the `<org>-workstreams` dataset on origin plus one, and no counter lives on the machine",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "The next number is read from the dataset",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the number, the patch entries and the usage lines"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
@@ -16864,7 +17286,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "Each repository kind builds the sites below and no others",
+      "sentence": "Each repository kind holds the sites below and no others",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The sites by kind",
       "decision": null,
@@ -17351,7 +17773,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "A site has one search file, `data/search.data.json`, and gen builds it in the same pass as the site's address list",
+      "sentence": "A site has one search index, and the viewer's compile makes it in the same pass as the site's address list",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "What a site's search holds",
       "decision": null,
@@ -17364,7 +17786,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "Every address is indexed, or left out for a reason gen states",
+      "sentence": "Every address is indexed, or left out for a reason the compile states",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "What a site's search holds",
       "decision": null,
@@ -17742,7 +18164,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A link to another bundle is written `site:{repo}/{code}/{page}` or `dataset:{repo}/{code}/{record-type}/{id}`, with no version and no host, and a link inside one bundle is relative",
+      "sentence": "A link to another bundle is written `site:{code}/{page}` or `dataset:{code}/{record-type}/{id}`, with no version and no host, and a link inside one bundle is relative",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "Links bind a site to a site or a dataset by an environment key",
       "decision": "DEC.DEVEX.WORKSPACE.654",
@@ -18142,7 +18564,7 @@
         "skill": "spn-devex/deliver"
       },
       "class": "stated in a skill",
-      "sentence": "Repositories in one workspace work together without a release",
+      "sentence": "Repositories in one workspace work together without a release, by a local release and a local pin",
       "chapter": "02-constructs/01-devex/05-workspace/01-workspace.md",
       "heading": "Worktree sets",
       "decision": null,
@@ -19396,7 +19818,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A site is drawn live by `DSArtifactSite`, and `artifacts publish` writes the site's keys as the run-time file `spn.artifact.env.json` beside its pages and renders each page's HTML for search engines and link previews",
+      "sentence": "A site is drawn live by `DSArtifactSite`, and a site's host serves the viewer beside a copy of the site's datasets, with env lines, `spn.env`, that name the site and each dataset's address",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "Build, storage and hosting",
       "decision": "DEC.DEVEX.WORKSPACE.726",
@@ -19420,7 +19842,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "An app never reads a built site's pages",
+      "sentence": "An app never reads a site's pages",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "A site's content inside an app",
       "decision": null,
@@ -19920,9 +20342,9 @@
       "id": "RULE.DEVEX.WORKSPACE.753",
       "level": "MUST",
       "params": {
-        "skill": "spn-devex/execute"
+        "check": "long-run"
       },
-      "class": "stated in a skill",
+      "class": "checked",
       "sentence": "A long check runs on a static build, and hot reload serves only the change being made",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A page is proved by its values, in the arc's final row",
@@ -19937,11 +20359,6 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "A workstream works on one branch per repository"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "skills/execute/SKILL.md",
-          "heading": "The rules this step holds"
         }
       ]
     },
@@ -19952,9 +20369,9 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "A repository's pass has four parts, and none counts as done while another is open",
-      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "Documents first, and the order they are written in",
+      "sentence": "When you have said *all approved*, the agent works at full speed and misses no step, and the push gate runs the whole proof once for each head",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
+      "heading": "Once all is approved, the agent goes at full speed, and the push gate runs the whole proof once per head",
       "decision": "DEC.DEVEX.WORKSPACE.755",
       "restated": [
         {
@@ -20196,7 +20613,7 @@
       "sentence": "A rail label drops the leading words that repeat its domain's or its group's own name, by this rule and no hand-kept list, and the page's title keeps its full name",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The overview set is fixed, and a name says its source",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.767",
       "restated": []
     },
     {
@@ -20209,7 +20626,7 @@
       "sentence": "DevEx reads Artifact, and Artifact never reads DevEx",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "A site's content inside an app",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.768",
       "restated": [
         {
           "plugin": "spn-devex",
@@ -20228,7 +20645,7 @@
       "sentence": "Each dashboard type has its own sections, and a section that is neither Goals, Work nor evidence has no place on it",
       "chapter": "02-constructs/01-devex/05-workspace/05-docs-pages.md",
       "heading": "The Work on a dashboard and a goal",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.769",
       "restated": [
         {
           "plugin": "spn-devex",
@@ -20247,7 +20664,7 @@
       "sentence": "A product's site is live only, and a new idea is designed where it is made",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Surface site — one site for each design language",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.770",
       "restated": [
         {
           "plugin": "spn-surface",
@@ -20266,7 +20683,7 @@
       "sentence": "The home draws a door for each caption and each page",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Surface site — one site for each design language",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.771",
       "restated": [
         {
           "plugin": "spn-surface",
@@ -20285,11 +20702,335 @@
       "sentence": "Surface is only box layout and styling, and the nodes placed inside decide how they render",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The Surface site — one site for each design language",
-      "decision": null,
+      "decision": "DEC.DEVEX.WORKSPACE.772",
       "restated": [
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.773",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "The agent picks each entry's form, and the review checks the choice",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "An order's patch entries, and its life",
+      "decision": "DEC.DEVEX.WORKSPACE.773",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the number, the patch entries and the usage lines"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.774",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "A bookkeeping command never changes a file in a worktree",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "An arc keeps a change sheet, and only its commands write it",
+      "decision": "DEC.DEVEX.WORKSPACE.774",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "An arc keeps a change sheet, and only its commands write it"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.775",
+      "level": "MUST",
+      "params": {
+        "check": "runbook-form"
+      },
+      "class": "checked",
+      "sentence": "A merge is written in one form, the one the developer's grant names",
+      "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
+      "heading": "The three permission tiers",
+      "decision": "DEC.DEVEX.WORKSPACE.775",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "Runbooks"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.776",
+      "level": "MUST",
+      "params": {
+        "check": "runbook-form"
+      },
+      "class": "checked",
+      "sentence": "A step a runbook names is run with the runbook's own command, in its written form",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Runbooks",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "Runbooks"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.777",
+      "level": "MUST",
+      "params": {
+        "check": "test-run"
+      },
+      "class": "checked",
+      "sentence": "A go's plan carries three phases, build and iterate, the review rounds and the final, and every part of it names its phase",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "The go's three phases",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/release/SKILL.md",
+          "heading": "When to reach for it, and when not"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/test.md",
+          "heading": "Re-running only what a change can reach"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The go's three phases"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The gates, in order"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": ""
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
+          "heading": "The selective loop: run the cases of what you touched"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.778",
+      "level": "MUST",
+      "params": {
+        "check": "split-plan"
+      },
+      "class": "checked",
+      "sentence": "A change made after the final phase's full run needs the full run again in the repositories it touches, and the close gate refuses a full run older than the last commit",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "The go's three phases",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/test.md",
+          "heading": "Re-running only what a change can reach"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The life of an arc, and every file it touches"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The go's three phases"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": ""
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
+          "heading": "The selective loop: run the cases of what you touched"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.779",
+      "level": "MUST",
+      "params": {
+        "check": "split-plan"
+      },
+      "class": "checked",
+      "sentence": "An order names its steps by the runbook and the command, and an open order takes the new steps when an install changes them",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "An order is one delegated execution, and every order follows the same rules",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "An order is one delegated execution, and every order follows the same rules"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": ""
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.780",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "A release is cut from `<repo>-release`, the set's own release checkout",
+      "chapter": "04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
+      "heading": "The worktree set",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/release/SKILL.md",
+          "heading": "When to reach for it, and when not"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/infra.md",
+          "heading": "Produces to"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "Local releases, and the switch-back before anything leaves the machine"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workspace.md",
+          "heading": "The workspace's working state — .spndevex/"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.781",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A site's estate row declares the exposure the site is meant to have, and nothing is reachable until the cloud apply pushes it",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "The sites by kind",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/bootstrap.md",
+          "heading": "The door, the ground, the foundation, the joining path"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sites by kind"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.783",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "A decided rule is enforced the same day, and never waits for a release",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "The go's three phases",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The go's three phases"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": ""
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.784",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "An agent improvement lands first, and the work that needs it waits for its install",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "The go's three phases",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The go's three phases"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": ""
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -22993,7 +23734,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A target lives in Product › Goals, as [RULE.SUPPORT.PRODUCT.021](../../01-product/08-goals/01-goals.md) says, and Lifecycle › Measure reads the measure against it",
+      "sentence": "A target lives in Product › Goals, as [RULE.SUPPORT.PRODUCT.021](../../01-product/08-goals/01-goals.md) says, and Lifecycle › Measure reads the measure against it; a budget, which is no target, is the catalogue's",
       "chapter": "04-capabilities/02-support/06-analytics/05-measures/01-measures.md",
       "heading": "A target lives in goals",
       "decision": null,
@@ -23268,7 +24009,7 @@
         "skill": "spn-devex/report"
       },
       "class": "stated in a skill",
-      "sentence": "An organisation defines every KPI once, in one catalogue file",
+      "sentence": "An organisation defines every KPI once, in one catalogue",
       "chapter": "02-constructs/02-support/06-analytics/05-measures.md",
       "heading": "The organisation's catalogue",
       "decision": null,
@@ -23373,6 +24114,30 @@
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.ANALYTICS.042",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A KPI's catalogue entry names its collector: the `source` it reads, the `interval` it is read on and the `audience` its readings describe, and a measure with a performance or accessibility budget states the `budget` there",
+      "chapter": "04-capabilities/02-support/06-analytics/05-measures/01-measures.md",
+      "heading": "A catalogue entry names its collector",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/analytics/measures.md",
+          "heading": "The rules"
         }
       ]
     },
@@ -29660,7 +30425,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "An artifact site reads a dataset only through the seam, by `dataset:{repo}/{code}/{record-type}/{id}`, and holds its sign-ins and its pages as records of its own dataset.",
+      "sentence": "An artifact site reads a dataset only through the seam, by `dataset:{code}/{record-type}/{id}`, and holds its sign-ins and its pages as records of its own dataset.",
       "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
       "heading": "One seam, one form",
       "decision": null,
@@ -30407,6 +31172,387 @@
           "plugin": "spn-devex",
           "path": "skills/test/SKILL.md",
           "heading": "Data and isolation"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.358",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A dataset's code, and a site's, leads with the codes of the level it belongs to, is unique in the organization, and is the name of its folder",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "Codes lead with the level",
+      "decision": "DEC.SUPPORT.APPS.358",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Codes, places and one writer"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.359",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A dataset lives in one of three places, git by default, and only a dataset published from a repository has an estate row",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "Three places",
+      "decision": "DEC.SUPPORT.APPS.359",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Codes, places and one writer"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.360",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "Commands are the one writer of a dataset in every place, and a hand edit of a record's JSON is refused",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "One writer and one engine",
+      "decision": "DEC.SUPPORT.APPS.360",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Codes, places and one writer"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "The agent's commands"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.361",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "One command set works on a dataset in every place, through the one seam and its providers",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "The agent's commands",
+      "decision": "DEC.SUPPORT.APPS.361",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Codes, places and one writer"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.362",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "The dataset service is one app that Support ships, `DSETS`, turned on by an app row at the level that needs it, and its public deployment reads public datasets through a database role that cannot see a private row",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "The dataset service",
+      "decision": "DEC.SUPPORT.APPS.362",
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Codes, places and one writer"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.363",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/release"
+      },
+      "class": "stated in a skill",
+      "sentence": "Before each local release, the provider runs the selective loop over what it touched",
+      "chapter": "04-capabilities/02-support/04-apps/06-tests/README.md",
+      "heading": "Local releases and the dependents' check",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/test.md",
+          "heading": "The selective loop — run the cases of what you touched"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/release/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.364",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/release"
+      },
+      "class": "stated in a skill",
+      "sentence": "After a switch to a local build, the consumer checks what the change can reach",
+      "chapter": "04-capabilities/02-support/04-apps/06-tests/README.md",
+      "heading": "Local releases and the dependents' check",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/test.md",
+          "heading": "The selective loop — run the cases of what you touched"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/release/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.365",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/release"
+      },
+      "class": "stated in a skill",
+      "sentence": "Before a real release, the dependents' check runs, and never every app",
+      "chapter": "04-capabilities/02-support/04-apps/06-tests/README.md",
+      "heading": "Local releases and the dependents' check",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/test.md",
+          "heading": "The selective loop — run the cases of what you touched"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/release/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.366",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/release"
+      },
+      "class": "stated in a skill",
+      "sentence": "Journeys run only at the end, and browser walks of the changed pages stand in while work is under way",
+      "chapter": "04-capabilities/02-support/04-apps/06-tests/README.md",
+      "heading": "Local releases and the dependents' check",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/test.md",
+          "heading": "The selective loop — run the cases of what you touched"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "skills/release/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.367",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A write to a file is atomic: the provider writes a temporary file beside it, then renames it into place",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "The layouts",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "A dataset stays generic"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.368",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "Two writers of one git dataset never collide: a writer holds a claim on what it writes until the write is done",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "One writer and one engine",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "A dataset stays generic"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.369",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "One to three records are written by `data record` commands; a larger batch, and every script or generator, writes through `data record apply` or the library",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "The agent's commands",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "A dataset stays generic"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.370",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/report"
+      },
+      "class": "stated in a skill",
+      "sentence": "A run's detail stays outside git, and the dataset keeps only its summary",
+      "chapter": "02-constructs/02-support/02-data/04-datasets.md",
+      "heading": "Where run detail lives",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Known datasets, and a command's output"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.APPS.371",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "A run chooses its nodes from what changed, and the full run reruns only what changed since a node last passed",
+      "chapter": "04-capabilities/02-support/04-apps/06-tests/README.md",
+      "heading": "The selective loop — what runs while work is under way",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/test.md",
+          "heading": "The selective loop — run the cases of what you touched"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/tests.md",
+          "heading": "The selective loop: what runs while work is under way"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/qa.md",
+          "heading": "Produces to"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/test/SKILL.md",
+          "heading": "The selective loop: run the cases of what you touched"
         }
       ]
     },
@@ -31393,7 +32539,7 @@
         "skill": "spn-infra/release"
       },
       "class": "stated in a skill",
-      "sentence": "A platform environment's resources are the platform resources plus resource spaces",
+      "sentence": "A platform environment's resources are its engines plus resource spaces",
       "chapter": "04-capabilities/02-support/05-infra/02-packages/01-manifests.md",
       "heading": "Providers are a pattern, at both scopes",
       "decision": "DEC.SUPPORT.INFRA.050",
@@ -31830,7 +32976,13 @@
       "chapter": "02-constructs/02-support/05-infra/02-packages.md",
       "heading": "Releases and pins",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/packages.md",
+          "heading": "Locator rules"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.INFRA.068",
@@ -31998,7 +33150,7 @@
         "skill": "spn-infra/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A resource world's schemas are its own named baseline plus what it declares, which adds and never replaces, and no resource passes from the platform's resources to a space's",
+      "sentence": "A resource world's schemas are its own named baseline plus what it declares, which adds and never replaces, and no resource passes from the environment resources to a space's",
       "chapter": "02-constructs/02-support/05-infra/04-resources.md",
       "heading": "Naming a schema",
       "decision": "DEC.SUPPORT.INFRA.077",
@@ -32075,6 +33227,11 @@
       "heading": "The key leads with its access class, and the class never changes",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/providers/local/06-organization.md",
+          "heading": "The organization level runs here too"
+        },
         {
           "plugin": "spn-infra",
           "path": "refs/support/infra/resources.md",
@@ -32506,7 +33663,7 @@
       "class": "guidance",
       "sentence": null,
       "chapter": "04-capabilities/02-support/05-infra/02-packages/01-manifests.md",
-      "heading": "An app is a row, and a row is a grant",
+      "heading": "An app row names its source",
       "decision": null,
       "restated": [
         {
@@ -34004,15 +35161,15 @@
         "skill": "spn-infra/implement"
       },
       "class": "stated in a skill",
-      "sentence": "The organization and each platform environment hold a static pair, a public bucket and a private one, as each level's default, and nothing declares them",
-      "chapter": "04-capabilities/02-support/05-infra/04-resources/01-resources.md",
-      "heading": "The static pair stands at each level, and no declaration names it",
+      "sentence": "Each level also holds a static pair, a public bucket and a private one, and the template writes its `static` block",
+      "chapter": "02-constructs/02-support/05-infra/04-resources.md",
+      "heading": "Storage and provider",
       "decision": "DEC.SUPPORT.INFRA.166",
       "restated": [
         {
           "plugin": "spn-infra",
           "path": "refs/support/infra/resources.md",
-          "heading": "The static pair stands at each level, and no declaration names it"
+          "heading": "The static pair stands at each level, and the template writes it"
         },
         {
           "plugin": "spn-infra",
@@ -34028,16 +35185,11 @@
         "skill": "spn-infra/implement"
       },
       "class": "stated in a skill",
-      "sentence": "An estate lists the artifact bundles it hosts, and a bundle's hosting has no owner",
+      "sentence": "An estate lists, at each level, the sites and datasets that deploy copies from a repository into that level's static pair, and a bundle's hosting has no owner",
       "chapter": "04-capabilities/02-support/05-infra/08-operate/01-deployments.md",
       "heading": "Artifacts are an estate row",
       "decision": null,
       "restated": [
-        {
-          "plugin": "spn-infra",
-          "path": "refs/support/infra/operate.md",
-          "heading": "Artifacts are an estate row"
-        },
         {
           "plugin": "spn-infra",
           "path": "refs/support/infra/operate.md",
@@ -34057,7 +35209,7 @@
         "skill": "spn-infra/implement"
       },
       "class": "stated in a skill",
-      "sentence": "The organization declares only `home`, one code of its `regions`, and `providers.local.ports { first: 9500, last: 9999 }`, and `infra organization up` stands the rest",
+      "sentence": "For its network the organization declares only `home`, one code of its `regions`, and `providers.local.ports { first: 9500, last: 9999 }`, and `infra organization up` stands the rest",
       "chapter": "04-capabilities/02-support/05-infra/01-shape/03-providers.md",
       "heading": "The organization stands a private network, and declares two things for it",
       "decision": "DEC.SUPPORT.INFRA.168",
@@ -34099,7 +35251,7 @@
         {
           "plugin": "spn-infra",
           "path": "refs/support/infra/resources.md",
-          "heading": "The static pair stands at each level, and no declaration names it"
+          "heading": "The static pair stands at each level, and the template writes it"
         }
       ]
     },
@@ -34112,7 +35264,7 @@
       "class": "stated in a skill",
       "sentence": "No bucket name takes a random suffix",
       "chapter": "04-capabilities/02-support/05-infra/04-resources/01-resources.md",
-      "heading": "The static pair stands at each level, and no declaration names it",
+      "heading": "The static pair stands at each level, and the template writes it",
       "decision": null,
       "restated": [
         {
@@ -34168,7 +35320,7 @@
         "skill": "spn-infra/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A bundle's exposure is a fact of the estate row, never of the bundle: each deployment says `expose`, `PUBLIC` or `PRIVATE`, and a bundle that says `privateOnly` is refused a `PUBLIC` deployment",
+      "sentence": "A bundle's exposure is a fact of the estate row, never of the bundle: each row says `expose`, `PUBLIC` or `PRIVATE`, and a bundle that says `privateOnly` is refused a `PUBLIC` row",
       "chapter": "04-capabilities/02-support/05-infra/08-operate/01-deployments.md",
       "heading": "Artifacts are an estate row",
       "decision": null,
@@ -34200,7 +35352,7 @@
         {
           "plugin": "spn-infra",
           "path": "refs/support/infra/resources.md",
-          "heading": "The static pair stands at each level, and no declaration names it"
+          "heading": "The static pair stands at each level, and the template writes it"
         },
         {
           "plugin": "spn-infra",
@@ -34230,6 +35382,355 @@
           "plugin": "spn-infra",
           "path": "refs/support/infra/resources.md",
           "heading": "Locally, a workspace answers over HTTP from one host"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/run/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.176",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "An estate declares what it runs at three levels, and each level speaks one grammar",
+      "chapter": "02-constructs/02-support/05-infra/04-resources.md",
+      "heading": "Three levels",
+      "decision": "DEC.SUPPORT.INFRA.176",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The two estate files, by level"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/modules.md",
+          "heading": "A module runs at one of three levels"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/packages.md",
+          "heading": "Three levels, one grammar"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/resources.md",
+          "heading": "Three levels, one grammar"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/shape/naming.md",
+          "heading": "The resource name grammar"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "1 · Locate the node"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/new/SKILL.md",
+          "heading": "What the manifest must carry"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.177",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "`np` and `prod` are reserved, and no environment's `setup` may take either",
+      "chapter": "04-capabilities/02-support/05-infra/01-shape/02-coordinates.md",
+      "heading": "A name decides nothing",
+      "decision": "DEC.SUPPORT.INFRA.177",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The two estate files, by level"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/README.md",
+          "heading": "3 · A person writes choices — and nothing else"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/packages.md",
+          "heading": "Three levels, one grammar"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/shape/naming.md",
+          "heading": "The resource name grammar"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "2 · Edit — a person writes choices, and nothing else"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.178",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "The organization and shared levels stand in the layers that already own their accounts, and only the organization may add a cluster",
+      "chapter": "04-capabilities/02-support/05-infra/03-blueprints/01-layers.md",
+      "heading": "The five",
+      "decision": "DEC.SUPPORT.INFRA.178",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The two estate files, by level"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/apps.md",
+          "heading": "An app runs at the level that declares it"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/blueprints.md",
+          "heading": "The five layers"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.179",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A row names its source as `repo`, one of the organization's own repositories, or as `source: { package, version }`, an app SaaS Plane ships, and never both",
+      "chapter": "04-capabilities/02-support/05-infra/05-apps/01-apps.md",
+      "heading": "An app is built by you or shipped by SaaS Plane",
+      "decision": "DEC.SUPPORT.INFRA.179",
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/apps.md",
+          "heading": "An app is built by you or shipped by SaaS Plane"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/packages.md",
+          "heading": "Three levels, one grammar"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "2 · Edit — a person writes choices, and nothing else"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.180",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "An image that speaks the app contract is an app row; an image that does not is wrapped in a module, and which one an image becomes is the partner's choice",
+      "chapter": "04-capabilities/02-support/05-infra/05-apps/01-apps.md",
+      "heading": "What speaks the app contract is an app; what does not is a module",
+      "decision": "DEC.SUPPORT.INFRA.180",
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/apps.md",
+          "heading": "An app is built by you or shipped by SaaS Plane"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/modules.md",
+          "heading": "An image you do not build is a module, never an app"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.181",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "An app row sits in `apps.organization`, `apps.shared` or `apps.environment`, one row shape at every level, and the level decides where the app runs and how it reaches production",
+      "chapter": "04-capabilities/02-support/05-infra/05-apps/01-apps.md",
+      "heading": "An app runs at the level that declares it",
+      "decision": "DEC.SUPPORT.INFRA.181",
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/apps.md",
+          "heading": "An app runs at the level that declares it"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.182",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "The config tree has a seat for every level an app or a module runs at, and an environment's composition carries its workload's shared facts as globals",
+      "chapter": "04-capabilities/02-support/05-infra/06-modules/02-config.md",
+      "heading": "Each level has its seats",
+      "decision": "DEC.SUPPORT.INFRA.182",
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/modules.md",
+          "heading": "Composition is derived, never declared"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.183",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "An organization's admission always trusts exactly two signers, its own pipeline and SaaS Plane's release signer, and both are derived, never written",
+      "chapter": "04-capabilities/02-support/05-infra/07-trust/02-chain.md",
+      "heading": "Admission trusts two signers, both derived",
+      "decision": "DEC.SUPPORT.INFRA.183",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The two estate files, by level"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/trust.md",
+          "heading": "The chain from a commit to an admitted process"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "2 · Edit — a person writes choices, and nothing else"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.184",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "Only what deploy copies from a repository has a row",
+      "chapter": "04-capabilities/02-support/05-infra/08-operate/01-deployments.md",
+      "heading": "Artifacts are an estate row",
+      "decision": "DEC.SUPPORT.INFRA.184",
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/operate.md",
+          "heading": "Artifacts are an estate row"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.185",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "A shared store is read only by the environments of its own workload, and no level reaches across the boundaries the levels draw",
+      "chapter": "04-capabilities/02-support/05-infra/04-resources/01-resources.md",
+      "heading": "The shared level is read by its own workload",
+      "decision": "DEC.SUPPORT.INFRA.185",
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/resources.md",
+          "heading": "Three levels, one grammar"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.INFRA.186",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-infra/run"
+      },
+      "class": "stated in a skill",
+      "sentence": "The deployments layer deploys an app SaaS Plane ships in five steps, and a version bump is the only change that moves it",
+      "chapter": "04-capabilities/02-support/05-infra/08-operate/01-deployments.md",
+      "heading": "A shipped app is pulled, verified, copied, migrated and rolled",
+      "decision": "DEC.SUPPORT.INFRA.186",
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/apps.md",
+          "heading": "An app is built by you or shipped by SaaS Plane"
         },
         {
           "plugin": "spn-infra",
@@ -34845,7 +36346,7 @@
         "skill": "spn-product/brief"
       },
       "class": "stated in a skill",
-      "sentence": "A goal refers to a measure by the word and definition Support › Analytics › Measures gives it, and does not define one itself; a target lives in Goals, and never inside a measure's definition.",
+      "sentence": "A goal refers to a measure by the word and definition Support › Analytics › Measures gives it, and does not define one itself. A target lives in Goals and never inside a measure's definition, and a release budget, which is no target, sits with the measure (decision 53-goals-and-measures-d9).",
       "chapter": "04-capabilities/02-support/01-product/08-goals/01-goals.md",
       "heading": "A measure is defined in Analytics, never in a goal",
       "decision": null,
@@ -34930,7 +36431,7 @@
         "skill": "spn-product/review"
       },
       "class": "stated in a skill",
-      "sentence": "Build starts from approved pages, as [RULE.DEVEX.FUNCTION.114](../../../01-devex/01-lifecycle/02-ideate.md#the-products-whole-shape) says.",
+      "sentence": "Build starts from approved pages, as [RULE.DEVEX.FUNCTION.114](../../../01-devex/01-lifecycle/01-ideate.md#the-products-whole-shape) says.",
       "chapter": "04-capabilities/02-support/01-product/09-ships/01-ships.md",
       "heading": "Build starts from approved pages only",
       "decision": null,
@@ -35876,6 +37377,102 @@
           "plugin": "spn-product",
           "path": "refs/support/product/goals.md",
           "heading": "The scorecard and the goals"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.059",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "A product declares its shipped form and its consumers",
+      "chapter": "02-constructs/02-support/01-product/09-ships.md",
+      "heading": "How a product ships, and who consumes it",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/ships.md",
+          "heading": "How a product ships, and who consumes it"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.060",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "Each consumer is named with its audience",
+      "chapter": "02-constructs/02-support/01-product/09-ships.md",
+      "heading": "How a product ships, and who consumes it",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/ships.md",
+          "heading": "How a product ships, and who consumes it"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.061",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "A product's goals start from the set for its shipped form, picked from its scorecard, adapted to its purpose and never copied across forms",
+      "chapter": "02-constructs/02-support/01-product/08-goals.md",
+      "heading": "Goals by shipped form",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/goals.md",
+          "heading": "Goals by shipped form"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.PRODUCT.062",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-product/shape"
+      },
+      "class": "stated in a skill",
+      "sentence": "Goals follow the organization's stage",
+      "chapter": "02-constructs/02-support/01-product/08-goals.md",
+      "heading": "Goals by shipped form",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "refs/support/product/goals.md",
+          "heading": "Goals by shipped form"
         },
         {
           "plugin": "spn-product",

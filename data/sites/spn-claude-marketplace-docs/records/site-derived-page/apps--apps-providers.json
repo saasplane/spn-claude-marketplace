@@ -1,0 +1,8 @@
+{
+  "id": "apps--apps-providers",
+  "isActive": true,
+  "path": "apps/apps-providers.page.json",
+  "areaCode": null,
+  "source": "docs/02-constructs/03-apps/06-providers.md",
+  "page": "file:page.json"
+}

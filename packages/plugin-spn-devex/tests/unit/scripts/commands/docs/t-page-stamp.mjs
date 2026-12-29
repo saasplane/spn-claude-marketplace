@@ -1,3 +1,4 @@
+import { furniture } from "../../../../../src/scripts/commands/docs/_lib.ts";
 import { PLUGIN, TEMPLATES_DIR } from "../../../../helpers/harness.mjs";
 // `docs page stamp`, and the check that reads it back: an overview records the construct pages it
 // summarises, each with the seen hash of its seat file, and is told when one of them has moved
@@ -45,8 +46,8 @@ const lacks = (s) => (got) => !String(got).includes(s);
 
 const seat = (id) => `<!-- spn:doc\n${JSON.stringify({ id, variant: "construct", title: id, lenses: ["ARCHITECT"], status: "PLANNING", dependsOn: [], summary: `What ${id} is.` }, null, 2)}\n-->\n\n# ${id}\n\n\`For: Architect\` · \`Status: 🔮 PLANNING\`\n\n## Boundary\n\nx\n`;
 const DOCS = "docs/artifacts/public/docs/01-core";
-// The page links the shared stylesheet with the book template's own line, so the check reads it as a page and not as an own copy.
-const LINK = readFileSync(resolve(TEMPLATES_DIR, "docs", "pages", "construct-template.html"), "utf8").match(/<link\b[^>]*docs-language\.css"[^>]*>/)[0];
+// The page links the shared stylesheet with the tool's own line (the book keeps no HTML template), so the check reads it as a page and not as an own copy.
+const LINK = furniture(TEMPLATES_DIR).stylesheet;
 const OVERVIEW = `${DOCS}/core-overview.html`;
 const overview = (doors, extra = "") => `<!-- spn:doc
 {

@@ -14,7 +14,7 @@ import { nodeKindOf } from "../checks/push-tiers.ts";
 import { designTrackOf, type Pass } from "./passes.ts";
 import { logFiles, telemetryFolder } from "../../../../plugin-support-lib/src/lib/debug-store.ts";
 import {
-  DONE_STATES, entryWork, goFaults, GO_PART_SETTLED, GO_SCHEMA_VERSION,
+  DONE_STATES, entryWork, goFaults, GO_PART_SETTLED, GO_SCHEMA_VERSION, phaseOfPart,
   type ArcData, type GoPart, type GoPlan, type Sheet, type SheetEntry, type Work,
 } from "./workstream-schema.ts";
 import { arcDataDir, arcStatus, logLinesOf, readArc, readSheet } from "./workstream.ts";
@@ -1078,11 +1078,26 @@ export function deriveGo(scope: readonly ScopeSheet[], options: DeriveOptions = 
   }
   // A circle is looked for among the parts not yet landed: a landed part's recorded waits hold nothing, so a circle made only of
   // landed parts, as an old plan's kept parts can make, refuses no plan.
+  // EVERY PART NAMES ITS PHASE (RULE.DEVEX.WORKSPACE.777): a kept part keeps the one it has, and a new one reads it from its id.
+  for (const one of parts) one.phase = phaseOfPart(one);
   return {
     schemaVersion: GO_SCHEMA_VERSION, lead: scope[0]?.arc ?? "", scope: scope.map((one) => one.arc),
     writtenAt: options.writtenAt ?? new Date().toISOString(), parts, circles: releaseCircles(parts.filter((one) => one.state !== "landed")), ignored, later: [...provedLater.lines, ...notes.filter((one) => !one.startsWith("note · "))],
     unplaced, notes: notes.filter((one) => one.startsWith("note · ")),
   };
+}
+
+/**
+ * A PART A REVIEW ROUND ADDS IS `review` (RULE.DEVEX.WORKSPACE.777). Once a build part of the previous plan has landed, the apps are up
+ * for review, so a build part the plan did not hold before is the round's own. A kept part keeps its phase, a final part stays final,
+ * and once the final phase has opened nothing is marked.
+ */
+export function markReviewParts(parts: readonly GoPart[], previous: Pick<GoPlan, "parts" | "final"> | null): GoPart[] {
+  if (previous === null || previous.final) return [...parts];
+  const reviewing = previous.parts.some((part) => part.state === "landed" && phaseOfPart(part) === "build");
+  if (!reviewing) return [...parts];
+  const known = new Set(previous.parts.map((part) => part.id));
+  return parts.map((part) => (!known.has(part.id) && phaseOfPart(part) === "build" ? { ...part, phase: "review" as const } : part));
 }
 
 /** A scope `go propose` offers: its arcs, its repositories in chain order, the scope it waits on, and the minutes sharing one full run saves. */

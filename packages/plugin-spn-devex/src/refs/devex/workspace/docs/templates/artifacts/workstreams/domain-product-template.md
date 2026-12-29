@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/domain-product-template.md",
         "section": null,
-        "seen": "d8104849"
+        "seen": "595f3117"
       }
     ]
   },
@@ -106,7 +106,7 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- SECTIONS ARE WRITTEN OR DRAWN. A WRITTEN section is Markdown in the file the page reads (overview.md, body.md, a part's today.md or proposed.md, a release's note.md), and only the blocks its row lists. A DRAWN section is never written: the site build draws it from the records, each as an EXTENSION block whose data the build counts and stores nowhere else. `workstream part write`, `workstream overview write` and `repo artifacts check` read the written sections against this file. -->
+<!-- SECTIONS ARE WRITTEN OR DRAWN. A WRITTEN section is Markdown in the file the page reads (overview.md, body.md, a part's today.md or proposed.md, a release's note.md), and only the blocks its row lists. A DRAWN section is never written: the site build draws it from the records, each as an EXTENSION block whose data the build counts and stores nowhere else. `workstream part write`, `workstream overview write` and `data site check` read the written sections against this file. -->
 <!-- A PRODUCT PAGE: one page of the Product domain of a DOMAINS workstream, a DOMAIN page whose `type` is PRODUCT, named by its story (Waitlist and deposits), never by the docs' tree. Its parts are the Part records of the page, by `order`; each part's words are `<part>/today.md` and `<part>/proposed.md`. Part kinds here: PURPOSE, DOMAIN, CONSTRUCT, JOURNEY, GOALS. A part's place is the docs path (docs/02-constructs/…, docs/01-purpose/…) of the workspace repository or the product's lead repository. Placeholders: {{STORY}} the page's title · {{PART}} a part's title. -->
 # Product page
 

@@ -1,0 +1,8 @@
+{
+  "id": "surface--surface-what-people-can-do",
+  "isActive": true,
+  "path": "surface/surface-what-people-can-do.page.json",
+  "areaCode": null,
+  "source": "docs/03-behaviors/02-surface/01-plugin.md",
+  "page": "file:page.json"
+}

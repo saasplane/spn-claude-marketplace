@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "5426ae89"
+    "commit": "c395efc2"
   },
   "kinds": [
     {
@@ -268,14 +268,15 @@
       "title": "Workstream order",
       "work": "workstream",
       "paths": [
-        "**/notes/N*/orders/*.md"
+        "**/workstreams-order/*/brief.md",
+        "**/workstreams-order/*/report.md"
       ],
-      "lives": "An arc's `notes/N<nnn>/orders/`, beside the report the helper hands back.",
+      "lives": "The workstreams dataset's `workstreams-order/` folder: an order is the record `<order-id>.json`, and its folder `<order-id>/` holds the brief the helper reads and the report it hands back.",
       "name": {
-        "pattern": "^[A-Za-z0-9-]+(\\.report|\\.ledger)?\\.md$",
-        "text": "the row's id."
+        "pattern": "<order-id>.json",
+        "text": "for the record, `<order-id>/brief.md` and `<order-id>/report.md` for its files — the order id is the workstream's number and `-O<n>`."
       },
-      "header": "Opens with a table of its row, model and touches, then the files, the one rule and the acceptance; states what it launches, what it reads and the hand-back length.",
+      "header": "The brief opens with a table of its order, model and touches, then the files, the one rule and the acceptance; states what it launches, what it reads and the hand-back length. The record and its events are written by `workstream order` commands, never by hand.",
       "template": "`templates/workstream/order-template.md`",
       "rules": [
         "RULE.DEVEX.WORKSPACE.495",
@@ -285,15 +286,19 @@
       "family": "hand-written",
       "command": "",
       "card": "full",
-      "place": "<workstreams>/open/<NNN-subject>/notes/<arc>/orders/<row>.md",
+      "place": "<records>/workstreams-order/<order-id>.json",
       "places": [
         {
           "name": "",
-          "path": "<workstreams>/open/<NNN-subject>/notes/<arc>/orders/<row>.md"
+          "path": "<records>/workstreams-order/<order-id>.json"
+        },
+        {
+          "name": "brief",
+          "path": "<records>/workstreams-order/<order-id>/brief.md"
         },
         {
           "name": "report",
-          "path": "<workstreams>/open/<NNN-subject>/notes/<arc>/orders/<row>.report.md"
+          "path": "<records>/workstreams-order/<order-id>/report.md"
         }
       ]
     },
@@ -344,7 +349,7 @@
         "RULE.DEVEX.WORKSPACE.651",
         "RULE.DEVEX.WORKSPACE.721"
       ],
-      "checks": "`spnutils data site check` and `artifacts check`",
+      "checks": "`spnutils data site check` and `data dataset check`",
       "family": "hand-written",
       "command": "",
       "card": "full",
@@ -767,7 +772,7 @@
         "pattern": "dataset.json",
         "text": "fixed names `dataset.json`, `definitions.json` and `assets.json`; a record type's file name is its code in lowercase with dashes."
       },
-      "header": "JSON. `dataset.json` names the dataset and carries no kind of its own: what it is for is read from a known dataset's States, never a member. `definitions.json` gives each record type a CONTRACT or a FIELD definition in one layout, ARRAY, PER_RECORD or LOG; a LOG is append-only, split by one `partitionBy` field, and an update or a delete of one record is refused. A site reads a dataset only through `dataset:{repo}/{code}/{record-type}/{id}`.",
+      "header": "JSON. `dataset.json` names the dataset and carries no kind of its own: what it is for is read from a known dataset's States, never a member. `definitions.json` gives each record type a CONTRACT or a FIELD definition in one layout, ARRAY, PER_RECORD or LOG; a LOG is append-only, split by one `partitionBy` field, and an update or a delete of one record is refused. A site reads a dataset only through `dataset:{code}/{record-type}/{id}`, and a hand edit of a record's JSON is refused.",
       "template": "",
       "rules": [
         "RULE.SUPPORT.APPS.324",
@@ -829,7 +834,7 @@
         "RULE.DEVEX.WORKSPACE.680",
         "RULE.SUPPORT.APPS.325"
       ],
-      "checks": "`spnutils data site check` and `artifacts check`",
+      "checks": "`spnutils data site check` and `data dataset check`",
       "family": "hand-written",
       "command": "",
       "card": "full",
@@ -1223,10 +1228,9 @@
       "title": "Built artifacts",
       "work": "",
       "paths": [
-        "**/artifacts/public/**",
         "**/artifacts/generated/**"
       ],
-      "lives": "Built sites; rebuild them.",
+      "lives": "Generated files a build leaves; build them again.",
       "name": {
         "pattern": "",
         "text": "built"

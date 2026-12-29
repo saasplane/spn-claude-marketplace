@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/workstream/order-template.md",
         "section": null,
-        "seen": "ce47458c"
+        "seen": "e6e22424"
       }
     ]
   },
@@ -22,19 +22,19 @@
       {
         "heading": null,
         "required": true,
-        "note": "The repo and arc table, the launch lines, the references to read first and the things the order never does.",
+        "note": "The repository and change table, the launch lines, the references to read first and the things the order never does.",
         "depth": {
           "lines": 4,
           "block": "table"
         }
       },
       {
-        "heading": "The files",
+        "heading": "Patch entries",
         "required": true,
-        "note": "One bullet for each file the order changes, by absolute path, and what changes in it.",
+        "note": "One entry for each change the order makes, keyed by its kind: PLANNED, WRITTEN, TRANSFORM or GENERATE, each with the line saying why it took that form.",
         "depth": {
           "items": 1,
-          "block": "list"
+          "block": "table"
         }
       },
       {
@@ -46,20 +46,20 @@
         }
       },
       {
-        "heading": "The constructs (new prop, token, rule or construct only)",
-        "required": false,
-        "note": "Each new prop, token, rule or construct the order adds, and its shape.",
-        "depth": {
-          "lines": 1
-        }
-      },
-      {
-        "heading": "Acceptance",
+        "heading": "Steps",
         "required": true,
-        "note": "What is true when the order is done, each as a check an agent can run.",
+        "note": "The order's own to-do list, each step with the proof it is done on.",
         "depth": {
           "items": 1,
           "block": "list"
+        }
+      },
+      {
+        "heading": "Claim and review",
+        "required": true,
+        "note": "Who holds the order and until when, and the review: lens, by, at and result.",
+        "depth": {
+          "lines": 1
         }
       },
       {
@@ -77,101 +77,101 @@
 -->
 
 ---
-go: "{{lead}}"                         # the go whose plan this order carries out; {{lead}} stands for the lead arc's whole address, N<nnn>, ideate or follow-ups
-part: "{{part}}"                        # the part; the file is orders/{{part}}.md, written by `workstream go write`
-entries: [{{<arc>/E<n>, …}}]           # the entries the part carries, across the go's scope
-model: {{sonnet}}                       # Sonnet for a written order; Opus only where the order designs, and says why; a launch that names no model takes this line
-blockedBy: ["{{part or q<n>}}"]          # what must land first; [] when nothing
-touches: ["{{repository:place}}"]       # what the part writes, so two orders never write one file
-decisions: [{{q<n>}}]                   # the cards the part rests on, by id
-facts: [{{f<n>}}]                       # the facts it rests on, by id, from the arc's facts.jsonl
+change: "{{C<n>}}"                      # the change the order is one piece of
+order: "{{O<n>}}"                       # the order's own id; the brief is the order's `brief.md` and the report its `report.md`, by reference
+repository: "{{repository}}"            # an order belongs to one repository
+branch: "{{feat/<nnn>-<subject>}}"      # `fix/<nnn>-<subject>` for a fix change; the code lives here, pushed at REVIEW
+model: {{sonnet}}                       # Sonnet for a written order; Opus only where the order designs, and says why
+claim: { by: "{{github login}}", until: "{{date}}" }   # who holds the order and until when; `order claim` and `order take` write it
+steps: [{{WRITE · GENERATE · REVIEW · TEST · PROVE · LAND, seeded from the runbooks the order runs}}]
+blockedBy: ["{{order id}}"]             # what must land first; [] when nothing
+writtenFor: { spn-devex: "{{0.186.0}}", spnutils: "{{31.0.0}}" }   # the versions the steps were written against; `go check` lists an order older than an install that changed its steps
 ---
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § A workstream works on one branch per repository · § Drift and the passes · § The arc · § An arc carries its specification, or names the note that holds it · § An order is one delegated execution, and every order follows the same rules · § Five things an order never does, and every brief says so · § The formats · § Orders name what they need by id, and a workflow runs the ready rows · § Work is sized by its kind, and fixes gather into a round
-     and docs/04-capabilities/02-support/04-apps/06-tests/README.md § The selective loop — what runs while work is under way
-     and docs/04-capabilities/01-devex/01-lifecycle/03-build.md § A workstream's branch, and its promotion
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An order's patch entries, and its life · § Usage lines, and what they build · § An order is one delegated execution, and every order follows the same rules
+     and docs/04-capabilities/01-devex/01-lifecycle/runbooks/helper-order.md
      This file carries rules it does not own. The chapters above are the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- AN ORDER IS ONE DELEGATED EXECUTION: a child session in this workspace, or a window of its own in another
-     repository. Every path is absolute, so either can resolve it. It is saved as `notes/<arc>/orders/<part>.md`, and
-     the front matter above comes first, because the commands read it and never the prose below it. -->
-<!-- AN ORDER IS CUT PER REPOSITORY AND PASS (docs, code and tests, or the owed tiers), from the preview's file list, never per
-     part. A row the preview does not pin is fixed in the preview first. -->
-<!-- ONE WORKTREE SET SERVES THE WORKSTREAM: orders whose `touches` name the same repository run one after another, and
-     orders in different repositories may run side by side. -->
-<!-- AN ORDER IS FOR JUDGEMENT WORK LONGER THAN ABOUT 15 MINUTES. A mechanical row (a pin move, a rename, a prop swap
-     the brief could list) is the coordinator's own, done directly, with no order, brief or report. -->
-<!-- THE LIGHT FORM IS THE DEFAULT: the files, the one rule, the acceptance, and nothing else to read first. Work that adds
-     a new prop, token, rule or construct keeps the section "The constructs"; delete it otherwise. No order runs a whole
-     tier, a browser walk or a probe, and none takes shots: those run once, in the arc's final re-check row. -->
-# Order {{part}} — {{what this agent does}}
+<!-- AN ORDER IS THE AGENT'S TRACKING OF ONE PIECE OF A CHANGE, in one repository: its steps, its claim, its patch entries and
+     its review are a record of the workstreams dataset, written only by the `workstream order` commands, and a teammate reads
+     who works on what from it. This brief is the Markdown the record holds by reference, and the only context a helper has.
+     Every path is absolute, so a child session or a window of its own in another repository can resolve it. -->
+<!-- AN ORDER HAS THREE HOMES: the devex dataset holds the order, its claim, its entries and its review; the repository's
+     `feat/<nnn>-<subject>` branch holds the code, pushed at REVIEW; the worker's worktree holds work in progress, never pushed. -->
+<!-- A DIFF IS NEVER COPIED INTO THE ORDER. The entry names the branch with its base and head commits, and the reviewer reads
+     `git diff base..head`. A mechanical change across many files or repositories is one TRANSFORM entry. -->
+<!-- AN ORDER IS FOR JUDGEMENT WORK LONGER THAN ABOUT 15 MINUTES. A mechanical edit the brief could list is a TRANSFORM
+     entry, or the coordinator's own. -->
+# Order {{order}} — {{what this order does}}
 
 | | |
 | --- | --- |
-| **Repo** | `{{repo}}` · **Run from:** `{{absolute path}}` |
-| **Arc** | `{{NNN-subject}}` [`{{arc}}`](../../../approach.html#{{arc}}), part {{part}} |
+| **Repo** | `{{repository}}` · **Run from:** `{{absolute path of the worktree}}` · **Branch:** `{{branch}}` |
+| **Change** | `{{change}}`, order {{order}} |
 
-**Launch no agent.** Stop at {{the stop, sized from the entries of this part: tokens of context and turns}}, at the next whole step, save the report with what is left and
+**Launch no agent.** Stop at {{the stop, sized from the entries: tokens of context and turns}}, at the next whole step, save the report with what is left and
 hand back. **Read only** the files below; read further only where one of them sends you, and read a file over 20 KB in
-parts. **Search with `grep` in Bash**, since you have no Grep tool. **Hand back** at most 8 lines; save the report, at most 15 lines, as `orders/{{part}}.report.md` beside this order, its front matter first.
+parts. **Hand back** at most 8 lines; save the report, at most 15 lines, as the order's `report.md`.
 
 **Read first:** {{the references of the order's kind of work, as `spn-devex precedent find "<subject>" --work <kind>` prints them: `<plugin> <path>` · …}}
 
 **Write a page by the runbook, `refs/devex/workspace/docs/writing-a-page.md`** (RULE.DEVEX.WORKSPACE.560): pick the template, start it with `docs page write` or `docs page new`, fill every slot and section, check, look, hand on; a page with a slot or an empty section never reaches the developer.
 
-**Run the tool from source, where the arc changes the agent's own tools** (RULE.DEVEX.WORKSPACE.559): {{the source commands: `node packages/plugin-spn-devex/src/scripts/cli.ts <command>`, `tsx src/index.ts` in `apps/utility-ts`, `docs styles preview <folder>`, or `none, this arc changes no tool`}}. Check a change by running the tool on the samples and reading what it writes and finds; the build, the stylesheet's cut and the test files run once, at the end, when the coordinator says.
-
 **A name, a shape or a construct no entry of this order holds is not yours to make up** (RULE.DEVEX.WORKSPACE.495): stop, return `needs-you`, and list each one under `unnamed:` in the report.
 
 **Never, in this order:** `sed -i`; `git stash`; a commit by anything but an explicit path, which only the coordinator makes; formatting a generated file; starting a demo app from anywhere but the main checkout.
 
-<!-- IN AN ARC THAT KEEPS A CHANGE SHEET (arcs/<arc>/sheet.json), THE ORDER NAMES ITS PART AND NOTHING ELSE ABOUT THE WORK:
-     the files, the rules, the callers, the tiers and the book lines come from the part's entries, read first with
-     `spn-devex workstream go show {{lead}} --part {{part}}`, and never from prose here. The launch check refuses an
-     order whose part names an entry the sheet does not hold. An arc with no sheet keeps the two sections below. -->
-## The files
+## Patch entries
 
-- `{{absolute path}}` — {{what changes in it, in a line; in a sheet arc: "the entries of part {{part}}, from `workstream go show`"}}
+<!-- One row for each entry, by kind. Every entry carries `formReason`, one line saying why it took that form; the REVIEW step reads it against the change. -->
 
-Every other file belongs to another agent. If you must touch one, stop and say so in your report.
+| Kind | Holds | `formReason` |
+| --- | --- | --- |
+| PLANNED | `{{repository}}` · `{{path}}` · {{operation}} · {{reason}} · part `{{part}}` | {{why this is only planned yet}} |
+| WRITTEN | `{{repository}}` · `{{path}}` · branch `{{branch}}` · base `{{sha}}` · head `{{sha}}` | {{why a hand-written change}} |
+| TRANSFORM | script `patch/{{script}}` · inputs {{inputs}} · scope {{scope}} · `dryRunReport` `patch/{{report}}` (counts per repository and file, five sample hunks) | {{why one edit repeats}} |
+| GENERATE | `{{the command that makes the files}}` | {{why the files are generated}} |
+
+Delete the rows of the kinds this order does not use. Every other file belongs to another order; if you must touch one, stop and say so in your report.
 
 ## The rule
 
-{{The one rule these files follow, as the section that states it: `{{chapter}}` § {{section}}, or a fact quoted with its
-source and commit. In a sheet arc, the rules and the book lines are the part's entries'.}}
+{{The one rule these entries follow, as the section that states it: `{{chapter}}` § {{section}}, or a fact quoted with its source and commit.}}
 
-## The constructs (new prop, token, rule or construct only)
+## Steps
 
-{{What exists, what is reused, and every new name and path this order adds. Nothing unnamed here is added.}}
+<!-- Seeded from the runbooks the order runs; a step is done with `order step done <order> <n> --proof …`. -->
 
-## Acceptance
+- {{WRITE — the entries above, on the branch}}
+- {{REVIEW — the change reviewer reads the patch and the entries' forms; its findings are the step's proof, and the branch is pushed here}}
+- {{TEST — the tiers the entries name, one full run per repository}}
+- {{LAND — refused until REVIEW is done, and records the merge commit with its `Change:` and `Order:` trailers}}
 
-{{The part's acceptance: `spnutils apps check` on each node you touched. You run no test: every tier runs once, in
-the repository's full run, which reads each named id → `SUCCESS`; an id it does not name is
-*nothing proves this*. A code part runs the formatter on the files it wrote before its proof. The
-go shows each new case red once, after the web tests pass, on a worktree at the base holding only the new test files; then one full run per repository.
-Stamp with `spn-devex behaviours stamp write {{fresh run name}} {{repo}}`, never with `--reach repository`.}}
+A GENERATE step runs the command of its entry; an estate order carries a PROVE step, the plan read back before any apply. A landed order keeps its entries and commit range as its history.
 
-The order is accepted only when the change reviewer's report for its patch is in the order's work folder and its findings are closed (RULE.DEVEX.AGENT.191).
+## Claim and review
 
-List the facts you read, and record each with `workstream fact write` (RULE.DEVEX.AGENT.228).
+| | |
+| --- | --- |
+| **Claim** | {{login}} until {{date}}; renewed by the claimant's push, three days |
+| **Review** | lens {{lens}} · by {{login}} · at {{time}} · result {{what they found}} |
+
+Usage lines for the order are appended to its `usage.jsonl` by the order commands: one day, person and stage, in US dollars.
 
 ---
 
 ## Report
 
-Your report, saved as `orders/{{part}}.report.md` beside this order, at most 15 lines. It is not a report artifact. Your
-hand-back to the coordinator is your final message, and says the same in at most 8 lines. Paste no diff: the
-coordinator reads it from git. The file opens with its front matter, which `spn-devex workstream report write` folds
-into the part.
+Your report, saved as the order's `report.md`, at most 15 lines. Your hand-back is your final message, and says the same in at most 8 lines. Paste no diff: the
+reviewer reads it from git.
 
 ```text
 ---
-part: "{{part}}"
+order: "{{order}}"
 outcome: {{landed · stopped · needs-you}}
 proof: "{{each gate's command and exit code, joined by middots}}"
-commits: { {{repo}}: [{{sha}}] }
-followUps: ["{{new row id}} {{its title}}"]
+commits: { {{repository}}: [{{sha}}] }
+followUps: ["{{new change or order}} {{its title}}"]
 unnamed: [{{a name, shape or construct no entry holds, or leave it empty}}]
 ---
 ```
@@ -179,6 +179,6 @@ unnamed: [{{a name, shape or construct no entry holds, or leave it empty}}]
 **Entries:** {{each entry's outcome}}.
 **Gates:** each as `command` → exit {{code}}.
 **Stage:** {{the paths to stage}}.
-**Commit:** {{a subject and body for a developer reviewing on GitHub: what changed for someone using the code, in the words of the approach page and the preview, with no workstream, arc, row, order or card number}}.
+**Commit:** {{a subject and body for a developer reviewing on GitHub: what changed for someone using the code, with no workstream, change, order or card number}}.
 **Decided, and not in the order:** {{each decision in one line, or none}}.
 **Needs the developer:** {{a card, or none}}.

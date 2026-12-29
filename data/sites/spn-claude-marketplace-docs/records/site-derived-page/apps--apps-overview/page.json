@@ -1,0 +1,191 @@
+{
+  "code": "APPS_OVERVIEW",
+  "slug": "overview",
+  "status": "PUBLISHED",
+  "publishedAt": "2026-12-29T08:48:42.000Z",
+  "updatedAt": "2026-12-29T08:48:42.000Z",
+  "name": "spn-apps",
+  "mtype": "CATEGORY",
+  "categoryCode": "APPS",
+  "language": "en-US",
+  "title": "spn-apps",
+  "description": "The apps world made concrete for TypeScript: the stack's own write rules, the tools that read its registers, and the skills that build in it.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 1,
+  "keywords": [],
+  "summary": "The model behind the apps world made concrete for TypeScript — the write-time rules only this stack has, the tools that read its own registers, the skills that build in it, and the planning layer it ships for a skill it does not own.",
+  "lenses": [
+    "SERVER_DEV",
+    "WEB_DEV"
+  ],
+  "docStatus": "PLANNING",
+  "restates": [
+    {
+      "path": "docs/02-constructs/03-apps/README.md",
+      "seen": "55e8fe29ae57ad61b50027bd3d5db9ec5f86e119"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The model for everything that can only be said about one stack. One file per construct, in an order where nothing appears before something it depends on."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Each construct here is the stack-concrete form of one in the core domain, so read its counterpart there first. The shape a check takes, what a tool is, and how a skill is matched are all settled in the core domain and are not restated in this one."
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "construct",
+            "title": "Construct"
+          },
+          {
+            "code": "what-it-is",
+            "title": "What it is"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "The Plugin",
+                  "href": "page:APPS_PLUGIN"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The one folder that makes spn-apps its own plugin, separate from every other.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Hooks",
+                  "href": "page:APPS_HOOKS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "One moment wired, because every rule here is about a file about to change.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Skills",
+                  "href": "page:APPS_SKILLS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The commands an apps repository can be asked to run, one folder each.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Scripts",
+                  "href": "page:APPS_SCRIPTS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "Every file this plugin runs, sorted by what calls it and what stack it serves.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Refs",
+                  "href": "page:APPS_REFS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The foundation book's rules, carried inside this plugin for a reader with no other copy.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Providers",
+                  "href": "page:APPS_PROVIDERS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The one folder where a language may be named at all.",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "LINK",
+                  "text": "Tests",
+                  "href": "page:APPS_TESTS"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "How this plugin proves the rules it holds every other repository to.",
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
+        "foot": []
+      }
+    ]
+  }
+}

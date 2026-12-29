@@ -39,8 +39,8 @@ The foundation states and this repository delivers; each restatement is stamped 
 | to know why the standards ship as plugins | [Why](01-why.md) |
 | to know what the plugins carry and what is refused | [What](04-what.md) |
 | to know how a change reaches a session | [How](05-how.md) |
-| to put the plugins into a workspace | [Install the plugins](../../data/datasets/foundation-guides/records/guide-task/01-install-the-plugins/body.md) |
-| to run the suites that prove the plugins | [Run the suites](../../data/datasets/foundation-guides/records/guide-task/02-run-the-hooks-tests/body.md) |
+| to put the plugins into a workspace | [Install the plugins](../../data/datasets/spn-claude-marketplace-guides/records/guide-task/01-install-the-plugins/body.md) |
+| to run the suites that prove the plugins | [Run the suites](../../data/datasets/spn-claude-marketplace-guides/records/guide-task/02-run-the-hooks-tests/body.md) |
 | the model: what each plugin area is | [constructs](../02-constructs/README.md) |
 | what a person can do with the plugins | [behaviors](../03-behaviors/README.md) |
 | what must exist for those behaviors | [capabilities](../04-capabilities/README.md) |

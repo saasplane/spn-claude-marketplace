@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/01-shape.md",
-        "seen": "10421df5"
+        "seen": "d91f521c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "6467debf"
+        "seen": "16a107a1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/03-blueprints/01-layers.md",
-        "seen": "da22b4cb"
+        "seen": "bc61154b"
       }
     ]
   }
@@ -98,8 +98,8 @@ The commands divide by **what is being changed**, never by who runs them. Each g
 ## Local is the default; cloud is asked for by name
 
 - `--cloud` is never implicit — the target that provisions real accounts must be named; a cloud apply adds `--approve`.
-- Locally an organization's accounts and a platform's guardrails have **no counterpart — absent, not stubbed**. What local realizes fully is everything stateful: same engines, same versions, same schemas, roles and key list. Each level's storage is a MinIO of its own, and a local bucket is the cloud name without `{env}`.
-- **A world's platform-wide things** — the data engines and the store host, which is the app bucket's public root and replaces the earlier documents host — belong to no single application, have no domain of their own and stay on the platform domain. Each environment and the organization also stand a static pair, a CDN and an internal load balancer (`{env}-{spc}-static…`, `static.{company domain}`).
+- Locally an organization's accounts and a platform's guardrails have **no counterpart — absent, not stubbed**. What local realizes fully is everything stateful: same engines, same versions, same schemas, roles and key list. Each level's storage is a MinIO of its own, and a local bucket is the cloud name without `{env}`. **Every level is realized locally**: the organization's static pair, database and apps under `infra organization up`; one shared level beside the one environment a laptop stands under `infra platform up`, its database its own database on the local Postgres; a shipped app as its pinned image in Docker on its level's ports.
+- **A world's platform-wide things** — the data engines and the store host, which is the app bucket's public root and replaces the earlier documents host — belong to no single application, have no domain of their own and stay on the platform domain. The organization, each shared level and each environment also stand a static pair, a CDN and an internal load balancer (`static.{company domain}`, `{workload}-{spc}-static…`, `{env}-{spc}-static…`).
 - Nothing downstream of a declaration learns which target produced it.
 
 ## The refusals — every one is a gate, not a bug
@@ -114,7 +114,7 @@ The commands divide by **what is being changed**, never by who runs them. Each g
 | a whole-estate command | "all layers" of an unstated subject is a context nothing can resolve |
 | an `<spc>` in an apps repository that differs from its `sprepo.json` pin | the platform is named on every platform-scoped command, and the repository already says which one it belongs to (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/build) |
 | `down` on stateful resources | teardown removes network and compute and **refuses its data** — destroying data is a separate act, named and confirmed separately; `--clean` runs only on an explicit instruction against a named target |
-| an unknown `${…}` reference at `config diff` or `config render` | one direction, one pass, resolved against the composed rungs — a literal `${…}` reaching a vendor is the failure this stops; credentials themselves never live in files, see `refs/laws.md` |
+| an unknown `${…}` reference at `config diff` or `config render` | one direction, one pass, resolved against the composed rungs — a literal `${…}` reaching a vendor is the failure this stops; credentials themselves never live in files, see `../README.md` § 2 |
 | a release version already present in the registry pair | a published version is immutable — bump instead, never re-publish; the machine store keeps the same rule |
 | an unlisted scope on release | `scopes` routes everything; refused by name |
 | a silent default | everything contextual derives — stack from the repo's claim, estate from pins or tree, registry from the organization, project from the cwd; a flag may override, absence of both refuses by name |
@@ -123,4 +123,4 @@ The commands divide by **what is being changed**, never by who runs them. Each g
 
 ## The organization stands a private network, and declares two things for it
 
-**The organization declares only `home`, one code of its `regions`, and `providers.local.ports { first: 9500, last: 9999 }`, and `infra organization up` stands the rest** (`RULE.SUPPORT.INFRA.168` · MUST · skill:spn-infra/implement): its storage pair and the CDN of the public store, a private-only network `{org}-internal-net-{region}` at `10.(240+R).0.0/16` (address slot 15 is reserved for the organization), a private link to the storage, the internal load balancer in front of the private store, the private zone `internal.{company domain}`, and the staff VPN `{org}-vpn`. The network has no public subnets, no NAT and no routes to any platform. A platform on address slot 15, and a platform local port range that meets 9500 to 9999, are refused by name.
+**The organization declares only `home`, one code of its `regions`, and `providers.local.ports { first: 9500, last: 9999 }` (a platform takes its own range beside it, such as `dmo`'s `9000`–`9499` and `lpd`'s `10500`–`10999`), and `infra organization up` stands the rest** (`RULE.SUPPORT.INFRA.168` · MUST · skill:spn-infra/implement): its storage pair and the CDN of the public store, a private-only network `{org}-internal-net-{region}` at `10.(240+R).0.0/16` (address slot 15 is reserved for the organization), a private link to the storage, the internal load balancer in front of the private store, the private zone `internal.{company domain}`, and the staff VPN `{org}-vpn`. The network has no public subnets, no NAT and no routes to any platform. A platform on address slot 15, and a platform local port range that meets 9500 to 9999, are refused by name.

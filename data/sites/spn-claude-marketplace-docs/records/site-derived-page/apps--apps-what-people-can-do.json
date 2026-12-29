@@ -1,0 +1,8 @@
+{
+  "id": "apps--apps-what-people-can-do",
+  "isActive": true,
+  "path": "apps/apps-what-people-can-do.page.json",
+  "areaCode": null,
+  "source": "docs/03-behaviors/03-apps/01-plugin.md",
+  "page": "file:page.json"
+}

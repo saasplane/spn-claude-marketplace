@@ -477,22 +477,6 @@ tool run
   const first = guide(["check", GUIDE]);
   ok("[MKT.SCRIPTS.132] `check` before any page is written says to run `docs guide write`, exits 1 and writes nothing",
     first.code === 1 && first.out.includes("no page has been produced here yet. Run `docs guide write`") && unchanged(), first.out);
-
-  const templates = join(BASE, "templates-before");
-  mkdirSync(join(templates, "docs", "pages"), { recursive: true });
-  writeFileSync(join(templates, "docs", "pages", "guide-template.html"), "<title>Guide</title>\n<style>.step{}</style>\n<div class=\"page guide\"></div>\n");
-  const refused = guide(["write", join(root, GUIDES, "01-getting-started.md")], { SPN_TEMPLATES: templates });
-  ok("a template that links no shared stylesheet is refused in the one wording, and no page is written",
-    refused.code === 1 && refused.out.includes(OWN_COPY) && unchanged(), refused.out);
-
-  // A template with a slot this command does not know is not filled by a guess.
-  const real = readFileSync(join(environment.SPN_TEMPLATES, "docs", "pages", "guide-template.html"), "utf8");
-  const changed = join(BASE, "templates-changed");
-  mkdirSync(join(changed, "docs", "pages"), { recursive: true });
-  writeFileSync(join(changed, "docs", "pages", "guide-template.html"), real.replace("<h1>{{TITLE}}</h1>", "<h1>{{TITLE}}</h1>\n  <p>{{A NEW SLOT}}</p>"));
-  const slot = guide(["write", join(root, GUIDES, "01-getting-started.md")], { SPN_TEMPLATES: changed });
-  ok("a template with a slot the command does not fill is refused, and the slot is named",
-    slot.code === 1 && slot.out.includes("{{A NEW SLOT}}") && unchanged(), slot.out);
 }
 
 console.log("\n=== a guide goes back to the Concept page of its repository, one step up the chain");

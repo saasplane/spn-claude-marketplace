@@ -1,8 +1,8 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § Written from a layout
-//           docs/04-capabilities/01-devex/01-lifecycle/01-bootstrap.md § The foundation workstream
+//           docs/04-capabilities/01-devex/01-lifecycle/00-bootstrap.md § The foundation workstream
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-//   spn-devex workstream layout write <workstream> [--part <organization|product-shape|first-build>] [--known <section>=<words> …] [--layout <file>]
+//   spn-devex workstream layout write <workstream> [--part <organization|first-build>] [--known <section>=<words> …] [--layout <file>]
 //   spn-devex workstream layout answer <workstream> <section>[,<section>…] --said "…" [--known "…"]
 //   spn-devex workstream layout change <workstream> <decision> --said "…"
 //   spn-devex workstream layout decide <workstream> <section>[,<section>…]
@@ -13,11 +13,13 @@
 // The sections of bootstrap's layout data, kept in `arcs/ideate/layout.json` with their answers, and the go's refusal
 // (RULE.DEVEX.WORKSPACE.539 to .542). "Newer" is read from a decision's revision, never from a clock.
 
-import { existsSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { refFile } from "../../lib/work-map.ts";
 import { logEvent, now, readJson, writeWhole } from "../../lib/workstream.ts";
+import { recordsOf } from "../../lib/order-records.ts";
+import { workspaceOf } from "../../lib/workstream.ts";
 import { workstreamNamed } from "./_shared.ts";
 
 export const describe = "a workstream written whole from bootstrap's layout data: every section Pending until answered, each answer kept once, and the go's refusal";
@@ -54,18 +56,42 @@ export function layoutDataOf(file: string | null = null, part: string | null = n
 
 export const layoutFileOf = (ws: string): string => join(ws, "arcs", LAYOUT_ARC, LAYOUT_FILE);
 
+/** Where a workstream's layout lives: an arc folder (`arcs/ideate/layout.json`, events in the arc's log), or, for a DOMAINS record, `workstreams-workstream/<id>/layout.json` with events beside it. */
+type Place = { file: string; log: (kind: string, note: string, extra?: Record<string, unknown>) => void; records: boolean };
+
+function placeOf(ref: string | undefined): Place {
+  const root = workspaceOf();
+  const records = root ? recordsOf(root) : null;
+  if (ref && records && existsSync(join(records, "workstreams-workstream", `${ref}.json`))) {
+    const dir = join(records, "workstreams-workstream", ref);
+    return {
+      file: join(dir, LAYOUT_FILE), records: true,
+      log: (kind, note, extra = {}) => { mkdirSync(dir, { recursive: true }); appendFileSync(join(dir, "events.jsonl"), `${JSON.stringify({ at: new Date().toISOString(), what: `layout ${kind}`, note, ...extra })}\n`); },
+    };
+  }
+  const ws = workstreamNamed(ref);
+  return { file: layoutFileOf(ws), records: false, log: (kind, note, extra = {}) => logEvent(ws, LAYOUT_ARC, kind, null, note, extra) };
+}
+
+const readAt = (place: Place): Layout | null => (existsSync(place.file) ? (readJson(place.file) as Layout) : null);
+
 export function readLayout(ws: string): Layout | null {
   const path = layoutFileOf(ws);
   return existsSync(path) ? (readJson(path) as Layout) : null;
 }
 
-function layoutOf(ws: string): Layout {
-  const layout = readLayout(ws);
+/** The layout of a workstream by name, arc-shaped or a record; null where it holds none. The go reads it. */
+export function readLayoutOf(ref: string): Layout | null {
+  return readAt(placeOf(ref));
+}
+
+function layoutOf(place: Place): Layout {
+  const layout = readAt(place);
   if (!layout) throw new UsageFault(`finds no layout in this workstream: \`workstream layout write\` writes it, from bootstrap's layout data.`);
   return layout;
 }
 
-const save = (ws: string, layout: Layout): void => writeWhole(layoutFileOf(ws), `${JSON.stringify(layout, null, 2)}\n`);
+const save = (place: Place, layout: Layout): void => writeWhole(place.file, `${JSON.stringify(layout, null, 2)}\n`);
 
 /** The sections a comma list names, each one known, or a usage fault naming the ones that are not. */
 function sectionsNamed(layout: Layout, list: string | undefined): Section[] {
@@ -100,8 +126,8 @@ function newDecision(layout: Layout, said: string): Decision {
 function write(args: string[]): number {
   const words = readWords(args, { known: VALUE, layout: VALUE, part: VALUE });
   if (words.paths.length !== 1) throw new UsageFault("takes one workstream: `layout write <workstream> [--known <section>=<words> …]`.");
-  const ws = workstreamNamed(words.paths[0]);
-  if (readLayout(ws)) throw new UsageFault("finds a layout already written here: its sections hold answers, and a second write would lose them.");
+  const place = placeOf(words.paths[0]);
+  if (readAt(place)) throw new UsageFault("finds a layout already written here: its sections hold answers, and a second write would lose them.");
   const data = layoutDataOf(words.value("layout") ?? null, words.value("part") ?? null);
   const layout: Layout = {
     schemaVersion: 1, layout: data.layout, version: data.version, part: data.part, written: now(), decisions: [], arcs: data.arcs,
@@ -118,13 +144,15 @@ function write(args: string[]): number {
     section.state = "PROPOSED";
     section.cites[decision.id] = decision.rev;
   }
-  save(ws, layout);
-  logEvent(ws, LAYOUT_ARC, "layout", null, `written from the ${data.part} part of the ${data.layout} layout v${data.version}: ${layout.sections.length} sections, ${data.arcs.length} arcs`);
+  save(place, layout);
+  place.log("layout", `written from the ${data.part} part of the ${data.layout} layout v${data.version}: ${layout.sections.length} sections, ${data.arcs.length} arcs`);
   const pending = layout.sections.filter((one) => one.state === "PENDING").length;
-  console.log(`wrote ${LAYOUT_ARC}/${LAYOUT_FILE} · ${layout.sections.length} sections, ${pending} Pending · ${data.arcs.length} arcs to open`);
+  console.log(`wrote ${place.records ? "" : `${LAYOUT_ARC}/`}${LAYOUT_FILE} · ${layout.sections.length} sections, ${pending} Pending · ${data.arcs.length} arcs to open`);
   // The arcs open from the same data, each by the command that owns an arc, and its note says the layout proposed it.
+  // A DOMAINS record opens no arc: each arc of the layout is a custom page.
   for (const arc of data.arcs)
-    console.log(`  spn-devex workstream arc edit <workstream>/${arc.id} --title "${arc.title}" --subject ${arc.subject} --goal "${arc.goal}" --note "opened from bootstrap's layout: every section names what it waits on"`);
+    if (place.records) console.log(`  spn-devex workstream page add ${words.paths[0]} --title "${arc.title}" --summary "${arc.goal}"`);
+    else console.log(`  spn-devex workstream arc edit <workstream>/${arc.id} --title "${arc.title}" --subject ${arc.subject} --goal "${arc.goal}" --note "opened from bootstrap's layout: every section names what it waits on"`);
   return 0;
 }
 
@@ -132,10 +160,10 @@ function answer(args: string[]): number {
   const words = readWords(args, { said: VALUE, known: VALUE });
   const [ref, list, ...more] = words.paths;
   if (!ref || more.length) throw new UsageFault("takes a workstream and its sections: `layout answer <workstream> <section>[,<section>…] --said \"…\"`.");
-  const ws = workstreamNamed(ref);
+  const place = placeOf(ref);
   const said = words.value("said");
   if (!said?.trim()) throw new UsageFault("needs `--said`: the founder's words, as they gave them.");
-  const layout = layoutOf(ws);
+  const layout = layoutOf(place);
   const sections = sectionsNamed(layout, list);
   const decision = newDecision(layout, said);
   for (const section of sections) {
@@ -143,8 +171,8 @@ function answer(args: string[]): number {
     section.state = "PROPOSED";
     section.cites[decision.id] = decision.rev;
   }
-  save(ws, layout);
-  logEvent(ws, LAYOUT_ARC, "answered", null, said, { decision: decision.id, sections: sections.map((one) => one.id) });
+  save(place, layout);
+  place.log("answered", said, { decision: decision.id, sections: sections.map((one) => one.id) });
   console.log(`recorded ${decision.id} · cited by ${sections.map((one) => one.id).join(", ")} · each Proposed until the founder's yes`);
   return 0;
 }
@@ -153,10 +181,10 @@ function change(args: string[]): number {
   const words = readWords(args, { said: VALUE });
   const [ref, id, ...more] = words.paths;
   if (!ref || !id || more.length) throw new UsageFault("takes a workstream and one decision: `layout change <workstream> <decision> --said \"…\"`.");
-  const ws = workstreamNamed(ref);
+  const place = placeOf(ref);
   const said = words.value("said");
   if (!said?.trim()) throw new UsageFault("needs `--said`: the founder's new words.");
-  const layout = layoutOf(ws);
+  const layout = layoutOf(place);
   const decision = layout.decisions.find((one) => one.id === id);
   if (!decision) throw new UsageFault(`finds no decision ${id}: \`layout show\` lists them.`);
   decision.history.push({ said: decision.said, at: decision.at, rev: decision.rev });
@@ -167,8 +195,8 @@ function change(args: string[]): number {
   // one until the founder decides it again, so the go refuses it meanwhile.
   const reopened = layout.sections.filter((one) => id in one.cites && one.state !== "STRUCK");
   for (const section of reopened) { section.state = "PROPOSED"; section.known = said; }
-  save(ws, layout);
-  logEvent(ws, LAYOUT_ARC, "answer-changed", null, said, { decision: id, rev: decision.rev, reopened: reopened.map((one) => one.id) });
+  save(place, layout);
+  place.log("answer-changed", said, { decision: id, rev: decision.rev, reopened: reopened.map((one) => one.id) });
   console.log(`changed ${id} to rev ${decision.rev} · reopened ${reopened.length ? reopened.map((one) => one.id).join(", ") : "no section"}`);
   return 0;
 }
@@ -177,8 +205,8 @@ function decide(args: string[]): number {
   const words = readWords(args, {});
   const [ref, list, ...more] = words.paths;
   if (!ref || more.length) throw new UsageFault("takes a workstream and its sections: `layout decide <workstream> <section>[,<section>…]`.");
-  const ws = workstreamNamed(ref);
-  const layout = layoutOf(ws);
+  const place = placeOf(ref);
+  const layout = layoutOf(place);
   const sections = sectionsNamed(layout, list);
   const pending = sections.filter((one) => one.state === "PENDING");
   if (pending.length) throw new UsageFault(`finds ${pending.map((one) => one.id).join(", ")} still Pending: answer a section before it is decided.`);
@@ -187,8 +215,8 @@ function decide(args: string[]): number {
     section.state = "DECIDED";
     for (const id of Object.keys(section.cites)) section.cites[id] = layout.decisions.find((one) => one.id === id)?.rev ?? section.cites[id];
   }
-  save(ws, layout);
-  logEvent(ws, LAYOUT_ARC, "layout-decided", null, sections.map((one) => one.id).join(", "));
+  save(place, layout);
+  place.log("layout-decided", sections.map((one) => one.id).join(", "));
   console.log(`decided ${sections.map((one) => one.id).join(", ")}`);
   return 0;
 }
@@ -197,15 +225,15 @@ function strike(args: string[]): number {
   const words = readWords(args, { said: VALUE });
   const [ref, list, ...more] = words.paths;
   if (!ref || more.length) throw new UsageFault("takes a workstream and its sections: `layout strike <workstream> <section>[,<section>…] --said \"…\"`.");
-  const ws = workstreamNamed(ref);
+  const place = placeOf(ref);
   const said = words.value("said");
   if (!said?.trim()) throw new UsageFault("needs `--said`: a part is struck only by the founder's recorded words.");
-  const layout = layoutOf(ws);
+  const layout = layoutOf(place);
   const sections = sectionsNamed(layout, list);
   const decision = newDecision(layout, said);
   for (const section of sections) { section.state = "STRUCK"; section.known = said; section.cites[decision.id] = decision.rev; }
-  save(ws, layout);
-  logEvent(ws, LAYOUT_ARC, "struck", null, said, { decision: decision.id, sections: sections.map((one) => one.id) });
+  save(place, layout);
+  place.log("struck", said, { decision: decision.id, sections: sections.map((one) => one.id) });
   console.log(`struck ${sections.map((one) => one.id).join(", ")} by ${decision.id}`);
   return 0;
 }
@@ -213,8 +241,8 @@ function strike(args: string[]): number {
 function check(args: string[]): number {
   const words = readWords(args, {});
   if (words.paths.length !== 1) throw new UsageFault("takes one workstream: `layout check <workstream>`.");
-  const ws = workstreamNamed(words.paths[0]);
-  const layout = readLayout(ws);
+  const place = placeOf(words.paths[0]);
+  const layout = readAt(place);
   if (!layout) { console.log("no layout · this workstream was not written from one, so nothing here refuses the go"); return 0; }
   const findings = layoutFindings(layout);
   if (!findings.length) { console.log(`the go may run · ${layout.sections.length} sections, none Pending, none citing a newer decision`); return 0; }
@@ -226,7 +254,7 @@ function check(args: string[]): number {
 function show(args: string[]): number {
   const words = readWords(args, { json: FLAG });
   if (words.paths.length !== 1) throw new UsageFault("takes one workstream: `layout show <workstream> [--json]`.");
-  const layout = layoutOf(workstreamNamed(words.paths[0]));
+  const layout = layoutOf(placeOf(words.paths[0]));
   if (words.given("json")) { console.log(JSON.stringify(layout, null, 2)); return 0; }
   let round = "";
   for (const section of layout.sections) {
@@ -239,7 +267,7 @@ function show(args: string[]): number {
 }
 
 export const actions: Record<string, Action> = {
-  write: { describe: "write the workstream's sections from bootstrap's layout data, every one Pending, and print the arcs to open", usage: "<workstream> [--part <organization|product-shape|first-build>] [--known <section>=<words> …] [--layout <file>]", run: write },
+  write: { describe: "write the workstream's sections from bootstrap's layout data, every one Pending, and print the arcs to open", usage: "<workstream> [--part <organization|first-build>] [--known <section>=<words> …] [--layout <file>]", run: write },
   answer: { describe: "record the founder's answer once, as a decision every named section cites, each then Proposed", usage: "<workstream> <section>[,<section>…] --said \"…\" [--known \"…\"]", run: answer },
   change: { describe: "change a recorded answer, reopening every section that cites it", usage: "<workstream> <decision> --said \"…\"", run: change },
   decide: { describe: "mark sections Decided on the founder's yes", usage: "<workstream> <section>[,<section>…]", run: decide },

@@ -15,11 +15,11 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "1f926cb1"
+        "seen": "89f78629"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "9cd6c02d"
+        "seen": "90128f84"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -34,12 +34,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Closing a workstream is a check; closing a window is nothing",
-        "seen": "ebd14b35"
+        "seen": "d1b4b3b6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "An order is one delegated execution, and every order follows the same rules",
-        "seen": "88c77a16"
+        "seen": "29a41b9f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -63,7 +63,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "a3c551a3"
+        "seen": "bb6fe62b"
       }
     ]
   }
@@ -85,6 +85,8 @@ it gives while work runs,
 **How a session opens on the welcome, reads every prompt before it moves, and keeps the front desk
 open while work runs is stated once, in `refs/devex/agent/agent.md`.** This file states the
 workstream's own rules beside it, and links there rather than repeating it.
+
+A workstream still in the old arc shape is read by the fallback until the 043–051 migration moves it; its rules stay as they were.
 
 ## The seven states
 
@@ -215,7 +217,7 @@ files it writes, and a file a command owns is written only by that command.
 | release and land | the rows, by command, which work out `LANDED`; the book's rows; the references restated; *Plan* |
 | review fixes | `arc edit <ws>/<arc> --review-fixes --note "<their words>"` at the first fix after a landing; one row per fix, naming the arc it fixes |
 | carry, drop, delete | `CARRIED` or `DROPPED` and its reason, by command; an arc never decided, by `arc delete` |
-| close the workstream | on the developer's word, after the review links: the review-fixes arc's `LANDED`, by command; the close gate (`workstream close` runs it), which refuses an arc `PROPOSED` or `DECIDED`, a `follow-ups` arc that has not landed, any finding of `go check` and a part of the plan not landed (`RULE.DEVEX.WORKSPACE.463` · MUST · check:split-plan); once it passes, the command stamps the page `DONE` and the folder moves to `closed/` |
+| close the workstream | on the developer's word, after the review links: the review-fixes arc's `LANDED`, by command; the close gate (`workstream close` runs it), which refuses an arc `PROPOSED` or `DECIDED`, a `follow-ups` arc that has not landed, any finding of `go check`, a part of the plan not landed (`RULE.DEVEX.WORKSPACE.463` · MUST · check:split-plan) and a repository whose newest full run is older than the workstream's last commit there (`RULE.DEVEX.WORKSPACE.778` · MUST · check:split-plan); once it passes, the command stamps the page `DONE` and the folder moves to `closed/` |
 
 **Each fact you read while ideating is written as you read it, pinned to its commit — MUST**
 (`RULE.DEVEX.WORKSPACE.252` · MUST · short). Read your own knowledge first, then the plugin's references and the book,
@@ -262,6 +264,8 @@ in one gate:** the whole test tiers, one restart of the showcase or the app, the
 once, in the arc's final re-check row before a release, and the look of each batch is shown to the
 developer as soon as the batch lands.
 
+**An install that changes the plugins is one more trigger of the same offer** (part of `RULE.DEVEX.AGENT.103`). When the installed spn-devex differs from the version this window loaded, and the developer is `PRESENT` and has not said to stay, write the handover first and offer a new window at the next clean point, once, in one line naming the version. Away, watching, or told not to ask, offer nothing: keep going on what the window loaded, and name the new window in the next handover.
+
 **A window that opens on a compaction summary while the developer is present offers a new window in one line at its first clean point** (`RULE.DEVEX.AGENT.182` · MUST · check:stop). A compaction keeps the work and drops detail, so a window compacted once is long whatever its token count says. Its first clean point is a page or an arc finished with no order of the window still running; the line is said there, once, follows the same presence table, and their word *stay* mutes it.
 
 **A tool's output stays short, because every later turn reads it again** (`RULE.DEVEX.AGENT.106` · MUST · check:output-size). A file over 20 KB is read in parts: search it first, then read the lines needed. A command whose output may pass 10 KB writes to a file, and the agent reads the part it needs. A child's hand-back stays at 15 lines. A hook refuses a `Read` over 20 KB and a command whose output passes 10 KB, each with the form to use instead (`RULE.DEVEX.AGENT.111` · GUIDE).
@@ -284,14 +288,16 @@ developer as soon as the batch lands.
 | `sheet edit <arc> <E> [--what …] [--tiers …] …` | one entry, as the drift step refreshes it |
 | `sheet drop <arc> <E> --note "…"` | an entry no longer needed |
 | `sheet show <arc> [--row <id> \| --part <part>] [--json]` | what an order's child reads; `--row` prints only that row's entries and `--part` only the entries one part of the go's plan carries |
-| `sheet patch <arc> <E> [--trace …] [--judged]` | take an entry's diff from the worktree, resetting its file; a created file is kept as a diff against nothing and a rename that changes a shape as one diff over the old and the new path; it takes its diff only from the workstream's worktree and refuses where the arc has none |
+| `sheet patch <arc> <E> [--trace …] [--judged]` | take an entry's uncommitted diff from the worktree and leave the file as it is; a change already committed past the base is refused, naming its commits and the `sheet edit <arc> <E> --landed <sha,…>` line to run; a created file is kept as a diff against nothing and a rename that changes a shape as one diff over the old and the new path; it takes its diff only from the workstream's worktree and refuses where the arc has none |
 | `sheet stack <arc> <E>` | apply the arc's kept patches ahead of an entry, in the sheet's order |
 | `sheet reach <arc> <E>` | the blast radius of a later change: entries, files, preview sections |
 | `sheet check <arc>` | the sheet whole, and the rows and cards meeting it: a row with no entry, an entry no row names, a code row whose entries name no test, an answered card no entry cites and whose answer does not record `--entries none`, and each repository pinned to a package an entry breaks: an entry whose op is `drop` or `rename` on a file the package exports, or whose `what` says an export is removed or that boot refuses without a key, for which it asks for an entry that moves the pin or a fact that says the pin stays. A generated copy whose stamp the restates check reads as current needs no entry, a copy's entry names the book file it copies in its own `book` line, and an entry's kind reads the repository's own docs folder, not any folder named docs. The go lists what it finds |
 
-**Patches begin at the ask, and `sheet stack` writes each one on top of those before it** (`RULE.DEVEX.WORKSPACE.500` · MUST · skill:spn-devex/ideate). The stack holds every file a person would write, in every repository, in release order and, inside a repository, in the order the work builds: the book and docs, config and env files, migrations, contract, server, client codegen, web, tests. `sheet patch` resets its file, so the next entry would not see the one before it; `sheet stack` applies the arc's kept patches ahead of an entry, so web code is written against the contract, the server and the regenerated client it uses. A generated file is produced by its step's command in the worktree and is kept as no patch. The preview shows an outline of the changes and the files they touch, and a code block only for what you judge. A block shown is drawn from its patch, and `sheet check` names one that differs, as `the preview's block for E12 differs from patches/E12.diff`, a finding that holds back the go. Its tests table names each behaviour id in its own words and never as a range, so the test in the patch and the id a helper reports are the same.
+**A bookkeeping command never changes a file in a worktree** (`RULE.DEVEX.WORKSPACE.774` · MUST · skill:spn-devex/ideate). A command that records the work, such as `sheet patch`, `sheet edit` or `fact write`, reads the worktree and writes only the workstream's own files. It never writes, removes, resets or checks out a file in the worktree, and never changes its index, because the worktree is shared: the branch's commits and other helpers' uncommitted edits sit in it. `sheet patch` keeps an uncommitted change as a diff and leaves the file as it is. A change the branch already holds as commits past the base is refused, and the refusal names those commits and the line that records them, `sheet edit <arc> <E> --landed <sha,…>`. Only a command that does the work writes in a worktree, such as `sheet stack` applying the kept patches or a go's apply part. **The alternative is a patch that resets its file.** On 2026-12-29, 123 runs of it deleted 53 files that branches had created and committed, across worktrees, and `git checkout` wiped edits other helpers had not committed yet.
 
-**Ideation writes a patch only in the workstream's worktree, and only on a file an entry of the sheet names** (`RULE.DEVEX.WORKSPACE.501` · MUST · check:pretooluse). The worktree is one set for the workstream, shared by its arcs: a kept patch resets its file, so arcs do not collide, and an arc ideating waits while another arc's go runs in the same repository. Before a go, the guard reads a path in `.worktrees/<workstream>/<repository>/` as `<repository>:<file>`, not as a write into a repository named `.worktrees`, and lets it through when an entry of an arc of this window's workstreams names that file. The documents-first gate lets the same write through while no go part of the arc has started. A write in a main checkout, or on a file no entry names, is refused until the go. **The alternative is a guard that lets a patch through only because some other arc holds a go,** which left a workstream with none, such as 037 at its close, refused on the patches its own sheet asked for.
+**Patches begin at the ask, and `sheet stack` writes each one on top of those before it** (`RULE.DEVEX.WORKSPACE.500` · MUST · skill:spn-devex/ideate). The stack holds every file a person would write, in every repository, in release order and, inside a repository, in the order the work builds: the book and docs, config and env files, migrations, contract, server, client codegen, web, tests. `sheet patch` leaves its file as it is, and `sheet stack` applies the arc's kept patches ahead of an entry that the worktree does not hold yet, so web code is written against the contract, the server and the regenerated client it uses. A generated file is produced by its step's command in the worktree and is kept as no patch. The preview shows an outline of the changes and the files they touch, and a code block only for what you judge. A block shown is drawn from its patch, and `sheet check` names one that differs, as `the preview's block for E12 differs from patches/E12.diff`, a finding that holds back the go. Its tests table names each behaviour id in its own words and never as a range, so the test in the patch and the id a helper reports are the same.
+
+**Ideation writes a patch only in the workstream's worktree, and only on a file an entry of the sheet names** (`RULE.DEVEX.WORKSPACE.501` · MUST · check:pretooluse). The worktree is one set for the workstream, shared by its arcs and their helpers, so an arc ideating waits while another arc's go runs in the same repository. Before a go, the guard reads a path in `.worktrees/<workstream>/<repository>/` as `<repository>:<file>`, not as a write into a repository named `.worktrees`, and lets it through when an entry of an arc of this window's workstreams names that file. The documents-first gate lets the same write through while no go part of the arc has started. A write in a main checkout, or on a file no entry names, is refused until the go. **The alternative is a guard that lets a patch through only because some other arc holds a go,** which left a workstream with none, such as 037 at its close, refused on the patches its own sheet asked for.
 
 **An entry is a change or a step, and the go refuses one of either kind that is incomplete** (`RULE.DEVEX.WORKSPACE.502` · MUST · check:split-plan). `go write` prints `Refused: E7 is a change with no patch` or `Refused: E9 is a step with no command or no proof` and writes nothing, and `arc edit --status DECIDED` is refused on the same findings. The refusal covers every hand-written file: the book and docs, config and env files, migrations, contract, server, web and tests. A change marked judged is one whose patch ideation wrote with judgment, and it still carries its patch. In one arc no patch existed at the go and 11 were written after it, and 774 of the 816 lines the go added matched the preview, which is the cost of code typed twice. In another arc about 500 changes went to the go as prose, and the work had to be reconciled against the code to know what was left. That is the evidence that settled it, so no warning stands in place of the refusal.
 
@@ -345,8 +351,26 @@ The map is workspace state and never a rule. It is rebuilt from these files on e
 | **The parts**: a pass split by files that do not overlap, so each part finishes within 45 measured minutes. A part holds eight entries only where no part of that kind ever landed. A repository's changes form one `apply-<repo>` part in their pass, carried by the lead with no brief and ordered by the same waits, and a step is a part of its own. A patched change never becomes a helper's part. Before it writes the plan, `go write` runs `git apply --3way --check` in the worktree, and an entry whose patch no longer applies is refused by name, with the word to patch it again against the new head. The apply part compares each patch's base with the worktree head, and a stale patch is redone against the new head. A go is one workflow, generated from the plan across every arc it covers: patches apply, steps run, independent parts run side by side, and the waits come from the plan. A connect step follows the apply. The `baseline-<repo>` part runs the repository's suite on the base once and records what already fails. After the web tests pass, a worktree at the base holding only the new test files runs each new case on a name the base has, and each must fail at its assertion; a case on a name new to the base is red by that name's absence. A part's proof is the one its pass names, the type-check of every project it touched, and the tiers run once per repository in the full run. A rerun after a fix reruns only what the fix reaches, and a node whose content is unchanged keeps its green verdict. The code pass runs the formatter before its proof. Releases go by scope: `go propose <workstream>` proposes each go's scope, arcs that share repositories run as one go with one baseline, one full run and one release per repository, and it states the full runs and releases it saves. | the files each entry names |
 | **The time of each part**: the cost that landed parts of the same kind of work in the same repository recorded, or, where this repository has none, the same kind of work in another repository, read as estimated from that repository. A full suite is priced from its last three timed runs | the timed commands and the cost of past orders |
 | **The tests each part runs**: none. A part edits and type-checks; every tier runs once, in the full run | the pass's proof, and the full runs below |
-| **The full runs**: one baseline run per repository before its code pass, and one full run at the end that every code change lands on. A repository whose code has all landed still gets its full run while an arc of the scope owes a proof there, and the proof of an arc that changes no repository lands on the named run its own check records in the arc's `work/` folder | the repositories the scope touches, and the proof steps that have not landed |
+| **The full runs**: one baseline run per repository before its code pass, and one full run in the final phase, after the developer's last review, that every code change lands on. A repository whose code has all landed still gets its full run while an arc of the scope owes a proof there, and the proof of an arc that changes no repository lands on the named run its own check records in the arc's `work/` folder | the repositories the scope touches, and the proof steps that have not landed |
 | **Each helper's brief**: its files, its changes, the decisions behind them and its test commands, written from the order template. The brief says a helper reads its own entries with `workstream sheet show <arc> --part <part>`, and its acceptance names each test id beside the file that holds it | the part's entries |
+
+### The go's three phases
+
+**A go's plan carries three phases, build and iterate, the review rounds and the final, and every part of it names its phase** (`RULE.DEVEX.WORKSPACE.777` · MUST · check:test-run). While the developer reviews, each change proves only what it touches and is handed on by a local release; the full runs come once, after the last review and before the close gate, and the registry releases follow them in chain order.
+
+| Phase | What runs, per repository in chain order | What proves it |
+| --- | --- | --- |
+| **Build and iterate** | build what the change touches, `spnutils apps release --local`, `spnutils apps pins switch --to local` in each consumer, then the next repository; the apps and sites go up for review as soon as they are built | the touched projects' specs and tiers only, `spnutils apps test <tier> <run> --affected` |
+| **Review rounds** | each round's changes take the same build, local release and pins loop | the same, and no full run |
+| **Final** | after the last review: the affected full run, the registry release, `spnutils apps pins switch --to registry` in each consumer with the pins committed, the landing pull requests and merges in their written forms, the close gate | every node the workstream changed and its dependents, at every tier it owes, with matching green verdicts reused |
+
+`go write` writes each part's `phase`; `workstream go final <lead> --words "…"` records the developer's last review and opens the final phase, and `go show` prints the phase. Until then `go start` refuses a final part, and the test-run check refuses a whole suite, each naming the phase and that command. The steps of the loop are the `local-release-loop` runbook.
+
+**A change made after the final phase's full run needs the full run again in the repositories it touches, and the close gate refuses a full run older than the last commit** (`RULE.DEVEX.WORKSPACE.778` · MUST · check:split-plan). Each touched repository takes its next full run, `full-<repo>-2` and on; the gate reads the start of each repository's newest landed full run from the arc's log against the newest commit there that names the workstream and changes more than pins (the switch-back's pins commit is the final phase's own), and names the repository, both times and the next full run.
+
+**A decided rule is enforced the same day, and never waits for a release** (`RULE.DEVEX.WORKSPACE.783` · MUST · skill:spn-devex/execute). In the workspace that builds the plugins and `spnutils`, SaaS Plane's own, a direction the developer gives that changes how the agent works goes in this order, in the window that heard it: into the book on the workstream's branch, then into the plugin's check or command, then into this machine through the plugins' local release (`npm run release:plugins -- prepare <version> --local`, then `spnutils workspace agent-sync --local`), then into every open order it reaches (RULE.DEVEX.WORKSPACE.779). The registry release comes later and changes nothing the window already follows. The session start prints the open workstreams' standing directions, the developer's quoted words from the *Standing directions* section of each one's newest handover, so a new window reads them before it acts. The developer said, on 29 December 2026: *"i feel agent keep doing mistake because we discusss and idetae manything for it and remains in memory til u finish other and plugin release, so how agent can understand and work better even if not relesed and using new window"*.
+
+**An agent improvement lands first, and the work that needs it waits for its install** (`RULE.DEVEX.WORKSPACE.784` · MUST · skill:spn-devex/execute). Once a plugin check, a command or a skill step is decided, its parts go first in the go's plan; a part that depends on it waits for the local install and takes it up in the same window, and a new window is opened only where a skill's text must load again; a part that does not depend on it runs beside it. `workstream go write` orders the parts that way: the improvement parts, then their dependants, with the independent parts in parallel. This holds in the workspace that builds the agent. A partner's workspace receives improvements only as released plugin and CLI versions, so its work never waits on an agent change in the middle of a go, and `prepare --local` and `agent-sync --local` are tools for the plugins' builders. The developer said: *"so do you think for us as builder if we have agent improvemnt then we should taje that first and only have dep work in new window and only do other work whcih doesnt need it"*, and then: *"and this wont happpen to partner as we are building agent not them"*.
 
 ### Red-first tests
 
@@ -452,7 +476,7 @@ The plan holds the release parts too, merged from the scope's sheets in chain or
 
 ### A workstream works on one branch per repository
 
-**A workstream commits on one branch in each repository its rows name, `feat/<NNN>-<subject>`, and every arc commits on it by path** (`RULE.DEVEX.WORKSPACE.314` · MUST · check:permanent-branch). The branch is cut from a fresh `origin/develop` when the worktree set opens (`refs/devex/workspace/workspace.md` § The workspace's working state), so two arcs of one workstream never need a branch each, and the pull request that carries the work into `develop` is one per repository and not one per arc.
+**A workstream commits on one branch in each repository its rows name, `feat/<nnn>-<subject>` (`fix/<nnn>-<subject>` for a fix change), and every arc commits on it by path** (`RULE.DEVEX.WORKSPACE.314` · MUST · check:permanent-branch). The branch is cut from a fresh `origin/develop` when the worktree set opens (`refs/devex/workspace/workspace.md` § The workspace's working state), so two arcs of one workstream never need a branch each, and the pull request that carries the work into `develop` is one per repository and not one per arc.
 
 - **One pull request per repository, opened at the first push — MUST.** It stays open for the workstream and targets `develop`. The checks workflow runs on it.
 - **The pull request is rebase-merged into `develop` each time an arc lands a group of rows — MUST.** Each row's commit stays as it was written. The branch is not deleted then, because the workstream goes on using it.
@@ -471,7 +495,7 @@ ancestor, the stylesheet and selector of each rule that sets a property, and the
 order that asks for a screenshot cites the developer's ask in a line containing *the developer asked to
 see*, or in a quoted ask with its time; a hook refuses an order that asks for one and cites none.
 
-**A long check runs on a static build, and hot reload serves only the change being made** (`RULE.DEVEX.WORKSPACE.753` · MUST · skill:spn-devex/execute). While a change is being made, its page is checked on the hot-reload
+**A long check runs on a static build, and hot reload serves only the change being made** (`RULE.DEVEX.WORKSPACE.753` · MUST · check:long-run). While a change is being made, its page is checked on the hot-reload
 server, one change at a time. A pass that walks many pages, widths or sites, and every order that checks pages
 in a browser, runs on a static build of the commit it proves: hot reload compiles each page as it is opened, so a
 long walk on it is slow, and what it serves is not what ships.
@@ -1200,6 +1224,8 @@ paste a report that drowns the next one.
 
 **A helper searches with `grep` in Bash, and its size stop counts from the context it starts with** (`RULE.DEVEX.WORKSPACE.478` · MUST · check:child-size). A helper has no Grep tool. The stop adds room set from the part's entries to that starting context: 60k, or 20k for each entry where that is more. A part of one entry is never stopped before its first edit.
 
+**An order names its steps by the runbook and the command, and an open order takes the new steps when an install changes them** (`RULE.DEVEX.WORKSPACE.779` · MUST · check:split-plan). Its front matter records `writtenFor: { spn-devex: <v>, spnutils: <v> }`. When an install changes a runbook, a rule or a command an open order uses, bring the order up to date in the same window before its next step runs: add the new steps, drop the retired ones, and write the new versions. `go check` and the session start name each open order that is unversioned, or written for an older spn-devex and citing a runbook whose `changedIn` is newer, with that runbook's steps as they now read.
+
 **A helper that meets a name, a shape or a construct no entry holds stops, and never invents it** (`RULE.DEVEX.WORKSPACE.495` · MUST · check:split-plan). Every order carries the line, whatever its form. The helper returns `needs-you` and lists what it met under the report's `unnamed:`, and `report write` refuses to land a part whose report lists one. A name a helper makes up becomes something every caller depends on.
 
 **Only judgement work longer than about 15 minutes gets an order** (`RULE.DEVEX.WORKSPACE.211` · MUST · short).
@@ -1214,7 +1240,7 @@ preparation of the next run. End the turn while it goes only where none of these
 one line that opens `Nothing unlocked is left:` with the reason. The Stop hook sends back a reply that
 ends waiting on a run and says neither.
 
-**While a go runs, a heartbeat every 20 minutes keeps it moving** (part of `RULE.DEVEX.WORKSPACE.499`). Each beat reads the plan and the newest output of every running run, stops a run that repeats the same failure and fixes its cause, and gives one short line on what landed. A turn never ends on a hold while unlocked work is open; where none is left, the reply opens `Nothing unlocked is left:` with the reason. Unlocked work is the repository's docs, another repository, the work's notes and the preparation of the next run. One heavy run goes at a time, a step that needs the developer is named while the rest finishes, and a journey run stops at the tenth failed case.
+**While a go runs, a heartbeat every 20 minutes keeps it moving** (part of `RULE.DEVEX.WORKSPACE.499`). Each beat reads the plan and the newest output of every running run, stops a run that repeats the same failure and fixes its cause, and gives one short line on what landed. Each beat reads the go's phase: before the final phase it runs only the touched specs and the local releases and never starts a full run; in the final phase it walks the full runs, the registry releases and the switch-back in chain order. A turn never ends on a hold while unlocked work is open; where none is left, the reply opens `Nothing unlocked is left:` with the reason. Unlocked work is the repository's docs, another repository, the work's notes and the preparation of the next run. One heavy run goes at a time, a step that needs the developer is named while the rest finishes, and a journey run stops at the tenth failed case.
 
 **Where a change must be seen to be judged, show one real before-and-after on the arc's preview and
 wait for a yes before any order goes out — MUST.** Take one real piece of the code the orders will
@@ -1347,7 +1373,7 @@ so the coordinator reads a tree that is still moving. Every order says so under 
 **Every arc has its page from the write that opens it, and it holds what must be seen or worded for
 the developer to decide** — a look, a rule's wording, a tree; for a pin move, a rename or a change its
 rows can list, that is the list. It has one, by a fixed name, `notes/<arc>/arc.html`, copied from
-`arc-template.html` (`RULE.DEVEX.WORKSPACE.254` · MUST · check:workstream-owner), and it is drawn from the arc's sheet entries rather than typed again: an outline of the changes in the order they connect, one line for each file, and a code block only for an entry marked `judged`. There is no `previews/` folder: each
+the `arc` skeleton of `docs page new` (`RULE.DEVEX.WORKSPACE.254` · MUST · check:workstream-owner), and it is drawn from the arc's sheet entries rather than typed again: an outline of the changes in the order they connect, one line for each file, and a code block only for an entry marked `judged`. There is no `previews/` folder: each
 proposal the arc makes is a section of its one page, and a `*preview*.html` anywhere else under an arc
 fails `workstream state check`. A sample is a real file of the kind
 the work produces — a template, a report, a document. It keeps its own format and its own name, lives
@@ -1436,7 +1462,7 @@ already decided on its arcs, and never today's code as it stands. A few surface 
 and open with a masthead. Many samples are browsed through `samples/index.html`, which opens each one as it
 is. `workstream state check` names a sample built with the page template; a sample of a book page the work
 produces passes, its masthead's `Type` naming the page kind, such as `Approach`, or its name the book
-template it is a review copy of, such as `blocks-template.html`.
+skeleton it is a review copy of.
 
 **Draw *Where it lands* as one folder tree for each repository** (`RULE.DEVEX.WORKSPACE.238` · MUST · check:doc-check). A
 reviewer understands a change by browsing folders, and a path in a table cell has to be put together in
@@ -1498,7 +1524,7 @@ how thorough you were goes into the arc's log.
 
 **A preview outside any workstream uses the same template** (`RULE.DEVEX.WORKSPACE.209` · MUST · skill:spn-devex/ideate). When
 the developer asks for something no workstream owns and it must be shown as a page, copy
-`arc-template.html`, name the page `<subject>-preview.html`, and write it into the
+the `arc` skeleton of `docs page new`, name the page `<subject>-preview.html`, and write it into the
 session's scratch folder. Leave out the link back to an approach page; the status badge links nothing and reads `PROPOSED` until the developer answers and `DECIDED` after. Hand it over
 as its full path. Publish it only when the developer asks, and then give them the link. When a
 workstream opens for the work, move the page to its first arc's `notes/N<nnn>/arc.html`.
@@ -1720,7 +1746,7 @@ the hook refuses it, and `state check` names a hand edit and a second `.md` in t
 
 ## The workstreams of the devex repository are records of a known dataset
 
-**The workstreams of the devex repository are records of the known dataset `<org>-workstreams`, written only by the workstream commands through the seam, and the check refuses a hand edit** (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build). The dataset sits in `data/datasets/` (`saasplane-workstreams` for SaaS Plane's own), and the Workstreams site reads it in its `workstreams` slot. A workstream, an arc, a row, a sheet entry, a suggestion, a question, an order and a sample are each a record of their own, so two branches do not conflict on one list; the event log and the facts are LOG layouts that append without rewriting. Text people read (an approach, an arc's page and plan, a brief, a report and a sample's body) is held by reference as Markdown, and an arc's scripts, patches and proofs are its assets. The record types are `WORKSTREAMS_WORKSTREAM`, `WORKSTREAMS_ARC`, `WORKSTREAMS_ROW`, `WORKSTREAMS_SHEET_ENTRY`, `WORKSTREAMS_EVENT`, `WORKSTREAMS_FACT`, `WORKSTREAMS_SUGGESTION`, `WORKSTREAMS_QUESTION`, `WORKSTREAMS_ORDER` and `WORKSTREAMS_SAMPLE`. The commands are the only writers and use the seam, so `--store` can keep a team's workstreams in a store of the estate's. **Until the commands move onto the seam, the files this ref names (`state.json`, `log.jsonl`, `facts.jsonl`, `sheet.json`, `questions.jsonl`, `suggestions.jsonl`) are still the commands' own and are never hand edited.**
+**The workstreams of the devex repository are records of the known dataset `<org>-workstreams`, written only by the workstream commands through the seam, and the check refuses a hand edit** (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build). The dataset sits in `data/datasets/` (`spn-workstreams` for SaaS Plane's own), and the Workstreams site reads it in its `workstreams` slot. A workstream, an arc, a row, a sheet entry, a suggestion, a question, an order and a sample are each a record of their own, so two branches do not conflict on one list; the event log and the facts are LOG layouts that append without rewriting. Text people read (an approach, an arc's page and plan, a brief, a report and a sample's body) is held by reference as Markdown, and an arc's scripts, patches and proofs are its assets. The record types are `WORKSTREAMS_WORKSTREAM`, `WORKSTREAMS_ARC`, `WORKSTREAMS_ROW`, `WORKSTREAMS_SHEET_ENTRY`, `WORKSTREAMS_EVENT`, `WORKSTREAMS_FACT`, `WORKSTREAMS_SUGGESTION`, `WORKSTREAMS_QUESTION`, `WORKSTREAMS_ORDER` and `WORKSTREAMS_SAMPLE`. The commands are the only writers and use the seam, so `--in` can keep a team's workstreams in storage or the dataset service. **Until the commands move onto the seam, the files this ref names (`state.json`, `log.jsonl`, `facts.jsonl`, `sheet.json`, `questions.jsonl`, `suggestions.jsonl`) are still the commands' own and are never hand edited.**
 
 ## Nothing is published unless the developer asks
 
@@ -1825,3 +1851,15 @@ Nothing above is enforced by good intentions. Every transition that can be check
 | what landed, said out loud | `closed.ts`, after the folder moves |
 | what the agent's own machinery costs | `timing.ts`, on every hook run |
 | a repository write while no arc of the window's workstreams reads `DECIDED`, `RUNNING` or `LANDED` with the developer's words where it left `PROPOSED`, in a status line or in the opening line of an arc opened at `DECIDED` | `confirmed.ts`, on the first such write in a window |
+
+## The new shape: the number, the patch entries and the usage lines
+
+The workstream records of the new shape live in the `<org>-workstreams` dataset, and three rules say how they are numbered, how an order's change is kept, and how usage is counted.
+
+**The next workstream number is the highest number in the `<org>-workstreams` dataset on origin plus one, and no counter lives on the machine** (`RULE.DEVEX.WORKSPACE.356` · MUST · skill:spn-devex/build). `workstream open` fetches, reads the highest number (the folders of workstreams opened before 43 count too), writes the record and pushes at once; a push that collides is refused, and the command renumbers, says so and pushes again. `.spndevex/` keeps scratch, sessions, telemetry and presence, and no number. In the old shape the `workstreams` node of `state.json` holds `lastNumber`; the new shape has no such node.
+
+**An order's `patch/` holds entries, and each entry is PLANNED, WRITTEN, TRANSFORM or GENERATE** (`RULE.DEVEX.WORKSPACE.326` · MUST · check:workstream-state). PLANNED names repository, path, operation, reason and part, written by `change open` while ideating. WRITTEN names the repository, the branch `feat/<nnn>-<subject>` (`fix/<nnn>-<subject>` for a fix change) and the base and head commits, written by `order step done` on REVIEW; the code stays on the branch and is read with `git diff base..head`. TRANSFORM holds the order's own script, its inputs and scope and its `dryRunReport` (counts per repository and file, five sample hunks), and landing runs the script. GENERATE holds the command that makes the files and is never diffed. No `spnutils repo transform` command exists; an agent keeps its own script in the workstream. An order lives in three homes: the dataset (the order, its claim, entries and review), each repository's branch (the code, pushed at REVIEW) and the worker's worktree (work in progress, never pushed). `order claim` and `order take` record who holds the order for three days, renewed by the claimant's push; LAND is refused until REVIEW has pushed the branch, and records the merge commit with its `Change:` and `Order:` trailers; a landed order keeps its entries and commit range as its history.
+
+**The agent picks each entry's form, and the review checks the choice** (`RULE.DEVEX.WORKSPACE.773` · MUST · skill:spn-devex/execute). A change written by hand is a WRITTEN entry; an edit that repeats across many files or repositories is a TRANSFORM entry, so the reviewer reads one script and its dry run; a generated file is a GENERATE entry. The agent writes one line on each entry saying why it took that form, its `formReason`, and the REVIEW step reads the line against the change: a script where a diff would be clearer is sent back, and so is a hand diff of a mechanical change.
+
+**Usage is one line for each day, person and stage, kept in the dataset, and raw telemetry stays on the machine.** Each order folder holds a `usage.jsonl`; ideation, before any order exists, is recorded in the workstream record's own `usage.jsonl` with the stage Ideate. A line holds the day, the login, the stage, agent hours, tokens in and out, cost in US dollars and helper runs. The file is append-only and merged by union. The order and workstream commands append the claimant's lines as they run; work outside any workstream is added by each person's own `report refresh`, keyed by their login. The new shape keeps no branch of its own: records live on `feat/<nnn>-<subject>`, the branch every repository uses for the workstream, and a fix change on `fix/<nnn>-<subject>`, all lowercase.

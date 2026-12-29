@@ -1,0 +1,367 @@
+{
+  "code": "PURPOSE_HOW",
+  "slug": "how",
+  "status": "PUBLISHED",
+  "publishedAt": "2026-12-27T12:11:22.000Z",
+  "updatedAt": "2026-12-27T12:11:22.000Z",
+  "name": "How",
+  "mtype": "SEAT",
+  "categoryCode": "PURPOSE",
+  "language": "en-US",
+  "title": "How",
+  "description": "How the marketplace works: the foundation states, this repository delivers, and every restatement is stamped with what it read.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "readingMinutes": 3,
+  "keywords": [
+    "purpose",
+    "how",
+    "mindset",
+    "shape",
+    "delivery",
+    "release",
+    "next"
+  ],
+  "summary": "How the marketplace works: the foundation states and this repository delivers, each restatement is stamped with what it read, and a change reaches a session in four moves from an edit to a fresh window.",
+  "lenses": [
+    "ARCHITECT"
+  ],
+  "type": "PURPOSE_HOW",
+  "docStatus": "DONE",
+  "restates": [
+    {
+      "path": "docs/01-purpose/05-how.md",
+      "seen": "87b705bafe34d0b4e662a82eaae8240edecebe38"
+    }
+  ],
+  "body": {
+    "blocks": [
+      {
+        "mtype": "HEADING",
+        "id": "overview",
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "How does the marketplace think and work? It works the SaaS Plane Way as the foundation states it, and does not narrow it: "
+          },
+          {
+            "mtype": "LINK",
+            "text": "The SaaS Plane Way",
+            "href": "https://foundation.saasplane.ai/purpose/how"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". This page holds the mindset that shows in a plugin, the shape of the repository, how a change is delivered and what comes next."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "mindset",
+        "level": 2,
+        "text": "Mindset"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The product's and the organization's mindset hold here: "
+          },
+          {
+            "mtype": "LINK",
+            "text": "The SaaS Plane Way",
+            "href": "https://foundation.saasplane.ai/purpose/how"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ". Two habits are visible in any plugin."
+          }
+        ]
+      },
+      {
+        "mtype": "LIST",
+        "marker": "BULLET",
+        "items": [
+          {
+            "textParts": [
+              {
+                "mtype": "TEXT",
+                "text": "A plugin restates the book and never invents a rule.",
+                "style": {
+                  "marks": [
+                    "STRONG"
+                  ]
+                }
+              },
+              {
+                "mtype": "TEXT",
+                "text": " Every rule here restates a chapter of the foundation book and adds none of its own."
+              }
+            ],
+            "blocks": []
+          },
+          {
+            "textParts": [
+              {
+                "mtype": "TEXT",
+                "text": "A restatement is stamped with what it read.",
+                "style": {
+                  "marks": [
+                    "STRONG"
+                  ]
+                }
+              },
+              {
+                "mtype": "TEXT",
+                "text": " Each restated file names its chapter and the version it last saw, so a checker can tell when the two part company."
+              }
+            ],
+            "blocks": []
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "shape",
+        "level": 2,
+        "text": "Shape"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The repository has layers, and each layer has one job."
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "layer",
+            "title": "Layer"
+          },
+          {
+            "code": "what-it-holds",
+            "title": "What it holds"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "packages/"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The five plugins and the code they share; the built copy of each plugin is committed beside its source",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": ".claude-plugin/"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The marketplace list that names each plugin and the folder it lives in",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "scripts/"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The build and release scripts",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "data/"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The guides and the docs sites of this repository",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "docs/"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "The seats that say what the repository is, does and promises",
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
+        "foot": []
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The machinery is the repository's own: the code that reads a rule, the events it runs on and the shape each instrument takes."
+      },
+      {
+        "mtype": "HEADING",
+        "id": "delivery",
+        "level": 2,
+        "text": "Delivery"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A change reaches a session in four moves: edit, install, sync and a fresh window. A hook script is live on its next run, and everything else waits for the install, so an edit on disk and a change in behavior are two different events. Each plugin's manifest carries its own version, and the five plugins release together at one version."
+      },
+      {
+        "mtype": "DIAGRAM",
+        "diagram": {
+          "kind": "CHAIN",
+          "title": "A change reaches a session in four moves",
+          "caption": "Look at the first and last: an edit on disk is not yet a change in behavior, and only a fresh window loads what the install put there.",
+          "boxes": [
+            {
+              "id": "edit",
+              "label": "Edit"
+            },
+            {
+              "id": "install",
+              "label": "Install"
+            },
+            {
+              "id": "sync",
+              "label": "Sync",
+              "note": "file by file"
+            },
+            {
+              "id": "window",
+              "label": "Fresh window",
+              "note": "the session loads it",
+              "em": true
+            }
+          ]
+        },
+        "url": "assets/figures/7ed4aa24599fa0c7.svg"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The version in "
+          },
+          {
+            "mtype": "CODE",
+            "text": "plugin.json"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " cannot find a stale copy on its own, because it names what is published and does not move while you edit. So "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spnutils"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " compares the installed copy against the checkout file by file and reinstalls whatever differs."
+          }
+        ]
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The plugins' own suites are the proof. A case whose title carries a behavior row's id becomes a result, and the writer puts what the run found into the row's status. The one program that reads across both the book and this repository is the drift checker, "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-devex restates check"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", which a builder holding both trees runs before a release. The "
+          },
+          {
+            "mtype": "LINK",
+            "text": "behaviors seat",
+            "href": "page:DEVEX_WHAT_PEOPLE_CAN_DO"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " lists each promise."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "next",
+        "level": 2,
+        "text": "Next"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The set grows by plugin, and a plugin carries any mix of the five instruments. What comes next is more of the book reaching the session: each chapter that gains a rule gains its restatement and its check here, in the same pass."
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Where the marketplace meets a case no rule covers, it leans the way "
+          },
+          {
+            "mtype": "LINK",
+            "text": "the SaaS Plane Way",
+            "href": "https://foundation.saasplane.ai/purpose/how"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " leans."
+          }
+        ]
+      }
+    ]
+  }
+}

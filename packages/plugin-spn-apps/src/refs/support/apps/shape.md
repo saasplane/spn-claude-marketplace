@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/04-apps/01-shape.md",
-        "seen": "c79d0c01"
+        "seen": "152aa2e6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/01-shape/",
-        "seen": "ab28151f"
+        "seen": "566a8b61"
       }
     ]
   }
@@ -171,7 +171,7 @@ A platform's server code takes one of four shapes, and a module is written the s
 | --- | --- | --- | --- | --- |
 | Services | one | several | several | several |
 | In the platform's manifest | nothing more | an application row | a row that names a space and keeps the platform | a row that names a space |
-| Its own data lives in | the platform's resources | the platform's resources | the space | the space |
+| Its own data lives in | the environment resources | the environment resources | the space | the space |
 | Keys it is given | `{SPC}_…` | `{SPC}_…` | `{SPC}_…` and `{SPC}_{SPACE}_…` | `{SPC}_{SPACE}_…` |
 | Reaches a SaaS Plane module by | a direct call in the process | a remote call, or its queue | a remote call, or its queue | it does not |
 

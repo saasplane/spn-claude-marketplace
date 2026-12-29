@@ -8,7 +8,7 @@
 // The worker leaves one line in a small folder beside the session; the next write's call picks the line up and says it, once.
 //
 // **WHICH TESTS A WRITE REACHES** is `repo prove`'s answer, never this loop's own: a test file written is its own suite
-// (`--suite <file>`); any other source file of a node is asked as `--node <package> --tier unit,component`, which runs the owed files
+// (`--suite <file>`); any other source file of a node is asked as `--node <package> --tier <tier>` once for each looped tier (`repo prove` takes one tier at a time), which runs the owed files
 // whose key has no verdict, and a written file changes the key of every file that reaches it. Only the tiers that need nothing
 // running are looped, and only in a repository whose stack has `repo prove` (`TS`). Budgets: Prettier 60 seconds, the check 180,
 // the tests 300; a step that runs out says so and is no failure of the code. The loop proves nothing itself.
@@ -139,8 +139,8 @@ export function work(outcome: string, top: string, written: string, rest: string
   if ((checked.error as NodeJS.ErrnoException | undefined)?.code === "ENOENT" || (checked.status !== 0 && /unknown command/i.test(checkSaid))) { check = "check not run"; }
   else if (checked.error) { check = "check not run (out of time)"; }
   else if (checked.status !== 0) { check = "check"; failures.push(`check (${firstWord(checkSaid, checked.status)})`); }
-  // 3. THE TESTS THE WRITE REACHES: one `repo prove`, by suite for a test file and by node and tier for any other file.
-  const argv = mode === "suite" ? tests.flatMap((test) => [["repo", "prove", "--suite", test]]) : [["repo", "prove", "--node", name, "--tier", "unit,component"]];
+  // 3. THE TESTS THE WRITE REACHES: `repo prove` by suite for a test file and by node and tier for any other file.
+  const argv = mode === "suite" ? tests.flatMap((test) => [["repo", "prove", "--suite", test]]) : LOOPED.map((tier) => ["repo", "prove", "--node", name, "--tier", tier]);
   let ran = 0, reused = 0;
   let unavailable = false;
   for (const args of argv) {
@@ -152,7 +152,7 @@ export function work(outcome: string, top: string, written: string, rest: string
     if (result.status !== 0) failures.push(`tests (${firstWord(said, result.status)})`);
   }
   const what = mode === "suite" ? `${tests.length} test ${tests.length === 1 ? "file" : "files"}` : `the tests ${name} owes`;
-  const hint = mode === "suite" ? `spnutils repo prove --suite ${tests[0]}` : `spnutils repo prove --node ${name} --tier unit,component`;
+  const hint = mode === "suite" ? `spnutils repo prove --suite ${tests[0]}` : LOOPED.map((tier) => `spnutils repo prove --node ${name} --tier ${tier}`).join(" and ");
   const line = unavailable && !failures.length
     ? `Write loop · ${written}: ${format}, ${check}; tests not run, this spnutils has no \`repo prove\` yet.`
     : failures.length

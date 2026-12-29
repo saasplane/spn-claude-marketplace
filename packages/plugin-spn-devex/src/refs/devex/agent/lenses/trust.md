@@ -10,7 +10,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/02-trust.md",
-        "seen": "50c99c1a"
+        "seen": "c50dd678"
       },
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
@@ -18,19 +18,19 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/03-control-map.md",
-        "seen": "0a56828d"
+        "seen": "469ce0c9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/08-agent-surface/README.md",
-        "seen": "421d4f05"
+        "seen": "0ecdb565"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
-        "seen": "0c367548"
+        "seen": "f316167e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/01-contract/01-states.md",
-        "seen": "bb6cae75"
+        "seen": "d38cef75"
       }
     ]
   }

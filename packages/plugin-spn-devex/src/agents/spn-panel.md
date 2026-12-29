@@ -18,7 +18,7 @@ description: The SaaS Plane review panel - a fresh reader that convenes one lens
         "seen": "b7e57dbc"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
         "section": "The challenge round",
         "seen": "66dd6f81"
       },

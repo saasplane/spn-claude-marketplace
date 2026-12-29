@@ -9,7 +9,7 @@ description: Stand up a new estate node or a new estate repository with spnutils
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "827e9b30"
+        "seen": "d6afc946"
       },
       {
         "path": "spn-foundation/docs/02-constructs/04-launchpad/01-control-plane.md",
@@ -18,7 +18,7 @@ description: Stand up a new estate node or a new estate repository with spnutils
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "4311c6bd"
+        "seen": "0eb90330"
       }
     ]
   }
@@ -65,9 +65,11 @@ What each type's `config` owes:
 
 | Type | `config` carries |
 | --- | --- |
-| `ORGANIZATION` | `name` · `org` · the `blueprint` pin · `packages` · `emailDomain` · `legal` (`SPOrgLegal`) · `regions` · `providers` · `modules` |
-| `PLATFORM` | `org` · `spc` · `name` · `domains` · `owner` · `network` — then the declaration (`resources` · `apps` · `modules`) and the realization (`providers`) |
-| `MODULE` | `mtype` · `name` — **identity only**. Usage stays on the referencing `modules[]` row; nothing about a consumer ever enters the module |
+| `ORGANIZATION` | `name` · `org` · the `blueprint` pin · `packages` · `emailDomain` · `legal` (`SPOrgLegal`) · `regions` · `providers` · the `organization` level of `resources` · `apps` · `modules` · `artifacts` |
+| `PLATFORM` | `org` · `spc` · `name` · `domains` · `owner` · `network` — then the declaration at its `shared` and `environment` levels (`resources` · `apps` · `modules` · `artifacts`) and the realization (`providers`); no `region` |
+| `MODULE` | `mtype` · `name` — **identity only**. Usage stays on the referencing `modules.{level}` row; nothing about a consumer ever enters the module |
+
+**The scaffold writes every level's four lists and its `static` block** (`RULE.SUPPORT.INFRA.176` · MUST · skill:spn-infra/implement): the organization gets `resources.organization.static` and empty `apps.organization`, `modules.organization` and `artifacts.organization.{sites,datasets}`; a platform gets `resources.shared.static`, `resources.environment` with its engines, `static` and `spaces`, and empty `shared` and `environment` levels of `apps`, `modules` and `artifacts`. `infra validate` refuses a level with no `static` block. A database at the organization or shared level, an app, a module or an artifact row is added later, only for a need.
 
 The scaffold writes the skeleton; the choices inside it are the `implement` skill's subject, and a person types them.
 

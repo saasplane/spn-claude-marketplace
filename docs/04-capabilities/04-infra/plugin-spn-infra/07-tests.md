@@ -10,7 +10,7 @@
   "realizes": [
     "estate-tests"
   ],
-  "description": "How this plugin proves its own gate — a tree filed by tier and then by what a suite proves, a runner that walks, a harness that drives a real process and…",
+  "description": "How this plugin proves its own gate — a tree filed by tier and then by what a suite proves, a runner that walks.",
   "summary": "How this plugin proves its own gate — a tree filed by tier and then by what a suite proves, a runner that walks, a harness that drives a real process and finds the plugin root once, and the tiers that deliberately do not exist.",
   "keywords": [
     "test",

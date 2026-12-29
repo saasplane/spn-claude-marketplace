@@ -9,19 +9,19 @@ description: THE requirement router for SaaS Plane TS repos. Use whenever the us
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "827e9b30"
+        "seen": "d6afc946"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/07-comments/README.md",
-        "seen": "31da7966"
+        "seen": "be3c14da"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "182455b8"
+        "seen": "5adfdf55"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/",
-        "seen": "788c8365"
+        "seen": "e0d874a8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/03-widgets/",
@@ -29,7 +29,7 @@ description: THE requirement router for SaaS Plane TS repos. Use whenever the us
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/04-containers/",
-        "seen": "45b00353"
+        "seen": "53c15af8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/07-comments/01-intent.md",
@@ -378,7 +378,7 @@ Three more that decide whether a symbol appears at all:
 - **A code is never reused.** (`RULE.SUPPORT.APPS.322` · MUST · skill:spn-apps/implement)
 - **Every reader reads a dataset through `ISPDatasetProvider`, and only a store that writes implements `ISPDatasetManageProvider`.** (`RULE.SUPPORT.APPS.323` · MUST · skill:spn-apps/implement)
 - **A dataset is a folder of `dataset.json`, `definitions.json`, `records/`, `assets/` and `assets.json`, in `data/datasets/<code>/` or, for a site, `data/sites/<code>/`, and a record type's file name and address segment is its code in lowercase with dashes.** (`RULE.SUPPORT.APPS.324` · MUST · skill:spn-apps/implement)
-- **An artifact site reads a dataset only through the seam, by `dataset:{repo}/{code}/{record-type}/{id}`, and holds its sign-ins and its pages as records of its own dataset.** (`RULE.SUPPORT.APPS.325` · MUST · skill:spn-apps/implement)
+- **An artifact site reads a dataset only through the seam, by `dataset:{code}/{record-type}/{id}`, and holds its sign-ins and its pages as records of its own dataset.** (`RULE.SUPPORT.APPS.325` · MUST · skill:spn-apps/implement)
 - **A dataset holds record definitions of one of two types, CONTRACT or FIELD, in one of three layouts, ARRAY, PER_RECORD or LOG, and it carries no kind of its own.** (`RULE.SUPPORT.APPS.344` · MUST · skill:spn-apps/implement)
 - **A LOG definition is append-only: its records live in `records/<record-type>/<part>.jsonl`, split by one `partitionBy` field, each part sorted by id, and an update or a delete of one is refused.** (`RULE.SUPPORT.APPS.345` · MUST · skill:spn-apps/implement)
 - **Only a list of things with identity is its own record type; a value stays inline at any depth.** (`RULE.SUPPORT.APPS.346` · MUST · skill:spn-apps/implement)

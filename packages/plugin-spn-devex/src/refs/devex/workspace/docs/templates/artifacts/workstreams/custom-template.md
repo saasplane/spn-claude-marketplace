@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/custom-template.md",
         "section": null,
-        "seen": "4b0ea992"
+        "seen": "1e245030"
       }
     ]
   },
@@ -54,7 +54,7 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- SECTIONS ARE WRITTEN OR DRAWN. A WRITTEN section is Markdown in the file the page reads (overview.md, body.md, a part's today.md or proposed.md, a release's note.md), and only the blocks its row lists. A DRAWN section is never written: the site build draws it from the records, each as an EXTENSION block whose data the build counts and stores nowhere else. `workstream part write`, `workstream overview write` and `repo artifacts check` read the written sections against this file. -->
+<!-- SECTIONS ARE WRITTEN OR DRAWN. A WRITTEN section is Markdown in the file the page reads (overview.md, body.md, a part's today.md or proposed.md, a release's note.md), and only the blocks its row lists. A DRAWN section is never written: the site build draws it from the records, each as an EXTENSION block whose data the build counts and stores nowhere else. `workstream part write`, `workstream overview write` and `data site check` read the written sections against this file. -->
 <!-- A CUSTOM PAGE: a page record with `domain: null` and `kind: CUSTOM`, its text `<id>/body.md`, built with the CUSTOM page type every site has, from the reader's content blocks alone (RULE.DEVEX.WORKSPACE.723). The sidebar draws a Custom group after the domains and before Delivery, only when the workstream holds one. -->
 # Custom page
 

@@ -1,0 +1,8 @@
+{
+  "id": "home",
+  "isActive": true,
+  "path": "home.page.json",
+  "areaCode": null,
+  "source": "docs/README.md",
+  "page": "file:page.json"
+}

@@ -68,7 +68,7 @@ import { whereTreeFindings } from "./where-tree.ts";
 import { siteFindings, siteOf, sitesUnder } from "../lib/site-checks.ts";
 import { handDrawnFigures } from "../lib/figures.ts";
 import { bookClassFaults, inPluginSource, knownHolders, ownMarketplace, pluginNameFaults } from "./book-classes.ts";
-import { GUIDE_PAGE_SUFFIX, APPROACH_SUFFIX, ARTIFACT, CONSTRUCT_PAGES, CONSTRUCT_PAGE_SUFFIX, HUB, OVERVIEW_PAGE_SUFFIX, PLUGIN_TEMPLATES, POCKET, DOCS, TEMPLATES, VISIBILITY,
+import { GUIDE_PAGE_SUFFIX, APPROACH_SUFFIX, ARTIFACT, CONSTRUCT_PAGES, CONSTRUCT_PAGE_SUFFIX, HUB, OVERVIEW_PAGE_SUFFIX, POCKET, DOCS, TEMPLATES, VISIBILITY,
          artifactDocsPathOf, decisionsRegister, inArtifacts, workstreamPrefixSource, isApproachPage, isRegister as inRegisters, pagePlaceOf,
          workstreamDirOf, workstreamsDir, isSeatFile, visibilityOf } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { ANY_SERVED_NAMES, BUNDLED_SUFFIX, OWN_COPY, PAGE_SCRIPT, anyNameOf, cutVersions, linksSharedStyles, stylesDir } from "../../../../plugin-support-lib/src/lib/page-styles.ts";
@@ -483,8 +483,7 @@ export function pageFurniture(text: string): Finding[] {
   return [[FURNITURE,
     `The outline is not built and does not fold: the page carries a rail and loads no \`${PAGE_SCRIPT}\`. ` +
     "The shared script builds the rail from the headings and folds it (05-pages.md, The page itself) · " +
-    "add the script's line at the end of the page — take it from the approach template, " +
-    `\`${PLUGIN_TEMPLATES}/workstream/approach-template.html\``]];
+    "add the script's line at the end of the page — `spn-devex docs page new page <path>` writes a page with it"]];
 }
 
 /** The first word of every `<h2>`, lowercased — what decides a page's kind. */
@@ -599,7 +598,7 @@ export function approachShape(text: string, exempt = false, closed = false): Fin
   if (!closed) out.push(...whatHowShape(text, older));
   if (!/<p\b[^>]*class="(?:[^"]*\s)?sds-standfirst(?:\s[^"]*)?"/i.test(text))
     out.push(["RULE", "has no opening — one `p.sds-standfirst` in the header comes before Why " +
-      "(05-pages.md § The masthead, and the opening; RULE.DEVEX.WORKSPACE.182) · start from the approach template"]);
+      "(05-pages.md § The masthead, and the opening; RULE.DEVEX.WORKSPACE.182) · `workstream open` writes the approach page with it"]);
   return out;
 }
 
@@ -720,15 +719,6 @@ export function masthead(path: string, text: string, kind: MastheadKind | null =
 
 // ---------------------------------------------------------------------------- what the template leaves behind
 
-/** The plugin's copy of the workstream templates, found up from this file in source or in a bundle; null where absent. */
-function workstreamTemplates(): string | null {
-  for (let dir = dirname(fileURLToPath(import.meta.url)); dirname(dir) !== dir; dir = dirname(dir)) {
-    const found = join(dir, PLUGIN_TEMPLATES, "workstream");
-    if (exists(found)) return found;
-  }
-  return null;
-}
-
 /** Whether a page's `spn:doc` block says it is a surface page: variant `surface-page`, or `surface-page-preview` as the pages written before it were. */
 export const isSurfacePreviewText = (text: string): boolean => /<!--\s*spn:doc[\s\S]*?"variant"\s*:\s*"surface-page(?:-preview)?"/.test(text);
 
@@ -819,17 +809,12 @@ const commentsOf = (text: string): string[] =>
  * Overview, all in one finding. An approach page's sections are `approachShape`'s; a page whose template
  * cannot be read is judged on its slots and its Overview alone.
  *
- * @param template  the template's text; read from the plugin's references where not given
+ * @param template  the model's text, where a caller holds one; the book keeps no HTML template of an approach page or a preview, so none is read
  */
 export function templateShape(path: string, text: string, template: string | null = null): Finding[] {
   const preview = isArcPreview(path);
   if (!preview && !isApproachPage(path)) return [];
-  let model = template;
-  if (model === null) {
-    const dir = workstreamTemplates();
-    try { model = dir ? readFileSync(join(dir, preview ? "arc-template.html" : "approach-template.html"), "utf8") : ""; }
-    catch { model = ""; }
-  }
+  const model = template ?? "";
   const parts: string[] = [];
   const slots = (text.replace(/<!--[\s\S]*?-->/g, " ").match(/\{\{[^{}\n]*\}\}/g) ?? []).length;
   if (slots) parts.push(`still holds ${slots} template slot${slots === 1 ? "" : "s"}`);
@@ -1691,7 +1676,7 @@ export function sidebarRule(text: string): Finding[] {
     .filter(([, attrs]) => !/\bclass="[^"]*\bsds-rail\b/.test(attrs) && !/\bid="rail"/.test(attrs))
     .filter(([, , inside]) => [...inside.matchAll(/<a\b[^>]*\bhref="([^"#][^"]*)"/gi)].filter(([, href]) => !/^[a-z][a-z0-9+.-]*:/i.test(href)).length >= 2);
   return sidebars.length
-    ? [["RULE", `this page holds a sidebar of links to other pages. Only the index of artifacts has one, built from \`${TEMPLATES}/${DOCS}/pages/index-template.html\` ` +
+    ? [["RULE", `this page holds a sidebar of links to other pages. Only the index of artifacts has one, written by \`spn-devex docs index write\` ` +
       "with each entry a page; a page that lists pages becomes an index of its own, or links its pages in a catalog (05-pages.md, the block table)"]]
     : [];
 }
@@ -2035,7 +2020,7 @@ export function checkDoc(payload: Payload): Verdict {
     : "";
   const note = `Doc standard — ${subject} bars the book states:\n${body}${moves}${limits}` +
     "\n  Load `refs/devex/workspace/docs/doc-sets.md` (One voice / Every surface / The artifacts " +
-    `pocket) and, for an approach page, \`${PLUGIN_TEMPLATES}/workstream/approach-template.html\`.`;
+    `pocket).`;
   // THE ONE FINDING THIS HOOK REFUSES A WRITE FOR. A page that links a version nobody cut loads no
   // styles at all, and every other finding here is advice about a page a reader can still open.
   const uncut = found.filter(([, message]) => message.includes(UNCUT));

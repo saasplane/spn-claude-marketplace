@@ -1,0 +1,144 @@
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The commands
+// The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
+//
+// What `go`, `close` and `handover` read of a DOMAINS workstream: its orders, changes, decisions and releases, one file each of the `spn-workstreams` dataset
+// (F4.18, F4.16). The functions take the dataset's `records` folder and read it; they write nothing.
+
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { all, DOMAINS, read } from "./workstream-records.ts";
+import { type Order, briefFault, briefText, logEvent, orderDir, ordersOf, readOrder, writeOrder } from "./order-records.ts";
+import { writeWhole } from "./workstream.ts";
+
+export type Wave = { tier: string; orders: Order[] };
+
+/** The domain an order builds for: the domain of the first page one of its change's parts sits on; none for an order whose change names no part. */
+export function domainOfOrder(records: string, order: Order): string | null {
+  const change = read<any>(records, "change", order.changeId);
+  for (const partId of change?.partIds ?? []) {
+    const part = read<any>(records, "part", partId);
+    const page = part ? read<any>(records, "page", part.pageId) : null;
+    if (page?.domain) return page.domain as string;
+  }
+  return null;
+}
+
+/**
+ * The release plan of a workstream: its orders not yet LANDED or STOPPED, in dependency order. Product contracts first, then Apps (server before web, as the orders say
+ * they depend on each other), Infra, Surface, Analytics. Orders in one wave depend on nothing in the same or a later wave and run in parallel. An order that names no domain
+ * stands with Apps. A dependency cycle, or a dependency on an order that is not in the workstream, is a fault.
+ */
+export function releasePlan(records: string, workstream: string): { waves: Wave[] } | { fault: string } {
+  const orders = ordersOf(records, workstream).map((id) => readOrder(records, id)).filter((one): one is Order => one !== null && one.isActive !== false);
+  const open = orders.filter((one) => one.status !== "LANDED" && one.status !== "STOPPED");
+  const ids = new Set(orders.map((one) => one.id));
+  for (const one of open) for (const dep of one.dependsOn) if (!ids.has(dep)) return { fault: `${one.id} depends on ${dep}, which is no order of ${workstream}.` };
+  const tierOf = (one: Order): string => domainOfOrder(records, one) ?? "APPS";
+  const done = new Set(orders.filter((one) => one.status === "LANDED").map((one) => one.id));
+  const waves: Wave[] = [];
+  let left = [...open];
+  while (left.length) {
+    const ready = left.filter((one) => one.dependsOn.every((dep) => done.has(dep)));
+    if (!ready.length) return { fault: `${left.map((one) => one.id).join(", ")} wait on each other.` };
+    // The earliest tier among the ready orders goes first; its orders form one wave.
+    const first = Math.min(...ready.map((one) => DOMAINS.indexOf(tierOf(one) as never)));
+    const wave = ready.filter((one) => DOMAINS.indexOf(tierOf(one) as never) === first);
+    waves.push({ tier: DOMAINS[first], orders: wave });
+    for (const one of wave) done.add(one.id);
+    left = left.filter((one) => !wave.includes(one));
+  }
+  return { waves };
+}
+
+/** One line for each wave, and the lines the release then needs: one approval, one full run and one pull request for each repository. */
+export function planLines(waves: readonly Wave[]): string[] {
+  const out = waves.map((wave, i) => `wave ${i + 1} · ${wave.tier} · ${wave.orders.map((one) => `${one.id} (${one.repo || "no repository"})`).join(", ")}${wave.orders.length > 1 ? " · in parallel" : ""}`);
+  const repos = [...new Set(waves.flatMap((wave) => wave.orders.map((one) => one.repo).filter(Boolean)))];
+  if (repos.length) out.push(`then one approval, one full run for each repository (${repos.join(", ")}), one pull request each, the tags, the ship`);
+  return out;
+}
+
+/** What stops a close, one line each: a PROPOSED decision, a DECIDED one landed nowhere, a change running or LANDED and in no SHIPPED release, a workstream with no value. */
+export function closeFaults(records: string, workstream: string): string[] {
+  const faults: string[] = [];
+  const decisions = all<any>(records, "decision").filter((one) => one.workstreamId === workstream && one.isActive !== false);
+  for (const one of decisions) {
+    if (one.status === "PROPOSED") faults.push(`${one.id} is still PROPOSED`);
+    else if (one.status === "DECIDED" && !one.landedIn) faults.push(`${one.id} is DECIDED and landed nowhere (\`landedIn\`)`);
+  }
+  const releases = all<any>(records, "release").filter((one) => one.workstreamId === workstream);
+  for (const one of all<any>(records, "change").filter((c) => c.workstreamId === workstream && c.isActive !== false)) {
+    if (one.status === "RUNNING") faults.push(`${one.id} is still RUNNING`);
+    else if (one.status === "LANDED") faults.push(`${one.id} has LANDED and no SHIPPED release carries it`);
+    else if (one.status === "SHIPPED" && !releases.some((r) => r.status === "SHIPPED" && r.changeIds.includes(one.id))) faults.push(`${one.id} is SHIPPED in no SHIPPED release`);
+  }
+  const value = (() => { try { return JSON.parse(readFileSync(join(records, "workstreams-value", `${workstream}.json`), "utf8")); } catch { return null; } })();
+  const kpis = (() => { try { return readdirSync(join(records, "workstreams-value-kpi")).filter((name) => name.startsWith(`${workstream}-`) && name.endsWith(".json")); } catch { return []; } })();
+  if (value === null) faults.push("it has no value record: `workstream value set` says which KPIs it moves, or why none");
+  else if (!value.noKpi && !kpis.length) faults.push("its value names no KPI and no reason for none");
+  return faults;
+}
+
+/**
+ * A handover written from the records alone, no transcript read: the orders running with their runners, the decisions since `since` (a day, or the start), and the two lines
+ * only the agent can say. Where the order's `continue:` or `do not touch:` is not given, the line says so, as an arc's handover does.
+ */
+export function handoverText(records: string, workstream: string, since: string | null, said: { continue?: string; doNotTouch?: string }): string {
+  const orders = ordersOf(records, workstream).map((id) => readOrder(records, id)).filter((one): one is Order => one !== null);
+  const running = orders.filter((one) => one.status === "RUNNING" || one.status === "HELD");
+  const decisions = all<any>(records, "decision").filter((one) => one.workstreamId === workstream && one.status !== "PROPOSED" && one.at && (since === null || String(one.at).slice(0, 10) >= since));
+  const todo = (one: Order): string => { const n = one.steps.findIndex((step) => step.status === "TODO"); return n < 0 ? "every step done" : `at step ${n + 1} of ${one.steps.length} (${one.steps[n].kind})`; };
+  return [
+    `handover · ${workstream}`,
+    `running: ${running.length ? running.map((one) => `${one.id} ${one.status}${one.runner ? ` by ${one.runner}` : ""} ${todo(one)}`).join("; ") : "no order"}`,
+    `decisions since ${since ?? "the start"}: ${decisions.length ? decisions.map((one) => `${one.id} ${one.status} ${one.decided ?? one.words}`).join("; ") : "none"}`,
+    `continue: ${said.continue ?? "(yours to add: `--continue \"…\"`)"}`,
+    `do not touch: ${said.doNotTouch ?? "(yours to add: `--do-not-touch \"…\"`, or `nothing`)"}`,
+  ].join("\n");
+}
+
+/** Whether the workstream is a record of the dataset (a DOMAINS workstream), so `go` reads orders and releases rather than an arc's sheet. */
+export const isRecordWorkstream = (records: string, workstream: string): boolean => all<any>(records, "workstream").some((one) => one.id === workstream);
+
+/**
+ * A fault, or null: the go may start. A release of the workstream is APPROVED and not shipped, and the plan has an order to run; one release is open at a time, so the
+ * approved one is the release the go runs.
+ */
+export function startFault(records: string, workstream: string): string | null {
+  const open = all<any>(records, "release").filter((one) => one.workstreamId === workstream && one.status !== "SHIPPED" && one.isActive !== false);
+  if (!open.length) return "no release is planned: `workstream release plan` first.";
+  const approved = open.find((one) => one.status === "APPROVED");
+  if (!approved) return `${open[0].id} is ${open[0].status}; the owner approves it (\`workstream release approve\`) before the go starts.`;
+  const plan = releasePlan(records, workstream);
+  if ("fault" in plan) return plan.fault;
+  return plan.waves.length ? null : "no order is waiting.";
+}
+
+/** The briefs a go writes: one `brief.md` for each open order that has none, with the model and limits given. Returns the ids written, or a fault. */
+export function writeBriefs(records: string, workstream: string, opts: { model: string; limits: string }, by: string): { written: string[] } | { fault: string } {
+  const plan = releasePlan(records, workstream);
+  if ("fault" in plan) return plan;
+  const written: string[] = [];
+  for (const order of plan.waves.flatMap((wave) => wave.orders).filter((one) => !one.brief)) {
+    const fault = briefFault(order, opts);
+    if (fault) return { fault: `${order.id}: ${fault}` };
+    writeWhole(`${orderDir(records, order.id)}/brief.md`, briefText(order, opts));
+    writeOrder(records, { ...order, brief: `${order.id}/brief.md` });
+    logEvent(records, order.id, by, new Date().toISOString(), "brief", { model: opts.model, by: "go write" });
+    written.push(order.id);
+  }
+  return { written };
+}
+
+/** Moves every order of the workstream that stands at `from` to `to` (hold: RUNNING to HELD; resume: HELD to RUNNING), each with its event line. Returns the ids moved. */
+export function moveOrders(records: string, workstream: string, from: "RUNNING" | "HELD", to: "RUNNING" | "HELD", by: string, reason: string | null): string[] {
+  const moved: string[] = [];
+  for (const id of ordersOf(records, workstream)) {
+    const order = readOrder(records, id);
+    if (order === null || order.status !== from) continue;
+    writeOrder(records, { ...order, status: to });
+    logEvent(records, id, by, new Date().toISOString(), to === "HELD" ? "hold" : "resume", { reason, by: "go" });
+    moved.push(id);
+  }
+  return moved;
+}

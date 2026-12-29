@@ -44,6 +44,7 @@ import { PUBLISHER, checkPublish } from "../checks/publish.ts";
 import { applies as testRunApplies, checkTestRun } from "../checks/test-run.ts";
 import { applies as permanentBranchApplies, checkPermanentBranch } from "../checks/permanent-branch.ts";
 import { applies as pushTiersApplies, checkPushTiers } from "../checks/push-tiers.ts";
+import { applies as passWholeApplies, checkPassWhole } from "../checks/pass-whole.ts";
 import { applies as longRunApplies, checkLongRun } from "../checks/long-run.ts";
 import { applies as cloudFlagApplies, checkCloudFlag } from "../checks/cloud-flag.ts";
 import { applies as commandShapeApplies, checkCommandShape } from "../checks/command-shape.ts";
@@ -89,7 +90,11 @@ import { applies as memoryLessonApplies, checkMemoryLesson } from "../checks/mem
 import { applies as publishLockstepApplies, checkPublishLockstep } from "../checks/publish-lockstep.ts";
 import { applies as processListApplies, checkProcessList } from "../checks/process-list.ts";
 import { applies as worktreeAddApplies, checkWorktreeAdd } from "../checks/worktree-add.ts";
+import { applies as runbookFormApplies, checkRunbookForm } from "../checks/runbook-form.ts";
+import { applies as localPinApplies, checkLocalPin } from "../checks/local-pin.ts";
+import { applies as envKeysApplies, checkEnvKeys } from "../checks/env-keys.ts";
 import { applies as estateCardFirstApplies, checkEstateCardFirst } from "../checks/estate-card-first.ts";
+import { applies as recordWriteApplies, checkRecordWrite } from "../checks/record-write.ts";
 import { applies as seatPrintApplies, checkSeatPrint } from "../checks/seat-print.ts";
 
 type Check = {
@@ -179,6 +184,9 @@ const CHECKS: Check[] = [
     applies: (path, command) => keptPathsApplies(path, command) },
   { name: { group: "estate-card-first", action: "estate-card-first" }, run: checkEstateCardFirst, needs: ["file_path"],
     applies: (path) => estateCardFirstApplies(path) },
+  // A dataset record's JSON has one writer, the commands: a hand edit is refused and the refusal names `spnutils data record …`.
+  { name: { group: "record-write", action: "record-write" }, run: checkRecordWrite, needs: ["file_path"],
+    applies: (path) => recordWriteApplies(path) },
   { name: { group: "memory-lesson", action: "memory-lesson" }, run: checkMemoryLesson, needs: ["file_path"],
     applies: (path, command) => memoryLessonApplies(path, command) },
   // The writes a page or a plugin file is judged for, each by a test of the path first. The two that read
@@ -214,6 +222,19 @@ const CHECKS: Check[] = [
     applies: (path, command) => permanentBranchApplies(path, command) },
   { name: { group: "push-tiers", action: "push-tiers" }, run: checkPushTiers, needs: ["command"],
     applies: (path, command) => pushTiersApplies(path, command) },
+  // A pass is whole: source that changes with no docs seat or no test beside it is told once for each head.
+  { name: { group: "pass-whole", action: "pass-whole" }, run: checkPassWhole, needs: ["command"],
+    applies: (path, command) => passWholeApplies(path, command) },
+  // An act that leaves the machine is run in the form its runbook step writes (RULE.DEVEX.WORKSPACE.776); after the refusals above,
+  // so a push they refuse is told their reason first. Its fast path is one regular expression; past it, the runbook pages are read.
+  { name: { group: "runbook-form", action: "runbook-form" }, run: checkRunbookForm, needs: ["command"],
+    applies: (path, command) => runbookFormApplies(path, command) },
+  // Nothing that names a local build leaves the machine (RULE.DEVEX.FUNCTION.143): one regular expression, then `git grep` over HEAD's manifests.
+  { name: { group: "local-pin", action: "local-pin" }, run: checkLocalPin, needs: ["command"],
+    applies: (path, command) => localPinApplies(path, command) },
+  // A required key an app's env file gains is provisioned in the same change (RULE.DEVEX.UTILS.548): one regular expression, then the staged diff.
+  { name: { group: "env-keys", action: "env-keys" }, run: (payload) => checkEnvKeys(payload), needs: ["command"],
+    applies: (path, command) => envKeysApplies(path, command) },
   // It reads the fragment it was handed and opens no file, so its whole cost is the path test above
   // it and a pass over the text being written.
   { name: { group: "comment-check", action: "comment-check" }, run: checkComments, needs: ["file_path"], applies: (path) => commentsApply(path) },

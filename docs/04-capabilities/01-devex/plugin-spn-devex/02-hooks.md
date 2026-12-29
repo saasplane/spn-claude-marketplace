@@ -10,7 +10,7 @@
   "realizes": [
     "hook-set"
   ],
-  "description": "The five moments this plugin wires and the shared shapes every hook in the workspace is built on: a verdict that is returned rather than printed, one process…",
+  "description": "The five moments this plugin wires and the shared shapes every hook in the workspace is built on: a verdict that is returned rather than printed.",
   "summary": "The five moments this plugin wires and the shared shapes every hook in the workspace is built on: a verdict that is returned rather than printed, one process for the whole call chain, and an exit code that is always zero.",
   "keywords": [
     "hook",
@@ -181,6 +181,18 @@
 **What** — `PostToolUse` on `Bash` reads the command's own `mv`, and when a workstream folder has actually moved into `closed/` it says what landed, counted from that page's split plan.
 **How** — the subject is taken from the source of the move, because `mv <subject> closed/` is how a close is typed and the destination is then only a structural name. It reads the same parser the close gate refused with, so both count the same table. `packages/plugin-spn-devex/src/scripts/events/closed.ts`.
 
+### A new window reads the standing directions first
+
+**Why** — *a direction given in one window is lost in the next unless the window that opens reads it before it acts* (RULE.DEVEX.WORKSPACE.783 · MUST).
+**What** — the session start quotes the bullets of the *Standing directions* section of each open workstream's newest handover (`notes/<arc>/work/handover*.md`, by time), under one heading naming the file, at most eight with the rest counted; a workstream with no such section prints nothing.
+**How** — `standingDirectionLines` in `packages/plugin-spn-devex/src/scripts/events/orientation.ts`.
+
+### An install that changes the plugins offers a new window
+
+**Why** — *a window runs on the hooks, skills, refs and runbooks it loaded, so only a new window follows an install* (RULE.DEVEX.AGENT.103 · MUST).
+**What** — the Stop hook's `window` check reads the spn-devex version this window loaded, from the `plugin.json` above the running hook, and the newest install the machine records. Where they differ, the developer is `PRESENT` by the same presence the window-size offer reads, has not said to stay, and no row or helper of the window runs, it asks the turn to write the handover and end with one line offering a new window, naming the version. It is offered once for each installed version, kept in the window's note, and never while the developer is away or watching.
+**How** — `packages/plugin-spn-devex/src/scripts/events/stop.ts` (`checkInstallOffer`), with the versions read by `lib/plugin-version.ts`.
+
 ### A window's tokens are held by hooks that refuse at the line
 
 **Why** — *each lever that keeps a window's tokens down is a hook that refuses the call at its line* (the book's RULE.DEVEX.AGENT.111). A line written in an order or a chapter is read once and forgotten a hundred turns later, and a child that ran past it spent the tokens before anyone saw. A hook is read on every call.
@@ -306,8 +318,26 @@
 ### A commit and a pull request carry the session's signature
 
 **Why** — *a commit without its trailer and a pull request without its closing line cannot be told from work nobody signed* (RULE.DEVEX.WORKSPACE.756 · MUST).
-**What** — a `git commit` whose message (`-m` or the file `-F` names) does not end with `Co-Authored-By: Claude <model> <noreply@anthropic.com>` is refused; a `gh pr create` with no `-R`, no `--head`, or a body that does not end with the `🤖 Generated with [Claude Code]` line is refused. A commit that takes no message from the call passes.
+**What** — a `git commit` whose message (`-m` or the file `-F` names) does not end with `Co-Authored-By: Claude <model> <noreply@anthropic.com>` is refused; a `gh pr create` with no repository (`--repo`, or its short `-R`), no `--head`, or a body that does not end with the `🤖 Generated with [Claude Code]` line is refused. A commit that takes no message from the call passes.
 **How** — `packages/plugin-spn-devex/src/scripts/checks/signature.ts`.
+
+### A runbook step is run in the form its runbook writes
+
+**Why** — *a grant is a permission rule matched as text, so a step written another way matches no rule and is refused with nobody there to answer* (RULE.DEVEX.WORKSPACE.776, RULE.DEVEX.WORKSPACE.775 · MUST).
+**What** — `gh pr create`, `gh pr merge` and `spnutils repo promote`, whose grants are written for one form, are held to the named parts of the forms the runbook steps write, read from the runbook pages the plugins carry: the form's named parts are written as written; other options the command accepts may follow. A short spelling of a named part (`-R`, also written before the verb as `gh -R <repo> pr merge`), a part missing or the parts out of order is refused; the refusal names each written form with its runbook and step, and the allow rule in the workspace's settings that names the same command. A `<placeholder>` takes one word that is no flag, `"…"` any one word, a `[…]` part is not held, and a merge's `--merge` may be `--rebase`. A call that keeps its form but matches no allow rule written for it is told, never refused. `git push` is not held, since its grant is a wildcard and a forced push is denied by the settings, and a release is not held yet. With no runbook page or no settings file that reads, the check fails open, and a bundle with no `refs/runbooks` above it says so on stderr.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/runbook-form.ts`.
+
+### Nothing that names a local build leaves the machine
+
+**Why** — *nobody else has this machine's store, so a `-local` version or a store path that reaches a branch others build on breaks every build but this one* (RULE.DEVEX.FUNCTION.143 · MUST).
+**What** — a `git push`, `gh pr create`, `gh pr merge`, `spnutils repo promote` or any command with `--cloud` is refused while the manifests `HEAD` holds (every `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`) name a `<x.y.z>-local.<n>` version or a path under `.saasplane/state/store/`. It reads the committed tree with `git grep`, never the working tree, so an uncommitted local switch passes and a committed one is refused. The refusal names each file and the switch-back, `spnutils apps pins switch --to registry`. A test fixture's manifest, a repository with no manifest, a dry run and a folder git cannot read pass.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/local-pin.ts`.
+
+### A required key is provisioned in the change that adds it
+
+**Why** — *the agent builds the app that reads a key, so it provisions the key and the developer only types values* (RULE.DEVEX.UTILS.548 · MUST).
+**What** — a `git commit` whose staged lines, or with `-a` its tracked changes, add a `# REQUIRED in shell profile` key to an app's `apps/<app>/envs/*.env` is refused while the saasplane env's keep region lacks the key, naming it, its file and `spnutils workspace env set <key>`. Only key names are read from the keep region, and nothing prints the file. After an `env set` or `env rename`, the PostToolUse note asks the reply for one **Needs you** line naming the keys still unset.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/env-keys.ts`, with its note in `events/closed.ts`.
 
 ### Some files are never committed, and a merge is finished with `-i`
 
@@ -399,6 +429,12 @@
 **What** — a write of a site page (a record's `body.md` or a content page) or of a Markdown sample in a workstream's `samples/` folder is refused where a section holds a `::dataset` leaf, or an `:::items` block given a `source`, with no `limit=` of 24 or fewer, no `filter=` and no `view=pager` in the same section. A section is the text under one `##` heading, and the check reads the Markdown being written, since a hook never sees a built page. A section that comes to more than three screens of 900 px (a table row counts 48 px, a row 72, a fact 40, a grid item 80, a line of prose 28) is told to split, as a note and never a refusal.
 **How** — `packages/plugin-spn-devex/src/scripts/checks/dataset-cap.ts`, registered beside the SQL check in `events/pretooluse.ts`; the `::dataset` leaf is read as `block-spellings.ts` reads it.
 
+### A dataset record has one writer
+
+**Why** — *commands are a dataset's one writer in every place* (RULE.SUPPORT.APPS.360), because a command keeps definitions, codes, links and the `createdAt` and `updatedAt` stamps consistent, and a hand edit can break any of them where the dataset check finds it only later.
+**What** — a Write, Edit or MultiEdit of a `.json` or `.jsonl` file under `data/datasets/**/records/**`, a site's `data/sites/**/records/**` (a site is a dataset of the site contract), or a built bundle's `artifacts/**/records/**`, is refused. The refusal names `spnutils data record update <dataset> <definition> <id> --set …` with the dataset's code and the record type read from the path, and the other record commands (`add`, `append`, `activate`, `deactivate`). A `.jsonl` file is a LOG record type's part file, so its refusal names `spnutils data record append <dataset> <definition> --file …` and never `update`. For a bundle's copy it says to change the source record and rebuild. A record's Markdown body, `dataset.json`, `definitions.json` and `assets.json` are not records, and pass.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/record-write.ts`, registered beside `estate-card-first` in `events/pretooluse.ts`; two patterns over the path, one for a dataset or a site in git and one for a built bundle, and no file read.
+
 ### A page title is a topic name
 
 **Why** — *a heading that runs on is a sentence that belongs under it*.
@@ -476,6 +512,18 @@
 **Why** — *telemetry must not make the gate slower*, and a gate that fails because timing failed is worse than a number nobody recorded.
 **What** — every run is timed, every test runner the `test-run` check knows is timed, a repository's own included, so the plan prices a full run from real times, and so is each Bash command the agent runs through a program the filter names. Every row is one `SPDevExWorkspaceTelemetryRow`, at `v` 1. It opens with the thirteen fields of the base (`v`, `mtype`, `id`, `at`, `ms`, `session`, `agent`, `workstream`, `arc`, `part`, `skill`, `work` and `retryOf`), and its variant names its `event` and adds only what its kind needs: a check its `check`, `verdict` (PASS, NOTE or DENY) and `out`, a command its `call` (program, group and action) and `exit`, a test run its `test` and `status`, a model turn its `model` and `tokens`, a panel its `lens` and `verdict`. **One row is written for each check**, with the check's own time, and no row for the hook's whole run; `debug hooks show` adds an event's time up from its checks. **A row holds ids, times, counts and names, never what was typed.** The call's arguments are written nowhere, a Skill call writes only its skill, as a value of `SPDevExAgentSkillType` (null for a skill the copy does not know), and a value in `workstream`, `arc`, `part`, `retryOf`, `check` or `test.node` that does not match its pattern is written as null. **Errors and what followed are rows too:** a failed command, a check's DENY, a test run that failed and a helper launched again each have a row, and the row that retries one carries `retryOf`, the failed row's id. A send-back is a check row whose verdict is DENY, under `PreToolUse` or `Stop`, so no separate send-back log is kept. Whether any of it reaches disk is a switch the developer sets, and every path swallows its own errors.
 **How** — `begin` touches no filesystem; the switch is read at the moment of writing, under a fixed size cap. **The ids come from what was launched**: a helper's rows carry the part its launch prompt names, read once, and a window's rows carry the workstream it owns and the arc or part its last workstream command named, until that part lands; a call that names no work keeps them, and a call that names other work replaces them. `retryOf` is worked out by the writer from the rows before it: the next call of the same program, group and action after a failed one, the next run of the same tier and node in the same part after a failed one, the helper launched again for the same part. **A Bash command is paired on its `tool_use_id`**: `PreToolUse` writes `telemetry/pending/<tool_use_id>.json` for a matched command while the switch is on, holding no arguments, and `PostToolUse` or `PostToolUseFailure` reads it, writes one row for the call with its time and exit code, and removes it; a background test run writes one row for each tier and node when its verdict lands, in place of the command's row. A failed call writes its `events › closed` row too, under `PostToolUseFailure`. A start file older than 600,000 ms is removed when the next one is written, because no foreground call runs longer. A log whose first line has no `v` is moved aside to `<name>.1.jsonl` before the writer appends, and every reader skips a row that is not `v` 1. The programs are `spnutils`, the plugin CLIs, `nx`, `git` and `docker`, and `.spndevex/.debug/telemetry/filter.json` adds or removes them. `packages/plugin-support-lib/src/lib/timing.ts` and `lib/telemetry-values.ts`; `packages/plugin-spn-devex/src/scripts/events/pretooluse.ts` and `lib/bash-timing.ts`.
+
+### A direction is recorded
+
+**Why** — *a direction the developer gave and no decision holds is lost at the next window*; on 12-26, of 28 quoted directions at least 23 left no record.
+**What** — in a workspace whose dataset holds an open DOMAINS workstream, a main window's reply that quotes a direction (three words or more, in a sentence that gives it as the developer's) which no active decision's `words` holds is sent back once, naming `workstream decision batch <workstream> <file>`; the reply that follows is let through, so a window that cannot record is never held (MKT.HOOKS.635).
+**How** — `checkDirectionRecorded` in `packages/plugin-spn-devex/src/scripts/checks/direction-recorded.ts`, called by the Stop hook's `direction-recorded` entry in `events/stop.ts`, proven by the cases of `t-stop.mjs`.
+
+### A pass is whole
+
+**Why** — *a pass is judged on docs, source, tests and the rest together*, and a change that ships its source and leaves the docs seat or the test for later is the miss the developer named on 12-22.
+**What** — a `git push` that carries a change to source (code under a `src/` or `apps/` folder) with no docs seat or no test file beside it among the commits since the base is refused once for each head, naming the open part, Docs or Tests; the same push at the same head then passes, because a part that does not apply is the author's call. A push with no source change, and a generated file, are not read (MKT.HOOKS.637). The refusal is the push gate's; the stop hook does not repeat it.
+**How** — `checkPassWhole` in `packages/plugin-spn-devex/src/scripts/checks/pass-whole.ts`, wired in `events/pretooluse.ts` beside `push-tiers`, which supplies what a push carries; the head it told is a file named by the head in the repository's git folder. Proven in `packages/plugin-spn-devex/tests/unit/scripts/checks/t-pass-whole.mjs`.
 
 ## Between modules
 

@@ -1,29 +1,35 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The commands · § The formats
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-//   spn-devex workstream open --file <block.json> --note "<the developer's words>" (--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "<why none>") [--backlog "<the blocker>"]
+//   spn-devex workstream open --file <block.json> --note "<the developer's words>" [--done-when "<how we know>"] [--domains PRODUCT,APPS,…] [--shape ARCS] (--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "<why none>") [--backlog "<the blocker>"]
 //
 // A workstream says which KPIs it expects to move, from the workspace's catalogue, or why it moves none (never both): `value.json` is written when the arcs are.
+//
+// Where the workstreams dataset stands beside the workspace, a workstream opens as a DOMAINS record (`workstreams-workstream/<number>-<subject>.json`), with its value
+// written by `value set` in the same command and no arc; `--shape ARCS` (or no dataset) opens the arc-shaped folder below. A record whose value is refused is not left behind.
 //
 // A workstream opens from the six things the agent must know before it exists: the subject, the goal, why now, what it
 // reaches, what the developer wants to see first, and the limits. A block with one missing is refused. Then the next
 // number is taken and recorded, the folder and the approach page are written from the block, the ideate arc is opened
 // for what the developer wants to see first, with the developer's words logged on it, and then the follow-up arc, with no rows. No numbered arc is opened.
 
-import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
-import { DEVEX, PLUGIN_TEMPLATES, WORKSTREAM_STATES, workstreamsDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
+import { DEVEX, WORKSTREAM_STATES, workstreamsDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { REGION_CLOSE, generatedOpen } from "../../../../../plugin-support-lib/src/lib/tags.ts";
 import { escapeHtml, titleCase, workspaceOf, writeWhole } from "../../lib/workstream.ts";
 import { subjectFault } from "../../lib/workstream-schema.ts";
 import { type KpiLine, assertKpis, writeValue } from "../../lib/workstream-value.ts";
+import { DOMAINS, all, today, writer } from "../../lib/workstream-records.ts";
+import { recordsOf } from "../../lib/order-records.ts";
+import { nextNumber, numbersTaken } from "../../lib/workstream-number.ts";
 import { kpiLinesFrom, listOf } from "./_shared.ts";
 import { actions as arcActions } from "./arc.ts";
+import { actions as valueActions } from "./value.ts";
 
 export const describe = "open a workstream from the six-things block: the next number, its folder, its approach page, its ideate arc and its follow-up arc";
-export const usage = "--file <block.json> --note \"<the developer's words>\" (--kpis <CODE>,… --how <CODE>=\"A … so …\" [--expected <CODE>=<n> | --expected-text <CODE>=\"…\"] [--basis <CODE>=\"…\"] | --no-kpi \"<why none>\") [--backlog \"<the blocker>\"]";
+export const usage = "--file <block.json> --note \"<the developer's words>\" (--kpis <CODE>,… --how <CODE>=\"A … so …\" [--expected <CODE>=<n> | --expected-text <CODE>=\"…\"] [--basis <CODE>=\"…\"] | --no-kpi \"<why none>\") [--backlog \"<the blocker>\"] [--done-when \"<how we know>\"] [--domains PRODUCT,APPS,…] [--shape ARCS]";
 
 /** The six things, in the order the block names them, and the words a refusal calls each. */
 const SIX = [
@@ -40,18 +46,6 @@ const FOLLOW_UPS = {
 
 const refuse = (why: string): number => { console.log(`Refused: ${why}. Nothing was written.`); return 1; };
 
-/** The book's workstream templates, found in the nearest folder above this file that has them. */
-function templateText(): string {
-  let dir = dirname(fileURLToPath(import.meta.url));
-  for (;;) {
-    const found = join(dir, PLUGIN_TEMPLATES, "workstream", "approach-template.html");
-    if (existsSync(found)) return readFileSync(found, "utf8");
-    const up = dirname(dir);
-    if (up === dir) throw new UsageFault("finds no approach-template.html among the plugin's references.");
-    dir = up;
-  }
-}
-
 /** The highest number any workstream folder carries, in any of the three states. */
 function highestFolder(root: string): number {
   let top = 0;
@@ -63,22 +57,15 @@ function highestFolder(root: string): number {
   return top;
 }
 
-/** The approach page from the template: its masthead filled, and the four sections written from the block. */
-function pageFrom(text: string, block: Block, number: string, workspace: string, blocker: string | null): string {
+/** The approach page of the old arc shape, written whole here: the book carries no approach template since F2.14, so its masthead is the document header and a title, and its four sections are written from the block. */
+function pageFrom(block: Block, number: string, workspace: string, blocker: string | null): string {
   const title = `${number} ${titleCase(block.subject)}`;
-  const head = text.slice(0, text.indexOf('<section id="s1"'));
-  const tail = text.slice(text.indexOf("<script src="));
-  const filled = head
-    .replace(/^(?:<!--(?!\s*spn:doc)[\s\S]*?-->\n?)+/, "")
-    .replace(/<!-- spn:doc[\s\S]*?-->/, () => `<!-- spn:doc\n${JSON.stringify({
-      id: `ws-${number}-${block.subject}`, variant: "approach", title, lenses: ["LEAD"], status: "PLANNING",
-      description: block.goal, keywords: [block.subject],
-    }).replace(/[^\x00-\x7f]/g, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, "0")}`)}\n-->`)
-    .replace('<span class="sds-badge sds-lens">{{ROLE}}</span><span class="sds-badge sds-lens">{{ROLE}}</span>', '<span class="sds-badge sds-lens">LEAD</span>')
-    .replace("{{SUBTITLE}}", escapeHtml(block.goal))
-    .replace("{{LEAD}}", escapeHtml(`${block.goal} ${block.whyNow}`))
-    .split("{{NAME}}").join(escapeHtml(title))
-    .split("{{WORKSPACE}}").join(escapeHtml(workspace));
+  const header = `<!-- spn:doc\n${JSON.stringify({
+    id: `ws-${number}-${block.subject}`, variant: "approach", title, lenses: ["LEAD"], status: "PLANNING",
+    description: block.goal, keywords: [block.subject],
+  }).replace(/[^\x00-\x7f]/g, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, "0")}`)}\n-->`;
+  const head = [header, `<h1>${escapeHtml(title)}</h1>`, `<p class="sds-standfirst">${escapeHtml(`${block.goal} ${block.whyNow}`)}</p>`,
+    `<p>${escapeHtml(workspace)}</p>`, ``].join("\n");
   const p = (value: string): string => `  <p>${escapeHtml(value)}</p>`;
   const body = [
     `<section id="s1" data-block="reasons">`,
@@ -116,15 +103,61 @@ function pageFrom(text: string, block: Block, number: string, workspace: string,
     `  ${REGION_CLOSE}`,
     `</section>`,
     ``,
-    `</div>`,
-    `</div>`,
-    ``,
   ].join("\n");
-  return `${filled}${body}\n${tail}`;
+  return `${head}\n${body}`;
+}
+
+/** The lines a devex repository carries so two clones' appended lists merge by union: the dataset's file lists and every record's event log (F4.20). */
+export const UNION_LINES = ["data/**/files.jsonl merge=union", "data/datasets/spn-workstreams/records/**/events.jsonl merge=union", "data/datasets/spn-workstreams/records/**/findings.jsonl merge=union"];
+
+/** Writes the missing union lines into the `.gitattributes` beside the dataset's `data/` folder, keeping every other line; returns the lines it added. */
+export function ensureUnion(records: string): string[] {
+  const repo = dirname(dirname(dirname(dirname(records))));
+  const file = join(repo, ".gitattributes");
+  const held = existsSync(file) ? readFileSync(file, "utf8") : "";
+  const have = new Set(held.split("\n").map((line) => line.trim()));
+  const add = UNION_LINES.filter((line) => !have.has(line));
+  if (add.length) writeWhole(file, `${held}${held === "" || held.endsWith("\n") ? "" : "\n"}${add.join("\n")}\n`);
+  return add;
+}
+
+/** The same KPI flags, as the arguments `value set` takes. */
+function valueArgs(words: ReturnType<typeof readWords>, id: string, why: string): string[] {
+  const out = [id, "--why", why];
+  for (const name of ["kpis", "how", "expected", "expected-text", "basis", "no-kpi"])
+    if (words.given(name)) for (const one of words.values(name)) out.push(`--${name}`, one);
+  return out;
+}
+
+/** Opens a DOMAINS workstream: its record, owned by the signed-in login, then its value; the record goes again if the value is refused. */
+function openRecord(root: string, block: Block, words: ReturnType<typeof readWords>, note: string, blocker: string | null): number {
+  const { records, login } = writer();
+  const domainsGiven = words.given("domains") ? (listOf(words, "domains") ?? []).map((one) => one.toUpperCase()) : [];
+  const bad = domainsGiven.filter((one) => !(DOMAINS as readonly string[]).includes(one));
+  if (bad.length) return refuse(`\`${bad.join(", ")}\` is no domain: ${DOMAINS.join(", ")}`);
+  // THE NUMBER COMES FROM THE SHARED DATASET (F4.1, F4.20): the records here and on every branch of origin, and the pre-043 folders; no counter is kept on the machine.
+  const held = all<{ number: number }>(records, "workstream").map((one) => Number(one.number) || 0);
+  const next = nextNumber(numbersTaken(records, [...held, highestFolder(root)]));
+  const id = `${next}-${block.subject}`;
+  const record = {
+    id, isActive: true, number: next, subject: block.subject, name: titleCase(block.subject), goal: block.goal,
+    doneWhen: words.value("done-when")?.trim() || block.seeFirst, owner: login, status: blocker ? "BACKLOG" : "OPEN",
+    openedAt: today(), closedAt: null, claims: [], summary: null, updatedAt: today(), shape: "DOMAINS", domains: domainsGiven, products: [], overview: null,
+    approach: null, subtitle: null, lead: block.whyNow, readers: [], keywords: [],
+  };
+  const file = join(records, "workstreams-workstream", `${id}.json`);
+  ensureUnion(records);
+  writeWhole(file, `${JSON.stringify(record, null, 2)}\n`);
+  const code = valueActions.set.run(valueArgs(words, id, block.whyNow));
+  if (code !== 0) { rmSync(file, { force: true }); rmSync(join(records, "workstreams-value", `${id}.json`), { force: true }); return code; }
+  mkdirSync(join(records, "workstreams-workstream", id), { recursive: true });
+  appendFileSync(join(records, "workstreams-workstream", id, "events.jsonl"), `${JSON.stringify({ at: new Date().toISOString(), by: login, what: "open", note, reaches: block.reaches, limits: block.limits, ...(blocker ? { blocker } : {}) })}\n`);
+  console.log(`ok · ${id} opened as a DOMAINS record in ${blocker ? "backlog" : "open"} · owner ${login} · next: \`workstream page add ${id} --domain <DOMAIN> --title "…"\``);
+  return 0;
 }
 
 export function run(args: string[]): number {
-  const words = readWords(args, { file: VALUE, note: VALUE, backlog: VALUE, kpis: VALUE, how: VALUE, expected: VALUE, "expected-text": VALUE, basis: VALUE, "no-kpi": VALUE });
+  const words = readWords(args, { "done-when": VALUE, domains: VALUE, shape: VALUE, file: VALUE, note: VALUE, backlog: VALUE, kpis: VALUE, how: VALUE, expected: VALUE, "expected-text": VALUE, basis: VALUE, "no-kpi": VALUE });
   if (words.paths.length) throw new UsageFault("takes the block as `--file <block.json>`.");
   const file = words.value("file");
   const note = words.value("note")?.trim();
@@ -151,6 +184,14 @@ export function run(args: string[]): number {
   try { assertKpis(root, kpis); } catch (thrown) { return refuse(`${(thrown as Error).message}`); }
   let lines: KpiLine[] = [];
   try { lines = kpiLinesFrom(words, kpis); } catch (thrown) { return refuse(`${(thrown as Error).message}`); }
+  const shape = words.value("shape")?.trim().toUpperCase() ?? "";
+  if (shape && shape !== "ARCS" && shape !== "DOMAINS") return refuse(`\`--shape ${shape}\` is ARCS or DOMAINS`);
+  if (shape === "DOMAINS" && !recordsOf(root)) return refuse("finds no `spn-workstreams` dataset in the devex repository beside the workspace, which a DOMAINS workstream is written to");
+  if (shape !== "ARCS" && recordsOf(root)) {
+    const noHow = lines.filter((line) => !line.how.trim()).map((line) => line.kpi);
+    if (noHow.length) return refuse(`${noHow[0]} has no \`how\`: \`--how ${noHow[0]}="A … so …"\``);
+    return openRecord(root, block, words, note, blocker);
+  }
   const stateFile = join(root, DEVEX, "state.json");
   let state: Record<string, unknown>;
   try { state = JSON.parse(readFileSync(stateFile, "utf8")); } catch { return refuse(`${DEVEX}/state.json is not there or does not read: \`spnutils workspace init\` makes it`); }
@@ -163,7 +204,7 @@ export function run(args: string[]): number {
   writeWhole(stateFile, `${JSON.stringify({ ...state, workstreams: { ...(state.workstreams as object), lastNumber: next } }, null, 2)}\n`);
   mkdirSync(folder, { recursive: true });
   const workspace = typeof (state.workspace as { name?: unknown } | undefined)?.name === "string" ? (state.workspace as { name: string }).name : "Workspace";
-  writeWhole(join(folder, "approach.html"), pageFrom(templateText(), block, number, workspace, blocker));
+  writeWhole(join(folder, "approach.html"), pageFrom(block, number, workspace, blocker));
   console.log(`ok · ${name} opened in ${blocker ? "backlog" : "open"} · lastNumber ${next}`);
 
   // The workstream's two arcs with no number (Q33): the ideate arc, for what the developer wants to see first, and the one follow-up arc, with no rows. No N001 is written.

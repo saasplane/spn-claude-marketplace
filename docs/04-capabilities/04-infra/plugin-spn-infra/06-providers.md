@@ -10,7 +10,7 @@
   "realizes": [
     "estate-providers"
   ],
-  "description": "One folder per cloud, each holding a scripts half and no skills half — the validators a gate dispatches into, the spellings that belong to each cloud, and why…",
+  "description": "One folder per cloud, each holding a scripts half and no skills half — the validators a gate dispatches into, the spellings that belong to each cloud.",
   "summary": "One folder per cloud, each holding a scripts half and no skills half — the validators a gate dispatches into, the spellings that belong to each cloud, and why the authoring stack rather than the instance decides which halves a provider has.",
   "keywords": [
     "provider",

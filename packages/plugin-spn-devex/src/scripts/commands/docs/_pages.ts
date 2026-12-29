@@ -7,12 +7,13 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { GUIDE_SHELL, INDEX_SHELL } from "./_shells.ts";
 import { bookTemplatesDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { INDEX_SCRIPT, OWN_COPY, PAGE_SCRIPT, STYLESHEET, anyNameOf, cutVersions, integrityFor, linesFor, linksSharedStyles, newestVersion, nameIn,
   stylesDir } from "../../../../../plugin-support-lib/src/lib/page-styles.ts";
 
-/** The folder of the templates that holds the page templates. */
-const PAGE_TEMPLATES = join("docs", "pages");
+/** The shells of the pages `docs index write` and `docs guide write` produce, by the name each writer asks for. */
+const SHELLS: Record<string, string> = { "index-template.html": INDEX_SHELL, "guide-template.html": GUIDE_SHELL };
 
 /** A reason a command stops and writes nothing. The command prints its message and exits 1. */
 export class Refusal extends Error {}
@@ -33,14 +34,14 @@ export function templatesDir(workspace: string): string {
 }
 
 /**
- * One page template, read whole. A template that links no shared stylesheet holds its own copy of the
- * styles, so it is refused: a page produced from it would link no version.
+ * One page shell, by the name its writer asks for (`index-template.html`, `guide-template.html`). The book keeps no HTML template, so the shell is
+ * the tool's own (`_shells.ts`); `templates` is kept so a writer's call stays as it was, and is not read. A shell that links no shared stylesheet
+ * is refused: a page produced from it would link no version.
  */
-export function pageTemplate(templates: string, name: string): string {
-  const file = join(templates, PAGE_TEMPLATES, name);
-  if (!existsSync(file)) throw new Refusal(`the template ${file} is not there. Set SPN_TEMPLATES to the folder of the book's templates`);
-  const text = readFileSync(file, "utf8");
-  if (!linksSharedStyles(text)) throw new Refusal(`the template ${file} cannot be used: ${OWN_COPY}`);
+export function pageTemplate(_templates: string, name: string): string {
+  const text = SHELLS[name];
+  if (text === undefined) throw new Refusal(`\`${name}\` is no page the tool writes from a shell. The shells: ${Object.keys(SHELLS).join(" · ")}`);
+  if (!linksSharedStyles(text)) throw new Refusal(`the shell \`${name}\` cannot be used: ${OWN_COPY}`);
   return text;
 }
 

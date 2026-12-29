@@ -382,7 +382,7 @@ console.log("\n=== a domain's face carries no glossary: the site builds one from
   const domain = readAt(root, `docs/${SEAT.constructs}/01-core/README.md`);
   one("a Terms row writes nothing on its domain's face: the site builds one Glossary from the Terms tables",
     domain, (g) => !g.includes("sign-in") && !g.includes("SPSession"));
-  one("the domain's face carries no Glossary heading and no generated glossary region",
+  one("[MKT.SCRIPTS.194] the domain's face carries no Glossary heading and no generated glossary region",
     domain, (g) => !g.includes("## Glossary") && !g.includes("\"kind\":\"glossary\""));
   one("a term the domain's data model names reaches no face either", domain, lacks("sp_session"));
   one("the seat face carries the domain table and no dictionary",
@@ -424,7 +424,7 @@ console.log("\n=== a domain's face carries no glossary: the site builds one from
   });
   const out = run(root, ["face", "write", "docs"]);
   const domain = readAt(root, `docs/${SEAT.constructs}/01-core/README.md`);
-  one("a generated glossary left on a domain face is removed", domain, (g) => !g.includes("\"kind\":\"glossary\"") && !g.includes("| sign-in |"));
+  one("[MKT.SCRIPTS.194] a generated glossary left on a domain face is removed", domain, (g) => !g.includes("\"kind\":\"glossary\"") && !g.includes("| sign-in |"));
   one("the author's prose around it is untouched", domain, has("Domain prose."));
   one("and the run names the face it rewrote", out, has("01-core/README.md"));
 }

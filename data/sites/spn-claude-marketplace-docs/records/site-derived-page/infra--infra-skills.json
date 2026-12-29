@@ -1,0 +1,8 @@
+{
+  "id": "infra--infra-skills",
+  "isActive": true,
+  "path": "infra/infra-skills.page.json",
+  "areaCode": null,
+  "source": "docs/02-constructs/04-infra/03-skills.md",
+  "page": "file:page.json"
+}

@@ -362,9 +362,9 @@ console.log("\n=== a command's stage comes from the command (RULE.DEVEX.FUNCTION
   };
   const cases = [
     ["jest", "npx jest a.test.ts", "TEST"], ["tofu test", "tofu test", "TEST"],
-    ["push", "git push origin feat/x", "DELIVER"], ["pr create", `gh pr create -R o/r --head feat/x --body "b\n\n${PR_LINE}"`, "DELIVER"], ["pr merge", "gh pr merge 3 --merge", "DELIVER"],
-    ["promote", "spnutils repo promote uat", "DELIVER"], ["release", "spnutils apps release --apply", "DELIVER"], ["publish", "spnutils artifacts publish docs", "DELIVER"],
-    ["commit", `git commit -m 'x\n\n${TRAILER}' -- a.ts`, "BUILD"], ["nx build", "nx run spn-x:build", "BUILD"], ["apps build", "spnutils apps build", "BUILD"], ["artifacts gen", "spnutils artifacts gen", "BUILD"],
+    ["push", "git push origin feat/x", "DELIVER"], ["pr create", `gh pr create --repo o/r --head feat/x --body "b\n\n${PR_LINE}"`, "DELIVER"], ["pr merge", "gh pr merge 3 --repo o/r --merge --admin", "DELIVER"],
+    ["promote", "spnutils repo promote uat", "DELIVER"], ["release", "spnutils apps release --apply", "DELIVER"],
+    ["commit", `git commit -m 'x\n\n${TRAILER}' -- a.ts`, "BUILD"], ["nx build", "nx run spn-x:build", "BUILD"], ["apps build", "spnutils apps build", "BUILD"],
   ];
   cases.forEach(([, command], i) => run(`toolu_s${i}`, command));
   const rows = commands(root);
@@ -382,7 +382,7 @@ console.log("\n=== every command class, read without a hook");
   const { stageOfCommand } = await import("../../../../src/scripts/lib/stage-of-work.ts");
   for (const [command, want] of [["npx playwright test", "TEST"], ["spnutils infra test unit", "TEST"], ["spnutils apps test --tier unit", "TEST"], ["node tests/run.mjs", "TEST"],
     ["npx vitest run", "TEST"], ["spnutils infra release", "DELIVER"], ["git commit -m x && git push", "DELIVER"], ["spnutils apps release && npx vitest run a", "TEST"],
-    ["spnutils artifacts gen docs", "BUILD"], ["spnutils apps gen-barrel", "BUILD"], ["git status", null]])
+    ["spnutils data site refresh docs", null], ["spnutils apps gen-barrel", "BUILD"], ["git status", null]])
     same(`[MKT.HOOKS.41] ${command} is ${want}`, stageOfCommand(command, tmpdir()), want);
 }
 

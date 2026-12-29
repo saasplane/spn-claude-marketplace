@@ -1,0 +1,41 @@
+{
+  "code": "HOME",
+  "slug": "home",
+  "status": "PUBLISHED",
+  "publishedAt": "2026-12-28T16:34:23.000Z",
+  "updatedAt": "2026-12-28T16:34:23.000Z",
+  "name": "Home",
+  "mtype": "HOME",
+  "categoryCode": "ROOT",
+  "language": "en-US",
+  "title": "Claude marketplace docs",
+  "description": "The plugins every SaaS Plane repository loads, spn-devex, spn-surface, spn-apps and spn-infra, for the builders whose agent works with them.",
+  "tagCodes": [],
+  "personaCodes": [],
+  "authorCodes": [],
+  "relatedCodes": [],
+  "keywords": [],
+  "summary": "The public marketplace that delivers the instruments of the SaaS Plane agent. The foundation states the rules; this repository carries the machinery that reads them — and `plugins/` is source, so the capabilities seat mirrors it folder for folder.",
+  "lenses": [
+    "ARCHITECT"
+  ],
+  "restates": [
+    {
+      "path": "docs/README.md",
+      "seen": "0a3c38c16bbaedf068f01ad4f1d1b10bc19b93b3"
+    },
+    {
+      "path": "CONCEPT.md",
+      "seen": "8b6950a13ba6fdb3aa5657a7d8f20d8c108b00d9"
+    }
+  ],
+  "body": {
+    "blocks": []
+  },
+  "picks": {
+    "featured": [
+      "CONCEPT"
+    ],
+    "popular": []
+  }
+}

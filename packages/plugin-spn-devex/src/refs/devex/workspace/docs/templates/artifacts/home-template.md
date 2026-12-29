@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/home-template.md",
         "section": null,
-        "seen": "c68e4fec"
+        "seen": "ee05c785"
       }
     ]
   },
@@ -20,8 +20,7 @@
       "CHANGELOG_HOME",
       "BLOG_HOME",
       "SURFACE_HOME",
-      "INSIGHTS_HOME",
-      "WORKSTREAMS_HOME"
+      "INSIGHTS_HOME"
     ],
     "head": "HOME",
     "rail": false,
@@ -64,9 +63,6 @@
         "a door to teams",
         "a door to repositories",
         "a door to measures"
-      ],
-      "WORKSTREAMS": [
-        "every workstream by status"
       ]
     },
     "sections": [
@@ -141,6 +137,5 @@
 | GUIDE | a door for each category, in the menu's order |
 | HELP | the search bar, the categories and the `picks` |
 | CHANGELOG, BLOG | the newest pages, from the `feed` |
-| WORKSTREAMS | every workstream by status |
 | INSIGHTS | the doors above, from the workspace's data |
 | SURFACE | an area for each language |

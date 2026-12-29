@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-        "seen": "9bb19001"
+        "seen": "44c26697"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/04-test.md",
-        "seen": "7dedff88"
+        "seen": "38293248"
       }
     ]
   }
@@ -67,6 +67,8 @@
 ## Re-running only what a change can reach
 
 **A run keeps a verdict for each test file, keyed by the files that file loaded, and runs again only the files whose key has no verdict** (`RULE.DEVEX.FUNCTION.124` · MUST · skill:spn-devex/test). A stack reads the loaded files from its runner's own module graph, so a small change near the base stays a small run and a change to a leaf reruns what reaches it. The key also holds the dependencies the files reach, the toolchain and runner versions, the env the test reads and, for a tier that stands on a stack, the stack's identity. A verdict is kept only for a file that passed on a clean tree, and a file that loaded nothing it can name always runs and says so. The push gate reads the same keys and the same store, and runs nothing it can reuse. A run says why each file ran: it changed, its key changed or it had no verdict.
+
+**The full runs wait for the developer's last review** (`RULE.DEVEX.WORKSPACE.777` · MUST · check:test-run). While a workstream builds and the developer reviews, a change runs the touched projects' specs and tiers, `spnutils apps test <tier> <run> --affected`; the go's final phase runs every node the workstream changed and its dependents once, reusing each matching green verdict, and a change after it takes the next full run (`RULE.DEVEX.WORKSPACE.778` · MUST · check:split-plan).
 
 ## Reading a result honestly
 

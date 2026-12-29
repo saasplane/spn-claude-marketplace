@@ -1,0 +1,8 @@
+{
+  "id": "apps--apps-tests",
+  "isActive": true,
+  "path": "apps/apps-tests.page.json",
+  "areaCode": null,
+  "source": "docs/02-constructs/03-apps/07-tests.md",
+  "page": "file:page.json"
+}

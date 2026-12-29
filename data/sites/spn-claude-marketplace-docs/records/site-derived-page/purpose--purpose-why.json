@@ -1,0 +1,8 @@
+{
+  "id": "purpose--purpose-why",
+  "isActive": true,
+  "path": "purpose/purpose-why.page.json",
+  "areaCode": null,
+  "source": "docs/01-purpose/01-why.md",
+  "page": "file:page.json"
+}

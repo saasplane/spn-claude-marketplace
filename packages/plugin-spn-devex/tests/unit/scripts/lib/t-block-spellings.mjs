@@ -34,7 +34,7 @@ console.log("=== RULE.DEVEX.WORKSPACE.626 — one dialect: every spelling the ch
     "```ts file=packages/x/src/theme.ts lines=3-12 mark=5-6\n```\n\n```sh run=claude\n$ atelier workshops list\n```\n\n```tree\nacademy/  one folder\n```",
     "```dg\n{ \"kind\": \"map\", \"boxes\": [{ \"id\": \"a\", \"label\": \"A\" }], \"links\": [] }\n```",
     "```cards\nReading path | what the path covers | path.md\n```",
-    "::dataset{source=\"dataset:spn-workspace/saasplane-workspace/PERSON\" view=table columns=\"name, login\" sort=\"-name\" limit=10}",
+    "::dataset{source=\"dataset:spn-org/PERSON\" view=table columns=\"name, login\" sort=\"-name\" limit=10}",
   ];
   listed.forEach((spelling) => ok(`[RULE.DEVEX.WORKSPACE.626] silent: ${spelling.split("\n")[0].slice(0, 56)}`, say(spelling).length === 0, say(spelling).join(" | ")));
   const inside = "````markdown\n```mermaid\ngraph TD\n```\n:::items{view=wide}\n````";

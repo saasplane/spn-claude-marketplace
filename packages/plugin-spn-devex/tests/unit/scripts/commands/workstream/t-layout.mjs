@@ -27,10 +27,10 @@ console.log("=== the workstream is written whole, every section Pending");
   const wrote = cli(root, ["workstream", "layout", "write", "031", "--known", "1.1=customers outside the company (retail investors)"]);
   const layout = layoutOf();
   const pending = layout.sections.filter((one) => one.state === "PENDING");
-  ok("[MKT.SCRIPTS.622] layout write writes every section of the layout data, Pending but for what the chat told", wrote.code === 0 && layout.part === "organization" && layout.sections.length === 10 && pending.length === layout.sections.length - 1, wrote.out);
-  ok("[MKT.SCRIPTS.622] each Pending section carries what it needs and what it waits on", section("1.3").needed.length > 0 && section("1.3").waitsOn.includes("1.2") && section("R.1").waitsOn.length === 4);
+  ok("[MKT.SCRIPTS.622] layout write writes every section of the layout data, Pending but for what the chat told", wrote.code === 0 && layout.part === "organization" && layout.sections.length === 17 && pending.length === layout.sections.length - 1, wrote.out);
+  ok("[MKT.SCRIPTS.622] each Pending section carries what it needs and what it waits on", section("1.3").needed.length > 0 && section("1.3").waitsOn.includes("1.2") && section("R.1").waitsOn.length === 7);
   ok("[MKT.SCRIPTS.622] what the chat questions told is Known, as a decision the section cites", section("1.1").state === "PROPOSED" && section("1.1").known.includes("retail investors") && layout.decisions.length === 1 && "D001" in section("1.1").cites);
-  ok("[MKT.SCRIPTS.622] and it prints the arc edit line for each arc the layout opens", (wrote.out.match(/workstream arc edit <workstream>\/N00\d/g) ?? []).length === 3 && wrote.out.includes("--subject purpose-and-products"), wrote.out);
+  ok("[MKT.SCRIPTS.622] and it prints the arc edit line for each arc the layout opens", (wrote.out.match(/workstream arc edit <workstream>\/N00\d/g) ?? []).length === 5 && wrote.out.includes("--subject purpose-and-products"), wrote.out);
   const again = cli(root, ["workstream", "layout", "write", "031"]);
   ok("[MKT.SCRIPTS.622] red: a second write is refused, because the sections hold answers", again.code !== 0 && again.out.includes("already written"), again.out);
 }
@@ -86,10 +86,10 @@ console.log("\n=== every section decided, the go may run; a changed answer stops
 console.log("\n=== a workstream reads only its own part of the layout data (RULE.DEVEX.FUNCTION.108)");
 {
   const data = JSON.parse(readFileSync(new URL("../../../../../src/refs/devex/workspace/foundation-layout.json", import.meta.url), "utf8"));
-  ok("[MKT.SCRIPTS.622] the data holds the three short workstreams, the organization first", data.parts.map((one) => one.id).join() === "organization,product-shape,first-build", data.parts.map((one) => one.id).join());
+  ok("[MKT.SCRIPTS.622] the data holds the two short workstreams, 001 the organization and its first product, then 002 the first build", data.parts.map((one) => one.id).join() === "organization,first-build", data.parts.map((one) => one.id).join());
   ok("[MKT.SCRIPTS.622] every arc of a part is filled by a section of it, so none is empty (RULE.DEVEX.WORKSPACE.539)",
     data.parts.every((part) => part.arcs.every((arc) => part.rounds.some((round) => round.sections.some((one) => one.lands.includes(arc.id))))));
-  for (const [part, sections, arcs] of [["product-shape", 12, 3], ["first-build", 6, 2]]) {
+  for (const [part, sections, arcs] of [["organization", 17, 5], ["first-build", 10, 3]]) {
     const made = await dataWorkspace(`layout-${part}`);
     writeRoleArcs(made.ws);
     const wrote = cli(made.root, ["workstream", "layout", "write", "031", "--part", part]);
@@ -100,15 +100,15 @@ console.log("\n=== a workstream reads only its own part of the layout data (RULE
   const fresh = await dataWorkspace("layout-unknown");
   writeRoleArcs(fresh.ws);
   const unknown = cli(fresh.root, ["workstream", "layout", "write", "031", "--part", "everything"]);
-  ok("[MKT.SCRIPTS.622] red: a part the data does not hold is refused, naming the ones it holds", unknown.code !== 0 && unknown.out.includes("organization, product-shape, first-build"), unknown.out);
+  ok("[MKT.SCRIPTS.622] red: a part the data does not hold is refused, naming the ones it holds", unknown.code !== 0 && unknown.out.includes("organization, first-build"), unknown.out);
 }
 
 console.log("\n=== each app's design language row names its surface category (RULE.DEVEX.FUNCTION.109)");
 {
   const data = readFileSync(new URL("../../../../../src/refs/devex/workspace/foundation-layout.json", import.meta.url), "utf8");
   const categories = ["MARKETING", "RESOURCES", "MARKETPLACE", "DASHBOARD", "PORTAL"];
-  const kinds = JSON.parse(data).parts.find((one) => one.id === "product-shape").rounds.flatMap((round) => round.sections).find((one) => one.id === "C.1").needed;
-  ok("[MKT.SCRIPTS.622] the product shape's section C.1 names every surface category", categories.every((one) => kinds.includes(one)), kinds);
+  const kinds = JSON.parse(data).parts.find((one) => one.id === "first-build").rounds.flatMap((round) => round.sections).find((one) => one.id === "C.1").needed;
+  ok("[MKT.SCRIPTS.622] the first build's section C.1 names every surface category", categories.every((one) => kinds.includes(one)), kinds);
   ok("[MKT.SCRIPTS.622] the layout data says the design language row names its category", data.includes("a row per app, each row naming its surface category") && !data.includes('"its theme setting, written from its row"'));
 }
 

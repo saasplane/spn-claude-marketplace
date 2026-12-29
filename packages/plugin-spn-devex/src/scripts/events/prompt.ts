@@ -398,7 +398,9 @@ export function heartbeatReminder(root: string, session: string | undefined, min
   if (!heartbeatDue(root, session, now, HEARTBEAT_MS)) return "";
   return "Heartbeat, 20 minutes into the go (RULE.DEVEX.WORKSPACE.499): read the plan and the newest output of each running run; stop a run that repeats one-cause failures and fix the cause; " +
     "never end a turn on a helper's run while an independent step is open (unlocked work is the repository's docs, another repository, the notes and the next run's preparation); " +
-    "if nothing is unlocked, open the reply with `Nothing unlocked is left:` and the reason; one heavy run at a time; name a step that needs the developer while the rest finishes; stop a journey run at the tenth failed case. Then give one short line on what landed.";
+    "if nothing is unlocked, open the reply with `Nothing unlocked is left:` and the reason; one heavy run at a time; name a step that needs the developer while the rest finishes; stop a journey run at the tenth failed case. " +
+    "Read the go's phase (`go show`, RULE.DEVEX.WORKSPACE.777): before the final phase, run only the touched specs and the local releases and never start a full run; in the final phase, walk the affected full runs, the registry releases and the switch-back in chain order. " +
+    "Then give one short line on what landed.";
 }
 
 if (runAlone("prompt.ts")) {

@@ -327,6 +327,9 @@ console.log("\n=== verdict and out — what a check decided, and the bytes it pu
 console.log("\n=== part — read from the order's name or the go start a Bash call makes, and its work from its prefix");
 {
   const orderFile = `${WS}/notes/N008/orders/code-spn-claude-marketplace-4.md`;
+  same("[MKT.SCRIPTS.756] a call of the order command names the order as the part, and its workstream", tagsOf({ tool_input: { command: "spn-devex workstream order claim 042-restructure-O3" } }),
+    { workstream: "042-restructure", arc: null, part: "042-restructure-O3", agent: null });
+  same("[MKT.SCRIPTS.756] a step done under the order names it too", tagsOf({ tool_input: { command: "spn-devex workstream order step done 042-restructure-O3 2 --proof x" } }).part, "042-restructure-O3");
   same("[MKT.SCRIPTS.329] the part is the order file's stem, never its report", [tagsOf({ tool_input: { file_path: orderFile } }).part,
     tagsOf({ tool_input: { file_path: orderFile.replace(".md", ".report.md") } }).part], ["code-spn-claude-marketplace-4", "code-spn-claude-marketplace-4"]);
   same("[MKT.SCRIPTS.329] and never a sentence's punctuation after the name", tagsOf({ tool_input: { command: `cat ${orderFile},` } }).part, "code-spn-claude-marketplace-4");

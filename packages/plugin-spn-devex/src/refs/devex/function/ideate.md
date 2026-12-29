@@ -4,12 +4,12 @@
   "restates": {
     "docs": [
       {
-        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/02-ideate.md",
-        "seen": "315249c6"
+        "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
+        "seen": "52fd4299"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/02-ideate.md",
-        "seen": "c59f46d6"
+        "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
+        "seen": "fa28c488"
       }
     ]
   }
@@ -18,7 +18,7 @@
 
 # Ideate — Stack-Agnostic
 
-What the `IDEATE` stage decides, where the decision lives, how a partner platform starts from its industry, what a decided section means, how a requirement is classified once the shape holds, how far a change reaches in both directions, the question that stops a mechanism being invented beside one that already works, and what a design lands as. Apply this in any stack and in any repository. Source of truth: the foundation's `02-constructs/01-devex/01-lifecycle/02-ideate.md` and `04-capabilities/01-devex/01-lifecycle/02-ideate.md`. Where this restatement and those disagree, the sources win and this file is regenerated.
+What the `IDEATE` stage decides, where the decision lives, how a partner platform starts from its industry, what a decided section means, how a requirement is classified once the shape holds, how far a change reaches in both directions, the question that stops a mechanism being invented beside one that already works, and what a design lands as. Apply this in any stack and in any repository. Source of truth: the foundation's `02-constructs/01-devex/01-lifecycle/01-ideate.md` and `04-capabilities/01-devex/01-lifecycle/01-ideate.md`. Where this restatement and those disagree, the sources win and this file is regenerated.
 
 ## Where this stage sits, and why it runs second
 

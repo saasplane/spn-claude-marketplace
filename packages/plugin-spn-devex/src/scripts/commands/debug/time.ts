@@ -17,13 +17,17 @@ import { workspaceRoot } from "../../../../../plugin-support-lib/src/lib/timing.
 import { foldersByNumber, workstreamKey } from "../../lib/cost.ts";
 import { classOfCommand, type Kind } from "./cost.ts";
 import { windowRunning } from "./window.ts";
+import { readCommandTimings } from "../../lib/command-timing.ts";
 
 export const describe = "where the commands' time went: a window or a workstream by lifecycle stage and kind of command, from the hooks' rows";
 
 const KINDS: { kind: Kind; label: string }[] = [
   { kind: "reading", label: "Reading" }, { kind: "change", label: "Changing" }, { kind: "proof", label: "Running" }, { kind: "managing", label: "Bookkeeping" },
 ];
-const STAGES = ["BOOTSTRAP", "IDEATE", "BUILD", "TEST", "DELIVER", "MEASURE", "OPERATE"];
+/** The lifecycle stages in order. Bootstrap is no stage: a line tagged `BOOTSTRAP` is counted under IDEATE (`stageLabel`). */
+export const STAGES = ["IDEATE", "DESIGN", "BUILD", "TEST", "DELIVER", "MEASURE", "OPERATE"];
+/** The stage a telemetry tag counts under. */
+export const stageLabel = (stage: string): string => (stage === "BOOTSTRAP" ? "IDEATE" : stage);
 const OUTSIDE = "Outside a stage";
 
 export type TimeLine = { stage: string; commands: number; minutes: number; byKind: Record<string, number> };
@@ -47,7 +51,8 @@ export function readTimeByStage(root: string, target: string, session: string | 
         if (!(key === named || (/^\d{3}$/.test(named) && !!key && key.startsWith(`${named}-`)))) continue;
       }
       const ms = typeof one.ms === "number" && one.ms > 0 ? one.ms : 0;
-      const stage = word(one.stage) ?? OUTSIDE;
+      const tagged = word(one.stage);
+      const stage = tagged ? stageLabel(tagged) : OUTSIDE;
       const call = (one.call && typeof one.call === "object" ? one.call : {}) as Record<string, unknown>;
       const kind = one.mtype === "TEST" ? "proof" : classOfCommand(call);
       const held = lines.get(stage) ?? { stage, commands: 0, minutes: 0, byKind: {} };
@@ -72,7 +77,7 @@ function show(args: string[]): number {
   if (!root) throw new UsageFault("finds no workspace above this folder.");
   const session = target.startsWith("window/") ? (target === "window/this" ? windowRunning(root) : target.slice("window/".length)) : null;
   const rows = existsSync(telemetryFolder(root)) ? readTimeByStage(root, target, session) : [];
-  if (words.given("json")) { console.log(JSON.stringify({ target, stages: rows }, null, 2)); return 0; }
+  if (words.given("json")) { console.log(JSON.stringify({ target, stages: rows, commands: readCommandTimings(root) }, null, 2)); return 0; }
   if (!rows.length) { console.log(`no timed commands for \`${target}\` in ${telemetryFolder(root)}`); return 0; }
   const total = rows.reduce((sum, row) => sum + row.minutes, 0);
   console.log(["Stage".padEnd(18), "Commands".padStart(9), "Minutes".padStart(9), "Share".padStart(7), ...KINDS.map((k) => k.label.padStart(12))].join(""));
@@ -82,6 +87,8 @@ function show(args: string[]): number {
   }
   const outside = rows.find((row) => row.stage === OUTSIDE);
   console.log(`\n${one(total)} command minutes${outside ? `, ${one(outside.minutes)} of them outside any stage` : ""}.`);
+  const slow = readCommandTimings(root).slice(0, 5);
+  if (slow.length) console.log(`Slowest commands (p95): ${slow.map((c) => `${c.command} ${c.p95} ms (p50 ${c.p50}, ${c.count} runs)`).join(" · ")}`);
   return 0;
 }
 

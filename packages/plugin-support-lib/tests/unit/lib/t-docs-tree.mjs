@@ -145,6 +145,10 @@ same("known-bad: a regular expression spelling the container is caught",
   line(`const re = /\\/${WORKSTREAMS}\\/[^/]+\\/;`), [WORKSTREAMS]);
 same("known-bad: a common word beside a slash is caught",
   line(`const x = "${POCKET.artifacts}-free/${CONSTRUCT_PAGES}/";`), [CONSTRUCT_PAGES]);
+same("an HTML comment inside a template string, a shell's RESTATES head and its notes, is prose, not a path",
+  line(`const SHELL = \`<!-- RESTATES: spn-foundation docs/${SEAT.capabilities}/01-devex/05-pages.md\n     A report sits in ${ARTIFACT.reports}/. -->\n<main></main>\`;`), []);
+same("a template string that spells a folder outside its comment is still found",
+  line(`const SHELL = \`<!-- a note -->\n<a href="${ARTIFACT.reports}/x.html"></a>\`;`).length > 0, true);
 same("a comment citing a chapter is prose, not a path",
   line(`// RESTATES: spn-foundation docs/${SEAT.capabilities}/01-devex/03-tree.md\n/* ${POCKET.artifacts}/${ARTIFACT.reports} */\nconst x = 1;`), []);
 same("a region named like a folder, with no slash, is not a folder", line(`replaceRegion(text, "${CONSTRUCT_PAGES}", body);`), []);

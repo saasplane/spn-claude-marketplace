@@ -13,8 +13,9 @@
 // refresh says the source is not written and why, and never writes a row Support would refuse.
 //
 // A ROW IS A DAY. `DAY` is the UTC date of the line, `WORKSTREAM` its number (`NONE` for work that names none) and `STAGE`
-// one of Ideate, Build, Test, Deliver or `NONE`, which a page shows as Outside a stage. The telemetry's other stages
-// (Bootstrap, Measure, Operate) have no row in Support's set, so they count as `NONE` and are noted, never dropped.
+// one of Ideate, Design, Build, Test, Deliver or `NONE`, which a page shows as Outside a stage. Bootstrap is no stage (the book's lifecycle chapter): work
+// the telemetry tags `BOOTSTRAP` is Ideate work and is counted as `IDEATE`. The telemetry's other stages (Measure, Operate) have no row in
+// Support's set, so they count as `NONE` and are noted, never dropped.
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -27,7 +28,7 @@ import { priceOf } from "./model-prices.ts";
 export const LEDGER_SUPPORT_VERSION = "25.3.0";
 
 /** The lifecycle stages the source names, in the order the work runs, and the member for work that names none. */
-export const LEDGER_STAGES = ["IDEATE", "BUILD", "TEST", "DELIVER"] as const;
+export const LEDGER_STAGES = ["IDEATE", "DESIGN", "BUILD", "TEST", "DELIVER"] as const;
 export const LEDGER_NONE = "NONE";
 
 /**
@@ -36,8 +37,6 @@ export const LEDGER_NONE = "NONE";
  */
 export const LEDGER_METRICS = ["DVX.WORK.COMMAND_MINUTES", "DVX.WORK.AGENT_MINUTES", "DVX.WORK.TOKENS", "DVX.WORK.COST"] as const;
 const [COMMAND_MINUTES, AGENT_MINUTES, TOKENS, COST] = LEDGER_METRICS;
-/** The metrics a day's finished rows are appended for as a group; the cost is appended on its own days, since it was added after the others. */
-export const LEDGER_METRICS_BEFORE_COST = [COMMAND_MINUTES, AGENT_MINUTES, TOKENS] as const;
 export const LEDGER_COST = COST;
 
 /** The KPIs the ledger and git answer, each a reading of a day and a value in the work source. A KPI with no source here stays "Not measured yet". */
@@ -152,6 +151,7 @@ export function ledgerRows(lines: Line[]): { rows: LedgerRow[]; notes: LedgerNot
     const kind = line.mtype;
     if ((kind !== "COMMAND" && kind !== "TEST" && kind !== "TURN") || typeof line.at !== "string") continue;
     let stage = typeof line.stage === "string" && line.stage ? line.stage : LEDGER_NONE;
+    if (stage === "BOOTSTRAP") stage = "IDEATE";                       // Bootstrap is no stage: `DEVEX_BOOTSTRAP` counts as IDEATE
     const foreign = stage !== LEDGER_NONE && !(LEDGER_STAGES as readonly string[]).includes(stage);
     if (foreign) stage = LEDGER_NONE;
     const workstream = line.workstream === null || line.workstream === undefined ? LEDGER_NONE : String(line.workstream);
@@ -197,19 +197,6 @@ export function checkRows(rows: AnyRow[]): string[] {
     if (row.dimensions.STAGE !== undefined && !stages.has(row.dimensions.STAGE)) errors.push(`row ${at} (${row.metricCode}) names the stage ${row.dimensions.STAGE}`);
   });
   return errors;
-}
-
-/** The last day a source file already holds for the metrics named (the ledger's by default), so a write appends only the days after it; null for a file with none. */
-export function lastDayIn(file: string, metrics: readonly string[] = LEDGER_METRICS_BEFORE_COST): string | null {
-  if (!existsSync(file)) return null;
-  let last: string | null = null;
-  for (const raw of readFileSync(file, "utf8").split("\n")) {
-    if (!raw.trim()) continue;
-    try {
-      for (const row of (JSON.parse(raw) as { rows?: LedgerRow[] }).rows ?? []) if (metrics.includes(row.metricCode) && (last === null || row.dimensions.DAY > last)) last = row.dimensions.DAY;
-    } catch { /* a torn line is skipped */ }
-  }
-  return last;
 }
 
 /** The names a folder holds, or none; kept here so a caller needs no `fs` of its own. */
