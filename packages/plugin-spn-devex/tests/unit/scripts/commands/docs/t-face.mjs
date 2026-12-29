@@ -305,9 +305,9 @@ console.log("\n=== a concept names its domains as cards, and a domain README is 
   const template = {
     kind: "DOCS_HOME", title: "Docs home", category: "RESOURCES", maxContentWidth: 1400, isSharedEdge: true,
     head: { maxHeight: { "1440": 460, "390": 460 }, role: "MEDIUM" }, requiredParts: ["hero", "categories", "footer"],
-    marks: { category: "required" },
+    marks: { category: "REQUIRED" },
     sections: [{ part: "hero", maxScreens: 1, maxItems: null }, { part: "categories", maxScreens: 1.2, maxItems: 6 }, { part: "footer", maxScreens: null, maxItems: null }],
-    text: { summary: { clip: "never", maxChars: 160 } }, gapBeforeFooter: "section-*-room", maxBelowFooter: 0,
+    text: { summary: { clip: "NEVER", maxChars: 160 } }, gapBeforeFooter: "section-*-room", maxBelowFooter: 0,
     basis: [{ value: "head.maxHeight", from: "MEASURED", ref: "measured 2026-12-29" }],
   };
   const page = `docs/${SEAT.constructs}/README.md`;
