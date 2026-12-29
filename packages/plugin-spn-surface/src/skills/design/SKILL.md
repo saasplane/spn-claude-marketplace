@@ -17,7 +17,7 @@ description: Design a page of a SaaS Plane app from the blocks of the design sys
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "be05eb1f"
+        "seen": "864aa154"
       }
     ]
   }
@@ -413,6 +413,8 @@ Move          New order      working: shown on the button · failed: the place s
 Missing       nothing. The page reads the device and lists LIST on a phone, and gives the table a place in the panel's footer for its paging
 ```
 
+**A site's page is checked as a plan before any code** (RULE.SUPPORT.SURFACE.721). Write the page's plan as JSON beside the tree: its page kind, then each section in order with its `part`, its `unit` (and `isNew` with a `why` where no unit of its layer fits), its `items` and its predicted `screens` at 1440 px, and the head's predicted height as `head: { "1440": …, "390": … }`. Run `spn-surface plan check <plan.json>`, and fold each finding into the plan before the build starts. The page is ready later only once a review run of it passes (RULE.SUPPORT.SURFACE.720).
+
 ## 7. Draw it in Figma — only where the window holds the connector
 
 A tree is complete with no drawing. Draw it where the window holds the Figma connector and the developer asks for the drawing. Read `skills/design/steps/draw.md` then, and follow it. It draws the tree from the published libraries, by instances, with the look as theme modes. It then reads the page back by name. Where the window holds no connector, say so, hand over the tree, and offer the mock of step 8.
@@ -797,3 +799,4 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **A row pads by its own size and room, and its floor is its own.** (`RULE.SUPPORT.SURFACE.713` · MUST · skill:spn-surface/design)
 - **A feature's items stand by whether they open something** (`RULE.SUPPORT.SURFACE.716` · MUST · skill:spn-surface/design)
 - **The head of a group, in a form, a card, a popover or a builder, is a `DSItem` at `GROUP`, its title and the line on what the group holds as its description** (`RULE.SUPPORT.SURFACE.717` · MUST · skill:spn-surface/design)
+- **A page plan is read against its page kind's template before any code is written** (`RULE.SUPPORT.SURFACE.721` · MUST · skill:spn-surface/design)

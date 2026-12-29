@@ -86,6 +86,10 @@
       "signature": "spnutils apps surface [options] [command] <operation> [package]"
     },
     {
+      "command": "apps surface review",
+      "signature": "spnutils apps surface review [options] [urls...]"
+    },
+    {
       "command": "apps surface tokens",
       "signature": "spnutils apps surface tokens [options] <action> <package>"
     },

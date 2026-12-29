@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "0664c9fd"
+    "commit": "3cd0631a"
   },
   "rules": [
     {
@@ -54172,6 +54172,49 @@
         {
           "plugin": "spn-surface",
           "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.720",
+      "level": "MUST",
+      "params": {
+        "check": "stop"
+      },
+      "class": "checked",
+      "sentence": "A surface change is ready only after a review run that passed, made after its last commit",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/02-site-page-kinds.md",
+      "heading": "A page is planned against its template, and is ready only after a passing review",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/site-patterns.md",
+          "heading": "The kinds of page, by level — 🔮"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.721",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A page plan is read against its page kind's template before any code is written",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/02-site-page-kinds.md",
+      "heading": "A page is planned against its template, and is ready only after a passing review",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/site-patterns.md",
+          "heading": "The kinds of page, by level — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]

@@ -39,6 +39,8 @@ spn-surface language write <app> [--construct <construct.md>] — Fill a design-
 
 spn-surface page copy <url> <folder> [--notes <notes.json>] [--name <name>] [--ds <version>] [--app-css <path>] [--template <file>] — Copy one running page into a folder as a surface page: the surface page template holding the copy's markup, with a hidden note for each section
 
+spn-surface plan check <plan.json> [--templates <folder>] [--json] — Read a page plan against its page kind's template: the required parts, the order, the items and screens of each section, the head's height
+
 spn-surface unit find <words…> [--repo <name or path>] [--json] — Name the units whose name or line carries a task's words, from the snapshot and the symbol index
 
 spn-surface unit show <Unit> [--repo <name or path>] [--json] — Print one unit's props, values, defaults, usage and cases from the snapshot this plugin carries

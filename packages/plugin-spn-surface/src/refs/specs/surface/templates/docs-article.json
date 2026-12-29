@@ -13,7 +13,7 @@
     "role": "COMPACT"
   },
   "requiredParts": [
-    "hero",
+    "head",
     "article",
     "doors",
     "footer"
@@ -21,7 +21,7 @@
   "marks": {},
   "sections": [
     {
-      "part": "hero",
+      "part": "head",
       "container": "DOC_HERO",
       "maxScreens": 0.4,
       "maxItems": null
