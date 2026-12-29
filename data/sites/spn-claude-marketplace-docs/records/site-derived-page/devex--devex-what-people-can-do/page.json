@@ -9,7 +9,7 @@
   "categoryCode": "DEVEX",
   "language": "en-US",
   "title": "Behaviors in spn-devex",
-  "description": "842 behaviors of spn-devex, 9 proven, 833 planned.",
+  "description": "844 behaviors of spn-devex, 9 proven, 835 planned.",
   "tagCodes": [],
   "personaCodes": [],
   "authorCodes": [],
@@ -32,7 +32,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/02-hooks.md",
-      "seen": "4484e174435fef6b373474cae3e66cb0895f1f69"
+      "seen": "e8f9c32abc3c084a2a9e534988221bde80726c84"
     },
     {
       "path": "docs/03-behaviors/01-devex/03-agents.md",
@@ -44,7 +44,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/05-scripts.md",
-      "seen": "7d6dbba4fa3ddef5765b5245707892e667ca71e0"
+      "seen": "1c07823b5929975574573fe1448cc0c439eb2ab9"
     },
     {
       "path": "docs/03-behaviors/01-devex/06-refs.md",
@@ -66,7 +66,7 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "9 proven, 829 planned, 4 pending; the newest stamp is 2026-12-20."
+            "text": "9 proven, 831 planned, 4 pending; the newest stamp is 2026-12-20."
           }
         ]
       },
@@ -8684,7 +8684,7 @@
             ]
           },
           {
-            "title": "Engineering Leader · 118 promises",
+            "title": "Engineering Leader · 119 promises",
             "isOpen": false,
             "facts": [
               {
@@ -8692,8 +8692,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 0,
-                "max": 118,
-                "text": "0/118",
+                "max": 119,
+                "text": "0/119",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -14607,6 +14607,59 @@
                       "facts": [],
                       "blocks": []
                     }
+                  ],
+                  [
+                    {
+                      "text": "Have a git operation run as git or gh, never through a spnutils wrapper",
+                      "id": "MKT.HOOKS.655",
+                      "description": "The tool-call check refuses spnutils repo promote and spnutils repo backmerge whatever their options, naming the gh pr create and gh pr merge forms the pr-and-merge runbook gives; their help and other repo commands pass",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.655"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
                   ]
                 ],
                 "foot": []
@@ -18558,7 +18611,7 @@
         "size": "MD",
         "items": [
           {
-            "title": "Engineering Leader · 233 promises",
+            "title": "Engineering Leader · 234 promises",
             "isOpen": true,
             "facts": [
               {
@@ -18566,8 +18619,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 1,
-                "max": 233,
-                "text": "1/233",
+                "max": 234,
+                "text": "1/234",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -21994,6 +22047,54 @@
                           "mtype": "CODE",
                           "label": "",
                           "text": "MKT.SCRIPTS.801"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be asked only for the steps of the release I am cutting",
+                      "id": "MKT.SCRIPTS.802",
+                      "description": "A --local release raises the candidate-and-release checklist with its registry steps marked not this cut, and a registry release marks the local steps so; a step with no cut is asked on both",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.802"
                         }
                       ],
                       "facts": [],
