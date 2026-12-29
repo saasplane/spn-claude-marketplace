@@ -118,7 +118,7 @@ Report: which gates ran with their actual output, what version was produced, wha
 - **spnutils and the plugin ship on their own trains, so Support 5.50.0 goes out first and plugins 0.89.0 after it** (`RULE.DEVEX.WORKSPACE.343` · MUST · skill:spn-devex/deliver)
 - **A bundle is stamped `X.Y.Z-dev.N` on develop, `X.Y.Z-rc.N` for each qa or uat round, and `X.Y.Z` at release, and the release is the candidate copied and never rebuilt** (`RULE.DEVEX.WORKSPACE.655` · MUST · skill:spn-devex/deliver)
 - **A pull request is previewed as a bundle, privately, and the preview goes with the request** (`RULE.DEVEX.WORKSPACE.659` · MUST · skill:spn-devex/deliver)
-- **Repositories in one workspace work together without a release** (`RULE.DEVEX.WORKSPACE.674` · MUST · skill:spn-devex/deliver)
+- **Repositories in one workspace work together without a release, by a local release and a local pin** (`RULE.DEVEX.WORKSPACE.674` · MUST · skill:spn-devex/deliver)
 - **A candidate stamps its verdict key into each package it publishes, and a release publishes the candidate whose key matches** (`RULE.DEVEX.WORKSPACE.682` · MUST · skill:spn-devex/deliver)
 - **The foundation's changelog is the standard's changes** (`RULE.DEVEX.WORKSPACE.731` · MUST · skill:spn-devex/deliver)
 - **Every commit and pull request carries the session's signature, and a commit is made by path** (`RULE.DEVEX.WORKSPACE.756` · MUST · skill:spn-devex/deliver)

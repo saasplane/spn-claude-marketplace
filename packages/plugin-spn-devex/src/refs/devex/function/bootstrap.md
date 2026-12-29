@@ -96,7 +96,7 @@ The orientation ends with a telemetry line, printed only while the `debug` node'
 | 7 | Make the estate folder `<org>-infra`, start git in it, mint it as the estate and wire it; nothing is created in GitHub yet, because `repo create` reads the organization node | Terminal | `mkdir <org>-infra` · `git init` · `spnutils infra scaffold repo` · `spnutils workspace agent-sync` | ✅ |
 | 8 | Scaffold the organization node, then the platform node | Claude in VS Code (writes) · Terminal (runs) | `spnutils infra scaffold organization <org>` · `spnutils infra scaffold platform <spc> --ports <first>` | ✅ |
 | 9 | Fill what only the developer knows, the GitHub organization in `providers.scm.org` first, then validate | Claude in VS Code · Terminal | `spnutils infra validate` | ✅ |
-| 10 | Create the estate repository from inside the folder — branches, protections, team access — then add it as `origin` and push; it opens no checkout and refuses when the GitHub organization does not exist | Terminal, led by the agent | `spnutils repo create <org>-infra` · `git remote add origin <url>` · `git push` | ✅ |
+| 10 | Create the estate repository from inside the folder — branches, protections, team access — then add it as `origin` and push; it opens no checkout and refuses when the GitHub organization does not exist | Terminal, led by the agent | `spnutils repo create <org>-infra` · `git remote add origin <url>` · `git push origin <branch>` | ✅ |
 | 11 | Release both into the machine store, organization first | Terminal | `spnutils infra release <package> --local` | ✅ |
 
 **Part 3 · Your platform** (the apps repository)

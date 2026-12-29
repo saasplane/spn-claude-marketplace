@@ -233,6 +233,8 @@ The moments of a window, a handover and a close among them, are in the workspace
 
 A bare `gh pr create`, `git push` or publish is a step taken outside its runbook. The checks that read the typed call refuse some of them; a call inside a script is not read, so a script that ships a change follows the same runbook step for step.
 
+**A step a runbook names is run with the runbook's own command, in its written form** (`RULE.DEVEX.WORKSPACE.776` · MUST · check:runbook-form). Print it with `spn-devex runbook show <id>` and run it as written: each placeholder filled, the flags long (`--repo`, never `-R`) and in the step's order, nothing added. Where the workspace's allow list holds a form of the command, the runbook writes that same form. Never invent a command or a variant for a step a runbook covers; a step whose command cannot run as written, or that names none, is raised with the developer. The hook refuses a `gh pr create`, `gh pr merge`, `git push` or `spnutils repo promote` in no written form, naming the form, the runbook and step, and the allow rule. A merge is `gh pr merge <n> --repo <org>/<repo> --merge --admin`, by the agent under the developer's grant once green (`RULE.DEVEX.WORKSPACE.775`).
+
 ## The boundary
 
 **Deliver publishes; it does not operate.** Watching what you shipped is `operate`.

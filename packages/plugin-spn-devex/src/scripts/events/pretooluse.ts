@@ -90,6 +90,7 @@ import { applies as memoryLessonApplies, checkMemoryLesson } from "../checks/mem
 import { applies as publishLockstepApplies, checkPublishLockstep } from "../checks/publish-lockstep.ts";
 import { applies as processListApplies, checkProcessList } from "../checks/process-list.ts";
 import { applies as worktreeAddApplies, checkWorktreeAdd } from "../checks/worktree-add.ts";
+import { applies as runbookFormApplies, checkRunbookForm } from "../checks/runbook-form.ts";
 import { applies as estateCardFirstApplies, checkEstateCardFirst } from "../checks/estate-card-first.ts";
 import { applies as recordWriteApplies, checkRecordWrite } from "../checks/record-write.ts";
 import { applies as seatPrintApplies, checkSeatPrint } from "../checks/seat-print.ts";
@@ -222,6 +223,10 @@ const CHECKS: Check[] = [
   // A pass is whole: source that changes with no docs seat or no test beside it is told once for each head.
   { name: { group: "pass-whole", action: "pass-whole" }, run: checkPassWhole, needs: ["command"],
     applies: (path, command) => passWholeApplies(path, command) },
+  // An act that leaves the machine is run in the form its runbook step writes (RULE.DEVEX.WORKSPACE.776); after the refusals above,
+  // so a push they refuse is told their reason first. Its fast path is one regular expression; past it, the runbook pages are read.
+  { name: { group: "runbook-form", action: "runbook-form" }, run: checkRunbookForm, needs: ["command"],
+    applies: (path, command) => runbookFormApplies(path, command) },
   // It reads the fragment it was handed and opens no file, so its whole cost is the path test above
   // it and a pass over the text being written.
   { name: { group: "comment-check", action: "comment-check" }, run: checkComments, needs: ["file_path"], applies: (path) => commentsApply(path) },

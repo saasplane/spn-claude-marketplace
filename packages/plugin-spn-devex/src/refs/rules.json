@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "fccdc2ca"
+    "commit": "460370cf"
   },
   "rules": [
     {
@@ -4847,7 +4847,7 @@
         "skill": "spn-devex/report"
       },
       "class": "stated in a skill",
-      "sentence": "Measure owns none of the targets, the collection, the measure vocabulary, user-facing dashboards or the fixing of an outage",
+      "sentence": "Measure owns none of the targets, what a source emits, the measure vocabulary, user-facing dashboards or the fixing of an outage",
       "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
       "heading": "What Measure never owns",
       "decision": null,
@@ -5245,7 +5245,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
       "heading": "Local releases — a build handed to the next repository",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.132",
@@ -5258,7 +5264,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
       "heading": "Local releases — a build handed to the next repository",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.133",
@@ -5271,7 +5283,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
       "heading": "Local releases — a build handed to the next repository",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.134",
@@ -5284,7 +5302,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
       "heading": "Local releases — a build handed to the next repository",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.135",
@@ -5297,7 +5321,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
       "heading": "Local releases — a build handed to the next repository",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.136",
@@ -5310,7 +5340,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
       "heading": "Local releases — a build handed to the next repository",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.137",
@@ -5323,7 +5359,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
       "heading": "Collectors, audience and sizing",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.138",
@@ -5336,7 +5378,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
       "heading": "Collectors, audience and sizing",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.139",
@@ -5349,7 +5397,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
       "heading": "Collectors, audience and sizing",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.140",
@@ -5362,7 +5416,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
       "heading": "Collectors, audience and sizing",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.141",
@@ -5375,7 +5435,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
       "heading": "Collectors, audience and sizing",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.142",
@@ -5388,7 +5454,13 @@
       "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
       "heading": "Collectors, audience and sizing",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.TEAM.001",
@@ -6573,7 +6645,13 @@
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
       "heading": "The machine's own layout",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.006",
@@ -18340,7 +18418,7 @@
         "skill": "spn-devex/deliver"
       },
       "class": "stated in a skill",
-      "sentence": "Repositories in one workspace work together without a release",
+      "sentence": "Repositories in one workspace work together without a release, by a local release and a local pin",
       "chapter": "02-constructs/01-devex/05-workspace/01-workspace.md",
       "heading": "Worktree sets",
       "decision": null,
@@ -20527,6 +20605,49 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "An arc keeps a change sheet, and only its commands write it"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.775",
+      "level": "MUST",
+      "params": {
+        "check": "runbook-form"
+      },
+      "class": "checked",
+      "sentence": "A merge is written in one form, the one the developer's grant names",
+      "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
+      "heading": "The three permission tiers",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "Runbooks"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.776",
+      "level": "MUST",
+      "params": {
+        "check": "runbook-form"
+      },
+      "class": "checked",
+      "sentence": "A step a runbook names is run with the runbook's own command, in its written form",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Runbooks",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "Runbooks"
         }
       ]
     },
@@ -23229,7 +23350,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A target lives in Product › Goals, as [RULE.SUPPORT.PRODUCT.021](../../01-product/08-goals/01-goals.md) says, and Lifecycle › Measure reads the measure against it",
+      "sentence": "A target lives in Product › Goals, as [RULE.SUPPORT.PRODUCT.021](../../01-product/08-goals/01-goals.md) says, and Lifecycle › Measure reads the measure against it; a budget, which is no target, is the catalogue's",
       "chapter": "04-capabilities/02-support/06-analytics/05-measures/01-measures.md",
       "heading": "A target lives in goals",
       "decision": null,
@@ -23623,7 +23744,13 @@
       "chapter": "04-capabilities/02-support/06-analytics/05-measures/01-measures.md",
       "heading": "A catalogue entry names its collector",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.001",
@@ -30800,7 +30927,13 @@
       "chapter": "04-capabilities/02-support/04-apps/06-tests/README.md",
       "heading": "Local releases and the dependents' check",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/release/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.364",
@@ -30813,7 +30946,13 @@
       "chapter": "04-capabilities/02-support/04-apps/06-tests/README.md",
       "heading": "Local releases and the dependents' check",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/release/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.365",
@@ -30826,7 +30965,13 @@
       "chapter": "04-capabilities/02-support/04-apps/06-tests/README.md",
       "heading": "Local releases and the dependents' check",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/release/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.366",
@@ -30839,7 +30984,13 @@
       "chapter": "04-capabilities/02-support/04-apps/06-tests/README.md",
       "heading": "Local releases and the dependents' check",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/release/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.367",
@@ -30852,7 +31003,13 @@
       "chapter": "02-constructs/02-support/02-data/04-datasets.md",
       "heading": "The layouts",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.368",
@@ -30865,7 +31022,13 @@
       "chapter": "02-constructs/02-support/02-data/04-datasets.md",
       "heading": "One writer and one engine",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.369",
@@ -30878,7 +31041,13 @@
       "chapter": "02-constructs/02-support/02-data/04-datasets.md",
       "heading": "The agent's commands",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.370",
@@ -30887,11 +31056,17 @@
         "skill": "spn-devex/report"
       },
       "class": "stated in a skill",
-      "sentence": "A run's detail lives in the machine home and never in git; the dataset keeps only its summary",
+      "sentence": "A run's detail stays outside git, and the dataset keeps only its summary",
       "chapter": "02-constructs/02-support/02-data/04-datasets.md",
       "heading": "Where run detail lives",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.DATA.001",
@@ -35672,7 +35847,7 @@
         "skill": "spn-product/brief"
       },
       "class": "stated in a skill",
-      "sentence": "A goal refers to a measure by the word and definition Support › Analytics › Measures gives it, and does not define one itself; a target lives in Goals, and never inside a measure's definition.",
+      "sentence": "A goal refers to a measure by the word and definition Support › Analytics › Measures gives it, and does not define one itself. A target lives in Goals and never inside a measure's definition, and a release budget, which is no target, sits with the measure (decision 53-goals-and-measures-d9).",
       "chapter": "04-capabilities/02-support/01-product/08-goals/01-goals.md",
       "heading": "A measure is defined in Analytics, never in a goal",
       "decision": null,
@@ -36722,7 +36897,13 @@
       "chapter": "02-constructs/02-support/01-product/09-ships.md",
       "heading": "How a product ships, and who consumes it",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.PRODUCT.060",
@@ -36735,7 +36916,13 @@
       "chapter": "02-constructs/02-support/01-product/09-ships.md",
       "heading": "How a product ships, and who consumes it",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.PRODUCT.061",
@@ -36744,11 +36931,17 @@
         "skill": "spn-product/shape"
       },
       "class": "stated in a skill",
-      "sentence": "A product's goals start from the set for its shipped form, adapted to its purpose and never copied across forms",
+      "sentence": "A product's goals start from the set for its shipped form, picked from its scorecard, adapted to its purpose and never copied across forms",
       "chapter": "02-constructs/02-support/01-product/08-goals.md",
       "heading": "Goals by shipped form",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.PRODUCT.062",
@@ -36761,7 +36954,13 @@
       "chapter": "02-constructs/02-support/01-product/08-goals.md",
       "heading": "Goals by shipped form",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.002",

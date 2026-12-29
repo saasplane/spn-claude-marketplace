@@ -306,8 +306,14 @@
 ### A commit and a pull request carry the session's signature
 
 **Why** — *a commit without its trailer and a pull request without its closing line cannot be told from work nobody signed* (RULE.DEVEX.WORKSPACE.756 · MUST).
-**What** — a `git commit` whose message (`-m` or the file `-F` names) does not end with `Co-Authored-By: Claude <model> <noreply@anthropic.com>` is refused; a `gh pr create` with no `-R`, no `--head`, or a body that does not end with the `🤖 Generated with [Claude Code]` line is refused. A commit that takes no message from the call passes.
+**What** — a `git commit` whose message (`-m` or the file `-F` names) does not end with `Co-Authored-By: Claude <model> <noreply@anthropic.com>` is refused; a `gh pr create` with no repository (`--repo`, or its short `-R`), no `--head`, or a body that does not end with the `🤖 Generated with [Claude Code]` line is refused. A commit that takes no message from the call passes.
 **How** — `packages/plugin-spn-devex/src/scripts/checks/signature.ts`.
+
+### A runbook step is run in the form its runbook writes
+
+**Why** — *a grant is a permission rule matched as text, so a step written another way matches no rule and is refused with nobody there to answer* (RULE.DEVEX.WORKSPACE.776, RULE.DEVEX.WORKSPACE.775 · MUST).
+**What** — the acts that leave the machine, `gh pr create`, `gh pr merge`, `git push` and `spnutils repo promote`, are held to the forms the runbook steps write, read from the runbook pages the plugins carry. A call that matches none of them, by a short flag, a missing flag, another order or a word added, is refused; the refusal names each written form with its runbook and step, and the allow rule in the workspace's settings that names the same command. A `<placeholder>` takes one word that is no flag, `"…"` any one word, and a `[…]` part may be left out. `--help` passes, and so does an act no runbook writes a form for. A release is not held yet.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/runbook-form.ts`.
 
 ### Some files are never committed, and a merge is finished with `-i`
 

@@ -5,7 +5,7 @@
   "title": "Cut a candidate and release with consumer proof",
   "stage": "deliver",
   "owner": "spn-apps",
-  "version": 3,
+  "version": 4,
   "triggers": [
     "the developer gives the go for a release",
     "a candidate is due before a release"
@@ -38,7 +38,7 @@
     {
       "id": "dry-run",
       "do": "Run the release as a dry run and read what it would publish",
-      "command": "spnutils apps release --dry-run",
+      "command": "spnutils apps release <version> --dry-run",
       "rule": "RULE.DEVEX.FUNCTION.075"
     },
     {
@@ -54,9 +54,15 @@
       "rule": "RULE.DEVEX.AGENT.218"
     },
     {
+      "id": "promote",
+      "do": "Promote develop to main, the branch a release is cut from, with --from naming qa or uat where the round went through one",
+      "command": "spnutils repo promote main [--from <branch>]",
+      "rule": "RULE.DEVEX.FUNCTION.066"
+    },
+    {
       "id": "release",
-      "do": "Release, with NX_DAEMON=false",
-      "command": "NX_DAEMON=false spnutils apps release",
+      "do": "Release the version the go names, with NX_DAEMON=false",
+      "command": "NX_DAEMON=false spnutils apps release <version> --approved",
       "rule": null
     },
     {
@@ -85,7 +91,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/candidate-and-release.md",
         "section": null,
-        "seen": "812170f6"
+        "seen": "5a1e28cd"
       }
     ]
   }
@@ -94,7 +100,7 @@
 
 # Cut a candidate and release with consumer proof
 
-`Runbook: deliver · spn-apps · v3`
+`Runbook: deliver · spn-apps · v4`
 
 A release publishes every releasable project together, after a candidate has been proved by a consumer that pins it. The stack supplies the commands; this page orders the steps. An estate package is released by the `spn-infra` plugin's own release skill.
 
@@ -108,12 +114,13 @@ The developer has said go for a release, or a candidate is due before one. A maj
 2. Run `spnutils apps gen-symbols` per node before anything publishes.
 3. For a design-system unit or prop the release adds, find its showcase case, and add the case before the dry run where there is none: a unit joins the showcase, and a prop is shown by a case.
 4. Run the change reviewer on the batch before the dry run; ready needs the review report and a passing proof.
-5. Run `spnutils apps release --dry-run` and read what it would publish.
-6. Publish a candidate with `--candidate`, which writes `X.Y.Z-dev.N` from `develop` or `X.Y.Z-rc.N` from a `qa` or `uat` round under the registry tag `next`, and prove it in a consumer that pins it. [What a candidate is](../05-deliver.md#what-a-release-candidate-is) states both forms.
+5. Run `spnutils apps release <version> --dry-run` and read what it would publish.
+6. Publish a candidate with `spnutils apps release --candidate`, which writes `X.Y.Z-dev.N` from `develop` or `X.Y.Z-rc.N` from a `qa` or `uat` round under the registry tag `next`, and prove it in a consumer that pins it. [What a candidate is](../05-deliver.md#what-a-release-candidate-is) states both forms.
 7. A release is an outside change: the developer's approval comes first, the release goes on the ledger from the command's own success line, and a claim of released is checked against it.
-8. Release with `NX_DAEMON=false`, since the daemon hangs the build.
-9. Look at what was published: every package at one version, none empty.
-10. Log the [milestone](milestone.md).
+8. Promote `develop` to `main` with `spnutils repo promote main`, adding `--from <branch>` where the round went through `qa` or `uat`, since a release is cut from `main`.
+9. Release with `NX_DAEMON=false spnutils apps release <version> --approved`, the version the go names; the daemon hangs the build.
+10. Look at what was published: every package at one version, none empty.
+11. Log the [milestone](milestone.md).
 
 Never `npm publish` or `pnpm publish`; `publish-lockstep` refuses both.
 
