@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/05-delivery/02-showcase.md",
-        "seen": "e572da47"
+        "seen": "d757a98a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/02-showcase/",
-        "seen": "3a0caabd"
+        "seen": "1623f0f2"
       }
     ]
   }
@@ -20,7 +20,7 @@
 
 Source of truth: the foundation's Delivery Showcase construct (`docs/02-constructs/02-support/03-surface/05-delivery/02-showcase.md`) and its capability chapters (`docs/04-capabilities/02-support/03-surface/05-delivery/02-showcase/`). Delivery Showcase is the fifteenth of sixteen Surface constructs.
 
-Read this before you add a unit to a showcase, or before you judge whether one is complete. A stack that realizes Surface proves it with a showcase: a running catalogue that shows how every unit is used, like the web's Storybook. Every stack follows the same outline with its own tool — Storybook on the web, a showcase app on native. A showcase is for a developer or a partner who is about to use a unit. A partner is an organization that builds its own SaaS platform on SaaS Plane. It shows how a unit is used, and it is not a test of the system. **The thing to unlearn: nobody lays out a page of a showcase.** A unit declares a few facts about itself, and its page is derived from them. A stack builds the frame that derives the pages, never an outline of its own.
+Read this before you add a unit to a showcase, or before you judge whether one is complete. A stack that realizes Surface proves it with a showcase: a running catalogue that shows how every unit is used, built on the stack's own design system. Every stack follows the same outline with its own tool — Storybook on the web, a showcase app on native. A showcase is for a developer or a partner who is about to use a unit. A partner is an organization that builds its own SaaS platform on SaaS Plane. It shows how a unit is used, and it is not a test of the system. **The thing to unlearn: nobody lays out a page of a showcase.** A unit declares a few facts about itself, and its page is derived from them. A stack builds the frame that derives the pages, never an outline of its own.
 
 ## The rule — 🔮
 
@@ -390,7 +390,7 @@ App is three units, and none has a page beyond its Overview, its main page and i
 
 ## What a stack chooses — 🔮
 
-The construct fixes the layers, the groups and their order; the pages of a unit; the opening and what each part of it holds; the tags and that a page is derived from them; the sections, their order and when each appears; and the card of a section with where the code sits. It also fixes that a section is one container, that a size is a tab, that an embedded screen fills the content of its section, that an example that is a container or a whole page of an app is an embedded screen so that no container stands inside another, and that every part of a page is a unit of the design system. Every rule of the construct is the construct's, and a stack changes none of them. A stack chooses the tool that draws the showcase, how a page is stored, how a pill, a tab and a control are drawn, how a unit writes its declaration, the width under which a page is narrow, the number of pages, how a running screen is embedded, the navigation and the bar its tool draws around a page, and which units it builds yet. On the web a unit is one set of stories with its declaration and its examples, and *Show code* is a control of the Storybook's toolbar. A native showcase follows the same outline.
+The construct fixes the layers, the groups and their order; the pages of a unit; the opening and what each part of it holds; the tags and that a page is derived from them; the sections, their order and when each appears; and the card of a section with where the code sits. It also fixes that a section is one container, that a size is a tab, that an embedded screen fills the content of its section, that an example that is a container or a whole page of an app is an embedded screen so that no container stands inside another, and that every part of a page is a unit of the design system. Every rule of the construct is the construct's, and a stack changes none of them. A stack chooses the tool that draws the showcase, how a page is stored, how a pill, a tab and a control are drawn, how a unit writes its declaration, the width under which a page is narrow, the number of pages, how a running screen is embedded, the navigation and the bar its tool draws around a page, and which units it builds yet. On the web a unit is one story file, with its declaration, its examples and its code examples beside the unit; the Playground is generated from the unit's published props, and *Show code* is a control of the showcase's own bar. A native showcase follows the same outline.
 
 ## What the showcase proves — 🔮
 

@@ -231,8 +231,9 @@ console.log("\n=== window — the usage-read record is gone with usage-first");
 console.log("\n=== window — no hook reads every open workstream to speak of it");
 {
   const files = ["events", "checks"].flatMap((dir) => readdirSync(join(SCRIPTS, dir)).filter((f) => f.endsWith(".ts")).map((f) => join(SCRIPTS, dir, f)));
-  // A snapshot is state, never speech; a CLI sweep is run by hand; a definition is not a call.
-  const ALLOWED = new Set(["currentSteps", "snapshotArcs", "sweep", "checkConfirmed"]);
+  // A snapshot is state, never speech; a CLI sweep is run by hand; a definition is not a call. The go gate's verdict
+  // (`goVerdict`, the body checkConfirmed calls for an edit and for each shell write) filters by the window's own set itself.
+  const ALLOWED = new Set(["currentSteps", "snapshotArcs", "sweep", "goVerdict"]);
   const unfiltered = [];
   for (const file of files) {
     const lines = readFileSync(file, "utf8").split("\n");

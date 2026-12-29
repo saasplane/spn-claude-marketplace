@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/02-architecture/02-components.md",
-        "seen": "b1f8f22e"
+        "seen": "8c05dab5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/02-components/",
@@ -257,7 +257,7 @@ A choice that one prop makes stays a subsection of Main, and a sizing never gets
 `HUG` and `FIELD` show Sizes and Colors as one grid and States as one row that wraps, a lone example at its own width, and the code beside it. `FILL` shows a tab for each size or colour, its examples in rows of `across`, a lone example as one column of the row, and the code beside it where `across` is more than 1 and below it otherwise. `SCREEN` shows a tab for each size or colour with one example in a row, a lone example in the frame of a device, at 1,440 for a `PAGE` unit's Usage, and the code below. A `HUG` unit stands the cells of every other section as States does, as many as fit in a row, each titled above it.
 
 - **The facts say how the showcase and the library show a unit, never how it behaves in an app.** A full-screen modal is a whole screen here.
-- **The page is the showcase's own, end to end.** Storybook pads no story. The frame pads by the layout's one spacing, 16 px on a phone, 24 on a tablet and 32 on a desktop, and a case's cell pads its live unit by the screen, 12, 20 and 24 px, so a unit is never padded twice.
+- **The page is the showcase's own, end to end.** The shell pads no page. The frame pads by the layout's one spacing, 16 px on a phone, 24 on a tablet and 32 on a desktop, and a case's cell pads its live unit by the screen, 12, 20 and 24 px, so a unit is never padded twice.
 - **An overlay is shown as what opens it.** A dialog, sheet, drawer, popover, menu, tooltip and toast are `HUG`, shown as the control that opens them; the library alone draws the overlay open, as a part.
 - **`across` is the unit's own.** A widget usually stands three; a container, a layout and a unit of the App one; a component or composite as many as its width allows, from a band of a page at one to a line of a sidebar at four. `HUG` and `FIELD` are `1`.
 - **A section of several examples has one code view under it, on a narrow screen every example stands alone in its row, and every example stands at the start edge, as a page reads.** Where examples stand one in a row a line across the section parts them; where several stand in a row a wide gutter does, 48 px between columns and 40 px between rows.
