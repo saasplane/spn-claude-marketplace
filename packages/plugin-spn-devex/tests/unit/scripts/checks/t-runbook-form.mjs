@@ -45,7 +45,7 @@ ok(`[MKT.HOOKS.641] [${R}] a push, a release, a promotion and a merge down are n
 console.log("\n=== a near-miss of a held act is refused, naming the form, the runbook, the step and the allow rule");
 for (const command of ["spnutils repo pr merge", "spnutils repo pr merge --dry-run", "cd /w/r && spnutils repo pr merge"]) {
   const v = verdict(command);
-  ok(`[MKT.HOOKS.640] [${R}] known-bad: \`${command}\` is refused: \`<n>\` is missing`,
+  ok(`[MKT.HOOKS.640] [${R}] [RULE.DEVEX.WORKSPACE.775] known-bad: \`${command}\` is refused: \`<n>\` is missing`,
     kind(v) === "deny" && v.deny.includes("spnutils repo pr merge <n>") && v.deny.includes("`<n>` is missing") && v.deny.includes("pr-and-merge")
       && v.deny.includes("`merge`") && v.deny.includes("`spnutils repo pr merge:*`"), JSON.stringify(v));
 }
