@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { workspace } from "../../../helpers/fixture.mjs";
-import { outsideStageNote, OUTSIDE_STAGE } from "../../../../src/scripts/lib/person.ts";
+import { outsideStageNote, OUTSIDE_STAGE, personFrom } from "../../../../src/scripts/lib/person.ts";
 import { sessionDir } from "../../../../../plugin-support-lib/src/lib/debug-store.ts";
 
 let total = 0, failed = 0;
@@ -23,6 +23,11 @@ ok("and hears it once", outsideStageNote(root, "s2") === "");
 carry("s3", { workstream: "008-old", arc: null, part: null, skill: null });
 ok("a window in a workstream that is not open hears nothing", outsideStageNote(root, "s3") === "");
 ok("a window with no workstream hears nothing", outsideStageNote(root, "s4") === "");
+
+const byEmail = () => "pateldhruv05";
+ok("the GitHub handle is the username, spelled as the record spells it", personFrom(["DhruvPPatel"], "dhruvppatel", byEmail) === "DhruvPPatel");
+ok("a handle no record holds is the username as it is", personFrom(["ana"], "dhruvppatel", byEmail) === "dhruvppatel");
+ok("with no GitHub sign-in, the Git email decides", personFrom(["dhruvppatel"], null, byEmail) === "pateldhruv05" && personFrom([], "  ", () => null) === null);
 
 console.log(failed ? `\n  ${failed} of ${total} FAILED — person` : `\n  all ${total} passed — person`);
 process.exit(failed ? 1 : 0);

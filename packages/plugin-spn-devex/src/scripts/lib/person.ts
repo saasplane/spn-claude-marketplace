@@ -1,9 +1,10 @@
 // Who the day rows of a workstream's usage are written for (`workstream usage roll`): the signed-in Git user. The local usage log holds no person.
 //
 // The person is a `PERSON` record of the workspace's dataset, `data/datasets/<org>-workspace` of the repository whose `sprepo.json` says `WORKSPACE`, read through
-// Support's file provider (`SPDatasetProviderFile`) the way `kpis.ts` reads the catalogue, never by a path into its files. The record holds a `login` and a `name` and no
-// email, so the Git email is matched by what it names: its local part, or the login after the `+` of a GitHub no-reply address. The record's `login` is the person;
-// with no such record, or no provider installed, it is that local part. How any other email maps to a person is not decided, so none is guessed. A workspace that sets
+// Support's file provider (`SPDatasetProviderFile`) the way `kpis.ts` reads the catalogue, never by a path into its files. The username is the GitHub handle the GitHub
+// CLI is signed in as on this machine (the developer, 29 Dec 2026: "lets use github handle as just username"), spelled as the record spells it. With no GitHub sign-in,
+// the record holds a `login` and a `name` and no email, so the Git email is matched by what it names: its local part, or the login after the `+` of a GitHub no-reply
+// address; with no such record, or no provider installed, it is that local part. How any other email maps to a person is not decided, so none is guessed. A workspace that sets
 // `usage.recordPerson` to false in `.spndevex/state.json` writes `person: null`. Every path here swallows its own errors: a tool never fails because a person could not be read.
 
 import { execFileSync } from "node:child_process";
@@ -80,9 +81,25 @@ function gitEmail(root: string): string | null {
   try { return execFileSync("git", ["config", "user.email"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || null; } catch { return null; }
 }
 
-/** The person the signed-in Git user stands for, read when asked: null where the workspace records no person or no Git email is set. */
+/** The GitHub handle the GitHub CLI is signed in as, read from its own settings on this machine (`gh config get user -h github.com`, no network); null without `gh` or a sign-in. */
+function githubHandle(root: string): string | null {
+  try { return execFileSync("gh", ["config", "get", "user", "-h", "github.com"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 5000 }).trim() || null; } catch { return null; }
+}
+
+/**
+ * The person a signed-in user is, from what this machine knows: the GitHub handle is the username, spelled as the `PERSON` record spells it where one matches, and as
+ * the handle where none does; with no handle, the Git email decides, as `personForEmail` says. The handle wins because it is the same login GitHub, the records and the
+ * workstream's owner already use, and a Git email's local part (`pateldhruv05@…` for the login `dhruvppatel`) need not be.
+ */
+export function personFrom(logins: readonly string[], handle: string | null, emailPerson: () => string | null): string | null {
+  const name = handle?.trim();
+  if (name) return logins.find((login) => login.toLowerCase() === name.toLowerCase()) ?? name;
+  return emailPerson();
+}
+
+/** The person the signed-in user stands for, read when asked: null where the workspace records no person, or neither a GitHub sign-in nor a Git email is set. */
 export function currentPerson(root: string): string | null {
-  try { return recordsPerson(root) ? personForEmail(root, gitEmail(root)) : null; } catch { return null; }
+  try { return recordsPerson(root) ? personFrom(peopleOf(root), githubHandle(root), () => personForEmail(root, gitEmail(root))) : null; } catch { return null; }
 }
 
 export const OUTSIDE_STAGE = "These hours count as Outside a stage.";

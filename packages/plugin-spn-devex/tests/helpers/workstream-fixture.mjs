@@ -168,11 +168,14 @@ export async function dataWorkspace(name, { stamp = null, rows = undefined, plac
   return { root, ws: join(root, ws), repo, git };
 }
 
-/** Runs the plugin's command line in a workspace: its exit code and everything it printed. */
+/**
+ * Runs the plugin's command line in a workspace: its exit code and everything it printed. `GH_CONFIG_DIR` points the GitHub CLI at the workspace's own empty folder, so the
+ * machine's GitHub sign-in never becomes the fixture's login: the person is the fixture's Git email unless a case passes a handle of its own.
+ */
 export function cli(root, args, env = {}) {
   try {
     const out = execFileSync(process.execPath, [CLI, ...args], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
-      env: { ...process.env, SPN_TELEMETRY: "off", SPN_WORKSPACE: root, CLAUDE_CODE_SESSION_ID: "", ...env } });
+      env: { ...process.env, SPN_TELEMETRY: "off", SPN_WORKSPACE: root, CLAUDE_CODE_SESSION_ID: "", GH_CONFIG_DIR: join(root, ".no-gh"), ...env } });
     return { code: 0, out };
   } catch (error) {
     return { code: error.status ?? 1, out: `${error.stdout ?? ""}${error.stderr ?? ""}` };
