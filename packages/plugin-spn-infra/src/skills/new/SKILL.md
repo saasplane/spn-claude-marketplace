@@ -18,7 +18,7 @@ description: Stand up a new estate node or a new estate repository with spnutils
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "4311c6bd"
+        "seen": "0eb90330"
       }
     ]
   }

@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-        "seen": "d0f368d2"
+        "seen": "64932c91"
       }
     ]
   }

@@ -11,7 +11,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "The blocks — what a page reaches for instead of prose",
-        "seen": "b7eac43d"
+        "seen": "ea80bac1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -46,7 +46,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "A dataset in a page",
-        "seen": "e8591916"
+        "seen": "3e3aba3c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",

@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/local/06-organization.md",
-        "seen": "b1787cd1"
+        "seen": "05d86e3e"
       }
     ]
   }
@@ -36,7 +36,8 @@
 **`infra organization up` realizes the organization level as the cloud does, with the same names, keys and seats**, so what runs locally is what the cloud runs.
 
 - **Static pair:** the `spn` MinIO below, its public host answering through the machine ingress.
-- **Database:** a declared `resources.organization.database` is a database of its own on the machine's Postgres — no new port, no new container.
+- **Database:** a declared `resources.organization.database` is the organization's own Postgres, `{org}-postgres`, on the third port of its range (`9502`): the one container a declared database adds, since the organization runs no Postgres of its own before ([addressing](04-addressing.md)).
+- **A private site** is read as the cloud's private origin reads it, with the engine's credentials: the ingress signs each read, and nothing under `private/` is ever readable anonymously (`RULE.SUPPORT.INFRA.080` · MUST · skill:spn-infra/implement).
 - **`apps.organization` and `modules.organization`** run on the organization's ports, `9500`–`9999`, by the platform part map ([addressing](04-addressing.md)): services from `9600` (health +50, remote +100), web apps from `9800`, modules from `9900`. Their `lc-` hosts are registered with the ingress.
 - **The pipeline, simulated by the cloud's own code path.** `spnutils infra artifacts deploy` copies a generated bundle into the level's local static pair under `{root}/artifacts/{sites|datasets}/{code}/{version}/`, writes the release pointer and logs the audit line. An app's local deploy runs the deployments layer's steps: resolve, verify, migrate, start. Only the target differs.
 - **Artifact websites by host.** After a local deploy each site answers at `{subdomain}.lc-{domain}`, from the level's local static pair through the ingress, as the CDN serves it in the cloud.

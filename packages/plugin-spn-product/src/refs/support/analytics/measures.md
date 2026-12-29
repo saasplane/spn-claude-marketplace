@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/05-measures.md",
-        "seen": "8fa9947c"
+        "seen": "31ee3662"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/05-measures/",
-        "seen": "103b40ea"
+        "seen": "52865f1d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/07-providers/",
@@ -46,7 +46,9 @@ Read this before you write a goal, a lens file or a report. Teams use words like
 
 **A target lives in goals, as `RULE.SUPPORT.PRODUCT.021` says, and never in a measure's definition** (`RULE.SUPPORT.ANALYTICS.023` · MUST · skill:spn-devex/build).
 
-**An organisation defines every KPI once, in one catalogue file** (`RULE.SUPPORT.ANALYTICS.037` · MUST · skill:spn-devex/report). The file lives in the workspace at `data/<org>-workspace/records/catalogue.json`, with no version and no archive folder. Each entry holds the KPI's name and how it is counted, its unit and format, its direction `better`, its bands, its owning function `groupCode` (one catalogue group for each function) and its dimensions.
+**An organisation defines every KPI once, in one catalogue** (`RULE.SUPPORT.ANALYTICS.037` · MUST · skill:spn-devex/report). The catalogue is one record type, `WORKSPACE_KPI` of the workspace's own dataset, with a file for each KPI under its `records/workspace-kpi/` folder, and no version and no archive folder. Each entry holds the KPI's name and how it is counted, its unit and format, its direction `better`, its bands, its owning function `groupCode` (one catalogue group for each function), its dimensions, and its collector: the `source` it reads, its `interval` and its `audience`, and a `budget` where a release bound is held. A release budget is no target, so it sits in the catalogue and never in a goal (53 D9).
+
+**A KPI's catalogue entry names its collector** (`RULE.SUPPORT.ANALYTICS.042` · MUST · skill:spn-devex/report): the `source` it reads, the `interval` it is read on and the `audience` its readings describe, and a measure with a performance or accessibility budget states the `budget` there. A reading carries its `audience` and its build origin in `build`: a real release, `LOCAL` or `LOCAL_DIRTY`. An entry whose collector is not built is still written, its `source` reading *None yet*, and the check flags it as unsourced rather than letting a number stand in.
 
 **A reading is graded against the current bands, and a change of counting shows as a break** (`RULE.SUPPORT.ANALYTICS.038` · MUST · skill:spn-devex/report). Each run line records a count digest for every KPI it measured. Where a digest differs from the current catalogue's, the trend shows a break for that KPI alone, worded "counted differently from <date>". Bands and direction change freely.
 

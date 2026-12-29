@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/02-packages.md",
-        "seen": "35ec879c"
+        "seen": "7a955084"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/02-packages/01-manifests.md",
-        "seen": "7b0604fa"
+        "seen": "83bad00e"
       }
     ]
   }
@@ -154,7 +154,7 @@ A module row, in `modules.environment` (or `modules.shared`, `modules.organizati
 - **A shipped app's row is a reference too:** `source: { package, version }` on an `apps.{level}` row names an app SaaS Plane ships, always `@saasplane/*` and a semver, and the deploy pulls its image by that version (§ *Three levels, one grammar*).
 - References verify by type on fetch: the org's `blueprint` against `SUPPORT`, a `modules.{level}[].source` against `MODULE`. A fetched type contradicting its role key refuses before anything renders.
 - **A path ref resolves only where the sibling checkout exists** — every machine in the standard workspace layout, and deliberately not CI. The day a pipeline needs the pin is the day it gets published. An apply fetches the published version and applies *that*, never a checkout.
-- Scoped refs resolve **the org's registry pair → the machine store (`~/.saasplane/state/infra/registry`), the resolve-side cache → refused by name**. The store answers a resolve, and `infra release --local` stages into it — a staged artifact is not a published one, and a version already present is refused in the store too. A release dry run lists every refusal, and a publish on the commit of a green dry run shows its verdict again; `--run-gates` runs the tests anyway.
+- Scoped refs resolve **the cloud pair when bound, else the machine store, else refused by name**; a local pin names the store outright, so a bound workspace never shadows it (decision 52-local-store-d2). A release publishes to the registry pair, and a local release goes to the machine store (`RULE.SUPPORT.INFRA.067` · MUST · skill:spn-infra/implement): `infra release --local` stages the dist into `~/.saasplane/state/store/<org>/estate/<name>/<version>/` with its `release.json`, the one machine store every stack shares, and the result says plainly that nothing left the machine. A staged artifact is not a published one, and a version already present never changes, in the store too. A release dry run lists every refusal, and a publish on the commit of a green dry run shows its verdict again; `--run-gates` runs the tests anyway.
 
 ## The artifact
 

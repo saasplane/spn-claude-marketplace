@@ -79,7 +79,7 @@ work around by hand.
 **`spnutils` is a declared contract.** The foundation states the signatures; the Support repository
 realizes them. A realization may extend the contract and may never narrow it.
 
-## Six groups, one per subject, each with its own door
+## Seven groups, one per subject, each with its own door
 
 | Group | Changes | Door — which repos it runs in |
 | --- | --- | --- |
@@ -89,6 +89,7 @@ realizes them. A realization may extend the contract and may never narrow it.
 | `artifacts` | building and publishing those sites and datasets | any repository |
 | `apps` | the apps domain's nodes — scaffolds, generated sources, a tier's run, release | repositories declaring the apps world |
 | `infra` | the estate — layers, apps, config, estate packages | authoring in estate repositories; realization wherever a declaration resolves |
+| `store` | the machine store of local builds — show, sweep, move, and install a tool's local build | anywhere — it reads the machine, not a repository |
 
 **A command exists where its subject lives, and refuses by name everywhere else.** The repository's
 own `sprepo.json` is the door; nobody types which set applies. One command per domain *mints* the
@@ -177,11 +178,7 @@ tier classifies cannot disagree.
 states; you make the folder, `status` lists what is open, and a write-time check holds the close
 gate. A command refusing to move a folder is theatre — the agent can move the folder anyway.
 
-**`workspace artifacts` builds and serves the repository's sites and datasets.** `serve [code]` previews them on a
-port of the folder's own, 9500 to 9999, and `--watch` builds again when a source changes; it is for a machine with
-no local estate, because where the estate is up the ingress serves each site's built bundle and `serve` no longer
-answers a site's host. `watch [code]` builds the bundles, or one site's or dataset's, then again on every source
-change, and runs no server and binds no port: the ingress of the local estate serves what it builds.
+**A site is never built, so no command group builds one** (`RULE.DEVEX.UTILS.546` · MUST · skill:spn-devex/build). A site is the viewer and its datasets: `data site add`, `data site page add`, `data site refresh` and `data site check` write and check a site's records in the `data` group, `infra artifacts deploy` and `rollback` move them to a level in `infra`, and the `repo` group holds repository-level change only. Locally the ingress serves each site and dataset from its checked folder, so nothing is served from a build. A derived site whose sources changed since its refresh is refused by `data dataset check`, naming `data site refresh <code>`.
 
 ## `repo` — the repository and its remote
 
@@ -194,7 +191,7 @@ core half (`sprepo.json`) reads no stack's file and always runs; the node invent
 stack half runs only where the claim names that stack. A `∗`-door command reaching past those three
 is broken rather than fussy.
 
-## `data` and `artifacts` — datasets, sites and their build
+## `data` — datasets and sites, refreshed and checked
 
 **Authoring a dataset or a site is the `data` group's, never `repo`'s** (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build). The `repo` group means repository-level change and never the content of code, tests or documents. `data dataset list|show|where|add|update|activate|deactivate|export|import --into|remove --from|expose|grant|snapshot|restore|check`, each taking `--in git|storage|service`, `data definition add|update|activate|deactivate`, `data field add|update|activate|deactivate`, `data record search|get|add|append|update|activate|deactivate` (`append <dataset> <record-type> --file <json|jsonl>` adds records to a LOG record type and refuses an id already held, writing nothing) and `data asset list|add|update|activate|deactivate` keep a repository's datasets in `data/datasets/` (`create` is named `add`). A dataset's `update` changes its name, description, reference date or `privateOnly`; `definition add --from-state <State>` writes the fields once from a contract State; a field's type never changes; an asset's id never changes; a command writes real values and needs the id, and a date relative to the reference date is written by `data record update` in the `ref` form, which keeps it as written and writes the stamps. A hand edit of a record's JSON is refused in every place, by the `record-write` hook and by the check. `data dataset add <code> --known <contract>` makes a dataset of exactly the record types of a known contract. Nothing is deleted. `data check [code]` checks every dataset and site, or the one named, and `data dataset check [dataset]` reports everything the seam refuses, hand edits included, and writes a clean dataset's files back in their fixed form. A site is a dataset of the site contract: `data site add <code> --kind <site type> --main <dataset>` makes one in `data/sites/<code>/`, its settings in the new shape with `datasets.org` filled from the workspace, `data site page add <site> --kind <page type> --id <id> --title <title>` adds one page record, `data site list` names the sites, and `data site check [site]` reads what the site's type needs; `data site add` refuses a site type the repository's kind does not take.
 

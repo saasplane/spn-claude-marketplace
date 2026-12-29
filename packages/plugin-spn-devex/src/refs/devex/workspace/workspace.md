@@ -43,7 +43,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "The worktree set",
-        "seen": "23426a1f"
+        "seen": "f4650a8c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
@@ -63,7 +63,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "DevEx Workspace — One Window, Laws by Declaration",
-        "seen": "cd731812"
+        "seen": "b7a6027c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",

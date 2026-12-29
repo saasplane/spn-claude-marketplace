@@ -21,7 +21,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/02-packages/01-manifests.md",
         "section": "One packages declaration; the registry derives",
-        "seen": "d73bd7ba"
+        "seen": "7024feb3"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/04-resources/02-vendors.md",

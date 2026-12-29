@@ -13,7 +13,7 @@ description: Publishing an estate package - bump the version field in spinfrapkg
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "4311c6bd"
+        "seen": "0eb90330"
       }
     ]
   }
@@ -45,11 +45,11 @@ spnutils infra release <package> -y            # → the org's registry pair
 spnutils infra release <package> --local -y    # → the machine store, staged only
 ```
 
-- **The release target is the organization's `-public`/`-private` pair**, routed by the name's scope. Same as `apps release`. **`--local` stages into the machine store (`~/.saasplane/state/infra/registry`) instead** — the target is a choice on the command, never derived from what happens to be bound.
-- **A `--local` stage is not a publish.** The store is the resolve-side cache — where a fetched artifact is kept, and where an unbound workspace may stage its own. Never report a stage as a release, and never tell a consumer to pin against one.
+- **The release target is the organization's `-public`/`-private` pair**, routed by the name's scope. Same as `apps release`. **`--local` stages into the machine store (`~/.saasplane/state/store/<org>/estate/<name>/<version>/`, with its `release.json`) instead** — the target is a choice on the command, never derived from what happens to be bound.
+- **A `--local` stage is not a publish.** It is a local release: the store is the one machine store every stack shares, and a local pin names it outright, so a bound workspace never shadows it. Never report a stage as a release, never tell a consumer off this machine to pin against one, and release it to the pair before anything that names it leaves the machine (`RULE.DEVEX.FUNCTION.143` · MUST · check:local-pin).
 - **In alpha, `--local` is the release of an infra library until the code artifact store exists.** Reporting it as published stays refused.
 - An **unlisted scope refuses by name** — `scopes` routes everything.
-- A version **already present refuses** — immutability holds in the pair and in the cache alike. A fix is a new version, never a re-publish.
+- A version **already present refuses** — immutability holds in the pair and in the store alike; the same content does nothing and says so. A fix is a new version, never a re-publish.
 - Run it from a laptop while the estate is being built; **CI-only once the pipelines stand** — reached by grant withdrawal, not by rule.
 
 ## 4 · After — pins flip at their own pace

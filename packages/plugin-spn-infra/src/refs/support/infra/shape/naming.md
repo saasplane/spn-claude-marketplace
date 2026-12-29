@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/01-shape/02-coordinates.md",
-        "seen": "62769ae0"
+        "seen": "a635ac86"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/06-modules/02-config.md",

@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "c3ea904d"
+        "seen": "b9772dc7"
       }
     ]
   }

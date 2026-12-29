@@ -13,7 +13,7 @@ description: Write one of the four reports on a repository — progress (how far
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/05-docs-pages.md",
-        "seen": "64cfe662"
+        "seen": "f5b597f6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -23,7 +23,7 @@ description: Write one of the four reports on a repository — progress (how far
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Reports and templates",
-        "seen": "a177b504"
+        "seen": "ff7173b6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -38,7 +38,7 @@ description: Write one of the four reports on a repository — progress (how far
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "A page is written in two passes",
-        "seen": "e5bf297c"
+        "seen": "9fbcc687"
       }
     ]
   }

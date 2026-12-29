@@ -14,11 +14,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
-        "seen": "dab1cf54"
+        "seen": "428e413c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "85397ff8"
+        "seen": "655399bf"
       }
     ]
   }
@@ -27,7 +27,7 @@
 
 # Bootstrap — Empty Folder to First Feature
 
-**Source of truth:** the foundation's `02-constructs/01-devex/01-lifecycle/00-bootstrap.md` and `04-capabilities/01-devex/01-lifecycle/00-bootstrap.md` for the stage, the foundation's guide site (`data/sites/guides/`) for the walk itself, and `04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md` for `workspace init`. This file restates them for use inside a wired workspace and adds nothing; where the two disagree, the book wins and this file is regenerated.
+**Source of truth:** the foundation's `02-constructs/01-devex/01-lifecycle/00-bootstrap.md` and `04-capabilities/01-devex/01-lifecycle/00-bootstrap.md` for the stage, the foundation's guide site (`data/sites/spn-foundation-guides-site/`) for the walk itself, and `04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md` for `workspace init`. This file restates them for use inside a wired workspace and adds nothing; where the two disagree, the book wins and this file is regenerated.
 
 Follow this walk from an empty folder to one sample platform answering on the laptop, then a first feature in flight. Every step names the command or skill that carries it; statuses are honest — ✅ runs today, 🚧 the step works but by hand, or with the agent improvising more than it should. No cloud account is needed: AWS is only for standing environments in the cloud, and that walk comes later.
 
@@ -107,7 +107,7 @@ The orientation ends with a telemetry line, printed only while the `debug` node'
 | 13 | Scaffold it against both pins, then wire | Claude in VS Code (asks) · Terminal (runs) | the `new` skill → `spnutils apps scaffold repo --stack <stack> --organization <ref> --platform <ref>` | 🚧 |
 | 14 | Decide what the platform is — `CONCEPT.md`: boundary, domains, surfaces, one agreed block at a time | Claude in VS Code | the `ideate` skill | 🚧 |
 | 15 | Scaffold the projects the concept implies: an app for each category that signs in, identity, a public site if asked, a module for each service domain, and the platform's product module | Claude in VS Code (asks) · Terminal (runs) | the `new` skill → `spnutils apps scaffold kind <kind>` | 🚧 |
-| 16 | Name the provider keys, since the first run fails fast when a provider's type or key is missing (storage, email and SMS are required, and they seed the provider rows once); the developer fills the saasplane env; confirm by name, never by value | Claude in VS Code · Terminal | `spnutils workspace status` | 🚧 |
+| 16 | Provision the provider keys, since the first run fails fast when a provider's type or key is missing (storage, email and SMS are required, and they seed the provider rows once): the agent writes each key with `spnutils workspace env set <key>`, empty for a secret, and names the keys still unset in one Needs you line; the developer types only the values (`RULE.DEVEX.UTILS.548` · MUST · check:env-keys); confirm by name with `spnutils workspace env check`, never by value | Claude in VS Code · Terminal | `spnutils workspace status` | 🚧 |
 | 17 | Bring the platform up locally | Terminal | `spnutils infra platform up <spc> --apply` | ✅ |
 | 18 | Register each app | Terminal, led by the agent | `spnutils infra app up <package>` | ✅ |
 | 19 | Run it, and say what should be seen — each app on `https://{label}.{local domain}` (label: the app row's `subdomains` entry; domain: `providers.local.domains.platform.domain`, `lc-spndemo.app` for the sample `dmo`), served on 443 with nothing added to `/etc/hosts`; the first sign-in at `https://identity.{local domain}/login`, landing on the identity dashboard; an empty console | Claude in VS Code | the `run` skill | 🚧 |

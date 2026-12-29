@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/README.md",
-        "seen": "2a0090d2"
+        "seen": "28c5001e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "138d0fd5"
+        "seen": "2627f069"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -23,19 +23,19 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-        "seen": "ca3da106"
+        "seen": "1c2afcab"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-        "seen": "57c9cd3f"
+        "seen": "4e03cec5"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
-        "seen": "7e60a08f"
+        "seen": "b6755443"
       },
       {
         "path": "spn-foundation/CONCEPT.md",
-        "seen": "0dc4d792"
+        "seen": "9fe921d1"
       }
     ],
     "decisions": [
@@ -463,12 +463,7 @@ The pocket holds what the node **authors** rather than derives, and its three au
 
 **An argument does not live here.** An approach document belongs to **the workstream that argues it**, in the workspace's planning centre, and it closes with that workstream. The pocket holds what the repository *states* and what somebody *measured*; where a design was weighed is the workstream's record. A pocket that also held the arguments made the two impossible to tell apart, which is how a stale argument came to be read as a statement of today.
 
-**Two more kinds of page are produced by a command, and nobody writes them by hand** (`RULE.DEVEX.WORKSPACE.218` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.219` · MUST · check:doc-check). Each is produced from its source and equals that source, as a construct page does.
-
-| Kind | Path | Produced by | Produced from |
-| --- | --- | --- | --- |
-| **Guide page** | `artifacts/public/guides/<name>-guide.html` | `docs guide write <guide.md>` | the guide's markdown, the `body.md` of a `GUIDE_TASK` record, and `guide-template.html` |
-| **The index pages** | `artifacts/public/index.html` and `artifacts/private/index.html` | `docs index write <repository>` | the pages on disk, and `index-template.html` |
+**Two more kinds of page are not written as pages** (`RULE.DEVEX.WORKSPACE.218` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.219` · MUST · check:doc-check). A guide is a record of the guides dataset, its body Markdown written from `guide-template.md`, and the guides site draws it as a page of steps, so you change the guide's `body.md` and the site draws the page again. A repository's pages open from its site's menu and its home page, and no index file is written: each site, Docs, Guides and Changelog, carries a `site-menu` record and a home page (`site-page/home`), written from the pages the site holds, so nobody types an entry.
 
 **The pocket has two halves** (`RULE.DEVEX.WORKSPACE.221` · MUST · check:corpus). `public/` holds `docs/`, `guides/`, `changelog/` and `surface/` (a design language's samples home, in `surface/<language>/`), and `private/` holds `reports/` and `workstreams/`, each only where the repository's kind builds that site. Each half has an index page from the index template, and the pocket's `README.md` says which to open. A repository that still holds the earlier layout keeps `docs/`, `guides/` and `reports/` directly in the pocket until the rewrite pass moves them, and the page writer keeps writing there and says so in one line.
 
@@ -651,7 +646,7 @@ Every page somebody writes by hand is copied from a template, and the templates 
 
 **A scaffold beats a template, a template beats a document, and a document beats a conversation.** Where the CLI creates a file, that scaffold *is* the template and none is kept in the book — a seat face, a behaviour file, a capability chapter and the glossary are all made that way.
 
-**The seat files behind the pages**: the Concept page is drawn from `CONCEPT.md`, and its sections follow `concept-template.md`. A construct, overview, guide or index page is produced (`docs page write`, `docs guide write`, `docs index write`) from its source with the tool's own shell, which links the shared stylesheet and script; an arc's page and any other hand page start from `docs page new arc` or `docs page new page`. `construct-seat-template.md` is the seat file an author actually writes, and `capability-template.md` one capability chapter. **The Concept page has no breadcrumb above its masthead** (`RULE.DEVEX.WORKSPACE.220` · MUST · check:corpus): it is the root, so no page sits above it for a link to lead back to.
+**The seat files behind the pages**: the Concept page is drawn from `CONCEPT.md`, and its sections follow `concept-template.md`. A construct and an overview page are records the docs site's refresh writes from their seat files, a guide is a record the guides site draws, and a site's menu and home page stand in for an index; an arc's page and any other hand page start from `docs page new arc` or `docs page new page`. `construct-seat-template.md` is the seat file an author actually writes, and `capability-template.md` one capability chapter. **The Concept page has no link in the masthead's first line** (`RULE.DEVEX.WORKSPACE.220` · MUST · check:corpus): it is the root, so no page sits above it for a link to lead back to.
 
 **A surface preview is one file, the surface page template in `templates/surface/`, for reviewing a site's or an app's pages, and only once the app's design language exists** (`RULE.DEVEX.WORKSPACE.534` · GUIDE). Reach for it when the developer asks to review the pages of a surface, and never before the design language the pages follow is written; until then the review is of the design language, on the arc's page. **The page holds a bar, the frame and the page's markup and nothing else**: the bar has the page's title, then the Case switch as labelled tabs where the page is a whole screen with cases, then the width switch (Desktop, Tablet, Phone), the mode switch (Light, Dark) and Notes, off by default, as icon buttons, and pads its sides by `--sds-page-pad`; the frame takes the stage's full width with the device's width scaled to fit; the markup stands in one `<template>` for each case, device and mode rendered, named `page-<MODE>-<DEVICE>` for the default case and `page-<CASE>-<MODE>-<DEVICE>` for each other, which is what `spnutils apps surface render` prints or the body of a copy of a running page, with no wrapper, aside or attribute added. The notes stand outside the page in `<script type="application/json" id="sample-notes">`, a list, or on a page with cases an object holding a list for each case, and a `#<id>` in the address scrolls the frame to that element. The markup is the work's own, so the sample rule (`RULE.DEVEX.WORKSPACE.267` · MUST · check:workstream-state) holds for it. **The page names the design system and the app's stylesheet in two metas, and the shared script builds the frame's document**: the `surface-ds` meta names the version of the design system the markup was drawn with, the `surface-app-css` meta names the app's stylesheet by a relative path, or is empty for Surface's own look, and the script links `design-system.css` from the published `assets/docs/<docs version>/design-system.css`, the folder it was served from, links the app's stylesheet, sets `data-mode` from the Light and Dark switch and sizes the frame by the width switch; the switches set the frame's own document directly, so no message and no meta in the markup is needed. `spn-devex docs check` refuses a surface page without the template, the two metas or the bar. **The frame's document, the metas, the template names and the notes list change only with a new stylesheet version**. **A group of previews reviews the app's top navigation and footer once**, in its layout sample `00-layout` with the menus open and the phone drawer; every other page shows its own content only.
 

@@ -22,7 +22,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-        "seen": "d0f368d2"
+        "seen": "64932c91"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
@@ -32,7 +32,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
         "section": "Repo tasks",
-        "seen": "d7b1d762"
+        "seen": "142b6df3"
       }
     ]
   }

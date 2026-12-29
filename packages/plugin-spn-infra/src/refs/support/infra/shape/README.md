@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/01-shape.md",
-        "seen": "bf3b3e24"
+        "seen": "d91f521c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "85397ff8"
+        "seen": "655399bf"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/03-blueprints/01-layers.md",
@@ -123,4 +123,4 @@ The commands divide by **what is being changed**, never by who runs them. Each g
 
 ## The organization stands a private network, and declares two things for it
 
-**The organization declares only `home`, one code of its `regions`, and `providers.local.ports { first: 9500, last: 9999 }`, and `infra organization up` stands the rest** (`RULE.SUPPORT.INFRA.168` · MUST · skill:spn-infra/implement): its storage pair and the CDN of the public store, a private-only network `{org}-internal-net-{region}` at `10.(240+R).0.0/16` (address slot 15 is reserved for the organization), a private link to the storage, the internal load balancer in front of the private store, the private zone `internal.{company domain}`, and the staff VPN `{org}-vpn`. The network has no public subnets, no NAT and no routes to any platform. A platform on address slot 15, and a platform local port range that meets 9500 to 9999, are refused by name.
+**The organization declares only `home`, one code of its `regions`, and `providers.local.ports { first: 9500, last: 9999 }` (a platform takes its own range beside it, such as `dmo`'s `9000`–`9499` and `lpd`'s `10500`–`10999`), and `infra organization up` stands the rest** (`RULE.SUPPORT.INFRA.168` · MUST · skill:spn-infra/implement): its storage pair and the CDN of the public store, a private-only network `{org}-internal-net-{region}` at `10.(240+R).0.0/16` (address slot 15 is reserved for the organization), a private link to the storage, the internal load balancer in front of the private store, the private zone `internal.{company domain}`, and the staff VPN `{org}-vpn`. The network has no public subnets, no NAT and no routes to any platform. A platform on address slot 15, and a platform local port range that meets 9500 to 9999, are refused by name.

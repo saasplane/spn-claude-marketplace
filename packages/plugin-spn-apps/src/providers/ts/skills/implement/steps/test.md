@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
-        "seen": "b8968143"
+        "seen": "273d3d68"
       }
     ],
     "decisions": [],
@@ -193,6 +193,10 @@ spn-devex behaviours stamp write <fresh> <repo>                           # neve
 - **A selection that matches no file exits clean.** Every runner is given `--passWithNoTests`, so a mistyped path passes. Read each named id as `SUCCESS` from `tests/.output/<tier>/runs/<run>.json`, and report an id the file does not name as *nothing proves this*.
 - **A contract or integration selection still pays the tier's global setup.** Only the cases are fewer.
 - **A changed contract state or a regenerated client touches every caller's cases**, so its selection names each caller's folder, not only the module that changed.
+
+**A run chooses its nodes from what changed** (`RULE.SUPPORT.APPS.371` · MUST · skill:spn-devex/execute). `spnutils apps test <tier> <run> --affected [--base <ref>]` runs the tier in each changed node and each node that depends on one, a matching verdict reused, and names every skipped node in `<run>.affected.json`; it is the iteration run, and a workstream's full run waits for the developer's last review.
+
+**Around a local release, each side runs only what the change can reach.** Before it, the provider runs the selective loop and the pack, with contract and integration only for a contract, route, client, server, migration or store change (`RULE.SUPPORT.APPS.363` · MUST · skill:spn-apps/release). After `pins switch --to local`, the consumer installs and typechecks whole, runs its unit and component files with no verdict, and contract and integration only when `release.json` names a server-kind package (`RULE.SUPPORT.APPS.364` · MUST · skill:spn-apps/release). Before a real release, the dependents' check runs in each consumer only the files that use what changed, never every app (`RULE.SUPPORT.APPS.365` · MUST · skill:spn-apps/release), and journeys run only at the end (`RULE.SUPPORT.APPS.366` · MUST · skill:spn-apps/release).
 
 ## Commands
 

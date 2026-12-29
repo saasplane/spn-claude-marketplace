@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The sources of a site — data and artifacts",
-        "seen": "91a2c9d5"
+        "seen": "5be1b5d9"
       }
     ],
     "decisions": [],
@@ -18,7 +18,7 @@
 <!-- This file states no rule of the book: it is how the agent prepares and keeps an artifact site, written from the contract's `saasplane/devex/artifact.ts` and from what `spnutils artifacts` refuses. The book's pages chapter holds the shape (§ The sources of a site — data and artifacts), and this file restates it. -->
 # Artifact sites — preparing one and keeping it current
 
-An artifact site is the presentation of what a repository knows, for one kind of reader. **A site is a dataset of the site contract**, kept in `data/sites/<code>/`, and **the agent writes records, and the site draws itself from them** (`RULE.DEVEX.WORKSPACE.725` · MUST · skill:spn-devex/build). There is no list of sites in the repository's manifest (`sprepo.json` carries no `artifacts` block): the sites are the folders of `data/sites/`. `spnutils data site` starts and checks the site's dataset, `spnutils data record` and `data asset` write its records, and `spnutils artifacts` checks it, renders each page's HTML and publishes it. Nobody edits a built file: `artifacts check` finds a hand edit. Every `data` command works on a dataset in any of its three places, and `--in git|storage|service` names the place outright (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build); without it the command finds the dataset from the workspace's env lines, and `git` is this checkout's `data/`.
+An artifact site is the presentation of what a repository knows, for one kind of reader. **A site is a dataset of the site contract**, kept in `data/sites/<code>/`, and **the agent writes records, and the site draws itself from them** (`RULE.DEVEX.WORKSPACE.725` · MUST · skill:spn-devex/build). There is no list of sites in the repository's manifest (`sprepo.json` carries no `artifacts` block): the sites are the folders of `data/sites/`. `spnutils data site` starts and checks the site's dataset, `spnutils data record` and `data asset` write its records, and nothing is built: the viewer compiles a site from its site dataset and the datasets its settings name, each served as its checked folder. A Docs or a Surface site names its `source`, and `spnutils data site refresh <code>` writes its derived records from it; `data site check` and `data dataset check` refuse a derived site whose sources changed since its refresh. Every `data` command works on a dataset in any of its three places, and `--in git|storage|service` names the place outright (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build); without it the command finds the dataset from the workspace's env lines, and `git` is this checkout's `data/`.
 
 ## The entry, the source and the build
 
@@ -31,7 +31,7 @@ data/datasets/<code>/  every other dataset: the site's items, the organization, 
 artifacts/             generated, never committed
 ```
 
-`docs/` holds the book's seats and specs, the drawings of its `dg` blocks in `docs/assets/figures/<hash>.svg` and its pictures in `docs/assets/images/`, and never records, samples or pages; `data/sites/<code>/` holds a site and no items dataset; `data/datasets/<code>/` holds every other dataset; `artifacts/` is what `gen` builds, kept out of git; `apps/` holds only what ships inside the app. The folders `content/` and `data/product/` are gone, and a product's brand is a record of the organization's dataset.
+`docs/` holds the book's seats and specs, the drawings of its `dg` blocks in `docs/assets/figures/<hash>.svg` and its pictures in `docs/assets/images/`, and never records, samples or pages; `data/sites/<code>/` holds a site and no items dataset; `data/datasets/<code>/` holds every other dataset; nothing is built, so no `artifacts/` folder is written; `apps/` holds only what ships inside the app. The folders `content/` and `data/product/` are gone, and a product's brand is a record of the organization's dataset.
 
 **A site keeps its code, and a site and a dataset never share a code in one repository** (`RULE.DEVEX.WORKSPACE.721` · MUST · skill:spn-devex/build). A site's bundle path, its addresses and every estate deployment row name its code, so the folder it sits in changes none of them. A site's code defaults to its type's word for the first site of that type, a second site of the type is named, and a code never repeats the repository's name.
 
@@ -71,7 +71,7 @@ A site's own dataset holds four record types (`RULE.DEVEX.WORKSPACE.725` · MUST
 
 ## Starting a site and the loop
 
-1. Choose the type. 2. `spnutils data site add <code> --type HELP` writes `data/sites/<code>/` as a dataset of the site contract with its settings and its home page; `data dataset add <code> --known help` makes the items dataset; `data site page add <site> --kind TOPIC` adds one page record from its page type's template; `data site list` names what the repository holds. A code that exists in `data/sites/` or `data/datasets/` is refused, and so is a site type the repository's kind does not take. 3. Write the pages, the items, the categories and the other records the type takes, by `data record add` or by hand, and end every hand edit with `spnutils data site check` (`data dataset check` for an items dataset). 4. `spnutils artifacts gen <code>` checks the site and refuses, naming the file to edit, what it cannot draw. 5. `spnutils artifacts check [<code>]` says everything gen refuses, what has gone stale, each built file a hand edit changed, and each old field or path that survives, with what replaces it. Run `gen` and `check` in the same change as any edit to a site. `--workspace <dir>` names the workspace repository whose organization dataset is read when it is not the sibling.
+1. Choose the type. 2. `spnutils data site add <code> --type HELP` writes `data/sites/<code>/` as a dataset of the site contract with its settings and its home page; `data dataset add <code> --known help` makes the items dataset; `data site page add <site> --kind TOPIC` adds one page record from its page type's template; `data site list` names what the repository holds. A code that exists in `data/sites/` or `data/datasets/` is refused, and so is a site type the repository's kind does not take. 3. Write the pages, the items, the categories and the other records the type takes, by `data record add` or by hand, and end every hand edit with `spnutils data site check` (`data dataset check` for an items dataset). 4. For a Docs or a Surface site, `spnutils data site refresh <code>` writes its derived records from the source its settings name, refusing what it cannot make: a section whose props the design system does not accept, a case that names no record of the site, a link whose target is gone. 5. `spnutils data site check [<code>]` and `data dataset check` say what a site lacks: a record type the site's type needs and its dataset lacks, a private dataset in a public site, a derived site whose sources changed since its refresh, and each old field or path that survives, with what replaces it. Run them in the same change as any edit to a site; `data site refresh --workspace <dir>` names the workspace repository whose organization dataset a site reads when it is not the sibling.
 
 ## Writing a page: start from its page type's template
 
@@ -81,7 +81,7 @@ A site's own dataset holds four record types (`RULE.DEVEX.WORKSPACE.725` · MUST
 2. **Read the template's `spn:template` block** before writing a word: its sections in order, each run's heading pattern and `min`, and each `divide` note. The `divide` note is how the page is cut into sections: `one` says what one section holds, `split` when to make two, `merge` when a small one joins its neighbour, `order` how they are ordered. A section's `depth`, where it has one, says how much it holds: lines, items or a block, and whether a figure is expected.
 3. **Fill each heading and keep the order.** Text the template does not declare goes inside a free run, or inside the section it belongs to; it never opens a section of its own.
 4. **A refit of an existing page reads the same template** and moves its text into the sections, and drops none.
-5. **Close with `data site check`, `gen` and `check`,** as the loop above says. While you write, the write-time check reads a source page against its template and tells you, as advice and never a refusal, which section is missing, which run is short and which section is thin, so `gen` finds nothing new at the end.
+5. **Close with `data site refresh` for a Docs or a Surface site, then `data site check`,** as the loop above says. While you write, the write-time check reads a source page against its template and tells you, as advice and never a refusal, which section is missing, which run is short and which section is thin, so the check finds nothing new at the end.
 
 | Site type | Page kinds (the generated flat code of the site type and the page type) | Template, under `docs/templates/artifacts/`; a path starting `docs/` is under `docs/templates/` |
 | --- | --- | --- |
@@ -138,9 +138,9 @@ A page is a record, and its text is its `body.md`. The record's row holds the pa
 | `WORKSTREAM`, `DOMAIN`, `DELIVERY`, `ARC` | the `WORKSTREAMS_WORKSTREAM`, domain, delivery and arc records of the workstreams dataset (`ARC` is the old shape only) | WORKSTREAMS |
 | `REPORT`, `DASHBOARD` | data pages drawn from the insights records (a test run is a `REPORT` of type `TEST_RUN`) | INSIGHTS |
 
-Gen derives and you never write: the slug where it is derived, the category's address, the update time, the cover and banner (from the dataset's assets), the reading time, and the built page's `mtype`.
+The viewer derives and you never write: the slug where it is derived, the category's address, the update time, the cover and banner (from the dataset's assets), the reading time, and the drawn page's `mtype`.
 
-**The body is Markdown in the one dialect the book is written in** (`docs/blocks.md` holds each block's one spelling): headings, paragraphs, lists, quotes, tables, code, images and rules are Markdown; every other block is a colon container (`:::items`, `:::panel[Title]{…}`, `::::tabs`), a leaf directive (`::video[Title]{src=…}`, `::dataset{source=…}` for the records of a dataset) or a fence (`dg`, `ext`, `chart`, `tree`, `json inspect`). One reader, `support-ts` `utils/markdown.ts`, reads it for gen, the showcase and the viewer, and gen refuses an unread spelling with its file and line. A mermaid fence is refused and names `dg`; the old `:::KIND {json}` containers, `:::records` (now `:::items`) and the `catalog`, `next` and tilde `tabs`, `group` and `fold` fences are retired. A callout is `> [!NOTE]`, `TIP`, `IMPORTANT`, `WARNING` or `CAUTION`, a figure row is FACTS and a chart is ANALYTICS. **A code fence checklist** (`RULE.DEVEX.WORKSPACE.638` · MUST · check:doc-check): **Views name drawings** — a fence that shows a contract (an exported interface or enum, a service interface, an `_ENV_KEYS` list, a provider interface with its classes) names its view, and a plain fence shows source as text; **Whole bodies** — a fence with a view holds the code it draws in its own body, from the contract file that `file=` names. A site's one band is the marketing band of its `SITE_SETTINGS` record. The table at the end of this file says which block to reach for.
+**The body is Markdown in the one dialect the book is written in** (`docs/blocks.md` holds each block's one spelling): headings, paragraphs, lists, quotes, tables, code, images and rules are Markdown; every other block is a colon container (`:::items`, `:::panel[Title]{…}`, `::::tabs`), a leaf directive (`::video[Title]{src=…}`, `::dataset{source=…}` for the records of a dataset) or a fence (`dg`, `ext`, `chart`, `tree`, `json inspect`). One reader, `support-ts` `utils/markdown.ts`, reads it for the refresh, the showcase and the viewer, and the refresh and the check refuse an unread spelling with its file and line. A mermaid fence is refused and names `dg`; the old `:::KIND {json}` containers, `:::records` (now `:::items`) and the `catalog`, `next` and tilde `tabs`, `group` and `fold` fences are retired. A callout is `> [!NOTE]`, `TIP`, `IMPORTANT`, `WARNING` or `CAUTION`, a figure row is FACTS and a chart is ANALYTICS. **A code fence checklist** (`RULE.DEVEX.WORKSPACE.638` · MUST · check:doc-check): **Views name drawings** — a fence that shows a contract (an exported interface or enum, a service interface, an `_ENV_KEYS` list, a provider interface with its classes) names its view, and a plain fence shows source as text; **Whole bodies** — a fence with a view holds the code it draws in its own body, from the contract file that `file=` names. A site's one band is the marketing band of its `SITE_SETTINGS` record. The table at the end of this file says which block to reach for.
 
 Rules every type shares:
 
@@ -172,11 +172,11 @@ A page: `data site page add` or `data record add`, write the body, `data site ch
 
 ## Figures and surface previews
 
-A figure is a `dg` fence, and gen places the SVG the drawer made, which `spn-devex docs figure draw --book` writes into `docs/assets/figures/<spec-hash>.svg`. An AUTHORED figure, one no `dg` kind draws, is an SVG you put in the same folder and place with an image line; it is never a MAP standing in for it. A DIAGRAM block names the drawn SVG and holds its `diagram` spec; the root `<svg>` carries `data-spec-hash`, the first 12 hex characters of the SHA-256 of the spec as sorted-key JSON. Draw it with `spn-devex docs figure draw <spec.json>`; a missing file or a stale hash is refused. A screen is a SURFACE_PREVIEW container whose cases are each `{ "key", "title", "url": "assets/trees/<file>.tree.json", "tree": null }`: `url` names a file of the site, `tree` stays null, and a case that names no file is refused. A tree's page kind and a Surface page's `pageKind` are read against the catalogue.
+A figure is a `dg` fence, and the viewer places the SVG the drawer made, which `spn-devex docs figure draw --book` writes into `docs/assets/figures/<spec-hash>.svg`. An AUTHORED figure, one no `dg` kind draws, is an SVG you put in the same folder and place with an image line; it is never a MAP standing in for it. A DIAGRAM block names the drawn SVG and holds its `diagram` spec; the root `<svg>` carries `data-spec-hash`, the first 12 hex characters of the SHA-256 of the spec as sorted-key JSON. Draw it with `spn-devex docs figure draw <spec.json>`; a missing file or a stale hash is refused. A screen is a SURFACE_PREVIEW container whose cases are each `{ "key", "title", "url": "assets/trees/<file>.tree.json", "tree": null }`: `url` names a file of the site, `tree` stays null, and a case that names no file is refused. A tree's page kind and a Surface page's `pageKind` are read against the catalogue.
 
-## What gen refuses and check says
+## What the refresh refuses and the check says
 
-`gen` refuses, naming the record or file to edit, and writes nothing. `check` says all of that and then what has gone stale and what a hand edit changed.
+`data site refresh` refuses, naming the record or file to edit, and writes nothing. `data site check` and `data dataset check` say all of that, and then what has gone stale.
 
 | Message holds | Meaning, and the mend |
 | --- | --- |
@@ -193,14 +193,14 @@ A figure is a `dg` fence, and gen places the SVG the drawer made, which `spn-dev
 | a figure names no file, or its hash is stale | draw and stamp the figure again |
 | a SURFACE_PREVIEW case names no file of the site, or its tree is no surface tree | write the case as a `url` to a tree file under `assets/trees/` |
 | a Surface page's `pageKind`, or a tree's category, is not in the catalogue | fix the name to the catalogue's |
-| a built file differs from a fresh run | run `gen`; never edit `artifacts/` by hand |
+| a derived site whose sources changed since its refresh | run `data site refresh <code>`; nothing is built, so there is no built file to edit |
 
 ## Keeping a site current
 
-- **As docs change.** A site prepared from a doc is rebuilt in the same change as the doc: `gen`, `check`.
+- **As docs change.** A site derived from the book is refreshed in the same change as the doc: `data site refresh`, then `data site check`.
 - **As an app changes.** A HELP site's articles about a changed screen are refreshed in the same change.
-- **As a release ships.** The release's record goes to `docs/releases/versions/<version>.md` and, where a CHANGELOG site is held, its `CHANGELOG_RELEASE` record in the changelog's items dataset; then `gen` and `check`, so the feed re-sorts.
-- **As a workstream moves.** The workstream commands write its records; `gen` rebuilds the site from them.
+- **As a release ships.** The release's record goes to `docs/releases/versions/<version>.md` and, where a CHANGELOG site is held, its `CHANGELOG_RELEASE` record in the changelog's items dataset; then `data site check`; the viewer re-sorts the feed as it draws it.
+- **As a workstream moves.** The workstream commands write its records, and the viewer draws the site from them.
 
 ## The content blocks
 

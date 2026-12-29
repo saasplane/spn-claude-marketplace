@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/05-apps.md",
-        "seen": "810d990f"
+        "seen": "420dc5f4"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/05-apps/",
-        "seen": "75fc9bed"
+        "seen": "64b5b524"
       }
     ]
   }
@@ -212,6 +212,10 @@ export interface SPInfraEstateAppDeploymentApi extends SPInfraEstateAppDeploymen
 ```
 
 **The health port is deliberately not the serving port, so a probe is never reachable through the public door.** Nothing local probes yet, so the value is read and carried rather than turned into a host — inventing a surface nobody asked for is worse than carrying a fact.
+
+**An API answers on `api` or `api-{name}`, with two exceptions** — the sign-in's `auth` beside `api`, and a kind SaaS Plane ships, whose labels its release fixes (the dataset service's API answers on `datasets`, and a partner's API on `datasets` is still refused). `spnutils infra validate` refuses any other API label, a processor named any other way, and a web deployment whose subdomain starts with `api` or `processor`.
+
+**One deployment per type and exposure.** A row holds at most one deployment of each type on each exposure, so a second API on the same surface is a second app, while a public read beside a private read-write API, as the dataset service declares, is one app on two surfaces. `infra validate` refuses a second deployment of one type on one exposure, and two deployments under one code; one label answers for one deployment in each zone, public or under `internal.`, so the two surfaces of one app may share a label.
 
 **Labels are plural**, because one deployment can be reached by more than one name and a second name is not a second deployment — an API answers on its own label and on the authentication host: one process, one port, two names. The first label is the primary; an empty list is refused because it would compose no host at all.
 

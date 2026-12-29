@@ -13,7 +13,7 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/",
-        "seen": "98da4000"
+        "seen": "48a95500"
       }
     ]
   }

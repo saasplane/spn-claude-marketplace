@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/local/04-addressing.md",
-        "seen": "3b9f003f"
+        "seen": "26219a20"
       }
     ]
   }
@@ -30,7 +30,7 @@
 
 ## Each platform declares its own five hundred ports
 
-**A platform declares the five hundred local ports it owns, and writes both ends: `providers.local.ports: { first, last }`, where `first` is a multiple of 500 and `last` is `first + 499`** (`RULE.SUPPORT.INFRA.062` · MUST · skill:spn-infra/implement). Every port the platform binds on a machine sits inside that range, so two platforms stood on one laptop never reach for the same port. The sample platform `dmo` declares `9000`–`9499`, and `lpd` declares `9500`–`9999`.
+**A platform declares the five hundred local ports it owns, and writes both ends: `providers.local.ports: { first, last }`, where `first` is a multiple of 500 and `last` is `first + 499`** (`RULE.SUPPORT.INFRA.062` · MUST · skill:spn-infra/implement). Every port the platform binds on a machine sits inside that range, so two platforms stood on one laptop never reach for the same port. The sample platform `dmo` declares `9000`–`9499`, and `lpd` declares `10500`–`10999`; the organization holds `9500`–`9999`.
 
 The range is laid out the same way on every platform, in whole hundreds, counted from `first`:
 
@@ -59,7 +59,7 @@ On `dmo`: the platform's database `9000`; the space `sas`, its database and cach
 
 **Shared apps and modules take the platform's own range, by the same parts**, each port declared on its `apps.shared` or `modules.shared` row, since locally the shared level and the environment share the platform's five hundred.
 
-**A shared or an organization database takes no port.** It is a database of its own on the machine's Postgres, so declaring one adds a database, never a port or a container.
+**A shared database takes no port.** It is a database of its own, `shared`, on the Postgres the platform already runs, so declaring one adds a database and never a port or a container. **An organization's database is its own Postgres, `{org}-postgres`, on the third port of the organization's range (`9502`)**: the organization runs no Postgres until it declares a database, and a platform's would make the organization reach into a platform.
 
 ## A declared domain and its local rendering join both ways
 
