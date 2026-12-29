@@ -27,7 +27,7 @@ import { filesUnder as proseFilesUnder, paragraphs as proseParagraphs, score as 
 import { withOffset } from "../../lib/clock.ts";
 import { GUIDE_PAGE_SUFFIX, ARTIFACT_FOLDERS, VISIBILITY, VISIBILITY_OF, visibilityOf, ARTIFACT_INDEX, DEVEX_WORKSTREAMS, DOCS, FACE, HUB, PEOPLE_KINDS, PEOPLE_SIDES, POCKET, SEAT, SEATS, TEMPLATES,
   artifactDocsDir, artifactFolderOf, behaviorsDir, bookTemplatesDir, capabilitiesDir, constructsDir, docsOf, domainDirOf, hubPage, inSeat, inTemplates,
-  docsRootOf, isApproachPage, isDocsSitePage, isOverview, isProducedPage, isSeatFile, mirrorPath, pagePlaceOf, producedPageOf, seatOf, slashes, splitAtSeat,
+  BOOK_PAGE_TEMPLATES, docsRootOf, isApproachPage, isDocsSitePage, isOverview, isProducedPage, isSeatFile, mirrorPath, pagePlaceOf, producedPageOf, seatOf, slashes, splitAtSeat,
   workstreamDirOf, WORKSTREAMS as WORKSTREAMS_FOLDER, DEVEX as DEVEX_FOLDER } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { ANY_SERVED_NAMES, OWN_COPY, PAGE_SCRIPT, STYLESHEET, anyNameOf, cutVersions, integrityFor, linesFor, linksSharedStyles, nameIn,
   stylesDir, BUNDLED_SUFFIX } from "../../../../../plugin-support-lib/src/lib/page-styles.ts";
@@ -2252,7 +2252,7 @@ function surfaceBlocks(tree: string, write: boolean, scope: FaceScope, touched: 
         if (marker.what !== "surface-page-templates") { problem(file, `\`${marker.what}\`: a surface-page-templates marker takes no parameter`); continue; }
         const templates = readTemplates(templatesFolder);
         if (templates.problems.length) { problem(file, `\`${marker.what}\` cannot be drawn: ${templates.problems.join("; ")}`); continue; }
-        next = replaceRegion(next, marker.what, renderTemplates(templates.templates, "docs/specs/surface/templates/"));
+        next = replaceRegion(next, marker.what, renderTemplates(templates.templates, `${BOOK_PAGE_TEMPLATES}/`));
         continue;
       }
       if (!read.catalogue) { problem(file, `\`${marker.what}\` cannot be drawn: ${read.problems.join("; ")}`); continue; }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "8f02b28d"
+    "commit": "8ca1dfb1"
   },
   "rules": [
     {
@@ -54149,6 +54149,25 @@
           "plugin": "spn-surface",
           "path": "skills/design/steps/mock.md",
           "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.719",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/review"
+      },
+      "class": "stated in a skill",
+      "sentence": "A page's review template is one JSON file of `docs/specs/surface/templates/`, read against its contract state, and the table below is drawn from the files",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/02-site-page-kinds.md",
+      "heading": "The template a review holds each page to",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/site-patterns.md",
+          "heading": "The kinds of page, by level — 🔮"
         }
       ]
     }
