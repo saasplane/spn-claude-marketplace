@@ -30,6 +30,19 @@ description: Review the pages of a site or an app that exist. Use when the user 
 
 A review has two halves, and one is not the other: a copy shows what a section was meant to be, and only the live page shows what a visitor gets (`RULE.SUPPORT.SURFACE.592` · MUST · skill:spn-surface/review).
 
+## A review reports, and the developer decides
+
+**A review, a recipe, a template or a height budget never removes, shortens, moves or reshapes a page the developer has seen.** It reports the difference: the page, the section, what the standard asks and what the page holds. The developer decides, and only then does a page change. A page nobody has seen yet is brought to its template before it is shown.
+
+- **Where a page and its recipe differ on a site the developer approved, the recipe follows the site.** The website keeps the order it was approved in. Enhance a section inside its place; its drawings, its height and its place stay.
+- **A fix is one the finding names and changes nothing a person chose**: a broken link, an overflow, text too small to read, a missing head tag. Anything that changes what is on the page or in which order is a finding, never a fix.
+
+## A partner's own kinds are read beside SaaS Plane's
+
+**Defaults, not walls.** A page kind, a part and a block are defaults. Read the partner's own, each with when to choose it, from the design language the node resolves (`spn-surface language resolve <name>`: a part's `add` and `customize` cases) beside the catalogue's, and judge a page against the kind it names, whichever of the two it comes from. **A page that departs from its template passes when its facts line says why**; one that departs and says nothing is a finding that asks for the reason, never one that asks for the template back.
+
+**A module's units are read from its declaration, `<MOD>_WEB_UNITS`** (`refs/support/surface/architecture-components.md`), one list for each layer, a unit not built yet with `load: null`. A unit the page draws that no declaration, design system or language names is a finding.
+
 ## The steps
 
 - **The copies and the surface preview**: `skills/review/steps/page-preview.md`. It copies each running page with `spn-surface page copy`, applies the decided sections, media and words in the copy only, writes each section's note from its case line, and writes the surface preview from the template. It starts only once the app's design language exists; before that the review is of the language, in the `language` skill.
@@ -39,7 +52,17 @@ A review has two halves, and one is not the other: a copy shows what a section w
 
 ## Close
 
-Convene the `ux` and `ui` lenses over what was reviewed, through the `spn-panel` subagent, and `marketing` on a marketing page; the context that made a page does not review it. Report each finding with its page, width and mode, and put each one the developer accepts on the arc as a row, in the reply that agrees it.
+**A site or an app is given for review only after it passes the basics**, each checked on the running pages and never assumed:
+
+1. **Navigation**: every entry of the sidebar, the header and the footer against the decided list for its site type or app: present, in the decided order, in the right group, by its title and never a folder, package or code name; nothing extra, no empty group.
+2. **Home**: the sections its template names, in order, each once. A Surface home has one door for each group of its sidebar, never one for each page.
+3. **Use**: each page kind the type has opens and holds what it is for; a type with no page is named.
+4. **Content**: no placeholder, empty box, raw key, old name or retired command.
+5. **It works**: no failed request and no page error, links and search reach a page, sign-in works where there is one.
+6. **Look**: 1440, 1800 and 390, light and dark: no sideways scroll, no clipped or overlapping text, and a page with no sidebar stands in the content width, never the full window.
+7. **The same everywhere**: a fault found on one site is checked and fixed on every site of its type.
+
+Convene the `ux` and `ui` lenses over what was reviewed, through the `spn-panel` subagent, and on a marketing page `marketing` with `voice` beside it: one reads whether the page wins its reader, the other whether its words are plain and true. The context that made a page does not review it. Report each finding with its page, width and mode, and put each one the developer accepts into the work as a step of an order (`workstream order step add`), or a row of an arc-shaped workstream, in the reply that agrees it.
 
 **Hand off by name.** A finding that changes a page goes back to the `design` skill; one that changes the language goes to the `language` skill.
 

@@ -126,13 +126,13 @@ A language is kept as the repository's design language, a construct over its `sp
 - **Set the dataset's `referenceDate`** and write each story date, such as a post, an order or a review, as a `ref` stamp (`ref-24d`, `ref+2d@10:00`); a real day such as a launch stays fixed. The samples then read as current on any day, and one command moves the whole timeline: `spnutils data dataset update <code> --reference-date <date>`.
 - **Write history with a script**, such as months of readings or dozens of rows, and not by hand.
 - **Every record carries its `id` and `isActive`**, and a record's picture is an IMAGE field holding an asset id listed in `assets.json`; a picture still awaited is no asset yet and its field stays empty.
-- **Finish with `spnutils data dataset check`**, and `spn-surface language check <name>` calls it for the data half. A language's samples never import a record file: they read records through the seam, with `referenceDate` as now.
+- **Finish with `spnutils data validate`**, and `spn-surface language check <name>` calls it for the data half. A language's samples never import a record file: they read records through the seam, with `referenceDate` as now.
 
 ## Intake
 
 Record each thing the partner shares, each with where it came from and the day:
 
-- **Each reference**, by address and date, read with the reference template (`design-language-reference-template.md`): one read for each site, with its viewport and the kind of person it serves, then the five parts, and for each subsection what the site does, the values measured, our choice, and MAPPED, GAP or NOT_TAKEN. Never its words, pictures or branding.
+- **Each reference**, two or three of them, by address and date in the workstream's own notes and nowhere else, read with the reference template (`design-language-reference-template.md`): one read for each site, with its viewport and the kind of person it serves, then the five parts, and for each subsection what the site does, the values measured, our choice, and MAPPED, GAP or NOT_TAKEN. Never its words, pictures or branding.
 - **Each brand file**, with the marks it gives and where they stand. The brand's colours are the app's own theme's, never the language's.
 - **Each media kind** the partner wants: line drawings, illustration, product views (drawn or captured), photography, icons and marks, data and numbers, motion and video, 3D. For each, where it comes from (made, supplied, licensed, captured), its treatment, the tokens it reads, where it goes, its tablet and phone forms, its files, and its rights and alt text.
 
