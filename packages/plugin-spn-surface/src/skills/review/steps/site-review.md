@@ -36,6 +36,6 @@ Read this when the developer asks to review a site that is running, and at an ar
    - **The head.** Title, description, canonical link, share preview, language, one `h1` (`RULE.SUPPORT.APPS.269` · MUST · skill:spn-apps/implement).
    - **The root files.** `robots.txt`, `sitemap.xml`, the manifest and the favicon.
 4. **A band's features read at one level** (`RULE.SUPPORT.SURFACE.587` · MUST · skill:spn-surface/design), and the bands follow the screen classes: phone under 768, tablet 768 to 1023, side by side from 1024 (`RULE.SUPPORT.SURFACE.588` · MUST · skill:spn-surface/design). A band that stacks at 1024 or stands side by side under it is a finding.
-5. **Report** each finding with its page, width and mode, and put each one that is accepted on the arc as a row, in the reply that agrees it.
+5. **Report** each finding with its page, width and mode, and change no page the developer has seen: a recipe, a template or a height budget never removes, shortens, moves or reshapes one. The developer decides each difference, and each one accepted becomes a step of an order, or a row of an arc-shaped workstream, in the reply that agrees it.
 
 The script finds Playwright in the global install and changes nothing on the site. It exits 1 when it has a finding.
