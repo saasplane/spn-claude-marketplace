@@ -17,7 +17,7 @@ const kind = (verdict) => (verdict?.deny ? "deny" : "silent");
 
 ok("[MKT.HOOKS.607] [RULE.DEVEX.WORKSPACE.554] known-bad: an order's brief that names no template is refused", kind(checkHelperTemplate(write(BRIEF, "# Order\n\nWrite the page.\n"))) === "deny");
 ok("[MKT.HOOKS.607] [RULE.DEVEX.WORKSPACE.554] an order's brief that names the order template passes", kind(checkHelperTemplate(write(BRIEF, "# Order\n\nFrom order-template.md. Write the page from page-template.md.\n"))) === "silent");
-ok("[MKT.HOOKS.607] a template line passes", kind(checkHelperTemplate(write(BRIEF, "template: WORKSTREAM_ORDER\n# Order\n"))) === "silent");
+ok("[MKT.HOOKS.607] a template line passes", kind(checkHelperTemplate(write(BRIEF, "template: WORKSTREAMS_ORDER\n# Order\n"))) === "silent");
 ok("[MKT.HOOKS.607] an order's report is not a brief", applies(BRIEF.replace("code-1.md", "code-1.report.md")) === false);
 ok("[MKT.HOOKS.607] a file elsewhere is not read", kind(checkHelperTemplate(write("/w/notes/N031/work/a.md", "no template"))) === "silent");
 

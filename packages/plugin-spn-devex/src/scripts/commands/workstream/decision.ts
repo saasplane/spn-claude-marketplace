@@ -6,7 +6,7 @@
 //
 // THE ONE COMMAND A CARD LIVES UNDER. A card is a QUESTION (open, answered or dropped) or a SUGGESTION (raised, shaped, decided, parked or dropped), and the
 // verbs are the same for both and for every workstream: an arc-shaped one keeps its cards in `questions.jsonl` and `suggestions.jsonl` (the helpers
-// `_question.ts` and `_suggestion.ts` write them), a workstream of records keeps them as decisions of the `spn-workstreams` dataset (`WORKSTREAM_DECISION`,
+// `_question.ts` and `_suggestion.ts` write them), a workstream of records keeps them as decisions of the `spn-workstreams` dataset (`WORKSTREAMS_DECISION`,
 // written below through the dataset command: OPEN until its decider answers it, then ANSWERED, or PARKED or DROPPED; a DIRECTION is a kind there too). The
 // address names which: `Q<n>` and `S<n>` (with `<workstream>/` before them) are the arc-shaped records, and a decision id, a digit string, is the dataset's.
 //

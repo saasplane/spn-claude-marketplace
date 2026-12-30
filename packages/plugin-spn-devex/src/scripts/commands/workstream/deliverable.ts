@@ -5,7 +5,7 @@
 //   spn-devex workstream deliverable write <deliverable-id> [--title "…"] [--nearest "…"] [--link <url>]
 //   spn-devex workstream deliverable show <page-id>
 //
-// The one writer of a page's deliverables (`WORKSTREAM_DELIVERABLE`), through the dataset command: one thing the page delivers, its kind from its page's domain's list
+// The one writer of a page's deliverables (`WORKSTREAMS_DELIVERABLE`), through the dataset command: one thing the page delivers, its kind from its page's domain's list
 // (a Surface one by its layer), whether it is new, the construct nearest to it, and its link to its page on its repository's site once it is written there. Its words
 // are the page's `###` for it; it has no status, and its stage is counted from the change that names it and the release that ships it. A custom page holds none.
 

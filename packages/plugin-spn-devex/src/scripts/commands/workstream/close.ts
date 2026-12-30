@@ -428,8 +428,8 @@ export function run(args: string[]): number {
   const [ref, ...more] = words.paths;
   if (more.length) throw new UsageFault("takes one workstream.");
   const dataset = (() => { const where = workspaceOf(); return where ? recordsOf(where) : null; })();
-  if (ref && dataset && existsSync(join(dataset, "workstream", `${ref}.json`))) {
-    if (JSON.parse(readFileSync(join(dataset, "workstream", `${ref}.json`), "utf8")).status === "CLOSED") return refuse(`${ref} is already closed`);
+  if (ref && dataset && existsSync(join(dataset, "workstreams-workstream", `${ref}.json`))) {
+    if (JSON.parse(readFileSync(join(dataset, "workstreams-workstream", `${ref}.json`), "utf8")).status === "CLOSED") return refuse(`${ref} is already closed`);
     return closeRecord(ref);
   }
   const ws = workstreamNamed(ref);

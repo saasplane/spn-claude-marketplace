@@ -4,7 +4,7 @@
 //   spn-devex workstream overview write <workstream> [--goal "…"] [--done-when "…"] [--description "…"] [--summary "…"] [--keywords a,b] [--file <body.md>]
 //                                       [--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "<why none>"]
 //
-// The one writer of a workstream's Overview (`WORKSTREAM_OVERVIEW`, under the workstream's own id) and of its Measures (`WORKSTREAM_MEASURE`, one for each KPI it
+// The one writer of a workstream's Overview (`WORKSTREAMS_OVERVIEW`, under the workstream's own id) and of its Measures (`WORKSTREAMS_MEASURE`, one for each KPI it
 // expects to move, its code checked against the workspace's catalogue). The workstream's owner writes it, through the dataset command; its body is written under
 // Why, What, How and Risks, in that order, each with words under it. A KPI the Overview no longer names keeps its Measure, taken out of use.
 

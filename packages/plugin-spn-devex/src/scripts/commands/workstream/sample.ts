@@ -5,7 +5,7 @@
 //   spn-devex workstream sample write <sample-id> [--title "…"] [--description "…"] [--keywords a,b] [--fields <json file>] [--decision <id>,…] [--file <body.md>] [--status DRAFT|DECIDED|LANDED] [--landed-in <repo>:<path>]
 //   spn-devex workstream sample show <deliverable-id>
 //
-// The one writer of a deliverable's samples (`WORKSTREAM_SAMPLE`), through the dataset command: review material drawn as the page of a site type it proposes, in a set
+// The one writer of a deliverable's samples (`WORKSTREAMS_SAMPLE`), through the dataset command: review material drawn as the page of a site type it proposes, in a set
 // (`--group`) under its deliverable. It is a DRAFT until its decisions decide it, DECIDED then, and LANDED once the real thing exists, which names where.
 
 import { existsSync, readFileSync } from "node:fs";

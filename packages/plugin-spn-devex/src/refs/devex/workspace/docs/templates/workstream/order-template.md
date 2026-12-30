@@ -14,7 +14,7 @@
   },
   "template": {
     "pages": [
-      "WORKSTREAM_ORDER"
+      "WORKSTREAMS_ORDER"
     ],
     "head": null,
     "rail": false,

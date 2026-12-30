@@ -80,12 +80,12 @@ export type DeliveryRow = { metricCode: string; value: number; dimensions: { REP
 
 /**
  * Lead time (days from a change's first answered decision to the release that shipped it, averaged for each repository the release versioned) and
- * failed releases (releases a fix change names in `foundIn`), from the `WORKSTREAM_RELEASE`, `WORKSTREAM_CHANGE` and `WORKSTREAM_DECISION` records of the dataset.
+ * failed releases (releases a fix change names in `foundIn`), from the `WORKSTREAMS_RELEASE`, `WORKSTREAMS_CHANGE` and `WORKSTREAMS_DECISION` records of the dataset.
  */
 export function datasetDeliveryRows(records: string): DeliveryRow[] {
-  const releases = all(records, "workstream-release").filter((one) => one.status === "SHIPPED" && one.shippedAt);
-  const changes = new Map(all(records, "workstream-change").map((one) => [one.id, one]));
-  const decisions = new Map(all(records, "workstream-decision").map((one) => [one.id, one]));
+  const releases = all(records, "workstreams-release").filter((one) => one.status === "SHIPPED" && one.shippedAt);
+  const changes = new Map(all(records, "workstreams-change").map((one) => [one.id, one]));
+  const decisions = new Map(all(records, "workstreams-decision").map((one) => [one.id, one]));
   const days = new Map<string, number[]>(), failed = new Map<string, number>();
   const failedIds = new Set([...changes.values()].map((one) => one.foundIn).filter(Boolean));
   for (const release of releases) {

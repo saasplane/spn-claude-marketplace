@@ -10,8 +10,8 @@ const ok = (label, condition, detail = "") => { total += 1; if (condition) conso
 
 const root = workspace("records-lifecycle", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) });
 const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
-// Each record type's folder is its code in lowercase with dashes; the workstream's own is `workstream`.
-const folderOf = (type) => (type === "workstream" ? "workstream" : `workstream-${type}`);
+// Each record type's folder is its code in lowercase with dashes, as the dataset derives it.
+const folderOf = (type) => `workstreams-${type}`;
 for (const folder of ["workstream", "decision", "deliverable", "page", "change", "order", "release", "overview"]) mkdirSync(join(records, folderOf(folder)), { recursive: true });
 const put = (folder, id, body) => writeFileSync(join(records, folderOf(folder), `${id}.json`), JSON.stringify({ id, isActive: true, ...body }));
 const WS = "51";
@@ -46,7 +46,7 @@ put("decision", "1", { workstreamId: WS, status: "OPEN" });
 put("decision", "2", { workstreamId: WS, status: "ANSWERED" });
 put("change", "3", { workstreamId: WS, deliverableIds: [], status: "LANDED" });
 r = run("close", WS);
-ok("[MKT.SCRIPTS.772] red: an OPEN decision, a landed-unshipped change and no Overview are each named, and nothing changes", r.code !== 0 && /1 is still OPEN/.test(r.out) && !/(?:^|[;:] )2 is/.test(r.out) && /3 has LANDED/.test(r.out) && /no Overview/.test(r.out) && JSON.parse(readFileSync(join(records, "workstream", `${WS}.json`), "utf8")).status === "OPEN", r.out);
+ok("[MKT.SCRIPTS.772] red: an OPEN decision, a landed-unshipped change and no Overview are each named, and nothing changes", r.code !== 0 && /1 is still OPEN/.test(r.out) && !/(?:^|[;:] )2 is/.test(r.out) && /3 has LANDED/.test(r.out) && /no Overview/.test(r.out) && JSON.parse(readFileSync(join(records, "workstreams-workstream", `${WS}.json`), "utf8")).status === "OPEN", r.out);
 put("decision", "1", { workstreamId: WS, status: "DROPPED" });
 r = run("close", WS);
 ok("[MKT.SCRIPTS.772] red: a planned change and a waiting order hold the close", r.code !== 0 && /change 1 is still PLANNED/.test(r.out) && /order 51-O1 is still PLANNED/.test(r.out), r.out);
@@ -56,14 +56,14 @@ put("change", "3", { workstreamId: WS, deliverableIds: [], status: "SHIPPED" });
 put("release", "1", { workstreamId: WS, status: "SHIPPED", changeIds: ["1", "2", "3"] });
 put("overview", WS, { goal: "g", doneWhen: "d", noKpi: "internal", body: null });
 r = run("close", WS);
-const closed = JSON.parse(readFileSync(join(records, "workstream", `${WS}.json`), "utf8"));
+const closed = JSON.parse(readFileSync(join(records, "workstreams-workstream", `${WS}.json`), "utf8"));
 ok("[MKT.SCRIPTS.772] green: with everything accounted for the record is CLOSED with the day", r.code === 0 && closed.status === "CLOSED" && /^\d{4}-\d\d-\d\d$/.test(closed.closedAt), r.out);
 
 console.log("\n=== handover");
 put("order", `${WS}-O2`, { changeId: "1", order: 2, title: "o2", repo: "spn-contract", runner: "ana", claimedUntil: null, status: "RUNNING", dependsOn: [], steps: [{ kind: "WRITE", text: "w", status: "DONE" }, { kind: "REVIEW", text: "r", status: "TODO" }], ledger: [] });
 r = run("handover", WS, "--continue", "finish the review", "--do-not-touch", "nothing");
 ok("[MKT.SCRIPTS.773] the block names the running order, its runner and step, and the two lines", r.code === 0 && /O2 RUNNING by ana at step 2 of 2 \(REVIEW\)/.test(r.out) && /continue: finish the review/.test(r.out) && /do not touch: nothing/.test(r.out), r.out);
-ok("[MKT.SCRIPTS.773] and it is logged on the record", /"what":"handover"/.test(readFileSync(join(records, "workstream", WS, "events.jsonl"), "utf8")));
+ok("[MKT.SCRIPTS.773] and it is logged on the record", /"what":"handover"/.test(readFileSync(join(records, "workstreams-workstream", WS, "events.jsonl"), "utf8")));
 
 console.log(failed ? `\n${failed} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

@@ -10,8 +10,8 @@ const ok = (label, condition, detail = "") => { total += 1; if (condition) conso
 
 const root = workspace("go-records", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) });
 const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
-// Each record type's folder is its code in lowercase with dashes; the workstream's own is `workstream`.
-const folderOf = (type) => (type === "workstream" ? "workstream" : `workstream-${type}`);
+// Each record type's folder is its code in lowercase with dashes, as the dataset derives it.
+const folderOf = (type) => `workstreams-${type}`;
 for (const folder of ["workstream", "page", "deliverable", "change", "order", "release"]) mkdirSync(join(records, folderOf(folder)), { recursive: true });
 const put = (folder, id, body) => writeFileSync(join(records, folderOf(folder), `${id}.json`), JSON.stringify({ id, isActive: true, ...body }));
 const WS = "52";
@@ -21,13 +21,13 @@ const order = (n, extra = {}) => put("order", `${WS}-O${n}`, { changeId: "1", or
 order(1);
 const configFor = (login) => { const file = join(root, `gitconfig-${login}`); writeFileSync(file, `[user]\n\temail = ${login}@example.com\n`); return { GIT_CONFIG_GLOBAL: file }; };
 const run = (login, ...args) => cli(root, ["workstream", ...args], configFor(login));
-const status = (n) => JSON.parse(readFileSync(join(records, "workstream-order", `${WS}-O${n}.json`), "utf8")).status;
+const status = (n) => JSON.parse(readFileSync(join(records, "workstreams-order", `${WS}-O${n}.json`), "utf8")).status;
 
 console.log("\n=== go write");
 let r = run("ana", "go", "write", WS);
-ok("[MKT.SCRIPTS.776] red: no model or limits is refused and writes nothing", r.code !== 0 && /--model/.test(r.out) && !existsSync(join(records, "workstream-order", `${WS}-O1`, "brief.md")), r.out);
+ok("[MKT.SCRIPTS.776] red: no model or limits is refused and writes nothing", r.code !== 0 && /--model/.test(r.out) && !existsSync(join(records, "workstreams-order", `${WS}-O1`, "brief.md")), r.out);
 r = run("ana", "go", "write", WS, "--model", "sonnet", "--limits", "only the plugin");
-ok("[MKT.SCRIPTS.776] green: each waiting order with no brief gets one", r.code === 0 && existsSync(join(records, "workstream-order", `${WS}-O1`, "brief.md")), r.out);
+ok("[MKT.SCRIPTS.776] green: each waiting order with no brief gets one", r.code === 0 && existsSync(join(records, "workstreams-order", `${WS}-O1`, "brief.md")), r.out);
 r = run("ana", "go", "write", WS, "--model", "sonnet", "--limits", "only the plugin");
 ok("[MKT.SCRIPTS.776] green: run again it writes none", /nothing to write/.test(r.out), r.out);
 

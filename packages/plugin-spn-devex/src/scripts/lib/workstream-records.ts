@@ -3,7 +3,7 @@
 //
 // The records of a workstream of the `spn-workstreams` dataset, as Support's contracts hold them: the Workstream, its Overview, its Pages, their Deliverables, its
 // Decisions, Changes, Releases and Measures, its Samples, Orders and Facts. A record is one file of its record type's folder, the type's code in lowercase with dashes
-// (`WORKSTREAM_PAGE` is `records/workstream-page/<id>.json`), and its id is a digit string: a workstream's is its number, an Overview's is its workstream's, an
+// (`WORKSTREAMS_PAGE` is `records/workstreams-page/<id>.json`), and its id is a digit string: a workstream's is its number, an Overview's is its workstream's, an
 // order's is its workstream's and its number there (`55-O2`), and every other id is one past the highest its type holds on any branch. Every record is written through the dataset command, `spnutils data record add|update|append`, which checks it against its
 // contract and writes nothing it refuses, a text member as `@<file>`; each write then appends a line of `by` and `at` to the record's `events.jsonl`
 // (RULE.DEVEX.WORKSPACE.732), and there is no other way to change a record. The person is the GitHub handle (`person.ts`). The pure parts take and return values.
@@ -20,17 +20,17 @@ export const DATASET_CODE = "spn-workstreams";
 
 /** Each record type a workstream command writes or reads, and its code in the dataset (Support's `known-support.ts`). */
 export const CODES = {
-  workstream: "WORKSTREAM",
-  overview: "WORKSTREAM_OVERVIEW",
-  page: "WORKSTREAM_PAGE",
-  deliverable: "WORKSTREAM_DELIVERABLE",
-  decision: "WORKSTREAM_DECISION",
-  change: "WORKSTREAM_CHANGE",
-  release: "WORKSTREAM_RELEASE",
-  measure: "WORKSTREAM_MEASURE",
-  sample: "WORKSTREAM_SAMPLE",
-  order: "WORKSTREAM_ORDER",
-  fact: "WORKSTREAM_FACT",
+  workstream: "WORKSTREAMS_WORKSTREAM",
+  overview: "WORKSTREAMS_OVERVIEW",
+  page: "WORKSTREAMS_PAGE",
+  deliverable: "WORKSTREAMS_DELIVERABLE",
+  decision: "WORKSTREAMS_DECISION",
+  change: "WORKSTREAMS_CHANGE",
+  release: "WORKSTREAMS_RELEASE",
+  measure: "WORKSTREAMS_MEASURE",
+  sample: "WORKSTREAMS_SAMPLE",
+  order: "WORKSTREAMS_ORDER",
+  fact: "WORKSTREAMS_FACT",
   correction: "WORKSTREAMS_CORRECTION",
   usage: "WORKSTREAMS_USAGE",
 } as const;
@@ -55,7 +55,7 @@ export const DECISION_STATUS = ["OPEN", "ANSWERED", "PARKED", "DROPPED"] as cons
 export const CHANGE_IMPACTS = ["ADDITIVE", "BREAKING"] as const;
 export const WORKSTREAM_STATUS = ["BACKLOG", "OPEN", "PAUSED", "CLOSED"] as const;
 
-/** A record type's folder: its code in lowercase with dashes, as the dataset derives it (`WORKSTREAM_PAGE` → `workstream-page`). */
+/** A record type's folder: its code in lowercase with dashes, as the dataset derives it (`WORKSTREAMS_PAGE` → `workstreams-page`). */
 export const folderOf = (type: RecordType): string => CODES[type].toLowerCase().replace(/[^a-z0-9]+/g, "-");
 export const recordFile = (records: string, type: RecordType, id: string): string => join(records, folderOf(type), `${id}.json`);
 

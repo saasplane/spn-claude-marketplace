@@ -12,9 +12,9 @@ import { fetchRecords } from "./record-share.ts";
 
 const attempt = (repo: string, args: string[]): string => { try { return execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 60000 }); } catch { return ""; } };
 
-/** The numbers of the workstream records a branch (or any ref) holds: `workstream/<number>.json`, the id a digit string under the records folder. */
+/** The numbers of the workstream records a branch (or any ref) holds: `workstreams-workstream/<number>.json`, the id a digit string under the records folder. */
 export function numbersOnRef(root: string, ref: string, recordsRel: string): number[] {
-  return attempt(root, ["ls-tree", "--name-only", ref, `${recordsRel}/workstream/`]).split("\n")
+  return attempt(root, ["ls-tree", "--name-only", ref, `${recordsRel}/workstreams-workstream/`]).split("\n")
     .flatMap((line) => { const made = /\/(\d+)\.json$/.exec(line); return made ? [Number(made[1])] : []; });
 }
 

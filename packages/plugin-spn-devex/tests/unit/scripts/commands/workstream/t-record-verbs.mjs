@@ -10,17 +10,17 @@ const ok = (label, condition, detail = "") => { total += 1; if (condition) conso
 
 const root = workspace("record-verbs", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) });
 const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
-mkdirSync(join(records, "workstream"), { recursive: true });
-mkdirSync(join(records, "workstream-order"), { recursive: true });
-writeFileSync(join(records, "workstream", "51.json"), JSON.stringify({ id: "51", subject: "x", owner: "ana" }));
+mkdirSync(join(records, "workstreams-workstream"), { recursive: true });
+mkdirSync(join(records, "workstreams-order"), { recursive: true });
+writeFileSync(join(records, "workstreams-workstream", "51.json"), JSON.stringify({ id: "51", subject: "x", owner: "ana" }));
 const step = (kind) => ({ text: kind, kind, status: "TODO", by: null, at: null, proof: null });
-writeFileSync(join(records, "workstream-order", "51-O1.json"), JSON.stringify({ id: "51-O1", isActive: true, changeId: "1", order: 1, title: "t", repo: "r", runner: null, claimedUntil: null, status: "PLANNED", dependsOn: [], steps: [step("WRITE"), step("LAND")], ledger: [], brief: null, report: null }));
+writeFileSync(join(records, "workstreams-order", "51-O1.json"), JSON.stringify({ id: "51-O1", isActive: true, changeId: "1", order: 1, title: "t", repo: "r", runner: null, claimedUntil: null, status: "PLANNED", dependsOn: [], steps: [step("WRITE"), step("LAND")], ledger: [], brief: null, report: null }));
 const mk = (login) => { const file = join(root, `gitconfig-${login}`); writeFileSync(file, `[user]\n\temail = ${login}@example.com\n`); return file; };
 const as = (login) => (...args) => cli(root, ["workstream", ...args], { GIT_CONFIG_GLOBAL: mk(login) });
 const ana = as("ana"), bo = as("bo");
 const idOf = (out) => /\bQ(\d+)\b/.exec(out)?.[1];
-const events = (type, id) => readFileSync(join(records, `workstream-${type}`, id, "events.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line));
-const read = (type, id) => JSON.parse(readFileSync(join(records, type === "order" ? "workstream-order" : `workstream-${type}`, `${id}.json`), "utf8"));
+const events = (type, id) => readFileSync(join(records, `workstreams-${type}`, id, "events.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line));
+const read = (type, id) => JSON.parse(readFileSync(join(records, `workstreams-${type}`, `${id}.json`), "utf8"));
 
 console.log("\n=== a decision is parked, dropped or superseded with its reason, by its decider");
 {
@@ -61,7 +61,7 @@ console.log("\n=== an order is held by its claimant, with a reason");
   ok("[MKT.SCRIPTS.756] red: hold with no reason is refused", ana("order", "hold", O).code !== 0 && read("order", O).status === "RUNNING");
   ok("[MKT.SCRIPTS.756] red: another login cannot hold the claimant's order", bo("order", "hold", O, "--reason", "x").code !== 0 && read("order", O).status === "RUNNING");
   const held = ana("order", "hold", O, "--reason", "the ask changed what it builds");
-  const events = readFileSync(join(records, "workstream-order", O, "events.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line));
+  const events = readFileSync(join(records, "workstreams-order", O, "events.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line));
   ok("[MKT.SCRIPTS.756] green: hold records HELD, keeps the claim and logs the reason", held.code === 0 && read("order", O).status === "HELD" && read("order", O).runner === "ana" && events.at(-1).what === "hold" && events.at(-1).reason === "the ask changed what it builds", held.out);
 }
 
