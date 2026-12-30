@@ -43,14 +43,18 @@ const PLUGIN_SEAT = join("packages", "plugin-spn-devex", "src");
  * worktree's copies into the main checkout instead (041 S48).
  */
 export function pluginFor(cwd: string, own: string = OWN_PLUGIN): string {
+  return checkoutPlugin(cwd) ?? own;
+}
+/** The devex plugin's `src/` in the marketplace checkout `cwd` is inside, at any depth, or null outside every checkout. */
+export function checkoutPlugin(cwd: string): string | null {
   for (let at = resolve(cwd), last = ""; at !== last; last = at, at = dirname(at)) {
     if (existsSync(join(at, PLUGIN_SEAT, "refs"))) return join(at, PLUGIN_SEAT);
   }
-  return own;
+  return null;
 }
 const PLUGIN = pluginFor(process.cwd());
 /** Whether the command runs inside a checkout of the marketplace: the one place `write` may put a copy. */
-const IN_CHECKOUT = PLUGIN !== OWN_PLUGIN || process.cwd().startsWith(OWN_PLUGIN);
+const IN_CHECKOUT = checkoutPlugin(process.cwd()) !== null;
 
 /** A rule's parenthesis as the book states it, read from `refs/rules.json` (which the build writes from the book), so the index never names a holder of its own. */
 function ruleParens(id: string): string {

@@ -10,7 +10,7 @@ import { PLUGIN } from "../../../../helpers/harness.mjs";
 import { BOOK_TEMPLATES } from "../../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { BOOK_PATTERNS, BOOK_SITE_PATTERNS, PLUGIN_PATTERNS, PLUGIN_SITE_PATTERNS } from "../../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { PLUGIN_TEMPLATES } from "../../../../../../plugin-support-lib/src/lib/docs-tree.ts";
-import { exportTemplates, PATTERNS_SET, SITE_PATTERNS_SET, pluginFor } from "../../../../../src/scripts/commands/restates/files.ts";
+import { exportTemplates, PATTERNS_SET, SITE_PATTERNS_SET, checkoutPlugin, pluginFor } from "../../../../../src/scripts/commands/restates/files.ts";
 
 const BASE = mkdtempSync(join(tmpdir(), "t-restates-files-"));
 process.on("exit", () => rmSync(BASE, { recursive: true, force: true }));
@@ -227,6 +227,8 @@ console.log("\n=== restates files — the action is a word, and both actions nee
   ok("[MKT.SCRIPTS.632] the plugin a write lands in is the one of the checkout the command runs in, from any folder inside it",
     pluginFor(checkout, "/own") === seat && pluginFor(join(checkout, "docs"), "/own") === seat, pluginFor(join(checkout, "docs"), "/own"));
   ok("[MKT.SCRIPTS.632] and outside a checkout it is the plugin the command was loaded from", pluginFor(here, "/own") === "/own");
+  ok("[MKT.SCRIPTS.632] a checkout's root is inside the checkout, whether the command was loaded from it or from another one",
+    checkoutPlugin(checkout) === seat && checkoutPlugin(here) === null, String(checkoutPlugin(checkout)));
   const { book: worktreeBook } = pair(BOOK, {});
   // A `write` typed outside any checkout has no copies of its own to write: it never falls back to the checkout the command was loaded from.
   const outside = typed(here, "write", worktreeBook);
