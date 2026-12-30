@@ -26,6 +26,7 @@ import { mapRows, rowOf } from "../../lib/work-map.ts";
 import { arcNamed } from "./_shared.ts";
 import { SUPPORT_PIN, all, appendLog, supportAtLeast, writer } from "../../lib/workstream-records.ts";
 import { loopEvent } from "../../lib/loop-log.ts";
+import { THINGS } from "../../lib/loop-things.ts";
 import { workspaceRoot } from "../../../../../plugin-support-lib/src/lib/timing.ts";
 
 /** Where a correction's reason holds: nowhere past its owner, a product, a stack, or the whole book. */
@@ -59,7 +60,7 @@ export function correctionsOf(ws: string): Corrections {
 }
 
 function write(args: string[]): number {
-  const words = readWords(args, { said: VALUE, "answered-by": ANSWERED_BY, ref: VALUE, work: VALUE, step: VALUE, owner: VALUE, reason: VALUE, scope: SCOPES, strength: STRENGTHS, breaks: VALUE, "reply-kind": VALUE });
+  const words = readWords(args, { said: VALUE, "answered-by": ANSWERED_BY, ref: VALUE, work: VALUE, step: VALUE, thing: THINGS, owner: VALUE, reason: VALUE, scope: SCOPES, strength: STRENGTHS, breaks: VALUE, "reply-kind": VALUE });
   if (words.paths.length !== 1) throw new UsageFault("takes one arc: `correction write <workstream>/<arc> --said \"…\" --answered-by book|code|review|none --ref <file[:line]> --work <kind>`.");
   const { ws, arc } = arcNamed(words.paths[0]);
   const said = words.value("said");
@@ -86,8 +87,10 @@ function write(args: string[]): number {
   if (scope) loopEvent(workspaceRoot(process.cwd()), undefined, `${ws.split("/").pop() ?? ws}/${arc}`, { step: "escape", event: "correction-scope", kind: scope, path: owner ?? ref, ...(strength ? { outcome: strength } : {}) });
   // AN ESCAPE IS RECORDED ONLY HERE, from the step the developer's correction says should have caught it, and never guessed (RULE.DEVEX.AGENT.213).
   const step = words.value("step");
-  if (step === "read" || step === "discuss" || step === "write" || step === "prove")
-    loopEvent(workspaceRoot(process.cwd()), undefined, `${ws.split("/").pop() ?? ws}/${arc}`, { step: "escape", event: "correction", kind: step, path: ref });
+  const thing = words.value("thing");
+  // WITH `--thing` IT IS ALSO A SLIP OF THAT THING: an act on it that passed its gate and its proof and was still wrong (RULE.DEVEX.AGENT.217).
+  if (step === "read" || step === "discuss" || step === "write" || step === "prove" || thing)
+    loopEvent(workspaceRoot(process.cwd()), undefined, `${ws.split("/").pop() ?? ws}/${arc}`, { step: "escape", event: "correction", kind: step ?? "", path: ref, ...(thing ? { thing } : {}) });
   const counts = correctionsOf(ws);
   if (by === "none") console.log("logged · decided by nothing written · does not count");
   else {
@@ -135,6 +138,6 @@ function add(args: string[]): number {
 }
 
 export const actions: Record<string, Action> = {
-  write: { describe: "log a correction you made on something already answered, and print the map row or reference to amend", usage: "<workstream>/<arc> --said \"…\" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--owner <path> --reason \"…\" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners> --reply-kind <kind>]", run: write },
+  write: { describe: "log a correction you made on something already answered, and print the map row or reference to amend", usage: "<workstream>/<arc> --said \"…\" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--step read|discuss|write|prove --thing <thing> --owner <path> --reason \"…\" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners> --reply-kind <kind>]", run: write },
   add: { describe: "a correction on a DOMAINS workstream, one line of its corrections log", usage: "<workstream> --said \"…\" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--decision <id> --owner <path> --reason \"…\" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners>]", run: add },
 };
