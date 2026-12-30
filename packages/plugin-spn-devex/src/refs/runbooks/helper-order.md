@@ -5,7 +5,7 @@
   "title": "Write a helper's order",
   "stage": "build",
   "owner": "spn-devex",
-  "version": 6,
+  "version": 7,
   "triggers": [
     "an order is about to be delegated",
     "a helper is about to be launched"
@@ -22,6 +22,12 @@
       "do": "Copy the order template, and name the page template for any page the helper writes",
       "command": null,
       "rule": "RULE.DEVEX.WORKSPACE.554"
+    },
+    {
+      "id": "decisions",
+      "do": "List the decisions the order applies, each by its id and in its words",
+      "command": null,
+      "rule": "RULE.DEVEX.WORKSPACE.809"
     },
     {
       "id": "limits",
@@ -67,7 +73,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/helper-order.md",
         "section": null,
-        "seen": "b60281fb"
+        "seen": "fd7dd83f"
       }
     ]
   }
@@ -76,7 +82,7 @@
 
 # Write a helper's order
 
-`Runbook: build · spn-devex · v6`
+`Runbook: build · spn-devex · v7`
 
 One brief for one delegated piece of work, with its limits, and the report folded back afterwards.
 
@@ -89,11 +95,12 @@ An order is running and a piece of it goes to a helper, or a page is to be writt
 1. Run `spn-devex workstream order brief <order-id> --model <model> --limits "…"` to write the brief from the order, naming its steps and its patch entries.
 Entries are of four kinds, PLANNED, WRITTEN, TRANSFORM and GENERATE; a mechanical change across repositories is one TRANSFORM entry carrying its own script and dry-run report, and the helper writes code on the repository's `feat/<nnn>-<subject>` branch, never a copied diff. The order is a record of the workstream; it is claimed with `spn-devex workstream order claim <order-id>`, its entries are added with `order entry add`, its steps are stamped with `order step done`, and a landed order keeps its entries and commit range as history.
 2. Start from the [order template](../../05-workspace/04-docs/templates/workstream/order-template.md). Name the steps and the entries, and name the template for every page the helper will write.
-3. State what the helper never does, and the model it runs on.
-4. When the report returns, fold it into the order with `spn-devex workstream order report write <order-id> <report.md>` before starting new work.
-5. Run the change reviewer on the helper's patch as the order's REVIEW step. It reads the folded report, and the order's LAND step waits for it.
-6. Ask for the facts the helper read, each recorded with `spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact "…" [--used-by <decision-id,…>]`, and name the change and its owner.
-7. Show the files as a diff tree, and make the acceptance include a fresh review of the patch.
+3. List the decisions the order applies, each by its id and in its words. The helper sees only the brief, so a decision left out is one it cannot follow.
+4. State what the helper never does, and the model it runs on.
+5. When the report returns, fold it into the order with `spn-devex workstream order report write <order-id> <report.md>` before starting new work.
+6. Run the change reviewer on the helper's patch as the order's REVIEW step. It reads the folded report, and the order's LAND step waits for it.
+7. Ask for the facts the helper read, each recorded with `spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact "…" [--used-by <decision-id,…>]`, and name the change and its owner.
+8. Show the files as a diff tree, and make the acceptance include a fresh review of the patch.
 
 ## Done when
 
