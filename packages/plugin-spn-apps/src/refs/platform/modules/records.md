@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/05-records.md",
-        "seen": "67752a5c"
+        "seen": "89d4b6c5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/05-records/",
-        "seen": "97e03361"
+        "seen": "1d272a95"
       }
     ]
   }
@@ -36,7 +36,7 @@
 
 **A custom record type is a record definition in an organization's dataset, it is registered through the registry's own method, and Records serves it under its own gate and audit** (`RULE.PLATFORM.MODULES.037` · MUST · skill:spn-apps/implement). Records composes Support's dataset states behind its own service, under its own routes, gate and audit, and is not a provider plugged into Support. Its definition state is `RecRecordType`, which carries its dataset's id and the registry code in `recordType`. Elsewhere a record is named by `{ recordType, recordId }`.
 
-- A dataset belongs to an organization (`RecDataset`) and has a key made once. A definition's code is the caller's and unique within its dataset, and its registry code is `REC_<KEY>_<CODE>`. Each integration creates its own dataset, so its synced types never meet the organization's own.
+- A dataset belongs to an organization (`RecDataset`) and has a key made once. A definition's code is the caller's and unique within its dataset, and its registry code is `REC_<DATASET>_<CODE>`, the dataset's key then the definition's code, as `REC_AGENCIES_AGENCY` is. Each integration creates its own dataset, so its synced types never meet the organization's own.
 - A definition's fields are field definitions, its records are rows of this module (`RecRecord`), and its assets are Documents files. Creating a definition registers its code with the registry.
 - A type sends change events only when its organization turns on **keeps history**, off until then.
 - **Nothing is deleted:** a field, a definition, a dataset, a record and an asset go inactive, a field's type is fixed once saved and a code is never reused, as the Data ref [`datasets.md`](../../support/data/datasets.md) states.

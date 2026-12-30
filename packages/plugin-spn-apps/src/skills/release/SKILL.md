@@ -13,7 +13,7 @@ description: Publish this repository's releasable projects, in lockstep, through
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "75326fa3"
+        "seen": "2b7f3c19"
       }
     ]
   }

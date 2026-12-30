@@ -13,7 +13,7 @@ description: Start a SaaS Plane TS platform locally or run its test suites. Use 
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "43511c10"
+        "seen": "e3b82f42"
       }
     ]
   }
@@ -260,7 +260,7 @@ means a build value was missing and threw at boot, naming the key.
 
 Stop here — this mode starts things; it does not test or verify them. Hand off to the `verify` skill for health checks. Report what is up and on which ports/hosts.
 
-Notes: `spnutils infra platform down <spc> --apply --clean` **wipes the shared local DB**. Never run it in this mode — that belongs to the reset macro in the `verify` skill, on explicit command only. Logs: `spnutils infra logs <spc> [service]`. To route one more host to a registered app, `spnutils infra domain register <spc> <host> --app <kind code>` — the app's port comes from its registration.
+Notes: `spnutils infra platform down <spc> --apply --clean` **wipes the shared local DB**. Never run it in this mode — that belongs to the reset macro in the `verify` skill, on explicit command only. Logs: `spnutils infra logs tail <spc> [service]`. To route one more host to a registered app, `spnutils infra domain up <spc> <host> --app <kind code>` — the app's port comes from its registration.
 
 ## Mode: tests
 

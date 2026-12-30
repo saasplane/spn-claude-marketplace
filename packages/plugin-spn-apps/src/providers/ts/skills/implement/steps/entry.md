@@ -13,7 +13,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/03-entry/03-cli.md",
-        "seen": "a0e48db2"
+        "seen": "27eaef1b"
       }
     ],
     "decisions": [],

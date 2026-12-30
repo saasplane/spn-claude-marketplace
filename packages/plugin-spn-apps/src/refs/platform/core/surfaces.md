@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/03-surfaces/",
-        "seen": "a476f1fa"
+        "seen": "478c2852"
       }
     ]
   }
@@ -40,6 +40,10 @@ export enum AppScopeType {
 An app is a sign-in surface and nothing else. It names the modules it carries and gets their permissions, and its three roles take their codes from its own code: `<APP>_OWNER`, `<APP>_SYSTEM` and `<APP>_USER`. An org category names the app that serves it, so the link runs one way and an app lists no categories. The categories an app serves are found by reading the categories that name it, and they all sit on the app scope's org type. The account console, a merchant's portal and a shopper's storefront are three apps, two of them on `ENTERPRISE` and one on `CONSUMER`. A host such as `api`, `auth` or `www` is a host and not an app, so it has no row. A platform's own public site, `www` on the base the platform declares, reads publicly as the platform itself: its site lookup answers the platform's own site, a public read from it runs in the platform's organization, a read that needs a caller is refused from it as from anywhere, and it only reads, so a public update sent from it is refused.
 
 `PLATFORM`, `ENTERPRISE` and `CONSUMER` each match an org type, and `IDENTITY` is the one that does not. The identity application serves no category of its own — generic self-service, never a governed business surface — and it is where authentication always happens. A business application hands a visitor off carrying its site, and gets back a session bound to what that site resolved. **A permission is per app. An enablement is per organization**: its category's cell, narrowed by every org above it. The app catalog decides what a person may do inside a surface they can already reach, and enablement (in the tenancy model) decides whether their organization is offered that surface at all.
+
+## A module's screens
+
+**Draw every screen of a Platform module as one app page kind of the catalogue, in one of its cases, listing records of one category.** The page kind says how the screen is laid out, the case picks the variant, and the category says what the records are, so a module's screens look like every other module's that hold the same kind of record. The book lists each shipped module's screens this way, and each planned module's screens are mapped before it is built. Read the kinds with `spn-surface catalogue show DASHBOARD PAGES`, and follow the design skill of the surface plugin.
 
 ## Org app sites: routing as data
 
