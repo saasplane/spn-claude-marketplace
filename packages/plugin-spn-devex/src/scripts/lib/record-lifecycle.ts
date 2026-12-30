@@ -4,20 +4,21 @@
 // What `go`, `close` and `handover` read of a DOMAINS workstream: its orders, changes, decisions and releases, one file each of the `spn-workstreams` dataset
 // (F4.18, F4.16). The functions take the dataset's `records` folder and read it; they write nothing.
 
-import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
-import { all, DOMAINS, read } from "./workstream-records.ts";
+import { all, read } from "./workstream-records.ts";
 import { type Order, briefFault, briefText, logEvent, orderDir, ordersOf, readOrder, writeOrder } from "./order-records.ts";
 import { writeWhole } from "./workstream.ts";
 
 export type Wave = { tier: string; orders: Order[] };
 
-/** The domain an order builds for: the domain of the first page one of its change's parts sits on; none for an order whose change names no part. */
+/** The order the domains build in, which is not the order their pages read in: Product's contracts, then Apps, Infra, Surface and Analytics. */
+const BUILD_ORDER = ["PRODUCT", "APPS", "INFRA", "SURFACE", "ANALYTICS"] as const;
+
+/** The domain an order builds for: the domain of the first page one of its change's deliverables sits on; none for an order whose change names no deliverable. */
 export function domainOfOrder(records: string, order: Order): string | null {
   const change = read<any>(records, "change", order.changeId);
-  for (const partId of change?.partIds ?? []) {
-    const part = read<any>(records, "part", partId);
-    const page = part ? read<any>(records, "page", part.pageId) : null;
+  for (const deliverableId of change?.deliverableIds ?? []) {
+    const deliverable = read<any>(records, "deliverable", deliverableId);
+    const page = deliverable ? read<any>(records, "page", deliverable.pageId) : null;
     if (page?.domain) return page.domain as string;
   }
   return null;
@@ -41,9 +42,9 @@ export function releasePlan(records: string, workstream: string): { waves: Wave[
     const ready = left.filter((one) => one.dependsOn.every((dep) => done.has(dep)));
     if (!ready.length) return { fault: `${left.map((one) => one.id).join(", ")} wait on each other.` };
     // The earliest tier among the ready orders goes first; its orders form one wave.
-    const first = Math.min(...ready.map((one) => DOMAINS.indexOf(tierOf(one) as never)));
-    const wave = ready.filter((one) => DOMAINS.indexOf(tierOf(one) as never) === first);
-    waves.push({ tier: DOMAINS[first], orders: wave });
+    const first = Math.min(...ready.map((one) => BUILD_ORDER.indexOf(tierOf(one) as never)));
+    const wave = ready.filter((one) => BUILD_ORDER.indexOf(tierOf(one) as never) === first);
+    waves.push({ tier: BUILD_ORDER[first], orders: wave });
     for (const one of wave) done.add(one.id);
     left = left.filter((one) => !wave.includes(one));
   }
@@ -58,13 +59,12 @@ export function planLines(waves: readonly Wave[]): string[] {
   return out;
 }
 
-/** What stops a close, one line each: a PROPOSED decision, a DECIDED one landed nowhere, a change running or LANDED and in no SHIPPED release, a workstream with no value. */
+/** What stops a close, one line each: an OPEN decision, a change running or LANDED and in no SHIPPED release, a workstream whose Overview names no measure and no reason for none. */
 export function closeFaults(records: string, workstream: string): string[] {
   const faults: string[] = [];
   const decisions = all<any>(records, "decision").filter((one) => one.workstreamId === workstream && one.isActive !== false);
   for (const one of decisions) {
-    if (one.status === "PROPOSED") faults.push(`${one.id} is still PROPOSED`);
-    else if (one.status === "DECIDED" && !one.landedIn) faults.push(`${one.id} is DECIDED and landed nowhere (\`landedIn\`)`);
+    if (one.status === "OPEN") faults.push(`${one.id} is still OPEN`);
   }
   const releases = all<any>(records, "release").filter((one) => one.workstreamId === workstream);
   for (const one of all<any>(records, "change").filter((c) => c.workstreamId === workstream && c.isActive !== false)) {
@@ -72,10 +72,10 @@ export function closeFaults(records: string, workstream: string): string[] {
     else if (one.status === "LANDED") faults.push(`${one.id} has LANDED and no SHIPPED release carries it`);
     else if (one.status === "SHIPPED" && !releases.some((r) => r.status === "SHIPPED" && r.changeIds.includes(one.id))) faults.push(`${one.id} is SHIPPED in no SHIPPED release`);
   }
-  const value = (() => { try { return JSON.parse(readFileSync(join(records, "workstreams-value", `${workstream}.json`), "utf8")); } catch { return null; } })();
-  const kpis = (() => { try { return readdirSync(join(records, "workstreams-value-kpi")).filter((name) => name.startsWith(`${workstream}-`) && name.endsWith(".json")); } catch { return []; } })();
-  if (value === null) faults.push("it has no value record: `workstream value set` says which KPIs it moves, or why none");
-  else if (!value.noKpi && !kpis.length) faults.push("its value names no KPI and no reason for none");
+  const overview = read<any>(records, "overview", workstream);
+  const measures = all<any>(records, "measure").filter((one) => one.workstreamId === workstream && one.isActive !== false);
+  if (overview === null) faults.push("it has no Overview: `workstream overview write` says its goal, its done when and the KPIs it moves, or why none");
+  else if (!overview.noKpi && !measures.length) faults.push("its Overview names no measure and no reason for none");
   return faults;
 }
 
@@ -86,12 +86,12 @@ export function closeFaults(records: string, workstream: string): string[] {
 export function handoverText(records: string, workstream: string, since: string | null, said: { continue?: string; doNotTouch?: string }): string {
   const orders = ordersOf(records, workstream).map((id) => readOrder(records, id)).filter((one): one is Order => one !== null);
   const running = orders.filter((one) => one.status === "RUNNING" || one.status === "HELD");
-  const decisions = all<any>(records, "decision").filter((one) => one.workstreamId === workstream && one.status !== "PROPOSED" && one.at && (since === null || String(one.at).slice(0, 10) >= since));
+  const decisions = all<any>(records, "decision").filter((one) => one.workstreamId === workstream && one.status !== "OPEN" && one.decidedAt && (since === null || String(one.decidedAt).slice(0, 10) >= since));
   const todo = (one: Order): string => { const n = one.steps.findIndex((step) => step.status === "TODO"); return n < 0 ? "every step done" : `at step ${n + 1} of ${one.steps.length} (${one.steps[n].kind})`; };
   return [
     `handover · ${workstream}`,
     `running: ${running.length ? running.map((one) => `${one.id} ${one.status}${one.runner ? ` by ${one.runner}` : ""} ${todo(one)}`).join("; ") : "no order"}`,
-    `decisions since ${since ?? "the start"}: ${decisions.length ? decisions.map((one) => `${one.id} ${one.status} ${one.decided ?? one.words}`).join("; ") : "none"}`,
+    `decisions since ${since ?? "the start"}: ${decisions.length ? decisions.map((one) => `${one.id} ${one.status} ${one.answer ?? one.words}`).join("; ") : "none"}`,
     `continue: ${said.continue ?? "(yours to add: `--continue \"…\"`)"}`,
     `do not touch: ${said.doNotTouch ?? "(yours to add: `--do-not-touch \"…\"`, or `nothing`)"}`,
   ].join("\n");

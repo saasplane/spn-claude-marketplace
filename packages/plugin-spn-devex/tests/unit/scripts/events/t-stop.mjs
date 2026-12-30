@@ -2096,7 +2096,7 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
     check("[MKT.HOOKS.341] a said finding writes one CHECK row, verdict DENY, with its check",
       first.includes("[runnable]") && lines.length === 1 && lines[0].check === "runnable"
         && lines[0].event === "STOP" && lines[0].session === "sb-1" && lines[0].v === 1 && !("finding" in lines[0]), `${first.slice(0, 200)} · ${JSON.stringify(lines)}`);
-    check("[MKT.HOOKS.341] and the workstream the window is bound to", lines[0]?.workstream === Number(basename(ws).slice(0, 3)), JSON.stringify(lines[0] ?? null));
+    check("[MKT.HOOKS.341] and the workstream the window is bound to", lines[0]?.workstream === String(Number(basename(ws).slice(0, 3))), JSON.stringify(lines[0] ?? null));
     run("node", [HOOK], payload, root);
     check("[MKT.HOOKS.341] a finding already said writes none", sendbacks(root).filter((line) => line.check === "runnable").length === 1, JSON.stringify(sendbacks(root)));
     check("[MKT.HOOKS.341] the transcript count is gone: sendBackStats and recordSendBacks are not exported",
@@ -2355,10 +2355,10 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
       const rec = workspace("proposal-record-records", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) });
       mkdirSync(join(rec, ".spndevex", "workstreams", "open", "051-x"), { recursive: true });
       const dir = join(rec, "devex", "data", "datasets", "spn-workstreams", "records");
-      mkdirSync(join(dir, "workstreams-decision"), { recursive: true });
+      mkdirSync(join(dir, "workstream-decision"), { recursive: true });
       const asked = (reply) => stopModule.checkProposalRecorded(reply, rec, new Set(["051-x"]));
       check("[MKT.HOOKS.427] red: a record workstream with no question decision holds no Q1", asked(`Q1 records this.\n\n${table}`).length === 1);
-      writeFileSync(join(dir, "workstreams-decision", "D20261228-ana-1.json"), JSON.stringify({ id: "D20261228-ana-1", workstreamId: "51-x", kind: "QUESTION", status: "PROPOSED" }));
+      writeFileSync(join(dir, "workstream-decision", "1.json"), JSON.stringify({ id: "1", workstreamId: "51", kind: "QUESTION", status: "OPEN" }));
       check("[MKT.HOOKS.427] green: a question decision of the record workstream holds its Q1, and the fix names `decision raise`", asked(`Q1 records this.\n\n${table}`).length === 0 && asked(table)[0].message.includes("decision raise"), JSON.stringify(asked(table)));
     }
     check("[MKT.HOOKS.427] green: a reply with no lettered options owes no number", check1("The page is written and the checks are green. See A. Smith's note.").length === 0);
@@ -2478,9 +2478,9 @@ console.log("\n=== stop — close-format, decided-anchor, template-review, chang
     {
       const records = (root) => join(root, "devex", "data", "datasets", "spn-workstreams", "records");
       const seed = (decision) => (root) => {
-        mkdirSync(join(records(root), "workstreams-workstream"), { recursive: true });
-        writeFileSync(join(records(root), "workstreams-workstream", "51-x.json"), JSON.stringify({ id: "51-x", shape: "DOMAINS", status: "OPEN", owner: "ana" }));
-        if (decision) { mkdirSync(join(records(root), "workstreams-decision"), { recursive: true }); writeFileSync(join(records(root), "workstreams-decision", "D1.json"), JSON.stringify({ id: "D1", isActive: true, words: decision })); }
+        mkdirSync(join(records(root), "workstream"), { recursive: true });
+        writeFileSync(join(records(root), "workstream", "51.json"), JSON.stringify({ id: "51", subject: "x", status: "OPEN", owner: "ana" }));
+        if (decision) { mkdirSync(join(records(root), "workstream-decision"), { recursive: true }); writeFileSync(join(records(root), "workstream-decision", "1.json"), JSON.stringify({ id: "1", isActive: true, words: decision })); }
       };
       const dataRoot = (name, decision) => { const root = workspace(name, { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) }); seed(decision)(root); return root; };
       const said = "You said \"Drop the arc for new workstreams\", so I will.";

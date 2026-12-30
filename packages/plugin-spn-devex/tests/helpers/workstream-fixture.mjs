@@ -146,7 +146,7 @@ export const CARD = {
  * A workspace holding one open workstream, `031-probe`, kept as data and whole, and a git checkout
  * `spn-x` beside it. The page carries no stamp unless `stamp` gives one (migrations 001, 002 and 005 read pages written with it).
  */
-/** `placed` puts spn-x on the workspace map as a GENERAL repository (sprepo.json, package.json): `go write` refuses a repository it cannot place (MKT.SCRIPTS.566). */
+/** `placed` puts spn-x on the workspace map as a GENERAL repository (spn.devex.repo.json, package.json): `go write` refuses a repository it cannot place (MKT.SCRIPTS.566). */
 export async function dataWorkspace(name, { stamp = null, rows = undefined, placed = false } = {}) {
   const { writeNameFile } = await import(resolve(PLUGIN, "src", "scripts", "lib", "workstream.ts"));
   const data = arcData(rows);
@@ -157,7 +157,7 @@ export async function dataWorkspace(name, { stamp = null, rows = undefined, plac
     [`${ws}/notes/N001/preview.html`]: PREVIEW,
     [`${ws}/notes/N001/plan.md`]: "# N001 plan\n",
     "spn-x/a.ts": "export const a = 1;\n",
-    ...(placed ? { "spn-x/sprepo.json": JSON.stringify({ type: "GENERAL", config: {} }), "spn-x/package.json": JSON.stringify({ name: "spn-x" }) } : {}),
+    ...(placed ? { "spn-x/spn.devex.repo.json": JSON.stringify({ type: "GENERAL", config: {} }), "spn-x/package.json": JSON.stringify({ name: "spn-x" }) } : {}),
   });
   writeNameFile(join(root, ws), data);
   const repo = join(root, "spn-x");
@@ -170,12 +170,14 @@ export async function dataWorkspace(name, { stamp = null, rows = undefined, plac
 
 /**
  * Runs the plugin's command line in a workspace: its exit code and everything it printed. `GH_CONFIG_DIR` points the GitHub CLI at the workspace's own empty folder, so the
- * machine's GitHub sign-in never becomes the fixture's login: the person is the fixture's Git email unless a case passes a handle of its own.
+ * machine's GitHub sign-in never becomes the fixture's login: the person is the fixture's Git email unless a case passes a handle of its own. `spnutils` is the
+ * stand-in in `helpers/bin/`, which writes a record the way the dataset command lays it out, so a case never reaches the machine's own `spnutils`.
  */
+export const STAND_IN_BIN = resolve(import.meta.dirname, "bin");
 export function cli(root, args, env = {}) {
   try {
     const out = execFileSync(process.execPath, [CLI, ...args], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
-      env: { ...process.env, SPN_TELEMETRY: "off", SPN_WORKSPACE: root, CLAUDE_CODE_SESSION_ID: "", GH_CONFIG_DIR: join(root, ".no-gh"), ...env } });
+      env: { ...process.env, PATH: `${STAND_IN_BIN}:${process.env.PATH ?? ""}`, SPN_TELEMETRY: "off", SPN_WORKSPACE: root, CLAUDE_CODE_SESSION_ID: "", GH_CONFIG_DIR: join(root, ".no-gh"), ...env } });
     return { code: 0, out };
   } catch (error) {
     return { code: error.status ?? 1, out: `${error.stdout ?? ""}${error.stderr ?? ""}` };
@@ -245,7 +247,7 @@ export function writeCatalogue(root, kpis, { org = `fixture${catalogues += 1}` }
   rmSync(join(repo, "data"), { recursive: true, force: true });
   const dir = join(repo, "data", `${org}-workspace`);
   mkdirSync(join(dir, "records"), { recursive: true });
-  writeFileSync(join(repo, "sprepo.json"), JSON.stringify({ type: "WORKSPACE" }));
+  writeFileSync(join(repo, "spn.devex.repo.json"), JSON.stringify({ type: "WORKSPACE" }));
   writeFileSync(join(dir, "dataset.json"), `${JSON.stringify({ code: `${org}-workspace`, name: "Fixture workspace", description: "The fixture's KPI catalogue.", referenceDate: null, privateOnly: true, isActive: true }, null, 2)}\n`);
   writeFileSync(join(dir, "definitions.json"), readFileSync(join(import.meta.dirname, "..", "fixtures", "workspace-dataset-definitions.json"), "utf8"));
   const words = (code) => code.split(".").pop().toLowerCase();

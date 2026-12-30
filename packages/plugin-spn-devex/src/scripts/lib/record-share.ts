@@ -15,8 +15,9 @@ export type BranchKind = "feat" | "fix";
  * The branch a workstream's records live on, all lowercase: `feat/<nnn>-<subject>`, `feat/<nnn>-<subject>-<login>` for a second claimant (a login that is not the
  * workstream's owner), `fix/<nnn>-<subject>` for a fix. Null where the id is not `<number>-<subject>`.
  */
-export function branchFor(workstream: string, login: string, owner: string | null, kind: BranchKind = "feat"): string | null {
-  const made = /^(\d+)-(.+)$/.exec(workstream);
+export function branchFor(workstream: string, login: string, owner: string | null, kind: BranchKind = "feat", subject: string | null = null): string | null {
+  // A workstream of the dataset is named by its digit id, and its branch by that number and its record's subject: `55` and `search` are `feat/055-search`.
+  const made = /^(\d+)-(.+)$/.exec(/^\d+$/.test(workstream) && subject ? `${workstream}-${subject}` : workstream);
   if (!made) return null;
   const stem = `${made[1].padStart(3, "0")}-${made[2]}`.toLowerCase();
   const second = kind === "feat" && owner !== null && owner !== login;
@@ -29,12 +30,13 @@ export function branchFor(workstream: string, login: string, owner: string | nul
  */
 export function workstreamOfRecord(file: string, read: (path: string) => any = (path) => { try { return JSON.parse(readFileSync(path, "utf8")); } catch { return null; } }): string | null {
   const parts = file.split("/");
-  const at = parts.findIndex((one) => one.startsWith("workstreams-"));
+  const at = parts.findIndex((one) => one === "workstream" || one.startsWith("workstream-"));
   if (at < 0) return null;
   const folder = parts[at];
   const top = (parts[at + 1] ?? "").replace(/\.json$/, "");
-  if (folder === "workstreams-workstream") return top || null;
-  if (folder === "workstreams-order") return /^(.+)-O\d+$/.exec(top)?.[1] ?? null;
+  // A workstream's record and its Overview are both kept under the workstream's own id.
+  if (folder === "workstream" || folder === "workstream-overview") return top || null;
+  if (folder === "workstream-order") return /^(.+)-O\d+$/.exec(top)?.[1] ?? null;
   const record = read(join(parts.slice(0, at).join("/"), folder, `${top}.json`));
   return typeof record?.workstreamId === "string" ? record.workstreamId : null;
 }
@@ -56,8 +58,8 @@ export type Shared = { branch: string; files: number; pushed: boolean; note: str
 
 /** The numbers of the workstream records a ref holds, for the renumbering below. */
 function numbersOn(root: string, ref: string, recordsRel: string): { number: number; file: string }[] {
-  return (attempt(root, ["ls-tree", "--name-only", ref, `${recordsRel}/workstreams-workstream/`]) ?? "").split("\n")
-    .flatMap((line) => { const made = /\/(\d+)-[^/]+\.json$/.exec(line); return made ? [{ number: Number(made[1]), file: line }] : []; });
+  return (attempt(root, ["ls-tree", "--name-only", ref, `${recordsRel}/workstream/`]) ?? "").split("\n")
+    .flatMap((line) => { const made = /\/(\d+)\.json$/.exec(line); return made ? [{ number: Number(made[1]), file: line }] : []; });
 }
 
 /**
@@ -66,9 +68,9 @@ function numbersOn(root: string, ref: string, recordsRel: string): { number: num
  */
 function takenNumber(root: string, recordsRel: string, ws: string): number | null {
   const added = attempt(root, ["diff-tree", "--no-commit-id", "--name-status", "-r", "HEAD"]) ?? "";
-  if (!added.split("\n").some((line) => line === `A\t${recordsRel}/workstreams-workstream/${ws}.json`)) return null;
+  if (!added.split("\n").some((line) => line === `A\t${recordsRel}/workstream/${ws}.json`)) return null;
   attempt(root, ["fetch", "--quiet", "origin"]);
-  const mine = Number(/^(\d+)-/.exec(ws)?.[1]);
+  const mine = Number(/^(\d+)$/.exec(ws)?.[1]);
   const refs = (attempt(root, ["for-each-ref", "--format=%(refname)", "refs/heads", "refs/remotes/origin"]) ?? "").split("\n").filter(Boolean);
   const held = refs.filter((ref) => ref.startsWith("refs/remotes/origin/")).flatMap((ref) => numbersOn(root, ref, recordsRel));
   if (!held.some((one) => one.number === mine)) return null;
@@ -76,16 +78,17 @@ function takenNumber(root: string, recordsRel: string, ws: string): number | nul
 }
 
 /** Moves a workstream's committed records to a new number: files and folders renamed, the id and number inside rewritten, the commit amended, the branch renamed. */
-function renumber(root: string, files: string[], from: string, branchFrom: string, number: number, login: string, owner: string | null): { to: string; branch: string } {
-  const to = `${number}-${from.replace(/^\d+-/, "")}`;
+function renumber(root: string, files: string[], from: string, branchFrom: string, number: number, login: string, owner: string | null, subject: string | null): { to: string; branch: string } {
+  const to = String(number);
   const escaped = from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const inText = new RegExp(`(?<![A-Za-z0-9])${escaped}(?![A-Za-z0-9])`, "g");
-  const inPath = new RegExp(`(^|/)${escaped}(?=[/.-])`, "g");
+  // A digit id is rewritten only where it stands as a JSON string (`"55"`), so a count or an order that holds the same digits is left alone.
+  const inText = new RegExp(`"${escaped}"`, "g");
+  const inPath = new RegExp(`(^|/)${escaped}(?=[/.])`, "g");
   const moved: string[] = [];
   for (const file of files) {
     const target = file.replace(inPath, `$1${to}`);
-    const text = readFileSync(join(root, file), "utf8").replace(inText, to);
-    const body = file.includes("/workstreams-workstream/") && !file.slice(file.indexOf("/workstreams-workstream/") + 24).includes("/")
+    const text = readFileSync(join(root, file), "utf8").replace(inText, JSON.stringify(to));
+    const body = file.includes("/workstream/") && !file.slice(file.indexOf("/workstream/") + 12).includes("/")
       ? text.replace(/("number":\s*)\d+/, `$1${number}`) : text;
     mkdirSync(dirname(join(root, target)), { recursive: true });
     writeFileSync(join(root, target), body);
@@ -94,7 +97,7 @@ function renumber(root: string, files: string[], from: string, branchFrom: strin
   }
   git(root, ["add", "-A", "--", ...new Set(moved)]);
   git(root, ["commit", "--amend", "--no-edit", "-m", `records(${to}): renumbered from ${from} — ${login}`]);
-  const branch = branchFor(to, login, owner, "feat") as string;
+  const branch = branchFor(to, login, owner, "feat", subject) as string;
   if (branch !== branchFrom) git(root, ["branch", "-m", branchFrom, branch]);
   return { to, branch };
 }
@@ -113,9 +116,9 @@ export function shareRecords(records: string, login: string, what: string, kind:
   }
   const shared: Shared[] = [];
   for (const [ws, files] of byWorkstream) {
-    let owner: string | null = null;
-    try { owner = JSON.parse(readFileSync(join(records, "workstreams-workstream", `${ws}.json`), "utf8")).owner ?? null; } catch { /* a workstream with no record yet */ }
-    let branch = branchFor(ws, login, owner, kind);
+    let owner: string | null = null, subject: string | null = null;
+    try { ({ owner = null, subject = null } = JSON.parse(readFileSync(join(records, "workstream", `${ws}.json`), "utf8"))); } catch { /* a workstream with no record yet */ }
+    let branch = branchFor(ws, login, owner, kind, subject);
     if (branch === null) continue;
     let name = ws;
     let nowFiles = files;
@@ -142,9 +145,9 @@ export function shareRecords(records: string, login: string, what: string, kind:
         const free = kind === "feat" ? takenNumber(root, rel, name) : null;
         if (free !== null) {
           try {
-            const moved = renumber(root, nowFiles, name, branch, free, login, owner);
+            const moved = renumber(root, nowFiles, name, branch, free, login, owner, subject);
             renumbered = { from: renumbered?.from ?? name, to: moved.to };
-            nowFiles = nowFiles.map((file) => file.replace(new RegExp(`(^|/)${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=[/.-])`, "g"), `$1${moved.to}`));
+            nowFiles = nowFiles.map((file) => file.replace(new RegExp(`(^|/)${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=[/.])`, "g"), `$1${moved.to}`));
             name = moved.to; branch = moved.branch;
           } catch (second) { note = `renumbering failed, committed locally: ${String((second as Error).message).split("\n")[0]}`; break; }
           continue;

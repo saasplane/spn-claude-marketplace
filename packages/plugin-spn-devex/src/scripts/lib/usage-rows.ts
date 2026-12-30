@@ -2,7 +2,8 @@
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // The readings of `DVX.WORK` and the rows of `DVX.DELIVERY` that the shared workstreams dataset answers: the other people's usage lines, summed by day
-// and stage into Support's `SPDSTInsightsWorkReading` (one record for a person's day), and the lead time and failed releases of the shipped releases. Raw telemetry stays on the machine; only these summaries are shared.
+// and stage into Support's `SPDSTInsightsWorkReading` (one record for a person's day, cut by workstream, deliverable and stage), and the lead time and failed
+// releases of the shipped releases. Raw telemetry stays on the machine; only these summaries are shared.
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -11,33 +12,34 @@ import { allUsage } from "./order-records.ts";
 
 const [, AGENT_MINUTES, TOKENS, COST] = LEDGER_METRICS;
 
-/** The workstream a dataset id names, as the ledger keys it: its number (`51-cloud` is `51`). */
+/** The workstream a dataset id names, as the ledger keys it: its number (`55` is `55`; a folder name, `042-restructure`, is `42`). */
 export const numberOf = (id: string): string => String(Number(id.split("-")[0]));
 
 /** One day of one person's agent work on a workstream at a stage: the record of the Insights dataset's `INSIGHTS_WORK_READING` (Support's `SPDSTInsightsWorkReading`). */
 export type WorkReading = {
-  id: string; isActive: true; month: string; on: string; person: string; workstream: number | null; arc: string | null; stage: string | null;
+  id: string; isActive: true; month: string; on: string; person: string; workstream: string | null; arc: string | null; deliverable: string | null; stage: string | null;
   agentMinutes: number; tokens: number; cost: number | null;
 };
 
 const READING_STAGES: readonly string[] = ["IDEATE", "DESIGN", "BUILD", "TEST", "DELIVER", "MEASURE", "OPERATE"];
 
-/** The id of a reading: `<on>-<person>-<workstream>-<arc>-<stage>` with each part the entry has (a part it has none of is left out). */
-export const readingId = (one: Pick<WorkReading, "on" | "person" | "workstream" | "arc" | "stage">): string =>
-  [one.on, one.person, one.workstream, one.arc, one.stage?.toLowerCase()].filter((part) => part !== null && part !== undefined && part !== "").join("-");
+/** The id of a reading: `<on>-<person>-<workstream>-<arc>-<deliverable>-<stage>` with each part the entry has (a part it has none of is left out). */
+export const readingId = (one: Pick<WorkReading, "on" | "person" | "workstream" | "arc" | "stage"> & { deliverable?: string | null }): string =>
+  [one.on, one.person, one.workstream, one.arc, one.deliverable, one.stage?.toLowerCase()].filter((part) => part !== null && part !== undefined && part !== "").join("-");
 
 const round = (value: number, places = 2): number => Math.round(value * 10 ** places) / 10 ** places;
 
 /**
  * The work readings of the dataset's usage log for the logins other than `except` (the signed-in person, whose days the machine's ledger reads with their workstream), one per
- * person, day, workstream and stage. A usage line of Support 30.0.1 names its workstream; one written before it names none, and its reading names none either (`workstream` null).
+ * person, day, workstream, deliverable and stage. A usage line names its workstream by its id and the deliverable it was spent on; one that names none gives a reading that names none.
  * A stage outside the contract's set is null. Only a finished day (before `today`) is a reading.
  */
 export function datasetWorkReadings(records: string, today: string, except: string | null): WorkReading[] {
   const sums = new Map<string, WorkReading>();
   for (const one of allUsage(records)) {
     if (one.day >= today || one.login === except) continue;
-    const entry = { on: one.day, person: one.login, workstream: one.workstream ?? null, arc: null, stage: READING_STAGES.includes(one.stage) ? one.stage : null };
+    const entry = { on: one.day, person: one.login, workstream: one.workstream === null || one.workstream === undefined ? null : String(one.workstream), arc: null,
+      deliverable: one.deliverable ?? null, stage: READING_STAGES.includes(one.stage) ? one.stage : null };
     const key = readingId(entry);
     const held = sums.get(key);
     if (held) {
@@ -55,7 +57,7 @@ export function machineWorkReadings(rows: readonly LedgerRow[], person: string):
   for (const row of rows) {
     const { DAY, WORKSTREAM, STAGE } = row.dimensions;
     if (![AGENT_MINUTES, TOKENS, COST].includes(row.metricCode as never)) continue;
-    const entry = { on: DAY, person, workstream: /^\d+$/.test(WORKSTREAM) ? Number(WORKSTREAM) : null, arc: null, stage: READING_STAGES.includes(STAGE) ? STAGE : null };
+    const entry = { on: DAY, person, workstream: /^\d+$/.test(WORKSTREAM) ? String(Number(WORKSTREAM)) : null, arc: null, deliverable: null, stage: READING_STAGES.includes(STAGE) ? STAGE : null };
     const key = readingId(entry);
     const held = sums.get(key) ?? { id: key, isActive: true as const, month: DAY.slice(0, 7), ...entry, agentMinutes: 0, tokens: 0, cost: null };
     if (row.metricCode === AGENT_MINUTES) held.agentMinutes = round(row.value);
@@ -77,19 +79,19 @@ const all = (records: string, type: string): any[] => {
 export type DeliveryRow = { metricCode: string; value: number; dimensions: { REPO: string }; labels: null };
 
 /**
- * Lead time (days from a change's first decided decision to the release that shipped it, averaged for each repository the release versioned) and
- * failed releases (releases a fix change names in `foundIn`), from the records of the shipped releases.
+ * Lead time (days from a change's first answered decision to the release that shipped it, averaged for each repository the release versioned) and
+ * failed releases (releases a fix change names in `foundIn`), from the `WORKSTREAM_RELEASE`, `WORKSTREAM_CHANGE` and `WORKSTREAM_DECISION` records of the dataset.
  */
 export function datasetDeliveryRows(records: string): DeliveryRow[] {
-  const releases = all(records, "workstreams-release").filter((one) => one.status === "SHIPPED" && one.shippedAt);
-  const changes = new Map(all(records, "workstreams-change").map((one) => [one.id, one]));
-  const decisions = new Map(all(records, "workstreams-decision").map((one) => [one.id, one]));
+  const releases = all(records, "workstream-release").filter((one) => one.status === "SHIPPED" && one.shippedAt);
+  const changes = new Map(all(records, "workstream-change").map((one) => [one.id, one]));
+  const decisions = new Map(all(records, "workstream-decision").map((one) => [one.id, one]));
   const days = new Map<string, number[]>(), failed = new Map<string, number>();
   const failedIds = new Set([...changes.values()].map((one) => one.foundIn).filter(Boolean));
   for (const release of releases) {
     const repos: string[] = (release.versions ?? []).map((one: { repo: string }) => one.repo);
     for (const id of release.changeIds ?? []) {
-      const said = ((changes.get(id)?.decisionIds ?? []) as string[]).map((d) => decisions.get(d)).filter((d) => d?.status === "DECIDED" && d.at).map((d) => new Date(d.at).getTime());
+      const said = ((changes.get(id)?.decisionIds ?? []) as string[]).map((d) => decisions.get(d)).filter((d) => d?.status === "ANSWERED" && d.decidedAt).map((d) => new Date(d.decidedAt).getTime());
       if (!said.length) continue;
       const lead = (new Date(release.shippedAt).getTime() - Math.min(...said)) / 86_400_000;
       for (const repo of repos) days.set(repo, [...(days.get(repo) ?? []), lead]);

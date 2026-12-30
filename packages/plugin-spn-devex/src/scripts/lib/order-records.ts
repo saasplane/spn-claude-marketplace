@@ -13,8 +13,9 @@ import { priceOf } from "./model-prices.ts";
 import type { Line } from "./cost.ts";
 
 export const DATASET = join("data", "datasets", "spn-workstreams");
-export const ORDER_FOLDER = "workstreams-order";
-export const WORKSTREAM_FOLDER = "workstreams-workstream";
+/** The folders of Support's `WORKSTREAM_ORDER` and `WORKSTREAM` record types: each code in lowercase with dashes. */
+export const ORDER_FOLDER = "workstream-order";
+export const WORKSTREAM_FOLDER = "workstream";
 /** The usage log of the dataset: Support's `WORKSTREAMS_USAGE`, a LOG with one part for each login (`<login>.jsonl`), listed in its `files.jsonl`. */
 export const USAGE_FOLDER = "workstreams-usage";
 
@@ -40,13 +41,13 @@ export type Order = {
   review?: { lens: string; by: string; at: string; result: string } | null; mergeCommit?: string | null;
 };
 /**
- * One line of the usage log: the contract's `SPDSTWorkstreamsUsage` of Support 30.0.1 — the day, login and stage, the hours, tokens, cost and helper runs, and the three fields 30.0.1
- * added: the `workstream` number and the `order` the work belongs to (null where it belongs to none), and the `unpricedTurns`, the turns whose model has no price. `cost` is the
+ * One line of the usage log: the contract's `SPDSTWorkstreamsUsage` — the day, login and stage, the hours, tokens, cost and helper runs; the `workstream` id (a digit string),
+ * the `deliverable` and the `order` the work belongs to (null where it belongs to none), and the `unpricedTurns`, the turns whose model has no price. `cost` is the
  * priced turns' sum and never a null. A line written before 30.0.1 holds none of the three; a reader takes a missing one as null (and `unpricedTurns` as 0).
  */
 export type UsageLine = {
   day: string; login: string; stage: string; agentHours: number; tokensIn: number; tokensOut: number; cost: number; helperRuns: number;
-  workstream?: number | null; order?: string | null; unpricedTurns?: number | null;
+  workstream?: string | null; deliverable?: string | null; order?: string | null; unpricedTurns?: number | null;
 };
 
 const present = (value: unknown): value is string => typeof value === "string" && value.trim() !== "";
@@ -296,9 +297,9 @@ export function usageLines(lines: readonly Line[], login: string, fallback: stri
   for (const one of lines) {
     if (!one.at) continue;
     const day = dayOf(one.at), stage = usageStage(one, fallback);
-    const workstream = workstreamOf(one), order = orderOf(one);
-    const key = `${day}|${stage}|${workstream ?? ""}|${order ?? ""}`;
-    const held = groups.get(key) ?? { day, login, stage, agentHours: 0, tokensIn: 0, tokensOut: 0, cost: 0, helperRuns: 0, workstream, order, unpricedTurns: 0, agents: new Set<string>() };
+    const workstream = workstreamOf(one), order = orderOf(one), deliverable = deliverableOf(one);
+    const key = `${day}|${stage}|${workstream ?? ""}|${deliverable ?? ""}|${order ?? ""}`;
+    const held = groups.get(key) ?? { day, login, stage, agentHours: 0, tokensIn: 0, tokensOut: 0, cost: 0, helperRuns: 0, workstream, deliverable, order, unpricedTurns: 0, agents: new Set<string>() };
     held.agentHours += one.ms / 3_600_000;
     held.tokensIn += one.input + one.cacheWrite;
     held.tokensOut += one.output;
@@ -308,16 +309,18 @@ export function usageLines(lines: readonly Line[], login: string, fallback: stri
     groups.set(key, held);
   }
   return [...groups.values()].map(({ agents, ...line }) => ({ ...line, agentHours: round(line.agentHours), cost: round(line.cost, 4), helperRuns: agents.size }))
-    .sort((a, b) => a.day.localeCompare(b.day) || a.stage.localeCompare(b.stage) || (a.workstream ?? 0) - (b.workstream ?? 0) || (a.order ?? "").localeCompare(b.order ?? ""));
+    .sort((a, b) => a.day.localeCompare(b.day) || a.stage.localeCompare(b.stage) || Number(a.workstream ?? 0) - Number(b.workstream ?? 0) || Number(a.deliverable ?? 0) - Number(b.deliverable ?? 0) || (a.order ?? "").localeCompare(b.order ?? ""));
 }
 
-/** The workstream number a telemetry line belongs to (the ledger keys it by number), or null for work outside a workstream. */
-const workstreamOf = (line: Pick<Line, "workstream">): number | null => (line.workstream !== null && /^\d+$/.test(line.workstream) ? Number(line.workstream) : null);
+/** The workstream id a telemetry line belongs to, a digit string (`55`), or null for work outside a workstream. */
+const workstreamOf = (line: Pick<Line, "workstream">): string | null => (line.workstream !== null && /^\d+$/.test(line.workstream) ? String(Number(line.workstream)) : null);
+/** The deliverable a telemetry line was spent on: its `deliverable` tag where that is a deliverable's id, a digit string, else null. */
+const deliverableOf = (line: Pick<Line, "part">): string | null => (line.part !== null && /^\d+$/.test(line.part) ? line.part : null);
 /** The order a telemetry line belongs to: its part where that is an order id (`<change>-O<n>`), else null. */
 const orderOf = (line: Pick<Line, "part">): string | null => (line.part !== null && /-O\d+$/.test(line.part) ? line.part : null);
 
 export const usageFile = (records: string, login: string): string => join(records, USAGE_FOLDER, `${login}.jsonl`);
-const usageKey = (one: Pick<UsageLine, "day" | "login" | "stage" | "workstream" | "order">): string => `${one.day}|${one.login}|${one.stage}|${one.workstream ?? ""}|${one.order ?? ""}`;
+const usageKey = (one: Pick<UsageLine, "day" | "login" | "stage" | "workstream" | "deliverable" | "order">): string => `${one.day}|${one.login}|${one.stage}|${one.workstream ?? ""}|${one.deliverable ?? ""}|${one.order ?? ""}`;
 /** A person's day and stage, whatever the workstream and the order: where a line written before 30.0.1 holds the whole of it. */
 const dayStageKey = (one: Pick<UsageLine, "day" | "login" | "stage">): string => `${one.day}|${one.login}|${one.stage}`;
 const unpriced = (one: Pick<UsageLine, "unpricedTurns">): number => one.unpricedTurns ?? 0;
@@ -362,7 +365,7 @@ export function appendUsage(records: string, login: string, lines: readonly Usag
   for (const one of lines) {
     const whole = legacy.has(dayStageKey(one));
     const key = whole ? dayStageKey(one) : usageKey(one);
-    incoming.set(key, sum(incoming.get(key), whole ? { ...one, workstream: null, order: null } : one));
+    incoming.set(key, sum(incoming.get(key), whole ? { ...one, workstream: null, deliverable: null, order: null } : one));
   }
   const fresh: UsageLine[] = [];
   for (const [key, one] of incoming) {

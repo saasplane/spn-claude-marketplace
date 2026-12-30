@@ -9,11 +9,13 @@
 //   <devex>/usage/<person>.json                          { "rows": [ { "on", "stages", "tokens", "costInr" } ] }                   lines with no workstream, all in stages.NONE; no person, no arc, the file name says whose
 //
 // With `usage.recordPerson` false the workstream rows say `person: null` and the other rows go in `usage/workspace.json`; so they do where no Git email is set.
-// A workstream row is keyed by day, person and arc. The command writes or replaces only its own person's rows and file, and never touches another person's.
+// This is the arc-shaped workstream's roll-up: a workstream of the dataset has its usage lines appended by `workstream order usage`, cut by workstream, deliverable and
+// stage, and its totals show on the Insights site only, so `roll` refuses one. A workstream row is keyed by day, person and arc. The command writes or replaces only its own person's rows and file, and never touches another person's.
 // `stages` holds hours of model time, to 2 decimals (IDEATE, BUILD, TEST, DELIVER, NONE). `tokens` is input + output + cache writes; cache reads stay out of it and are still priced into `costInr`. `costInr` is the priced cost times `usage.inrPerUsd` of `.spndevex/state.json`, and null
 // where the setting or a price is missing. The local log itself holds no person.
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { recordsOf } from "../../lib/order-records.ts";
 import { basename, join } from "node:path";
 import { type Action, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { WORKSTREAMS } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
@@ -61,6 +63,8 @@ export function rowsOf(lines: ReturnType<typeof readLines>, workstream: string, 
 function roll(args: string[]): number {
   const words = readWords(args);
   if (words.paths.length > 1) throw new UsageFault("takes one workstream.");
+  const held = (() => { const at = workspaceOf(); const records = at ? recordsOf(at) : null; return records !== null && /^[1-9]\d*$/.test(words.paths[0] ?? "") && existsSync(join(records, "workstream", `${words.paths[0]}.json`)); })();
+  if (held) throw new UsageFault(`rolls no usage for workstream ${words.paths[0]} of the dataset: its lines are appended by \`workstream order usage\`, and its totals show on the Insights site only.`);
   const ws = workstreamNamed(words.paths[0]);
   const root = workspaceOf();
   if (!root) throw new UsageFault("runs inside a workspace.");

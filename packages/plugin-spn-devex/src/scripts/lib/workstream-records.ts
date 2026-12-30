@@ -1,127 +1,152 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An order's `patch/` holds entries (RULE.DEVEX.WORKSPACE.326)
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-// The pages, parts, decisions, changes and releases of a DOMAINS workstream, as one file each of the `spn-workstreams` dataset (`workstreams-<type>/<id>.json`), beside
-// the orders of `order-records.ts`. A record's id is `<type><day>-<login>-<n>` (F4.20), so two people's ids never meet; every write appends a line of `by` and `at` to the
-// record's `events.jsonl`, and there is no other way to change a record (RULE.DEVEX.WORKSPACE.732). The pure parts take and return values and touch no file.
+// The records of a workstream of the `spn-workstreams` dataset, as Support's contracts hold them: the Workstream, its Overview, its Pages, their Deliverables, its
+// Decisions, Changes, Releases and Measures, its Samples, Orders and Facts. A record is one file of its record type's folder, the type's code in lowercase with dashes
+// (`WORKSTREAM_PAGE` is `records/workstream-page/<id>.json`), and its id is a digit string: a workstream's is its number, an Overview's is its workstream's, and every
+// other id is one past the highest its type holds. Every record is written through the dataset command, `spnutils data record add|update`, which checks it against its
+// contract and writes nothing it refuses, a text member as `@<file>`; each write then appends a line of `by` and `at` to the record's `events.jsonl`
+// (RULE.DEVEX.WORKSPACE.732), and there is no other way to change a record. The person is the GitHub handle (`person.ts`). The pure parts take and return values.
 
+import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { writeWhole } from "./workstream.ts";
-import { LENSES, ensureUnion } from "./order-records.ts";
+import { ensureUnion } from "./order-records.ts";
 
-export type RecordType = "page" | "part" | "decision" | "change" | "release" | "fact" | "correction";
-/** The id letter of each record type. */
-export const LETTER: Record<RecordType, string> = { page: "P", part: "T", decision: "D", change: "C", release: "R", fact: "F", correction: "K" };
+/** The dataset every workstream record belongs to: its code, as `spnutils data record` takes it. */
+export const DATASET_CODE = "spn-workstreams";
 
-export const DOMAINS = ["PRODUCT", "APPS", "INFRA", "SURFACE", "ANALYTICS"] as const;
-export const PART_KINDS = ["PURPOSE", "DOMAIN", "CONSTRUCT", "JOURNEY", "GOALS", "MODULE", "APP", "PACKAGE", "NODE", "SCREEN", "FLOW", "UNIT", "LANGUAGE", "DASHBOARD", "REPORT", "SOURCE"] as const;
-export const PART_STATUS = ["DRAFT", "READY", "DECIDED", "LANDED"] as const;
-export const DECISION_KINDS = ["QUESTION", "SUGGESTION"] as const;
+/** Each record type a workstream command writes or reads, and its code in the dataset (Support's `known-support.ts`). */
+export const CODES = {
+  workstream: "WORKSTREAM",
+  overview: "WORKSTREAM_OVERVIEW",
+  page: "WORKSTREAM_PAGE",
+  deliverable: "WORKSTREAM_DELIVERABLE",
+  decision: "WORKSTREAM_DECISION",
+  change: "WORKSTREAM_CHANGE",
+  release: "WORKSTREAM_RELEASE",
+  measure: "WORKSTREAM_MEASURE",
+  sample: "WORKSTREAM_SAMPLE",
+  order: "WORKSTREAM_ORDER",
+  fact: "WORKSTREAM_FACT",
+  correction: "WORKSTREAMS_CORRECTION",
+} as const;
+export type RecordType = keyof typeof CODES;
 
-/** The lenses whose findings a part of a domain needs before it is DECIDED (F4.16): the page's domain decides which. */
-export const DOMAIN_LENSES: Record<string, readonly string[]> = {
-  PRODUCT: ["product", "voice"], SURFACE: ["ux", "ui", "voice"], APPS: ["architect", "server-dev", "web-dev"], INFRA: ["infra", "trust"], ANALYTICS: ["data", "product"],
+/** The members of each record type held as Markdown by reference (`<id>/<member>.md`), which the dataset command takes as `@<file>`. */
+export const TEXT_MEMBERS: Partial<Record<RecordType, readonly string[]>> = { overview: ["body"], page: ["body"], release: ["note"], sample: ["body"], order: ["brief", "report"] };
+
+/** The domains of a page, in their order (the contract's `SPDevExWorkstreamDomainType`); a CUSTOM page holds no deliverable. */
+export const DOMAINS = ["PRODUCT", "SURFACE", "APPS", "INFRA", "ANALYTICS", "CUSTOM"] as const;
+/** The kinds of a deliverable, from its page's domain's list (the contract's `SPDevExWorkstreamDeliverableKindType`); a Surface one is named by its layer. */
+export const DELIVERABLE_KINDS: Record<string, readonly string[]> = {
+  PRODUCT: ["PURPOSE", "DOMAIN", "CONSTRUCT", "JOURNEY", "GOALS"],
+  SURFACE: ["LANGUAGE", "LAYOUT", "FLOW", "SCREEN", "PAGE", "CONTAINER", "WIDGET", "COMPONENT", "OVERLAY"],
+  APPS: ["MODULE", "APP", "PACKAGE"],
+  INFRA: ["NODE"],
+  ANALYTICS: ["DASHBOARD", "REPORT", "SOURCE"],
+  CUSTOM: [],
 };
+export const DECISION_KINDS = ["QUESTION", "SUGGESTION", "DIRECTION"] as const;
+export const DECISION_STATUS = ["OPEN", "ANSWERED", "PARKED", "DROPPED"] as const;
+export const CHANGE_IMPACTS = ["ADDITIVE", "BREAKING"] as const;
+export const WORKSTREAM_STATUS = ["BACKLOG", "OPEN", "PAUSED", "CLOSED"] as const;
 
-export const folderOf = (type: RecordType | "workstream"): string => `workstreams-${type}`;
+/** A record type's folder: its code in lowercase with dashes, as the dataset derives it (`WORKSTREAM_PAGE` → `workstream-page`). */
+export const folderOf = (type: RecordType): string => CODES[type].toLowerCase().replace(/[^a-z0-9]+/g, "-");
 export const recordFile = (records: string, type: RecordType, id: string): string => join(records, folderOf(type), `${id}.json`);
 
-/** The next id of a person's day for a type: `<letter><yyyymmdd>-<login>-<n>`, counting what the dataset already holds. */
-export function nextId(records: string, type: RecordType, login: string, day: string): string {
-  const stem = `${LETTER[type]}${day.replaceAll("-", "")}-${login}-`;
-  let held = 0;
-  try { held = readdirSync(join(records, folderOf(type))).filter((name) => name.endsWith(".json") && name.startsWith(stem)).length; } catch { /* none yet */ }
-  return `${stem}${held + 1}`;
+/** Whether an id is a digit string, as every id of the dataset is (`55`, never `055` or `55-search`). */
+export const isDigitId = (id: unknown): id is string => typeof id === "string" && /^(0|[1-9]\d*)$/.test(id);
+
+/** The next id of a record type: one past the highest digit id its folder holds, as a digit string; `1` for an empty one. */
+export function nextId(records: string, type: RecordType): string {
+  let top = 0;
+  try {
+    for (const name of readdirSync(join(records, folderOf(type)))) {
+      const made = /^(\d+)\.json$/.exec(name);
+      if (made) top = Math.max(top, Number(made[1]));
+    }
+  } catch { /* none yet */ }
+  return String(top + 1);
 }
 
 export function read<T = any>(records: string, type: RecordType, id: string): T | null {
   try { return JSON.parse(readFileSync(recordFile(records, type, id), "utf8")) as T; } catch { return null; }
 }
 
-/** Every record of a type, in id order. */
-export function all<T = any>(records: string, type: RecordType | "workstream"): T[] {
+/** Every record of a type, in id order (by number). */
+export function all<T = any>(records: string, type: RecordType): T[] {
   let names: string[] = [];
-  try { names = readdirSync(join(records, folderOf(type))).filter((name) => name.endsWith(".json")).sort(); } catch { return []; }
+  try { names = readdirSync(join(records, folderOf(type))).filter((name) => name.endsWith(".json") && name !== "files.jsonl"); } catch { return []; }
+  names.sort((a, b) => (Number.parseInt(a, 10) || 0) - (Number.parseInt(b, 10) || 0) || a.localeCompare(b));
   return names.flatMap((name) => { try { return [JSON.parse(readFileSync(join(records, folderOf(type), name), "utf8")) as T]; } catch { return []; } });
 }
 
-/** Writes a record whole and appends the event line: who did what, when. */
-export function save(records: string, type: RecordType, record: { id: string }, by: string, what: string, detail: Record<string, unknown> = {}): void {
-  writeWhole(recordFile(records, type, record.id), `${JSON.stringify(record, null, 2)}\n`);
+/** The repository a records folder stands in: `<repo>/data/datasets/<code>/records`. The dataset command runs there, so it writes this checkout's `data/`. */
+export const repositoryOf = (records: string): string => dirname(dirname(dirname(dirname(records))));
+
+/**
+ * The words of one dataset-command write, pure: `data record add <dataset> <CODE> --id <id> --set …` for a record its folder does not hold, else
+ * `data record update <dataset> <CODE> <id> --set …`. A member is set as JSON (`title="Search"`, `order=2`, `deliverableIds=["3"]`), so a digit string stays a string;
+ * a text member takes `@<file>` from `texts`, is cleared with `null` on an add that gives none, and is left as it stands on an update that gives none.
+ */
+export function writeWords(type: RecordType, record: Record<string, unknown>, isNew: boolean, texts: Record<string, string> = {}): string[] {
+  const id = String(record.id);
+  const textMembers = TEXT_MEMBERS[type] ?? [];
+  const sets: string[] = [];
+  for (const [member, value] of Object.entries(record)) {
+    if (member === "id" || textMembers.includes(member)) continue;
+    sets.push(`${member}=${JSON.stringify(value ?? null)}`);
+  }
+  for (const member of textMembers) {
+    if (texts[member] !== undefined) sets.push(`${member}=@${texts[member]}`);
+    else if (isNew) sets.push(`${member}=null`);
+  }
+  const head = isNew ? ["data", "record", "add", DATASET_CODE, CODES[type], "--id", id] : ["data", "record", "update", DATASET_CODE, CODES[type], id];
+  return [...head, ...sets.flatMap((one) => ["--set", one])];
+}
+
+/**
+ * Writes a record through the dataset command (add when its folder holds no file of its id, else update), then appends the event line: who did what, when.
+ * A refusal of the dataset command is the command's refusal, in its words, and nothing is written.
+ */
+export function save(records: string, type: RecordType, record: { id: string } & Record<string, unknown>, by: string, what: string, detail: Record<string, unknown> = {}, texts: Record<string, string> = {}): void {
+  if (!isDigitId(record.id)) throw new UsageFault(`writes no ${CODES[type]}: \`${record.id}\` is no digit string, and every id of the dataset is one.`);
+  const isNew = !existsSync(recordFile(records, type, record.id));
+  try {
+    execFileSync("spnutils", writeWords(type, record, isNew, texts), { cwd: repositoryOf(records), encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 16 * 1024 * 1024, timeout: 120_000 });
+  } catch (thrown) {
+    const said = String((thrown as { stderr?: string }).stderr ?? "").trim() || String((thrown as { stdout?: string }).stdout ?? "").trim() || (thrown as Error).message;
+    throw new UsageFault(`writes no ${CODES[type]} ${record.id}: the dataset command refused it:\n${said}`);
+  }
   const log = join(records, folderOf(type), record.id, "events.jsonl");
   mkdirSync(dirname(log), { recursive: true });
   appendFileSync(log, `${JSON.stringify({ at: new Date().toISOString(), by, what, ...detail })}\n`);
 }
 
-/** A text kept by reference (`<id>/today.md`), written whole. */
-export function saveText(records: string, type: RecordType, id: string, name: string, text: string): string {
-  const file = join(records, folderOf(type), id, name);
-  writeWhole(file, text.endsWith("\n") ? text : `${text}\n`);
-  return `${id}/${name}`;
-}
-
 const text = (value: unknown): value is string => typeof value === "string" && value.trim() !== "";
+
+/** The workstream record of an id, or null. */
+export const workstreamOf = (records: string, workstream: string): any => read(records, "workstream", workstream);
 
 /** A fault, or null: the workstream record names `login` as its owner. */
 export function ownerFault(records: string, workstream: string, login: string, what: string): string | null {
-  const one = (() => { try { return JSON.parse(readFileSync(join(records, "workstreams-workstream", `${workstream}.json`), "utf8")); } catch { return null; } })();
+  const one = workstreamOf(records, workstream);
   if (one === null) return `finds no workstream \`${workstream}\` in the dataset.`;
   if (one.owner && one.owner !== login) return `${what} is the workstream owner's (${one.owner}); ${login} asks them.`;
   return null;
 }
 
-// ---------------------------------------------------------------------------- parts
-
-/** The lens findings of a part, from its `findings.jsonl`. */
-export function findingsOf(records: string, partId: string): { lens: string; by: string; at: string; result: string }[] {
-  const file = join(records, folderOf("part"), partId, "findings.jsonl");
-  if (!existsSync(file)) return [];
-  return readFileSync(file, "utf8").split("\n").filter(Boolean).flatMap((line) => { try { return [JSON.parse(line)]; } catch { return []; } });
-}
-
-export function addFinding(records: string, partId: string, lens: string, by: string, result: string): string | null {
-  if (!(LENSES as readonly string[]).includes(lens)) return `a lens is one of ${LENSES.join(", ")}.`;
-  if (!text(result)) return "a finding needs `--result`: what the lens found.";
-  const file = join(records, folderOf("part"), partId, "findings.jsonl");
-  mkdirSync(dirname(file), { recursive: true });
-  appendFileSync(file, `${JSON.stringify({ lens, by, at: new Date().toISOString(), result })}\n`);
-  return null;
-}
-
-/**
- * A part's status moves one step forward (DRAFT, READY, DECIDED, LANDED). READY → DECIDED needs the findings of the lenses of the page's domain (F4.16); a part with no
- * domain (a custom page) needs none. A fault, or null where the move stands.
- */
-export function partMoveFault(part: { status: string }, domain: string | null, to: string, found: readonly string[]): string | null {
-  const from = PART_STATUS.indexOf(part.status as never), next = PART_STATUS.indexOf(to as never);
-  if (next < 0) return `a status is one of ${PART_STATUS.join(", ")}.`;
-  if (next !== from + 1) return `a part moves one step at a time: ${part.status} → ${PART_STATUS[from + 1] ?? "nothing"}.`;
-  if (to === "DECIDED") {
-    const need = domain === null ? [] : DOMAIN_LENSES[domain] ?? [];
-    const missing = need.filter((lens) => !found.includes(lens));
-    if (missing.length) return `cannot be DECIDED with no finding from ${missing.join(", ")} (a ${domain} part needs ${need.join(", ")}); record each with \`part finding\`.`;
-  }
-  return null;
-}
-
 // ---------------------------------------------------------------------------- decisions
 
-/** Who may decide: the decision's named decider, else the workstream owner. */
+/** Who may decide: the decision's named decider, else the workstream owner; an answered or dropped decision is not decided again. */
 export function deciderFault(decision: { decider: string | null; status: string; id: string }, ownerOfWorkstream: string | null, login: string): string | null {
   const who = decision.decider ?? ownerOfWorkstream;
   if (who !== null && who !== login) return `${decision.id} is ${who}'s to decide, not ${login}'s.`;
-  if (decision.status === "DECIDED" || decision.status === "DROPPED") return `${decision.id} is already ${decision.status}.`;
+  if (decision.status === "ANSWERED" || decision.status === "DROPPED") return `${decision.id} is already ${decision.status}.`;
   return null;
-}
-
-/**
- * The next question number of a workstream, `Q<n>`: one past the highest number a QUESTION decision holds (Support 30.0.1 stores it in `number`), and never below the count of its
- * QUESTION decisions, which is where a question written before the field existed counts.
- */
-export function nextQuestion(decisions: readonly { workstreamId: string; kind: string; number?: number | null }[], workstream: string): number {
-  const asked = decisions.filter((one) => one.workstreamId === workstream && one.kind === "QUESTION");
-  return Math.max(asked.length, ...asked.map((one) => one.number ?? 0)) + 1;
 }
 
 /** `decision add --file` lines: `quote | binds` — the developer's quoted words, then what they bind (optional). Blank and `#` lines are skipped. */
@@ -145,14 +170,14 @@ import { workspaceOf } from "./workstream.ts";
 import { recordsOf } from "./order-records.ts";
 import { shareWhenDone } from "./record-share.ts";
 
-/** The workspace, the dataset's records and the signed-in login a writing command needs, or a usage fault saying which is missing. */
+/** The workspace, the dataset's records and the signed-in person (the GitHub handle) a writing command needs, or a usage fault saying which is missing. */
 export function writer(): { root: string; records: string; login: string } {
   const root = workspaceOf();
   if (!root) throw new UsageFault("runs inside a workspace.");
   const records = recordsOf(root);
   if (!records) throw new UsageFault("finds no `spn-workstreams` dataset in the devex repository beside the workspace.");
   const login = currentPerson(root);
-  if (!login) throw new UsageFault("needs a login: set `git config user.email` and the workspace's `usage.recordPerson`.");
+  if (!login) throw new UsageFault("needs a person: sign the GitHub CLI in (`gh auth login`), or set `git config user.email`, and the workspace's `usage.recordPerson`.");
   shareWhenDone(records, login);
   return { root, records, login };
 }
@@ -181,22 +206,21 @@ export function supportAtLeast(major: number, minor: number, patch: number, pin:
   return c >= patch;
 }
 
-/** The LOG record types: a part for each workstream, `workstreams-<type>/<workstreamId>.jsonl`, listed in `files.jsonl`, appended and merged by union. */
+/** The LOG record types: a part for each workstream, `<folder>/<workstreamId>.jsonl`, listed in `files.jsonl`, appended and merged by union. */
 const LOGS = {
-  fact: { code: "WORKSTREAMS_FACT", name: "Facts", description: "A fact read while ideating, pinned to its commit; one part for each workstream.", contract: "SPDSTWorkstreamsFact", title: "fact" },
-  correction: { code: "WORKSTREAMS_CORRECTION", name: "Corrections", description: "A correction the developer made on something already answered; one part for each workstream.", contract: "SPDSTWorkstreamsCorrection", title: "said" },
+  fact: { code: CODES.fact, name: "Facts", description: "A fact read while ideating, pinned to its commit; one part for each workstream.", contract: "SPDSTWorkstreamFact", title: "fact" },
+  correction: { code: CODES.correction, name: "Corrections", description: "A correction the developer made on something already answered; one part for each workstream.", contract: "SPDSTWorkstreamsCorrection", title: "said" },
 } as const;
 
-/** One line of a LOG type's part for a workstream: its id (`<letter><day>-<login>-<n>`, counted over every part), the line, the definition and the part listed. Returns the id. */
-export function appendLog(records: string, type: "fact" | "correction", workstream: string, login: string, day: string, line: Record<string, unknown>): string {
+/** One line of a LOG type's part for a workstream: its id (one past the highest id any part holds, a digit string), the line, the definition and the part listed. Returns the id. */
+export function appendLog(records: string, type: "fact" | "correction", workstream: string, line: Record<string, unknown>): string {
   const folder = join(records, folderOf(type));
-  const stem = `${LETTER[type]}${day.replaceAll("-", "")}-${login}-`;
-  let held = 0;
+  let top = 0;
   try {
     for (const name of readdirSync(folder).filter((one) => one.endsWith(".jsonl") && one !== "files.jsonl"))
-      held += readFileSync(join(folder, name), "utf8").split("\n").filter((one) => one.startsWith(`{"id":"${stem}`)).length;
+      for (const held of readFileSync(join(folder, name), "utf8").split("\n")) { const made = /^\{"id":"(\d+)"/.exec(held); if (made) top = Math.max(top, Number(made[1])); }
   } catch { /* none yet */ }
-  const id = `${stem}${held + 1}`;
+  const id = String(top + 1);
   mkdirSync(folder, { recursive: true });
   appendFileSync(join(folder, `${workstream}.jsonl`), `${JSON.stringify({ id, isActive: true, ...line })}\n`);
   const index = join(folder, "files.jsonl");

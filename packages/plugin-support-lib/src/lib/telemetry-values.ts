@@ -181,9 +181,9 @@ export function eventValue(name: unknown): SPDevExWorkspaceTelemetryEventType | 
   return CLAUDE_EVENTS[name] ?? known(SPDevExWorkspaceTelemetryEventType, name);
 }
 
-/** The workstream's number from its folder name (`042-restructure-first` is 42), or null where the value is not a workstream folder. */
+/** The workstream's number from its folder name (`042-restructure-first` is 42) or its dataset id (`55`), or null where the value is neither. */
 export function workstreamNumber(folder: unknown): number | null {
-  const found = typeof folder === "string" ? /^(\d{3})(?:-[a-z0-9][a-z0-9-]*)?$/.exec(folder) : null;
+  const found = typeof folder === "string" ? /^(\d{3})(?:-[a-z0-9][a-z0-9-]*)?$/.exec(folder) ?? /^([1-9]\d*)$/.exec(folder) : null;
   return found ? Number(found[1]) : null;
 }
 
@@ -196,13 +196,17 @@ export function arcSplit(folder: unknown): { arcType: SPDevExWorkstreamArcType |
 }
 
 /** The workstream and arc fields a row's head holds, from the folders a call touched. */
-export function workHead(workstream: unknown, arc: unknown): { workstream: number | null; arcType: SPDevExWorkstreamArcType | null; arc: number | null } {
-  return { workstream: workstreamNumber(held(workstream, WORKSTREAM_PATTERN)), ...arcSplit(held(arc, ARC_PATTERN)) };
+/** A row's head: the workstream's id as a digit string (`42`, the contract's), and its arc split into type and number. */
+export function workHead(workstream: unknown, arc: unknown): { workstream: string | null; arcType: SPDevExWorkstreamArcType | null; arc: number | null } {
+  const number = workstreamNumber(held(workstream, WORKSTREAM_PATTERN));
+  return { workstream: number === null ? null : String(number), ...arcSplit(held(arc, ARC_PATTERN)) };
 }
 
-/** Whether a row belongs to the workstream folder: its number matches, or (a row written before the split) its folder name does. */
+/** Whether a row belongs to the workstream folder: its id (a digit string, or a number in a row written before) matches, or (a row written before the split) its folder name does. */
 export function rowInWorkstream(row: { workstream?: unknown }, folder: string): boolean {
-  return typeof row.workstream === "number" ? row.workstream === workstreamNumber(folder) : row.workstream === folder;
+  if (typeof row.workstream === "number") return row.workstream === workstreamNumber(folder);
+  if (typeof row.workstream === "string" && /^\d+$/.test(row.workstream)) return Number(row.workstream) === workstreamNumber(folder);
+  return row.workstream === folder;
 }
 
 /** An arc's address (`N017`, `ideate`, `follow-ups`) as a row names its arc: by type and number, or (a row written before the split) by the address itself. */

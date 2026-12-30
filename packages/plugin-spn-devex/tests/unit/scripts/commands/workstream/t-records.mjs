@@ -1,114 +1,144 @@
-// `workstream page | part | decision | change | release` — the records of a DOMAINS workstream, each written by its command to the workstreams dataset, one file a record.
+// `workstream overview | page | deliverable | decision | change | release | fact | correction` — the records of a workstream of the `spn-workstreams` dataset, each
+// written by its command through the dataset command (the stand-in `spnutils` of `helpers/bin/`), one file a record, every id a digit string.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { workspace } from "../../../../helpers/fixture.mjs";
-import { cli } from "../../../../helpers/workstream-fixture.mjs";
-import { partMoveFault, deciderFault, parseTold, nextId, appendLog, supportAtLeast, nextQuestion, SUPPORT_PIN } from "../../../../../src/scripts/lib/workstream-records.ts";
+import { STAND_IN_BIN, cli, writeCatalogue } from "../../../../helpers/workstream-fixture.mjs";
+import { deciderFault, parseTold, nextId, appendLog, supportAtLeast, writeWords, folderOf, isDigitId, SUPPORT_PIN } from "../../../../../src/scripts/lib/workstream-records.ts";
+import { overviewFaults } from "../../../../../src/scripts/commands/workstream/overview.ts";
+import { pageFaults } from "../../../../../src/scripts/commands/workstream/page.ts";
+import { proofsOf } from "../../../../../src/scripts/commands/workstream/release.ts";
 
 let failed = 0;
 let total = 0;
 const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
-console.log("\n=== a part is DECIDED only with its lenses' findings");
-ok("[MKT.SCRIPTS.760] red: READY to DECIDED with no finding is refused, naming the lenses", /product, voice/.test(partMoveFault({ status: "READY" }, "PRODUCT", "DECIDED", []) ?? ""));
-ok("[MKT.SCRIPTS.760] red: a missing lens is named", /voice/.test(partMoveFault({ status: "READY" }, "PRODUCT", "DECIDED", ["product"]) ?? ""));
-ok("[MKT.SCRIPTS.760] green: READY to DECIDED with every lens of the domain", partMoveFault({ status: "READY" }, "SURFACE", "DECIDED", ["ux", "ui", "voice"]) === null);
-ok("[MKT.SCRIPTS.760] red: a part moves one step at a time", /one step/.test(partMoveFault({ status: "DRAFT" }, "PRODUCT", "DECIDED", []) ?? ""));
+console.log("\n=== the records and their words, pure");
+ok("[MKT.SCRIPTS.760] green: a record type's folder is its code in lowercase with dashes", folderOf("page") === "workstream-page" && folderOf("workstream") === "workstream" && folderOf("deliverable") === "workstream-deliverable");
+ok("[MKT.SCRIPTS.760] green: an id is the next digit string of its type", nextId("/nowhere", "decision") === "1" && isDigitId("55") && !isDigitId("055") && !isDigitId("55-search"));
+const words = writeWords("page", { id: "3", isActive: true, workstreamId: "55", title: "Search", order: 2, body: "file:body.md" }, true, {});
+ok("[MKT.SCRIPTS.760] green: a write sets each member as JSON, so a digit string stays a string, and clears an untold text member on an add",
+  words.slice(0, 6).join(" ") === "data record add spn-workstreams WORKSTREAM_PAGE --id" && words.includes('workstreamId="55"') && words.includes("order=2") && words.includes("body=null"), words.join(" "));
+const update = writeWords("overview", { id: "55", goal: "g" }, false, { body: "/tmp/b.md" });
+ok("[MKT.SCRIPTS.760] green: an update names the id and takes a text member as @<file>", update.slice(0, 6).join(" ") === "data record update spn-workstreams WORKSTREAM_OVERVIEW 55" && update.includes("body=@/tmp/b.md"));
+const body = "## Why\nIt costs.\n## What\nA picture.\n## How\nPieces.\n## Risks\nNone.\n";
+ok("[MKT.SCRIPTS.760] green: an Overview reads Why, What, How and Risks", overviewFaults(body).length === 0);
+ok("[MKT.SCRIPTS.760] red: an Overview out of order, or with a heading empty, is refused", overviewFaults("## What\nx\n## Why\nx\n## How\nx\n## Risks\nx\n").length > 0 && overviewFaults(body.replace("Pieces.", "")).length > 0);
+ok("[MKT.SCRIPTS.760] green: a domain page reads Today, Proposed and Where it lands; a custom page needs a heading of its own",
+  pageFaults("APPS", "## Today\nx\n## Proposed\n### Orders\nx\n## Where it lands\nx\n").length === 0 && pageFaults("CUSTOM", "## A study\nx\n").length === 0 && pageFaults("APPS", "## A study\nx\n").length > 0);
+ok("[MKT.SCRIPTS.763] green: a proof is passed of total", proofsOf(["4=3/5"]).get("4")?.passed === 3);
+ok("[MKT.SCRIPTS.763] red: more passed than total is refused", (() => { try { proofsOf(["4=6/5"]); return false; } catch { return true; } })());
 
 console.log("\n=== only the decider decides");
-ok("[MKT.SCRIPTS.761] red: another login is refused", /ana's to decide/.test(deciderFault({ id: "D1", decider: null, status: "PROPOSED" }, "ana", "bo") ?? ""));
-ok("[MKT.SCRIPTS.761] green: the named decider decides", deciderFault({ id: "D1", decider: "bo", status: "PROPOSED" }, "ana", "bo") === null);
-ok("[MKT.SCRIPTS.761] red: a decided decision is not decided again", /already DECIDED/.test(deciderFault({ id: "D1", decider: null, status: "DECIDED" }, "ana", "ana") ?? ""));
+ok("[MKT.SCRIPTS.761] red: another login is refused", /ana's to decide/.test(deciderFault({ id: "1", decider: null, status: "OPEN" }, "ana", "bo") ?? ""));
+ok("[MKT.SCRIPTS.761] green: the named decider decides", deciderFault({ id: "1", decider: "bo", status: "OPEN" }, "ana", "bo") === null);
+ok("[MKT.SCRIPTS.761] red: an answered decision is not decided again", /already ANSWERED/.test(deciderFault({ id: "1", decider: null, status: "ANSWERED" }, "ana", "ana") ?? ""));
 ok("[MKT.SCRIPTS.761] green: a told line is the quote and what it binds", parseTold("# c\nRetire the arc? | Q4\nKeep it\n")[0].binds === "Q4" && parseTold("only one part")[0].binds === null && "fault" in parseTold("| no quote"));
-ok("[MKT.SCRIPTS.760] green: an id is the type letter, the day, the login and a count", nextId("/nowhere", "decision", "ana", "2026-12-28") === "D20261228-ana-1");
 
 console.log("\n=== the commands write the dataset");
 {
-  const root = workspace("records-cli", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) });
+  // The devex repository is declared under the manifest's old name and its new one, so the case reads whichever the tree names.
+  const root = workspace("records-cli", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }), "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) });
+  writeCatalogue(root, [{ code: "SRC.LATENCY" }]);
   const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
-  mkdirSync(join(records, "workstreams-workstream"), { recursive: true });
-  writeFileSync(join(records, "workstreams-workstream", "51-x.json"), JSON.stringify({ id: "51-x", owner: "ana" }));
+  mkdirSync(join(records, "workstream"), { recursive: true });
+  writeFileSync(join(records, "workstream", "51.json"), JSON.stringify({ id: "51", number: 51, subject: "x", owner: "ana", status: "OPEN" }));
   const mk = (login) => { const file = join(root, `gitconfig-${login}`); writeFileSync(file, `[user]\n\temail = ${login}@example.com\n`); return file; };
   const as = (login, extra = {}) => (...args) => cli(root, ["workstream", ...args], { GIT_CONFIG_GLOBAL: mk(login), ...extra });
   const ana = as("ana"), bo = as("bo");
-  const idOf = (out) => /\b([PTDCR]\d{8}-[a-z]+-\d+)/.exec(out)?.[1];
-  const page = ana("page", "add", "51-x", "--domain", "PRODUCT", "--title", "Product");
-  const pageId = idOf(page.out);
-  ok("[MKT.SCRIPTS.760] green: page add writes a page record and an event line", page.code === 0 && existsSync(join(records, "workstreams-page", `${pageId}.json`)) && existsSync(join(records, "workstreams-page", pageId, "events.jsonl")), page.out);
-  ok("[MKT.SCRIPTS.760] red: a second page of the same domain is refused", ana("page", "add", "51-x", "--domain", "PRODUCT", "--title", "Again").code !== 0);
-  const part = ana("part", "add", pageId, "--kind", "PURPOSE", "--title", "Why");
-  const partId = idOf(part.out);
-  ok("[MKT.SCRIPTS.760] green: part add writes the part with its Today and Proposed by reference", part.code === 0 && existsSync(join(records, "workstreams-part", partId, "today.md")), part.out);
-  ok("[MKT.SCRIPTS.760] green: part status READY", ana("part", "state", "set", partId, "READY").code === 0);
-  const early = ana("part", "state", "set", partId, "DECIDED");
-  ok("[MKT.SCRIPTS.760] red: part status DECIDED with no lens finding is refused", early.code !== 0 && /product, voice/.test(early.out), early.out);
-  ana("part", "finding", partId, "--lens", "product", "--result", "fits");
-  ana("part", "finding", partId, "--lens", "voice", "--result", "plain");
-  ok("[MKT.SCRIPTS.760] green: with both findings the part is DECIDED", ana("part", "state", "set", partId, "DECIDED").code === 0 && JSON.parse(readFileSync(join(records, "workstreams-part", `${partId}.json`), "utf8")).status === "DECIDED");
+  const rec = (folder, id) => JSON.parse(readFileSync(join(records, folder, `${id}.json`), "utf8"));
+  const idOf = (out, kind) => new RegExp(`${kind} (\\d+)`).exec(out)?.[1];
+  const file = (name, text) => { const at = join(root, name); writeFileSync(at, text); return at; };
 
-  const dec = ana("decision", "raise", "51-x", "--kind", "QUESTION", "--words", "Retire the arc?");
-  const decId = idOf(dec.out);
-  ok("[MKT.SCRIPTS.761] green: a question is numbered Q1 for its workstream", /Q1/.test(dec.out), dec.out);
+  const overview = ana("overview", "write", "51", "--goal", "Find a record fast", "--done-when", "p95 under 300 ms", "--kpis", "SRC.LATENCY", "--how", "SRC.LATENCY=A search reads one index so it answers fast", "--file", file("ov.md", body));
+  ok("[MKT.SCRIPTS.760] green: overview write writes the Overview under the workstream's id, its body by reference, and one Measure", overview.code === 0
+    && rec("workstream-overview", "51").goal === "Find a record fast" && rec("workstream-overview", "51").body === "file:body.md" && rec("workstream-measure", "1").kpi === "SRC.LATENCY", overview.out);
+  ok("[MKT.SCRIPTS.760] red: only the owner writes the Overview", bo("overview", "write", "51", "--goal", "g").code !== 0);
+  ok("[MKT.SCRIPTS.760] red: a KPI the catalogue lacks is refused", ana("overview", "write", "51", "--kpis", "NOPE.X", "--how", "NOPE.X=A b so c").code !== 0);
+
+  const page = ana("page", "add", "51", "--domain", "APPS", "--title", "Apps", "--description", "The search module.");
+  const pageId = idOf(page.out, "page");
+  ok("[MKT.SCRIPTS.760] green: page add writes a page record through the dataset command and an event line", page.code === 0 && pageId === "1"
+    && rec("workstream-page", pageId).domain === "APPS" && rec("workstream-page", pageId).workstreamId === "51" && existsSync(join(records, "workstream-page", pageId, "events.jsonl")), page.out);
+  ok("[MKT.SCRIPTS.760] red: a second page of the same domain is refused", ana("page", "add", "51", "--domain", "APPS", "--title", "Again").code !== 0);
+  ok("[MKT.SCRIPTS.760] red: a domain page whose body lacks its headings is refused", ana("page", "write", pageId, "--file", file("bad.md", "## Notes\nx\n")).code !== 0);
+  ok("[MKT.SCRIPTS.760] green: page write takes the body as @<file>", ana("page", "write", pageId, "--file", file("pg.md", "## Today\nx\n## Proposed\n### Search module\nx\n## Where it lands\nx\n")).code === 0
+    && existsSync(join(records, "workstream-page", pageId, "body.md")));
+  const custom = ana("page", "add", "51", "--domain", "CUSTOM", "--title", "A study");
+  const deliverable = ana("deliverable", "add", pageId, "--kind", "MODULE", "--title", "Search module", "--new");
+  const delId = idOf(deliverable.out, "deliverable");
+  ok("[MKT.SCRIPTS.760] green: deliverable add writes a deliverable of its page's domain list", deliverable.code === 0 && rec("workstream-deliverable", delId).kind === "MODULE" && rec("workstream-deliverable", delId).isNew === true, deliverable.out);
+  ok("[MKT.SCRIPTS.760] red: a kind outside the page's domain is refused", ana("deliverable", "add", pageId, "--kind", "SCREEN", "--title", "x").code !== 0);
+  ok("[MKT.SCRIPTS.760] red: a custom page holds no deliverable", ana("deliverable", "add", idOf(custom.out, "page"), "--kind", "MODULE", "--title", "x").code !== 0);
+  ok("[MKT.SCRIPTS.760] green: deliverable write links its page on the repository's site", ana("deliverable", "write", delId, "--link", "https://docs.test/search").code === 0 && rec("workstream-deliverable", delId).link === "https://docs.test/search");
+
+  const dec = ana("decision", "raise", "51", "--kind", "QUESTION", "--title", "Which engine", "--words", "Which engine first?", "--deliverable", delId);
+  const decId = /Q(\d+)/.exec(dec.out)?.[1];
+  ok("[MKT.SCRIPTS.761] green: a question is raised OPEN with its title, its words and its deliverables", dec.code === 0 && rec("workstream-decision", decId).status === "OPEN" && rec("workstream-decision", decId).deliverableIds[0] === delId, dec.out);
   const stranger = bo("decision", "answer", decId, "--words", "yes");
   ok("[MKT.SCRIPTS.761] red: a login that is not the owner cannot decide", stranger.code !== 0 && /ana's to decide/.test(stranger.out), stranger.out);
-  ok("[MKT.SCRIPTS.761] green: the owner decides", ana("decision", "answer", decId, "--words", "yes").code === 0);
-  const asked = ana("change", "open", "51-x", "--words", "retire it", "--decision", "D20990101-ana-9");
-  ok("[MKT.SCRIPTS.762] red: a change from a decision that does not exist is refused", asked.code !== 0);
-  const prop = idOf(ana("decision", "raise", "51-x", "--kind", "QUESTION", "--words", "something").out);
-  ok("[MKT.SCRIPTS.762] red: a change from a PROPOSED decision is refused", /only from a DECIDED/.test(ana("change", "open", "51-x", "--words", "w", "--decision", prop).out));
-  const opened = ana("change", "open", "51-x", "--words", "retire the arc", "--decision", decId, "--part", partId);
-  const changeId = idOf(opened.out);
-  ok("[MKT.SCRIPTS.762] green: a change opens from a DECIDED decision", opened.code === 0 && changeId, opened.out);
-  const fixed = ana("change", "fix", "51-x", "--part", partId, "--words", "say it plainly", "--repo", "spn-x");
-  ok("[MKT.SCRIPTS.762] green: a fix change writes one order with the committing steps", fixed.code === 0 && existsSync(join(records, "workstreams-order", "51-x-O1.json"))
-    && JSON.parse(readFileSync(join(records, "workstreams-order", "51-x-O1.json"), "utf8")).steps.map((s) => s.kind).join() === "WRITE,REVIEW,TEST,LAND", fixed.out);
+  ok("[MKT.SCRIPTS.761] green: the owner answers, in the decider's words", ana("decision", "answer", decId, "--words", "OpenSearch").code === 0 && rec("workstream-decision", decId).status === "ANSWERED" && rec("workstream-decision", decId).answer === "OpenSearch");
+  const open = /Q(\d+)/.exec(ana("decision", "raise", "51", "--kind", "QUESTION", "--title", "t", "--words", "something").out)?.[1];
+  ok("[MKT.SCRIPTS.762] red: a change from an OPEN decision is refused", /only from an ANSWERED/.test(ana("change", "open", "51", "--words", "w", "--impact", "ADDITIVE", "--decision", open).out));
+  ok("[MKT.SCRIPTS.762] red: a change names its impact", ana("change", "open", "51", "--words", "w", "--decision", decId).code !== 0);
+  ok("[MKT.SCRIPTS.762] red: a change's KPIs are among its workstream's Measures", ana("change", "open", "51", "--words", "w", "--impact", "ADDITIVE", "--decision", decId, "--kpis", "SRC.OTHER").code !== 0);
+  const opened = ana("change", "open", "51", "--words", "add the search module", "--impact", "ADDITIVE", "--decision", decId, "--deliverable", delId, "--kpis", "SRC.LATENCY");
+  const changeId = idOf(opened.out, "change");
+  ok("[MKT.SCRIPTS.762] green: a change opens from an ANSWERED decision with its impact, no proof and no pull request yet", opened.code === 0
+    && rec("workstream-change", changeId).impact === "ADDITIVE" && rec("workstream-change", changeId).proof === null && rec("workstream-change", changeId).pullRequests.length === 0, opened.out);
+  const fixed = ana("change", "fix", "51", "--deliverable", delId, "--words", "say it plainly", "--impact", "ADDITIVE", "--repo", "spn-x");
+  ok("[MKT.SCRIPTS.762] green: a fix change writes one order with the committing steps", fixed.code === 0 && existsSync(join(records, "workstream-order", "51-O1.json"))
+    && JSON.parse(readFileSync(join(records, "workstream-order", "51-O1.json"), "utf8")).steps.map((s) => s.kind).join() === "WRITE,REVIEW,TEST,LAND", fixed.out);
 
-  const planned = ana("release", "plan", "51-x", "--change", changeId);
-  const relId = idOf(planned.out);
+  const planned = ana("release", "plan", "51", "--change", changeId);
+  const relId = /release (\d+)/.exec(planned.out)?.[1];
   ok("[MKT.SCRIPTS.763] green: a release is planned with its number", planned.code === 0 && /number 1/.test(planned.out), planned.out);
-  const other = ana("change", "open", "51-x", "--words", "another", "--decision", decId);
-  ok("[MKT.SCRIPTS.763] red: a second release opens while one stands only if both are fixes", ana("release", "plan", "51-x", "--change", idOf(other.out)).code !== 0);
-  ok("[MKT.SCRIPTS.763] red: only the owner approves", bo("release", "approve", relId).code !== 0);
+  ok("[MKT.SCRIPTS.763] red: only the owner approves", bo("release", "approve", relId, "--proof", `${changeId}=3/5`).code !== 0);
   ok("[MKT.SCRIPTS.763] red: a release not approved does not ship", ana("release", "ship", relId, "--version", "spn-x=1.0.0").code !== 0);
-  ok("[MKT.SCRIPTS.763] green: the owner approves", ana("release", "approve", relId).code === 0);
+  const unproved = ana("release", "approve", relId);
+  ok("[MKT.SCRIPTS.763] red: a release waits for you with each change's proof", unproved.code !== 0 && /--proof/.test(unproved.out), unproved.out);
+  const gap = /Q(\d+)/.exec(ana("decision", "raise", "51", "--kind", "QUESTION", "--title", "Index size", "--words", "How large may the index grow?", "--deliverable", delId).out)?.[1];
+  const audited = ana("release", "approve", relId, "--proof", `${changeId}=3/5`);
+  ok("[MKT.SCRIPTS.763] red: the audit refuses the approval while a decision on a deliverable the release builds is OPEN", audited.code !== 0 && /audit/.test(audited.out) && audited.out.includes(`Q${gap}`), audited.out);
+  ok("[MKT.SCRIPTS.763] green: a decision dropped by its decider's word clears the audit", ana("decision", "drop", gap, "--words", "not for this release").code === 0);
+  ok("[MKT.SCRIPTS.763] green: the owner approves, and the change carries its proof", ana("release", "approve", relId, "--proof", `${changeId}=3/5`, "--pr", "spn-x=https://example.test/pr/1").code === 0
+    && rec("workstream-change", changeId).proof.passed === 3 && rec("workstream-release", relId).pullRequests[0].repo === "spn-x");
   const unlanded = ana("release", "ship", relId, "--version", "spn-x=1.0.0");
   ok("[MKT.SCRIPTS.763] red: a release with a change not LANDED does not ship", unlanded.code !== 0 && /not LANDED/.test(unlanded.out), unlanded.out);
-  const file = join(records, "workstreams-change", `${changeId}.json`);
-  writeFileSync(file, JSON.stringify({ ...JSON.parse(readFileSync(file, "utf8")), status: "LANDED" }));
-  // `ship` runs `spnutils` in chain order (RULE.DEVEX.WORKSPACE.794): a stub on the path records what it was asked, in the repository's own folder.
+  const changeFile = join(records, "workstream-change", `${changeId}.json`);
+  writeFileSync(changeFile, JSON.stringify({ ...JSON.parse(readFileSync(changeFile, "utf8")), status: "LANDED" }));
+  // `ship` runs `spnutils` in chain order (RULE.DEVEX.WORKSPACE.794): a stub on the path records what it was asked, in the repository's own folder, and hands a record write to the stand-in.
   const bin = join(root, "bin"); mkdirSync(bin, { recursive: true });
-  writeFileSync(join(bin, "spnutils"), `#!/bin/sh\necho "$(basename "$PWD") $*" >> "${join(root, "spnutils.log")}"\n`, { mode: 0o755 });
+  writeFileSync(join(bin, "spnutils"), `#!/bin/sh\nif [ "$1" = data ]; then exec "${join(STAND_IN_BIN, "spnutils")}" "$@"; fi\necho "$(basename "$PWD") $*" >> "${join(root, "spnutils.log")}"\n`, { mode: 0o755 });
   mkdirSync(join(root, "spn-x"), { recursive: true });
   const dry = ana("release", "ship", relId, "--version", "spn-x=1.0.0", "--dry-run");
-  ok("[MKT.SCRIPTS.808] green: --dry-run names the spnutils commands in chain order and writes nothing", dry.code === 0 && dry.out.includes("would run · (in spn-x) spnutils apps version bump 1.0.0") && dry.out.indexOf("apps version bump") < dry.out.indexOf("apps release"), dry.out);
-  const shipped = as("ana", { PATH: `${bin}:${process.env.PATH}` })("release", "ship", relId, "--version", "spn-x=1.0.0", "--pr", "spn-x=https://example.test/pr/1");
-  ok("[MKT.SCRIPTS.808] green: ship ran spnutils in the repository, bump then release", readFileSync(join(root, "spnutils.log"), "utf8").trim().split("\n").join(" | ") === "spn-x apps version bump 1.0.0 | spn-x apps release", readFileSync(join(root, "spnutils.log"), "utf8"));
-  ok("[MKT.SCRIPTS.763] green: a landed, approved release ships, stamping its change and decision", shipped.code === 0
-    && JSON.parse(readFileSync(file, "utf8")).status === "SHIPPED" && JSON.parse(readFileSync(join(records, "workstreams-decision", `${decId}.json`), "utf8")).landedIn === relId, shipped.out);
+  ok("[MKT.SCRIPTS.808] green: --dry-run names the spnutils commands in chain order and writes nothing", dry.code === 0 && dry.out.includes("would run · (in spn-x) spnutils apps version bump 1.0.0") && !existsSync(join(root, "spnutils.log")), dry.out);
+  const shipped = as("ana", { PATH: `${bin}:${process.env.PATH}` })("release", "ship", relId, "--version", "spn-x=1.0.0");
+  ok("[MKT.SCRIPTS.808] green: ship ran spnutils in the repository, bump then release", existsSync(join(root, "spnutils.log")) && readFileSync(join(root, "spnutils.log"), "utf8").trim().split("\n").join(" | ") === "spn-x apps version bump 1.0.0 | spn-x apps release", shipped.out);
+  ok("[MKT.SCRIPTS.763] green: a landed, approved release ships, stamping its change SHIPPED on it with the release's pull requests of its orders' repositories", shipped.code === 0
+    && rec("workstream-release", relId).status === "SHIPPED" && rec("workstream-change", changeId).status === "SHIPPED" && rec("workstream-change", changeId).releaseId === relId, shipped.out);
 
   // facts and corrections of a record workstream (the book's read-and-record and correction runbooks name `fact add` and `correction add`)
-  const ghost = ana("fact", "add", "51-x", "--source", "nowhere/a.md:1", "--fact", "x");
+  const ghost = ana("fact", "add", "51", "--source", "nowhere/a.md:1", "--fact", "x");
   ok("[MKT.SCRIPTS.779] red: a fact whose source repository is no checkout is refused", ghost.code !== 0 && /no checkout/.test(ghost.out), ghost.out);
   execFileSync("git", ["-C", join(root, "devex"), "init", "-q"]);
   execFileSync("git", ["-C", join(root, "devex"), "-c", "user.email=a@b.c", "-c", "user.name=a", "commit", "-q", "--allow-empty", "-m", "i"]);
-  const fact = ana("fact", "add", "51-x", "--source", "devex/a.md:1", "--fact", "the sky is blue", "--used-by", decId);
-  const factLines = () => readFileSync(join(records, "workstreams-fact", "51-x.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line));
+  const fact = ana("fact", "add", "51", "--source", "devex/a.md:1", "--fact", "the sky is blue", "--used-by", decId);
+  const factLines = () => readFileSync(join(records, "workstream-fact", "51.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line));
   const factRecord = fact.code === 0 ? factLines()[0] : null;
-  ok("[MKT.SCRIPTS.779] green: fact add appends a line of the workstream's part, pinned to the source's commit, and lists the part", fact.code === 0 && /^[0-9a-f]{8}$/.test(factRecord?.commit ?? "") && factRecord.usedBy[0] === decId && /^F\d{8}-ana-1$/.test(factRecord.id)
-    && readFileSync(join(records, "workstreams-fact", "files.jsonl"), "utf8").includes("51-x.jsonl"), fact.out);
-  ok("[MKT.SCRIPTS.779] green: a fact line holds the contract's `v` and `partId`, and no `readBy` or `partIds`", factRecord?.v === 1 && factRecord.partId === null && !("readBy" in factRecord) && !("partIds" in factRecord), JSON.stringify(factRecord));
-  const partFact = ana("fact", "add", "51-x", "--source", "devex/a.md:2", "--fact", "about a part", "--part", partId);
-  ok("[MKT.SCRIPTS.779] green: a fact about one part names it as `partId`, and its id counts on", partFact.code === 0 && factLines()[1].partId === partId && factLines()[1].id.endsWith("-2"), partFact.out);
-  ok("[MKT.SCRIPTS.779] red: a fact names one part, never two", ana("fact", "add", "51-x", "--source", "devex/a.md:3", "--fact", "x", "--part", `${partId},${partId}`).code !== 0);
-  ok("[MKT.SCRIPTS.779] red: a fact on a workstream the dataset lacks is refused", ana("fact", "add", "99-none", "--source", "devex/a.md", "--fact", "x").code !== 0);
-  const corr = ana("correction", "add", "51-x", "--said", "keep it plain", "--answered-by", "book", "--ref", "a.md:1", "--work", "doc-page", "--decision", decId, "--scope", "NONE", "--owner", "spn-x", "--reason", "only its app");
-  ok("[MKT.SCRIPTS.779] green: correction add writes a line of the workstream's corrections part now that the plugin pins Support 30.0.1", corr.code === 0 && existsSync(join(records, "workstreams-correction", "51-x.jsonl")), corr.out);
+  ok("[MKT.SCRIPTS.779] green: fact add appends a line of the workstream's part, pinned to the source's commit, its id a digit string", fact.code === 0 && /^[0-9a-f]{8}$/.test(factRecord?.commit ?? "") && factRecord.id === "1"
+    && readFileSync(join(records, "workstream-fact", "files.jsonl"), "utf8").includes("51.jsonl"), fact.out);
+  const delFact = ana("fact", "add", "51", "--source", "devex/a.md:2", "--fact", "about a deliverable", "--deliverable", delId);
+  ok("[MKT.SCRIPTS.779] green: a fact about one deliverable names it as `deliverableId`, and its id counts on", delFact.code === 0 && factLines()[1].deliverableId === delId && factLines()[1].id === "2", delFact.out);
+  ok("[MKT.SCRIPTS.779] red: a fact names one deliverable, never two", ana("fact", "add", "51", "--source", "devex/a.md:3", "--fact", "x", "--deliverable", `${delId},${delId}`).code !== 0);
+  ok("[MKT.SCRIPTS.779] red: a fact on a workstream the dataset lacks is refused", ana("fact", "add", "99", "--source", "devex/a.md", "--fact", "x").code !== 0);
+  const corr = ana("correction", "add", "51", "--said", "keep it plain", "--answered-by", "book", "--ref", "a.md:1", "--work", "doc-page", "--decision", decId, "--scope", "NONE", "--owner", "spn-x", "--reason", "only its app");
+  ok("[MKT.SCRIPTS.779] green: correction add writes a line of the workstream's corrections part", corr.code === 0 && existsSync(join(records, "workstreams-correction", "51.jsonl")), corr.out);
   ok("[MKT.SCRIPTS.779] green: a pre-release holds its own version's fields, and is below the next", supportAtLeast(30, 0, 1) && !supportAtLeast(30, 0, 1, "30.0.0") && !supportAtLeast(30, 0, 1, "30.0.0-dev.2") && supportAtLeast(30, 0, 1, "30.0.1-dev.1") && supportAtLeast(30, 0, 1, "30.0.1") && supportAtLeast(30, 0, 1, "30.1.0"));
   ok("[MKT.SCRIPTS.779] green: the plugin's pin is the root package.json's", JSON.parse(readFileSync(new URL("../../../../../../../package.json", import.meta.url), "utf8")).dependencies?.["@saasplane/support-ts"] === SUPPORT_PIN || JSON.parse(readFileSync(new URL("../../../../../../../package.json", import.meta.url), "utf8")).devDependencies?.["@saasplane/support-ts"] === SUPPORT_PIN);
-  ok("[MKT.SCRIPTS.779] green: the next question is one past the highest `number` held, and past the count where older ones hold none", nextQuestion([{ workstreamId: "w", kind: "QUESTION", number: 4 }, { workstreamId: "w", kind: "QUESTION", number: null }, { workstreamId: "v", kind: "QUESTION", number: 9 }, { workstreamId: "w", kind: "DIRECTION" }], "w") === 5 && nextQuestion([{ workstreamId: "w", kind: "QUESTION" }, { workstreamId: "w", kind: "QUESTION" }], "w") === 3 && nextQuestion([], "w") === 1);
-  const line = appendLog(records, "correction", "51-x", "ana", "2026-12-28", { v: 1, workstreamId: "51-x", said: "x", answeredBy: "book", ref: "a.md:1", work: "doc-page", at: "2026-12-28T00:00:00Z" });
-  ok("[MKT.SCRIPTS.779] green: a correction line lands in the workstream's part of the corrections log with its id, and is listed", /^K20261228-ana-[12]$/.test(line) && readFileSync(join(records, "workstreams-correction", "51-x.jsonl"), "utf8").includes(`"id":"${line}"`) && readFileSync(join(records, "workstreams-correction", "files.jsonl"), "utf8").includes("51-x.jsonl"));
+  const line = appendLog(records, "correction", "51", { v: 1, workstreamId: "51", said: "x", answeredBy: "book", ref: "a.md:1", work: "doc-page", at: "2026-12-28T00:00:00Z" });
+  ok("[MKT.SCRIPTS.779] green: a correction line lands in the workstream's part of the corrections log with the next digit id, and is listed", line === "2" && readFileSync(join(records, "workstreams-correction", "files.jsonl"), "utf8").includes("51.jsonl"), line);
 }
 console.log(failed ? `\n${failed} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

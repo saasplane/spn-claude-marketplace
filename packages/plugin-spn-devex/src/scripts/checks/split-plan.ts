@@ -1448,7 +1448,9 @@ export function panelOnRecord(root: string, workstream: string, arc: string, par
           if (row.v !== 1 || row.mtype !== SPDevExWorkspaceTelemetryRowType.PANEL || !rowInWorkstream(row, workstream) || rowArcAddress(row) !== arc) continue;
           if (row.verdict === SPDevExAgentPanelVerdictType.BLOCKED) continue;
           if (lens !== null && row.lens !== lens) continue;
-          if (part !== null && row.part !== null && row.part !== undefined && row.part !== part) continue;
+          // A row names the piece it was spent on as `deliverable`; a row written before the rename names it `part`.
+          const named = row.deliverable ?? row.part;
+          if (part !== null && named !== null && named !== undefined && named !== part) continue;
           const at = Date.parse(String(row.at));
           if (!Number.isNaN(from) && (Number.isNaN(at) || at < from)) continue;
           return true;
