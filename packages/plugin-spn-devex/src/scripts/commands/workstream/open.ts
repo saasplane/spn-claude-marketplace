@@ -5,7 +5,7 @@
 //
 // A workstream says which KPIs it expects to move, from the workspace's catalogue, or why it moves none (never both): `value.json` is written when the arcs are.
 //
-// Where the workstreams dataset stands beside the workspace, a workstream opens as a record of it (`WORKSTREAM`, its id its number as a digit string), with its
+// Where the workstreams dataset stands beside the workspace, a workstream opens as a record of it (`WORKSTREAMS_WORKSTREAM`, its id its number as a digit string), with its
 // Overview and Measures written by `overview write` in the same command, through the dataset command, and no arc; `--shape ARCS` is
 // refused there, so the two shapes never open side by side. With no dataset, the arc-shaped folder below opens. A record whose Overview is refused is taken out of use.
 //

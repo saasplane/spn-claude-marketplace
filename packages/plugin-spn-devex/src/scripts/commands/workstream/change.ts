@@ -7,7 +7,7 @@
 //   spn-devex workstream change batch <workstream> <file> [--dry-run]    lines `words | impact | decision ids | deliverable ids | KPI codes`, the last two optional; every line opens one change
 //   spn-devex workstream change fix <workstream> --deliverable <id> --words "…" --impact ADDITIVE|BREAKING [--found-in <release-id>] [--repo <repo>]
 //
-// A change (`WORKSTREAM_CHANGE`) is what answered decisions ask for, in the person's words, and says whether it is additive or breaking; an order carries it out, and
+// A change (`WORKSTREAMS_CHANGE`) is what answered decisions ask for, in the person's words, and says whether it is additive or breaking; an order carries it out, and
 // every change is written through the dataset command. `change open` takes only ANSWERED decisions, and KPIs only among the workstream's Measures. `change fix` writes a fix change and its one order with the
 // steps every committing order carries (commit-and-push's WRITE, REVIEW, TEST and LAND); a landed change is never reopened, so a fix is always a new change. The orders of
 // any other change are made by `order add`.

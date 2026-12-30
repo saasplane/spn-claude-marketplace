@@ -76,7 +76,7 @@ const must = <T extends object>(result: T | { fault: string }): T => {
 /** The next order number of a workstream: one past the highest its orders carry, here or on any branch. */
 export function nextOrder(records: string, workstream: string): number {
   const here = ordersOf(records, workstream).reduce((most, id) => Math.max(most, Number(/-O(\d+)$/.exec(id)?.[1] ?? 0)), 0);
-  return Math.max(here, topOnBranches(records, "workstream-order", new RegExp(`^${workstream}-O(\\d+)\\.json$`))) + 1;
+  return Math.max(here, topOnBranches(records, "workstreams-order", new RegExp(`^${workstream}-O(\\d+)\\.json$`))) + 1;
 }
 
 /** `order add`: one more order of a change that has not landed, for one repository, with the steps every order carries; its approved lines are added after by `order step add`. */

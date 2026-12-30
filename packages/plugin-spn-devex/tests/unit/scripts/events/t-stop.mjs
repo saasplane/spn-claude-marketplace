@@ -2355,10 +2355,10 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
       const rec = workspace("proposal-record-records", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) });
       mkdirSync(join(rec, ".spndevex", "workstreams", "open", "051-x"), { recursive: true });
       const dir = join(rec, "devex", "data", "datasets", "spn-workstreams", "records");
-      mkdirSync(join(dir, "workstream-decision"), { recursive: true });
+      mkdirSync(join(dir, "workstreams-decision"), { recursive: true });
       const asked = (reply) => stopModule.checkProposalRecorded(reply, rec, new Set(["051-x"]));
       check("[MKT.HOOKS.427] red: a record workstream with no question decision holds no Q1", asked(`Q1 records this.\n\n${table}`).length === 1);
-      writeFileSync(join(dir, "workstream-decision", "1.json"), JSON.stringify({ id: "1", workstreamId: "51", kind: "QUESTION", status: "OPEN" }));
+      writeFileSync(join(dir, "workstreams-decision", "1.json"), JSON.stringify({ id: "1", workstreamId: "51", kind: "QUESTION", status: "OPEN" }));
       check("[MKT.HOOKS.427] green: a question decision of the record workstream holds its Q1, and the fix names `decision raise`", asked(`Q1 records this.\n\n${table}`).length === 0 && asked(table)[0].message.includes("decision raise"), JSON.stringify(asked(table)));
     }
     check("[MKT.HOOKS.427] green: a reply with no lettered options owes no number", check1("The page is written and the checks are green. See A. Smith's note.").length === 0);
@@ -2478,9 +2478,9 @@ console.log("\n=== stop — close-format, decided-anchor, template-review, chang
     {
       const records = (root) => join(root, "devex", "data", "datasets", "spn-workstreams", "records");
       const seed = (decision) => (root) => {
-        mkdirSync(join(records(root), "workstream"), { recursive: true });
-        writeFileSync(join(records(root), "workstream", "51.json"), JSON.stringify({ id: "51", subject: "x", status: "OPEN", owner: "ana" }));
-        if (decision) { mkdirSync(join(records(root), "workstream-decision"), { recursive: true }); writeFileSync(join(records(root), "workstream-decision", "1.json"), JSON.stringify({ id: "1", isActive: true, words: decision })); }
+        mkdirSync(join(records(root), "workstreams-workstream"), { recursive: true });
+        writeFileSync(join(records(root), "workstreams-workstream", "51.json"), JSON.stringify({ id: "51", subject: "x", status: "OPEN", owner: "ana" }));
+        if (decision) { mkdirSync(join(records(root), "workstreams-decision"), { recursive: true }); writeFileSync(join(records(root), "workstreams-decision", "1.json"), JSON.stringify({ id: "1", isActive: true, words: decision })); }
       };
       const dataRoot = (name, decision) => { const root = workspace(name, { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) }); seed(decision)(root); return root; };
       const said = "You said \"Drop the arc for new workstreams\", so I will.";

@@ -14,9 +14,9 @@ import { priceOf } from "./model-prices.ts";
 import type { Line } from "./cost.ts";
 
 export const DATASET = join("data", "datasets", "spn-workstreams");
-/** The folders of Support's `WORKSTREAM_ORDER` and `WORKSTREAM` record types: each code in lowercase with dashes. */
-export const ORDER_FOLDER = "workstream-order";
-export const WORKSTREAM_FOLDER = "workstream";
+/** The folders of Support's `WORKSTREAMS_ORDER` and `WORKSTREAMS_WORKSTREAM` record types: each code in lowercase with dashes. */
+export const ORDER_FOLDER = "workstreams-order";
+export const WORKSTREAM_FOLDER = "workstreams-workstream";
 /** The usage log of the dataset: Support's `WORKSTREAMS_USAGE`, a LOG with one part for each login (`<login>.jsonl`), listed in its `files.jsonl`. */
 export const USAGE_FOLDER = "workstreams-usage";
 

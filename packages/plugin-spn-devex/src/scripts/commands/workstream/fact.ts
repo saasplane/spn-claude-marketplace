@@ -3,7 +3,7 @@
 //
 //   spn-devex workstream fact write <workstream>/<arc> --source <repository>/<path>[:<line>] --fact "…" [--used-by q59,57]
 //
-//   spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact "…" [--used-by <decision-id,…>] [--deliverable <id>]     (a DOMAINS workstream: one line of the workstream's part of the facts log, `workstream-fact/<workstream>.jsonl`)
+//   spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact "…" [--used-by <decision-id,…>] [--deliverable <id>]     (a DOMAINS workstream: one line of the workstream's part of the facts log, `workstreams-fact/<workstream>.jsonl`)
 //
 // One fact, read while ideating, pinned to the source repository's current commit (the workstream's own branch where it has one),
 // which `git` gives so the agent never types a commit.

@@ -63,7 +63,7 @@ export function rowsOf(lines: ReturnType<typeof readLines>, workstream: string, 
 function roll(args: string[]): number {
   const words = readWords(args);
   if (words.paths.length > 1) throw new UsageFault("takes one workstream.");
-  const held = (() => { const at = workspaceOf(); const records = at ? recordsOf(at) : null; return records !== null && /^[1-9]\d*$/.test(words.paths[0] ?? "") && existsSync(join(records, "workstream", `${words.paths[0]}.json`)); })();
+  const held = (() => { const at = workspaceOf(); const records = at ? recordsOf(at) : null; return records !== null && /^[1-9]\d*$/.test(words.paths[0] ?? "") && existsSync(join(records, "workstreams-workstream", `${words.paths[0]}.json`)); })();
   if (held) throw new UsageFault(`rolls no usage for workstream ${words.paths[0]} of the dataset: its lines are appended by \`workstream order usage\`, and its totals show on the Insights site only.`);
   const ws = workstreamNamed(words.paths[0]);
   const root = workspaceOf();

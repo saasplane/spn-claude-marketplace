@@ -5,7 +5,7 @@
 //   spn-devex workstream page write <page-id> [--title "…"] [--description "…"] [--summary "…"] [--file <body.md>]
 //   spn-devex workstream page show <workstream>
 //
-// The one writer of a workstream's pages (`WORKSTREAM_PAGE`), through the dataset command. A domain's page is one for each domain, written under Today, Proposed and
+// The one writer of a workstream's pages (`WORKSTREAMS_PAGE`), through the dataset command. A domain's page is one for each domain, written under Today, Proposed and
 // Where it lands, and holds that domain's deliverables (`workstream deliverable`); a CUSTOM page is written under its writer's own headings and holds none.
 
 import { type Action, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";

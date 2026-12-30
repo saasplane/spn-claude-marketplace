@@ -34,24 +34,24 @@ console.log("\n=== the commands read and write the dataset");
 {
   const root = workspace("overview-cli", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) });
   const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
-  mkdirSync(join(records, "workstream"), { recursive: true });
-  mkdirSync(join(records, "workstream-decision"), { recursive: true });
-  writeFileSync(join(records, "workstream", "51.json"), JSON.stringify({ id: "51", subject: "x", owner: "ana" }));
-  for (const d of ds.slice(0, 2)) writeFileSync(join(records, "workstream-decision", `${d.id}.json`), JSON.stringify({ ...d, kind: "QUESTION", title: `title of ${d.id}`, words: `words of ${d.id}` }));
-  writeFileSync(join(records, "workstream-decision", "5.json"), JSON.stringify({ id: "5", isActive: true, status: "ANSWERED", decidedAt: "2026-12-28T09:00:00Z", decider: "ana", kind: "DIRECTION", title: "ship", words: "ship it", answer: "ship it", workstreamId: "51" }));
+  mkdirSync(join(records, "workstreams-workstream"), { recursive: true });
+  mkdirSync(join(records, "workstreams-decision"), { recursive: true });
+  writeFileSync(join(records, "workstreams-workstream", "51.json"), JSON.stringify({ id: "51", subject: "x", owner: "ana" }));
+  for (const d of ds.slice(0, 2)) writeFileSync(join(records, "workstreams-decision", `${d.id}.json`), JSON.stringify({ ...d, kind: "QUESTION", title: `title of ${d.id}`, words: `words of ${d.id}` }));
+  writeFileSync(join(records, "workstreams-decision", "5.json"), JSON.stringify({ id: "5", isActive: true, status: "ANSWERED", decidedAt: "2026-12-28T09:00:00Z", decider: "ana", kind: "DIRECTION", title: "ship", words: "ship it", answer: "ship it", workstreamId: "51" }));
   const mk = (login) => { const file = join(root, `gitconfig-${login}`); writeFileSync(file, `[user]\n\temail = ${login}@example.com\n`); return file; };
   const as = (login, ...args) => cli(root, ["workstream", ...args], { GIT_CONFIG_GLOBAL: mk(login) });
   const file = join(root, "overview.md");
   writeFileSync(file, "## Why\nonly this\n");
   const bad = as("ana", "overview", "write", "51", "--goal", "g", "--done-when", "d", "--no-kpi", "internal", "--file", file);
-  ok("[MKT.SCRIPTS.765] red: an Overview that lacks headings writes nothing", bad.code !== 0 && /no `## What` heading/.test(bad.out) && !existsSync(join(records, "workstream-overview", "51.json")), bad.out);
+  ok("[MKT.SCRIPTS.765] red: an Overview that lacks headings writes nothing", bad.code !== 0 && /no `## What` heading/.test(bad.out) && !existsSync(join(records, "workstreams-overview", "51.json")), bad.out);
   writeFileSync(file, good);
   const other = as("bo", "overview", "write", "51", "--goal", "g", "--done-when", "d", "--no-kpi", "internal", "--file", file);
   ok("[MKT.SCRIPTS.765] red: a login that is not the owner is refused", other.code !== 0 && /owner's/.test(other.out), other.out);
   const done = as("ana", "overview", "write", "51", "--goal", "g", "--done-when", "d", "--no-kpi", "internal", "--file", file);
-  const overview = existsSync(join(records, "workstream-overview", "51.json")) ? JSON.parse(readFileSync(join(records, "workstream-overview", "51.json"), "utf8")) : {};
+  const overview = existsSync(join(records, "workstreams-overview", "51.json")) ? JSON.parse(readFileSync(join(records, "workstreams-overview", "51.json"), "utf8")) : {};
   ok("[MKT.SCRIPTS.765] green: the owner writes it under the workstream's id, its body by reference", done.code === 0 && overview.body === "file:body.md" && overview.noKpi === "internal"
-    && existsSync(join(records, "workstream-overview", "51", "body.md")), done.out);
+    && existsSync(join(records, "workstreams-overview", "51", "body.md")), done.out);
   const status = as("ana", "status", "--me", "--since", "2026-12-28");
   ok("[MKT.SCRIPTS.766] green: status lists what needs the person, what runs and the decisions since", status.code === 0 && /needs you, ana: 2/.test(status.out) && /decided since 2026-12-28: 1/.test(status.out) && /ship it/.test(status.out), status.out);
 }

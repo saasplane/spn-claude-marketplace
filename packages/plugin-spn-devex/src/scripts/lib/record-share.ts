@@ -40,18 +40,18 @@ export function workstreamOfRecord(file: string, read: (path: string) => any = j
   const parts = file.split("/");
   const name = parts.at(-1) as string;
   if (["files.jsonl", "definitions.json", "dataset.json", "assets.json", ".gitattributes"].includes(name)) return SHARED;
-  const at = parts.findIndex((one, n) => (one === "workstream" || one.startsWith("workstream-") || one.startsWith("workstreams-")) && parts[n - 1] === "records");
+  const at = parts.findIndex((one, n) => one.startsWith("workstreams-") && parts[n - 1] === "records");
   if (at < 0) return null;
   const folder = parts[at], records = parts.slice(0, at).join("/");
   const top = (parts[at + 1] ?? "").replace(/\.jsonl?$/, "");
-  if (["workstream", "workstream-overview", "workstream-fact", "workstreams-correction"].includes(folder)) return top || null;
-  if (folder === "workstream-order") return /^(.+)-O\d+$/.exec(top)?.[1] ?? null;
+  if (["workstreams-workstream", "workstreams-overview", "workstreams-fact", "workstreams-correction"].includes(folder)) return top || null;
+  if (folder === "workstreams-order") return /^(.+)-O\d+$/.exec(top)?.[1] ?? null;
   if (folder === "workstreams-usage") return linesOf(file).filter((one) => typeof one.workstream === "string").at(-1)?.workstream ?? null;
   const of = (type: string, id: string): string | null => {
     const record = read(join(records, type, `${id}.json`));
     if (typeof record?.workstreamId === "string") return record.workstreamId;
-    if (typeof record?.pageId === "string") return of("workstream-page", record.pageId);
-    return typeof record?.deliverableId === "string" ? of("workstream-deliverable", record.deliverableId) : null;
+    if (typeof record?.pageId === "string") return of("workstreams-page", record.pageId);
+    return typeof record?.deliverableId === "string" ? of("workstreams-deliverable", record.deliverableId) : null;
   };
   return of(folder, top);
 }
@@ -76,7 +76,7 @@ export type Shared = { branch: string; files: number; pushed: boolean; note: str
 
 /** The numbers of the workstream records a ref holds, for the renumbering below. */
 function numbersOn(root: string, ref: string, recordsRel: string): { number: number; file: string }[] {
-  return (attempt(root, ["ls-tree", "--name-only", ref, `${recordsRel}/workstream/`]) ?? "").split("\n")
+  return (attempt(root, ["ls-tree", "--name-only", ref, `${recordsRel}/workstreams-workstream/`]) ?? "").split("\n")
     .flatMap((line) => { const made = /\/(\d+)\.json$/.exec(line); return made ? [{ number: Number(made[1]), file: line }] : []; });
 }
 
@@ -86,7 +86,7 @@ function numbersOn(root: string, ref: string, recordsRel: string): { number: num
  */
 function takenNumber(root: string, recordsRel: string, ws: string): number | null {
   const added = attempt(root, ["diff-tree", "--no-commit-id", "--name-status", "-r", "HEAD"]) ?? "";
-  if (!added.split("\n").some((line) => line === `A\t${recordsRel}/workstream/${ws}.json`)) return null;
+  if (!added.split("\n").some((line) => line === `A\t${recordsRel}/workstreams-workstream/${ws}.json`)) return null;
   attempt(root, ["fetch", "--quiet", "origin"]);
   const mine = Number(/^(\d+)$/.exec(ws)?.[1]);
   const refs = (attempt(root, ["for-each-ref", "--format=%(refname)", "refs/heads", "refs/remotes/origin"]) ?? "").split("\n").filter(Boolean);
@@ -106,7 +106,7 @@ function renumber(root: string, files: string[], from: string, branchFrom: strin
   for (const file of files) {
     const target = file.replace(inPath, `$1${to}`);
     const text = readFileSync(join(root, file), "utf8").replace(inText, JSON.stringify(to));
-    const body = file.includes("/workstream/") && !file.slice(file.indexOf("/workstream/") + 12).includes("/")
+    const body = file.includes("/workstreams-workstream/") && !file.slice(file.indexOf("/workstreams-workstream/") + "/workstreams-workstream/".length).includes("/")
       ? text.replace(/("number":\s*)\d+/, `$1${number}`) : text;
     mkdirSync(dirname(join(root, target)), { recursive: true });
     writeFileSync(join(root, target), body);
@@ -140,7 +140,7 @@ export function shareRecords(records: string, login: string, what: string, kind:
   const shared: Shared[] = [];
   for (const [ws, files] of byWorkstream) {
     let owner: string | null = null, subject: string | null = null;
-    try { ({ owner = null, subject = null } = JSON.parse(readFileSync(join(records, "workstream", `${ws}.json`), "utf8"))); } catch { /* a workstream with no record yet */ }
+    try { ({ owner = null, subject = null } = JSON.parse(readFileSync(join(records, "workstreams-workstream", `${ws}.json`), "utf8"))); } catch { /* a workstream with no record yet */ }
     // A checkout in a worktree set is its workstream's own and stays on its branch: the records written there are that branch's, whichever workstream they name.
     let branch = inSet(root) ? attempt(root, ["rev-parse", "--abbrev-ref", "HEAD"]) : branchFor(ws, login, owner, kind, subject);
     if (branch === null) continue;

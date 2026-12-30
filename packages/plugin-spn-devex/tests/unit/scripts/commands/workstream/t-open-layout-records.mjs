@@ -11,15 +11,15 @@ const ok = (label, condition, detail = "") => { total += 1; if (condition) conso
 const root = workspace("open-records", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) });
 writeCatalogue(root, [{ code: "PLT.MODULES" }]);
 const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
-mkdirSync(join(records, "workstream"), { recursive: true });
-writeFileSync(join(records, "workstream", "51.json"), JSON.stringify({ id: "51", number: 51, subject: "old", owner: "ana" }));
+mkdirSync(join(records, "workstreams-workstream"), { recursive: true });
+writeFileSync(join(records, "workstreams-workstream", "51.json"), JSON.stringify({ id: "51", number: 51, subject: "old", owner: "ana" }));
 const git = join(root, "gitconfig-ana");
 writeFileSync(git, "[user]\n\temail = ana@example.com\n");
 const env = { GIT_CONFIG_GLOBAL: git };
 const block = join(root, "block.json");
 writeFileSync(block, JSON.stringify({ subject: "layout-model", goal: "One layout", whyNow: "the doors differ", reaches: "Surface", seeFirst: "the layout in a page", limits: "no new units" }));
 const open = (...args) => cli(root, ["workstream", "open", "--file", block, "--note", "go", ...args], env);
-const rec = (id) => join(records, "workstream", `${id}.json`);
+const rec = (id) => join(records, "workstreams-workstream", `${id}.json`);
 
 console.log("\n=== open writes the workstream, its Overview and its Measures through the dataset command");
 let r = open();
@@ -34,15 +34,15 @@ r = open("--no-kpi", "internal", "--shape", "ARCS");
 ok("[MKT.SCRIPTS.768] red: a workstream of the old shape is not opened beside the dataset", r.code !== 0 && /old shape/.test(r.out) && !existsSync(join(root, ".spndevex", "workstreams", "open")), r.out);
 r = open("--kpis", "PLT.MODULES", "--how", "PLT.MODULES=A so B", "--done-when", "the page reads");
 const one = existsSync(rec("52")) ? JSON.parse(readFileSync(rec("52"), "utf8")) : {};
-const overview = (() => { try { return JSON.parse(readFileSync(join(records, "workstream-overview", "52.json"), "utf8")); } catch { return {}; } })();
+const overview = (() => { try { return JSON.parse(readFileSync(join(records, "workstreams-overview", "52.json"), "utf8")); } catch { return {}; } })();
 ok("[MKT.SCRIPTS.768] green: the next number as a digit id, the subject, the owner and the status", r.code === 0 && one.id === "52" && one.number === 52 && one.subject === "layout-model" && one.owner === "ana" && one.status === "OPEN" && !("shape" in one) && !("domains" in one), r.out);
-ok("[MKT.SCRIPTS.768] green: its Overview holds the goal and Done when, and its Measure the KPI", overview.goal === "One layout" && overview.doneWhen === "the page reads" && existsSync(join(records, "workstream-measure", "1.json")), r.out);
+ok("[MKT.SCRIPTS.768] green: its Overview holds the goal and Done when, and its Measure the KPI", overview.goal === "One layout" && overview.doneWhen === "the page reads" && existsSync(join(records, "workstreams-measure", "1.json")), r.out);
 
 const attributes = readFileSync(join(root, "devex", ".gitattributes"), "utf8");
 ok("[MKT.SCRIPTS.768] green: the devex repository merges event logs by union, each line once", /records\/\*\*\/events\.jsonl merge=union/.test(attributes) && attributes.split("events.jsonl merge=union").length === 2, attributes);
 
 console.log("\n=== layout is kept beside the record");
-const dir = join(records, "workstream", "52");
+const dir = join(records, "workstreams-workstream", "52");
 r = cli(root, ["workstream", "layout", "write", "52", "--known", "1.1=customers outside the company"], env);
 ok("[MKT.SCRIPTS.769] layout write keeps layout.json beside the record and prints page add lines", r.code === 0 && existsSync(join(dir, "layout.json")) && /workstream page add 52 --domain CUSTOM/.test(r.out), r.out);
 r = cli(root, ["workstream", "layout", "answer", "52", "1.2", "--said", "retail"], env);

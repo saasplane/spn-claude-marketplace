@@ -62,8 +62,8 @@ type Place = { file: string; log: (kind: string, note: string, extra?: Record<st
 function placeOf(ref: string | undefined): Place {
   const root = workspaceOf();
   const records = root ? recordsOf(root) : null;
-  if (ref && records && existsSync(join(records, "workstream", `${ref}.json`))) {
-    const dir = join(records, "workstream", ref);
+  if (ref && records && existsSync(join(records, "workstreams-workstream", `${ref}.json`))) {
+    const dir = join(records, "workstreams-workstream", ref);
     return {
       file: join(dir, LAYOUT_FILE), records: true,
       log: (kind, note, extra = {}) => { mkdirSync(dir, { recursive: true }); appendFileSync(join(dir, "events.jsonl"), `${JSON.stringify({ at: new Date().toISOString(), what: `layout ${kind}`, note, ...extra })}\n`); },
