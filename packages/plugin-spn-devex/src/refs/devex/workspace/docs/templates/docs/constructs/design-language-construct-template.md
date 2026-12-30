@@ -67,15 +67,15 @@
 
 ### Which app follows what
 
-{{A language holds no row for an app. Each web app names this language in its `spsurface.json`, `{ "mtype": "APP_WEB", "language": "{{name}}", "shippedLanguages": [] }`, and keeps its own theme in `src/spn.surface.json`, `{ "themes": { "main", "categories" } }`, set by the app and never written from the language. A web module names the language its pages are designed in the same way, and the SUPPORT_WEB package its modules depend on lists the language in `shippedLanguages`. The list below is read from the repository's nodes, never kept here.}}
+{{A language holds no row for an app. Each web app names this language in its `spn.surface.json`, `{ "mtype": "APP_WEB", "language": "{{name}}", "shippedLanguages": [] }`, and keeps its own theme in `src/spn.surface.app.json`, `{ "themes": { "main", "categories" } }`, set by the app and never written from the language. A web module names the language its pages are designed in the same way, and the SUPPORT_WEB package its modules depend on lists the language in `shippedLanguages`. The list below is read from the repository's nodes, never kept here.}}
 
-| App | Its person | The categories it serves | Its `spsurface.json` |
+| App | Its person | The categories it serves | Its `spn.surface.json` |
 | --- | --- | --- | --- |
 | `{{web-www-ts}}` | Visitor | {{MARKETING · RESOURCES}} | `{ "mtype": "APP_WEB", "language": "{{name}}", "shippedLanguages": [] }` |
 
 ### The brand's marks
 
-{{How the brand's marks are used: the logo and the wordmark, where each stands, and how much room they keep. The language holds no colour, grey or typeface value: those are each app's own theme, in its `src/spn.surface.json`. A partner's colours are asked in the foundation workstream's surface round, and a value not chosen yet reads "not yet", which means the design system's own value.}}
+{{How the brand's marks are used: the logo and the wordmark, where each stands, and how much room they keep. The language holds no colour, grey or typeface value: those are each app's own theme, in its `src/spn.surface.app.json`. A partner's colours are asked in the foundation workstream's surface round, and a value not chosen yet reads "not yet", which means the design system's own value.}}
 
 | Mark | Where it stands |
 | --- | --- |

@@ -287,7 +287,7 @@
           },
           {
             "mtype": "CODE",
-            "text": "sprepo.json"
+            "text": "spn.devex.repo.json"
           },
           {
             "mtype": "TEXT",
@@ -312,7 +312,7 @@
             {
               "id": "a",
               "label": "the claim",
-              "note": "the stack the nearest sprepo.json declares"
+              "note": "the stack the nearest spn.devex.repo.json declares"
             },
             {
               "id": "b",

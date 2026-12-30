@@ -456,11 +456,11 @@ const wsDir = (spec) => {
   const root = mkdtempSync(join(tmpdir(), "go-map-"));
   const put = (path, body) => { mkdirSync(join(root, path, ".."), { recursive: true }); writeFileSync(join(root, path), typeof body === "string" ? body : JSON.stringify(body)); };
   for (const [repo, one] of Object.entries(spec)) {
-    put(`${repo}/sprepo.json`, one.sprepo ?? { type: one.type, config: { ...(one.stack ? { stack: one.stack } : {}), ...(one.infra ? { infra: one.infra } : {}) } });
+    put(`${repo}/spn.devex.repo.json`, one.sprepo ?? { type: one.type, config: { ...(one.stack ? { stack: one.stack } : {}), ...(one.infra ? { infra: one.infra } : {}) } });
     put(`${repo}/package.json`, { name: one.name ?? repo, dependencies: one.deps ?? {} });
     for (const [folder, node] of Object.entries(one.nodes ?? {})) {
-      put(`${repo}/${folder}/${node.manifest ?? "spkind.json"}`, node.manifest === "spinfrapkg.json" ? { name: node.name } : { kind: node.kind });
-      if (node.estate) put(`${repo}/${folder}/src/spestate.json`, { type: node.estate });
+      put(`${repo}/${folder}/${node.manifest ?? "spn.apps.kind.json"}`, node.manifest === "spn.infra.package.json" ? { name: node.name } : { kind: node.kind });
+      if (node.estate) put(`${repo}/${folder}/src/spn.infra.estate.json`, { type: node.estate });
       put(`${repo}/${folder}/package.json`, { name: node.name });
     }
     if (one.restates) put(`${repo}/packages/plugin/refs/a.md`, `<!-- spn:plugin ${JSON.stringify({ type: "REFERENCE", restates: { docs: one.restates.map((path) => ({ path })) } })} -->\n`);
@@ -468,7 +468,7 @@ const wsDir = (spec) => {
   return root;
 };
 const before = (order, a, b) => order.indexOf(a) >= 0 && order.indexOf(a) < order.indexOf(b);
-const estateNode = (name, estate) => ({ manifest: "spinfrapkg.json", name, estate });
+const estateNode = (name, estate) => ({ manifest: "spn.infra.package.json", name, estate });
 
 const saasplane = workspaceMapOf(wsDir({
   "spn-foundation": { type: "FOUNDATION" },
@@ -526,8 +526,8 @@ same("[MKT.SCRIPTS.565] services pinning each other's clients are ordered by the
 same("[MKT.SCRIPTS.565] a package the workspace does not hold is a pin, not a wait", clients.repos.find((one) => one.repo === "svc-a").consumes.map((edge) => edge.repo), ["svc-b"]);
 
 const broken = workspaceMapOf(wsDir({ "spn-foundation": { type: "FOUNDATION" }, broken: { sprepo: { name: "x" } } }));
-same("[MKT.SCRIPTS.566] a folder whose sprepo.json has no readable type is unplaced, with its reason, and is not in the order",
-  [broken.unplaced, broken.order, broken.repos.find((one) => one.repo === "broken").unread], [["broken"], ["spn-foundation"], "sprepo.json has no type"]);
+same("[MKT.SCRIPTS.566] a folder whose spn.devex.repo.json has no readable type is unplaced, with its reason, and is not in the order",
+  [broken.unplaced, broken.order, broken.repos.find((one) => one.repo === "broken").unread], [["broken"], ["spn-foundation"], "spn.devex.repo.json has no type"]);
 const brokenGo = deriveGo([{ arc: "N1", sheet: mapSheet([mapEntry("E1", "broken:src/a.ts"), mapEntry("E2", "spn-foundation:docs/a.md")], ["broken"]) }], { map: broken, passes: () => appsPasses });
 same("[MKT.SCRIPTS.566] deriveGo names the unplaced repository and plans no part for it", [brokenGo.unplaced, brokenGo.parts.some((one) => one.repo === "broken")], [["broken"], false]);
 

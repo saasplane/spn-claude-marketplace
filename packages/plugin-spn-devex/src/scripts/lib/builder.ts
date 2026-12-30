@@ -11,11 +11,11 @@ function namedWorkspace(root: string): boolean {
   try { return realpathSync(named) === realpathSync(root); } catch { return false; }
 }
 
-/** Whether the workspace holds the book (an `spn-foundation` checkout with `sprepo.json`) beside the plugins' source (a checkout holding `packages/plugin-spn-devex`). */
+/** Whether the workspace holds the book (an `spn-foundation` checkout with `spn.devex.repo.json`) beside the plugins' source (a checkout holding `packages/plugin-spn-devex`). */
 function holdsBookAndPlugins(root: string): boolean {
   try {
-    if (!existsSync(join(root, "spn-foundation", "sprepo.json"))) return false;
-    return readdirSync(root).some((entry) => !entry.startsWith(".") && existsSync(join(root, entry, "sprepo.json")) && existsSync(join(root, entry, "packages", "plugin-spn-devex")));
+    if (!existsSync(join(root, "spn-foundation", "spn.devex.repo.json"))) return false;
+    return readdirSync(root).some((entry) => !entry.startsWith(".") && existsSync(join(root, entry, "spn.devex.repo.json")) && existsSync(join(root, entry, "packages", "plugin-spn-devex")));
   } catch { return false; }
 }
 

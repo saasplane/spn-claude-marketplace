@@ -451,7 +451,7 @@ export type InstalledNode = { name: string; version: string | null; kind: string
 
 /**
  * A type a module's state defines, `IAM.Principal`, is held to that state: the node whose code is `IAM` and whose
- * `generated/spn-symbols.json` holds the state `Principal`. One no node holds reads *awaiting contract*; a local module
+ * `generated/spn.apps.symbols.json` holds the state `Principal`. One no node holds reads *awaiting contract*; a local module
  * whose symbols are not generated reads *not built*.
  */
 export function checkTypesAgainstStates(data: LanguageData, nodes: InstalledNode[]): string[] {
@@ -462,7 +462,7 @@ export function checkTypesAgainstStates(data: LanguageData, nodes: InstalledNode
     const code = type.slice(0, at), state = type.slice(at + 1);
     const node = nodes.find((one) => one.code === code && (one.kind ?? "").startsWith("MODULE"));
     if (!node) { problems.push(`types.json: ${type} is awaiting contract: no node of the code ${code} is installed`); continue; }
-    const symbols = [join(node.root, "generated", "spn-symbols.json"), join(node.root, "dist", "generated", "spn-symbols.json")].find(existsSync);
+    const symbols = [join(node.root, "generated", "spn.apps.symbols.json"), join(node.root, "dist", "generated", "spn.apps.symbols.json")].find(existsSync);
     if (!symbols) { problems.push(`types.json: ${type}: the module ${node.name} is not built, so its states cannot be read`); continue; }
     const text = readFileSync(symbols, "utf8");
     if (!new RegExp(`"(name|symbol)"\\s*:\\s*"${state}"`).test(text)) problems.push(`types.json: ${type} is awaiting contract: ${node.name} holds no state ${state}`);

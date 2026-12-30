@@ -52,7 +52,7 @@ export type Place = { name: string; path: string };
 
 /**
  * A placeholder the book's table names, with the node it comes from in the workspace: the repository's world, the node's kind in its
- * `spkind.json`, and what its folder's name starts with. The map's levels are read from these, never typed in the plugin.
+ * `spn.apps.kind.json`, and what its folder's name starts with. The map's levels are read from these, never typed in the plugin.
  */
 export type Placeholder = { name: string; world: string; nodeKind: string; prefix: string };
 

@@ -28,7 +28,7 @@ description: Read, start, write or change a SaaS Plane design language, the one 
 
 **Read `refs/devex/workspace/workstream.md` (spn-devex) before acting,** and `refs/support/surface/README.md` in this plugin, whose design-language row names `refs/support/surface/design-languages.md`, the ref this skill reads.
 
-A design language is the node's one source of how its pages are built, look and move. It holds no colour or theme value and names no app: each web app's `src/spn.surface.json` is the app's own theme. Every design, in any tool, starts from the node's language, so the `design` skill reads one before it draws a page, and this skill is where one is made.
+A design language is the node's one source of how its pages are built, look and move. It holds no colour or theme value and names no app: each web app's `src/spn.surface.app.json` is the app's own theme. Every design, in any tool, starts from the node's language, so the `design` skill reads one before it draws a page, and this skill is where one is made.
 
 ## What a language file says
 

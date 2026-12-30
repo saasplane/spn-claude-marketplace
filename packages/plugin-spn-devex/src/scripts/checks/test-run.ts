@@ -167,7 +167,7 @@ function remoteNameOf(folder: string): string | null {
 
 /**
  * The repository a command runs in: its member folder, or the one a workstream's worktree checks out. A worktree's repository is named by
- * its checkout's remote, where that names a member of the workspace (a folder holding `sprepo.json`), and never by the worktree's folder
+ * its checkout's remote, where that names a member of the workspace (a folder holding `spn.devex.repo.json`), and never by the worktree's folder
  * name, which a lane may suffix (`spn-support-infra-proof`). A checkout with no remote that names a member is known by its folder.
  */
 function repoAt(root: string, dir: string): string | null {
@@ -176,15 +176,15 @@ function repoAt(root: string, dir: string): string | null {
   const [first, ws, repo] = relative(root, dir).split(sep);
   if (first !== ".worktrees" || !repo) return null;
   const named = remoteNameOf(join(root, first, ws, repo));
-  return named && existsSync(join(root, named, "sprepo.json")) ? named : repo;
+  return named && existsSync(join(root, named, "spn.devex.repo.json")) ? named : repo;
 }
 
 /**
- * The member a command's folder names: the folder itself where it holds `sprepo.json` at the root, else the repository a workstream's
+ * The member a command's folder names: the folder itself where it holds `spn.devex.repo.json` at the root, else the repository a workstream's
  * worktree of that name checks out, by its remote, so `cd .worktrees/<ws>/spn-x-h104 && …` is judged as `spn-x`.
  */
 function memberNamed(root: string, folder: string): string {
-  if (existsSync(join(root, folder, "sprepo.json"))) return folder;
+  if (existsSync(join(root, folder, "spn.devex.repo.json"))) return folder;
   const trees = join(root, ".worktrees");
   let lanes: string[] = [];
   try { lanes = readdirSync(trees); } catch { return folder; }
@@ -192,7 +192,7 @@ function memberNamed(root: string, folder: string): string {
     const dir = join(trees, ws, folder);
     if (!existsSync(dir)) continue;
     const named = remoteNameOf(dir);
-    if (named && existsSync(join(root, named, "sprepo.json"))) return named;
+    if (named && existsSync(join(root, named, "spn.devex.repo.json"))) return named;
   }
   return folder;
 }

@@ -21,7 +21,7 @@ function repo(files, { type = "APPS" } = {}) {
   made += 1;
   const root = join(BASE, `r${made}`);
   mkdirSync(root, { recursive: true });
-  writeFileSync(join(root, "sprepo.json"), JSON.stringify({ type, name: "t", config: null }));
+  writeFileSync(join(root, "spn.devex.repo.json"), JSON.stringify({ type, name: "t", config: null }));
   for (const [path, text] of Object.entries(files)) {
     const full = join(root, path);
     mkdirSync(dirname(full), { recursive: true });
@@ -359,11 +359,11 @@ console.log("\n=== a code figure names a PATH; a bare file name is a term");
     "# C\n\n`For: Architect` · `Status: ✅ DONE`\n\n" + linesFor("1.0.0").stylesheet + "\n" +
     `<p>The manifest <code>${name}</code> declares it:</p>\n<pre>{ "kind": "MODULE_SERVER" }</pre>\n`;
   one("a bare file name is not read as a path to open",
-      run(repo({ [`${CORE_PAGES}/a-construct.html`]: withFig("spkind.json") }), ["audit", "check", "docs"]),
+      run(repo({ [`${CORE_PAGES}/a-construct.html`]: withFig("spn.apps.kind.json") }), ["audit", "check", "docs"]),
       lacks("no such file exists"));
   one("a real path that is not there is still a RULE",
-      run(repo({ [`${CORE_PAGES}/a-construct.html`]: withFig("packages/gone/spkind.json") }), ["audit", "check", "docs"]),
-      has("a figure names `packages/gone/spkind.json`, and no such file exists"));
+      run(repo({ [`${CORE_PAGES}/a-construct.html`]: withFig("packages/gone/spn.apps.kind.json") }), ["audit", "check", "docs"]),
+      has("a figure names `packages/gone/spn.apps.kind.json`, and no such file exists"));
 }
 
 console.log("\n=== `face` over a capability seat writes the chapters' own shape");

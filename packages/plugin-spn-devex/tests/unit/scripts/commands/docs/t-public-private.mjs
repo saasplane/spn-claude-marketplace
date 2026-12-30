@@ -29,7 +29,7 @@ let made = 0;
 const repo = (files = {}) => {
   made += 1;
   const root = join(BASE, `spn-sample-${made}`);
-  for (const [path, text] of Object.entries({ "sprepo.json": '{"type":"APPS","name":"Sample","config":null}', ...files })) put(root, path, text);
+  for (const [path, text] of Object.entries({ "spn.devex.repo.json": '{"type":"APPS","name":"Sample","config":null}', ...files })) put(root, path, text);
   return root;
 };
 

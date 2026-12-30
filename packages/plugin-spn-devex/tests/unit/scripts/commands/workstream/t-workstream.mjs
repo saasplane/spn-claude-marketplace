@@ -954,7 +954,7 @@ console.log("\n=== a marketplace's own run file is found");
   const stateFile = join(market.ws, "arcs", "N001", "state.json");
   const data = json(stateFile); data.rows[0].commits = { "spn-x": [sha] }; writeFileSync(stateFile, JSON.stringify(data, null, 2));
   writeFileSync(join(market.ws, "arcs", "N001", "sheet.json"), JSON.stringify({ schemaVersion: 1, releaseChain: [], dependsOn: [], stack: { folder: "x", dmo: "none", reset: "x" }, entries: [entry] }));
-  put(market.root, "spn-x/sprepo.json", JSON.stringify({ type: "GENERAL" }));
+  put(market.root, "spn-x/spn.devex.repo.json", JSON.stringify({ type: "GENERAL" }));
   put(market.root, "spn-x/packages/pkg/tests/.output/unit/runs/r1.json", JSON.stringify({ run: "r1", tier: "unit", ranAt: new Date(Date.now() + 3600e3).toISOString(), env: "local", results: [{ id: "U.1", tier: "unit", status: "SUCCESS", title: "U.1" }] }));
   const landed = cli(market.root, ["workstream", "row", "state", "set", "031/N001", "1", "landed", "--run", "r1"]);
   ok("[MKT.SCRIPTS.232] a code row lands on the run file the marketplace's runner writes", landed.code === 0 && json(stateFile).rows[0].state === "landed", landed.out);

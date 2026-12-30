@@ -95,7 +95,7 @@ export interface SPInfraEstateAppSource {
 ```
 
 - **A shipped app's release carries a manifest** beside its image: its kind, the deployment types it offers, the schema its level must declare, the settings keys it reads with their defaults, and its migrations. `infra validate` checks the row against it; a key the manifest does not list is refused at the app's seats by name.
-- **Shipped kind codes are reserved** (`DSETS`, `DSETW`, `ARTFW`, `SMPLS`) to the repository that defines them: no partner repository's `spkind.json` may claim one.
+- **Shipped kind codes are reserved** (`DSETS`, `DSETW`, `ARTFW`, `SMPLS`) to the repository that defines them: no partner repository's `spn.apps.kind.json` may claim one.
 - **The deployments layer pulls, verifies and copies** (`RULE.SUPPORT.INFRA.186` · MUST · skill:spn-infra/run): it resolves the version to a digest, checks SaaS Plane's release signature, copies the image into the organization's registry by digest, runs the migration job, then rolls out each deployment; admission checks the attestation. An upgrade is a one-line `version` bump: plan, merge, roll — to `NP` on merge and to `PROD` on the approved tag.
 - **Locally** the same pinned image runs in Docker on the level's ports, with its schema created on the local Postgres and its `lc-` hosts registered.
 - **What speaks the app contract is an app; what does not is a module** (`RULE.SUPPORT.INFRA.180` · MUST · skill:spn-infra/implement). An app reads its settings keys, serves its health port and `/metrics`, sends traces and runs migrations. An external image that does none of that is never an app row: wrap it in a module (`modules.md` § *An image you do not build*), the partner's choice per image.

@@ -22,10 +22,10 @@
 
 ## Two files per node
 
-Every estate node is a package. **Find its root by `spinfrapkg.json`; read its type from `src/spestate.json`** — never infer either from the folder name (the family-first name is *checked against* the manifest).
+Every estate node is a package. **Find its root by `spn.infra.package.json`; read its type from `src/spn.infra.estate.json`** — never infer either from the folder name (the family-first name is *checked against* the manifest).
 
 ```jsonc
-// spinfrapkg.json — infra's own package file, at the node root
+// spn.infra.package.json — infra's own package file, at the node root
 { "name": "@spn/infra-platform-dmo",
   "version": "0.11.0",
   "description": "The SaaS Plane Demo platform node — its environments, resource spaces, modules and apps.",
@@ -36,24 +36,24 @@ Every estate node is a package. **Find its root by `spinfrapkg.json`; read its t
 - `name` is authoritative; the folder is validated against it. Its scope, matched against the org's `packages` lists, routes the publish.
 - **`version` is the artifact's semver.** This is the manifest naming a *publishable artifact*, and the bump is a reviewed edit — the bump commit is the reviewed act (see the `release` skill). The file carries no envelope integer and no `release` key: its one version is `version`. A version named to the release is written into it after the gates and before the stage, and the manifest keeps it between releases; a version that is not a semver is refused by name before anything runs (`RULE.SUPPORT.INFRA.068` · MUST · skill:spn-infra/implement).
 - `description` · `author` · `license` are the descriptive fields, optional in the tree. With them this file fills a package manifest's slot completely, so **an infra repository carries no `package.json` at all** (`RULE.SUPPORT.INFRA.066` · MUST · skill:spn-infra/implement). One appearing in an estate tree is a defect, not metadata.
-- Read by the packaging machinery alone — release and ref-resolution — never by a layer. Position is not part of the type: a node is the same type nested under an organization or alone in a repository, and the nearest `spinfrapkg.json` walking up governs (`RULE.SUPPORT.INFRA.025` · MUST · skill:spn-infra/release).
+- Read by the packaging machinery alone — release and ref-resolution — never by a layer. Position is not part of the type: a node is the same type nested under an organization or alone in a repository, and the nearest `spn.infra.package.json` walking up governs (`RULE.SUPPORT.INFRA.025` · MUST · skill:spn-infra/release).
 
 ```jsonc
-// src/spestate.json — declares a node, publishes nothing; mirrors the kind manifest's shape
+// src/spn.infra.estate.json — declares a node, publishes nothing; mirrors the kind manifest's shape
 { "type": "PLATFORM", "config": { "mtype": "PLATFORM", … } }
 ```
 
-- **`type` opens the file; `config` is discriminated by its `mtype`.** `sprepo.json` (`type` · `config`) and `spkind.json` (`kind` · `config`) carry the same two-key shape, one naming what it declares and one carrying that declaration's own fields; the `spn:doc` block opens on `id`.
+- **`type` opens the file; `config` is discriminated by its `mtype`.** `spn.devex.repo.json` (`type` · `config`) and `spn.apps.kind.json` (`kind` · `config`) carry the same two-key shape, one naming what it declares and one carrying that declaration's own fields; the `spn:doc` block opens on `id`.
 - Keep the declaration under `src/` because **what publishes is source**; a declaration node's `src/` is the manifest alone.
 
 ## The four types
 
 | Type | Package name | `config` | `src/` |
 | --- | --- | --- | --- |
-| `SUPPORT` | `@saasplane/infra-<group>` — `infra-blueprints` first | `mtype` · `name` — a readable name and nothing else; it builds estates and declares none (`RULE.SUPPORT.INFRA.099` · MUST · skill:spn-infra/release) | `spestate.json` + renderings, **seam, then provider, then layer, then step** (`RULE.SUPPORT.INFRA.101` · MUST · skill:spn-infra/release) |
+| `SUPPORT` | `@saasplane/infra-<group>` — `infra-blueprints` first | `mtype` · `name` — a readable name and nothing else; it builds estates and declares none (`RULE.SUPPORT.INFRA.099` · MUST · skill:spn-infra/release) | `spn.infra.estate.json` + renderings, **seam, then provider, then layer, then step** (`RULE.SUPPORT.INFRA.101` · MUST · skill:spn-infra/release) |
 | `ORGANIZATION` | `@{org}/infra-organization` — at most one per repo | `name` · `org` · `blueprint` pin · `packages` · `legal` (`SPOrgLegal`) · `regions` · `providers` (with `domains` and `email`) · the `organization` level of `resources` · `apps` · `modules` · `artifacts` | the manifest alone |
 | `PLATFORM` | `@{org}/infra-platform-{spc}` | `org` · `spc` · `name` · `domain` (a code from the organization's `providers.domains`: the `{spd}` every host derives from, never the marketing domain; a platform declares no records) · `owner` · `network` · **declaration**, at two levels: `resources` (`shared` + `environment`, the spaces inside the environment's) · `apps` · `modules` · `artifacts`, each keyed `shared` and `environment` · **realization**: `providers` (scm · cloud environments · local) — DEC.SUPPORT.INFRA.051 | the manifest alone |
-| `MODULE` | `@{org}/infra-module-{code}` — **purpose code, never a product** (`idp`, not a vendor name) | `mtype` · `name` — identity only; usage stays on the referencing `modules.{level}` row | `spestate.json` + `aws/` + `local/` renderings — a rendering ships iff its folder exists |
+| `MODULE` | `@{org}/infra-module-{code}` — **purpose code, never a product** (`idp`, not a vendor name) | `mtype` · `name` — identity only; usage stays on the referencing `modules.{level}` row | `spn.infra.estate.json` + `aws/` + `local/` renderings — a rendering ships iff its folder exists |
 
 Keep `docs/`, `tests/`, `README.md` repo-internal, always. `infra validate` holds every tree to its type's shape. `tests/` holds one folder per tier the node's kind owes — `contract/` always, `unit/` for `SUPPORT` alone, `integration/` for every kind — the folder naming the tier and the file's kind naming the engine; see `blueprints.md` § *What proves an estate change* for the ladder and `02-tests.md` in the foundation for the tree itself.
 
@@ -158,4 +158,4 @@ A module row, in `modules.environment` (or `modules.shared`, `modules.organizati
 
 ## The artifact
 
-`dist/` = `spinfrapkg.json` + `src/**`, nothing else — staged by the build, published whole. **Packing is structural, never declared**: what `src/` lacks, the artifact lacks. Documentation never ships, and **dist/ is never hand-edited** (the plugin's hook denies it).
+`dist/` = `spn.infra.package.json` + `src/**`, nothing else — staged by the build, published whole. **Packing is structural, never declared**: what `src/` lacks, the artifact lacks. Documentation never ships, and **dist/ is never hand-edited** (the plugin's hook denies it).

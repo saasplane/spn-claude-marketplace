@@ -55,7 +55,7 @@ export const INFRA_OWES: Record<string, Tier[]> = {
 };
 
 const TIERS = ["unit", "component", "integration", "contract", "journey"];
-const MANIFESTS = ["spkind.json", "spinfrapkg.json"];
+const MANIFESTS = ["spn.apps.kind.json", "spn.infra.package.json"];
 
 /** Whether a command could be a `git push`: a regular expression over the text, so every other call pays that and stops. */
 export function applies(_path: string, command: string): boolean {
@@ -153,10 +153,10 @@ export function contentHash(entries: Map<string, string>, folder: string): strin
   return createHash("sha256").update(lines.join("")).digest("hex");
 }
 
-/** The manifest that makes a folder a node, or null. An apps node is a project, so its `spkind.json` stands beside a `package.json`. */
+/** The manifest that makes a folder a node, or null. An apps node is a project, so its `spn.apps.kind.json` stands beside a `package.json`. */
 export function manifestOf(folder: string): string | null {
   for (const manifest of MANIFESTS) {
-    const project = manifest !== "spkind.json" || existsSync(join(folder, "package.json"));
+    const project = manifest !== "spn.apps.kind.json" || existsSync(join(folder, "package.json"));
     if (project && existsSync(join(folder, manifest))) return manifest;
   }
   return null;
@@ -167,11 +167,11 @@ export function nodeKindOf(folder: string): { manifest: string; kind: string } |
   const manifest = manifestOf(folder);
   if (!manifest) return null;
   try {
-    if (manifest === "spkind.json") {
+    if (manifest === "spn.apps.kind.json") {
       const kind = JSON.parse(read(join(folder, manifest))).kind;
       return typeof kind === "string" ? { manifest, kind } : null;
     }
-    const estate = JSON.parse(read(join(folder, "src", "spestate.json")));
+    const estate = JSON.parse(read(join(folder, "src", "spn.infra.estate.json")));
     const kind = estate.type ?? estate.config?.mtype;
     return typeof kind === "string" ? { manifest, kind } : null;
   } catch { return null; }
@@ -200,8 +200,8 @@ export function nodeOf(top: string, path: string): { folder: string; manifest: s
 export function owedTiers(top: string, folder: string, manifest: string): Tier[] {
   const node = join(top, folder);
   try {
-    if (manifest === "spkind.json") return APPS_OWES[JSON.parse(read(join(node, manifest))).kind] ?? [];
-    const estate = JSON.parse(read(join(node, "src", "spestate.json")));
+    if (manifest === "spn.apps.kind.json") return APPS_OWES[JSON.parse(read(join(node, manifest))).kind] ?? [];
+    const estate = JSON.parse(read(join(node, "src", "spn.infra.estate.json")));
     return INFRA_OWES[estate.type ?? estate.config?.mtype] ?? [];
   } catch { return []; }
 }
@@ -266,9 +266,9 @@ function refusalOf(runFile: string, tier: Tier, content: string, hasCase: boolea
   return null;
 }
 
-/** The stack the repository's `sprepo.json` claims, or null. */
+/** The stack the repository's `spn.devex.repo.json` claims, or null. */
 export function stackOf(top: string): string | null {
-  try { return JSON.parse(read(join(top, "sprepo.json"))).config?.stack ?? null; } catch { return null; }
+  try { return JSON.parse(read(join(top, "spn.devex.repo.json"))).config?.stack ?? null; } catch { return null; }
 }
 
 /** How many paths one Prettier call takes, so a large push stays under the argument limit. */
@@ -279,14 +279,14 @@ export type FormatFinding = { files: string[] } | { missing: true } | null;
 
 /**
  * The files of one push that the repository's own Prettier refuses. A push of a TypeScript repository
- * (`config.stack` of `sprepo.json` is `TS`) is checked for the added or modified files that sit in a node. Prettier
+ * (`config.stack` of `spn.devex.repo.json` is `TS`) is checked for the added or modified files that sit in a node. Prettier
  * is the repository's pinned `node_modules/.bin/prettier`, run from the repository root so its `.prettierignore`
  * applies, as `prettier --check --ignore-unknown`; it writes nothing. A push that changes no such file is not
  * checked, and one that does while Prettier is not installed is refused.
  */
 export function formatFindingOf(carried: Carried): FormatFinding {
   if (stackOf(carried.top) !== "TS") return null;
-  const files = carried.written.filter((path) => existsSync(join(carried.top, path)) && nodeOf(carried.top, path)?.manifest === "spkind.json");
+  const files = carried.written.filter((path) => existsSync(join(carried.top, path)) && nodeOf(carried.top, path)?.manifest === "spn.apps.kind.json");
   if (!files.length) return null;
   const prettier = join(carried.top, "node_modules", ".bin", "prettier");
   if (!existsSync(prettier)) return { missing: true };
@@ -448,8 +448,8 @@ export function checkPushTiers(payload: Payload): Verdict {
       if (!tiers.size) continue;
       const later = provedLater(carried.top, folder, carried.changed);
       if (later) { proved.push(`- \`${folder}\`: proved by ${later}, as the landing gate reads it.`); continue; }
-      if (proving && manifest === "spkind.json") forPlan.push({ folder, manifest, tiers });
-      else { fallback = fallback || manifest === "spinfrapkg.json"; byStamps(folder, manifest, tiers); }
+      if (proving && manifest === "spn.apps.kind.json") forPlan.push({ folder, manifest, tiers });
+      else { fallback = fallback || manifest === "spn.infra.package.json"; byStamps(folder, manifest, tiers); }
     }
     if (!forPlan.length) continue;
     for (const one of forPlan) {
@@ -510,7 +510,7 @@ export function checkPushTiers(payload: Payload): Verdict {
   const infraDone = new Set<string>();
   for (const gap of gaps) {
     const name = basename(gap.folder === "." ? repo : gap.folder);
-    if (gap.manifest === "spinfrapkg.json") {
+    if (gap.manifest === "spn.infra.package.json") {
       if (infraDone.has(gap.folder)) continue;
       infraDone.add(gap.folder);
       const tiers = gaps.filter((one) => one.folder === gap.folder).map((one) => one.tier).join(", ");

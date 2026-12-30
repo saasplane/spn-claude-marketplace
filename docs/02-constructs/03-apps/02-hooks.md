@@ -41,7 +41,7 @@ One moment, narrowed to two tool names, behind one command — and what that com
   "boxes": [
     { "id": "a", "label": "a write about to run", "note": "a Write or an Edit, and no other tool" },
     { "id": "b", "label": "the one entry", "note": "hooks.json — one command, one timeout" },
-    { "id": "c", "label": "the dispatcher", "note": "reads the nearest sprepo.json and resolves the subjects" },
+    { "id": "c", "label": "the dispatcher", "note": "reads the nearest spn.devex.repo.json and resolves the subjects" },
     { "id": "d", "label": "a verdict", "note": "a refusal, advice, or silence" }
   ],
   "links": [
@@ -71,7 +71,7 @@ The entry declares how long the whole chain may take. A gate that can hang is a 
 
 ### Per-write resolution — What runs is resolved per write, never listed
 
-The dispatcher does not hold a fixed set of rules. It reads the stack from the nearest `sprepo.json` and asks the provider for that stack, so one installed plugin serves whatever a node declares and a second stack joins by adding a folder. A repository declaring a stack this plugin ships nothing for is left alone rather than refused.
+The dispatcher does not hold a fixed set of rules. It reads the stack from the nearest `spn.devex.repo.json` and asks the provider for that stack, so one installed plugin serves whatever a node declares and a second stack joins by adding a folder. A repository declaring a stack this plugin ships nothing for is left alone rather than refused.
 
 ### Plugin root — The wiring names the plugin root, never a checkout
 

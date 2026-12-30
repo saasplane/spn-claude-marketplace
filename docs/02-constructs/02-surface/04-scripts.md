@@ -98,10 +98,10 @@ Its cases come from the unit's restated table in `architecture-components.md` or
 
 A partner holds the plugin and not the book, so the command never opens the book, a sibling checkout or the machine's home folder. Its second line names the book's release the snapshot was written from. A unit the snapshot does not hold, the design system's own or a module's, has no table in the book, so its props and their descriptions carry its use. The command reads them from the symbol index of the repository it runs in, and never from source, looking in this order:
 
-1. `.claude/saasplane/spn-symbols.json`, found from the working folder upwards;
-2. else each package's own `dist/generated/spn-symbols.json` under `packages/*` and `apps/*`.
+1. `.claude/saasplane/spn.apps.symbols.json`, found from the working folder upwards;
+2. else each package's own `dist/generated/spn.apps.symbols.json` under `packages/*` and `apps/*`.
 
-**A fresh window starts at the workspace root, which is no repository**, so there it reads the merged index of each member instead — a member is a child folder with a `sprepo.json`, and they are read in name order — and the line it prints names the member. A name several members carry comes from the first whose entry carries props, because a member may pin a release of a package whose index was written before props were read from the code, and a line under it names the others.
+**A fresh window starts at the workspace root, which is no repository**, so there it reads the merged index of each member instead — a member is a child folder with a `spn.devex.repo.json`, and they are read in name order — and the line it prints names the member. A name several members carry comes from the first whose entry carries props, because a member may pin a release of a package whose index was written before props were read from the code, and a line under it names the others.
 
 `--repo <name or path>` reads one repository alone, a member's name or a path inside one, from anywhere (`RULE.DEVEX.AGENT.112`). It then names the core block the unit's last word points to, whose table decides what the props do not (`RULE.SUPPORT.APPS.207`). Source and bundle sit three folders under the plugin's `src/`, so one relative path serves both.
 

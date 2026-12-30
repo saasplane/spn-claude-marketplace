@@ -88,7 +88,7 @@ ok("[MKT.SCRIPTS.758] green: a turn that arrives after its day was written is ap
 
 console.log("\n=== the command writes the dataset");
 {
-  const root = workspace("order-cli", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) });
+  const root = workspace("order-cli", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) });
   const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
   mkdirSync(join(records, "workstreams-order"), { recursive: true });
   writeFileSync(join(records, "workstreams-order", "51-x-O1.json"), JSON.stringify(base));

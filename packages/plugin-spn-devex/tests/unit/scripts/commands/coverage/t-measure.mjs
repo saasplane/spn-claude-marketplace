@@ -30,10 +30,10 @@ const repo = (files) => {
   return root;
 };
 
-const APPS = { "sprepo.json": '{"type":"APPS","config":{"mtype":"APPS","stack":"TS"}}' };
+const APPS = { "spn.devex.repo.json": '{"type":"APPS","config":{"mtype":"APPS","stack":"TS"}}' };
 const node = (dir, kind) => ({
   [`${dir}/package.json`]: `{"name":"${dir.split("/").pop()}"}`,
-  [`${dir}/spkind.json`]: `{"kind":"${kind}","config":{"mtype":"${kind}"}}`,
+  [`${dir}/spn.apps.kind.json`]: `{"kind":"${kind}","config":{"mtype":"${kind}"}}`,
 });
 /** A construct seat file and its rows, at `01-core/<name>.md`. */
 const construct = (name, ...rows) => ({
@@ -433,7 +433,7 @@ console.log("=== coverage measure — the answer as a whole");
 }
 
 {
-  const root = repo({ "sprepo.json": '{"type":"FOUNDATION","config":{"mtype":"FOUNDATION"}}' });
+  const root = repo({ "spn.devex.repo.json": '{"type":"FOUNDATION","config":{"mtype":"FOUNDATION"}}' });
   const result = json(root);
   ok("a foundation repository is answered with an absence, not with zeros", result.absence !== null && result.repositoryLevel === null, JSON.stringify(result));
 }
@@ -487,8 +487,8 @@ console.log("=== coverage measure — packages each world declares");
 
 {
   const root = repo({
-    "sprepo.json": '{"type":"INFRA"}',
-    "packages/infra-organization/spinfrapkg.json": '{"type":"ORGANIZATION"}',
+    "spn.devex.repo.json": '{"type":"INFRA"}',
+    "packages/infra-organization/spn.infra.package.json": '{"type":"ORGANIZATION"}',
     "packages/infra-organization/modules/network/main.tf": "# network\n",
     "packages/plugin-spn-x/src/.claude-plugin/plugin.json": '{"name":"spn-x"}',
     ...code("packages/plugin-spn-x/src/scripts/run.ts"),
@@ -501,7 +501,7 @@ console.log("=== coverage measure — packages each world declares");
   const result = json(root);
   const estate = levelOf(result, "packages/infra-organization");
   const plugin = levelOf(result, "packages/plugin-spn-x");
-  ok("[MKT.SCRIPTS.744] an estate package that declares itself in its spinfrapkg.json is a package, and its built construct counts",
+  ok("[MKT.SCRIPTS.744] an estate package that declares itself in its spn.infra.package.json is a package, and its built construct counts",
     estate?.written.rows === 1 && estate?.built.constructs === 1 && estate?.proved.rows === 1, JSON.stringify(estate ?? result.packages));
   ok("[MKT.SCRIPTS.744] a plugin that declares itself in src/.claude-plugin/plugin.json is a package, and its built construct counts",
     plugin?.written.rows === 1 && plugin?.built.constructs === 1, JSON.stringify(plugin ?? result.packages));

@@ -42,20 +42,20 @@
 
 **A superseded spelling is an unknown value, never a mapped one.** `SUPPORT_NODE`, `CLI` and `API_CLIENT` fail validation exactly as any unrecognized value does.
 
-**A repository root is not a kind.** It declares its world in `sprepo.json` and is named `{usecase}-ts`. A root has no runtime, no source folder, no publish shape and no barrel.
+**A repository root is not a kind.** It declares its world in `spn.devex.repo.json` and is named `{usecase}-ts`. A root has no runtime, no source folder, no publish shape and no barrel.
 
 **Never type the `-ts` suffix.** It is realization, appended by tooling, and a code arriving with it is rejected with the reason rather than quietly trimmed.
 
 ## What the manifest carries
 
 ```json
-// spkind.json — the single declaration, at the node's root
+// spn.apps.kind.json — the single declaration, at the node's root
 { "kind": "MODULE_SERVER", "config": { "mtype": "MODULE_SERVER", "code": "IAM" } }
 ```
 
 - **Write `config` as `null` where a kind adds nothing** — `TOOLCHAIN`, every `SUPPORT_*` kind and `CLIENT_API`. Never an empty object. A `CONTRACT` carries `{ "mtype": "CONTRACT", "code": "<MOD>" | null }`: the module's mnemonic, or `null` for a shared contract.
 - **A module kind carries its mnemonic; an app kind carries its app code.** Declare nothing else, because nothing else is underivable — not the runtime, the folder, the publish shape, the barrel, the tiers or the stack.
-- **A web node names its design language in `spsurface.json`, and a web app keeps its themes in `src/spn.surface.json`** (`RULE.SUPPORT.SURFACE.586` · MUST · skill:spn-surface/language). The kind profile requires both of an `APP_WEB` and `spsurface.json` of a `MODULE_WEB`, and `apps validate` refuses a missing one or an `mtype` that differs from `spkind.json`'s. An app-owned module has neither.
+- **A web node names its design language in `spn.surface.json`, and a web app keeps its themes in `src/spn.surface.app.json`** (`RULE.SUPPORT.SURFACE.586` · MUST · skill:spn-surface/language). The kind profile requires both of an `APP_WEB` and `spn.surface.json` of a `MODULE_WEB`, and `apps validate` refuses a missing one or an `mtype` that differs from `spn.apps.kind.json`'s. An app-owned module has neither.
 - **The manifest replaces any `saasplane` key in `package.json`.** Two places declaring one fact will drift, and a module living inside an app has no package file at all.
 - **Name and folder are checked against the declaration, never used to infer it.** A `MODULE_SERVER` named `service-…`, or sitting in `apps/`, is a visible defect.
 
@@ -98,7 +98,7 @@ So a release touches no manifest in git, and what the repository holds is the co
 
 ## Scaffolding
 
-**`spnutils apps scaffold <target>` accepts every kind above, plus the targets that are not kinds.** `app-module` writes a module folder inside an application, which still carries its own `spkind.json`. `repo` mints the workspace root itself.
+**`spnutils apps scaffold <target>` accepts every kind above, plus the targets that are not kinds.** `app-module` writes a module folder inside an application, which still carries its own `spn.apps.kind.json`. `repo` mints the workspace root itself.
 
 **`apps scaffold` and `apps validate` read one profile.** Scaffold writes the tree a kind prescribes; validate reads it back through the same selector and takes none of scaffold's values. A check you add to the profile reaches both commands at once.
 

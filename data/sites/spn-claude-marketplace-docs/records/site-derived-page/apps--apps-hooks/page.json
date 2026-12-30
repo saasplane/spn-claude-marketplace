@@ -279,7 +279,7 @@
             {
               "id": "c",
               "label": "the dispatcher",
-              "note": "reads the nearest sprepo.json and resolves the subjects"
+              "note": "reads the nearest spn.devex.repo.json and resolves the subjects"
             },
             {
               "id": "d",
@@ -368,7 +368,7 @@
           },
           {
             "mtype": "CODE",
-            "text": "sprepo.json"
+            "text": "spn.devex.repo.json"
           },
           {
             "mtype": "TEXT",

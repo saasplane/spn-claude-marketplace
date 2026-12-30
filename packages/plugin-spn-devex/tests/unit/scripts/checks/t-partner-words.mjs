@@ -72,16 +72,16 @@ console.log("\n=== a workspace holding the book beside the plugins' source stand
   const bare = mkdtempSync(join(tmpdir(), "partner-words-bare-"));
   const holding = mkdtempSync(join(tmpdir(), "partner-words-builder-"));
   mkdirSync(join(holding, "spn-foundation"), { recursive: true });
-  writeFileSync(join(holding, "spn-foundation", "sprepo.json"), "{}\n", "utf8");
+  writeFileSync(join(holding, "spn-foundation", "spn.devex.repo.json"), "{}\n", "utf8");
   mkdirSync(join(holding, "spn-claude-marketplace", "packages", "plugin-spn-devex"), { recursive: true });
-  writeFileSync(join(holding, "spn-claude-marketplace", "sprepo.json"), "{}\n", "utf8");
+  writeFileSync(join(holding, "spn-claude-marketplace", "spn.devex.repo.json"), "{}\n", "utf8");
   const reply = "The book says a release needs a go, so I held it.";
   ok("[MKT.SCRIPTS.509] a workspace holding spn-foundation and the plugins' source gives no finding with no key set",
     checkPartnerWords(reply, holding, "").length === 0);
   ok("[MKT.SCRIPTS.509] a workspace with neither still gives one", checkPartnerWords(reply, bare, "").length === 1);
   const bookOnly = mkdtempSync(join(tmpdir(), "partner-words-book-"));
   mkdirSync(join(bookOnly, "spn-foundation"), { recursive: true });
-  writeFileSync(join(bookOnly, "spn-foundation", "sprepo.json"), "{}\n", "utf8");
+  writeFileSync(join(bookOnly, "spn-foundation", "spn.devex.repo.json"), "{}\n", "utf8");
   ok("[MKT.SCRIPTS.509] a workspace holding only the book still gives one", checkPartnerWords(reply, bookOnly, "").length === 1);
 }
 

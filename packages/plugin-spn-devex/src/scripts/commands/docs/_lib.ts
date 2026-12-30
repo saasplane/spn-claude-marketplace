@@ -1131,7 +1131,7 @@ export function checkCodeFigures(file: string, src: string, root: string): Findi
     // script the command runs, and the block is never a copy of that script.
     if (file.endsWith(GUIDE_PAGE_SUFFIX) && /\bdata-lang="(?:bash|sh|shell|zsh)"/.test(attributes)) continue;
     // A PATHED FIGURE NAMES A PATH. A bare file name is a TERM — the book's whole job is to
-    // describe `spkind.json`, and refusing the chapter for not containing one gets it exactly
+    // describe `spn.apps.kind.json`, and refusing the chapter for not containing one gets it exactly
     // backwards: a standard names the file a stack has, and has none of them itself. The rule's
     // own sentence says *pathed*, and this read every mention of a file name as one.
     if (!path.includes("/")) continue;
@@ -1158,7 +1158,7 @@ export function checkCodeFigures(file: string, src: string, root: string): Findi
 export function repoOf(file: string): string | null {
   let dir = dirname(resolve(file));
   for (;;) {
-    if (existsSync(join(dir, "sprepo.json"))) return dir;
+    if (existsSync(join(dir, "spn.devex.repo.json"))) return dir;
     const up = dirname(dir);
     if (up === dir) return null;
     dir = up;
@@ -1166,7 +1166,7 @@ export function repoOf(file: string): string | null {
 }
 
 /**
- * The world a repository declares in its `sprepo.json` — FOUNDATION · APPS · INFRA · CLAUDE_MARKETPLACE.
+ * The world a repository declares in its `spn.devex.repo.json` — FOUNDATION · APPS · INFRA · CLAUDE_MARKETPLACE.
  *
  * Null where nothing declares one, which is what a fixture directory looks like. A caller reading
  * null judges the file as an ordinary repository's, because a missing declaration is another check's
@@ -1175,7 +1175,7 @@ export function repoOf(file: string): string | null {
 export function worldOf(file: string): string | null {
   const repo = repoOf(file);
   if (!repo) return null;
-  try { return JSON.parse(readFileSync(join(repo, "sprepo.json"), "utf8")).type ?? null; }
+  try { return JSON.parse(readFileSync(join(repo, "spn.devex.repo.json"), "utf8")).type ?? null; }
   catch { return null; }
 }
 
@@ -2350,7 +2350,7 @@ export function face(tree: string, write: boolean, scope: FaceScope = { paths: [
   // it (03-tree.md, *Number what is ordered*) — there is no source folder for a row to name, and
   // generating one invents a `src/` the repository does not have.
   const authored = (() => {
-    try { return JSON.parse(readFileSync(join(tree, "..", "sprepo.json"), "utf8")).type === "FOUNDATION"; }
+    try { return JSON.parse(readFileSync(join(tree, "..", "spn.devex.repo.json"), "utf8")).type === "FOUNDATION"; }
     catch { return false; }
   })();
 
@@ -2535,7 +2535,7 @@ export function furniture(_templates: string): { stylesheet: string; script: str
 export function locationOf(seat: string, workspace: string): string {
   let dir = dirname(resolve(seat));
   for (let i = 0; i < 8; i++) {
-    for (const m of ["sprepo.json", "spkind.json"]) {
+    for (const m of ["spn.devex.repo.json", "spn.apps.kind.json"]) {
       const f = join(dir, m);
       if (existsSync(f)) {
         try {
@@ -2929,8 +2929,8 @@ export function pathParity(repo: string): Finding[] {
 /**
  * Every package folder of a repository, by the manifest that declares it.
  *
- * A MANIFEST SITS TWO LEVELS DOWN AND NO DEEPER. `apps/utility-ts/spkind.json` declares a package;
- * `apps/service-sample-ts/src/modules/order/spkind.json` declares a module inside one, and a fixture
+ * A MANIFEST SITS TWO LEVELS DOWN AND NO DEEPER. `apps/utility-ts/spn.apps.kind.json` declares a package;
+ * `apps/service-sample-ts/src/modules/order/spn.apps.kind.json` declares a module inside one, and a fixture
  * estate under `tests/` declares nothing about this repository at all. Walking every manifest indexed
  * all three as packages, so a capability folder that had to exist for a test fixture would have
  * counted as owed.
@@ -2948,7 +2948,7 @@ export function packageIndex(repo: string): Set<string> {
     for (const entry of readdirSync(dir)) {
       const at = join(dir, entry);
       try { if (!statSync(at).isDirectory()) continue; } catch { continue; }
-      if (["spkind.json", "spinfrapkg.json", "spestate.json"].some((m) => existsSync(join(at, m)))) names.add(entry);
+      if (["spn.apps.kind.json", "spn.infra.package.json", "spn.infra.estate.json"].some((m) => existsSync(join(at, m)))) names.add(entry);
     }
   }
   const marketplace = join(repo, ".claude-plugin", "marketplace.json");

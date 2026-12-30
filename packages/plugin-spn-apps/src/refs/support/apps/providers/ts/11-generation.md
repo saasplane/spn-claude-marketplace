@@ -18,7 +18,7 @@
 
 **Read this before you write anything**, because what is generated decides what you may not edit.
 
-**A generated file is never hand-edited. Change the source it is derived from, then re-run its generator.** This is the one rule that governs everything below, and it has no exception — a hand edit survives until the next generation and then disappears, taking whatever it was fixing with it. A manifest is a declared input, not a generated output, so it carries no `spn-` prefix and is edited by hand: `sprepo.json`, `spkind.json`, `spinfrapkg.json` and `src/spestate.json`.
+**A generated file is never hand-edited. Change the source it is derived from, then re-run its generator.** This is the one rule that governs everything below, and it has no exception — a hand edit survives until the next generation and then disappears, taking whatever it was fixing with it. A manifest is a declared input, not a generated output, so it carries no `spn-` prefix and is edited by hand: `spn.devex.repo.json`, `spn.apps.kind.json`, `spn.infra.package.json` and `src/spn.infra.estate.json`.
 
 | Generator | Re-run it when | It writes |
 | --- | --- | --- |

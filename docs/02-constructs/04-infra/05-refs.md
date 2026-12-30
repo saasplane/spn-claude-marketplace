@@ -27,7 +27,7 @@ This construct realizes the book's `01-devex/02-agent/04-plugins`.
 | Term | Contract term | What it means |
 | --- | --- | --- |
 | a card | `refs/support/infra/` | one markdown file restating one subject of the estate model, in full, under a stamp |
-| the manifests | `spestate.json` · `spinfrapkg.json` | the files that mark an estate node and name what kind it is |
+| the manifests | `spn.infra.estate.json` · `spn.infra.package.json` | the files that mark an estate node and name what kind it is |
 | the path locator | — | how a node is resolved from wherever you are standing, rather than guessed from a folder name |
 | a layer | — | one band of the estate, with the same commands as every other and a fixed place in the order |
 | a coordinate | — | one part a resource name is composed from, drawn from a closed vocabulary |

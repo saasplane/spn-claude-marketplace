@@ -767,7 +767,7 @@ console.log("\n=== SYSTEM — one drawer for server, web and estate");
           { id: "net", label: "network and subnets" },
         ],
       },
-      { name: "Declaration", boxes: [{ id: "dec", label: "spinfrapkg.json" }] },
+      { name: "Declaration", boxes: [{ id: "dec", label: "spn.infra.package.json" }] },
     ],
     outside: [
       { id: "cli", label: "spnutils", note: "the only door", as: "way-in" },
@@ -999,7 +999,7 @@ console.log("\n=== ENTITIES — every relation line says one or many");
       {
         id: "repo",
         label: "Repository",
-        note: "one sprepo.json at root",
+        note: "one spn.devex.repo.json at root",
         em: true,
       },
       { id: "world", label: "World", note: "what the repository grants" },

@@ -22,20 +22,20 @@ const edit = (root, file) => ({ tool_name: "Edit", cwd: root, tool_input: { file
 
 console.log("=== edits it refuses");
 {
-  const verdict = checkEstateCardFirst(edit(bare, "infra-organization/src/spestate.json"));
+  const verdict = checkEstateCardFirst(edit(bare, "infra-organization/src/spn.infra.estate.json"));
   ok("[MKT.HOOKS.389] an estate declaration with no card is refused", kind(verdict) === "deny", JSON.stringify(verdict));
   ok("[MKT.HOOKS.389] the refusal names the corrected form", /workstream question raise/.test(verdict?.deny ?? "") && /infra-organization/.test(verdict?.deny ?? ""), verdict?.deny);
-  ok("[MKT.HOOKS.389] a card still open does not count", kind(checkEstateCardFirst(edit(open, "infra-organization/src/spestate.json"))) === "deny");
-  ok("[MKT.HOOKS.389] a card about another package does not count", kind(checkEstateCardFirst(edit(answered, "infra-module-idp/src/spestate.json"))) === "deny");
-  ok("[MKT.HOOKS.389] a Write to spinfrapkg.json is read the same", kind(checkEstateCardFirst({ ...edit(bare, "infra-organization/spinfrapkg.json"), tool_name: "Write" })) === "deny");
+  ok("[MKT.HOOKS.389] a card still open does not count", kind(checkEstateCardFirst(edit(open, "infra-organization/src/spn.infra.estate.json"))) === "deny");
+  ok("[MKT.HOOKS.389] a card about another package does not count", kind(checkEstateCardFirst(edit(answered, "infra-module-idp/src/spn.infra.estate.json"))) === "deny");
+  ok("[MKT.HOOKS.389] a Write to spn.infra.package.json is read the same", kind(checkEstateCardFirst({ ...edit(bare, "infra-organization/spn.infra.package.json"), tool_name: "Write" })) === "deny");
 }
 
 console.log("\n=== edits it lets through");
 {
-  ok("[MKT.HOOKS.389] an answered card that names the package passes", kind(checkEstateCardFirst(edit(answered, "infra-organization/src/spestate.json"))) === "silent");
+  ok("[MKT.HOOKS.389] an answered card that names the package passes", kind(checkEstateCardFirst(edit(answered, "infra-organization/src/spn.infra.estate.json"))) === "silent");
   ok("[MKT.HOOKS.389] an ordinary source file is not read", applies("/x/src/a.ts") === false && kind(checkEstateCardFirst(edit(bare, "infra-organization/src/a.ts"))) === "silent");
   ok("[MKT.HOOKS.389] a call that is not a Write or Edit is not read", kind(checkEstateCardFirst({ tool_name: "Bash", cwd: bare, tool_input: { command: "x" } })) === "silent");
-  ok("[MKT.HOOKS.389] outside a workspace there is nothing to ask", kind(checkEstateCardFirst({ tool_name: "Edit", cwd: "/nonexistent", tool_input: { file_path: "/nonexistent/spestate.json" } })) === "silent");
+  ok("[MKT.HOOKS.389] outside a workspace there is nothing to ask", kind(checkEstateCardFirst({ tool_name: "Edit", cwd: "/nonexistent", tool_input: { file_path: "/nonexistent/spn.infra.estate.json" } })) === "silent");
 }
 
 console.log(failed ? `\n  ${failed} of ${total} FAILED — estate card first` : `\n  all ${total} passed — estate card first`);

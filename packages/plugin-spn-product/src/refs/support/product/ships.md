@@ -30,7 +30,7 @@ The Product domain ships no package. It ships a repository of pages that a team 
 
 ## The repository's shape
 
-**A workspace repository starts from one fixed set of files written by the scaffold command, and the command never overwrites a file already there** (`RULE.SUPPORT.PRODUCT.023` · MUST · skill:spn-product/shape). The files are `data/<org>-workspace/records/people.json`, `functions.json` and `teams.json`, `README.md`, a `CONCEPT.md` of draft sections, `docs/01-purpose/README.md` and its six pages, the faces of `02-constructs` and `03-behaviors`, and `docs/registers/decisions.md`. The `workspace scaffold workspace` command writes them. It is declared in `sprepo.json` as a WORKSPACE, with the org's code alone; who decides each area is its organization model, in the private dataset `data/<org>-workspace/`.
+**A workspace repository starts from one fixed set of files written by the scaffold command, and the command never overwrites a file already there** (`RULE.SUPPORT.PRODUCT.023` · MUST · skill:spn-product/shape). The files are `data/<org>-workspace/records/people.json`, `functions.json` and `teams.json`, `README.md`, a `CONCEPT.md` of draft sections, `docs/01-purpose/README.md` and its six pages, the faces of `02-constructs` and `03-behaviors`, and `docs/registers/decisions.md`. The `workspace scaffold workspace` command writes them. It is declared in `spn.devex.repo.json` as a WORKSPACE, with the org's code alone; who decides each area is its organization model, in the private dataset `data/<org>-workspace/`.
 
 ## Review, then build
 

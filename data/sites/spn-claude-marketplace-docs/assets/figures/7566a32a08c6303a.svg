@@ -13,7 +13,7 @@
 .dl-svg * { --foreground: var(--sds-ink); --s-ink: var(--sds-ink); --card: var(--sds-ground); --primary: var(--sds-focus); --s-accent: var(--sds-focus); --muted-foreground: var(--sds-muted); --color-error-400: var(--sds-warn); --color-info-300: var(--sds-hair); }
 </style>
   <rect class="dl-tile" x="336" y="16" width="260" height="64" rx="10"/>
-  <text class="dl-name" x="348" y="37">sprepo.json</text>
+  <text class="dl-name" x="348" y="37">spn.devex.repo.json</text>
   <text class="dl-detail" x="348" y="52">the repository's own claim — the stack,</text>
   <text class="dl-detail" x="348" y="67">or the cloud</text>
   <path class="dl-wire" d="M466 80 L466 120"/>

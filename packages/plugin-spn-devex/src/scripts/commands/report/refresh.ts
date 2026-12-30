@@ -160,7 +160,7 @@ const duplicateOf = (message: string): string | null => /^(\S+) is declared by \
 // ---------------------------------------------------------------------------- the measurements
 
 const sum = (values: number[]): number => values.reduce((all, one) => all + one, 0);
-const kindOf = (root: string, path: string): string => readJSON(join(root, path, "spkind.json"))?.kind ?? "UNDECLARED";
+const kindOf = (root: string, path: string): string => readJSON(join(root, path, "spn.apps.kind.json"))?.kind ?? "UNDECLARED";
 const tablesOf = (levels: Array<{ path: string } & MeasuredRow>, folder: string, noun: string): Table => {
   const rows = levels.filter((level) => level.path.startsWith(`${folder}/`)).map(({ member, labels, counts }) => ({ member, labels, counts }));
   return { dimension: "NODE", rows, total: { member: `TOTAL.${folder.toUpperCase()}`, labels: { NAME: `All ${rows.length} ${noun}` }, counts: totalOf(rows) } };
@@ -491,10 +491,10 @@ function progressNumbers(root: string, repo: string): Numbers {
 /** The workspace a command was run from, or the refusal naming the workspace. */
 function workspaceOf(): string {
   const here = repositoryOf(process.cwd());
-  if (here !== null && readJSON(join(here, "sprepo.json"))?.type === "WORKSPACE") return here;
-  let named = "the workspace repo (its `sprepo.json` declares the type `WORKSPACE`)";
+  if (here !== null && readJSON(join(here, "spn.devex.repo.json"))?.type === "WORKSPACE") return here;
+  let named = "the workspace repo (its `spn.devex.repo.json` declares the type `WORKSPACE`)";
   if (here !== null) {
-    const sibling = readdirSync(dirname(here)).find((name) => readJSON(join(dirname(here), name, "sprepo.json"))?.type === "WORKSPACE");
+    const sibling = readdirSync(dirname(here)).find((name) => readJSON(join(dirname(here), name, "spn.devex.repo.json"))?.type === "WORKSPACE");
     if (sibling) named = `the workspace repo \`${sibling}\``;
   }
   throw new UsageFault(`runs from ${named} and nowhere else. Run it from there.`);
@@ -713,7 +713,7 @@ function run(args: string[], write: boolean): number {
   const tagsOf = new Map<string, Tag[]>();
   for (const repo of repos) {
     const root = resolve(dirname(workspace), repo);
-    if (!existsSync(join(root, "sprepo.json"))) { console.log(`! ${repo}: no sibling checkout at ${root}, so it is not measured`); continue; }
+    if (!existsSync(join(root, "spn.devex.repo.json"))) { console.log(`! ${repo}: no sibling checkout at ${root}, so it is not measured`); continue; }
     const tags = releaseTagsOf(root);
     const made = atDefaultHead(root, (folder, commit, branch) =>
       FAMILIES.map((family) => reportRunRecord(measureRepo(folder, repo, family, catalogue, at, commit, branch, teamsDigest, caller, repo), at, tags, root, dataCommit)));

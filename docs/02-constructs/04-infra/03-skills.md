@@ -28,7 +28,7 @@ This construct realizes the book's `01-devex/02-agent/02-skills`.
 | declaring | — | changing what the estate says it is, as an edit to a manifest rather than to a rendering |
 | a rendering | — | what a declaration would produce if applied, read while changing it is still cheap |
 | an approval | — | the moment after which the estate has changed and the question becomes a repair |
-| a module | `spinfrapkg.json` | a piece the platform actually runs, attached at a step of the estate's own lifecycle |
+| a module | `spn.infra.package.json` | a piece the platform actually runs, attached at a step of the estate's own lifecycle |
 | a pin flip | — | pointing a consumer at a published version, which is the last act of authoring a module |
 
 ## Model

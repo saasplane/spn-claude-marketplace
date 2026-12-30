@@ -85,7 +85,7 @@
 
 **Why** — *the world is read from the repository, never typed by a workspace*. A plugin set somebody types is a set that drifts from what the repository actually is.
 **What** — a repository declaring `INFRA` loads this plugin, which covers the estate repository and the blueprint repository beside it, because both are edited under the estate's laws.
-**How** — the consuming repository's own `sprepo.json` is what the derivation reads; nothing in this plugin names a repository.
+**How** — the consuming repository's own `spn.devex.repo.json` is what the derivation reads; nothing in this plugin names a repository.
 
 ### No agent brief, and the absence is the statement
 

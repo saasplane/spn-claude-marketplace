@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/01-lifecycle/03-build.md — work reaches develop, qa, uat and main only by a pull request.
 //
-// Refuses a `git commit` on a permanent branch of a SaaS Plane repository, one whose root holds `sprepo.json`.
+// Refuses a `git commit` on a permanent branch of a SaaS Plane repository, one whose root holds `spn.devex.repo.json`.
 // Every other repository is ignored, the workspace's own .spndevex among them: it has no remote and only main.
 
 import { execFileSync } from "node:child_process";
@@ -25,11 +25,11 @@ function currentBranch(dir: string): string {
   } catch { return ""; }
 }
 
-/** Whether a folder sits in a SaaS Plane repository: the root of its git checkout holds `sprepo.json`. */
+/** Whether a folder sits in a SaaS Plane repository: the root of its git checkout holds `spn.devex.repo.json`. */
 export function isSaasPlaneRepository(dir: string): boolean {
   try {
     const root = execFileSync("git", ["-C", dir, "rev-parse", "--show-toplevel"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
-    return Boolean(root) && existsSync(join(root, "sprepo.json"));
+    return Boolean(root) && existsSync(join(root, "spn.devex.repo.json"));
   } catch { return false; }
 }
 

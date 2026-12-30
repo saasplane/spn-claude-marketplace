@@ -40,7 +40,7 @@ import { docsOf, docsRootOf, slashes } from "./docs-tree.ts";
 import { argsText, begin, commandFacts, end, record } from "./timing.ts";
 
 /** The file a repository declares itself with, at its root. */
-export const MANIFEST = "sprepo.json";
+export const MANIFEST = "spn.devex.repo.json";
 
 /** What a command's `run` hands back: its exit code, at once or when it settles. */
 export type Exit = number | Promise<number>;
@@ -148,7 +148,7 @@ export function readWords(args: string[], options: Options = {}): Words {
 
 // ---------------------------------------------------------------------------- the path
 
-/** The repository a path sits in: the nearest folder, at the path or above it, that holds `sprepo.json`. Null where none does. */
+/** The repository a path sits in: the nearest folder, at the path or above it, that holds `spn.devex.repo.json`. Null where none does. */
 export function repositoryOf(path: string): string | null {
   let folder = resolve(path);
   for (;;) {

@@ -2,7 +2,7 @@
 // through. A rule tested only on known-bad input cannot tell you it is conservative.
 import { one, done, hasBash } from "../../../../helpers/harness.mjs";
 
-const EST = "/tmp/estate/src/spestate.json";
+const EST = "/tmp/estate/src/spn.infra.estate.json";
 const SRC = "/tmp/estate/src/blueprint.ts";
 
 console.log(`=== estate laws — parity arm ${hasBash ? "ON (bash present)" : "OFF (bash retired)"}`);

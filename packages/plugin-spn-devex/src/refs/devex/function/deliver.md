@@ -79,7 +79,7 @@ The estate is stated once and realized per target, so adding a resource is a dec
 
 ## The branches every repository carries
 
-Every SaaS Plane repository uses the same four permanent branches. Work flows strictly upward, and only by pull request. A SaaS Plane repository is one whose root holds `sprepo.json`, and this standard binds only those. A git folder without one is not SaaS Plane's to govern, so nothing here applies to it. The workspace's own `.spndevex/` is such a folder: it is a local history with no remote and one branch, `main`, so that the agent can commit the files it manages and get an earlier version back (the workspace chapter, § *`.spndevex/` keeps its own history, and it never takes a remote*). `spnutils repo create` sets up all four and their rules in every repository, and nothing declares which of them a team uses: no manifest key and no estate field. The path is chosen at each promotion, so `develop` to `main`, `develop` to `qa` to `main`, `develop` to `uat` to `main` and `develop` to `qa` to `uat` to `main` are all supported. A branch a team does not use stays, protected, and nothing passes through it.
+Every SaaS Plane repository uses the same four permanent branches. Work flows strictly upward, and only by pull request. A SaaS Plane repository is one whose root holds `spn.devex.repo.json`, and this standard binds only those. A git folder without one is not SaaS Plane's to govern, so nothing here applies to it. The workspace's own `.spndevex/` is such a folder: it is a local history with no remote and one branch, `main`, so that the agent can commit the files it manages and get an earlier version back (the workspace chapter, § *`.spndevex/` keeps its own history, and it never takes a remote*). `spnutils repo create` sets up all four and their rules in every repository, and nothing declares which of them a team uses: no manifest key and no estate field. The path is chosen at each promotion, so `develop` to `main`, `develop` to `qa` to `main`, `develop` to `uat` to `main` and `develop` to `qa` to `uat` to `main` are all supported. A branch a team does not use stays, protected, and nothing passes through it.
 
 ```text
 feat/NNN-subject · fix/* · chore/*  ──►  develop  ──►  qa  ──►  uat  ──►  main
@@ -134,7 +134,7 @@ Every repository carries three files that make its delivery path evidence: what 
 | File | Holds |
 | --- | --- |
 | `.github/workflows/checks.yml` | one job for each check the world requires, `promotion-source` among them, run on a pull request into a permanent branch and on a push to `develop`, and on nothing else; on a pull request into `qa`, `uat` or `main` a job skips only where the head is a permanent branch of the same repository |
-| `.github/CODEOWNERS` | `git-dev` owns every path; `git-admin` owns `.github/`, `SECURITY.md` and `sprepo.json`, the files that decide how code is checked, reviewed and reported |
+| `.github/CODEOWNERS` | `git-dev` owns every path; `git-admin` owns `.github/`, `SECURITY.md` and `spn.devex.repo.json`, the files that decide how code is checked, reviewed and reported |
 | `SECURITY.md` | how to report a weakness, what happens next and by when, restating the trust chapter's findings rule |
 
 **A job's id is the name of the check the rulesets require**, so one list per world answers both the workflow and the ruleset.

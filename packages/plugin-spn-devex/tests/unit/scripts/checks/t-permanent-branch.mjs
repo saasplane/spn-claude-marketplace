@@ -1,6 +1,6 @@
 // `checks/permanent-branch.ts` — a `git commit` on develop, qa, uat or main of a SaaS Plane repository is
 // refused; work reaches them only by a pull request. Each case builds a throwaway repository on a named branch,
-// holding `sprepo.json` unless the case is about a repository without one, and calls the check.
+// holding `spn.devex.repo.json` unless the case is about a repository without one, and calls the check.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -23,7 +23,7 @@ const git = (repo, ...args) => execFileSync("git", ["-C", repo, "-c", "user.name
 function onBranch(name, branch, { saasPlane = true } = {}) {
   const repo = join(BASE, name);
   execFileSync("git", ["init", "-q", "-b", branch, repo]);
-  if (saasPlane) writeFileSync(join(repo, "sprepo.json"), "{}\n");
+  if (saasPlane) writeFileSync(join(repo, "spn.devex.repo.json"), "{}\n");
   git(repo, "commit", "-q", "--allow-empty", "-m", "base");
   return repo;
 }
@@ -54,7 +54,7 @@ console.log("\n=== every other commit passes");
 console.log("\n=== a repository SaaS Plane does not know is not judged");
 {
   const plain = onBranch("plain-on-main", "main", { saasPlane: false });
-  ok("[MKT.HOOKS.84] a commit on main in a repository with no sprepo.json gets no verdict",
+  ok("[MKT.HOOKS.84] a commit on main in a repository with no spn.devex.repo.json gets no verdict",
     checkPermanentBranch(commit(plain)) === null && !isSaasPlaneRepository(plain));
   const workspace = join(BASE, "workspace");
   mkdirSync(workspace);

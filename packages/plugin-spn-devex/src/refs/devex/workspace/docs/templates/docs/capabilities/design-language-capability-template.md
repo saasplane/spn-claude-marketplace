@@ -49,7 +49,7 @@
 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
-| The theme | `src/spn.surface.json`; `spsurface.json`, at the package root, names the language | the app's own colours and theme settings, one theme for each category it serves, set by the app and never written from the language |
+| The theme | `src/spn.surface.app.json`; `spn.surface.json`, at the package root, names the language | the app's own colours and theme settings, one theme for each category it serves, set by the app and never written from the language |
 | A page and its words | `src/modules/{{module}}/entry/ui/pages/<group>/<Name>Page.tsx` and `<Name>Page.data.ts` | the page, with its words beside it |
 | Each section's frame | `src/modules/{{module}}/entry/ui/containers/` | the module's containers, on the design system's section container |
 | The drawings | `src/modules/{{module}}/assets/drawings/<page>/<name>.svg` and `.css` | imported and drawn inline, tokens only |
@@ -67,7 +67,7 @@
 | Template | {{2}} |
 | Reads references | {{the reference reads this app's choices were taken from, or none}} |
 
-The app's `spsurface.json` names its language, and its `src/spn.surface.json` the categories it serves, so the construct holds no row for it. An app follows the language and never forks it.
+The app's `spn.surface.json` names its language, and its `src/spn.surface.app.json` the categories it serves, so the construct holds no row for it. An app follows the language and never forks it.
 
 ## Parts this app fills
 

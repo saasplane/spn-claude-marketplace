@@ -1,6 +1,6 @@
 // `report refresh check|write [--repo]` — measures the repos of the workspace's products, writes one JSONL batch of readings for each record type
 // of the workspace's insights dataset to a scratch folder and PRINTS the `spnutils data record append` commands that add them; it never starts
-// `spnutils`. Every case builds a workspace (a git repo whose `sprepo.json` is a WORKSPACE, a product page with a `## Realized by` table, the
+// `spnutils`. Every case builds a workspace (a git repo whose `spn.devex.repo.json` is a WORKSPACE, a product page with a `## Realized by` table, the
 // organization's catalogue in data/datasets/sample-workspace/records/ and an empty `sample-insights` dataset) and a sibling repo with a commit on
 // `develop`, puts a trip wire named `spnutils` first on the PATH (it leaves a mark if anything runs it), and runs the real command through
 // `cli.ts` from the workspace. The agent's step is played by the test: it runs each printed command by reading the printed batch into the dataset
@@ -47,10 +47,10 @@ const GIT = (cwd, ...args) => execFileSync("git", ["-C", cwd, "-c", "user.name=T
 
 // ---------------------------------------------------------------------------- the repository
 
-const APPS = { "sprepo.json": '{"type":"APPS","config":{"mtype":"APPS","stack":"TS"}}' };
+const APPS = { "spn.devex.repo.json": '{"type":"APPS","config":{"mtype":"APPS","stack":"TS"}}' };
 const node = (dir, kind) => ({
   [`${dir}/package.json`]: `{"name":"${dir.split("/").pop()}"}`,
-  [`${dir}/spkind.json`]: `{"kind":"${kind}","config":{"mtype":"${kind}"}}`,
+  [`${dir}/spn.apps.kind.json`]: `{"kind":"${kind}","config":{"mtype":"${kind}"}}`,
 });
 const HEAD = ["| Id | Who | Does | Sees | Type | Tier | Status | Updated at |", "| --- | --- | --- | --- | --- | --- | --- | --- |"];
 const rowsAt = (path, ...rows) => ({
@@ -103,7 +103,7 @@ const world = ({ listed = ["spn-sample-ts"], siblings = { "spn-sample-ts": sampl
   const workspace = join(parent, "spn-ws");
   mkdirSync(workspace);
   write(workspace, {
-    "sprepo.json": JSON.stringify({ type: type, config: { mtype: type, org: "sample" } }),
+    "spn.devex.repo.json": JSON.stringify({ type: type, config: { mtype: type, org: "sample" } }),
     // A workspace on the KPI record type holds no `catalogue.json`: the provider refuses a file no record type names.
     ...(kpis === null ? { "data/datasets/sample-workspace/records/catalogue.json": JSON.stringify(catalogue) } : {}),
     "data/datasets/sample-insights/dataset.json": JSON.stringify({ code: "sample-insights", name: "Sample insights" }),
@@ -355,7 +355,7 @@ console.log("\n=== report refresh — the product map and --repo");
 
 console.log("\n=== report refresh — a repo that owes no progress");
 {
-  const w = world({ siblings: { "spn-sample-ts": { "sprepo.json": '{"type":"FOUNDATION","config":{"mtype":"FOUNDATION"}}' } } });
+  const w = world({ siblings: { "spn-sample-ts": { "spn.devex.repo.json": '{"type":"FOUNDATION","config":{"mtype":"FOUNDATION"}}' } } });
   const ran = w.agent("write");
   const progress = reportRun(w.workspace, "spn-sample-ts", "PROGRESS");
   ok("[MKT.SCRIPTS.81] a foundation repository's progress run holds no row and says why in `skipped`",

@@ -17,10 +17,10 @@ const ok = (label, condition, detail = "") => {
 const ROOT = realpathSync(mkdtempSync(join(tmpdir(), "spn-devex-proposal-")));
 process.on("exit", () => rmSync(ROOT, { recursive: true, force: true }));
 const put = (rel, text = "{}") => { mkdirSync(join(ROOT, rel, ".."), { recursive: true }); writeFileSync(join(ROOT, rel), text); };
-put("spn-apps-ts/sprepo.json", JSON.stringify({ type: "APPS", config: { stack: "TS" } }));
+put("spn-apps-ts/spn.devex.repo.json", JSON.stringify({ type: "APPS", config: { stack: "TS" } }));
 put("spn-apps-ts/package.json");
 put("spn-apps-ts/packages/support-contract-ts/package.json");
-put("spn-apps-ts/packages/support-contract-ts/spkind.json", JSON.stringify({ kind: "CONTRACT" }));
+put("spn-apps-ts/packages/support-contract-ts/spn.apps.kind.json", JSON.stringify({ kind: "CONTRACT" }));
 put("spn-apps-ts/packages/support-contract-ts/contract/states/models/site.ts", "export interface SPSite {}\\n");
 const fence = (lang, body) => "```" + lang + "\n" + body + "\n```";
 const note = (reply, where = { root: ROOT }) => checkProposalCode(reply, where)[0]?.message ?? "";

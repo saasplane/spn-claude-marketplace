@@ -50,7 +50,7 @@ A new estate repository is brought to the standard by `spnutils repo create`, wh
 
 ## Where it goes
 
-Nodes sit under `packages/`, one folder each, and the family-first folder name is **checked against** `spinfrapkg.json` rather than trusted as one. Every node root is found by `spinfrapkg.json` and its type is read from `src/spestate.json` — never inferred from where the folder sits.
+Nodes sit under `packages/`, one folder each, and the family-first folder name is **checked against** `spn.infra.package.json` rather than trusted as one. Every node root is found by `spn.infra.package.json` and its type is read from `src/spn.infra.estate.json` — never inferred from where the folder sits.
 
 **A module code is a purpose, never a product** — `idp`, not a vendor name — so swapping the product later changes no consumer. That purpose lives in the package name and nowhere else.
 
@@ -58,8 +58,8 @@ Nodes sit under `packages/`, one folder each, and the family-first folder name i
 
 Two files per node, and no `package.json` anywhere in an estate tree (`RULE.SUPPORT.INFRA.066` · MUST · skill:spn-infra/implement) — one appearing is a defect, not metadata.
 
-- **`spinfrapkg.json`** names the publishable artifact: `name` (authoritative; its scope routes the publish) · `version` (the artifact's semver) · `description` · `author` · `license`.
-- **`src/spestate.json`** declares the node: `type` opens the file, and `config` is discriminated by its `mtype`. Keep it under `src/`, because what publishes is source.
+- **`spn.infra.package.json`** names the publishable artifact: `name` (authoritative; its scope routes the publish) · `version` (the artifact's semver) · `description` · `author` · `license`.
+- **`src/spn.infra.estate.json`** declares the node: `type` opens the file, and `config` is discriminated by its `mtype`. Keep it under `src/`, because what publishes is source.
 
 What each type's `config` owes:
 

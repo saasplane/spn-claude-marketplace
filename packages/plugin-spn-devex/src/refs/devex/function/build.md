@@ -49,24 +49,24 @@
 
 ## What a repository declares about itself
 
-A repository carries exactly one manifest at its root, `sprepo.json`, and nothing else identifies it. Everything beneath the root is a node — a package, an application, an estate declaration — and every node declares what it is in its own manifest. **Roots are never nodes.** You never find a second `sprepo.json` further down.
+A repository carries exactly one manifest at its root, `spn.devex.repo.json`, and nothing else identifies it. Everything beneath the root is a node — a package, an application, an estate declaration — and every node declares what it is in its own manifest. **Roots are never nodes.** You never find a second `spn.devex.repo.json` further down.
 
 The manifest names the repository's **world**, and a world is defined by what it grants, never by what it lacks: that is what lets a command refuse by name (`GENERAL` is refused the `apps` commands on purpose) and not by accident. The world also fixes what the root carries: `apps/`, `packages/`, `tasks/`, `tests/` and `docs/` for `APPS`; `packages/` of self-declaring estate nodes, `tasks/` and `docs/` for `INFRA`, with no workspace manifest or lockfile; `docs/` and `providers/` for `FOUNDATION`; `docs/` and whatever its own work takes for `GENERAL`. The set of worlds grows by a decision that names a new grant.
 
 | World | What it is | What its nodes declare |
 | --- | --- | --- |
 | `FOUNDATION` | states the standards — the book, and the providers that realize it | nothing; the root itself is the corpus |
-| `APPS` | realizes the standards as one repository holding a stack's projects | `spkind.json`, one of the declared kinds |
-| `INFRA` | provisions for the stacks — an estate, or the shared material behind one | `spestate.json`, one of the estate types |
+| `APPS` | realizes the standards as one repository holding a stack's projects | `spn.apps.kind.json`, one of the declared kinds |
+| `INFRA` | provisions for the stacks — an estate, or the shared material behind one | `spn.infra.estate.json`, one of the estate types |
 | `GENERAL` | no nodes, one docs tree, and its datasets and sites; it answers to no stack | nothing beneath it declares a kind |
 
-**A repository with no manifest is a finding, never a state you infer around.** Treat a missing `sprepo.json` as a gap to close, not as a blank you fill in with a guess about what the repository probably is. Absence is the right signal in exactly one place: a repository you were not given is genuinely not there. It is the wrong signal for a repository sitting in your workspace with an opinion about itself.
+**A repository with no manifest is a finding, never a state you infer around.** Treat a missing `spn.devex.repo.json` as a gap to close, not as a blank you fill in with a guess about what the repository probably is. Absence is the right signal in exactly one place: a repository you were not given is genuinely not there. It is the wrong signal for a repository sitting in your workspace with an opinion about itself.
 
 ### The other manifests, and the one that only looks like one of them
 
-Three files carry identity, each read by exactly one system: `sprepo.json` at the repository root, `spkind.json` at an apps node's root, `spestate.json` at an estate node's root. **No system reads another system's file.**
+Three files carry identity, each read by exactly one system: `spn.devex.repo.json` at the repository root, `spn.apps.kind.json` at an apps node's root, `spn.infra.estate.json` at an estate node's root. **No system reads another system's file.**
 
-`spinfrapkg.json` shares the naming family and is easy to mistake for a fourth. It is not one. The release and reference-resolution machinery reads it and nothing else does, and it never decides what a node is — it says what an artifact publishes.
+`spn.infra.package.json` shares the naming family and is easy to mistake for a fourth. It is not one. The release and reference-resolution machinery reads it and nothing else does, and it never decides what a node is — it says what an artifact publishes.
 
 ### What an apps repository claims, and what it is coupled to
 
@@ -129,13 +129,13 @@ Read `tasks/` as a home, not a backlog. An empty `tasks/` is not the goal.
 spnutils repo create <name> [--from <org-package>[@version]]
 ```
 
-Creates the repository in the bound repository host if it does not exist, and brings it to the standard — branches, protections, the checks its world requires, team access. Safe to run again: a repository already at the standard is unchanged, and one that has drifted is brought back. It takes its organization context from the current repository's pin, or from `--from` when starting outside one, and it refuses by name before the organization layer of the estate has been created. It reads the world from `sprepo.json` on the default branch, and a repository with none gets no checks ruleset, which the command says by name.
+Creates the repository in the bound repository host if it does not exist, and brings it to the standard — branches, protections, the checks its world requires, team access. Safe to run again: a repository already at the standard is unchanged, and one that has drifted is brought back. It takes its organization context from the current repository's pin, or from `--from` when starting outside one, and it refuses by name before the organization layer of the estate has been created. It reads the world from `spn.devex.repo.json` on the default branch, and a repository with none gets no checks ruleset, which the command says by name.
 
 ```text
 spnutils repo agent-sync
 ```
 
-Reads `sprepo.json` and converges the agent wiring that world implies: marketplace registration, the plugin set, the managed instruction block, the generated rules beside it, the permission tiers, and the three files of the delivery path. One path covers a checkout that was never wired and one that has drifted. Nothing is written into your machine-wide agent settings.
+Reads `spn.devex.repo.json` and converges the agent wiring that world implies: marketplace registration, the plugin set, the managed instruction block, the generated rules beside it, the permission tiers, and the three files of the delivery path. One path covers a checkout that was never wired and one that has drifted. Nothing is written into your machine-wide agent settings.
 
 **The two commands never meet, and the order between them matters.** `repo create` works through the host's API and never opens the checkout; `repo agent-sync` writes the checkout and never calls the host. Merge the delivery path's files first, then let `repo create` require their checks — the other order blocks every pull request on a check that does not exist yet.
 

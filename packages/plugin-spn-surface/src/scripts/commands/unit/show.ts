@@ -16,14 +16,14 @@
 // and their descriptions are what carries its use. They are read from the repository's own index,
 // which its installed packages wrote at their build, and never from source: a partner's repository
 // holds the packages and not the code that produced them. The index is `.claude/saasplane/
-// spn-symbols.json`, found from the working folder upwards, else each package's own
-// `dist/generated/spn-symbols.json` under `packages/*` and `apps/*`. Its name's last word then names
+// spn.apps.symbols.json`, found from the working folder upwards, else each package's own
+// `dist/generated/spn.apps.symbols.json` under `packages/*` and `apps/*`. Its name's last word then names
 // the core block whose table decides what its props do not.
 //
 // THAT SECOND SOURCE REACHES A WORKSPACE'S MEMBERS, because a fresh window starts at the workspace
 // root, which is no repository and holds no index of its own: there the command would see nothing,
-// and the agent would read the unit's source instead. So where no `sprepo.json` stands above the
-// working folder and `.spndevex/` does, each child folder that holds a `sprepo.json` is a member,
+// and the agent would read the unit's source instead. So where no `spn.devex.repo.json` stands above the
+// working folder and `.spndevex/` does, each child folder that holds a `spn.devex.repo.json` is a member,
 // and the merged index of each is read in name order. A name one member carries prints from it. A
 // name several carry prints from the first whose entry carries props, else the first: a member may
 // pin a release of a package whose index was written before props were read from the code, and the
@@ -90,8 +90,8 @@ const BLOCK_WORDS: [word: string, blocks: string[]][] = [
 ];
 const CONTAINER_PATTERNS = "the container patterns";
 const CONTAINERS_REF = "refs/support/surface/architecture-containers.md";
-const MERGED_INDEX = join(".claude", "saasplane", "spn-symbols.json");
-const PACKAGE_INDEX = join("dist", "generated", "spn-symbols.json");
+const MERGED_INDEX = join(".claude", "saasplane", "spn.apps.symbols.json");
+const PACKAGE_INDEX = join("dist", "generated", "spn.apps.symbols.json");
 const WORKSPACE_STATE = ".spndevex";
 
 /**
@@ -209,10 +209,10 @@ function indexLines(rows: IndexRow[]): string[] {
   return lines.map(([prop, values, cases]) => `${prop.padEnd(width)}  ${values} · ${cases}`);
 }
 
-/** The repository a folder sits in: the nearest folder upwards that holds a `sprepo.json`. */
+/** The repository a folder sits in: the nearest folder upwards that holds a `spn.devex.repo.json`. */
 function repositoryOf(start: string): string | null {
   for (let here = resolve(start); ; here = dirname(here)) {
-    if (existsSync(join(here, "sprepo.json"))) return here;
+    if (existsSync(join(here, "spn.devex.repo.json"))) return here;
     if (dirname(here) === here) return null;
   }
 }
@@ -235,14 +235,14 @@ function workspaceOf(start: string): string | null {
 
 /**
  * The merged index of every member of a workspace, in name order: a member is a child folder that
- * holds a `sprepo.json`. Each entry keeps its member, so what is printed can name the repository.
+ * holds a `spn.devex.repo.json`. Each entry keeps its member, so what is printed can name the repository.
  */
 function membersIndex(workspace: string): IndexEntry[] {
   const entries: IndexEntry[] = [];
   let names: string[];
   try { names = readdirSync(workspace).sort(); } catch { return entries; }
   for (const name of names) {
-    if (!existsSync(join(workspace, name, "sprepo.json"))) continue;
+    if (!existsSync(join(workspace, name, "spn.devex.repo.json"))) continue;
     const merged = join(workspace, name, MERGED_INDEX);
     if (!existsSync(merged)) continue;
     entries.push(...packagesOf(merged).map((pkg) => ({ pkg, file: join(name, MERGED_INDEX), repository: name })));
@@ -282,9 +282,9 @@ export function symbolIndex(start: string): Index {
   return { packages, workspace: false };
 }
 
-/** The members of a workspace: its child folders that hold a `sprepo.json`, in name order. */
+/** The members of a workspace: its child folders that hold a `spn.devex.repo.json`, in name order. */
 function membersOf(workspace: string): string[] {
-  try { return readdirSync(workspace).sort().filter((name) => existsSync(join(workspace, name, "sprepo.json"))); } catch { return []; }
+  try { return readdirSync(workspace).sort().filter((name) => existsSync(join(workspace, name, "spn.devex.repo.json"))); } catch { return []; }
 }
 
 /**
@@ -297,10 +297,10 @@ function namedRepository(value: string, from: string): string {
   if (existsSync(path)) {
     const repository = repositoryOf(path);
     if (repository) return repository;
-    throw new UsageFault(`\`--repo ${value}\` is in no repository: no sprepo.json stands at or above it.`);
+    throw new UsageFault(`\`--repo ${value}\` is in no repository: no spn.devex.repo.json stands at or above it.`);
   }
   const workspace = workspaceOf(from);
-  if (workspace && existsSync(join(workspace, value, "sprepo.json"))) return join(workspace, value);
+  if (workspace && existsSync(join(workspace, value, "spn.devex.repo.json"))) return join(workspace, value);
   const members = workspace ? membersOf(workspace) : [];
   throw new UsageFault(`\`--repo ${value}\` names no repository${members.length ? ` — this workspace's members: ${members.join(" · ")}` : ""}.`);
 }

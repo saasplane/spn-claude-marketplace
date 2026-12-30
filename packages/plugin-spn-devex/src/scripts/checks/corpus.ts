@@ -111,7 +111,7 @@ export function windowTrees(root: string, repos: Set<string> | null, own: Set<st
       try { names = readdirSync(join(sets, workstream)).filter((name) => name === repo).sort(); } catch { continue; }
       for (const name of names) {
         const place = join(sets, workstream, name);
-        if (existsSync(join(place, "sprepo.json")) && existsSync(join(place, "docs"))) held.push(join(place, "docs"));
+        if (existsSync(join(place, "spn.devex.repo.json")) && existsSync(join(place, "docs"))) held.push(join(place, "docs"));
       }
     }
     out.push(...(held.length ? held : [tree]));
@@ -128,9 +128,9 @@ export function docsTrees(root: string): string[] {
     if (entry.startsWith(".") || entry === "node_modules") continue;
     const repo = join(root, entry);
     try { if (!statSync(repo).isDirectory()) continue; } catch { continue; }
-    // A REPOSITORY IS ONE THAT SAYS SO. `sprepo.json` is what the workspace is discovered by
+    // A REPOSITORY IS ONE THAT SAYS SO. `spn.devex.repo.json` is what the workspace is discovered by
     // everywhere else, and a folder that merely holds a `docs/` is not a member.
-    if (!existsSync(join(repo, "sprepo.json"))) continue;
+    if (!existsSync(join(repo, "spn.devex.repo.json"))) continue;
     const tree = join(repo, "docs");
     if (existsSync(tree)) out.push(tree);
   }
@@ -264,7 +264,7 @@ function templatesDir(root: string): string {
  * One docs tree's inputs, as one hash, and the other half of its cache key.
  *
  * What is in it: the tree's place in the workspace (a finding names its file by workspace-relative
- * path), every file under the tree, its repository's `sprepo.json` and `CONCEPT.md`, and the
+ * path), every file under the tree, its repository's `spn.devex.repo.json` and `CONCEPT.md`, and the
  * foundation's templates (a template edit changes the verdict of trees that did not move).
  *
  * WHAT IS NOT IN IT, SAID HERE SO NOBODY INFERS THE KEY IS COMPLETE: the package sources `audit`
@@ -279,7 +279,7 @@ export function treeHash(root: string, tree: string): string | null {
   hash.update(`tree\0${relative(root, tree)}\0`);
   if (!hashFiles(hash, tree, limit)) return null;
   const repo = dirname(tree);
-  hashFile(hash, "sprepo.json", join(repo, "sprepo.json"));
+  hashFile(hash, "spn.devex.repo.json", join(repo, "spn.devex.repo.json"));
   hashFile(hash, "CONCEPT.md", join(repo, "CONCEPT.md"));
   hash.update("templates\0");
   if (!hashFiles(hash, templatesDir(root), limit)) return null;

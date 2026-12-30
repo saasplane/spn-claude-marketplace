@@ -294,11 +294,11 @@ one("the retired repository-letter form is not read as a register id",
   write(REGISTER, "# A register\n\n| id | ruling |\n| --- | --- |\n| DEC.SUPPORT.EVENTS.099 | Supersedes PD1 |\n"),
   "silent");
 
-// The rule fires on a `CONCEPT.md` with a node manifest beside it and no `sprepo.json`, so the probe
-// node carries a fixture `spkind.json` on disk.
+// The rule fires on a `CONCEPT.md` with a node manifest beside it and no `spn.devex.repo.json`, so the probe
+// node carries a fixture `spn.apps.kind.json` on disk.
 const PROBE_NODE = join(PROBE_REPO, "apps", "probe-app");
 mkdirSync(PROBE_NODE, { recursive: true });
-writeFileSync(join(PROBE_NODE, "spkind.json"), `{ "kind": "APP_WEB", "name": "probe-app" }\n`);
+writeFileSync(join(PROBE_NODE, "spn.apps.kind.json"), `{ "kind": "APP_WEB", "name": "probe-app" }\n`);
 one("a CONCEPT.md sitting beside a node manifest",
   write(join(PROBE_NODE, "CONCEPT.md"), "# A concept\n\nYou read it here.\n"),
   "reports", "belongs to a repo root");

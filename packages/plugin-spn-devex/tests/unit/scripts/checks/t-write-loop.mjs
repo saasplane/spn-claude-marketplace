@@ -59,8 +59,8 @@ function repo(name, { stack = "TS" } = {}) {
   mkdirSync(top, { recursive: true });
   execFileSync("git", ["-C", top, "init", "-q"]);
   write(top, {
-    "sprepo.json": JSON.stringify({ type: "APPS", name: "R", config: { mtype: "APPS", stack } }),
-    "pkg/spkind.json": JSON.stringify({ kind: "SUPPORT_WEB", name: "Pkg", config: { mtype: "SUPPORT_WEB" } }),
+    "spn.devex.repo.json": JSON.stringify({ type: "APPS", name: "R", config: { mtype: "APPS", stack } }),
+    "pkg/spn.apps.kind.json": JSON.stringify({ kind: "SUPPORT_WEB", name: "Pkg", config: { mtype: "SUPPORT_WEB" } }),
     "pkg/package.json": JSON.stringify({ name: "pkg", private: true }),
     "pkg/src/app/tested.ts": "export const a = 1;\n",
     "pkg/src/app/untested.ts": "export const b = 1;\n",

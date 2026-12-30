@@ -59,7 +59,7 @@
 
 **Why** — *the skill is stack-agnostic*. Copying it into each domain plugin would put the same rule in two places, drifting, with nothing comparing them.
 **What** — `ideate` lives once, in this plugin, and reads the realization's own layer file at the point it needs a concrete step. The domain plugin ships that file and no stage skill of its own.
-**How** — `packages/plugin-spn-devex/src/skills/ideate/SKILL.md` names the file; `packages/plugin-spn-apps/src/providers/ts/skills/ideate/plan.md` is the layer for the `APPS` and TypeScript combination, and the gate resolves the stack from the node's own `sprepo.json` rather than typing it.
+**How** — `packages/plugin-spn-devex/src/skills/ideate/SKILL.md` names the file; `packages/plugin-spn-apps/src/providers/ts/skills/ideate/plan.md` is the layer for the `APPS` and TypeScript combination, and the gate resolves the stack from the node's own `spn.devex.repo.json` rather than typing it.
 
 ### Two skills are interactive by design
 

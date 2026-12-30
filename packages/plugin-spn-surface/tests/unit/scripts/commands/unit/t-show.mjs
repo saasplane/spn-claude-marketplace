@@ -45,8 +45,8 @@ const run = (root, ...args) => runIn(tmpdir(), root, ...args);
 function mergedRepo() {
   const repo = mkdtempSync(join(tmpdir(), "unit-show-merged-"));
   mkdirSync(join(repo, ".claude", "saasplane"), { recursive: true });
-  copyFileSync(join(FIXTURE, "spn-symbols.json"), join(repo, ".claude", "saasplane", "spn-symbols.json"));
-  writeFileSync(join(repo, "sprepo.json"), "{}\n");
+  copyFileSync(join(FIXTURE, "spn.apps.symbols.json"), join(repo, ".claude", "saasplane", "spn.apps.symbols.json"));
+  writeFileSync(join(repo, "spn.devex.repo.json"), "{}\n");
   mkdirSync(join(repo, "apps", "web"), { recursive: true });
   return repo;
 }
@@ -54,35 +54,35 @@ function mergedRepo() {
 /** A repository with no merged index, where each package of the fixture writes its own under `dist/generated/`. */
 function packagesRepo() {
   const repo = mkdtempSync(join(tmpdir(), "unit-show-packages-"));
-  writeFileSync(join(repo, "sprepo.json"), "{}\n");
-  const index = JSON.parse(readFileSync(join(FIXTURE, "spn-symbols.json"), "utf8"));
+  writeFileSync(join(repo, "spn.devex.repo.json"), "{}\n");
+  const index = JSON.parse(readFileSync(join(FIXTURE, "spn.apps.symbols.json"), "utf8"));
   for (const capability of index.capabilities) {
     const folder = join(repo, "packages", capability.name.split("/").at(-1), "dist", "generated");
     mkdirSync(folder, { recursive: true });
-    writeFileSync(join(folder, "spn-symbols.json"), JSON.stringify({ capabilities: [capability] }));
+    writeFileSync(join(folder, "spn.apps.symbols.json"), JSON.stringify({ capabilities: [capability] }));
   }
   return repo;
 }
 
-/** One member of a workspace: a folder with a `sprepo.json` and a merged index of the capabilities given. */
+/** One member of a workspace: a folder with a `spn.devex.repo.json` and a merged index of the capabilities given. */
 function member(root, name, capabilities) {
   const folder = join(root, name);
   mkdirSync(join(folder, ".claude", "saasplane"), { recursive: true });
   mkdirSync(join(folder, "apps", "web"), { recursive: true });
-  writeFileSync(join(folder, "sprepo.json"), "{}\n");
-  writeFileSync(join(folder, ".claude", "saasplane", "spn-symbols.json"), JSON.stringify({ capabilities }));
+  writeFileSync(join(folder, "spn.devex.repo.json"), "{}\n");
+  writeFileSync(join(folder, ".claude", "saasplane", "spn.apps.symbols.json"), JSON.stringify({ capabilities }));
   return folder;
 }
 
 /**
- * A workspace root, where every fresh window starts: `.spndevex/` and no `sprepo.json` of its own,
+ * A workspace root, where every fresh window starts: `.spndevex/` and no `spn.devex.repo.json` of its own,
  * with two members. The first pins the design system at a build that wrote no props; the second
  * holds that package whole and the module's own, so a name in both has one member with props.
  */
 function workspaceRoot() {
   const root = mkdtempSync(join(tmpdir(), "unit-show-workspace-"));
   mkdirSync(join(root, ".spndevex", "workstreams"), { recursive: true });
-  const { capabilities } = JSON.parse(readFileSync(join(FIXTURE, "spn-symbols.json"), "utf8"));
+  const { capabilities } = JSON.parse(readFileSync(join(FIXTURE, "spn.apps.symbols.json"), "utf8"));
   const ds = capabilities.find((one) => one.name.endsWith("support-web-ds-ts"));
   member(root, "a-platform", [{ ...ds, version: "5.34.0", symbols: ds.symbols.map((symbol) => ({ ...symbol, roleMeta: null })) }]);
   member(root, "z-support", capabilities);
@@ -147,7 +147,7 @@ console.log("\n=== unit show — a unit beyond the core, from the repository's s
   ok("its first line is the unit, its package and its intent line, with no closing stop",
     lines[0] === "IdentityFactorVerificationBadge · @saasplane/module-web-iam-ts@2.3.0 · Whether a factor has been proven end to end", lines[0]);
   ok("its second line names the index it was read from, found from the working folder upwards",
-    lines[1] === "the symbol index: .claude/saasplane/spn-symbols.json, of the repository this runs in", lines[1]);
+    lines[1] === "the symbol index: .claude/saasplane/spn.apps.symbols.json, of the repository this runs in", lines[1]);
   ok("its props stand as a table: prop, default, values", /^prop\s+default\s+values$/m.test(badge.out) && /^size\s+XS\s+XS SM MD LG XL$/m.test(badge.out), badge.out);
   ok("each prop's description stands under it", /^factor\n    The factor: it counts once it has a verification time\.$/m.test(badge.out)
     && /^size .*\n    The size step of the badge\.$/m.test(badge.out), badge.out);
@@ -184,13 +184,13 @@ console.log("\n=== unit show — a unit beyond the core, from the repository's s
   try { parsed = JSON.parse(json.out); } catch { parsed = null; }
   ok("--json carries the package, the props and the block", parsed?.package === "@saasplane/module-web-iam-ts" && parsed?.version === "2.3.0"
     && parsed?.props?.length === 2 && parsed.props[1].default === "XS" && parsed.props[1].values.length === 5
-    && parsed?.block === "DSBadge" && parsed?.pattern === null && parsed?.index === ".claude/saasplane/spn-symbols.json", json.out);
+    && parsed?.block === "DSBadge" && parsed?.pattern === null && parsed?.index === ".claude/saasplane/spn.apps.symbols.json", json.out);
   rmSync(repo, { recursive: true, force: true });
 
   const packages = packagesRepo();
   const fromPackage = runIn(packages, FIXTURE, "unit", "show", "DSListDetail");
-  ok("with no merged index, each package's own dist/generated/spn-symbols.json is read",
-    fromPackage.code === 0 && fromPackage.out.includes("the symbol index: packages/support-web-ds-ts/dist/generated/spn-symbols.json")
+  ok("with no merged index, each package's own dist/generated/spn.apps.symbols.json is read",
+    fromPackage.code === 0 && fromPackage.out.includes("the symbol index: packages/support-web-ds-ts/dist/generated/spn.apps.symbols.json")
       && /^listWidth\s+WIDE\s+COMPACT NARROW WIDE$/m.test(fromPackage.out), fromPackage.out);
   rmSync(packages, { recursive: true, force: true });
 
@@ -204,16 +204,16 @@ console.log("\n=== unit show — from a workspace's root, the index of each repo
   const root = workspaceRoot();
   const badge = runIn(root, FIXTURE, "unit", "show", "IdentityFactorVerificationBadge");
   const lines = badge.out.split("\n");
-  ok("a module's unit is found from the root, where no sprepo.json stands above", badge.code === 0
+  ok("a module's unit is found from the root, where no spn.devex.repo.json stands above", badge.code === 0
     && lines[0] === "IdentityFactorVerificationBadge · @saasplane/module-web-iam-ts@2.3.0 · Whether a factor has been proven end to end", badge.out);
   ok("the index line names the member it was read from, path and repository",
-    lines[1] === "the symbol index: z-support/.claude/saasplane/spn-symbols.json, of the repository z-support in this workspace", lines[1]);
+    lines[1] === "the symbol index: z-support/.claude/saasplane/spn.apps.symbols.json, of the repository z-support in this workspace", lines[1]);
   ok("its props and its core block are the member's own", /^size\s+XS\s+XS SM MD LG XL$/m.test(badge.out)
     && badge.out.includes("the cases are DSBadge's"), badge.out);
 
   const inside = runIn(join(root, "z-support", "apps", "web"), FIXTURE, "unit", "show", "IdentityFactorVerificationBadge");
   ok("from inside its member nothing changes: the line stays the repository the command runs in",
-    inside.code === 0 && inside.out.split("\n")[1] === "the symbol index: .claude/saasplane/spn-symbols.json, of the repository this runs in", inside.out);
+    inside.code === 0 && inside.out.split("\n")[1] === "the symbol index: .claude/saasplane/spn.apps.symbols.json, of the repository this runs in", inside.out);
 
   const detail = runIn(root, FIXTURE, "unit", "show", "DSListDetail");
   ok("a unit both members carry prints from the first whose entry carries props, not the first member",
@@ -230,7 +230,7 @@ console.log("\n=== unit show — from a workspace's root, the index of each repo
   let parsed;
   try { parsed = JSON.parse(json.out); } catch { parsed = null; }
   ok("--json carries the repository beside the index", parsed?.repository === "z-support"
-    && parsed?.index === "z-support/.claude/saasplane/spn-symbols.json", json.out);
+    && parsed?.index === "z-support/.claude/saasplane/spn.apps.symbols.json", json.out);
   const both = runIn(root, FIXTURE, "unit", "show", "DSListDetail", "--json");
   let bothParsed;
   try { bothParsed = JSON.parse(both.out); } catch { bothParsed = null; }
@@ -243,7 +243,7 @@ console.log("\n=== unit show — from a workspace's root, the index of each repo
 
   const named = runIn(root, FIXTURE, "unit", "show", "DSListDetail", "--repo", "a-platform");
   ok("--repo with a member's name reads that member alone, and its line says --repo named it", named.code === 0
-    && named.out.split("\n")[1] === "the symbol index: .claude/saasplane/spn-symbols.json, of the repository a-platform, which --repo names"
+    && named.out.split("\n")[1] === "the symbol index: .claude/saasplane/spn.apps.symbols.json, of the repository a-platform, which --repo names"
     && named.out.includes("the index carries no props for it") && !named.out.includes("also in"), named.out);
   const byPath = runIn(root, FIXTURE, "unit", "show", "IdentityFactorVerificationBadge", "--repo", join("z-support", "apps", "web"));
   ok("--repo with a path reads the repository the path sits in", byPath.code === 0
@@ -261,7 +261,7 @@ console.log("\n=== unit show — from a workspace's root, the index of each repo
   const bare = mkdtempSync(join(tmpdir(), "unit-show-bare-workspace-"));
   mkdirSync(join(bare, ".spndevex"), { recursive: true });
   mkdirSync(join(bare, "a-repo"), { recursive: true });
-  writeFileSync(join(bare, "a-repo", "sprepo.json"), "{}\n");
+  writeFileSync(join(bare, "a-repo", "spn.devex.repo.json"), "{}\n");
   const none = runIn(bare, FIXTURE, "unit", "show", "DSListDetail");
   ok("a workspace whose members hold no index says so, rather than saying there is none here",
     none.code === 1 && none.out.includes("no symbol index in this workspace's repositories"), none.out);

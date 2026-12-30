@@ -18,13 +18,13 @@ A skill belongs to this domain when it describes work on a piece of an apps repo
 
 Each of those is a different walk, and each lives in one folder under this plugin's `skills/`.
 
-The thing to check first is that **a skill here names no stack**. The steps of a build differ in every language, so the skill states the order and reads the step files from the provider the node's own `sprepo.json` declares.
+The thing to check first is that **a skill here names no stack**. The steps of a build differ in every language, so the skill states the order and reads the step files from the provider the node's own `spn.devex.repo.json` declares.
 
 ```dg
 { "kind": "chain",
   "title": "How a skill reaches a step without naming a stack",
   "caption": "Look at the middle box: the provider is the only place the stack is named.",
-  "boxes": [{ "id": "a", "label": "A skill" }, { "id": "b", "label": "The provider", "note": "declared in sprepo.json" },
+  "boxes": [{ "id": "a", "label": "A skill" }, { "id": "b", "label": "The provider", "note": "declared in spn.devex.repo.json" },
             { "id": "c", "label": "The step files" }] }
 ```
 
@@ -72,7 +72,7 @@ The contract comes first, and everything downstream is generated from it or writ
 
 ### Provider steps — The skill names the step; the provider holds it
 
-A step file is written in a language, so it cannot live in a skill that serves every stack this domain may grow. The skill states the step names, their order and what each one settles, and composes the path `providers/{stack}/skills/implement/steps/{step}.md` from the nearest `sprepo.json`. A step file the declared stack does not ship is a step that stack does not walk, and nothing here stubs one.
+A step file is written in a language, so it cannot live in a skill that serves every stack this domain may grow. The skill states the step names, their order and what each one settles, and composes the path `providers/{stack}/skills/implement/steps/{step}.md` from the nearest `spn.devex.repo.json`. A step file the declared stack does not ship is a step that stack does not walk, and nothing here stubs one.
 
 ### Router — The router classifies before it sequences
 

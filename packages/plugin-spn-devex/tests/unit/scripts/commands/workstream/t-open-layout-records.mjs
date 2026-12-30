@@ -8,7 +8,7 @@ let failed = 0;
 let total = 0;
 const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
-const root = workspace("open-records", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) });
+const root = workspace("open-records", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) });
 writeCatalogue(root, [{ code: "PLT.MODULES" }]);
 const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
 mkdirSync(join(records, "workstreams-workstream"), { recursive: true });

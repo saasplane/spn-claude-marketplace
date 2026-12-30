@@ -25,7 +25,7 @@ process.on("exit", () => rmSync(root, { recursive: true, force: true }));
 const files = {
   ".spndevex/.debug/switches.json": "{\"telemetry\": true}\n",
   ".spndevex/workstreams/open/008-plain-language/notes/N008/orders/2p-plugin.md": "# order\n",
-  "spn-estate/sprepo.json": JSON.stringify({ type: "INFRA", name: "Estate" }),
+  "spn-estate/spn.devex.repo.json": JSON.stringify({ type: "INFRA", name: "Estate" }),
 };
 for (const [path, body] of Object.entries(files)) {
   mkdirSync(join(root, path, ".."), { recursive: true });

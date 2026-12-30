@@ -10,7 +10,7 @@
 //
 // **STACK-GENERIC, NEVER STACK-SPECIFIC.** The scan logic stays under
 // `providers/<stack>/scripts/checks/_tests/coverage-excludes.ts`; nothing here repeats it. This file
-// reads the first path's own `sprepo.json` for its stack, then calls that stack's exported `scan(paths)`.
+// reads the first path's own `spn.devex.repo.json` for its stack, then calls that stack's exported `scan(paths)`.
 // `--stdin` (the PreToolUse hook mode) stays the hook's own door, through `events/pretooluse.ts`.
 import { join } from "node:path";
 import { OPTIONAL, readWords, scopeOf } from "../../../../../plugin-support-lib/src/lib/command.ts";
@@ -23,7 +23,7 @@ export async function run(args: string[]): Promise<number> {
   const paths = scopeOf(readWords(args).paths, OPTIONAL);
   // The stack is read from the first path: one run scans one repository's files.
   const target = paths[0];
-  const stack = stackOf(join(target, "sprepo.json"));
+  const stack = stackOf(join(target, "spn.devex.repo.json"));
   if (!stack) {
     process.stderr.write(`coverage check: no stack declared at or above ${target} — nothing to scan\n`);
     return 1;

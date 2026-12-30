@@ -14,7 +14,7 @@ import { one, done } from "../../helpers/harness.mjs";
 import { pluginSrcDir } from "../../../src/scripts/checks/subjects.ts";
 import { join, sep } from "node:path";
 
-const EST = "/tmp/estate/src/spestate.json";
+const EST = "/tmp/estate/src/spn.infra.estate.json";
 
 console.log("=== subjects — the rule is shared, the patterns are each cloud's");
 

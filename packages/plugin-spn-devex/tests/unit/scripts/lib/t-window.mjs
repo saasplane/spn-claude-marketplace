@@ -207,7 +207,7 @@ console.log("\n=== window — a hook speaks only of this window's workstreams");
 
 console.log("\n=== window — the repositories a window has written under");
 {
-  const root = workspace("w-repos", { "repo-a/sprepo.json": "{}", "repo-b/sprepo.json": "{}", "loose/x.md": "x" });
+  const root = workspace("w-repos", { "repo-a/spn.devex.repo.json": "{}", "repo-b/spn.devex.repo.json": "{}", "loose/x.md": "x" });
   pre(root, "writer", { file_path: join(root, "repo-a", "docs", "x.md"), content: "x" });
   pre(root, "writer", { file_path: join(root, "loose", "x.md"), content: "x" });
   pre(root, "writer", { command: `echo x > ${join(root, ".spndevex", "notes.md")}` });
@@ -218,7 +218,7 @@ console.log("\n=== window — the repositories a window has written under");
 
 console.log("\n=== window — the usage-read record is gone with usage-first");
 {
-  const root = workspace("w-no-usage", { "repo-a/sprepo.json": "{}" });
+  const root = workspace("w-no-usage", { "repo-a/spn.devex.repo.json": "{}" });
   pre(root, "reads-usage", { command: "spn-devex workstream" });
   pre(root, "reads-usage", { command: "spn-devex workstream arc edit 001/N001 --status DECIDED" });
   check("[MKT.HOOKS.325] a window's note holds no record of the usage it read", !("usage" in readWindow(root, "reads-usage")), JSON.stringify(readWindow(root, "reads-usage")));

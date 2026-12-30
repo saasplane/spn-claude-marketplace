@@ -132,7 +132,7 @@ A moved `docs` entry means somebody rewrites a paragraph. A moved `files` entry 
 
 ## The four plugins, and how they divide
 
-Plugins are named `spn-devex` plus `spn-<domain>`, one per domain, and a plugin name never carries an instance. A stack or a cloud is a `providers/<instance>/` folder inside the plugin that owns its domain. The set reads in domain order: how you work first, then Support's three domains in the order the book holds them. A gate never names an instance: each skill and check reads the instance from the nearest `sprepo.json` and dispatches into `providers/<instance>/`, which carries only the `skills/` or `scripts/` half it has something to put in.
+Plugins are named `spn-devex` plus `spn-<domain>`, one per domain, and a plugin name never carries an instance. A stack or a cloud is a `providers/<instance>/` folder inside the plugin that owns its domain. The set reads in domain order: how you work first, then Support's three domains in the order the book holds them. A gate never names an instance: each skill and check reads the instance from the nearest `spn.devex.repo.json` and dispatches into `providers/<instance>/`, which carries only the `skills/` or `scripts/` half it has something to put in.
 
 | Plugin | Domain | Carries |
 | --- | --- | --- |

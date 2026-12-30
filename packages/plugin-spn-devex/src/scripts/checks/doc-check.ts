@@ -226,7 +226,7 @@ function pocketKind(parts: string[]): { place: string; suffix: string } | null {
   return parts.includes(POCKET.artifacts) && parts.at(-2) === ARTIFACT.guides
     ? { place: `in ${ARTIFACT.guides}/`, suffix: GUIDE_PAGE_SUFFIX } : null;
 }
-const NODE_MANIFESTS = ["spkind.json", "spinfrapkg.json"];
+const NODE_MANIFESTS = ["spn.apps.kind.json", "spn.infra.package.json"];
 const SKIP = new Set(["node_modules", ".git", "dist", "build", "coverage", "tool-results", ".output", ".nx"]);
 /** An arc's one page, `.spndevex/workstreams/<state>/<NNN>-<subject>/notes/<arc>/arc.html`, or `preview.html` where it was written before that name (RULE.DEVEX.WORKSPACE.262). */
 const ARC_PREVIEW = new RegExp(`\\/${workstreamPrefixSource()}[^/]+\\/notes\\/N\\d+\\/(?:arc|preview)\\.html$`);
@@ -255,7 +255,7 @@ export function structural(path: string): Finding[] {
   // RULE.DEVEX.WORKSPACE.080 — a concept belongs to a repo root, never to a node.
   if (base === "CONCEPT.md") {
     const hasNode = NODE_MANIFESTS.some((m) => exists(join(folder, m)));
-    if (hasNode && !exists(join(folder, "sprepo.json")))
+    if (hasNode && !exists(join(folder, "spn.devex.repo.json")))
       out.push(["BLOCK", "CONCEPT.md sits beside a node manifest — RULE.DEVEX.WORKSPACE.080: a concept " +
         "belongs to a repo root. Ideating a node lands as sections of its repo's concept, " +
         "never as a file at the node"]);
@@ -1383,7 +1383,7 @@ export function rows(text: string): [Finding[], Metrics] {
 
 // ---------------------------------------------------------------------------- kinds and templates
 
-// How a stack spells a scaffold template. A stack DERIVES from the repo's own claim — `sprepo.json`
+// How a stack spells a scaffold template. A stack DERIVES from the repo's own claim — `spn.devex.repo.json`
 // `config.stack`. Nothing here may assume one stack: `.tmpl` and `dot-` are TypeScript's, and the
 // `dot-` reason is npm's alone. This table READS the declaration and never authors it (RULE.SUPPORT.APPS.077).
 const STACK_TEMPLATES: Record<string, { suffixes: string[]; dotPrefix: string | null }> = {
@@ -1394,12 +1394,12 @@ const STACK_TEMPLATES: Record<string, { suffixes: string[]; dotPrefix: string | 
 const GENERIC_TEMPLATE = { suffixes: [".tmpl", ".template", ".j2", ".jinja", ".mustache", ".erb"], dotPrefix: null };
 const stackCache = new Map<string, string | null>();
 
-/** The stack a file's repository claims, or null. Walks up to the nearest `sprepo.json`. */
+/** The stack a file's repository claims, or null. Walks up to the nearest `spn.devex.repo.json`. */
 export function stackOf(path: string): string | null {
   let folder = dirname(resolve(path));
   for (;;) {
     if (stackCache.has(folder)) return stackCache.get(folder)!;
-    const manifest = join(folder, "sprepo.json");
+    const manifest = join(folder, "spn.devex.repo.json");
     if (exists(manifest)) {
       let claim: string | null = null;
       try { claim = (JSON.parse(read(manifest))?.config ?? {})?.stack ?? null; } catch { claim = null; }

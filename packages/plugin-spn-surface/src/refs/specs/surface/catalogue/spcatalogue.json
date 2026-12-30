@@ -205,7 +205,7 @@
         {
           "code": "THEME",
           "title": "Theme",
-          "description": "the colours, corners and sizes the surface is drawn with: the app's own theme, set in its src/spn.surface.json by category; a design language holds no Theme part, and language check refuses one",
+          "description": "the colours, corners and sizes the surface is drawn with: the app's own theme, set in its src/spn.surface.app.json by category; a design language holds no Theme part, and language check refuses one",
           "holds": "KINDS_AND_VALUES",
           "config": [],
           "values": {

@@ -5,7 +5,7 @@
 // The reader sits at `providers/<stack>/scripts/checks/surface.ts`.
 //
 // **THIS FILE IS THE GATE, AND IT KNOWS NO STACK.** It decides that a write is Surface code — a `.tsx`
-// file in a web node's `src/` — and hands it to the reader the node's own `sprepo.json` names. A stack
+// file in a web node's `src/` — and hands it to the reader the node's own `spn.devex.repo.json` names. A stack
 // with no reader here answers nothing, and that is not an error.
 import type { ToolInput, Verdict } from "../../../../plugin-support-lib/src/lib/payload.ts";
 import { stackOf } from "../../../../plugin-support-lib/src/lib/stack.ts";

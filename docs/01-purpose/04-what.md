@@ -36,7 +36,7 @@ The repository divides by plugin, and each plugin has its constructs in the [con
 | `spn-apps` | The apps skills and the write-time guards over naming and what proves a change | An `APPS` repository claiming `TS` |
 | `spn-infra` | The estate skills, the manifest and naming cards, and the guard over secrets and account identifiers | An `INFRA` repository |
 
-Which plugins a repository loads follows from what it declares in `sprepo.json`, so nobody picks by hand. The `spnutils` command line reads the marketplace, installs the plugins and keeps the installed copies matching the source.
+Which plugins a repository loads follows from what it declares in `spn.devex.repo.json`, so nobody picks by hand. The `spnutils` command line reads the marketplace, installs the plugins and keeps the installed copies matching the source.
 
 ### Instruments — five kinds
 
@@ -60,7 +60,7 @@ Beside them sit the checkers: programs that read a repository and report on it, 
 
 - **Not a place a rule is authored.** A rule true of every repository belongs to the foundation book. What sits here restates a chapter and names it, so a checker can tell you when the two part company.
 - **Not a package anything runs on.** Nothing here is imported by a service or shipped to a consumer. The `@saasplane` packages, the platform modules and the blueprint library travel through granted registries.
-- **Not a repository with nodes.** It declares `CLAUDE_MARKETPLACE` in `sprepo.json`, a world with no stack in it, so the apps and estate commands decline it by name, which is the right answer and not a gap.
+- **Not a repository with nodes.** It declares `CLAUDE_MARKETPLACE` in `spn.devex.repo.json`, a world with no stack in it, so the apps and estate commands decline it by name, which is the right answer and not a gap.
 - **Not a second copy of the book.** A session gets the rules as far as it needs them; for the full argument a ref names the chapter and you read it there.
 
 It is for developers, who meet the plugins through their agent and never have to open them, and for `spnutils`, which reads the marketplace as a machine. It is not for somebody looking for the standards themselves, who reads the foundation book, nor for a team that wants to run SaaS Plane code, nor for a repository outside a SaaS Plane workspace.

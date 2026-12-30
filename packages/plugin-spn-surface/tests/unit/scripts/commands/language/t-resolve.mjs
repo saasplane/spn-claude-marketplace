@@ -32,7 +32,7 @@ ok("[MKT.SCRIPTS.725] a language the list does not name says so, and resolves no
 const own = join(dir, "repo");
 mkdirSync(join(own, "docs", "specs", "surface", "languages", "platform"), { recursive: true });
 writeFileSync(join(own, "docs", "specs", "surface", "languages", "platform", "spdl.json"), JSON.stringify({ name: "platform", extends: "base" }));
-writeFileSync(join(own, "sprepo.json"), "{}");
+writeFileSync(join(own, "spn.devex.repo.json"), "{}");
 const first = resolveLanguage("platform", own, []);
 ok("[MKT.SCRIPTS.725] the repository's own language answers before the list", first.found === join(own, "docs", "specs", "surface", "languages", "platform") && !first.steps.some((step) => step.startsWith("listed")), JSON.stringify(first));
 

@@ -132,12 +132,12 @@ export function runningWorkFault(ws: string, title: string, options: readonly st
     `A card is for a goal, a construct, a requirement or a boundary (RULE.DEVEX.WORKSPACE.468).`;
 }
 
-/** The repositories a text cites by path: the first segment of a cited path that names a `spn-` repository or a folder of the workspace holding a `sprepo.json`. */
+/** The repositories a text cites by path: the first segment of a cited path that names a `spn-` repository or a folder of the workspace holding a `spn.devex.repo.json`. */
 export function reposCited(text: string, root: string | null): string[] {
   const found = new Set<string>();
   for (const match of text.matchAll(/(?<![\w./-])([\w.-]+)\/[\w./-]+\.\w+(?::\d+)?/g)) {
     const first = match[1];
-    if (/^spn-[a-z0-9-]+$/.test(first) || (root && existsSync(join(root, first, "sprepo.json")))) found.add(first);
+    if (/^spn-[a-z0-9-]+$/.test(first) || (root && existsSync(join(root, first, "spn.devex.repo.json")))) found.add(first);
   }
   return [...found].sort();
 }

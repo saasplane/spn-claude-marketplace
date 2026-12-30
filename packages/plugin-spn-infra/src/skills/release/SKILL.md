@@ -1,6 +1,6 @@
 ---
 name: release
-description: Publishing an estate package - bump the version field in spinfrapkg.json by reviewed edit, run spnutils infra release, publish to the organization's registry pair or stage into the machine store with --local. Use when a package version must publish, when a consumer pin should flip to a published version, or when a bespoke build script or workflow needs repointing at infra release.
+description: Publishing an estate package - bump the version field in spn.infra.package.json by reviewed edit, run spnutils infra release, publish to the organization's registry pair or stage into the machine store with --local. Use when a package version must publish, when a consumer pin should flip to a published version, or when a bespoke build script or workflow needs repointing at infra release.
 ---
 <!-- spn:plugin
 {
@@ -28,7 +28,7 @@ description: Publishing an estate package - bump the version field in spinfrapkg
 
 ## 1 · The bump is the reviewed act
 
-Edit **`version`** in the node's `spinfrapkg.json` — semver, typed by a human, in a pull request. **Never a git tag.** An infra tree holds **no `package.json`** — nothing in one is a JavaScript package (`RULE.SUPPORT.INFRA.066` · MUST · skill:spn-infra/implement). `spinfrapkg.json` carries the name, the semver and the descriptive fields, and it is the only file a bump touches.
+Edit **`version`** in the node's `spn.infra.package.json` — semver, typed by a human, in a pull request. **Never a git tag.** An infra tree holds **no `package.json`** — nothing in one is a JavaScript package (`RULE.SUPPORT.INFRA.066` · MUST · skill:spn-infra/implement). `spn.infra.package.json` carries the name, the semver and the descriptive fields, and it is the only file a bump touches.
 
 ## 2 · Dry-run
 
@@ -36,7 +36,7 @@ Edit **`version`** in the node's `spinfrapkg.json` — semver, typed by a human,
 spnutils infra release <package> --dry-run
 ```
 
-Validate, test, stage `dist/` = **`spinfrapkg.json` + `src/**`, whole — nothing else, nothing stamped**. `docs/`, `tests/` and `README.md` never ship — an artifact carries source alone. Confirm the staged set before approving.
+Validate, test, stage `dist/` = **`spn.infra.package.json` + `src/**`, whole — nothing else, nothing stamped**. `docs/`, `tests/` and `README.md` never ship — an artifact carries source alone. Confirm the staged set before approving.
 
 ## 3 · Publish — the target is chosen, never derived
 

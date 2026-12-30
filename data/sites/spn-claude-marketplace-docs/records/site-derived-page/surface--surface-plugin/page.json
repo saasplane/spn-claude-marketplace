@@ -189,7 +189,7 @@
               "textParts": [
                 {
                   "mtype": "CODE",
-                  "text": "sprepo.json"
+                  "text": "spn.devex.repo.json"
                 }
               ],
               "facts": [],
@@ -278,7 +278,7 @@
             {
               "id": "a",
               "label": "a repository's claim",
-              "note": "sprepo.json, the world it answers to"
+              "note": "spn.devex.repo.json, the world it answers to"
             },
             {
               "id": "b",

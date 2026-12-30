@@ -38,7 +38,7 @@ The wiring of this plugin is one file declaring one entry. It claims the moment 
 | The command | the `command` field of that entry | the one process, addressed through the plugin root rather than through this checkout |
 | The dispatcher | `src/scripts/events/pretooluse.ts` | hands a connector call to the connector check and a `.tsx` write to the Surface check, keeps the verdict, and never lets a check that throws take the chain down |
 | The connector check | `src/scripts/checks/figma-connector.ts` | refuses a `use_figma` script that calls an API the connector does not support or one that throws there, and notes a second page switch and a missing `skillNames` |
-| The Surface check's gate | `src/scripts/checks/subjects.ts` | decides that a write is a `.tsx` file in a web node's `src/`, reads the stack the node's `sprepo.json` declares, and loads that stack's reader; a stack with no reader answers nothing |
+| The Surface check's gate | `src/scripts/checks/subjects.ts` | decides that a write is a `.tsx` file in a web node's `src/`, reads the stack the node's `spn.devex.repo.json` declares, and loads that stack's reader; a stack with no reader answers nothing |
 | The Surface reader | `src/providers/ts/scripts/checks/surface.ts` | reads the file as the write would leave it, and gives back only the notes the write added, so an edit beside an old slip says nothing about it |
 | The tag reader | `src/providers/ts/scripts/checks/_surface/jsx.ts` | finds the JSX tags of a file and their attributes, in code, strings, template literals and JSX, and keeps the branches of a condition each tag stands in |
 | The notes | `src/providers/ts/scripts/checks/_surface/notes.ts` | the ten notes on a `.tsx` file below, each naming its book row and the fix |

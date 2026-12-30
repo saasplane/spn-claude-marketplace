@@ -28,7 +28,7 @@
 //
 // **Where it reads.** A node's own `src/`, in a node whose kind names the server runtime:
 // `APP_SERVER`, `APP_UTILITY`, `MODULE_SERVER`, `SUPPORT_SERVER`. The side comes from the node's own
-// `spkind.json`, the way the sibling checks read a kind. A web node is not this rule's subject. Nor
+// `spn.apps.kind.json`, the way the sibling checks read a kind. A web node is not this rule's subject. Nor
 // is a universal one, whose code runs in a browser as well. A node's `tests/` tree is left alone
 // too: a suite races a promise against a deadline and chains to do it, which is the tier's own
 // idiom.

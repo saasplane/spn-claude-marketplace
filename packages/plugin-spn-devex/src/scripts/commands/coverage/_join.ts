@@ -34,19 +34,19 @@ const EXTENSION = /\.(ts|tsx|mts|cts|js|jsx|mjs|cjs|json|css|scss|sql|env|md|htm
 const looksLikeAPath = (span: string): boolean =>
   PATH_CHARS.test(span) && !/^\.+$/.test(span) && (span.includes("/") || EXTENSION.test(span) || span.startsWith("…"));
 
-/** The kind a folder declares in its `spkind.json`, or null. */
+/** The kind a folder declares in its `spn.apps.kind.json`, or null. */
 export const kindOf = (folder: string): string | null => {
-  const text = read(join(folder, "spkind.json"));
+  const text = read(join(folder, "spn.apps.kind.json"));
   if (text === null) return null;
   try { return (JSON.parse(text) as { kind?: string }).kind ?? null; } catch { return null; }
 };
 
 /**
  * What makes a folder under `apps/` or `packages/` a project in its world's own manifest: an application or
- * a package by its `spkind.json`, an estate package by its `spinfrapkg.json`, a plugin by its
+ * a package by its `spn.apps.kind.json`, an estate package by its `spn.infra.package.json`, a plugin by its
  * `src/.claude-plugin/plugin.json` (05-pages.md § Findings in a report). A folder that declares nothing is none.
  */
-const PROJECT_MANIFESTS = ["spkind.json", "spinfrapkg.json", "src/.claude-plugin/plugin.json"];
+const PROJECT_MANIFESTS = ["spn.apps.kind.json", "spn.infra.package.json", "src/.claude-plugin/plugin.json"];
 
 /** The projects a repository's reports count, in folder order: `apps/`, then `packages/`. */
 export function levelsOf(root: string): string[] {

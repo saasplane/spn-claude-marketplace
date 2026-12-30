@@ -50,7 +50,7 @@ export async function run(args: string[]): Promise<number> {
   // RULE.SUPPORT.SURFACE.642: a category holds seven parts and no Theme part; a colour, a mode, a size or a radius is the app's own theme.
   const categories = (spec as { categories?: Record<string, Record<string, unknown>> }).categories ?? {};
   for (const [category, parts] of Object.entries(categories)) {
-    if (parts && typeof parts === "object" && "THEME" in parts) problems.push(`categories.${category}.THEME is a Theme part, and a language holds none: move its values to the app's src/spn.surface.json, under themes.categories.${category}`);
+    if (parts && typeof parts === "object" && "THEME" in parts) problems.push(`categories.${category}.THEME is a Theme part, and a language holds none: move its values to the app's src/spn.surface.app.json, under themes.categories.${category}`);
   }
   if (found.name !== "base" && chain[chain.length - 1] !== "base") problems.push(`${found.name}'s chain ends in ${chain[chain.length - 1]}, and every product language extends base`);
 

@@ -60,7 +60,7 @@ The folder has two halves that never meet. One is reached by the wiring and answ
 
 ### Stackless gate — The gate names no stack, and that is what it is for
 
-The file that names the subjects reads the stack from the nearest `sprepo.json` and imports the provider's own half by a path composed from that declaration. The import is composed rather than written, because a written one would be this file naming a stack — the one thing it may not do. A second stack joins by adding a folder and nothing here changes.
+The file that names the subjects reads the stack from the nearest `spn.devex.repo.json` and imports the provider's own half by a path composed from that declaration. The import is composed rather than written, because a written one would be this file naming a stack — the one thing it may not do. A second stack joins by adding a folder and nothing here changes.
 
 ### Unprovided repository — A repository the plugin has no provider for is left alone
 

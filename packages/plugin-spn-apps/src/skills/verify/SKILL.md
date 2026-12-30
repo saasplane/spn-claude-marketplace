@@ -55,7 +55,7 @@ No running stack required. Run the cheapest gate first, so a failure stops the r
    - `spnutils apps gen-barrel <pkg>` for every lib package that gained or lost files (never apps, never the API client, never the CLI)
    - then `git status --short` on the generated paths. **A diff here is the finding**: either generated output was hand-edited or a generator was never re-run. Both mean the committed artifact and its source disagree.
    - `spnutils apps gen-symbols` — **no `-p`** — sweeps every project in the workspace, the way `repo agent-sync` refreshes the merged index. Run it when you need the workspace's own packages to describe themselves *now*. Generation is a release-time cost by design, so a package changed on this branch otherwise still advertises the surface it last released. It writes to `dist/` and is never committed, so there is no diff to check — the point is fresh context, not a gate.
-2. **Description coverage** — the symbol indexes ARE the report. After the sweep above, read each `dist/generated/spn-symbols.json`. Count the symbols in the **required set** whose `intent` is null. That set is `SERVICE`, `OPERATION`, `COMMAND`, `STATE`, `EVENT`, `ENUM`, `COMPONENT`, `HOOK`, `PAGE`, `CLI_COMMAND`, and every `ERROR` / `PERMISSION` member. Each one is a published symbol an agent cannot select (the core plugin's `refs/intent.md` owns the rule). Report the count per package and name the worst offenders; a repo-wide sweep is one pass over files that already exist, so there is no reason to sample.
+2. **Description coverage** — the symbol indexes ARE the report. After the sweep above, read each `dist/generated/spn.apps.symbols.json`. Count the symbols in the **required set** whose `intent` is null. That set is `SERVICE`, `OPERATION`, `COMMAND`, `STATE`, `EVENT`, `ENUM`, `COMPONENT`, `HOOK`, `PAGE`, `CLI_COMMAND`, and every `ERROR` / `PERMISSION` member. Each one is a published symbol an agent cannot select (the core plugin's `refs/intent.md` owns the rule). Report the count per package and name the worst offenders; a repo-wide sweep is one pass over files that already exist, so there is no reason to sample.
 
    **Count only what owns its meaning, or the number is worse than useless.** Three exclusions, each of them the rule rather than a convenience:
 
@@ -91,7 +91,7 @@ Report per gate: the command run and its **actual output**. Read each gate's own
 Read the ports and hosts from the pinned platform declaration's `apps.environment` row (or `apps.shared`) — never assume them.
 
 1. **API up** — the service's OpenAPI endpoint returns 200. A 200 means boot, migrations, and module wiring all held.
-2. **Infra layers** — `spnutils infra platform status <spc>` and `spnutils infra organization status` report healthy. `<spc>` is the platform code `sprepo.json` pins (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/build).
+2. **Infra layers** — `spnutils infra platform status <spc>` and `spnutils infra organization status` report healthy. `<spc>` is the platform code `spn.devex.repo.json` pins (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/build).
 3. **Web apps respond** on their configured dev ports, or through the local proxy's vhosts.
 4. **Login proof**, where the repo seeds credentials — authenticate a seeded principal through its own site host and assert the session comes back active.
 5. **Exercise the changed flow end to end** through the real entry. Tests passing is not the exit criterion; the change working in the running app is.
@@ -123,7 +123,7 @@ Report per check: pass/fail with the observed evidence. Never report a check you
 
 For every kind except an app, there is no stack to tear down. Reset is `package` mode from a clean build: remove stale build output, rebuild, run the suite. Nothing is provisioned and nothing is wiped.
 
-### An app, in a repo whose `sprepo.json` pins a platform — the full cycle
+### An app, in a repo whose `spn.devex.repo.json` pins a platform — the full cycle
 
 Destructive, and the local stack is frequently **shared**: `infra platform down <spc> --apply --clean` wipes a database other work on the machine is using. **Run only on an explicit instruction, and only against a named target.**
 

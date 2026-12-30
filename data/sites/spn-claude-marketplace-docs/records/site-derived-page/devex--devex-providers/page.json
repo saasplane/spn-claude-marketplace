@@ -100,7 +100,7 @@
           },
           {
             "mtype": "CODE",
-            "text": "sprepo.json"
+            "text": "spn.devex.repo.json"
           },
           {
             "mtype": "TEXT",
@@ -352,7 +352,7 @@
           },
           {
             "mtype": "CODE",
-            "text": "sprepo.json"
+            "text": "spn.devex.repo.json"
           },
           {
             "mtype": "TEXT",
@@ -368,7 +368,7 @@
           "boxes": [
             {
               "id": "a",
-              "label": "sprepo.json",
+              "label": "spn.devex.repo.json",
               "note": "the repository's own claim — the stack, or the cloud"
             },
             {
@@ -567,7 +567,7 @@
           },
           {
             "mtype": "CODE",
-            "text": "sprepo.json"
+            "text": "spn.devex.repo.json"
           },
           {
             "mtype": "TEXT",
@@ -971,7 +971,7 @@
                 },
                 {
                   "mtype": "CODE",
-                  "text": "sprepo.json"
+                  "text": "spn.devex.repo.json"
                 },
                 {
                   "mtype": "TEXT",

@@ -18,12 +18,12 @@ const BASE = mkdtempSync(join(tmpdir(), "t-docs-page-"));
 process.on("exit", () => rmSync(BASE, { recursive: true, force: true }));
 
 let made = 0;
-/** A repository: `sprepo.json`, `CONCEPT.md`, and a `docs/` tree, from a flat path map. */
+/** A repository: `spn.devex.repo.json`, `CONCEPT.md`, and a `docs/` tree, from a flat path map. */
 function repo(files, { type = "APPS" } = {}) {
   made += 1;
   const root = join(BASE, `r${made}`);
   mkdirSync(root, { recursive: true });
-  writeFileSync(join(root, "sprepo.json"), JSON.stringify({ type, name: "t", config: null }));
+  writeFileSync(join(root, "spn.devex.repo.json"), JSON.stringify({ type, name: "t", config: null }));
   for (const [path, text] of Object.entries(files)) {
     const full = join(root, path);
     mkdirSync(dirname(full), { recursive: true });

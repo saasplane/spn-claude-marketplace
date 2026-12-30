@@ -17,7 +17,7 @@ export const usage = "[<path>…]";
 export async function run(args: string[]): Promise<number> {
   const paths = scopeOf(readWords(args).paths, OPTIONAL);
   const target = paths[0];
-  const stack = stackOf(join(target, "sprepo.json"));
+  const stack = stackOf(join(target, "spn.devex.repo.json"));
   if (!stack) {
     process.stderr.write(`check scan: no stack declared at or above ${target} — nothing to scan\n`);
     return 1;

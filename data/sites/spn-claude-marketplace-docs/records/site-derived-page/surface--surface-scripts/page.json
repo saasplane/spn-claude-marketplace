@@ -656,7 +656,7 @@
             "textParts": [
               {
                 "mtype": "CODE",
-                "text": ".claude/saasplane/spn-symbols.json"
+                "text": ".claude/saasplane/spn.apps.symbols.json"
               },
               {
                 "mtype": "TEXT",
@@ -673,7 +673,7 @@
               },
               {
                 "mtype": "CODE",
-                "text": "dist/generated/spn-symbols.json"
+                "text": "dist/generated/spn.apps.symbols.json"
               },
               {
                 "mtype": "TEXT",
@@ -718,7 +718,7 @@
           },
           {
             "mtype": "CODE",
-            "text": "sprepo.json"
+            "text": "spn.devex.repo.json"
           },
           {
             "mtype": "TEXT",

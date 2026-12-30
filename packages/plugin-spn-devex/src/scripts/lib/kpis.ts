@@ -1,6 +1,6 @@
 // The workspace's KPI catalogue, as a workstream's value names its KPIs from it (RULE.DEVEX.WORKSPACE.623).
 //
-// The catalogue is read from the workspace's dataset, `data/<org>-workspace` of the workspace repository (the repository whose `sprepo.json` says `WORKSPACE`), through
+// The catalogue is read from the workspace's dataset, `data/<org>-workspace` of the workspace repository (the repository whose `spn.devex.repo.json` says `WORKSPACE`), through
 // Support's file provider (`SPDatasetProviderFile` of `@saasplane/support-server-ts`, 27.1.0 and after), never by a path into its files. A KPI code is `<PRODUCT>.<WORD>`
 // (RULE.SUPPORT.PRODUCT.055) and stands on two record types: the field of an organization measure (`CATALOGUE_METRIC_FIELD`, its `code`) and a product's measure
 // (`PRODUCT_CATALOGUE_METRIC`, its `field.code`). A record out of use (`isActive: false`), or a field whose measure is, is retired. Where no workspace dataset is there, or no
@@ -12,18 +12,18 @@ import { delimiter, dirname, join } from "node:path";
 
 const json = (path: string): any => { try { return JSON.parse(readFileSync(path, "utf8")); } catch { return null; } };
 
-/** The repository inside (or at) the root whose `sprepo.json` declares the type, such as `WORKSPACE` or `DEVEX`. Null where none. */
+/** The repository inside (or at) the root whose `spn.devex.repo.json` declares the type, such as `WORKSPACE` or `DEVEX`. Null where none. */
 export function repoOfType(root: string, type: string): string | null {
   const names = (() => { try { return readdirSync(root); } catch { return []; } })();
   for (const dir of [root, ...names.map((name) => join(root, name))])
-    if (json(join(dir, "sprepo.json"))?.type === type) return dir;
+    if (json(join(dir, "spn.devex.repo.json"))?.type === type) return dir;
   return null;
 }
 
-/** The workspace repository: the folder whose `sprepo.json` says `WORKSPACE`. */
+/** The workspace repository: the folder whose `spn.devex.repo.json` says `WORKSPACE`. */
 export const workspaceRepoOf = (root: string): string | null => repoOfType(root, "WORKSPACE");
 
-/** The devex repository (`<org>-devex`): the folder whose `sprepo.json` says `DEVEX`; it holds the workstream records and the review site's. */
+/** The devex repository (`<org>-devex`): the folder whose `spn.devex.repo.json` says `DEVEX`; it holds the workstream records and the review site's. */
 export const devexRepoOf = (root: string): string | null => repoOfType(root, "DEVEX");
 
 export type Catalogue = Map<string, { retired: boolean }>;

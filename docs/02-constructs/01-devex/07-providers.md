@@ -18,7 +18,7 @@ A provider is one folder per instance — one stack, or one cloud — holding ev
 
 A plugin that knows its stack by name is a plugin the second stack cannot join. So the question is never whether a plugin holds that knowledge, but **which part of the plugin is allowed to** — and a provider is where it goes: adding an instance becomes adding a folder rather than editing a gate.
 
-The thing to check first is whether any gate names an instance. A gate that spells `ts` or `aws` has already decided which realization it serves, and the second one arrives as a special case of the first. Every gate reads the instance from the nearest `sprepo.json` and dispatches; nothing else about the instance reaches it.
+The thing to check first is whether any gate names an instance. A gate that spells `ts` or `aws` has already decided which realization it serves, and the second one arrives as a special case of the first. Every gate reads the instance from the nearest `spn.devex.repo.json` and dispatches; nothing else about the instance reaches it.
 
 ## Terms
 
@@ -32,13 +32,13 @@ The thing to check first is whether any gate names an instance. A gate that spel
 
 ## Model
 
-**A provider mirrors the plugin's own folder names.** A plugin holds `skills/` and `scripts/`; a provider contributes to both under the same two names. That is the whole of the shape, and it is why plugging one in needs no explanation: the folders a contributor must fill are the ones they have already read. Read the path left to right: `sprepo.json` is the repository's own claim, the gate reads it and dispatches into a provider folder, and the answer is the steps a skill loads or the verdict a check returns.
+**A provider mirrors the plugin's own folder names.** A plugin holds `skills/` and `scripts/`; a provider contributes to both under the same two names. That is the whole of the shape, and it is why plugging one in needs no explanation: the folders a contributor must fill are the ones they have already read. Read the path left to right: `spn.devex.repo.json` is the repository's own claim, the gate reads it and dispatches into a provider folder, and the answer is the steps a skill loads or the verdict a check returns.
 
 ```dg
 { "kind": "map",
   "caption": "The gate never spells an instance, so the arrow into a provider folder is resolved rather than typed.",
   "boxes": [
-    { "id": "a", "label": "sprepo.json", "note": "the repository's own claim — the stack, or the cloud" },
+    { "id": "a", "label": "spn.devex.repo.json", "note": "the repository's own claim — the stack, or the cloud" },
     { "id": "b", "label": "the gate", "note": "a skill or a check that states no rule about any instance" },
     { "id": "c", "label": "providers/<instance>/", "note": "the skills half, the scripts half, or only one of them" },
     { "id": "d", "label": "the answer", "note": "the steps a skill loads, or the verdict a check returns" }
@@ -60,7 +60,7 @@ The thing to check first is whether any gate names an instance. A gate that spel
 
 ### Instance names — A gate never names an instance
 
-The instance is read from the nearest `sprepo.json`, never typed on a command and never guessed from a file extension. A gate that could name an instance is a gate somebody edits to add the next one, and the edit is the thing this construct exists to remove.
+The instance is read from the nearest `spn.devex.repo.json`, never typed on a command and never guessed from a file extension. A gate that could name an instance is a gate somebody edits to add the next one, and the edit is the thing this construct exists to remove.
 
 ### Two halves — The two halves, and what each holds
 
@@ -98,7 +98,7 @@ Add `providers/<instance>/`, with a `skills/` half for what a skill loads and a 
 | Rule | What it decides | Weight |
 | --- | --- | --- |
 | `RULE.DEVEX.AGENT.025` | a folder per skill value and a value per folder, so a gate's own folder set is closed and a provider cannot add to it | MUST |
-| `RULE.DEVEX.WORKSPACE.176` | a repository answers to the world it declares, which is what makes `sprepo.json` the one place an instance is read from | MUST |
+| `RULE.DEVEX.WORKSPACE.176` | a repository answers to the world it declares, which is what makes `spn.devex.repo.json` the one place an instance is read from | MUST |
 | the apps plugin's subject registry | *until a parser exists there is no folder for it* — a realization that is absent says so, and a stub that answers teaches you it works | MUST |
 
 Try it:

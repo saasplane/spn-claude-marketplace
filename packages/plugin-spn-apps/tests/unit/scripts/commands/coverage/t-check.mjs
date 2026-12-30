@@ -36,18 +36,18 @@ console.log("=== coverage check command — the stack pick");
 {
   const root = mkdtempSync(join(tmpdir(), "check-command-"));
   kept.push(root);
-  writeFileSync(join(root, "sprepo.json"), JSON.stringify({ type: "APPS", config: { mtype: "APPS", stack: "TS" } }));
+  writeFileSync(join(root, "spn.devex.repo.json"), JSON.stringify({ type: "APPS", config: { mtype: "APPS", stack: "TS" } }));
   writeFileSync(join(root, "jest.config.cjs"),
     "module.exports = {\n  displayName: 'x',\n  coverageDirectory: 'cov',\n  coveragePathIgnorePatterns: [\n    '/src/hard/',\n  ],\n};\n");
   const { out, code } = run(root);
-  ok("a TS project's own sprepo.json is found, and the TS scan answers", out.includes("carries no comment giving its reason"), out);
+  ok("a TS project's own spn.devex.repo.json is found, and the TS scan answers", out.includes("carries no comment giving its reason"), out);
   ok("a finding is a non-zero exit, same as the tool it forwards to", code === 1, out);
 }
 
 {
   const root = mkdtempSync(join(tmpdir(), "check-command-clean-"));
   kept.push(root);
-  writeFileSync(join(root, "sprepo.json"), JSON.stringify({ type: "APPS", config: { mtype: "APPS", stack: "TS" } }));
+  writeFileSync(join(root, "spn.devex.repo.json"), JSON.stringify({ type: "APPS", config: { mtype: "APPS", stack: "TS" } }));
   writeFileSync(join(root, "jest.config.cjs"),
     "module.exports = {\n  displayName: 'x',\n  coverageDirectory: 'cov',\n  coveragePathIgnorePatterns: [\n    '/src/ok/',  // a vendor round trip\n  ],\n};\n");
   const { out, code } = run(root);
@@ -58,7 +58,7 @@ console.log("=== coverage check command — the stack pick");
   const root = mkdtempSync(join(tmpdir(), "check-command-nostack-"));
   kept.push(root);
   const { out, code } = run(root);
-  ok("no sprepo.json at or above the target is refused, never guessed at", code === 1 && out.includes("no stack declared"), out);
+  ok("no spn.devex.repo.json at or above the target is refused, never guessed at", code === 1 && out.includes("no stack declared"), out);
 }
 
 console.log("\n=== coverage check command — its paths, and what it refuses");
@@ -67,7 +67,7 @@ console.log("\n=== coverage check command — its paths, and what it refuses");
   const EXCLUDE = "module.exports = {\n  displayName: 'x',\n  coverageDirectory: 'cov',\n  coveragePathIgnorePatterns: [\n    '/src/hard/',\n  ],\n};\n";
   const root = mkdtempSync(join(tmpdir(), "check-command-paths-"));
   kept.push(root);
-  writeFileSync(join(root, "sprepo.json"), JSON.stringify({ type: "APPS", config: { mtype: "APPS", stack: "TS" } }));
+  writeFileSync(join(root, "spn.devex.repo.json"), JSON.stringify({ type: "APPS", config: { mtype: "APPS", stack: "TS" } }));
   for (const folder of ["apps/api", "apps/web"]) mkdirSync(join(root, folder), { recursive: true });
   writeFileSync(join(root, "apps", "api", "jest.config.cjs"), EXCLUDE);
   writeFileSync(join(root, "apps", "web", "jest.config.cjs"), EXCLUDE.replace("'/src/hard/',", "'/src/ok/',  // a vendor round trip"));

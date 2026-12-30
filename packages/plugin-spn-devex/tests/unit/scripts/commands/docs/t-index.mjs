@@ -66,7 +66,7 @@ let made = 0;
 const repo = (files) => {
   made += 1;
   const root = join(BASE, `spn-sample-${made}`);
-  for (const [path, text] of Object.entries({ "sprepo.json": '{"type":"APPS","name":"Sample","config":null}', ...files })) {
+  for (const [path, text] of Object.entries({ "spn.devex.repo.json": '{"type":"APPS","name":"Sample","config":null}', ...files })) {
     mkdirSync(dirname(join(root, path)), { recursive: true });
     writeFileSync(join(root, path), text, "utf8");
   }

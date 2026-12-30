@@ -311,13 +311,13 @@ developer as soon as the batch lands.
 
 | What the map reads | From | Gives |
 | --- | --- | --- |
-| Its world | the `type` in its `sprepo.json`: `FOUNDATION` states the standards, `APPS` realizes them in one stack, `INFRA` provisions an estate or its shared material, and `CLAUDE_MARKETPLACE` holds plugins and their docs | which passes it has, and which plugin serves it |
-| Its nodes | each `APPS` project's kind in `spkind.json` and each estate node's type in `spinfrapkg.json` with `src/spestate.json` | the passes inside it, and whether it has a surface to design |
+| Its world | the `type` in its `spn.devex.repo.json`: `FOUNDATION` states the standards, `APPS` realizes them in one stack, `INFRA` provisions an estate or its shared material, and `CLAUDE_MARKETPLACE` holds plugins and their docs | which passes it has, and which plugin serves it |
+| Its nodes | each `APPS` project's kind in `spn.apps.kind.json` and each estate node's type in `spn.infra.package.json` with `src/spn.infra.estate.json` | the passes inside it, and whether it has a surface to design |
 | What it consumes | its package pins, including other services' clients, its estate couplings, and the book text it restates | which repositories are upstream of it, inside or outside the workspace |
 
 The map is workspace state and never a rule. It is rebuilt from these files on every plan, so it cannot drift from the code, and it is written to no file, since a fact the tree already shows is not stored. A repository whose world or consumption cannot be read is reported as a finding and is never placed by a guess.
 
-**SaaS Plane's own workspace.** The book sits upstream of everything. The plugins restate it, so the marketplace repository follows the book. Support and the platform are both `APPS` repositories, ordered by the platform pinning Support's `@saasplane/support-*` packages. The platform couples to `@spn/infra-organization` and `@spn/infra-platform-dmo`, and Launchpad to `@spn/infra-platform-lpd`, so the estate precedes them. Every one of those edges is read from a file: a `sprepo.json` coupling, a `package.json` pin or a `RESTATES` header.
+**SaaS Plane's own workspace.** The book sits upstream of everything. The plugins restate it, so the marketplace repository follows the book. Support and the platform are both `APPS` repositories, ordered by the platform pinning Support's `@saasplane/support-*` packages. The platform couples to `@spn/infra-organization` and `@spn/infra-platform-dmo`, and Launchpad to `@spn/infra-platform-lpd`, so the estate precedes them. Every one of those edges is read from a file: a `spn.devex.repo.json` coupling, a `package.json` pin or a `RESTATES` header.
 
 **A partner's workspace.** A partner holds their platform and their estate, and may add their own book, app libraries, services and infra support. What SaaS Plane ships reaches them released: Support and estate packages from the registry, and the SaaS Plane book and plugins from the marketplace. Those are pins in a go and never waits. A partner's own book, if they keep one, is upstream inside their workspace, so it is a wait like ours. The same rule gives each workspace its own map.
 

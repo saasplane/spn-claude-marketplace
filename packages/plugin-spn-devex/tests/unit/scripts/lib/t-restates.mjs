@@ -106,8 +106,8 @@ console.log("\n=== the nearest book up");
   put(join(w, ".spndevex", "state.json"), "{}");
   registers(join(w, "spn-foundation"));
   registers(join(w, ".worktrees", "s", "spn-foundation"));
-  put(join(w, ".worktrees", "s", "spn-claude-marketplace", "sprepo.json"), "{}");
-  put(join(w, "spn-claude-marketplace", "sprepo.json"), "{}");
+  put(join(w, ".worktrees", "s", "spn-claude-marketplace", "spn.devex.repo.json"), "{}");
+  put(join(w, "spn-claude-marketplace", "spn.devex.repo.json"), "{}");
   ok("[MKT.SCRIPTS.208] from a worktree set's marketplace, the set's own book is read",
     findBook(undefined, join(w, ".worktrees", "s", "spn-claude-marketplace")) === join(w, ".worktrees", "s", "spn-foundation"));
   ok("[MKT.SCRIPTS.208] from the workspace's marketplace, the workspace's book is read",

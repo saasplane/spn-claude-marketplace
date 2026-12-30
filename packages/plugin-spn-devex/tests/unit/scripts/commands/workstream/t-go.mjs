@@ -13,10 +13,10 @@ import { phaseOfPart } from "../../../../../src/scripts/lib/workstream-schema.ts
 const putBackConfig = ownPlugins();
 
 // `go write` reads the workspace map and refuses a repository it cannot place: spn-x is placed here as a GENERAL repository
-// (sprepo.json and package.json, committed beside its first file), so the world pass table of the devex plugin plans its parts.
+// (spn.devex.repo.json and package.json, committed beside its first file), so the world pass table of the devex plugin plans its parts.
 const dataWorkspace = async (name, options) => {
   const world = await bareWorkspace(name, options);
-  put(world.root, "spn-x/sprepo.json", JSON.stringify({ type: "GENERAL", config: {} }));
+  put(world.root, "spn-x/spn.devex.repo.json", JSON.stringify({ type: "GENERAL", config: {} }));
   put(world.root, "spn-x/package.json", JSON.stringify({ name: "spn-x" }));
   world.git(["add", "-A"]);
   world.git(["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "placed"]);
@@ -703,7 +703,7 @@ console.log("\n=== E35: a stale patch, the format line, go propose, write refusa
   // .503: format line by repository type
   const briefOf = async (name, type) => {
     const w = await dataWorkspace(name, { rows: [row("1", "CODE", { entries: ["E1"] })] });
-    put(w.root, "spn-x/sprepo.json", JSON.stringify({ type, config: type === "APPS" ? { stack: "TS" } : {} }));
+    put(w.root, "spn-x/spn.devex.repo.json", JSON.stringify({ type, config: type === "APPS" ? { stack: "TS" } : {} }));
     put(w.root, "spn-x/apps/billing/src/b.ts", "export const b = 1;\n");
     execFileSync("git", ["add", "-A"], { cwd: w.repo });
     execFileSync("git", ["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "x"], { cwd: w.repo });
@@ -896,7 +896,7 @@ console.log("\n=== go write on a scope holding an unplaced repository (MKT.SCRIP
   cli(world.root, ["workstream", "fact", "write", "N001", "--source", "spn-x/a.ts", "--fact", "a is 1", "--used-by", "1"]);
   writeFileSync(join(world.ws, "arcs", "N001", "sheet.json"), JSON.stringify(sheetOf([entry("E1", "spn-x:src/b.ts")]), null, 2));
   const refused = cli(world.root, ["workstream", "go", "write", "N001"]);
-  ok("[MKT.SCRIPTS.566] a repository with no sprepo.json is refused as `Refused: spn-x is not placed`, and nothing is written", refused.code === 1 && refused.out.includes("Refused: spn-x is not placed") && refused.out.includes("Nothing was written")
+  ok("[MKT.SCRIPTS.566] a repository with no spn.devex.repo.json is refused as `Refused: spn-x is not placed`, and nothing is written", refused.code === 1 && refused.out.includes("Refused: spn-x is not placed") && refused.out.includes("Nothing was written")
     && !existsSync(join(world.ws, "arcs", "N001", "go.json")) && !existsSync(join(world.ws, "notes", "N001", "orders")) , refused.out);
 }
 
