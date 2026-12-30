@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/05-lifecycle/",
-        "seen": "083aafb3"
+        "seen": "0ba7dbef"
       }
     ]
   }

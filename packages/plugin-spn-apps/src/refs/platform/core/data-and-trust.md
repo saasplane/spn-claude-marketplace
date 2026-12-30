@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
-        "seen": "76fe3dfa"
+        "seen": "e5b325ec"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/",
-        "seen": "a1ce6e12"
+        "seen": "6c647bb1"
       }
     ]
   }
@@ -78,12 +78,16 @@ export enum DataSensitivityType {
   INTERNAL = 'INTERNAL',          // for people inside the organization holding it
   CONFIDENTIAL = 'CONFIDENTIAL',  // limited within that, and damaging if it left
   RESTRICTED = 'RESTRICTED',      // the tightest handling a severity alone can ask for
-  PII = 'PII',                    // personal data — an obligation, not a severity
-  PHI = 'PHI',                    // health data — a different obligation, and a different regulator
+  PII = 'PII',                    // personal data: GDPR, CCPA, PIPEDA, India's DPDP Act — an obligation, not a severity
+  PII_SPECIAL = 'PII_SPECIAL',    // special categories of personal data, health aside: GDPR Article 9
+  PHI = 'PHI',                    // health data — a different obligation, and a different regulator: HIPAA, GDPR Article 9
+  PCI = 'PCI',                    // payment card and payment system data: PCI DSS, and in India the RBI's rules on storing card data
 }
 ```
 
-`PII` and `PHI` are levels of their own rather than shades of `RESTRICTED` — that is the whole reason the list is not four long. Write the handling rule for the obligation the data carries, not for a severity you guessed at, and a reader will not have to guess which "restricted" things carry which regulatory duty.
+The last four are levels of their own rather than shades of `RESTRICTED` — that is the whole reason the list is not four long. Write the handling rule for the obligation the data carries, not for a severity you guessed at, and a reader will not have to guess which "restricted" things carry which regulatory duty.
+
+A classification names the obligation of the data and nothing else. A child's consent is a fact on the person's record, kept by IAM; whether an organization is a Significant Data Fiduciary under India's DPDP Act is an organization compliance setting; where a store lives is the estate's region. Never add one of the three to this list.
 
 Classify at the level of one field, not one table — that is what lets an export redact a sensitive field while still shipping the ordinary one beside it, and what lets a deletion request remove a health note without destroying the record's audit history around it.
 

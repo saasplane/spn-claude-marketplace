@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/04-apps/05-app.md",
-        "seen": "56b6ca5d"
+        "seen": "12372965"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/05-app/",
-        "seen": "0447b691"
+        "seen": "c736202f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/02-web/03-entry/01-pages.md",
@@ -211,12 +211,12 @@ Ask any node the same five questions — build it, run it, prove it, check it, p
 
 | Command | Takes | Refuses when |
 | --- | --- | --- |
-| `build` · `check` · `format` · `clean` | the node | the node is not in this repository |
+| `build` · `lint` · `format` · `clean` | the node | the node is not in this repository |
 | `test` | the node, a tier | the tier is neither owed by the kind nor carried by the node |
 | `release` | the repository | a node is named instead of the repository |
 | `dev` · `start` · `stop` | the node, optionally a mode | the kind declares no such mode, or nothing was built |
 | `migrate` | the node, an operation | the kind owns no schema |
-| `codegen` | the node, what to generate | the kind generates nothing from a published surface |
+| `gen` | the node, what to generate | the kind generates nothing from a published surface |
 
 A stack that has not realized a command **MUST** refuse by name, so a missing realization reads as missing rather than as a command that quietly succeeded at nothing.
 
@@ -361,7 +361,7 @@ A public address differs from a module's signed-in address in one way: the signe
 - **Its full entry set and its deployment shapes.** Which entries wake up is a deployment's selection over one build a module cannot make on its own.
 - **The database connection and the schema set**, including which schema each module it hosts writes into.
 - **Its own delivery and its own stamped version.** A hosted module ships inside its host and has no delivery of its own.
-- **The commands `dev`, `start`, `stop`, `migrate` and `release` at the repository level** — a module answers `build`, `check`, `format`, `clean` and `test` alone.
+- **The commands `dev`, `start`, `stop`, `migrate` and `release` at the repository level** — a module answers `build`, `lint`, `format`, `clean` and `test` alone.
 
 ## What this file leaves out
 
