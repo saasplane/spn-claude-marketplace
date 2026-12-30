@@ -5,19 +5,19 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/05-delivery/03-providers.md",
-        "seen": "3e8d9eb6"
+        "seen": "a411e56a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/03-providers/",
-        "seen": "58af1736"
+        "seen": "13f3b9b8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/03-providers/02-ts/01-design-system.md",
-        "seen": "e8022e9d"
+        "seen": "0c613ed9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/04-patterns/",
-        "seen": "664ab41d"
+        "seen": "3d3762cc"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/03-widgets/",
@@ -36,7 +36,7 @@
 
 Source of truth: the foundation's Providers construct (`docs/02-constructs/02-support/03-surface/05-delivery/03-providers.md`), its capability chapters (`docs/04-capabilities/02-support/03-surface/05-delivery/03-providers/`), and the TypeScript provider's own chapter, `docs/04-capabilities/02-support/03-surface/05-delivery/03-providers/02-ts/01-design-system.md`. Providers is the last construct of Surface's Delivery group, after the library and the showcase.
 
-Read this before you ask which provider draws or builds a block, which one a repository uses, or how `@saasplane/support-web-ds-ts` realizes the app's two contexts. A provider is named for what it realizes on, as in the Apps and Infra domains, and Surface has three: **Figma**, a design tool, which draws the library; **ts**, the TypeScript stack, which builds the web today; and **native**, later. A provider realizes a platform, Web or Native, and never a surface category: MARKETING, MARKETPLACE, RESOURCES, DASHBOARD and PORTAL are the same on any provider. **The thing to unlearn: Figma and code are one thing.** Figma draws the look and `ts` builds it, and they sit in separate folders of their own. Both follow the book.
+Read this before you ask which provider draws or builds a block, which one a repository uses, or how `@saasplane/support-web-ds-ts` realizes the app's two contexts. A provider is named for what it realizes on, as in the Apps and Infra domains, and Surface has three: **Figma**, a design tool, which draws the library where a team keeps one, and is optional; **ts**, the TypeScript stack, which builds the web today; and **native**, later. A provider realizes a platform, Web or Native, and never a surface category: MARKETING, MARKETPLACE, RESOURCES, DASHBOARD and PORTAL are the same on any provider. **The thing to unlearn: Figma and code are one thing.** Figma, where a team uses it, draws the look and `ts` builds it, and they sit in separate folders of their own. Both follow the book, and the code never waits for a drawing.
 
 ## Terms
 

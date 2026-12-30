@@ -21,7 +21,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",
         "section": "One source for the platform's look",
-        "seen": "c3a8c653"
+        "seen": "71cf12ef"
       }
     ]
   }

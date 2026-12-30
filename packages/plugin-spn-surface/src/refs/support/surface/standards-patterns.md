@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/01-standards/04-patterns.md",
-        "seen": "6ef9f030"
+        "seen": "88d464a6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/04-patterns/",
-        "seen": "664ab41d"
+        "seen": "3d3762cc"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
-        "seen": "7da29d7b"
+        "seen": "18499f2e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/02-web/01-app-page-kinds.md",
@@ -138,7 +138,7 @@ A page invents no pattern of its own for an intent the list already holds.
 
 ## A page no page kind fits — 🔮
 
-Adding an intent checks that a new task is not an old one under another name. A page shape is checked the same way. **A page shape earns a page kind of its own only when no existing page kind fits its person and its data.** Until then, **a page no page kind fits is derived from the page kinds whose person and data fit it, and it never waits for a page kind** (`RULE.SUPPORT.SURFACE.051` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.332` · MUST · skill:spn-surface/design): a board is derived from `RECORD_HOME` with the frame `GROUPS`, and a cart from `RECORD_HOME` with the case `EDIT_IN_PLACE`. Counting the kinds of product that need a shape is not the test, because the book lists no kinds of product; the person and the data can be read for any page.
+Adding an intent checks that a new task is not an old one under another name. A page shape is checked the same way. **A page shape earns a page kind of its own only when no existing page kind fits its person and its data.** Until then, **a page no page kind fits is derived from the page kinds whose person and data fit it, and it never waits for a page kind** (`RULE.SUPPORT.SURFACE.051` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.332` · MUST · skill:spn-surface/design): a board is the `BOARD` layout of `RECORD_HOME`, and a cart from `RECORD_HOME` with the case `EDIT_IN_PLACE`. Counting the kinds of product that need a shape is not the test, because the book lists no kinds of product; the person and the data can be read for any page.
 
 ## The data and the person decide — 🔮
 
@@ -258,7 +258,7 @@ The rule adds no unit and no prop. A card that opens its fold grows taller, and 
 
 ## The specs a screen starts from — 🔮
 
-**This plugin carries one or more specs for each app page kind, in `refs/support/surface/app-patterns/`.** A spec is a skeleton: a file that shows where the parts of a page sit, and nothing about how they look. The folder holds 23 specs: 22 for the app page kinds of a dashboard and a portal, and one for a rule of content. `ANALYTICS_HOME`, `ANALYTICS_REPORT`, the floor pages and `AUTH_FLOW` have no spec yet. The spec of `SETUP_HOME` is planned, and it is `PLANNED` in the catalogue until its drawing stands. Its `README.md` lists them. The specs of the site container kinds are a second folder beside it, `refs/support/surface/site-patterns/`, which `site-patterns.md` names. A flow is drawn as the skeletons of its pages, each started from the spec of the pattern it follows, and a flow file that puts them in order.
+**This plugin carries one or more specs for each app page kind, in `refs/support/surface/app-patterns/`.** A spec is a skeleton: a file that shows where the parts of a page sit, and nothing about how they look. The folder holds 28 specs: 27 for the app page kinds of a dashboard and a portal, and one for a rule of content. `ANALYTICS_HOME`, `ANALYTICS_REPORT`, the floor pages and `AUTH_FLOW` have no spec yet. The spec of `SETUP_HOME` is planned, and it is `PLANNED` in the catalogue until its drawing stands. Its `README.md` lists them. The specs of the site container kinds are a second folder beside it, `refs/support/surface/site-patterns/`, which `site-patterns.md` names. A flow is drawn as the skeletons of its pages, each started from the spec of the pattern it follows, and a flow file that puts them in order.
 
 - **A page starts from the spec of its page kind.** Copy the spec, and change the sample values to the page's own. Never start a page from an empty file.
 - **The values in a spec are samples.** They show what kind of data a part holds: a title and a line under it, a picture, a state, an action at the end. Which unit shows that data on a real page is the choice of step 2.
@@ -321,6 +321,20 @@ The levels are the layout, the page level, the containers, the widgets and cards
 
 - **Before anything is counted.** A new place holds nothing yet, and a row of zeros tells a person nothing about what to do. **While the place holds nothing, the page says what it shows before anything is counted** (`RULE.SUPPORT.SURFACE.365` · GUIDE): the welcome, once, and one card that names the first step with its action, in place of the row of numbers. The numbers appear once there is something to count.
 - **Each number loads and fails by itself, with Try again** (`RULE.SUPPORT.SURFACE.365` · GUIDE). A number the person may not see is not drawn. First run, in `flow-patterns.md`, is the flow that starts here.
+
+### What the facts of a page settle
+
+The `design` skill writes a page's facts down first and walks its kind's template. These lines settle what the facts leave to choose.
+
+- **The panes of `LIST_DETAIL`, of `GROUPS` and of a builder stand attached by default**, one surface with each pane scrolling on its own, and a page that wants its panels apart says so. A list page's main table takes `rowRoom` `SM`, and a table in a card or a widget keeps none (`RULE.SUPPORT.SURFACE.727` · GUIDE).
+- **A module's home that leads with a summary of its set is `RECORD_HOME`, case `WITH_SUMMARY`, and never `RECORD_VIEW`** (`RULE.SUPPORT.SURFACE.729` · GUIDE). The plan a team or a person pays for is that page: the plan, its state, price, renewal and use as the summary; the latest invoices as a preview with View all; how it is paid and where receipts go beside it, in the frame `ASIDE`; and ending the plan last, behind a confirm that says what is lost and when. The case `OWN` of `RECORD_VIEW` keeps the person's own account record.
+- **A fixed set is `ALL_KINDS` where a kind holds a few records and every kind is a choice, and `SECTIONS` where a kind holds many** (`RULE.SUPPORT.SURFACE.730` · GUIDE).
+- **The count of areas picks the form of `SETUP_HOME`** (`RULE.SUPPORT.SURFACE.731` · GUIDE). One area is not drawn as a home, two to five stand as tabs, and more stand as groups of area cards. In `PORTAL` the page stands in `DOCK`, with one entry for each area.
+- **`BUILDER` is a palette, a canvas and an inspector attached as one surface**, with save, test, publish and versions at the end of the page's head; on a phone it only reads (`RULE.SUPPORT.SURFACE.732` · GUIDE). The kind is planned in the design system.
+- **A record that is a thread with a composer is `RECORD_VIEW`, case `CONVERSATION`** (`RULE.SUPPORT.SURFACE.733` · GUIDE). The composer stands at the foot while the thread scrolls. The comments on any other record are the container `RECORD_DISCUSSION`.
+- **Records brought in from a file are `RECORD_ENTRY`, case `IMPORT`** (`RULE.SUPPORT.SURFACE.734` · GUIDE): upload, map the columns, preview with each row's errors, run, and the result as an event.
+- **A record home offers a switch of layouts only where more than one suits its records** (`RULE.SUPPORT.SURFACE.739` · GUIDE). `TABLE`, `LIST` and `GRID` are built; `BOARD`, `CALENDAR`, `TREE`, `TIMELINE` and `MAP` are planned.
+- **Each chart and each table of an analytics page is a panel with its head inside the frame** (`RULE.SUPPORT.SURFACE.740` · GUIDE), so blocks side by side stretch to one height. The headline figures stay stat cards.
 
 ## How many panels a page uses — 🔮
 
