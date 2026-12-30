@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
-        "seen": "f6c4da30"
+        "seen": "a9803025"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md",
@@ -41,7 +41,7 @@ In **ideation** (a workstream's Product page) read and discuss dominate (facts p
 
 ## Twelve things, each with a card, a gate and a proof
 
-Files (the map below), workstream records (by command only), briefs and helpers, git (commit by path, branches, push tiers), pull requests and merges, releases, running things, the estate (the declaration only; *applied* is the developer's approval and the pipeline's, never your claim), the machine (plugin installs, env values, caches, worktrees), words (replies, proposals, handovers, commit and PR text), memory, and telemetry (hooks only). Most gates exist already (the check names are in the book's table); the ledger holds commits, pushes, pull requests opened, merges, releases, proof runs, reviews and reads today, each put there from the command's own success line (a refused, failed or dry-run command is never an act). The events for a server start and stop and an install are later work. The things are built in an order, each measured before the next: first files, words and briefs, then the ledger of commits, pushes, pull requests and releases, then running things and the machine. A thing's measure is its slip rate, the share of acts on it that needed a correction after the gate and the proof had passed, and the next thing waits for that number (planned).
+Files (the map below), workstream records (by command only), briefs and helpers, git (commit by path, branches, push tiers), pull requests and merges, releases, running things, the estate (the declaration only; *applied* is the developer's approval and the pipeline's, never your claim), the machine (plugin installs, env values, caches, worktrees), words (replies, proposals, handovers, commit and PR text), memory, and telemetry (hooks only). Most gates exist already (the check names are in the book's table); the ledger holds commits, pushes, pull requests opened, merges, releases, proof runs, reviews and reads today, each put there from the command's own success line (a refused, failed or dry-run command is never an act). It holds server starts and stops and installs too. A server is held by its process id: from the record `spnutils apps dev` or `start` writes, or printed by a `nohup` start (`echo "pid $!"`); a `kill` of it is its stop, and a dead process is not running. At *Stop* a handover that says nothing is live while one runs is sent back, as is a claim that all are stopped or that you left one running when none does. A thing's measure is its slip rate, the share of acts on it that needed a correction after the gate and the proof had passed: name the thing with `workstream correction write … --thing`, and `debug loop show` lists the rate of each of the twelve.
 
 ## The gates attach to a workstream's records
 
@@ -105,13 +105,15 @@ After a batch a pass runs in eight parts: check each result against the agreed i
 
 Only a row whose check passed closes.
 
+**Run `spn-devex workstream review pass` at the end of a batch.** It says which of the eight parts are done, not owed and open from the window's record, and what each kind of work adds. State the three no record shows with `--agreed`, `--walked` and `--corrections`. It exits 1 while a part is open.
+
 ## What each check may cost
 
 Lookup at a write 1 ms median, 5 ms slowest 1 in 100; write notes 3 ms and 20 ms (at most 256 KB read, a 50 ms deadline); a ledger append under 1 ms; the stop check 1 ms and 10 ms, reading the ledger only; the reviewer 1 to 3 minutes in the background, about 60,000 tokens in. A check that fails or times out passes.
 
 ## The loop stream
 
-`spn-devex debug loop show [--work <arc>] [--since <date>]` shows, for each step, how often its checks fired, were acted on and escaped. `workstream correction write … --step read|discuss|write|prove` records an escape. Estate work owes `infra validate` and `infra test` on the ledger before *ready*. Paths, kinds and counts only.
+`spn-devex debug loop show [--work <arc>] [--since <date>]` shows, for each step, how often its checks fired, were acted on and escaped, what the step cost in replies, tokens and dollars, and each thing's slip rate. `workstream correction write … --step read|discuss|write|prove` records an escape. Estate work owes `infra validate` and `infra test` on the ledger before *ready*. Paths, kinds and counts only.
 
 ## Two rules for every window
 

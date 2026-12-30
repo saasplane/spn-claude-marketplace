@@ -27,7 +27,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-        "seen": "e61cdd4e"
+        "seen": "69344599"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
@@ -995,7 +995,7 @@ Every document opens with an invisible block holding **strict JSON**, marked `sp
   "title": "Human Title",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "DONE",
-  "summary": "One sentence — used by agents to select this doc, and by indexes.",
+  "description": "One sentence — used by agents to select this doc, and by indexes.",
   "keywords": ["five", "to", "ten", "selection", "terms"]
 }
 -->
