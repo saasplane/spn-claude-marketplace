@@ -13,12 +13,12 @@ const million = { input: 1e6, cacheWrite: 0, cacheRead: 0, output: 0 };
 const only = (field) => ({ input: 0, cacheWrite: 0, cacheRead: 0, output: 0, [field]: 1e6 });
 
 console.log("=== the table, row for row");
-ok("it is dated 2026-10-06", MODEL_PRICES.asOf === "2026-10-06");
+ok("it is dated 2026-12-31", MODEL_PRICES.asOf === "2026-12-31");
 const TABLE = {
-  "claude-fable-5-1": [10, 12.5, 0.25, 50], "claude-fable-5": [10, 12.5, 1, 50],
-  "claude-opus-5-5": [4, 5, 0.2, 20],
+  "claude-fable-5-2": [8, 10, 0.2, 40], "claude-fable-5-1": [10, 12.5, 0.25, 50], "claude-fable-5": [10, 12.5, 1, 50],
+  "claude-opus-5-6": [4, 5, 0.2, 20], "claude-opus-5-5": [4, 5, 0.2, 20],
   "claude-opus-5": [5, 6.25, 0.5, 25], "claude-opus-4-8": [5, 6.25, 0.5, 25], "claude-opus-4-7": [5, 6.25, 0.5, 25], "claude-opus-4-6": [5, 6.25, 0.5, 25],
-  "claude-sonnet-5-5": [2, 2.5, 0.2, 10], "claude-sonnet-5": [2, 2.5, 0.2, 10], "claude-sonnet-4-6": [3, 3.75, 0.3, 15],
+  "claude-sonnet-5-6": [2, 2.5, 0.1, 10], "claude-sonnet-5-5": [2, 2.5, 0.1, 10], "claude-sonnet-5": [2, 2.5, 0.2, 10], "claude-sonnet-4-6": [3, 3.75, 0.3, 15],
   "claude-haiku-5-5": [0.1, 0.125, 0.01, 0.5], "claude-haiku-4-5": [1, 1.25, 0.1, 5],
 };
 for (const [model, [input, cacheWrite, cacheRead, output]] of Object.entries(TABLE))
@@ -26,7 +26,7 @@ for (const [model, [input, cacheWrite, cacheRead, output]] of Object.entries(TAB
     priceOf(model, only("input")) === input && priceOf(model, only("cacheWrite")) === cacheWrite
       && priceOf(model, only("cacheRead")) === cacheRead && priceOf(model, only("output")) === output,
     JSON.stringify([priceOf(model, only("input")), priceOf(model, only("cacheWrite")), priceOf(model, only("cacheRead")), priceOf(model, only("output"))]));
-ok("the table holds those twelve models and no other", Object.keys(MODEL_PRICES.models).length === 12);
+ok("the table holds those fifteen models and no other", Object.keys(MODEL_PRICES.models).length === 15);
 
 console.log("\n=== matching and the unknown");
 ok("a date suffix matches its base id", priceOf("claude-opus-4-6-20260101", million) === 5);
