@@ -5,7 +5,7 @@
   "referenceDate": null,
   "owner": "FOUNDATION",
   "isActive": true,
-  "updatedAt": "2026-12-29T20:46:59.511Z",
+  "updatedAt": "2026-12-30T00:05:25.940Z",
   "sources": [
     {
       "path": "CONCEPT.md",
@@ -29,7 +29,7 @@
     },
     {
       "path": "data/sites/spn-claude-marketplace-docs/records/site-settings.json",
-      "hash": "a4134271edaff2e6485d7fa37db01e11e9ac851a4db657f17132a6f684fe2b55"
+      "hash": "e635b1f82f279675752c5e7758f10cf7582fee7a817dfb5c98c8cc65c6534635"
     },
     {
       "path": "docs/01-purpose/01-why.md",
