@@ -5,16 +5,16 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/04-utils/01-spnutils.md",
-        "seen": "019973ba"
+        "seen": "ea96cbb8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "ab0271b2"
+        "seen": "60f5c735"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
         "section": "`infra` — the estate",
-        "seen": "32dfe4d2"
+        "seen": "ebe55fb0"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -24,7 +24,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "The state file has a node for each owner",
-        "seen": "d8341233"
+        "seen": "22362e31"
       }
     ],
     "decisions": [
@@ -101,6 +101,24 @@ before any repository exists to declare one.
 you get the sentence alone. Something broke, and you get the whole trace — that split is what tells
 you whether to read the message or go hunting for a bug.
 
+## One grammar across groups
+
+**A verb has one meaning in every group, and an act has one name** (`RULE.DEVEX.UTILS.570` · MUST · skill:spn-devex/build), so a command is guessed from the act and the group. A command name ends in an action:
+
+| Verb | The act | Where it appears |
+| --- | --- | --- |
+| `validate` | reads files against the standard and writes nothing | `apps validate`, `infra validate`, `data validate [code]` |
+| `lint` | typechecks then lints code, which is a code check and not a standard | `apps lint` |
+| `check` | reads live state against what is declared | `infra config check`, `workspace env check` |
+| `version bump` | writes the next version into the version file only | `apps version bump`, `infra version bump <package>`, `data version bump <code>` |
+| `release` | checks, proves what is owed and makes a version immutable and available | `apps release`, `infra release <package>`, `infra bases release`, `data release <code>` |
+| `deploy` and `rollback` | land a released version at a level, and go back | `infra deployments up` and `rollback`, `infra artifacts deploy` and `rollback` |
+| `up` and `down` | start and stop a thing, or register and remove it | `infra app`, `infra domain`, each layer |
+| `gen <what>` | writes a generated file, one group | `apps gen validators`, `barrel`, `labels`, `symbols`, `client` |
+| `show`, `tail` | read one thing, or follow a stream | `workspace clock show`, `infra logs tail` |
+
+`data dataset snapshot` and `restore` are a working backup, and `data release` is a published version: two acts, two names. **The command manifest is generated from the assembled program at build and checked by `apps validate repo`** (`RULE.DEVEX.UTILS.571` · MUST · skill:spn-apps/verify). **A rename lands in one Support major with its move guide, and no old spelling answers** (`RULE.DEVEX.UTILS.572` · MUST · skill:spn-devex/deliver). A command the grammar names that `--help` does not list is planned.
+
 ## `scaffold` and `validate` read one profile, and cannot disagree
 
 Scaffold writes a node's tree; validate reads it back — the same selector on both sides (a kind, an
@@ -117,13 +135,13 @@ ship, and `validate` is the half that names what you still owe.
 `workspace` mints the folder, keeps its settings and plugins current, and reports what is open. It
 needs no repository, so its commands are the one group a repository's `rules.md` does not list:
 `spnutils help --json` names them. It does not turn the agent's own recording on or off, and it writes
-nothing under `.spndevex/.debug/`: that folder is the plugin's. It writes the `workspace`,
-`workstreams` and `developer` nodes of `.spndevex/state.json` and never the plugin's `debug` or `presence`
+nothing under `.spndevex/.debug/`: that folder is the plugin's. It writes the `workspace`
+and `developer` nodes of `.spndevex/state.json` and never the plugin's `debug` or `presence`
 nodes, and `workspace status` reads `debug.telemetry` for its recording line, or `.debug/switches.json`
 where the file has no `debug` node yet, and writes nothing to the file.
 
-**`workspace clock` reads your clock, and `workspace clock set` writes the `developer` node and only that
-node** (`RULE.DEVEX.UTILS.536` · GUIDE). `spnutils workspace clock [--json]` prints your local time in the
+**`workspace clock show` reads your clock, and `workspace clock set` writes the `developer` node and only that
+node** (`RULE.DEVEX.UTILS.536` · GUIDE). `spnutils workspace clock show [--json]` prints your local time in the
 timezone you set, your usual hours and whether now is inside them, and says so when no hours are set; it
 reads only. `spnutils workspace clock set --timezone <iana> --hours <from>-<to>` writes the timezone and
 the usual hours as `HH:MM-HH:MM`, a window across midnight allowed (`10:30-04:00`), and refuses an unknown
@@ -193,7 +211,7 @@ is broken rather than fussy.
 
 ## `data` — datasets and sites, refreshed and checked
 
-**Authoring a dataset or a site is the `data` group's, never `repo`'s** (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build). The `repo` group means repository-level change and never the content of code, tests or documents. `data dataset list|show|where|add|update|activate|deactivate|export|import --into|remove --from|expose|grant|snapshot|restore|check`, each taking `--in git|storage|service`, `data definition add|update|activate|deactivate`, `data field add|update|activate|deactivate`, `data record search|get|add|append|update|activate|deactivate` (`append <dataset> <record-type> --file <json|jsonl>` adds records to a LOG record type and refuses an id already held, writing nothing) and `data asset list|add|update|activate|deactivate` keep a repository's datasets in `data/datasets/` (`create` is named `add`). A dataset's `update` changes its name, description, reference date or `privateOnly`; `definition add --from-state <State>` writes the fields once from a contract State; a field's type never changes; an asset's id never changes; a command writes real values and needs the id, and a date relative to the reference date is written by `data record update` in the `ref` form, which keeps it as written and writes the stamps. A hand edit of a record's JSON is refused in every place, by the `record-write` hook and by the check. `data dataset add <code> --known <contract>` makes a dataset of exactly the record types of a known contract. Nothing is deleted. `data validate [code]` checks every dataset and site, or the one named, and `data validate [dataset]` reports everything the seam refuses, hand edits included, and writes a clean dataset's files back in their fixed form. A site is a dataset of the site contract: `data site add <code> --kind <site type> --main <dataset>` makes one in `data/sites/<code>/`, its settings in the new shape with `datasets.org` filled from the workspace, `data site page add <site> --kind <page type> --id <id> --title <title>` adds one page record, `data site list` names the sites, and `data validate [site]` reads what the site's type needs; `data site add` refuses a site type the repository's kind does not take.
+**Authoring a dataset or a site is the `data` group's, never `repo`'s** (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build). The `repo` group means repository-level change and never the content of code, tests or documents. `data dataset list|show|where|add|update|activate|deactivate|export|import --into|remove --from|expose|grant|snapshot|restore`, each taking `--in git|storage|service`, `data definition add|update|activate|deactivate`, `data field add|update|activate|deactivate`, `data record search|get|add|append|update|activate|deactivate` (`append <dataset> <record-type> --file <json|jsonl>` adds records to a LOG record type and refuses an id already held, writing nothing) and `data asset list|add|update|activate|deactivate` keep a repository's datasets in `data/datasets/` (`create` is named `add`). A dataset's `update` changes its name, description or reference date; `definition add --from-state <State>` writes the fields once from a contract State; a field's type never changes; an asset's id never changes; a command writes real values and needs the id, and a date relative to the reference date is written by `data record update` in the `ref` form, which keeps it as written and writes the stamps. A hand edit of a record's JSON is refused in every place, by the `record-write` hook and by the check. `data dataset add <code> --known <contract>` makes a dataset of exactly the record types of a known contract. Nothing is deleted. `data validate [code]` checks every dataset and site, or the one named: it reports everything the seam refuses, hand edits included, and writes a clean dataset's files back in their fixed form. A site is a dataset of the site contract: `data site add <code> --kind <site type> --main <dataset>` makes one in `data/sites/<code>/`, its settings in the new shape with `datasets.org` filled from the workspace, `data site page add <site> --kind <page type> --id <id> --title <title>` adds one page record, `data site list` names the sites, and `data validate` reads what a site's type needs; `data site add` refuses a site type the repository's kind does not take.
 
 **Every `data` command works on a dataset in any of its three places, and `--in git|storage|service` names the place outright** (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build). Without `--in`, the command finds the dataset as a reader does, from the workspace's env lines, and `git` is this checkout's `data/`. A storage write uses the level's writer role, and a service write uses the dataset service's private API; `data dataset export`, `import --into git|storage|service` and `remove --from git|storage|service` move a dataset between places, and `expose <code> PUBLIC|PRIVATE` publishes its reads.
 
@@ -227,7 +245,7 @@ Verdicts live in three places behind one interface: the machine's cache, the tea
 
 ## `apps` — the apps domain's nodes
 
-The `gen-*` chain is never hand-edited: validators are what the API enforces, symbols and labels are
+The `gen <what>` chain is never hand-edited: validators are what the API enforces, symbols and labels are
 what the agents read. `apps release` publishes every releasable project at one version, lockstep,
 routed by each package's own scope. A dry run runs every tier and lists every failure. A tier whose exact
 inputs a past green verdict covers is not run again unless `--run-gates` is given, and the tag names the run
@@ -274,7 +292,7 @@ whole-estate command**, because *all layers* of an unstated subject is a context
 **A command names its platform as an argument, always and first — never through the environment**
 (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/build). Every platform-scoped command takes `<spc>` straight after its verb:
 `infra platform <verb> <spc>`, `infra environment <verb> <spc> <env>`, and the same for `config`,
-`show`, `logs`, `web` and `domain register`. `infra platform up|down|status` also takes `--space <code>` or `--module <code>` to act on that one group alone; `down` names the apps that would lose it and refuses a module an app still uses unless `--force`. The organization layer takes none, because a repository
+`show`, `logs tail`, `web` and `domain up|down`. `infra platform up|down|status` also takes `--space <code>` or `--module <code>` to act on that one group alone; `down` names the apps that would lose it and refuses a module an app still uses unless `--force`. The organization layer takes none, because a repository
 has at most one organization. In an apps repository the `<spc>` is checked against the
 `spn.devex.repo.json` pin, and one that differs is refused. No environment entry selects a platform.
 

@@ -15,7 +15,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
-        "seen": "296cf4e8"
+        "seen": "aad94066"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
@@ -23,12 +23,12 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
-        "seen": "909e3828"
+        "seen": "413d1df1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The masthead, and the opening",
-        "seen": "ddba79ac"
+        "seen": "4c902a0f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -38,7 +38,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
         "section": "Voice discipline",
-        "seen": "870b8978"
+        "seen": "bfb9fe2b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
@@ -158,7 +158,7 @@
   - **A house word is explained where a page first uses it, and the list of house words is data.** *Seam*, *port*, *estate*, *lens*, *construct*, *register*, *enablement*, *seat*, *arc*, *tier*, *node* and *kind* each get a clause at first use. A new house word enters the list in the change that first uses it.
   - **A term names its area, and a generic word is not a name** (`RULE.DEVEX.WORKSPACE.146` · MUST · short). A second word only where the first collides head-on.
   - **A construct is prose, read to Parts**: Overview, Terms, Model, Parts, Boundary, Binds; nothing but the head above the first heading; a construct types no proof.
-  - **The masthead is three levels, all plain language** (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check): Title, one-sentence Summary, one-paragraph Description; a number, slogan, figure of speech or unexplained book word is a finding. On a Docs page the head is its own: eyebrow, title, one-sentence `description`, head facts (Status, Updated), the optional one-paragraph `summary`, then the facts grid, each read from the head block and never from the body; the body opens on `## Overview`, with no `# Title` line, no lead paragraph and no `For:` or `Status:` line before the first `##`. A first-time line is not a section on any page. The foundation Concept page's Title and Summary are fixed (DEC.DEVEX.WORKSPACE.143), and a new Title or Summary the developer has not approved is a finding.
+  - **The masthead is three levels, all plain language** (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check): Title, one-sentence Description, one-paragraph Summary; a number, slogan, figure of speech or unexplained book word is a finding. On a Docs page the head is its own: eyebrow, title, one-sentence `description`, head facts (Status, Updated), the optional one-paragraph `summary`, then the facts grid, each read from the head block and never from the body; the body opens on `## Overview`, with no `# Title` line, no lead paragraph and no `For:` or `Status:` line before the first `##`. A first-time line is not a section on any page. The foundation Concept page's Title and Description are fixed (DEC.DEVEX.WORKSPACE.143), and a Title or Description that no longer covers what the page holds is a finding (`RULE.DEVEX.WORKSPACE.205` · MUST · check:doc-check).
   - **A report uses plain words — MUST**: *docs folder*, *design topic*, *project type*, *worked out from*, *implement*, *folder*, *test*; the book's term only in `code`; the unit defined before it is counted.
   - **A behaviour row is a record with a shape, and two of its cells are not yours to write** (`RULE.DEVEX.WORKSPACE.128` · GUIDE). The agent writes `Status` and `Updated at` from a named run; `Sees` is never empty; a status is a reading, never a claim.
   - **A foundation row is a promise of five cells, and a built repository's row carries all ten** (`RULE.DEVEX.WORKSPACE.131` · GUIDE) (`RULE.DEVEX.WORKSPACE.132` · MUST · check:corpus); a foundation row claiming a status is refused.

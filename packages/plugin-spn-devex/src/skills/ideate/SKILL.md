@@ -13,7 +13,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "a3a0e8ce"
+        "seen": "e670df76"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
@@ -23,7 +23,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The masthead, and the opening",
-        "seen": "ddba79ac"
+        "seen": "4c902a0f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
@@ -33,7 +33,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "A page is written in two passes",
-        "seen": "9fbcc687"
+        "seen": "f07278bf"
       }
     ]
   }
@@ -155,13 +155,13 @@ Every unanswered question is a card with **real options and a recommendation**. 
 - **An expansion is made on request, and which kind it is depends on what was asked.** A question too large for an Open card needs somewhere to be **argued** — that is an approach document, `approach.html` in the open workstream's folder, never in a repository. A section too big to review in place needs somewhere to be **read** — that is an overview, `artifacts/public/docs/<folder>/<section>-overview.html`, in the folder of its domain. A concept states shape, so someone wanting the detail is asking for the expansion, not for a longer concept. The routing test is whether options were weighed and one chosen (`RULE.DEVEX.WORKSPACE.102` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.103` · MUST · check:doc-check). Either way the section names the file and the file names the section back. **Offer; never start one unasked**, and never write one to make a concept look finished. A concept whose sections have none is the normal case, not an incomplete one.
 - **An approach page or an overview opens on a masthead of three levels, and each is plain language** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check). Copy the page from its template, which holds only the page's structure and the two lines that load the shared stylesheet and script. Keep those two lines, and add no `<style>` block and no inline script: every page links one version of the shared files, so a fault in the styles is fixed once (`RULE.DEVEX.WORKSPACE.214` · MUST · check:doc-check). The approved masthead for each kind, a poor example for each level and the check before saving are in [`refs/devex/workspace/docs/doc-sets.md`](../../refs/devex/workspace/docs/doc-sets.md) § Every page opens on a masthead of three levels. An approach page's masthead carries no project shorthand — an arc number, a question number or a release name the sentence does not explain — and the workstream number that opens its `h1` is not part of the Title.
 
-  | Page | Title | Summary, one plain sentence | Description, one paragraph |
+  | Page | Title | Description, one plain sentence | Summary, one paragraph |
   | --- | --- | --- | --- |
   | approach | the page's name | the decision it plans | what changes · why read it · how the page runs |
   | preview | the preview's name | what you are asked to decide from the page | what the page shows · why look at it · how the page runs |
   | concept overview | the area's benefit line | the area's what line | what this area covers · why read on · what the pages below cover |
 
-  Plain means everyday words, one idea a sentence, no numbers, no slogan, no figure of speech, and no book word the same sentence does not explain. The argument starts in the first section: for an approach page that is `Why`, then `What`, `How`, `Open` and `Deferred`, with no `Terms` section. **Write the Title and the Summary yourself, from the kind's row and its approved example, and keep them current as the page grows** (`RULE.DEVEX.WORKSPACE.205` · MUST · check:doc-check); do not ask the developer to approve one. The foundation Concept page's Title and Summary are the one exemption, fixed by `DEC.DEVEX.WORKSPACE.143`.
+  Plain means everyday words, one idea a sentence, no numbers, no slogan, no figure of speech, and no book word the same sentence does not explain. The argument starts in the first section: for an approach page that is `Why`, then `What`, `How`, `Open` and `Deferred`, with no `Terms` section. **Write the Title and the Description yourself, from the kind's row and its approved example, and keep them current as the page grows** (`RULE.DEVEX.WORKSPACE.205` · MUST · check:doc-check); do not ask the developer to approve one. The foundation Concept page's Title and Description are the one exemption, fixed by `DEC.DEVEX.WORKSPACE.143`.
 - **A page of every kind is written in two passes, the text first and the blocks second.** The first pass writes the page kind's sections, and under each subsection a topic name, its claim and its content in plain sentences, with no block chosen. The second pass takes each subsection in turn, reads what its content is, and picks the block that shows it best. A page shown to the developer holds no placeholder and no empty section. A page of the Docs site is the exception to the masthead above: its head is its own (eyebrow, title, one-sentence description, head facts, summary, facts grid), read from the page's head block, and its body opens on `## Overview` with nothing between the head and that heading.
 - A question deliberately not answered is **deferred with a trigger** — what would bring it back.
 

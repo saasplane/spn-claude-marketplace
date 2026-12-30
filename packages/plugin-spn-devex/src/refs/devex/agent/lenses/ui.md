@@ -10,7 +10,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "cd5db71e"
+        "seen": "04dc4857"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/01-library/01-common/01-library.md",
@@ -25,7 +25,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/06-app/01-common/02-settings-and-theme.md",
         "section": "The theme",
-        "seen": "d9d5ae67"
+        "seen": "52920476"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/04-patterns/01-common/01-task-patterns.md",
@@ -73,7 +73,7 @@ The question it holds: *is every unit the right one, built as the library draws 
 
 | Junior | Mid-level | Senior |
 | --- | --- | --- |
-| *"Use the unit as it is. If you are writing a class to change its look, a prop or the theme already says it."* | *"Read the unit's states in the library before you build — the one you forget is the one a person meets."* | *"When is a stack's own unit right, and when should the core grow? Let's put it to the construct first."* |
+| *"Use the unit as it is. If you are writing a class to change its look, a prop or the theme already says it."* | *"Read the unit's states in the showcase before you build — the one you forget is the one a person meets."* | *"When is a stack's own unit right, and when should the core grow? Let's put it to the construct first."* |
 
 ## Behaviour
 

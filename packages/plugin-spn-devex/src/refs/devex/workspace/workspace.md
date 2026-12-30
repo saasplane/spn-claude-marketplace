@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/01-workspace.md",
-        "seen": "e9d92c71"
+        "seen": "43ed877c"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "e7b10c0e"
+        "seen": "0ce9ca14"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "ab0271b2"
+        "seen": "60f5c735"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -33,17 +33,17 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "Two dot-homes",
-        "seen": "6ccc0ff4"
+        "seen": "5174ca4b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "The state file has a node for each owner",
-        "seen": "d8341233"
+        "seen": "22362e31"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "The worktree set",
-        "seen": "f4650a8c"
+        "seen": "1a7c5012"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
@@ -63,7 +63,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "DevEx Workspace — One Window, Laws by Declaration",
-        "seen": "030a25e8"
+        "seen": "61cb04dc"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -283,10 +283,9 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 ```json
 {
   "workspace": {
-    "name": "saasplane"
-  },
-  "workstreams": {
-    "lastNumber": 35
+    "code": "spn",
+    "name": "SaaS Plane",
+    "github": "saasplane"
   },
   "debug": {
     "telemetry": true
@@ -303,7 +302,7 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 }
 ```
 
-A node joins the file only when the folder tree cannot show its fact — MUST; a new node, or a new key in one, comes with the reason the tree cannot hold it. **Each node has one writer, and a program changes only the nodes in its own column — MUST.** `workspace.name` is spnutils's, written by `workspace init <name>` and read by `workspace status`'s first line. `workstreams.lastNumber` is spnutils's, written when a folder shows a higher number than the record; it is read by spnutils, for the next free number, and by the plugin's workstream commands, which still write none. `debug.telemetry` is the plugin's, written by `debug switch on|off` and read by the plugin's hooks and by `workspace status`'s recording line. `developer` is spnutils's, written by `workspace clock set --timezone <iana> --hours <from>-<to>` and read by the plugin's hooks and by `workspace clock`, which prints the local time and whether it is inside the usual hours. `presence` is the plugin's, written by `spn-devex presence set present|away|watching` and by its prompt hook from the developer's words, and read by the plugin's hooks. spnutils never writes `debug` or `presence`, and the plugin never writes `workspace`, `workstreams` or `developer`. The two new nodes hold what no folder shows, a timezone, usual hours and what was said about being away or watching, and **`lastPromptAt` is never kept**: the time of the last message is read from the newest write under `.debug/sessions/`, which the prompt hook makes on every prompt. A name is lower-case letters, digits and hyphens, starting with a letter, at most 40 characters — MUST.
+A node joins the file only when the folder tree cannot show its fact — MUST; a new node, or a new key in one, comes with the reason the tree cannot hold it. **Each node has one writer, and a program changes only the nodes in its own column — MUST.** `workspace` (`code`, `name` and `github`, which is null for a workspace on this machine only) is spnutils's, written by `workspace init` and read by `workspace status`'s first line and by every command that reads the organization. There is no `workstreams` node: the next number is read from the `<org>-workstreams` dataset on origin. `debug.telemetry` is the plugin's, written by `debug switch on|off` and read by the plugin's hooks and by `workspace status`'s recording line. `developer` is spnutils's, written by `workspace clock set --timezone <iana> --hours <from>-<to>` and read by the plugin's hooks and by `workspace clock show`, which prints the local time and whether it is inside the usual hours. `presence` is the plugin's, written by `spn-devex presence set present|away|watching` and by its prompt hook from the developer's words, and read by the plugin's hooks. spnutils never writes `debug` or `presence`, and the plugin never writes `workspace` or `developer`. The two new nodes hold what no folder shows, a timezone, usual hours and what was said about being away or watching, and **`lastPromptAt` is never kept**: the time of the last message is read from the newest write under `.debug/sessions/`, which the prompt hook makes on every prompt. A name is lower-case letters, digits and hyphens, starting with a letter, at most 40 characters — MUST.
 
 **A write follows the same five steps in both programs — MUST.** (1) Take the lock: make the folder `.spndevex/.state.lock/`; making a folder either succeeds or fails at once, so only one writer holds it, and a lock older than 30 seconds was left by a program that died and is taken over with one line saying so. (2) Read the whole file again, under the lock. (3) Change its own node and nothing else: every other top-level node is written back exactly as it was read, including one this program does not know, so an older spnutils never drops a `debug` node a newer plugin wrote. (4) Write the result to a temporary file beside it, `.spndevex/.state.json.<pid>.tmp`. (5) Rename the temporary file over `state.json`, and remove the lock. **A read takes no lock**: the rename replaces the file in one step, so a hook reading `debug.telemetry` mid-write sees the old file or the new one, never half of either. A read that fails still answers *off*: a tool never fails because a switch could not be read.
 
@@ -362,9 +361,9 @@ When a window opens, surface what is stale — a subject untouched across sittin
 | **crosses more than one repo** | the split plan is the only thing holding the halves in order |
 | **outlives one sitting** | the next window finds it by reading, never by remembering |
 
-**A new workstream takes the next free number across all three states.** Read `backlog/`, `open/` and `closed/` together, and `lastNumber` in the `workstreams` node of `.spndevex/state.json` beside them. Take the number after the higher of the two, and never reuse one. That record is what lets a closed workstream be deleted without its number being given out again.
+**A new workstream takes the number after the highest one in the `<org>-workstreams` dataset on origin** (`RULE.DEVEX.WORKSPACE.356` · MUST · skill:spn-devex/build). A number is written plain, with no padding and no limit, and is never reused. `workstream open` fetches, reads the highest number, counting the folders of the workstreams opened before 43 too, writes the record and pushes at once, so two people share one count and the machine keeps none.
 
-**The `workstreams` node holds only what the folder tree cannot show** (`RULE.DEVEX.WORKSPACE.190` · MUST · skill:spn-devex/build). Today that is one key, `lastNumber`: once a closed folder is deleted, no folder carries the highest number any more. A value the tree already shows, such as which state a workstream is in or how many arcs it has, never goes in the node, and a new key is added only with the reason the tree cannot hold it. `spnutils workspace init` and `workspace agent-sync` fold an older `workstreams/state.json` and `workstreams/.last-number` into the node, the higher number winning, and delete the old files.
+**`.spndevex/state.json` holds no `workstreams` node, because the dataset on origin holds every number** (`RULE.DEVEX.WORKSPACE.190` · MUST · skill:spn-devex/build). A value the tree or the dataset already shows, such as which state a workstream is in, its number or how many pages it has, never goes in the state file, and a new node is added only with the reason neither can hold it.
 
 ### Which state a new workstream starts in
 

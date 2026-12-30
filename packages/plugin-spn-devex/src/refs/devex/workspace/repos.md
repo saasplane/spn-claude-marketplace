@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/03-repos.md",
-        "seen": "c52fa0f8"
+        "seen": "090b5752"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
-        "seen": "4ac3e086"
+        "seen": "0c37876c"
       }
     ]
   }
@@ -81,7 +81,7 @@ export interface SPDevExRepo {
 
 **The packaging manifest, `spn.infra.package.json`, is not a fourth identity file.** It shares the family's naming and is easy to mistake for one. The release and reference-resolution machinery reads it, nothing else does, and it never decides what a node **is** — it says what an artifact publishes. The one word it shares with the others is `version`: inside a package reference it is what a pin resolves to; inside the packaging manifest it is the artifact's own number. Same word, same fact, wherever you meet it.
 
-**Every SaaS Plane file is named by its root type, in the pattern `spn.<domain>.<noun>.json`.** A root type is the kind of root the file belongs to, such as repo, kind or estate. The names above, `spn.devex.repo.json`, `spn.apps.kind.json` and `spn.infra.estate.json`, are the ones read today; the older ones are read for one major release, and each repository switches by one command. Keep the current names until the new file names are fixed.
+**Every SaaS Plane file is named by its root type, in the pattern `spn.<domain>.<noun>.json`.** A root type is the kind of root the file belongs to, such as repo, kind or estate. The names above, `spn.devex.repo.json`, `spn.apps.kind.json` and `spn.infra.estate.json`, are the only ones read. A repository that still holds an older name is not read, and the move guide of the Support major that renamed them carries it across.
 
 **The file's own name says which system owns its values.** No value inside any of these files carries a system prefix, because you already know which system a value belongs to from the file it sits in.
 

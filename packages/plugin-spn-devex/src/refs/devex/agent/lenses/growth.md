@@ -15,12 +15,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/04-patterns/01-common/02-flow-patterns.md",
         "section": "First run",
-        "seen": "6b87f6dd"
+        "seen": "53c29764"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
         "section": "APP_HOME",
-        "seen": "c820461d"
+        "seen": "9ad7dcf2"
       }
     ]
   }

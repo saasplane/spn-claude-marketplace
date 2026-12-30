@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/01-purpose/05-how.md",
-        "seen": "c76f46da"
+        "seen": "b148465e"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",

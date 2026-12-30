@@ -58,7 +58,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "An order is one delegated execution, and every order follows the same rules",
-        "seen": "29a41b9f"
+        "seen": "a256980a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
