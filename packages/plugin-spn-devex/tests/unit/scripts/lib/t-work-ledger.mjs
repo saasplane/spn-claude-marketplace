@@ -37,6 +37,12 @@ ok("a check line counts nothing", rows.every((r) => r.dimensions.DAY !== undefin
 ok("the rows pass the source's own check", checkRows(rows).length === 0, checkRows(rows).join(" · "));
 ok("a row with no day and a stage outside the set are refused", checkRows([{ metricCode: "DVX.WORK.TOKENS", value: 1, dimensions: { DAY: "", WORKSTREAM: "1", STAGE: "BOOTSTRAP" }, labels: null }]).length === 2);
 
+const cut = ledgerRows([
+  { mtype: "TURN", at: "2026-12-20T10:00:00Z", ms: 60000, workstream: "55", deliverable: "3", stage: "BUILD" },
+  { mtype: "TURN", at: "2026-12-20T10:01:00Z", ms: 60000, workstream: "55", deliverable: "55-O1", stage: "BUILD" },
+]).rows.map((r) => r.dimensions.DELIVERABLE ?? null);
+ok("[MKT.SCRIPTS.759] a line's deliverable cuts its row, and an order's id is no deliverable", cut.length === 2 && cut.includes("3") && cut.includes(null), JSON.stringify(cut));
+
 console.log("\n=== the stage list is the book's: Ideate, Design, Build, Test, Deliver, Measure, Operate, and Bootstrap is no stage");
 {
   const staged = ledgerRows([

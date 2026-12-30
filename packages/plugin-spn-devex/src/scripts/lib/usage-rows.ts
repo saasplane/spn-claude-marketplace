@@ -51,13 +51,13 @@ export function datasetWorkReadings(records: string, today: string, except: stri
   return [...sums.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
 
-/** This machine's ledger rows (a day, a workstream and a stage each) as readings of `person`. */
+/** This machine's ledger rows (a day, a workstream, a stage and, where the work names one, a deliverable each) as readings of `person`. */
 export function machineWorkReadings(rows: readonly LedgerRow[], person: string): WorkReading[] {
   const sums = new Map<string, WorkReading>();
   for (const row of rows) {
-    const { DAY, WORKSTREAM, STAGE } = row.dimensions;
+    const { DAY, WORKSTREAM, STAGE, DELIVERABLE } = row.dimensions;
     if (![AGENT_MINUTES, TOKENS, COST].includes(row.metricCode as never)) continue;
-    const entry = { on: DAY, person, workstream: /^\d+$/.test(WORKSTREAM) ? String(Number(WORKSTREAM)) : null, arc: null, deliverable: null, stage: READING_STAGES.includes(STAGE) ? STAGE : null };
+    const entry = { on: DAY, person, workstream: /^\d+$/.test(WORKSTREAM) ? String(Number(WORKSTREAM)) : null, arc: null, deliverable: DELIVERABLE ?? null, stage: READING_STAGES.includes(STAGE) ? STAGE : null };
     const key = readingId(entry);
     const held = sums.get(key) ?? { id: key, isActive: true as const, month: DAY.slice(0, 7), ...entry, agentMinutes: 0, tokens: 0, cost: null };
     if (row.metricCode === AGENT_MINUTES) held.agentMinutes = round(row.value);

@@ -8,7 +8,7 @@
 // ONE ROW IS ONE MODEL TURN, a `TURN` of the telemetry row family (the workspace construct's
 // `SPDevExWorkspaceTelemetryRow`): the base `v` (1), `mtype`, `id` (the reply's message id), `at` (when the
 // turn started, UTC to the second), `ms` (the model's own time before the reply), `event` (`Stop` or
-// `SubagentStop`), then the head `session`, `agent`, `workstream`, `arc`, `part`, `skill`, `stage`, `work`, `retryOf`, and
+// `SubagentStop`), then the head `session`, `agent`, `workstream`, `arcType`, `arc`, `deliverable`, `skill`, `stage`, `work`, `retryOf`, and
 // the turn's own `model` and `tokens` { in, out, cacheRead, cacheWrite }. A transcript streams one turn over
 // several lines, so a turn is counted once, by its id, with the counts of its last line and the `model` and
 // `ms` of its first.

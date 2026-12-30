@@ -22,7 +22,7 @@
 // `spnutils data dataset check <dataset>`. The record types:
 //   INSIGHTS_REPORT_RUN       one for each repo and family;
 //   INSIGHTS_REFRESH          one for the run;
-//   INSIGHTS_WORK_READING     one person's finished day on a workstream at a stage (`DVX.WORK`), where the workspace holds no worklog;
+//   INSIGHTS_WORK_READING     one person's finished day on a workstream, a deliverable and a stage (`DVX.WORK`), where the workspace holds no worklog;
 //   WORKLOG_ENTRY             the same day in the worklog dataset (`<org>-worklog`, `spn-worklog`) where one defines it, with the
 //                             moment, branch and commit of the workspace it was written from;
 //   INSIGHTS_KPI_READING      one for each KPI and finished day the ledger and the release tags answer;
@@ -737,7 +737,8 @@ function run(args: string[], write: boolean): number {
   }
   if (measured.length === 0) { console.error("no repo was measured"); return 1; }
   const stamp = stampOf(at);
-  // The releases, cut by repository: the tags are the whole record of them. The lead time and the failed releases name no source here, so they are not read.
+  // The releases, cut by repository: the tags are the whole record of them. The lead time
+  // and the failed releases are read from the workstreams dataset's releases, changes and decisions, where the workspace holds it.
   const releaseRowsOf = measured.filter((repo) => (tagsOf.get(repo) ?? []).length > 0)
     .map((repo) => ({ metricCode: "DVX.DELIVERY.RELEASES", value: (tagsOf.get(repo) ?? []).length, dimensions: { REPO: repo }, labels: null }));
   const sharedRecords = ledgerRoot(workspace) === null ? null : recordsOf(ledgerRoot(workspace) as string);
@@ -757,8 +758,8 @@ function run(args: string[], write: boolean): number {
   if (unreachable !== null || ledgerFolder === null) notes.push(`! DVX.WORK: not written; ${unreachable}`);
   else {
     const today = at.slice(0, 10);
-    // A reading is one person's day on a workstream at a stage (Support's `SPDSTInsightsWorkReading`). This machine's ledger gives the signed-in person's days with their
-    // workstream; the shared usage log adds the other logins' days, which name no workstream until Support 30.0.1 holds the field (MKT.SCRIPTS.759).
+    // A reading is one person's day on a workstream, a deliverable and a stage (Support's `SPDSTInsightsWorkReading`). This machine's ledger gives the signed-in
+    // person's days; the shared usage log adds the other logins' days, each with the workstream and the deliverable its line names (MKT.SCRIPTS.759).
     const shared = recordsOf(ledgerFolder);
     const machine = ledgerRows(readLines(ledgerFolder));
     const all = { notes: machine.notes, rows: machine.rows };

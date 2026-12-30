@@ -30,6 +30,8 @@ r = open("--kpis", "PLT.MODULES");
 ok("[MKT.SCRIPTS.768] red: a KPI with no --how is refused and leaves no record", r.code !== 0 && !existsSync(rec("52")), r.out);
 r = open("--no-kpi", "internal", "--domains", "PRODUCT");
 ok("[MKT.SCRIPTS.768] red: a workstream names no domains: its pages do", r.code !== 0 && !existsSync(rec("52")), r.out);
+r = open("--no-kpi", "internal", "--shape", "ARCS");
+ok("[MKT.SCRIPTS.768] red: a workstream of the old shape is not opened beside the dataset", r.code !== 0 && /old shape/.test(r.out) && !existsSync(join(root, ".spndevex", "workstreams", "open")), r.out);
 r = open("--kpis", "PLT.MODULES", "--how", "PLT.MODULES=A so B", "--done-when", "the page reads");
 const one = existsSync(rec("52")) ? JSON.parse(readFileSync(rec("52"), "utf8")) : {};
 const overview = (() => { try { return JSON.parse(readFileSync(join(records, "workstream-overview", "52.json"), "utf8")); } catch { return {}; } })();

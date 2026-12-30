@@ -34,8 +34,9 @@
 // Measuring is free; writing is the cost. `begin()` touches no filesystem, so a check that refuses
 // early and exits pays nothing. The switch is read at the moment of writing.
 //
-// EACH ROW SAYS WHICH WORK IT BELONGS TO. `workstream`, `arc` and `part` are read from what the tool call
-// touches (the paths under a workstream, a part's order, or the `workstream go start` call that starts a part),
+// EACH ROW SAYS WHICH WORK IT BELONGS TO. `workstream`, `arc` and `part` (written on the row as `deliverable`) are read from what the tool call
+// touches (the paths under a workstream, a part's order, the `workstream go start` call that starts a part, or a workstream command that names
+// a dataset workstream, a deliverable or an order by its id),
 // `agent` from the hook input when it carries one, and `skill` from the Skill call that names it, so a
 // transcript joins to its work by `session`. A call that names none of them inherits what its session and agent
 // last carried (`carryTags`); a helper that has no skill of its own takes the one its window runs under.
@@ -268,9 +269,13 @@ const depth = (tags: Place) => (tags.order ? 3 : tags.arc ? 2 : 1);
 // A Bash call that starts a part names it: `workstream go start <ws>/N<nnn> <part>`; a bare `<NNN>` names no workstream folder.
 const GO_START = /\bworkstream\s+go\s+start\s+["']?(?:(\d{3}-[a-z0-9][a-z0-9-]*)|\d{3})\/(N\d{3}|ideate|follow-ups)["']?\s+["']?([a-z0-9][a-z0-9-]*)/;
 
-// A Bash call that works under an order names it: `workstream order claim|take|entry add|step done|step drop|hold|stop <ws>-O<n>`. The order command is how a claimant says so,
+// A Bash call that works under an order names it: `workstream order claim|take|entry add|step done|step drop|hold|stop <ws>-O<n>`, the workstream its dataset id (`55-O1`). The order command is how a claimant says so,
 // so the line's `part` is the order id and its usage reaches the order's own folder (`workstream order usage`).
-const ORDER_CALL = /\bworkstream\s+order\s+(?:claim|take|hold|stop|entry\s+add|step\s+(?:done|drop))\s+["']?((\d+-[a-z0-9][a-z0-9-]*)-O\d+)["']?/;
+const ORDER_CALL = /\bworkstream\s+order\s+(?:claim|take|hold|stop|entry\s+add|step\s+(?:done|drop))\s+["']?((\d+(?:-[a-z0-9][a-z0-9-]*?)?)-O\d+)["']?/;
+// A Bash call on a workstream of the dataset names it by its id, a digit string, so ideation on its Overview, its pages and its decisions is counted on it; an old-shape
+// number (`042`) is no such id. `deliverable write <id>` names the deliverable, and its workstream is the one the window carries.
+const RECORD_CALL = /\bworkstream\s+(?:overview\s+write|page\s+(?:add|show)|decision\s+(?:raise|add)|change\s+(?:open|batch|fix)|release\s+plan|fact\s+add|correction\s+add)\s+["']?([1-9]\d*)["']?(?=\s|$)/;
+const DELIVERABLE_CALL = /\bworkstream\s+deliverable\s+write\s+["']?([1-9]\d*)["']?(?=\s|$)/;
 
 /** The work a part's id stands for, from its prefix: `baseline-` and `full-` are TEST, and `docs-`, `code-`, `generated-`, `design-`, `release-` and `proof-` are their own. */
 export function workOfPart(part: string | null | undefined): SPDevExWorkstreamWorkType | null {
@@ -324,6 +329,10 @@ export function tagsOf(payload: { tool_input?: unknown; cwd?: string; agent_id?:
     if (!found && ordered) return { workstream: ordered.workstream, arc: null, part: ordered.order, agent };
     if (found) return { workstream: found.workstream, arc: found.arc ?? started?.arc ?? null, part: found.order ?? started?.part ?? null, agent };
     if (started) return { workstream: started.workstream, arc: started.arc, part: started.part, agent };
+    for (const text of strings) {
+      const record = RECORD_CALL.exec(text)?.[1] ?? null, deliverable = DELIVERABLE_CALL.exec(text)?.[1] ?? null;
+      if (record || deliverable) return { workstream: record, arc: null, part: deliverable, agent };
+    }
     return { ...none, agent };
   } catch { return none; }
 }
@@ -388,7 +397,8 @@ export function carryTags(root: string, facts: Partial<Facts>): Work {
     work = { workstream: own.workstream, arc: own.arc ?? was.arc, part: own.part ?? was.part ?? null, skill };
   // The coordinating (main) window keeps the part it last launched, folded or started when a call names other work:
   // only a call whose own tags carry a part sets it, so the lead's replies are charged to that part.
-  else work = { ...own, part: own.part ?? (agent ? null : was?.part ?? null), skill };
+  // A deliverable's id is the exception: it belongs to one workstream, so work on another drops it.
+  else work = { ...own, part: own.part ?? (agent || /^\d+$/.test(was?.part ?? "") ? null : was?.part ?? null), skill };
   work.stage = stageIn(work.skill, work.part) ?? was?.stage ?? null;
   if ((work.workstream || work.skill || work.stage) && (!was || (was.stage ?? null) !== work.stage || was.workstream !== work.workstream || was.arc !== work.arc || (was.part ?? null) !== work.part
       || (was.skill ?? null) !== work.skill)) {

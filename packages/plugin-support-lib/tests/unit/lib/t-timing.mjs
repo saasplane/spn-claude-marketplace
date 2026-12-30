@@ -229,6 +229,24 @@ same("[MKT.SCRIPTS.470] an order under notes/ideate/orders/ names the arc `ideat
   [tagsOf({ tool_input: { file_path: `${WS}/notes/ideate/orders/docs-spn-x-1.md` } }), tagsOf({ tool_input: { file_path: `${WS}/notes/follow-ups/plan.md` } })],
   [tags("008-plain-language", "ideate", "docs-spn-x-1"), tags("008-plain-language", "follow-ups", null)]);
 
+console.log("\n=== a workstream of the dataset — named by its id in a command");
+const said = (command) => { const one = tagsOf({ tool_input: { command: `spn-devex workstream ${command}` } }); return [one.workstream, one.part]; };
+same("[MKT.SCRIPTS.756] an order's call carries its workstream's id and the order", [said("order claim 55-O1"), said("order step done 55-O12 2 --proof x")], [["55", "55-O1"], ["55", "55-O12"]]);
+same("[MKT.SCRIPTS.758] an Overview, a page, a decision and a change name the workstream", ["overview write 55 --goal x", "page add 55 --domain APPS", "decision raise 55", "change open 55 --words w"].map((one) => said(one)[0]), ["55", "55", "55", "55"]);
+same("[MKT.SCRIPTS.758] a deliverable's write names the deliverable", said("deliverable write 3 --link x"), [null, "3"]);
+same("[MKT.SCRIPTS.758] an old-shape number or folder is no dataset id", [said("decision raise 042 --file c.json"), said("decision raise 042-restructure")], [[null, null], [null, null]]);
+{
+  const root = workspace("dataset-carry", ON);
+  const call = (command) => child(`
+    const payload = ${JSON.stringify({ session_id: "s", tool_input: { command: `spn-devex workstream ${command}` } })};
+    begin({ script: "spn-devex", event: "PreToolUse", tool: "Bash", session: "s", ...tagsOf(payload), process: { group: "events", action: "pretooluse" } }, ${JSON.stringify(root)});
+    record({ group: "a-check", action: "a-check" }, 1);
+    end();`);
+  call("page add 55 --domain APPS"); call("deliverable write 3 --link x"); call("page show 55"); call("overview write 56 --goal x");
+  same("[MKT.SCRIPTS.758] a row carries the workstream's id and the deliverable, and work on another workstream drops the deliverable",
+    logOf(root).filter((row) => row.check === "a-check").map((row) => [row.workstream, row.deliverable]), [["55", null], ["55", "3"], ["55", "3"], ["56", null]]);
+}
+
 console.log("\n=== 2o — the tags carry forward to a call that touches no workstream path");
 {
   const root = workspace("m2o-carry", ON);

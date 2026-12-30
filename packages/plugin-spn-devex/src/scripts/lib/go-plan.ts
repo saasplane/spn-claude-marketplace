@@ -46,13 +46,13 @@ const jsonAt = (file: string): Record<string, any> | null => { try { return JSON
 const foldersOf = (dir: string): string[] => { try { return readdirSync(dir, { withFileTypes: true }).filter((one) => one.isDirectory() && !one.name.startsWith(".") && one.name !== "node_modules").map((one) => one.name).sort(); } catch { return []; } };
 
 /**
- * The map of the workspace at `root`, read from each member's own files and written nowhere: a member is a folder holding `sprepo.json`.
+ * The map of the workspace at `root`, read from each member's own files and written nowhere: a member is a folder holding `spn.devex.repo.json`.
  * Its world is the file's `type`, its nodes are the folders holding a manifest, and it consumes the members whose packages it pins or
  * couples to. A repository whose files cannot be read is `unplaced` with its reason, never ordered by a guess; a package no member holds
  * (the registry's) is no edge and no wait.
  */
 export function workspaceMapOf(root: string): WorkspaceMap {
-  const members = foldersOf(root).filter((name) => existsSync(join(root, name, "sprepo.json")));
+  const members = foldersOf(root).filter((name) => existsSync(join(root, name, "spn.devex.repo.json")));
   const repos: WorkspaceRepo[] = [];
   const packageOf = new Map<string, string>();
   const published = new Map<string, string>();
@@ -68,26 +68,26 @@ export function workspaceMapOf(root: string): WorkspaceMap {
   }
   for (const repo of members) {
     const top = join(root, repo);
-    const sprepo = jsonAt(join(top, "sprepo.json"));
+    const manifest = jsonAt(join(top, "spn.devex.repo.json"));
     const out: WorkspaceRepo = { repo, world: null, stack: null, nodes: [], consumes: [], unread: null };
-    if (!sprepo) { out.unread = "sprepo.json unreadable"; repos.push(out); continue; }
-    if (!(WORLDS as readonly unknown[]).includes(sprepo.type)) out.unread = sprepo.type ? `sprepo.json type ${String(sprepo.type)} is not one of ${WORLDS.join(", ")}` : "sprepo.json has no type";
-    else out.world = sprepo.type;
-    out.stack = typeof sprepo.config?.stack === "string" ? sprepo.config.stack : null;
+    if (!manifest) { out.unread = "spn.devex.repo.json unreadable"; repos.push(out); continue; }
+    if (!(WORLDS as readonly unknown[]).includes(manifest.type)) out.unread = manifest.type ? `spn.devex.repo.json type ${String(manifest.type)} is not one of ${WORLDS.join(", ")}` : "spn.devex.repo.json has no type";
+    else out.world = manifest.type;
+    out.stack = typeof manifest.config?.stack === "string" ? manifest.config.stack : null;
     const consume = (target: string | undefined, because: string): void => {
       if (target && target !== repo && !out.consumes.some((one) => one.repo === target)) out.consumes.push({ repo: target, because });
     };
     if (out.world === "APPS" || out.world === "INFRA") {
-      const manifest = out.world === "APPS" ? "spkind.json" : "spinfrapkg.json";
+      const nodeFile = out.world === "APPS" ? "spn.apps.kind.json" : "spn.infra.package.json";
       for (const base of ["apps", "packages", "."]) for (const folder of base === "." ? ["."] : foldersOf(join(top, base))) {
         const dir = join(top, base, folder);
-        if (!existsSync(join(dir, manifest))) continue;
+        if (!existsSync(join(dir, nodeFile))) continue;
         const kind = nodeKindOf(dir);
         if (kind) out.nodes.push({ folder: join(base, folder).replace(/^\.\//, ""), kind: kind.kind });
       }
     }
     if (out.world === "APPS") for (const side of ["organization", "platform"]) {
-      const pin = sprepo.config?.infra?.[side]?.package;
+      const pin = manifest.config?.infra?.[side]?.package;
       if (typeof pin === "string") consume(packageOf.get(pin) ?? members.find((one) => /^[./]/.test(pin) && join(top, pin).startsWith(join(root, one))), `its ${side} infrastructure package ${pin}`);
     }
     if (out.world !== "FOUNDATION" && out.world !== null) {
@@ -446,7 +446,7 @@ const nodeKindAt = (path: string, nodeKinds: ReadonlyMap<string, string>): strin
 
 /**
  * The pass an entry is planned in, read from the repository's declared passes: a GENERATED entry in `generated`; a file under docs/ or a .md
- * file in `book`; package.json, pnpm-lock.yaml, sprepo.json and a step that starts `pnpm install` in `pins`; a file under `tests/` of a node in
+ * file in `book`; package.json, pnpm-lock.yaml, spn.devex.repo.json and a step that starts `pnpm install` in `pins`; a file under `tests/` of a node in
  * that node's tests pass (server for a server kind, web for a web kind); any other file in the pass whose `Holds` lists the kind of its node. Where
  * no row holds it, the repository's last source pass, and `later` says so.
  */
@@ -463,7 +463,7 @@ export function passOf(entry: SheetEntry, passes: readonly Pass[], nodeKinds: Re
   if (isStep(entry)) return /^\s*pnpm install\b/.test(String(entry.command ?? "")) ? planned(roles.pins, "pins") : planned(roles.generated, "generated work");
   if (entryWork(entry) === "GENERATED") return planned(roles.generated, "generated files");
   if (/^docs\//.test(path) || /\.md$/.test(path)) return planned(roles.book, "the book");
-  if (["package.json", "pnpm-lock.yaml", "sprepo.json"].includes(base)) return planned(roles.pins, "pins");
+  if (["package.json", "pnpm-lock.yaml", "spn.devex.repo.json"].includes(base)) return planned(roles.pins, "pins");
   const kind = nodeKindAt(path, nodeKinds);
   if (/(^|\/)tests\//.test(path)) {
     const k = kind ? norm(kind) : "";

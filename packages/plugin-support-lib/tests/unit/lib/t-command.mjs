@@ -210,7 +210,7 @@ console.log("\n=== an address names a workstream and an id one way, and a bare g
     catch (error) { return { out: `${error.stdout}${error.stderr}`, code: error.status }; }
   };
   const bare = run(["workstream"]);
-  same("[MKT.HOOKS.325] a bare group prints its usage and exits 0", [bare.out.includes("usage: spn-devex workstream"), bare.code], [true, 0]);
+  same("[MKT.HOOKS.325] a bare group prints its usage and exits 0", [bare.out.startsWith("spn-devex workstream — "), bare.code], [true, 0]);
   const bad = run(["workstream", "sheet", "show", "--nope"]);
   same("[MKT.HOOKS.325] a bad option prints the one usage line of its action",
     [bad.out.split("\n").filter((line) => line.startsWith("usage:")).length, bad.out.includes("does not take `--nope`."), bad.code], [1, true, 2]);

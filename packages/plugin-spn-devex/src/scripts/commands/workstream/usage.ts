@@ -3,7 +3,7 @@
 //
 //   spn-devex workstream usage roll <workstream>
 //
-// Rolls this machine's `usage.jsonl` up into day rows in the devex repository (the repository whose `sprepo.json` says `DEVEX`, `<org>-devex`):
+// Rolls this machine's `usage.jsonl` up into day rows in the devex repository (the repository whose `spn.devex.repo.json` says `DEVEX`, `<org>-devex`):
 //
 //   <devex>/workstreams/<number>-<subject>/usage.json   { "rows": [ { "on", "person", "arc", "stages", "tokens", "costInr" } ] }   the workstream's lines; no workstream field, the folder says which
 //   <devex>/usage/<person>.json                          { "rows": [ { "on", "stages", "tokens", "costInr" } ] }                   lines with no workstream, all in stages.NONE; no person, no arc, the file name says whose
@@ -69,7 +69,7 @@ function roll(args: string[]): number {
   const root = workspaceOf();
   if (!root) throw new UsageFault("runs inside a workspace.");
   const devex = devexRepoOf(root);
-  if (!devex) throw new UsageFault("finds no devex repository (a folder whose `sprepo.json` says `DEVEX`) beside the workspace.");
+  if (!devex) throw new UsageFault("finds no devex repository (a folder whose `spn.devex.repo.json` says `DEVEX`) beside the workspace.");
   const state = json(join(root, ".spndevex", "state.json"));
   const rate = typeof state?.usage?.inrPerUsd === "number" ? state.usage.inrPerUsd : null;
   const zone = state?.developer?.timezone ?? null;

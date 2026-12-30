@@ -131,10 +131,17 @@ const text = (value: unknown): value is string => typeof value === "string" && v
 /** The workstream record of an id, or null. */
 export const workstreamOf = (records: string, workstream: string): any => read(records, "workstream", workstream);
 
+/** A fault, or null: the dataset holds the workstream. An old-shape folder (`042-restructure`) is no record of it, and its own arc and row commands answer for it. */
+export function datasetFault(records: string, workstream: string): string | null {
+  if (workstreamOf(records, workstream) !== null) return null;
+  return `finds no workstream \`${workstream}\` in the dataset.${/^\d+$/.test(workstream) && isDigitId(workstream) ? "" : " A workstream of the old shape is written by its arc, row and sheet commands."}`;
+}
+
 /** A fault, or null: the workstream record names `login` as its owner. */
 export function ownerFault(records: string, workstream: string, login: string, what: string): string | null {
+  const missing = datasetFault(records, workstream);
+  if (missing) return missing;
   const one = workstreamOf(records, workstream);
-  if (one === null) return `finds no workstream \`${workstream}\` in the dataset.`;
   if (one.owner && one.owner !== login) return `${what} is the workstream owner's (${one.owner}); ${login} asks them.`;
   return null;
 }
