@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "d93a24dc"
+    "commit": "b3d5362c"
   },
   "rules": [
     {
@@ -54282,6 +54282,25 @@
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.723",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/review"
+      },
+      "class": "stated in a skill",
+      "sentence": "A public site is ready to go live when its pages write their head, its build writes the crawler's files, and everything private says noindex",
+      "chapter": "04-capabilities/02-support/03-surface/05-delivery/03-providers/02-ts/03-public-sites.md",
+      "heading": "The bar",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/review/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]

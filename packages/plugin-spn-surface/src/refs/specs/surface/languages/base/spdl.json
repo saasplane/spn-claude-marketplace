@@ -2594,9 +2594,9 @@
                 {
                   "part": "hero",
                   "kind": "INTRO_HERO",
-                  "job": "what Surface Web is, for whom, and the two ways in, its words alone",
+                  "job": "what Surface Web is, for whom, and the two ways in, beside the six layers it draws",
                   "budget": {
-                    "maxScreens": 0.75,
+                    "maxScreens": 1.4,
                     "slots": [
                       "heroTitle",
                       "heroLine"
@@ -2679,6 +2679,18 @@
                   }
                 },
                 {
+                  "part": "closing",
+                  "kind": "ACTION_CLOSING",
+                  "job": "the hero's two actions again, under one heading and one line, for a reader who read the whole page",
+                  "budget": {
+                    "slots": [
+                      "sectionTitle",
+                      "sectionLine",
+                      "buttonLabel"
+                    ]
+                  }
+                },
+                {
                   "part": "footer",
                   "kind": "COMMON_FOOTER",
                   "job": "where everything else is, and who is behind the site",
@@ -2699,7 +2711,7 @@
                   "kind": "INTRO_HERO.WORDS_ALONE",
                   "job": "the group's name and its line",
                   "budget": {
-                    "maxScreens": 0.75,
+                    "maxScreens": 1.45,
                     "slots": [
                       "pageTitle",
                       "pageLine"
