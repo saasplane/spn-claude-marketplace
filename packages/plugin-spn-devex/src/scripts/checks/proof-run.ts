@@ -13,7 +13,7 @@ import { windowWorkstreams } from "../lib/window.ts";
 import { emit, readPayload, runAlone, workspaceRoot, type Payload, type Verdict } from "../lib/payload.ts";
 
 /** A test or check command: the repository's own runners and the nx targets that run tests. */
-const TEST = String.raw`(?:spnutils\s+(?:apps|infra)\s+(?:test|check)|nx\s+(?:run-many|run|affected|test)\b|node\s+\S*tests/(?:run|unit/\S+)\.mjs|node\s+\S*scripts/test-all\.mjs|pnpm\s+(?:run\s+)?test)`;
+const TEST = String.raw`(?:spnutils\s+(?:apps|infra)\s+(?:test|lint|validate)\b|nx\s+(?:run-many|run|affected|test)\b|node\s+\S*tests/(?:run|unit/\S+)\.mjs|node\s+\S*scripts/test-all\.mjs|pnpm\s+(?:run\s+)?test)`;
 const PIPED = new RegExp(`${TEST}[^;\\n|&]*(?:2>&1[^;\\n|&]*)?\\|(?!\\|)\\s*(?:tail|head|grep)\\b`);
 // Stdout and stderr both sent to a file (never `/dev/null`), and the status echoed in the same command: the run's result is read, whatever follows the `;`.
 const BOTH_TO_FILE = new RegExp(String.raw`&>>?(?!\s*/dev/null\b)\s*[^\s;&|<>]+|(?<![0-9&>])>>?(?!\s*/dev/null\b|\s*&)\s*[^\s;&|<>]+[^;\n|]*2>&1|2>&1[^;\n|]*(?<![0-9&>])>>?(?!\s*/dev/null\b|\s*&)\s*[^\s;&|<>]+`);
