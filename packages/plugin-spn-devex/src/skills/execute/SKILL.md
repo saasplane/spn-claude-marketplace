@@ -125,7 +125,7 @@ A helper told to write a page writes it by [`refs/devex/workspace/docs/writing-a
 - **An agent improvement lands first, and the work that needs it waits for its install** (`RULE.DEVEX.WORKSPACE.784` · MUST · skill:spn-devex/execute)
 - **An arc that changes a dataset or a site adds a bump row and a deploy row to the final phase, after the code releases** (`RULE.DEVEX.WORKSPACE.786` · MUST · skill:spn-devex/execute)
 - **A command refused in a helper's worktree comes back to the main window, and no settings file is edited to let it through** (`RULE.DEVEX.WORKSPACE.803` · MUST · skill:spn-devex/execute)
-- **Work is called done after one audit and one final review, and the gates kept from 042 hold on the way** (`RULE.DEVEX.WORKSPACE.808` · MUST · skill:spn-devex/execute)
+- **Work is called done after one audit and one final review, with a fresh reader for each landing, spot checks of a helper's claims and a walk of every touched surface on the way** (`RULE.DEVEX.WORKSPACE.808` · MUST · skill:spn-devex/execute)
 - **A brief lists the decisions it applies, and its acceptance is the template** (`RULE.DEVEX.WORKSPACE.809` · MUST · skill:spn-devex/execute)
 - **Each level is reviewed once it reports done, by a reader who did not do the work, against the decision's words and never the doer's report** (`RULE.DEVEX.WORKSPACE.812` · MUST · skill:spn-devex/execute)
 - **A run chooses its nodes from what changed, and the full run reruns only what changed since a node last passed** (`RULE.SUPPORT.APPS.371` · MUST · skill:spn-devex/execute)

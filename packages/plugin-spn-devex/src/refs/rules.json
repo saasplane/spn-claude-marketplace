@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "6741f1de"
+    "commit": "20ee3d39"
   },
   "rules": [
     {
@@ -17771,7 +17771,7 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "Each workstream carries a `value.json`, written only by `spn-devex workstream value set`, that names the KPIs it expects to move, or says why it moves none, and gives one line of why",
+      "sentence": "Each workstream names the KPIs it expects to move in its Measure records, or says in its Overview's `noKpi` why it moves none, and both are written only through the dataset command",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A workstream says what it is for",
       "decision": null,
@@ -17784,7 +17784,7 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "The close gate refuses a workstream with no KPI and no `noKpi`, a KPI the catalogue no longer has, an arc KPI the workstream does not hold, and a KPI change after DECIDED with no words from you",
+      "sentence": "The close gate refuses a workstream with no KPI and no `noKpi`, a KPI the catalogue no longer has, a change's KPI that no Measure of the workstream holds, and a change's KPIs altered after it opened with no words from you",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A workstream says what it is for",
       "decision": null,
@@ -21614,7 +21614,7 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "Work is called done after one audit and one final review, and the gates kept from 042 hold on the way",
+      "sentence": "Work is called done after one audit and one final review, with a fresh reader for each landing, spot checks of a helper's claims and a walk of every touched surface on the way",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Commits, pull requests and helpers follow one set of rules",
       "decision": null,
@@ -31635,9 +31635,9 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A dataset, a site type, an artifact site and its build are four constructs, each with its own contract and door.",
+      "sentence": "A dataset, a site type, an artifact site and its release are four constructs, each with its own contract and door.",
       "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
-      "heading": "A dataset, a site type, an artifact site and its build are four things",
+      "heading": "A dataset, a site type, an artifact site and its release are four things",
       "decision": "DEC.SUPPORT.APPS.350",
       "restated": [
         {
@@ -31717,7 +31717,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A known dataset has one folder of record States, one file for each record type, and the known datasets are ten: organization, workspace, insights, workstreams, site, help, guide, changelog, blog and custom.",
+      "sentence": "A known dataset has one folder of record States, one file for each record type, and the known datasets are twelve: organization, workspace, insights, worklog, workstreams, site, help, guide, changelog, blog, custom and surface.",
       "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
       "heading": "A known dataset has one folder, and one file for each record type",
       "decision": "DEC.SUPPORT.APPS.353",
