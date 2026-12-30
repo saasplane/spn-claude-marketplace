@@ -87,9 +87,9 @@ The spn-surface plugin restates Surface as `refs/support/surface/architecture-ap
 
 ## Produces to
 
-- **The module web seats and the web support family** — held by `apps check`, lint and typecheck.
+- **The module web seats and the web support family** — held by `apps lint`, lint and typecheck.
   - **The `ui/` taxonomy holds**: components · hooks · pages · utils, with containers for the framed parts of a module's pages and widgets where it ships embeddable units, and `ui/` always present as the web module's entry layer. A screen parses what a person does into a Command, invokes a contract service, renders the returned State.
-  - **The API client is the only client.** Never a hand-written HTTP call. Regenerate it (`spnutils apps codegen api-client`, which emits the service's document first) before consuming changed routes.
+  - **The API client is the only client.** Never a hand-written HTTP call. Regenerate it (`spnutils apps gen client`, which emits the service's document first) before consuming changed routes.
   - **The two contexts flow one way each**: the application supplies session, locale and policy; the design system supplies theme, device, navigation, media and density — nothing crosses the other way.
   - **The platform never formats; the surface renders.** Dates, currency and labels resolve through the design system's formatters and the translate seam.
   - **Gated rendering is presentation only.** Hiding a control by permission is UX; the enforcement is the service layer's.

@@ -71,7 +71,7 @@
 
 ## Produces to
 
-- **The module server seats** — held by `apps check`, the generators and the contract hooks.
+- **The module server seats** — held by `apps lint`, the generators and the contract hooks.
   - **The loop runs contract-first**: contract → service → entry → test → docs, regenerating at the marked points. One method takes one Command and returns one State.
   - **Business logic lives in the core; entries adapt.** A controller, a queue listener or a CLI command parses input into a Command, runs the contract method and renders the State. Each could be rewritten for a new transport without touching a service.
   - **The platform patterns apply, not approximations of them**: authorization and audit on the service method, transactions at the service layer, cache with purge on write, idempotent queue producers, and the method families (read levels, search, active-toggle) as the surface template defines them.

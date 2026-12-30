@@ -230,7 +230,7 @@ A repository's reports are the workspace's Insights pages, so `reports` is no si
 
 ## The sources of a site — content, data and artifacts
 
-**Sites are read from three folders.** `data/sites/<code>/` is one site, a dataset of the site contract, `data/datasets/<code>/` is every other dataset, which sites and languages read as records, and `docs/` is the book a DOCS site draws. `data site add <code> --type <type>` writes the site, `data site refresh <code>` writes a Docs or Surface site's derived records, and `data site check` and `data dataset check` read what a site needs and refuse a derived site whose sources changed. Nothing is built: the viewer draws each site from these folders. `artifacts.md` holds the agent's runbook.
+**Sites are read from three folders.** `data/sites/<code>/` is one site, a dataset of the site contract, `data/datasets/<code>/` is every other dataset, which sites and languages read as records, and `docs/` is the book a DOCS site draws. `data site add <code> --type <type>` writes the site, `data site refresh <code>` writes a Docs or Surface site's derived records, and `data validate` and `data validate` read what a site needs and refuse a derived site whose sources changed. Nothing is built: the viewer draws each site from these folders. `artifacts.md` holds the agent's runbook.
 
 | Path | Holds | Read by |
 | --- | --- | --- |

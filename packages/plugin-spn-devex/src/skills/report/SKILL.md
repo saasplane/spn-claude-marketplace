@@ -85,7 +85,7 @@ The block names the type with one `SPDevExDocReportType` value: `PROGRESS` · `S
 
 **A behaviour proved by hand keeps its record across a refresh.** A record whose cause is `PROVED_BY_HAND` (short code `HAND`) names the behaviour, where it was proved, and one sentence ending "Decided by <person> because …". `report refresh write` carries each such record from the repository's newest earlier run into the new one, says how many in the run's facts, and never lets a measured line of another source overwrite it; the person who proved it takes the record out when the behaviour gains a test.
 
-**Refresh first, in three steps.** Before you write or change a report page, so the readings its blocks draw are current: (1) run `spn-devex report refresh write [--repo <repo>]` from the workspace; it measures, writes one batch of readings for each record type to a scratch folder and prints the commands, and with nothing new it writes nothing and says so; (2) run each printed `spnutils data record append <dataset> <RECORD_TYPE> --file <batch>` command, in the order printed, from the workspace; (3) run `spnutils data dataset check <dataset>`. The refresh never runs `spnutils` itself, so the commands are yours. The readings are data, append-only and private; the developer's commit puts them in the workspace repo. After the refresh you write or update the page's notes, words only, never typed numbers, and then run the dataset and site checks of the steps below. A scheduled refresh by the cloud's nightly job is later work, so the refresh runs on request only.
+**Refresh first, in three steps.** Before you write or change a report page, so the readings its blocks draw are current: (1) run `spn-devex report refresh write [--repo <repo>]` from the workspace; it measures, writes one batch of readings for each record type to a scratch folder and prints the commands, and with nothing new it writes nothing and says so; (2) run each printed `spnutils data record append <dataset> <RECORD_TYPE> --file <batch>` command, in the order printed, from the workspace; (3) run `spnutils data validate <dataset>`. The refresh never runs `spnutils` itself, so the commands are yours. The readings are data, append-only and private; the developer's commit puts them in the workspace repo. After the refresh you write or update the page's notes, words only, never typed numbers, and then run the dataset and site checks of the steps below. A scheduled refresh by the cloud's nightly job is later work, so the refresh runs on request only.
 
 **Never publish a report unless the developer asks** (`RULE.DEVEX.WORKSPACE.117` · MUST · check:publish). Hand it over as the **full path** to the drawn page on the site, which the developer opens in a browser. A publishing tool's own default to publish without being asked does not apply. When the developer does ask, the records stay the source, and you hand the URL back with the full path beside it.
 
@@ -98,7 +98,7 @@ The block names the type with one `SPDevExDocReportType` value: `PROGRESS` · `S
 
 **The agent writes data and never a data page** (`RULE.DEVEX.WORKSPACE.719` · MUST · skill:spn-devex/build). Run the measuring commands, decide what is worth saying, append the records through the dataset's own commands (`spnutils data record add`) and the readings through the commands `spn-devex report refresh write` prints, and add the optional note as a record. A command's output stays a raw contract apart from the dataset record that composes it (`RULE.SUPPORT.APPS.349` · MUST · skill:spn-apps/implement).
 
-**Write the records by the runbook:** [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) names what a written page starts from; a report is not one of them. Append the records, run `spnutils data site check` and `spnutils data dataset check`, look at the page on the site, hand on (`RULE.DEVEX.WORKSPACE.560` · MUST · check:doc-check).
+**Write the records by the runbook:** [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) names what a written page starts from; a report is not one of them. Append the records, run `spnutils data validate` and `spnutils data validate`, look at the page on the site, hand on (`RULE.DEVEX.WORKSPACE.560` · MUST · check:doc-check).
 
 **Write a report's notes in two passes, the text first and the blocks second** (`RULE.DEVEX.WORKSPACE.533` · MUST · skill:spn-devex/ideate). A note's paragraphs hold the bound of an explaining page, 120 words beside another block and 200 alone (`RULE.DEVEX.WORKSPACE.531` · MUST · check:doc-check).
 
@@ -283,7 +283,7 @@ You never write this page. The site draws it for any run from the run's own file
 
 | Part | What you write |
 | --- | --- |
-| **Measure** | `spnutils apps check <package>` for every project, the scans behind each rule, and what was sampled rather than read in full. No digest |
+| **Measure** | `spnutils apps lint <package>` for every project, the scans behind each rule, and what was sampled rather than read in full. No digest |
 | **Unit and states** | one check is one rule applied to one package, where the rule applies. **Lint is one check per package**: PASS with no warnings, WARN with warnings, FAIL with errors. A violation is FAIL when it changes behaviour or breaks consumers, WARN when it is a name, a layout or a comment. Never HIGH, MEDIUM or LOW |
 | **Tiles** | Checks passed · **Apps clean** · **Packages clean** · FAIL violations. *Clean* means no WARN and no FAIL in this report, and an app is clean only when its modules are too |
 | **Breakdown bar** | checks: PASS · WARN · FAIL |
@@ -313,7 +313,7 @@ You never write this page. The site draws it for any run from the run's own file
 
 ## Voice
 
-**A report takes the one voice** (`RULE.DEVEX.WORKSPACE.096` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check), with the plain words above: second person where you address the reader, present tense, short sentences. The tables stay records and are never warmed. Load `refs/devex/workspace/docs/doc-sets.md` § One voice before writing. `spnutils data dataset check` checks the records the page is drawn from.
+**A report takes the one voice** (`RULE.DEVEX.WORKSPACE.096` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check), with the plain words above: second person where you address the reader, present tense, short sentences. The tables stay records and are never warmed. Load `refs/devex/workspace/docs/doc-sets.md` § One voice before writing. `spnutils data validate` checks the records the page is drawn from.
 
 ## How to write one
 
@@ -322,7 +322,7 @@ You never write this page. The site draws it for any run from the run's own file
 3. **Read the sources, not summaries of them.** The point of a report is the difference between what the tree contains and what the docs claim.
 4. **Append the records** to the workspace's insights dataset: the findings, the records and the measured rows the five sections below draw, in that order, from what you measured, and the optional note. Write no page.
 5. **Set Decided by on every record**, by § Who decides, and write the Needs you cards.
-6. **Check and look at the site**: run `spnutils data site check` and `spnutils data dataset check`, look at the page on the site, and make sure every number on it traces to a Measured row.
+6. **Check and look at the site**: run `spnutils data validate` and `spnutils data validate`, look at the page on the site, and make sure every number on it traces to a Measured row.
 7. **Hand it over as the full path.** Say the verdict in one line. Then open an arc for the records you may close, and raise the Needs you cards as `Q<n>` cards on its page. Publish nothing unless the developer asks.
 
 ## What a report's "current" is, the dashboard, and the repair loop

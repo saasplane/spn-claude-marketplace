@@ -157,7 +157,7 @@ write the `row` commands name, in a `note:` line, a build row with no `repo` or 
 **The `workstream` commands are the only writers of what a script owns — MUST.** Every `show` takes
 `--json`. Each write appends its event to the arc's log, refreshes the progress block, and prints any
 finding of `state check` for its workstream. The grammar reads at most four words after the plugin's name, so `workstream row state set` is the group `workstream`, the subject `row`, the thing `state` and the action
-`set`, and the word after it is the first word that action takes. A name ends in an action (`RULE.DEVEX.WORKSPACE.790`), and `--help` at any level prints what it holds.
+`set`, and the word after it is the first word that action takes. A name ends in an action (`RULE.DEVEX.WORKSPACE.790` · MUST · skill:spn-devex/build), and `--help` at any level prints what it holds.
 
 | Command | What it does, and what it answers |
 | --- | --- |
@@ -173,8 +173,8 @@ finding of `state check` for its workstream. The grammar reads at most four word
 | `arc delete <arc> --note "…"` | deletes an arc never decided, both its folders, on the developer's words; an arc ever decided is refused, and becomes `DROPPED` instead |
 | `report write <workstream> <notes/N<nnn>/orders/<row>.report.md>` | folds a child's hand-back in from its front matter: state, proof, cost, commits, follow-ups. `ok · N007 18/19 · 57b added · 58 ready` |
 | `fact write <arc> --source <repository>/<path>[:<line>] --fact "…"` | one fact, its source's current commit pinned: `f12 · pinned 8b99ae92` |
-| `decision raise <workstream>/<arc> --kind QUESTION\|SUGGESTION --file card.json` | raises a card of one of the two kinds: the next number, the record, the card in the approach page's `Open`; `raise --template` prints a complete card with each closed set, and one refusal names every missing part (`RULE.DEVEX.WORKSPACE.792`) |
-| `decision add <workstream> --kind QUESTION --answered --words "…" --binds Q<n>` | what the developer told without being asked, recorded as a question already answered, their words quoted; `--file` takes lines `quote \| binds` (`RULE.DEVEX.WORKSPACE.791`) |
+| `decision raise <workstream>/<arc> --kind QUESTION\|SUGGESTION --file card.json` | raises a card of one of the two kinds: the next number, the record, the card in the approach page's `Open`; `raise --template` prints a complete card with each closed set, and one refusal names every missing part (`RULE.DEVEX.WORKSPACE.792` · MUST · skill:spn-devex/ideate) |
+| `decision add <workstream> --kind QUESTION --answered --words "…" --binds Q<n>` | what the developer told without being asked, recorded as a question already answered, their words quoted; `--file` takes lines `quote \| binds` (`RULE.DEVEX.WORKSPACE.791` · MUST · skill:spn-devex/ideate) |
 | `decision state set S<n> <state> [--words "…"]` | moves a suggestion on: shaped, decided or parked, with the words beside the move; a parked one may carry a mark that it changes how you work |
 | `decision edit S<n> [--title …] [--preview …]` | changes a suggestion's title or its preview, never its state |
 | `decision list [<workstream>] [--kind …] [--state open\|answered\|dropped\|all] [--every]` | the cards of the workstreams this window owns, open by default, one line each: id, arc, title and the day raised. A window speaks only of its own workstreams (`RULE.DEVEX.WORKSPACE.236` · MUST · short), so it reads another only when named, and every one only with `--every` |
@@ -324,7 +324,7 @@ The map is workspace state and never a rule. It is rebuilt from these files on e
 | What the agent helps a partner manage | Served by |
 | --- | --- |
 | Surface: the design system's units their platform uses, and any they add | the surface plugin |
-| Figma and designs: their pages' looks, decided before a go, and their library file, drawn from their book beside the code | the surface plugin, with the Figma connector |
+| Figma and designs: their pages' looks, decided before a go, and their library file where one is kept, drawn from their book beside the code | the surface plugin, with the Figma connector |
 | Apps: their platform, their services, and their own app libraries if they have them | the apps plugin, for their stack |
 | Infra: their estate, and their own infra support if they have it | the infra plugin |
 | Their book, if they keep one: a `FOUNDATION` repository for what spans their repositories, first in their workspace | the devex plugin |
@@ -385,13 +385,13 @@ The map is workspace state and never a rule. It is rebuilt from these files on e
 
 ### Design beside the code
 
-**A page's or a unit's look is decided on the arc's preview before the go, and the Figma library is drawn from the book beside the code passes, never from the built code after them** (`RULE.DEVEX.WORKSPACE.512` · MUST · skill:spn-surface/design).
+**A page's or a unit's look is decided on the arc's preview before the go, and a Figma library, where one is kept, is drawn from the book beside the code passes, never from the built code after them** (`RULE.DEVEX.WORKSPACE.512` · MUST · skill:spn-surface/design). A library is optional, and no pass waits for one.
 
 | Design work | Where it runs |
 | --- | --- |
 | A page's or a unit's look | decided on the arc's preview before the go, with the design skill, in words, a mock or Figma drawn from the published library; in the go it is never a pass |
 | The library's units | drawn by the plugin from the book's construct snapshot, so the draw starts right after the book pass and runs side by side with the code passes, then is read back against the snapshot. It runs in the repository whose book holds the units: Support for SaaS Plane's design system, a partner's own library or platform for units they add |
-| The library's publish | the developer's click in Figma, once that repository's full run is green, beside its release, so the published library and the released code agree |
+| The library's publish, where one is kept | the developer's click in Figma, once that repository's full run is green, beside its release, so the published library and the released code agree |
 
 A fix in the full run that changes a unit changes the book first, so the draw follows it, and the publish waits until the run is green.
 
@@ -1302,7 +1302,7 @@ Neither pastes a diff, because the coordinator reads it from git in one command.
 report artifact: it has no template, no header and no sections, and no rule of the `report` skill
 applies to it.
 
-**An order's gate is `spnutils apps check` on each node it touched, and a part runs no test** (`RULE.DEVEX.WORKSPACE.207` · MUST · check:doc-check). The loop is fixed. Documents come first, and
+**An order's gate is `spnutils apps lint` on each node it touched, and a part runs no test** (`RULE.DEVEX.WORKSPACE.207` · MUST · check:doc-check). The loop is fixed. Documents come first, and
 then source. Then type-check each node you touched and stop. Run no spec, no whole tier, no browser walk and no probe, because a tier run between passes repeats minutes of work for each defect it shows; every tier runs once, in the repository's full run, and a new case is shown red as § *Red-first tests* says. The arc's `PROOF` row keeps its place as the final re-check. No source or test file changes while a test
 run for that repository is in flight.
 
