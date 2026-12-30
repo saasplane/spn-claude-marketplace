@@ -81,7 +81,7 @@
 
 import { cardsShown, checkCardBatch, checkCardRepeat, checkShortCard, checkLinksBlock, checkReplyTitle, checkRenderable, checkSpacing, checkCardStar, checkJoinedLines, checkProseInFence, checkReplySkeleton, checkWaitingEnd, replyKindOf, replyKindsOf } from "../lib/reply-kinds.ts";
 import { checkProposalCode } from "../lib/proposal-checks.ts";
-import { checkActClaims, checkChangeReviewed, checkShownFile, checkFileChangeTable, checkLiveNow, checkProposalMarks, checkSurfaceReviewed, checkTemplateReviewed, claimsDone, gatesOn, proposalMarkStats, checkAuditLine, checkSymbolsAfterBuild, checkShownStep } from "../lib/review-gates.ts";
+import { checkActClaims, checkChangeReviewed, checkShownFile, checkFileChangeTable, checkLiveNow, checkServeClaims, checkProposalMarks, checkSurfaceReviewed, checkTemplateReviewed, claimsDone, gatesOn, proposalMarkStats, checkAuditLine, checkSymbolsAfterBuild, checkShownStep } from "../lib/review-gates.ts";
 import { loopEvent, workName } from "../lib/loop-log.ts";
 import { readFileSync, readdirSync, rmSync, statSync, mkdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -120,7 +120,7 @@ import { begin, span, end, settle, tagsOf } from "../../../../plugin-support-lib
 import { recordUsage, windowSize } from "../lib/usage.ts";
 import { outsideStageNote } from "../lib/person.ts";
 import { all as allRecords } from "../lib/workstream-records.ts";
-import { alreadyTold, deskReviewOf, runningNow, takeTold, arcsWrittenSince, fromWorkspace, named, noteCompactOffered, patchOf, readWindow, reposWritten, visitedWorkstreams, windowCompactOffered, windowGoes, windowSet, windowStays } from "../lib/window.ts";
+import { alreadyTold, deskReviewOf, runningNow, servesOf, takeTold, arcsWrittenSince, fromWorkspace, named, noteCompactOffered, patchOf, readWindow, reposWritten, visitedWorkstreams, windowCompactOffered, windowGoes, windowSet, windowStays } from "../lib/window.ts";
 import { type PresenceState, readPresence } from "../lib/presence.ts";
 import { runbookFor, runbookLine, unmetMoments } from "../lib/runbooks.ts";
 import { asksApproval, blocksOf, checkReplyBlocks } from "../lib/reply-blocks.ts";
@@ -2515,7 +2515,10 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     // A HANDOVER LISTS WHAT RUNS: its `live now:` line against the serves the ledger holds started and not stopped (RULE.DEVEX.AGENT.218).
     ...span({ group: "stop", action: "handover-live" }, () => {
       if (event.agent_id) return [];
-      try { return checkLiveNow(reply, runningNow(patchOf(root, session).acts)); } catch { return []; }
+      try {
+        const acts = patchOf(root, session).acts;
+        return [...checkLiveNow(reply, runningNow(acts)), ...(gatesOn(root) ? checkServeClaims(reply, servesOf(acts)) : [])];
+      } catch { return []; }
     }),
     ...span({ group: "stop", action: "how-it-runs" }, () => (deskOpen ? [] : checkHowItRuns(withoutFences(reply), root))),
     ...span({ group: "stop", action: "partner-words" }, () => checkPartnerWords(withoutFences(reply), root, turn.prompt)),

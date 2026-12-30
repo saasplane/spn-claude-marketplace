@@ -3,7 +3,7 @@
 import { join } from "node:path";
 import { LIB } from "../../../helpers/harness.mjs";
 
-const { checkAuditLine, checkSymbolsAfterBuild, checkShownStep, reviewOwed, checkActClaims, actsClaimed, proposalMarkStats, checkLiveNow, checkSurfaceReviewed, checkTemplateReviewed, checkShownFile, checkFileChangeTable, checkProposalMarks, checkChangeReviewed, pastFloor, claimsDone, proposes, gatesOn, proofsMissing, patchCommits } = await import(join(LIB, "review-gates.ts"));
+const { checkAuditLine, checkSymbolsAfterBuild, checkShownStep, checkServeClaims, reviewOwed, checkActClaims, actsClaimed, proposalMarkStats, checkLiveNow, checkSurfaceReviewed, checkTemplateReviewed, checkShownFile, checkFileChangeTable, checkProposalMarks, checkChangeReviewed, pastFloor, claimsDone, proposes, gatesOn, proofsMissing, patchCommits } = await import(join(LIB, "review-gates.ts"));
 
 let total = 0, failed = 0;
 const ok = (label, condition, detail = "") => {
@@ -235,6 +235,18 @@ ok("[RULE.DEVEX.WORKSPACE.807] refused: a showcase ready after a build with no s
 ok("[RULE.DEVEX.WORKSPACE.807] passed: the symbols were written after the build, or nothing was built", checkSymbolsAfterBuild("The showcase is ready.", ran("apps build a", "apps gen symbols a")).length === 0 && checkSymbolsAfterBuild("The showcase is ready.", ran()).length === 0);
 ok("[RULE.DEVEX.AGENT.248] refused: a proposal shown in a turn that wrote no proposal file", checkShownStep(true, { turnAt: 10, proposalAt: 5 }).length === 1 && checkShownStep(true, { turnAt: 10 }).length === 1);
 ok("[RULE.DEVEX.AGENT.248] passed: its file was written in the turn, or the reply shows none", checkShownStep(true, { turnAt: 10, proposalAt: 11 }).length === 0 && checkShownStep(false, { turnAt: 10 }).length === 0);
+
+console.log("\n=== servers by their process ids");
+const serve = (at, ref, more = {}) => ({ at, kind: "serve-start", project: "p", ref, ...more });
+const records = [{ pid: 100, started: new Date(1_000_000).toISOString(), checkout: "/x/p" }, { pid: 200, started: new Date(9_000_000).toISOString(), checkout: "/x/p" }];
+ok("[RULE.DEVEX.AGENT.218] a serve with no process id takes it from the server record written beside it in time", W.runningNow([serve(1_000_500, "web")], records, () => true)[0] === "web (pid 100)");
+ok("[RULE.DEVEX.AGENT.218] a server whose process is gone is not running, whoever stopped it", W.runningNow([serve(1_000_500, "web")], records, () => false).length === 0);
+ok("[RULE.DEVEX.AGENT.218] a stop by process id takes that server alone", W.runningNow([serve(1, "a", { pid: 5 }), serve(2, "b", { pid: 6 }), { at: 3, kind: "serve-stop", project: "p", pid: 5 }], [], () => true).join() === "b (pid 6)");
+ok("[RULE.DEVEX.AGENT.218] a kill names a server only where the ledger holds its process id", JSON.stringify(W.killedServes("cd x && kill -TERM 5 77", [serve(1, "a", { pid: 5 })])) === "[5]" && W.killedServes("echo kill 5", [serve(1, "a", { pid: 5 })]).length === 0);
+ok("[RULE.DEVEX.AGENT.218] a detached server is on the ledger where the command printed its process id", W.actOf('nohup vite preview > log 2>&1 & disown; echo "pid $!"', "pid 4321\n")?.pid === 4321 && W.actOf("nohup vite preview > log 2>&1 & disown", "") === null);
+const up = [{ name: "web", pid: 5, running: true }], down = [{ name: "web", pid: 5, running: false }];
+ok("[RULE.DEVEX.AGENT.218] refused: all stopped while a server this window started runs, and left running while it is gone", checkServeClaims("I stopped all of them.", up).length === 1 && checkServeClaims("I left the demo running on :9448.", down).length === 1);
+ok("[RULE.DEVEX.AGENT.218] passed: a true claim, a reply with no claim, and a server with no process id", checkServeClaims("I stopped all of them.", down).length === 0 && checkServeClaims("I left the demo running.", up).length === 0 && checkServeClaims("Done.", up).length === 0 && checkServeClaims("I stopped all of them.", [{ name: "x", running: true }]).length === 0);
 
 console.log("\n=== the review a commit owes");
 const patch = (paths) => [{ at: 1, paths, lines: 400 }];

@@ -43,7 +43,7 @@ import { HELD_STATE, closing, moves, stateOf, subjectFolders, subjectPages, work
 import { begin, callOf, end, span, tagsOf } from "../../../../plugin-support-lib/src/lib/timing.ts";
 import { execFileSync } from "node:child_process";
 import { finishCommand, finishFile } from "../lib/bash-timing.ts";
-import { actOf, commandWordsOf, noteAct, noteCommandRun, noteCommit, noteProof, noteSurfaceRun, noteTemplateReview, patchOf, proofKind, projectOf, surfaceRunFileOf } from "../lib/window.ts";
+import { actOf, commandWordsOf, noteAct, noteCommandRun, noteCommit, noteProof, noteSurfaceRun, noteTemplateReview, killedServes, patchOf, pinServes, proofKind, projectOf, surfaceRunFileOf } from "../lib/window.ts";
 import { loopEvent, workName } from "../lib/loop-log.ts";
 
 const STRUCTURE = new Set<string>([WORKSTREAMS, SESSIONS, ARCS, ...WORKSTREAM_STATES, ""]);
@@ -150,10 +150,17 @@ export function recordLedger(payload: Payload, failed: boolean): void {
     loopEvent(root, payload.session_id, work(), { step: "write", event: "commit", path: projectOf(cwd) });
     return;
   }
+  // A SERVER IS KEPT BY ITS PROCESS ID: an id a record holds now is written to the ledger, and a `kill` of one the window started is its stop.
+  pinServes(root, payload.session_id);
+  for (const pid of failed ? [] : killedServes(command, patchOf(root, payload.session_id).acts)) {
+    noteAct(root, payload.session_id, "serve-stop", projectOf(cwd), undefined, pid);
+    loopEvent(root, payload.session_id, work(), { step: "prove", event: "serve-stop", path: projectOf(cwd) });
+  }
   // THE ACTS (RULE.DEVEX.AGENT.218): a push, a pull request opened, a merge and a release go on the ledger from the command's own success output.
   const act = failed ? null : actOf(command, outputOf(payload));
   if (act) {
-    noteAct(root, payload.session_id, act.kind, projectOf(cwd), act.ref);
+    noteAct(root, payload.session_id, act.kind, projectOf(cwd), act.ref, act.pid);
+    pinServes(root, payload.session_id);
     loopEvent(root, payload.session_id, work(), { step: "prove", event: act.kind, path: projectOf(cwd) });
     return;
   }
