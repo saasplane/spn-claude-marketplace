@@ -105,7 +105,7 @@ Auth surfaces: business apps never implement login — the auth gate hands off t
 
 ## Regenerate
 
-- Run `spnutils apps gen-barrel module-web-<mod>-ts` after adding/removing files.
-- If the BE contract changed: regenerate the API client (`spnutils apps codegen api-client <client>`, which emits the service's document first) **before** consuming it.
-- Write a module page's label in its stored form, `translate('<SCOPE>.<KEY>', 'Fallback')`, with a dotted scope and a snake_case leaf (`COMMON.*` flat, mirrors its value; module keys may add one subscope); only the design system writes lower case. An enum value's label is `translateEnumLabel(translate, '<ContractEnumName>', value)`, which builds `ENUM.<ENUMNAME>.<VALUE>`; never write an enum key by hand. `spnutils apps gen-labels <pkg>` builds the label manifest at build/prerelease (a `dist` artifact — not committed, not a pre-commit step).
+- Run `spnutils apps gen barrel module-web-<mod>-ts` after adding/removing files.
+- If the BE contract changed: regenerate the API client (`spnutils apps gen client <client>`, which emits the service's document first) **before** consuming it.
+- Write a module page's label in its stored form, `translate('<SCOPE>.<KEY>', 'Fallback')`, with a dotted scope and a snake_case leaf (`COMMON.*` flat, mirrors its value; module keys may add one subscope); only the design system writes lower case. An enum value's label is `translateEnumLabel(translate, '<ContractEnumName>', value)`, which builds `ENUM.<ENUMNAME>.<VALUE>`; never write an enum key by hand. `spnutils apps gen labels <pkg>` builds the label manifest at build/prerelease (a `dist` artifact — not committed, not a pre-commit step).
 - Verify with the FE builds — `npx nx run-many -t build -p '<ui-pkg>,web-*'`.

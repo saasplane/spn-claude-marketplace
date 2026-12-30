@@ -171,7 +171,7 @@ The agent works on datasets through `spnutils data`, which runs on the dataset s
 | `data record append <dataset> <record-type> --file <json\|jsonl>` | adds records to a LOG record type, a part file for each value of its `partitionBy`; an id already held is refused and nothing is written on a refusal |
 | `data asset list <dataset>`, `add <dataset> [--id <id>]`, `update <dataset> <id>`, `activate`, `deactivate` | assets and their sources; an asset's id never changes |
 | `data record apply <dataset> --file <json> [--dry-run]` | writes a batch of adds, updates and activations as one change, or shows what it would write |
-| `data dataset check [<dataset>]` | everything the seam refuses, hand edits too, writing each file back in its fixed form |
+| `data validate [<dataset>]` | everything the seam refuses, hand edits too, writing each file back in its fixed form |
 | `data site list`, `add <code> --type <site type>`, `page add <site> --kind <page type>`, `check [site]` | a site is a dataset of the site contract; the record and asset commands work on a site as on any dataset |
 
 A definition, a field and a record all change by command, because definitions, codes, links and stamps must stay consistent: a few records by `add` or `update`, many by `append` or `apply --file`. The check tells a command's write from a hand edit, so a record a command has just written is no finding and a file changed by hand is refused. A dataset with a single writer, such as the workstreams dataset or the Insights readings, takes its writer's command only (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build). A figure a dataset draws is an asset of that dataset, listed in `assets.json` and named by its asset id.

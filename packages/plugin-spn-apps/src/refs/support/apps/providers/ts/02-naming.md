@@ -60,7 +60,7 @@
 
 | In a… | `src/index.ts` is | Hand-edited |
 | --- | --- | --- |
-| package | the barrel — `export *` over the public surface | never; regenerate with `spnutils apps gen-barrel <package>` |
+| package | the barrel — `export *` over the public surface | never; regenerate with `spnutils apps gen barrel <package>` |
 | app | boot code that starts the process | yes |
 | CLI | the shebang `bin` entry that registers the commands | yes |
 
@@ -196,7 +196,7 @@ An `Internal` method on a module's contract is served by no route, and the modul
 | the config | `SPAppModuleConfig` | `SPServiceAppRuntimeModuleConfig` | `SPServiceAppRemoteModuleConfig` |
 | one module's own | | `IAMRuntimeModuleManager`, `SPModuleIAM` | `IAMRemoteModuleManager`, `SPModuleIAMRemote` |
 
-The field that tells the two kinds apart is `moduleType`, of `SPAppModuleType` (`RUNTIME` · `REMOTE`); a module's type is not a contract state, so the field takes the plain name and not `mtype`. The generated `contract/methods/I<MOD><Entity>Service.ts` holds const `I<MOD><Entity>ServiceMethods`, typed `SPServiceMethods<I<MOD><Entity>Service>`, written by `spnutils apps gen-validators` and never hand-edited; the folder follows `services/` file for file. A second service imports `@saasplane/module-server-iam-ts/remote` for a module held remotely.
+The field that tells the two kinds apart is `moduleType`, of `SPAppModuleType` (`RUNTIME` · `REMOTE`); a module's type is not a contract state, so the field takes the plain name and not `mtype`. The generated `contract/methods/I<MOD><Entity>Service.ts` holds const `I<MOD><Entity>ServiceMethods`, typed `SPServiceMethods<I<MOD><Entity>Service>`, written by `spnutils apps gen validators` and never hand-edited; the folder follows `services/` file for file. A second service imports `@saasplane/module-server-iam-ts/remote` for a module held remotely.
 
 ### A module names itself
 
@@ -249,7 +249,7 @@ A module's one code names its whole surface: its tables (`iam_`), its permission
 
 **There is no `bulk` verb.** A many-read is the plural of the read level, and a read returning an `<X>List` is named for that type.
 
-**Every contract interface gets one validator named `<Interface>Schema`**, written into `contract/validators/<entity>.ts` by `spnutils apps gen-validators`. The name is derived rather than chosen, which makes `Schema` a reserved interface suffix — a contract interface ending in it fails generation instead of emitting a collision. A state that extends exactly one interface also gets `<Interface>SchemaBase` beside its schema, which names the base its schema was merged from.
+**Every contract interface gets one validator named `<Interface>Schema`**, written into `contract/validators/<entity>.ts` by `spnutils apps gen validators`. The name is derived rather than chosen, which makes `Schema` a reserved interface suffix — a contract interface ending in it fails generation instead of emitting a collision. A state that extends exactly one interface also gets `<Interface>SchemaBase` beside its schema, which names the base its schema was merged from.
 
 ### Personal name forms
 
@@ -267,9 +267,9 @@ A field's name says whether it holds a person's data, as `_id` and `_at` say wha
 - **A form ends the key.** `emailVerifiedAt` is a time and `phoneNumberId` an id: a form inside a name says nothing. A plural counts (`toEmails`, `handleAddresses`), and so does the same form in `snake_case` (`ip_address`, `person_country_code`), so a column follows its field.
 - **The prefix needs a word after it.** `personTimezone` is personal; a key named `person` is not.
 - **A value of a form's kind is personal wherever it sits.** A sender's `fromEmail` and a site's `supportPhone` are hidden from a log line too: hiding an organization's address costs a debugging line, and missing a person's costs a breach notice.
-- **`spnutils apps gen-validators` refuses a contract field that ends with a personal word outside the forms**: `surname`, `familyName`, `forename`, `givenName`, `fullName`, `nickname`, `birthday`, `dob`, `dateOfBirth`, `mobile`, `mobileNumber`, `phoneNumber`, `telephone`, `mail`. The refusal names the form to use instead.
+- **`spnutils apps gen validators` refuses a contract field that ends with a personal word outside the forms**: `surname`, `familyName`, `forename`, `givenName`, `fullName`, `nickname`, `birthday`, `dob`, `dateOfBirth`, `mobile`, `mobileNumber`, `phoneNumber`, `telephone`, `mail`. The refusal names the form to use instead.
 
-**One matcher tests a key against the forms.** It is `isPersonalFieldName`, in `support-ts` (the universal core) in a file of its own, `utils/personal.ts`, so a service, a web app and the generator call the same function. The log redactor, the export, the erasure and `gen-validators` are the four callers.
+**One matcher tests a key against the forms.** It is `isPersonalFieldName`, in `support-ts` (the universal core) in a file of its own, `utils/personal.ts`, so a service, a web app and the generator call the same function. The log redactor, the export, the erasure and `gen validators` are the four callers.
 
 ## Packages
 

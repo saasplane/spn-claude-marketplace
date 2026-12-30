@@ -177,4 +177,4 @@ Use this ref for what makes a package support, what it may depend on, and what i
 
 ## Proof
 
-Run `spnutils apps validate` as the gate: it confirms no support package imports a module, no consumer imports an implementation directly, and no top-level group is named for an engine. Run `spnutils apps gen-symbols` as the convergence check: it confirms every published capability group appears in the index under its own name, and that a group holding more than one implementation carries a seam.
+Run `spnutils apps validate` as the gate: it confirms no support package imports a module, no consumer imports an implementation directly, and no top-level group is named for an engine. Run `spnutils apps gen symbols` as the convergence check: it confirms every published capability group appears in the index under its own name, and that a group holding more than one implementation carries a seam.

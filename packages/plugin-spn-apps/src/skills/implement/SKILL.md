@@ -77,7 +77,7 @@ Scope reads to what the step needs — the inventory tells you which packages ex
 
 | | Step | What it settles |
 | --- | --- | --- |
-| 1 | `contract` | states, commands, events, the `@route` tag, the contract package, validators and `openapi.json` (`spnutils apps gen-validators`) |
+| 1 | `contract` | states, commands, events, the `@route` tag, the contract package, validators and `openapi.json` (`spnutils apps gen validators`) |
 | 2 | `service` | the canonical service shape: authz, transactions, cache, queues, audit, repository, migrations |
 | 3 | `entry` | thin controllers (`@SPAPIRoute`, the plain form, the validate refusals), the route grammar, CLI controllers |
 | 4 | `queue` | listeners, `subscriberId` as a consumption contract, why the handler is ungated, consumer-side idempotency |
@@ -87,7 +87,7 @@ Scope reads to what the step needs — the inventory tells you which packages ex
 
 **A step file this stack does not ship is a step this stack does not walk.** A realization that is absent says so; nothing here stubs one.
 
-Order never changes; skip only what the classification skips. **Documents lead code** (`DEC.DEVEX.WORKSPACE.081`): before the contract step, the owning seat already says what will be true — the `🔮 planned` rows `ideate` wrote, or rows you write first when it did not run. A part runs its documents, then its source, then its tests, then the close's run, never one function at a time. **Docs move with the steps, not after them.** The contract step updates `docs/04-capabilities/` rows and writes intent comments as it writes the surface. The test step writes behavior ids into case titles as each tier requires, and the docs step is the closing sweep that flips statuses. Regenerate at the marked points. Run `gen-validators` after any `contract/states/**` edit. Run `gen-barrel` after adding files to a lib package — never on apps or the API client. Regenerate the API client from the **running** service if routes or contracts changed before the FE consumes them.
+Order never changes; skip only what the classification skips. **Documents lead code** (`DEC.DEVEX.WORKSPACE.081`): before the contract step, the owning seat already says what will be true — the `🔮 planned` rows `ideate` wrote, or rows you write first when it did not run. A part runs its documents, then its source, then its tests, then the close's run, never one function at a time. **Docs move with the steps, not after them.** The contract step updates `docs/04-capabilities/` rows and writes intent comments as it writes the surface. The test step writes behavior ids into case titles as each tier requires, and the docs step is the closing sweep that flips statuses. Regenerate at the marked points. Run `gen validators` after any `contract/states/**` edit. Run `gen barrel` after adding files to a lib package — never on apps or the API client. Regenerate the API client from the **running** service if routes or contracts changed before the FE consumes them.
 
 **The test step proves each claim once, at the level that owns it.** Pick the tier by what would break: a validation rule breaks in a unit, an authorization gate breaks against the real service, an outcome breaks end to end. A unit test for something that only fails when wired is a green proving nothing. A journey re-checking a rule the contract tier already decided is a slower copy of an answer you have. **The tier decides which cases carry a behavior id** (`RULE.DEVEX.FUNCTION.064` · MUST · skill:spn-apps/implement): every contract, component and journey case; every integration case proving a guarantee; a unit case only where it proves a row whose `Tier` is `UNIT`. A row's `Tier` equals the tier of the case that proves it. That is what makes the rows readable later.
 
@@ -133,7 +133,7 @@ The step files are the `server-dev` and `web-dev` lenses worn — they carry the
 
 ## Write code the capability generator can read
 
-`spnutils apps gen-symbols` describes a package from its **barrel**, and classifies each symbol by its **shape** and the estate's **naming grammar** — never by the folder it sits in. So the conventions below are not style: code that ignores them is generated correctly and then published as the wrong thing, or as nothing at all. This is the seam where the stack's skills and the stack's `spnutils` adapter meet — the skill writes what the adapter is built to recognize.
+`spnutils apps gen symbols` describes a package from its **barrel**, and classifies each symbol by its **shape** and the estate's **naming grammar** — never by the folder it sits in. So the conventions below are not style: code that ignores them is generated correctly and then published as the wrong thing, or as nothing at all. This is the seam where the stack's skills and the stack's `spnutils` adapter meet — the skill writes what the adapter is built to recognize.
 
 | Write it this way | So it publishes as | Ignore it and you get |
 | --- | --- | --- |

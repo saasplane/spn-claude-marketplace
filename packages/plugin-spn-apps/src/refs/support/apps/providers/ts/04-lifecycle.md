@@ -29,7 +29,7 @@
 | `clean` | `pnpm clean` | run-many |
 | `dev` · `start` · `stop` | `pnpm dev` · `pnpm start`, taking `--mode` where the kind declares modes | applications run individually; local infrastructure through `spnutils infra` |
 | `migrate` | `pnpm migrate <operation>` | — |
-| `codegen` | `pnpm codegen <what>` | — |
+| `gen` | `pnpm gen` | — |
 | `release` | refused — the scope is the repository | `spnutils apps release`, which runs each publishable package's release step in order |
 
 **The script is one name and the nx target may be several.** A tier needs its own cache policy, so `test` in the manifest is one line while the targets behind it are `test:unit`, `test:integration` and their siblings. Those are inferred from the tiers the node carries, and typing them into a manifest is the duplication this surface removes.
@@ -41,6 +41,6 @@
 - **Never invoke `release` on a package.** Versions are lockstep within a repository and the source carries a placeholder, so a lone package release publishes the placeholder. A package's own release line is the step the repository's release calls.
 - **Prefer affected over all** against the `develop` base day to day. `run-many --all` is for gates and releases.
 - **The cache is disposable.** `npx nx reset` clears it, and no command may require a warm cache to be correct.
-- **The generation commands you run inline are not `codegen`.** `gen-barrel`, `gen-validators`, `gen-labels` and `gen-symbols` run at their marked points through `spnutils apps` — they belong to `11-generation.md`. `codegen` is the command a node declares because somebody types it directly, which today is the API client.
+- **The generation commands you run inline are not `codegen`.** `gen barrel`, `gen validators`, `gen labels` and `gen symbols` run at their marked points through `spnutils apps` — they belong to `11-generation.md`. `codegen` is the command a node declares because somebody types it directly, which today is the API client.
 
-**Reach for `spnutils apps check · test · format` before any `npx` or `pnpm` invocation.** Root scripts are the repository's surface and are a different thing from a node's commands.
+**Reach for `spnutils apps lint · test · format` before any `npx` or `pnpm` invocation.** Root scripts are the repository's surface and are a different thing from a node's commands.

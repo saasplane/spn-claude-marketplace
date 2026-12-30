@@ -46,7 +46,7 @@ Keep the contract triple file-for-file per entity: `contract/states/<entity>.ts`
 
 **Intent as you write** (`RULE.SUPPORT.APPS.006` · MUST · skill:spn-apps/implement): every method added to an `I*Service` interface carries a one-line JSDoc intent. Write it in present tense, saying what the caller achieves — `/** Grants the role set to a group, replacing its current assignment. */`. Capability generation harvests it; a method without intent is invisible to agent discovery. Update the owning module's contract-surface rows in `docs/04-capabilities/README.md`, and any new terms in its `data-model.md`, in the same edit session.
 
-**One comment, read at two lengths.** The opening sentence becomes the short label — the capability `intent`, and the sentence someone scans a list by. Everything up to the first `@tag` becomes the long form. `gen-validators` emits that long form as `.describe()` on the schema, so it appears as the description in the interface document and in an agent tool's input fields. Write the sentence that stands alone first, then the paragraph that explains it:
+**One comment, read at two lengths.** The opening sentence becomes the short label — the capability `intent`, and the sentence someone scans a list by. Everything up to the first `@tag` becomes the long form. `gen validators` emits that long form as `.describe()` on the schema, so it appears as the description in the interface document and in an agent tool's input fields. Write the sentence that stands alone first, then the paragraph that explains it:
 
 ```ts
 /**
@@ -67,9 +67,9 @@ createGroup(command: CreateGroupCommand): Promise<Group>;
 | `<Mod>ErrorCodeType` · `<Mod>PermissionType` **members** | when it is raised · what holding it allows | — |
 | — | | the service **impl**, the repository, the controller, the listener — each realizes or adapts a contract method that is already described, and a second description drifts |
 
-**A state's comment is the API description.** `gen-validators` carries it onto the schema, and the interface document is built from those schemas. So a `<Verb><Entity>Command`'s comment becomes what its operation says it does. Each member's comment becomes that input field's description, and an enum's comment becomes what its vocabulary means. Nothing else reaches a caller. A comment on the service method is read in the source and harvested into the symbol index, but it is the **Command** a stranger actually reads. Regenerate after editing `contract/states/**` and the descriptions travel with it.
+**A state's comment is the API description.** `gen validators` carries it onto the schema, and the interface document is built from those schemas. So a `<Verb><Entity>Command`'s comment becomes what its operation says it does. Each member's comment becomes that input field's description, and an enum's comment becomes what its vocabulary means. Nothing else reaches a caller. A comment on the service method is read in the source and harvested into the symbol index, but it is the **Command** a stranger actually reads. Regenerate after editing `contract/states/**` and the descriptions travel with it.
 
-**Constraints ride the same comment as tags.** `/** The name shown to other members. @minLength(1) @maxLength(80) */` — the tag IS the validation (`gen-validators` builds the schema from it), so never restate it in prose and never hand-write the equivalent check in the service.
+**Constraints ride the same comment as tags.** `/** The name shown to other members. @minLength(1) @maxLength(80) */` — the tag IS the validation (`gen validators` builds the schema from it), so never restate it in prose and never hand-write the equivalent check in the service.
 
 **Never name what the package does not depend on.** No table or column names, no permission or error codes owned by another module, no enum values from a package this one does not import. A consumer installing this package cannot resolve them.
 
@@ -93,7 +93,7 @@ createGroup(command: CreateGroupCommand): Promise<Group>;
 - Set the dataset's `referenceDate`, and write each story date as a `ref` stamp: `ref-24d`, `ref+2d@10:00`. A real day, such as a launch or a holiday, stays a fixed date.
 - Every record carries its `id` and `isActive`. A provider adds nothing on a write: ids are given and `isActive` is data.
 - Write history, such as months of readings or rows, with a script and not by hand, then check it.
-- **Finish with `spnutils data dataset check`**; it writes each file back in its fixed form. Move the timeline with `spnutils data dataset update <code> --reference-date <date>`. A long text is a `RICH_TEXT` field held in the record's folder by reference, and a dataset of a known contract is made with `spnutils data dataset add <code> --known <dataset>`.
+- **Finish with `spnutils data validate`**; it writes each file back in its fixed form. Move the timeline with `spnutils data dataset update <code> --reference-date <date>`. A long text is a `RICH_TEXT` field held in the record's folder by reference, and a dataset of a known contract is made with `spnutils data dataset add <code> --known <dataset>`.
 - A test reads the records through a provider and treats `referenceDate` as now.
 
 These are the `data` group's commands; against a Support that lacks them, write the data and say the check waits.
@@ -107,7 +107,7 @@ These are the `data` group's commands; against a Support that lacks them, write 
 - **A contract is JSON on the wire, and every rule below follows from that.** Whatever a contract declares must survive serialization and arrive intact in a language that is not this one — so the type system a contract uses is the transport's, not TypeScript's. JSON has no functions, no `Date`, no `undefined`, and no class instances; a contract therefore has none either.
 - **A contract member's type is one of exactly four things.** It is a CDT type, a contract **enum**, a **reference to another contract interface**, or an array of one of those. The CDT types are `CDTString`, `CDTInt`, `CDTLong`, `CDTDecimal`, `CDTBoolean`, `CDTDate`, `CDTTime`, `CDTDateTime` and `CDTJSON`. **Never a language primitive** — `string`, `boolean`, `number` are rejected, because a contract crosses languages and a CDT type is what carries the same meaning into each. No functions, no `Date` objects, no React types, no nested object literals, no tuples.
 - **Nullable, never optional**: absence is `T | null`, never `?`. JSON has no `undefined`, so a contract cannot promise a key that is sometimes not there. A union of exactly two branches, one of them `null`, is the only optionality that survives serialization and the crossing to another stack.
-- Both rules are **enforced by `gen-validators`**, which refuses to generate rather than emitting a schema that disagrees with the intent. A raw primitive reports *"kindly use CDT Types"*, and an optional member reports *"a contract state expresses absence as `| null`, never `?`"*.
+- Both rules are **enforced by `gen validators`**, which refuses to generate rather than emitting a schema that disagrees with the intent. A raw primitive reports *"kindly use CDT Types"*, and an optional member reports *"a contract state expresses absence as `| null`, never `?`"*.
 
 ## The read-level ladder — Meta ⊂ Info ⊂ State (+ Details)
 
@@ -162,7 +162,7 @@ A base a FRAMEWORK owns — one a module implements — types `mtype` as `CDTStr
 
 ## Validations — `@tag` JSDoc, compiled by gcz
 
-Write constraints on the contract field as same-line leading JSDoc; `gen-validators` emits the matching Zod chain:
+Write constraints on the contract field as same-line leading JSDoc; `gen validators` emits the matching Zod chain:
 
 ```ts
 interface CreateWidgetCommand {
@@ -187,7 +187,7 @@ A method with a public route says so in its own JSDoc with one tag, `@route METH
 - The path is **relative to the module**; the module prefix comes from its code (`IAM` gives `/iam`), and a host or base path appears only in the document's `servers`.
 - A method with **no tag is internal**: other services reach it through the remote route only, and no public address exists for it.
 - A `{field}` must be a field of the method's command, and is written `{field}`, never `:field`. A `{field}` is a path parameter and is not listed again in the query or the body.
-- `gen-validators` refuses, naming the method: a `{field}` that is not a field of the command; `:field` in a tag; two methods with the same method and path pattern; a routed method that is not one command in and one state out; a rule JSON Schema cannot hold.
+- `gen validators` refuses, naming the method: a `{field}` that is not a field of the command; `:field` in a tag; two methods with the same method and path pattern; a routed method that is not one command in and one state out; a rule JSON Schema cannot hold.
 
 ### The contract package, and the pure contract
 
@@ -197,7 +197,7 @@ A module's contract is a package of its own (`RULE.SUPPORT.APPS.304` · MUST · 
 
 **A module is born with its seam.** The scaffold writes the contract package and the runtime manager of a new module together, so the module can be promoted later across the line it was born with: `spnutils apps promote <app>/<module> --half server|web` moves one half, keeps every name, and changes where the code sits and nothing a caller writes. The document the contract emits is committed beside it, and `spnutils apps openapi emit <service>` writes it again while `spnutils apps openapi diff <old> <new>` names what would break a consumer, a removed path, method, field or enum value, a type change or a field made required; it reads two `commands.json` files the same way.
 
-To move an existing module: create the package; move `constants.ts`, `states/` and `services/` and delete the old `methods/` and `validators/`; write the `@route` tags; run `gen-validators` and `gen-barrel` on the new package; switch the controllers to `@SPAPIRoute(I<Mod><X>ServiceMethods.<method>)` (entry step) and run `spnutils apps validate`; add `src/modules.ts` to each service that mounts the module (`RULE.SUPPORT.APPS.306` · MUST · skill:spn-apps/implement); point the imports and type-check; run `spnutils apps openapi emit <service>` and regenerate the client.
+To move an existing module: create the package; move `constants.ts`, `states/` and `services/` and delete the old `methods/` and `validators/`; write the `@route` tags; run `gen validators` and `gen barrel` on the new package; switch the controllers to `@SPAPIRoute(I<Mod><X>ServiceMethods.<method>)` (entry step) and run `spnutils apps validate`; add `src/modules.ts` to each service that mounts the module (`RULE.SUPPORT.APPS.306` · MUST · skill:spn-apps/implement); point the imports and type-check; run `spnutils apps openapi emit <service>` and regenerate the client.
 
 ## Evolution — draft freely, then commit
 
@@ -213,8 +213,8 @@ Two traps: a field is published even when **no known consumer calls it** — pub
 ## Generate — part of the edit, not a step at the end
 
 ```bash
-spnutils apps gen-validators <folder-name>   # after ANY contract/states/** or contract/services/** edit (or a @route tag) — validators, method data (with routes) and openapi/openapi.json are generated, never hand-edited
-spnutils apps gen-barrel <folder-name>       # lib packages that gained/lost files — NEVER apps, NEVER the API client, NEVER the CLI package
+spnutils apps gen validators <folder-name>   # after ANY contract/states/** or contract/services/** edit (or a @route tag) — validators, method data (with routes) and openapi/openapi.json are generated, never hand-edited
+spnutils apps gen barrel <folder-name>       # lib packages that gained/lost files — NEVER apps, NEVER the API client, NEVER the CLI package
 ```
 
 **Run these in the same step as the edit, for every package you touched** — not batched before a
@@ -238,8 +238,8 @@ becomes a named schema in the client.
 Two sweeps prove no drift anywhere, and an empty result is the proof:
 
 ```bash
-for d in packages/module-server-*-ts packages/module-contract-*-ts; do spnutils apps gen-validators "$(basename $d)"; done
-for d in packages/module-{contract,server,web}-*-ts; do spnutils apps gen-barrel "$(basename $d)"; done
+for d in packages/module-server-*-ts packages/module-contract-*-ts; do spnutils apps gen validators "$(basename $d)"; done
+for d in packages/module-{contract,server,web}-*-ts; do spnutils apps gen barrel "$(basename $d)"; done
 git status --short packages/*/src/contract/validators/ packages/*/openapi/openapi.json packages/*/src/index.ts
 ```
 
