@@ -28,7 +28,7 @@ export function changedCommands(commits: ReadonlyArray<{ at: number; paths: stri
 }
 
 /** Whether a run of the command, as its words, came after the change: the words open with the group and the name. */
-function ranAfter(ledger: Ledger, command: string, since: number): boolean {
+export function ranAfter(ledger: Ledger, command: string, since: number): boolean {
   return (ledger.commandRuns ?? []).some((run) => run.at >= since && (run.words === command || run.words.startsWith(`${command} `)));
 }
 
