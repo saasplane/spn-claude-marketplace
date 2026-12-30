@@ -13,17 +13,17 @@ description: Write one of the four reports on a repository — progress (how far
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/05-docs-pages.md",
-        "seen": "2acfbdf3"
+        "seen": "d3665638"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The masthead, and the opening",
-        "seen": "ddba79ac"
+        "seen": "4c902a0f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Reports and templates",
-        "seen": "ff7173b6"
+        "seen": "722a9801"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -33,12 +33,12 @@ description: Write one of the four reports on a repository — progress (how far
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Nothing is published unless the developer asks",
-        "seen": "0ffa38f9"
+        "seen": "4d4898f1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "A page is written in two passes",
-        "seen": "9fbcc687"
+        "seen": "f07278bf"
       }
     ]
   }
@@ -116,15 +116,15 @@ Repo: <folder name> | Commit: <short hash> | Generated: <time>
 ```
 
 - **Title**: the report's name, such as *Progress report*.
-- **Summary**: the question, naming the repository by its folder name — *How far has spn-support-ts got: how much is written, built and proved?*
-- **Description**: one paragraph saying what was counted, **with no number**, and when you would read it.
+- **Description**: the question, naming the repository by its folder name — *How far has spn-support-ts got: how much is written, built and proved?*
+- **Summary**: one paragraph saying what was counted, **with no number**, and when you would read it. The count stands in the Description and never here.
 - **Generated** is `generatedAt`, a date and a time with its offset (`2026-09-30T12:57+05:30`), as the page's `measuredAt` is, and the site shows it in the reader's own time zone.
 - **No status, and no comparison with an earlier report** (`RULE.DEVEX.WORKSPACE.192` · MUST · skill:spn-devex/report). A report is a snapshot, and Generated says when its numbers were true. `docs audit` refuses a report that carries a status.
 - **The page head** carries `reportType`, the title, the repository, `generatedAt`, a summary and keywords. A report that reads the tree itself, such as `setup`, `docs` or `progress`, is generated in the same moment as its measurement, so it needs no `measuredAt`. A Test run page, which shows a run that ended before the page was generated, carries `measuredAt`, the moment its run started, and the site writes it; `docs audit` refuses the key written as `null`.
 
-**Each report type has one approved Summary**, copied word for word with `{repo}` replaced by the repository's folder name:
+**Each report type has one approved Description**, copied word for word with `{repo}` replaced by the repository's folder name:
 
-| Report | Summary |
+| Report | Description |
 | --- | --- |
 | `progress` | *How far has {repo} got: how much is written, built and proved?* |
 | `setup` | *Is {repo} set up the way the standard says?* |
@@ -132,7 +132,7 @@ Repo: <folder name> | Commit: <short hash> | Generated: <time>
 | `docs` | *Where do {repo}'s documents depart from the docs standards?* |
 | `run` | *What did this run of {repo}'s tests do?* |
 
-The approved masthead, the poor examples and the check before you save a masthead are in `refs/devex/workspace/docs/doc-sets.md` § Every page opens on a masthead of three levels. **Show any other Title or Summary to the developer before you write it** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check).
+The approved masthead, the poor examples and the check before you save a masthead are in `refs/devex/workspace/docs/doc-sets.md` § Every page opens on a masthead of three levels. **You write any other Title or Description yourself, hold it against that check, and name the change in one line** (`RULE.DEVEX.WORKSPACE.205` · MUST · check:doc-check).
 
 ## The five sections, always in this order — MUST
 
@@ -152,7 +152,7 @@ Records and Recommendations are left out only when there is nothing to put in th
 
 Every section fits about one screen, and Records is folded so it never swamps the page.
 
-- **The verdict** is short sentences with one fact each, the first under about twenty words. It answers the Summary with the headline number and its unit, and says how many items need the developer: *All 21 design topics are built. Tests prove 318 of 324 behaviours. 1 item needs your decision.* It names the unit in plain words, so the count is never met before the thing counted.
+- **The verdict** is short sentences with one fact each, the first under about twenty words. It answers the Description with the headline number and its unit, and says how many items need the developer: *All 21 design topics are built. Tests prove 318 of 324 behaviours. 1 item needs your decision.* It names the unit in plain words, so the count is never met before the thing counted.
 - **The terms line** is at most one short paragraph under the verdict, of two or three sentences: the words the tiles use, each explained, and one real member quoted from what was measured. On the setup, code and docs reports it says once what PASS, WARN and FAIL mean.
 - **The tiles** are three or four of the report type's own measures. The title says what is counted (*Pages passed*). The big number carries its total (*119 / 149*): the first number bold, ` / 149` lighter, in the page's sans font. The share sits on the same line, right-aligned, smaller, in the mono font (*80%*), with the bar directly below. A count with no total shows its title and its number only: no total, no share and no bar. **A tile's bar is green only for a measure that is done**; a tile that counts a gap takes the gap or failure colour, and every other tile the accent. **No donut, no pie, and no Needs you tile**: that count is in the verdict and heads the Needs you group.
 - **The breakdown bar** is one stacked bar split by the report type's states, each segment as wide as its share. A state at 0 stays in the legend and leaves the bar, and a segment above 0 keeps a small minimum width so it can always be seen. **Colour is never the only signal**: the legend names every state with its number, stripes mark the states colour alone cannot tell apart, and each segment carries its count as a tooltip.

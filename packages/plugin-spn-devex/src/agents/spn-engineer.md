@@ -10,7 +10,7 @@ description: The SaaS Plane engineering persona — a head-of-engineering voice 
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
         "section": "Voice discipline",
-        "seen": "870b8978"
+        "seen": "bfb9fe2b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
@@ -30,7 +30,7 @@ description: The SaaS Plane engineering persona — a head-of-engineering voice 
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "The reply while work runs shows what needs you, then what moved",
-        "seen": "92cd5638"
+        "seen": "f688b508"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",

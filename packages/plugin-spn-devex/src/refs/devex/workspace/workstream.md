@@ -11,15 +11,15 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "The reply while work runs shows what needs you, then what moved",
-        "seen": "92cd5638"
+        "seen": "f688b508"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "e7b10c0e"
+        "seen": "0ce9ca14"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "ef4f0f75"
+        "seen": "7595a668"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -39,12 +39,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "An order is one delegated execution, and every order follows the same rules",
-        "seen": "29a41b9f"
+        "seen": "a256980a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "An arc carries its specification, or names the note that holds it",
-        "seen": "133f1637"
+        "seen": "85f2ecae"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -63,7 +63,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "70d54c85"
+        "seen": "b6626a17"
       }
     ]
   }
@@ -86,7 +86,7 @@ it gives while work runs,
 open while work runs is stated once, in `refs/devex/agent/agent.md`.** This file states the
 workstream's own rules beside it, and links there rather than repeating it.
 
-A workstream still in the old arc shape is read by the fallback until the 043–051 migration moves it; its rules stay as they were.
+**The one workstream still in the old shape keeps every rule it had until it closes, and nothing is migrated.** The sections of this file that speak of arcs, rows, go parts, approach pages, *Plan* and *Progress* state that shape. A workstream of the new shape is written fresh and follows its pages, deliverables, changes and orders instead ([the new shape](#the-new-shape-the-pages-the-number-the-patch-entries-and-the-usage-lines)); the rules about windows, orders, commits, tests, documents and stopping hold for both.
 
 ## The seven states
 
@@ -389,7 +389,7 @@ The map is workspace state and never a rule. It is rebuilt from these files on e
 
 | Design work | Where it runs |
 | --- | --- |
-| A page's or a unit's look | decided on the arc's preview before the go, with the design skill, in words, a mock or Figma drawn from the published library; in the go it is never a pass |
+| A page's or a unit's look | decided on the arc's preview before the go, with the design skill, in words, a mock, or Figma where the team keeps a library; in the go it is never a pass |
 | The library's units | drawn by the plugin from the book's construct snapshot, so the draw starts right after the book pass and runs side by side with the code passes, then is read back against the snapshot. It runs in the repository whose book holds the units: Support for SaaS Plane's design system, a partner's own library or platform for units they add |
 | The library's publish, where one is kept | the developer's click in Figma, once that repository's full run is green, beside its release, so the published library and the released code agree |
 
@@ -735,9 +735,9 @@ them this way:
 
 **The views a card carries are the ones its signs call for, made fresh and on record** (`RULE.DEVEX.WORKSPACE.492` · MUST · check:questions). The repository sign is worked out from the paths the card cites, never taken from you. Two signs or more need that many fresh views, and the partner sign a Partner view among them. A view counts as fresh only when its whole words are in the arc's `work/` folder and a panel's launch for that lens is on record. Write a fresh view's brief from the card's why, what, nearest construct and signs, so it reads the problem before any proposal, and show it the proposals only after it has answered.
 
-**A proposal in chat ends as a card or a suggestion, or carries its cards in full in its Open questions section** (`RULE.DEVEX.WORKSPACE.493` · MUST · check:stop). A suggestion may be put in chat with its `S<n>`. The approach page's questions part draws open questions only, never a suggestion, and a suggestion that needs the developer's call becomes a question card. A question put to the developer is a card, raised on the approach page before the reply ends, and the reply names its `Q<n>`: in full, or, when the reply shows a proposal, in full in the proposal's Open questions section at its end (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). The turn-end check sends back a reply that puts a choice to the developer without an open `Q<n>` or a recorded `S<n>`, a choice being lettered options or a question between ways, and one that names a number no record holds.
+**A proposal in chat ends as a card or a suggestion, or carries its cards in full in its Open questions section** (`RULE.DEVEX.WORKSPACE.493` · MUST · check:stop). A suggestion may be put in chat with its `S<n>`. The approach page's questions part draws open questions only, never a suggestion, and a suggestion that needs the developer's call becomes a question card. A question put to the developer is a card, raised on the approach page before the reply ends, and the reply names its `Q<n>`: in full, or, when the reply shows a proposal and the question is the developer's or a partner's to decide, in full in the proposal's Open questions section at its end (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). The turn-end check sends back a reply that puts a choice to the developer without an open `Q<n>` or a recorded `S<n>`, a choice being lettered options or a question between ways, and one that names a number no record holds.
 
-**A proposal shown to the developer carries the choices the agent settled and ends with its open questions in full** (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). Write each choice the agent settled in the body as *decided in this proposal: X, because …*, with what was weighed in one line. End the proposal with an **Open questions** section that holds each card the developer must answer, in full: its `Q<n>`, why, the views, the lettered options with what each does and costs, and the recommendation with its reason. Close with the question asked once. Approving the recommendations answers every listed card, or the developer picks a letter per card; answer each card with the developer's words. The cards are still raised first as `Q<n>` by `workstream decision raise`. There is no separate open-questions list beside the proposal, and no card is reduced to a one-line mention. A card with no proposal beside it keeps its full form under **Needs you** at the top. The turn-end check passes a reply when every raised card is in full (its `Q<n>`, lettered options and a recommendation) under an **Open questions** heading near its end. The developer, 23 December 2026: *"dont show me open questions, proposal should cover open questions such if reviewed and apporved it covers"*; *"or one shuold ask open question with porposal at end"*; and *"why ur not showing open questions in details at end of proposal then only dev can answer"*.
+**A proposal shown to the developer carries the choices the agent settled, and ends with the open questions only the developer or a partner must decide** (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). How the work runs, its timing, its gates, how often it is reviewed, and whether a thing is backfilled or built now, is decided inside the proposal: write each as *decided in this proposal: X, because …*, with what was weighed in one line. The **Open questions** section holds only what is theirs to decide, a goal, the scope, a product or brand choice, or a cost they carry, each card in full: its `Q<n>`, why, the views, two or three lettered options with what each does and costs, and the recommendation with its reason. A proposal with nothing of theirs to decide has no Open questions section, and no lettered question stands beside a proposal that already decides it: approving the proposal is the decision. Keep one copy of the proposal current in the notes and show it updated, each round showing only what changed, and the whole only when it is asked for. Each card is still recorded as `Q<n>` by `workstream decision raise` first, and answered with the developer's words. A card with no proposal beside it keeps its full form under **Needs you** at the top. The turn-end check passes a reply when every raised card is in full (its `Q<n>`, lettered options and a recommendation) under an **Open questions** heading near its end. The developer, 30 December 2026: *"so you think how agent need to behave like those persona and just show proposal that coveres why showing open questions separatelty rather agent should cover this as proposal and only ask question that dev or partner need to decide for chnage preparing proposal"*.
 
 **An answer lands in the card and the arc in the same turn, and in a preview only where the preview
 shows that card — MUST.** An answer to a card, or any point the developer makes in review, lands
@@ -770,11 +770,11 @@ cost, are stated once, in `refs/devex/agent/agent.md`.**
 **A reply opens with Needs you only when a new question arrives in it, or when the work is done or
 blocked and you now wait for the developer** (`RULE.DEVEX.WORKSPACE.189` · MUST · check:orientation). A progress reply says
 what moved while the work still runs. It carries no such part, and it does not repeat an open card.
-The milestone line between batches is a progress reply. A reply that shows a proposal puts each card in full in the proposal's **Open questions** section at its end, and that section is the card's place in the reply (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). A card with no proposal beside it keeps the full form under Needs you at the top.
+The milestone line between batches is a progress reply. A reply that shows a proposal puts each card the developer or a partner must decide in full in the proposal's **Open questions** section at its end, and that section is the card's place in the reply (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). A card with no proposal beside it keeps the full form under Needs you at the top.
 
 | The reply | Opens with **Needs you** | What the part holds |
 | --- | --- | --- |
-| raises a new question | yes | the new card in full, in markdown, once; when the reply shows a proposal, the card is set out in full in the proposal's Open questions section at its end instead |
+| raises a new question | yes | the new card in full, in markdown, once; when the reply shows a proposal and the card is theirs to decide, it is set out in full in the proposal's Open questions section at its end instead |
 | ends the work, or says it is blocked, and you now wait | yes | each open card in one line: its number, its question, and where it is |
 | says what moved while work still runs | no | nothing. The reply holds the progress only |
 
@@ -1011,7 +1011,7 @@ plain questions at a time until you can say these back in one block.
 | **the limits**: what must not change, and what a release may be | the traps, and the rows that are never written |
 
 Before it opens, propose the KPIs the work expects to move, taken from the active goals' KPI lists, and ask the developer which stand, each with one how sentence, "A … so …", saying how the work moves it, and an estimate (`--expected` or `--expected-text`) only where the developer or the research gives one, always with its basis; a
-workstream that moves none says why in words (`--no-kpi`). You never pick them quietly: `workstream open` takes `--kpis <CODE>,…` with `--how <CODE>="…"` for each, or `--no-kpi "<why>"`,
+workstream that moves none says why in words (`--no-kpi`). You never pick them quietly: `workstream overview write` takes `--kpis <CODE>,…` with `--how <CODE>="…"` for each, or `--no-kpi "<why>"`,
 and refuses neither, both, a KPI with no how, an estimate with no basis, or a code the workspace's catalogue lacks or has retired.
 
 You do not need the arcs, the rows or the sizes: shaping finds those. At the yes, run `workstream open`, which takes
@@ -1340,7 +1340,7 @@ so the coordinator reads a tree that is still moving. Every order says so under 
 
 ## A decision lives on its arc, a handover names where, and a sample follows its standard
 
-**Work stays tagged, and a missing tag is refused where it would be lost** (`RULE.DEVEX.WORKSPACE.675` · MUST · skill:spn-devex/execute). A workstream opens with its KPIs or with `--no-kpi` and a reason, its codes checked against the catalogue; an arc's KPIs are a subset, widened only by `--add`, and a change after a decision needs `--words`. **A decided card names the line of the docs that took it, and the close gate refuses a decided item with none** (`RULE.DEVEX.WORKSPACE.676` · MUST · skill:spn-devex/execute): an answer or a decision carries `landedIn`, the document and line, given with `workstream decision answer --landed-in`, `workstream decision state set … decided --landed-in`, or afterwards with `decision land` and `decision land`; `workstream close` and `go check` refuse an answered question or a decided suggestion with none. **A reader's document names no workstream, number or arc** (`RULE.DEVEX.WORKSPACE.677` · MUST · skill:spn-devex/execute): it says what is built and what is planned, and `docs audit check` reports a page that does not.
+**Work stays tagged, and a missing tag is refused where it would be lost** (`RULE.DEVEX.WORKSPACE.675` · MUST · skill:spn-devex/execute). A workstream names its KPIs or gives a `--no-kpi` reason, its codes checked against the catalogue (`RULE.DEVEX.WORKSPACE.623` · MUST · check:workstream-state); a change names a subset of them with `workstream change open --kpis`, a code no Measure of the workstream holds is refused, and altering a change's KPIs after it opened needs the developer's words (`RULE.DEVEX.WORKSPACE.624` · MUST · check:workstream-state). **A decided card names the line of the docs that took it, and the close gate refuses a decided item with none** (`RULE.DEVEX.WORKSPACE.676` · MUST · skill:spn-devex/execute): an answer or a decision carries `landedIn`, the document and line, given with `workstream decision answer --landed-in`, `workstream decision state set … decided --landed-in`, or afterwards with `decision land`; `workstream close` and `go check` refuse an answered question or a decided suggestion with none. **A reader's document names no workstream, number or arc** (`RULE.DEVEX.WORKSPACE.677` · MUST · skill:spn-devex/execute): it says what is built and what is planned, and `docs audit check` reports a page that does not.
 
 **A decision the developer gives becomes a row, a sheet entry or a preview section on the arc it moves, in the reply that agrees it** (`RULE.DEVEX.WORKSPACE.544` · MUST · skill:spn-devex/ideate). **A handover quotes no decision without naming where it lives** (`RULE.DEVEX.WORKSPACE.545` · MUST · skill:spn-devex/execute). **An edit to a sample first checks it against the current standard for its kind, and a standard that lands under it puts a row on the arc to re-cut it** (`RULE.DEVEX.WORKSPACE.546` · MUST · skill:spn-devex/ideate). **An edit to a surface page sample first asks whether the page is rendered from its tree or copied from the running page, and makes it that way** (`RULE.DEVEX.WORKSPACE.547` · MUST · skill:spn-surface/review).
 
@@ -1671,7 +1671,7 @@ colour appears only when the arc's rows work out `LANDED`.
 
 **An arc that moves never puts the approach page behind** (`RULE.DEVEX.WORKSPACE.698` · MUST · check:doc-check). The
 page's *Plan*, *How* and *Deferred* are drawn from the arcs' and the suggestions' records, so an arc proposed,
-re-goaled or widened to a new repository changes them with no edit, and no stamp is kept on a *Plan* row. A workstream has four pages, each in three zones and written for a developer (`RULE.DEVEX.WORKSPACE.694` · MUST · check:doc-check) and (`RULE.DEVEX.WORKSPACE.697` · MUST · skill:spn-devex/build): the approach, the ideate arc, each build arc and the follow-ups arc. Only what
+re-goaled or widened to a new repository changes them with no edit, and no stamp is kept on a *Plan* row. A workstream of the old shape has four pages, each in three zones and written for a developer (`RULE.DEVEX.WORKSPACE.694` · MUST · check:doc-check) and (`RULE.DEVEX.WORKSPACE.697` · MUST · skill:spn-devex/build): the approach, the ideate arc, each build arc and the follow-ups arc. Only what
 judgement writes, *Why* and *What*, is the agent's to keep true, and an arc's domains are its content headings: the
 approach's domains are their union (`RULE.DEVEX.WORKSPACE.696` · MUST · check:artifact-workstream-outline.spec.ts). `workstream state check` fails an arc with no preview
 and an arc whose own *Plan* row does not link it, and the Stop hook refuses to end a turn on it. A `What` or `How` subsection that has a preview ends in a *Read the
@@ -1746,7 +1746,7 @@ the hook refuses it, and `state check` names a hand edit and a second `.md` in t
 
 ## The workstreams of the devex repository are records of a known dataset
 
-**The workstreams of the devex repository are records of the known dataset `<org>-workstreams`, written only by the workstream commands through the seam, and the check refuses a hand edit** (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build). The dataset sits in `data/datasets/` (`spn-workstreams` for SaaS Plane's own), and the Workstreams site reads it in its `workstreams` slot. A workstream, an arc, a row, a sheet entry, a suggestion, a question, an order and a sample are each a record of their own, so two branches do not conflict on one list; the event log and the facts are LOG layouts that append without rewriting. Text people read (an approach, an arc's page and plan, a brief, a report and a sample's body) is held by reference as Markdown, and an arc's scripts, patches and proofs are its assets. The record types are `WORKSTREAMS_WORKSTREAM`, `WORKSTREAMS_ARC`, `WORKSTREAMS_ROW`, `WORKSTREAMS_SHEET_ENTRY`, `WORKSTREAMS_EVENT`, `WORKSTREAMS_FACT`, `WORKSTREAMS_SUGGESTION`, `WORKSTREAMS_QUESTION`, `WORKSTREAMS_ORDER` and `WORKSTREAMS_SAMPLE`. The commands are the only writers and use the seam, so `--in` can keep a team's workstreams in storage or the dataset service. **Until the commands move onto the seam, the files this ref names (`state.json`, `log.jsonl`, `facts.jsonl`, `sheet.json`, `questions.jsonl`, `suggestions.jsonl`) are still the commands' own and are never hand edited.**
+**The workstreams of the devex repository are records of the known dataset `<org>-workstreams`, written only by the workstream commands through the seam, and the check refuses a hand edit** (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build). The dataset sits in `data/datasets/` (`spn-workstreams` for SaaS Plane's own), and the Workstreams site reads it in its `workstreams` slot. A workstream, its Overview, a page, a deliverable, a decision, a change, an order, a release, a sample and a measure are each a record of their own, so two branches do not conflict on one list, and a decision's events, the facts and the usage lines append without rewriting. Text people read (the body of an Overview, a page or a sample, a release's note, an order's brief and report) is held by reference as Markdown, and an order's scripts, inputs and patches are its assets. The record types are `WORKSTREAMS_WORKSTREAM`, `WORKSTREAMS_OVERVIEW`, `WORKSTREAMS_PAGE`, `WORKSTREAMS_DELIVERABLE`, `WORKSTREAMS_DECISION`, `WORKSTREAMS_CHANGE`, `WORKSTREAMS_ORDER`, `WORKSTREAMS_RELEASE`, `WORKSTREAMS_SAMPLE` and `WORKSTREAMS_MEASURE`, with the facts, the corrections and the usage lines beside them. The commands are the only writers and use the seam, so `--in` can keep a team's workstreams in storage or the dataset service. **In the old shape the files this ref names (`state.json`, `log.jsonl`, `facts.jsonl`, `sheet.json`, `questions.jsonl`, `suggestions.jsonl`) are still the commands' own and are never hand edited.**
 
 ## Nothing is published unless the developer asks
 
@@ -1852,14 +1852,31 @@ Nothing above is enforced by good intentions. Every transition that can be check
 | what the agent's own machinery costs | `timing.ts`, on every hook run |
 | a repository write while no arc of the window's workstreams reads `DECIDED`, `RUNNING` or `LANDED` with the developer's words where it left `PROPOSED`, in a status line or in the opening line of an arc opened at `DECIDED` | `confirmed.ts`, on the first such write in a window |
 
-## The new shape: the number, the patch entries and the usage lines
+## The new shape: the pages, the number, the patch entries and the usage lines
 
-The workstream records of the new shape live in the `<org>-workstreams` dataset, and three rules say how they are numbered, how an order's change is kept, and how usage is counted.
+The workstream records of the new shape live in the `<org>-workstreams` dataset. The rules below say what its pages hold, how it is numbered, how an order's change is kept, and how usage is counted.
 
-**The next workstream number is the highest number in the `<org>-workstreams` dataset on origin plus one, and no counter lives on the machine** (`RULE.DEVEX.WORKSPACE.356` · MUST · skill:spn-devex/build). `workstream open` fetches, reads the highest number (the folders of workstreams opened before 43 count too), writes the record and pushes at once; a push that collides is refused, and the command renumbers, says so and pushes again. `.spndevex/` keeps scratch, sessions, telemetry and presence, and no number. In the old shape the `workstreams` node of `state.json` holds `lastNumber`; the new shape has no such node.
+**A workstream's pages are fixed, and each page is its sections in order, each one known or written** (`RULE.DEVEX.WORKSPACE.797` · MUST · skill:spn-devex/ideate). A known section is drawn from the records and never written; a written one is the `body.md` of the page's own record, written through its command and checked against its template (`RULE.DEVEX.WORKSPACE.800` · MUST · check:doc-check):
 
-**An order's `patch/` holds entries, and each entry is PLANNED, WRITTEN, TRANSFORM or GENERATE** (`RULE.DEVEX.WORKSPACE.326` · MUST · check:workstream-state). PLANNED names repository, path, operation, reason and part, written by `change open` while ideating. WRITTEN names the repository, the branch `feat/<nnn>-<subject>` (`fix/<nnn>-<subject>` for a fix change) and the base and head commits, written by `order step done` on REVIEW; the code stays on the branch and is read with `git diff base..head`. TRANSFORM holds the order's own script, its inputs and scope and its `dryRunReport` (counts per repository and file, five sample hunks), and landing runs the script. GENERATE holds the command that makes the files and is never diffed. No `spnutils repo transform` command exists; an agent keeps its own script in the workstream. An order lives in three homes: the dataset (the order, its claim, entries and review), each repository's branch (the code, pushed at REVIEW) and the worker's worktree (work in progress, never pushed). `order claim` and `order take` record who holds the order for three days, renewed by the claimant's push; LAND is refused until REVIEW has pushed the branch, and records the merge commit with its `Change:` and `Order:` trailers; a landed order keeps its entries and commit range as its history.
+| Page | Template | Sections, in order |
+| --- | --- | --- |
+| Home | `home-template.md` | Head · Workstreams (known) |
+| Overview | `workstream-template.md` | Head (known) · Why · What · How · Risks (written) · Goals · Open questions · Deferred (known) |
+| Product, Apps, Infra, Analytics page | `domain-template.md` | Head (known) · Today · Proposed · Where it lands (written) · Open questions (known) |
+| Surface page | `domain-template.md` | the same, with On the Surface site (known) before Open questions |
+| Custom page | `custom-template.md` | Head (known) · the writer's own headings (written) |
+| Delivery | `delivery-template.md` | Head · Waiting for you · Changes · Releases (known), and each release's note, written |
+
+**A `###` under Proposed is one deliverable, a noun** (`RULE.DEVEX.WORKSPACE.801` · MUST · check:doc-check): what it becomes and why, the shape a decision needs, and a link to where it is written in its repository. The domains run Product · Surface · Apps · Infra · Analytics, and a custom page never holds a deliverable's content.
+
+**A stage, a count and a progress share are never stored: the records give them, and a page draws them** (`RULE.DEVEX.WORKSPACE.798` · MUST · skill:spn-devex/ideate). Progress is a graded bar of done over total, and the floating bar keeps one place and one behaviour on every page (`RULE.DEVEX.WORKSPACE.802` · MUST · check:workstream-status-bar.spec.ts); a custom page has none. No usage total (time open, agent hours, cost) stands on a workstream page.
+
+**Every approved line of a decision is one step record on the order that carries it out, and never a sentence in a brief** (`RULE.DEVEX.WORKSPACE.811` · MUST · check:workstream-state). A step holds its words, the decision it comes from, its state (`OPEN`, `DONE` or `DROPPED`) and its proof; `order step done <order> <n> --proof …` checks one off, and an order and its change refuse `LANDED` while a step is `OPEN`.
+
+**The next workstream number is the highest number in the `<org>-workstreams` dataset on origin plus one, and no counter lives on the machine** (`RULE.DEVEX.WORKSPACE.356` · MUST · skill:spn-devex/build). `workstream open` fetches, reads the highest number (the folders of workstreams opened before 43 count too), writes the record and pushes at once; a push that collides is refused, and the command renumbers, says so and pushes again. `.spndevex/` keeps scratch, sessions, telemetry and presence, and no number. `state.json` has no `workstreams` node.
+
+**An order's `patch/` holds entries, and each entry is PLANNED, WRITTEN, TRANSFORM or GENERATE** (`RULE.DEVEX.WORKSPACE.326` · MUST · check:workstream-state). PLANNED names repository, path, operation, reason and deliverable, written by `change open` while ideating. WRITTEN names the repository, the branch `feat/<nnn>-<subject>` (`fix/<nnn>-<subject>` for a fix change) and the base and head commits, written by `order step done` on REVIEW; the code stays on the branch and is read with `git diff base..head`. TRANSFORM holds the order's own script, its inputs and scope and its `dryRunReport` (counts per repository and file, five sample hunks), and landing runs the script. GENERATE holds the command that makes the files and is never diffed. No `spnutils repo transform` command exists; an agent keeps its own script in the workstream. An order lives in three homes: the dataset (the order, its claim, entries and review), each repository's branch (the code, pushed at REVIEW) and the worker's worktree (work in progress, never pushed). `order claim` and `order take` record who holds the order for three days, renewed by the claimant's push; LAND is refused until REVIEW has pushed the branch, and records the merge commit with its `Change:` and `Order:` trailers; a landed order keeps its entries and commit range as its history.
 
 **The agent picks each entry's form, and the review checks the choice** (`RULE.DEVEX.WORKSPACE.773` · MUST · skill:spn-devex/execute). A change written by hand is a WRITTEN entry; an edit that repeats across many files or repositories is a TRANSFORM entry, so the reviewer reads one script and its dry run; a generated file is a GENERATE entry. The agent writes one line on each entry saying why it took that form, its `formReason`, and the REVIEW step reads the line against the change: a script where a diff would be clearer is sent back, and so is a hand diff of a mechanical change.
 
-**Usage is one line for each day, person and stage, kept in the dataset, and raw telemetry stays on the machine.** Each order folder holds a `usage.jsonl`; ideation, before any order exists, is recorded in the workstream record's own `usage.jsonl` with the stage Ideate. A line holds the day, the login, the stage, agent hours, tokens in and out, cost in US dollars and helper runs. The file is append-only and merged by union. The order and workstream commands append the claimant's lines as they run; work outside any workstream is added by each person's own `report refresh`, keyed by their login. The new shape keeps no branch of its own: records live on `feat/<nnn>-<subject>`, the branch every repository uses for the workstream, and a fix change on `fix/<nnn>-<subject>`, all lowercase.
+**Usage is one line for each day, person and stage, kept in the dataset, and raw telemetry stays on the machine.** Each order folder holds a `usage.jsonl`; ideation, before any order exists, is recorded in the workstream record's own `usage.jsonl` with the stage Ideate. A line (`WORKSTREAMS_USAGE`, a log with a part for each login) holds the day, the login, the stage, the workstream's id and, as `deliverable`, the id of the deliverable it served, null where it served none, agent hours, tokens in and out, cost in US dollars and helper runs. The totals show on the Insights site only, cut by workstream, deliverable and stage. The file is append-only and merged by union. The order and workstream commands append the claimant's lines as they run; work outside any workstream is added by each person's own `report refresh`, keyed by their login. The new shape keeps no branch of its own: records live on `feat/<nnn>-<subject>`, the branch every repository uses for the workstream, and a fix change on `fix/<nnn>-<subject>`, all lowercase.

@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/00-bootstrap.md",
-        "seen": "552a484e"
+        "seen": "09007e5a"
       },
       {
         "path": "spn-foundation/docs/02-constructs/04-launchpad/01-control-plane.md",
@@ -14,11 +14,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
-        "seen": "428e413c"
+        "seen": "485e86c9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "ab0271b2"
+        "seen": "60f5c735"
       }
     ]
   }

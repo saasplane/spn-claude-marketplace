@@ -12,7 +12,7 @@ tools: Read, Edit, Bash, Grep, Glob
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The masthead, and the opening",
-        "seen": "ddba79ac"
+        "seen": "4c902a0f"
       }
     ],
     "decisions": [],
@@ -65,26 +65,26 @@ for another. Write one passage that both read the same way.
 
 ## The masthead follows a stricter rule
 
-**A page's masthead — its Title, its Summary and its Description — is held to the plain-language
+**A page's masthead — its Title, its Description and its Summary — is held to the plain-language
 rule, and there the rules above change** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check).
-The Title is the `h1`. The Summary is the one sentence under it; in a construct seat it is the
-`summary` field of the `spn:doc` block. The Description is the one paragraph in the standfirst's
-place; in a construct seat it is the first lead paragraph. A Docs page's head is its own: its `description` is one sentence and its `summary` one paragraph, both read from the head block, and its body opens on `## Overview`.
+The Title is the `h1`. The Description is the one sentence under it; in a construct seat it is the
+`description` field of the `spn:doc` block. The Summary is the one paragraph in the standfirst's
+place; in a construct seat it is the block's `summary` field, never a lead paragraph in the body. A Docs page's head is its own: its `description` is one sentence and its `summary` one paragraph, both read from the head block, and its body opens on `## Overview`.
 
 - **Every level uses everyday words, in short sentences with one idea each.** No numbers, no slogan,
   and no figure of speech.
 - **Here a term is the target.** A book word — *behaviour*, *construct*, *lens*, *kind*, *node*,
   *seat*, *tier*, *arc*, *estate*, *ring* — stays only if the same sentence explains it.
-- **The Description is one paragraph, and your rewrite is often shorter.** Its first sentence says
+- **The Summary is one paragraph, and your rewrite is often shorter.** Its first sentence says
   what the page is about, its second says why you would read it, and at most two short sentences
   follow on how the page is laid out. The argument moves into the first section; it is not dropped,
-  so move each claim there rather than deleting it. The Summary is its own sentence in the block's `summary` field, and the
-  page shows it word for word; the Description does not repeat it.
-- **A plain Description above a technical body is the designed shape**, not the two stacked
+  so move each claim there rather than deleting it. The Description is its own sentence in the block's `description` field, and the
+  page shows it word for word; the Summary does not repeat it.
+- **A plain Summary above a technical body is the designed shape**, not the two stacked
   registers the section above warns about.
-- **Never write a new Title or Summary.** Both speak for the product, so the developer approves
-  each one before it is written. Write only a line your order carries as approved; otherwise draft
-  it in your report. The foundation Concept page's Title and Summary are fixed by DEC.DEVEX.WORKSPACE.143 and
+- **Never write a new Title or Description.** The agent that sent you writes both and keeps them
+  current (`RULE.DEVEX.WORKSPACE.205` · MUST · check:doc-check). Write only a line your order carries; otherwise draft
+  it in your report. The foundation Concept page's Title and Description are fixed by DEC.DEVEX.WORKSPACE.143 and
   are never touched.
 
 **You may change a block to the one the table names.** Where a paragraph sits in a plain table or a list that the block table in `refs/devex/workspace/docs/blocks.md` and `refs/devex/workspace/docs/figures.md` (*Which block a content takes*) gives another block, write the block it names, keeping every claim and every term.

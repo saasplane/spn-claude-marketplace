@@ -10,7 +10,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/01-shape/README.md",
-        "seen": "1fdcf566"
+        "seen": "4e8a4d6d"
       },
       {
         "path": "spn-foundation/docs/02-constructs/README.md",
@@ -26,7 +26,7 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
-        "seen": "76fe3dfa"
+        "seen": "e5b325ec"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/02-app/01-services.md",

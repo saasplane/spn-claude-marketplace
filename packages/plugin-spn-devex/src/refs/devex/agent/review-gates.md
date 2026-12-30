@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
-        "seen": "a431f99c"
+        "seen": "f6c4da30"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md",
-        "seen": "2dcff812"
+        "seen": "8b0276c4"
       }
     ]
   }
@@ -47,9 +47,9 @@ Files (the map below), workstream records (by command only), briefs and helpers,
 
 Each gate stays and each attaches to the moment a record moves. The three levels of review above become three places in a workstream: a read writes nothing and opens no change; a change inside the workspace is an order's REVIEW step, placed before its LAND step, and the change reviewer's findings are that step's proof; a change beyond the workspace needs the release's approval, and an Infra order's apply waits for it. A discussion opens no change; a write opens a change and its orders; proving is the orders' TEST and PROVE steps. An order never lands with a REVIEW step undone.
 
-A part of a workstream moves from READY to DECIDED only with its lenses' findings recorded:
+**A decision about a deliverable is answered only with its lenses' findings recorded** (`RULE.DEVEX.AGENT.242` · MUST · skill:spn-devex/execute):
 
-| The part is | The lenses that read it |
+| The deliverable's domain is | The lenses that read it |
 | --- | --- |
 | Product | product, voice |
 | Surface | ux, ui, voice, and marketing on a marketing page |

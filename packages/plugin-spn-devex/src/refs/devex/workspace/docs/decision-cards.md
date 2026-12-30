@@ -6,17 +6,17 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The approach document — a workstream's, never a repository's",
-        "seen": "32e2efd7"
+        "seen": "c517f2a9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "A card is only for what the rules leave open",
-        "seen": "ab8d1a06"
+        "seen": "7425881f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "The reply while work runs shows what needs you, then what moved",
-        "seen": "92cd5638"
+        "seen": "f688b508"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -26,7 +26,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Questions are records, and every card is one rendered",
-        "seen": "18d558ff"
+        "seen": "dd212645"
       }
     ]
   }
@@ -93,9 +93,9 @@ What they make possible later is one line, *later, not now*, never a construct o
 
 **The views a card carries are the ones its signs call for, made fresh and on record** (`RULE.DEVEX.WORKSPACE.492` · MUST · check:questions). The repository sign is worked out from the paths the card cites, never taken from the agent. Two signs or more need that many fresh views, and the partner sign a Partner view among them. A view counts as fresh only when its whole words are in the arc's `work/` folder and a panel's launch for that lens is on record. A fresh view's brief is written from the card's why, what, nearest construct and signs, so it reads the problem before any proposal, and it is shown the proposals only after it has answered.
 
-**A proposal in chat ends as a card or a suggestion, or carries its cards in full in its Open questions section** (`RULE.DEVEX.WORKSPACE.493` · MUST · check:stop). A suggestion may be put in chat with its `S<n>`. A question put to the developer is a card, raised on the approach page before the reply ends, and the reply names its `Q<n>`: in full, or, when the reply shows a proposal, in full in the proposal's Open questions section at its end (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). The turn-end check sends back a reply that puts a choice to the developer without an open `Q<n>` or a recorded `S<n>`, a choice being lettered options or a question between ways, and one that names a number no record holds.
+**A proposal in chat ends as a card or a suggestion, or carries its cards in full in its Open questions section** (`RULE.DEVEX.WORKSPACE.493` · MUST · check:stop). A suggestion may be put in chat with its `S<n>`. A question put to the developer is a card, raised on the approach page before the reply ends, and the reply names its `Q<n>`: in full, or, when the reply shows a proposal and the question is the developer's or a partner's to decide, in full in the proposal's Open questions section at its end (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). The turn-end check sends back a reply that puts a choice to the developer without an open `Q<n>` or a recorded `S<n>`, a choice being lettered options or a question between ways, and one that names a number no record holds.
 
-**A proposal shown to the developer carries the choices the agent settled and ends with its open questions in full** (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). Write each choice the agent settled in the body as *decided in this proposal: X, because …*, with what was weighed in one line. End the proposal with an **Open questions** section that holds each card the developer must answer, in full: its `Q<n>`, why, the views, the lettered options with what each does and costs, and the recommendation with its reason. Close with the question asked once. Approving the recommendations answers every listed card, or the developer picks a letter per card; answer each card with the developer's words. The cards are still raised first as `Q<n>` by `workstream decision raise`. There is no separate open-questions list beside the proposal, and no card is reduced to a one-line mention. A card with no proposal beside it keeps its full form under **Needs you** at the top. The turn-end check passes a reply when every raised card is in full (its `Q<n>`, lettered options and a recommendation) under an **Open questions** heading near its end. The developer, 23 December 2026: *"dont show me open questions, proposal should cover open questions such if reviewed and apporved it covers"*; *"or one shuold ask open question with porposal at end"*; and *"why ur not showing open questions in details at end of proposal then only dev can answer"*.
+**A proposal shown to the developer carries the choices the agent settled, and ends with the open questions only the developer or a partner must decide** (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). How the work runs, its timing, its gates, how often it is reviewed, and whether a thing is backfilled or built now, is decided inside the proposal: write each as *decided in this proposal: X, because …*, with what was weighed in one line. The **Open questions** section holds only what is theirs to decide, a goal, the scope, a product or brand choice, or a cost they carry, each card in full: its `Q<n>`, why, the views, two or three lettered options with what each does and costs, and the recommendation with its reason. A proposal with nothing of theirs to decide has no Open questions section, and no lettered question stands beside a proposal that already decides it: approving the proposal is the decision. Keep one copy of the proposal current in the notes and show it updated, each round showing only what changed, and the whole only when it is asked for. Each card is still recorded as `Q<n>` by `workstream decision raise` first, and answered with the developer's words. A card with no proposal beside it keeps its full form under **Needs you** at the top. The turn-end check passes a reply when every raised card is in full (its `Q<n>`, lettered options and a recommendation) under an **Open questions** heading near its end. The developer, 30 December 2026: *"so you think how agent need to behave like those persona and just show proposal that coveres why showing open questions separatelty rather agent should cover this as proposal and only ask question that dev or partner need to decide for chnage preparing proposal"*.
 
 **One kind of decision is taken out of that: a decision that sets a shape, a name, a member, a check
 or the direction of a dependency** (`RULE.DEVEX.WORKSPACE.383` · MUST · skill:spn-devex/ideate) (decision `RULE.DEVEX.WORKSPACE.239`). Decide it alone where a rule
@@ -248,7 +248,7 @@ never again in the body of the same reply. A reply opens with **Needs you** only
 arrives in it, or when the work is done or blocked and you now wait. Then each open card is named in
 one line — its number, its question, and where it is — and that line is complete, also when it names
 the letter you recommend. A progress reply, sent while a row of this window's arcs is in progress,
-carries no such part and repeats no open card. The full card stays on the approach page. A reply that shows a proposal puts each card in full in the proposal's Open questions section at its end (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop).
+carries no such part and repeats no open card. The full card stays on the approach page. A reply that shows a proposal puts each card the developer or a partner must decide in full in the proposal's Open questions section at its end, and has no such section when nothing is theirs to decide (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop).
 `refs/devex/workspace/workstream.md` § *The reply while work runs shows what needs you, then what
 moved* holds that shape.
 

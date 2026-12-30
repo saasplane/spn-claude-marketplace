@@ -13,7 +13,7 @@ description: Open the door of an empty workspace and start a partner's new platf
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/00-bootstrap.md",
-        "seen": "552a484e"
+        "seen": "09007e5a"
       }
     ]
   }

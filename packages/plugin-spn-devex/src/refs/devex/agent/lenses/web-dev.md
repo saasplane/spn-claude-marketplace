@@ -18,7 +18,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/07-comments/README.md",
-        "seen": "57747be7"
+        "seen": "2f3d0fd5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/06-app/01-common/01-contexts.md",

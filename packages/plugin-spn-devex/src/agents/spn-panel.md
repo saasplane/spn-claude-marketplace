@@ -35,7 +35,7 @@ description: The SaaS Plane review panel - a fresh reader that convenes one lens
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
         "section": "Voice discipline",
-        "seen": "870b8978"
+        "seen": "bfb9fe2b"
       }
     ],
     "decisions": [],

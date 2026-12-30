@@ -6,12 +6,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The masthead, and the opening",
-        "seen": "ddba79ac"
+        "seen": "4c902a0f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "The blocks — what a page reaches for instead of prose",
-        "seen": "ea80bac1"
+        "seen": "48977e53"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -56,7 +56,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "A domain README is the overview",
-        "seen": "11b57df1"
+        "seen": "76be98d9"
       }
     ]
   }
@@ -79,17 +79,17 @@ disagree, the chapter wins and this file is wrong.
 
 ## The masthead comes first, and it is three levels
 
-**Every page kind opens on a Title, a Summary and a Description, in that order, and nothing else sits above the first heading.** The Title names the page, the Summary says in one sentence what the thing is or what the page decides, and the Description is the opening: one paragraph in everyday words. The page's `summary` field is the Summary, word for word. In a construct seat you type them in three places:
+**Every page kind opens on a Title, a Description and a Summary, in that order, and nothing else sits above the first heading.** The Title names the page, the Description says in one sentence what the thing is or what the page decides, and the Summary is the opening: one paragraph in everyday words. The page's `description` field is the Description, word for word. In a construct seat you type them in three places:
 
 | Level | What you type in the seat | What it holds |
 | --- | --- | --- |
 | **Title** | the `# Title` line, matching the block's `title` | the construct's own name, in full |
-| **Summary** | the `summary` field of the `spn:doc` block; `docs page` draws it as the subtitle directly under the title | one plain sentence: the construct's one-line promise |
-| **Description** | the first lead paragraph after the head block, and only one; `docs page` draws it as the standfirst | what it is · why read this page · at most two short sentences on how the page runs |
+| **Description** | the `description` field of the `spn:doc` block; `docs page` draws it as the subtitle directly under the title | one plain sentence: the construct's one-line promise |
+| **Summary** | the `summary` field of the `spn:doc` block, and never a lead paragraph in the body; `docs page` draws it as the standfirst | what it is · why read this page · at most two short sentences on how the page runs |
 
 **A Docs page's head is its own, and its body opens on `## Overview`.** The head runs: the eyebrow (the page type's word, or a category's depth), the title, the `description` (one sentence under the title, read from the head block and never from the body), the head facts (Status and Updated), the optional `summary` paragraph, the facts grid (`For` and the longer facts the page type carries), then the body. After the head block the file holds nothing until its first `##`: no `# Title` line, no lead paragraph, no `For:` or `Status:` line, and the build refuses text there. Every block sits under a `##` section or a `###` sub-section.
 
-**All levels are plain language** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check): everyday words, one idea a sentence, no numbers, no slogan, no figure of speech, and no book word the same sentence does not explain. **You write the Title and the Summary of every page yourself and keep them current as the page grows** (`RULE.DEVEX.WORKSPACE.205` · MUST · check:doc-check): hold the draft against the kind's approved example, run the masthead check, and name the change in one line; nobody is asked to approve it. The only exemption from the plain rule is the foundation Concept page, whose Title and Summary are fixed by `DEC.DEVEX.WORKSPACE.143`. What each level holds on the
+**All levels are plain language** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check): everyday words, one idea a sentence, no numbers, no slogan, no figure of speech, and no book word the same sentence does not explain. **You write the Title and the Description of every page yourself and keep them current as the page grows** (`RULE.DEVEX.WORKSPACE.205` · MUST · check:doc-check): hold the draft against the kind's approved example, run the masthead check, and name the change in one line; nobody is asked to approve it. The only exemption from the plain rule is the foundation Concept page, whose Title and Description are fixed by `DEC.DEVEX.WORKSPACE.143`. What each level holds on the
 other page kinds is [`doc-sets.md`](doc-sets.md) § Every page opens on a masthead of three levels.
 
 ## Most of a page is not a block
@@ -103,7 +103,8 @@ page hold a paragraph to 60 words beside another block and 120 as a part's only 
 under 25 words, and a callout to one sentence. A Concept page, an overview, a guide, a report and a construct seat file explain,
 so they hold 120 and 200 words, ten items each under 60 words, and three sentences (rules 522 and 531). `doc-check`
 names, as a SOFT finding, a paragraph that lists items, sets today against after, gives steps, or crowds code names
-(rule 530; the table below).
+(rule 530; the table below). A card's line holds at most 30 words on every page kind. **Text over a limit is rewritten to
+fit, by moving a sentence into the section below or splitting the paragraph at a sentence break, and never cut.**
 
 ## A page is written in two passes
 
@@ -303,7 +304,7 @@ A word the reader does not know stops the build and is named in the error. A vie
 
 ## A domain README is the overview
 
-**A domain's README is its overview: one hand-written section for each chapter, kept current with every chapter change as `CONCEPT.md` is** (`RULE.DEVEX.WORKSPACE.631` · GUIDE). In order: `## Overview`, the intro and the promise, in the reader's words (the readers are the page's `For` fact and no section of their own, and no *first session* section stands on any page); a map, a `map` or `chain` figure of the chapters in reading order; one section for each chapter, headed by the chapter's name alone (at most three words, never `Name: sentence`), 120 to 180 words: a lead sentence, one paragraph on what the chapter decides and why, one figure where it has a model or a flow, then `**Helps you decide:**` for what the reader settles there, written to the reader in the active voice, and the link; shared rules as a table (rule, where decided, where relied on), where the overview ends. A README opens on its first `##` and writes no `# Title` line, no lead paragraph and no `For:` or `Status:` line: the head block carries them. Where the chapters fall into reading paths, a `##` heading names each path and its chapters stand beneath it as `###`, each with two to four paragraphs, its `**Helps you decide:**` line and its door. A generated block of constructs may stand under the intro; the sections are written by hand and never generated. A chapter that changes moves its section in the same arc.
+**A domain's README is its overview: one hand-written section for each chapter, kept current with every chapter change as `CONCEPT.md` is** (`RULE.DEVEX.WORKSPACE.631` · GUIDE). In order: `## Overview`, the intro and the promise, in the reader's words (the readers are the page's `For` fact and no section of their own, and no *first session* section stands on any page); a map, a `map` or `chain` figure of the chapters in reading order; one section for each chapter, headed by the chapter's name alone (at most four words, with no dash, and never `Name: sentence`), 120 to 180 words: a lead sentence, one paragraph on what the chapter decides and why, one figure where it has a model or a flow, then `**Helps you decide:**` for what the reader settles there, written to the reader in the active voice, and the link; shared rules as a table (rule, where decided, where relied on), where the overview ends. A README opens on its first `##` and writes no `# Title` line, no lead paragraph and no `For:` or `Status:` line: the head block carries them. Where the chapters fall into reading paths, a `##` heading names each path and its chapters stand beneath it as `###`, each with two to four paragraphs, its `**Helps you decide:**` line and its door. A generated block of constructs may stand under the intro; the sections are written by hand and never generated. A chapter that changes moves its section in the same arc.
 
 ## Generated surface blocks
 
