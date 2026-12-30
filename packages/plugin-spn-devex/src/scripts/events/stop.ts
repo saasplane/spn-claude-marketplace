@@ -29,8 +29,10 @@
 //   how-it-runs, partner-words, page-path  the reply's last asks about running the work, the words a partner cannot open, and its page addresses, after the handover
 //   close-message  a turn whose tool results hold a close's success text ends on the closing message: a 🚀 or ✈️ heading, what was
 //              delivered, what was learned, Thank you 👍 and that the window can be retired (RULE.DEVEX.WORKSPACE.206)
-//   proposal-record  a reply that sets out lettered options names the Q<n> or S<n> that records them, and the number holds a record in the
-//              window's workstream (RULE.DEVEX.WORKSPACE.493)
+//   proposal-record  a reply whose Question sets out lettered options names the Q<n> or S<n> that records them, and the number holds a record in the
+//              window's workstream (RULE.DEVEX.WORKSPACE.493); a Proposal's own lettered parts and a closing ask to approve are no card (RULE.DEVEX.AGENT.246)
+//   reply-blocks  a reply holds a Proposal, a Question and a Suggestion and nothing else: no round of a proposal, a Suggestion with no options table, a Question of
+//              two or three options with a ★, no Question that asks again what *Decided here* holds, the views once (RULE.DEVEX.AGENT.185, .245, .246)
 //   card-case  a reply that names a card as a lowercase q<n> or s<n> in its prose (outside code, links, URLs and paths) is sent back
 //              with each one and its capital form (RULE.DEVEX.WORKSPACE.486)
 //   reply-shape also carries the next step: a go of the window with a part ready and not started, or a report waiting to be folded,
@@ -62,7 +64,7 @@
 // unfinished, and that window hears about it. A window bound to none hears nothing about them.
 //
 // WHILE A ROW IS IN PROGRESS, ONLY A FINDING ABOUT THE REPLY SENDS THE AGENT BACK (RULE.DEVEX.WORKSPACE.244):
-// `needs-you`, `reply-shape`, `handover`, `how-it-runs`, `partner-words`, `page-path`, `unfilled-page`, `close-message`, `card-case`, `in-flight`, `proposal-record`, `welcome`, `window` and `hold`. Every other finding is held, and the checks find
+// `needs-you`, `reply-shape`, `handover`, `how-it-runs`, `partner-words`, `page-path`, `unfilled-page`, `close-message`, `card-case`, `in-flight`, `proposal-record`, `reply-blocks`, `welcome`, `window` and `hold`. Every other finding is held, and the checks find
 // it again at the first turn end where no row is in progress (`splitFindings`).
 //
 // `corpus` is the newest and the odd one out: every other check here reads what the TURN wrote, and
@@ -121,6 +123,7 @@ import { all as allRecords } from "../lib/workstream-records.ts";
 import { alreadyTold, deskReviewOf, runningNow, takeTold, arcsWrittenSince, fromWorkspace, named, noteCompactOffered, patchOf, readWindow, reposWritten, visitedWorkstreams, windowCompactOffered, windowGoes, windowSet, windowStays } from "../lib/window.ts";
 import { type PresenceState, readPresence } from "../lib/presence.ts";
 import { runbookFor, runbookLine, unmetMoments } from "../lib/runbooks.ts";
+import { asksApproval, blocksOf, checkReplyBlocks } from "../lib/reply-blocks.ts";
 
 type Warning = { check: string; message: string };
 
@@ -477,7 +480,7 @@ export function notesFiles(arc: string): string[] {
   return out;
 }
 
-// A region a command writes inside a page, and the section that holds nothing else: `question answer` rewrites a
+// A region a command writes inside a page, and the section that holds nothing else: `decision answer` rewrites a
 // preview's `open` block itself, and drops its section once no card is shown, so a preview whose only change is
 // that has not been brought current by the agent.
 // An .html page is not moved by the doc-tags script, so a page still holding the retired `spn:generated` pair is read as it stands.
@@ -513,7 +516,7 @@ export function arcMarks(root: string): Record<string, ArcMark> {
 const CARRIED_FORWARD = /\bcarried\b[^.;]{0,40}\bto\s+(?:step|row)\s+\d/i;
 
 /**
- * The card an `answered` line names, which `question answer` writes as `q94 A · <the words>`; null for any other
+ * The card an `answered` line names, which `decision answer` writes as `q94 A · <the words>`; null for any other
  * line. Only an answer to a card can leave a preview behind, and only a preview that shows the card.
  */
 const answeredCard = (line: LogLine): string | null =>
@@ -916,7 +919,7 @@ export function raisedElsewhere(root: string, mine: Set<string>, session: string
 export function cardsByWorkstream(root: string, mine: Set<string>): Map<string, CardKey[]> {
   const out = new Map<string, CardKey[]>();
   for (const [subject, pages] of argued(root, mine)) {
-    // A card its record has answered or withdrawn in `questions.jsonl` is settled, whatever a page still shows.
+    // A card its record has answered or dropped in `questions.jsonl` is settled, whatever a page still shows.
     const answered = new Set(readQuestions(dirname(pages[0])).filter((one) => one.state !== "open").map((one) => one.id.toUpperCase()));
     const cards: CardKey[] = [];
     for (const page of pages)
@@ -1818,7 +1821,7 @@ export function asksEitherOr(reply: string): boolean {
   const paragraphs = withoutFences(reply).split(/\n\s*\n/).map((one) => one.trim()).filter(Boolean);
   const last = paragraphs[paragraphs.length - 1] ?? "";
   return last.split(/(?<=[.!?])\s+/).some((sentence) =>
-    sentence.endsWith("?") && /\S\s+or\s+(?!not\b|so\b)\S/i.test(sentence));
+    sentence.endsWith("?") && !asksApproval(sentence) && /\S\s+or\s+(?!not\b|so\b)\S/i.test(sentence));
 }
 
 /**
@@ -1827,11 +1830,15 @@ export function asksEitherOr(reply: string): boolean {
  * Seen on Q22: a table of options with no number, so no record. A suggestion may be put in chat; a question is a card on the approach page.
  */
 export function checkProposalRecorded(reply: string, root: string, mine: Set<string>): Warning[] {
+  // THE THREE BLOCKS (RULE.DEVEX.AGENT.245, .246): approving a Proposal is the decision, so its own lettered parts and a Suggestion's are no card and an approval ask is no
+  // choice. Only a Question's options owe a record, so where the reply holds a Proposal or a Suggestion and no Question, there is nothing to record.
+  const blocks = blocksOf(withoutFences(reply));
+  if ((blocks.proposal !== null || blocks.suggestions.length) && !blocks.questions.some((one) => setsOutOptions(one))) return [];
   if (!setsOutOptions(reply) && !asksEitherOr(reply)) return [];
   const named = [...new Set(withoutFences(reply).match(/\b[QSqs]\d+\b/g) ?? [])].map((one) => one.toLowerCase());
   const folders = scoped(openWorkstreamFolders(root), mine);
   const held = new Set<string>();
-  // A workstream of records holds its cards as QUESTION decisions, and their `Q<n>` is the count in order, shown by `decision add` and never written.
+  // A workstream of records holds its cards as QUESTION decisions, and their `Q<n>` is the count in order, shown by `decision raise` and never written.
   const dataset = recordsOf(root);
   if (dataset !== null) {
     const decisions = allRecords<{ workstreamId: string; kind: string }>(dataset, "decision");
@@ -1848,7 +1855,7 @@ export function checkProposalRecorded(reply: string, root: string, mine: Set<str
     if (page) { try { for (const found of readFileSync(page, "utf8").matchAll(/\bid="([qs]\d+)"/g)) held.add(found[1]); } catch { /* an unreadable page holds none */ } }
     for (const line of readJsonl(suggestionsFileOf(ws))) { const id = (line as { id?: unknown } | undefined)?.id; if (typeof id === "string") held.add(id); }
   }
-  const fix = "Record the proposal first: `spn-devex workstream decision add <workstream> --kind QUESTION --words \"<the question>\"` for a card, or `--kind SUGGESTION` for a suggestion (an old arc-shaped workstream: `question raise <workstream>/N<nnn> --file card.json` or `suggestion add <workstream>/N<nnn> \"<title>\"`), and name its number in this reply (RULE.DEVEX.WORKSPACE.493). A proposal puts each card in full under an **Open questions** heading at its end instead (RULE.DEVEX.WORKSPACE.711).";
+  const fix = "Record the question first: `spn-devex workstream decision raise <workstream>/<arc> --kind QUESTION --file <card.json>` (`decision raise --template` prints the whole card), or `--kind SUGGESTION` for a suggestion, and name its number in this reply (RULE.DEVEX.WORKSPACE.493). A proposal puts each card in full under an **Open questions** heading at its end instead (RULE.DEVEX.WORKSPACE.711); approving a proposal is no card (RULE.DEVEX.AGENT.246).";
   if (!named.length)
     return [{ check: "proposal-record", message: `This reply sets out lettered options and names no Q<n> or S<n> that records them. ${fix}` }];
   const missing = named.filter((one) => !held.has(one));
@@ -2388,6 +2395,8 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     }),
     // WHILE A DESK REVIEW IS OPEN a reply is a batch message: it keeps `reply-shape` and skips `proposal-record`, `how-it-runs` and `area-views` (RULE.DEVEX.AGENT.238).
     ...span({ group: "stop", action: "proposal-record" }, () => (deskOpen ? [] : checkProposalRecorded(reply, root, mine))),
+    // A REPLY HOLDS THREE BLOCKS AND NOTHING ELSE IS A BLOCK (RULE.DEVEX.AGENT.245): one proposal, a question that is a real fork, a suggestion that is light, views once.
+    ...span({ group: "stop", action: "reply-blocks" }, () => (deskOpen ? [] : checkReplyBlocks(reply))),
     // A DECISION IS LOOKED UP AND NEVER INVENTED (RULE.DEVEX.AGENT.100): words that say the developer decided cite what holds it; a main window only.
     ...span({ group: "stop", action: "decided-anchor" }, () => (event.agent_id ? [] : checkDecidedAnchor(reply))),
     // EVERY DIRECTION THE DEVELOPER GIVES IS A DECISION IN THE REPLY THAT QUOTES IT (F4.19): sent back once; a main window only.
