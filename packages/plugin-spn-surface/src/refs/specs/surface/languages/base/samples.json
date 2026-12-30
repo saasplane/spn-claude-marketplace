@@ -2421,7 +2421,7 @@
    },
    "pages": [
     {
-     "page": "HOME_APP",
+     "page": "APP_HOME",
      "record": null,
      "as": "members/mira@studio-mira",
      "cases": {
@@ -2579,7 +2579,7 @@
    },
    "pages": [
     {
-     "page": "HOME_APP",
+     "page": "APP_HOME",
      "record": null,
      "as": "members/ananya@ananya"
     },
@@ -2649,7 +2649,7 @@
     {
      "key": "CONTINUE_LEARNING",
      "pages": [
-      "HOME_APP",
+      "APP_HOME",
       "RECORD_VIEW"
      ],
      "record": "items/python-data"
