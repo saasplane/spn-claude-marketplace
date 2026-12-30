@@ -2,8 +2,8 @@
   "code": "DEVEX_PROVIDERS",
   "slug": "providers",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-30T13:55:29.000Z",
+  "updatedAt": "2026-12-30T13:55:29.000Z",
   "name": "Providers",
   "mtype": "SEAT",
   "categoryCode": "DEVEX",
@@ -34,11 +34,11 @@
   "restates": [
     {
       "path": "docs/02-constructs/01-devex/07-providers.md",
-      "seen": "82ed150210cc858383f1e5e1cb0b7fac35d937f5"
+      "seen": "e181c46617f34602bde1e5609e6ac2b48580e52c"
     },
     {
       "path": "docs/03-behaviors/01-devex/07-providers.md",
-      "seen": "d2ce7a083211766138ddbb138f0611ef1f774810"
+      "seen": "f6bfe7e98a56d2ad3818325512314380be86a362"
     }
   ],
   "body": {
@@ -405,7 +405,7 @@
             }
           ]
         },
-        "url": "assets/figures/7566a32a08c6303a.svg"
+        "url": "assets/figures/72646f4f4614ca2b.svg"
       },
       {
         "mtype": "PARAGRAPH",

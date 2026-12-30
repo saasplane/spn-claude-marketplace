@@ -2,8 +2,8 @@
   "code": "PURPOSE_WHAT",
   "slug": "what",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-28T16:34:23.000Z",
-  "updatedAt": "2026-12-28T16:34:23.000Z",
+  "publishedAt": "2026-12-30T13:55:29.000Z",
+  "updatedAt": "2026-12-30T13:55:29.000Z",
   "name": "What",
   "mtype": "SEAT",
   "categoryCode": "PURPOSE",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/01-purpose/04-what.md",
-      "seen": "8ecb2e5d85ca47a4f0c6a10407c181291a9a8a2d"
+      "seen": "6c96d23d351da90c10634d527ddd1428825da9dd"
     }
   ],
   "body": {

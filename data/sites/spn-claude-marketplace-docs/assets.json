@@ -64,6 +64,14 @@
     "isActive": true
   },
   {
+    "id": "derived-figures-4c3d8237e1e27194",
+    "path": "assets/figures/4c3d8237e1e27194.svg",
+    "source": "data site refresh",
+    "licence": null,
+    "caption": null,
+    "isActive": true
+  },
+  {
     "id": "derived-figures-4f44756ec5882279",
     "path": "assets/figures/4f44756ec5882279.svg",
     "source": "data site refresh",
@@ -80,8 +88,8 @@
     "isActive": true
   },
   {
-    "id": "derived-figures-58d90475e7878a91",
-    "path": "assets/figures/58d90475e7878a91.svg",
+    "id": "derived-figures-5d4392e3dd45c30d",
+    "path": "assets/figures/5d4392e3dd45c30d.svg",
     "source": "data site refresh",
     "licence": null,
     "caption": null,
@@ -104,16 +112,16 @@
     "isActive": true
   },
   {
-    "id": "derived-figures-7404b5b649adb9c5",
-    "path": "assets/figures/7404b5b649adb9c5.svg",
+    "id": "derived-figures-72646f4f4614ca2b",
+    "path": "assets/figures/72646f4f4614ca2b.svg",
     "source": "data site refresh",
     "licence": null,
     "caption": null,
     "isActive": true
   },
   {
-    "id": "derived-figures-7566a32a08c6303a",
-    "path": "assets/figures/7566a32a08c6303a.svg",
+    "id": "derived-figures-7404b5b649adb9c5",
+    "path": "assets/figures/7404b5b649adb9c5.svg",
     "source": "data site refresh",
     "licence": null,
     "caption": null,
@@ -136,16 +144,8 @@
     "isActive": true
   },
   {
-    "id": "derived-figures-8446d6f6c681e5dc",
-    "path": "assets/figures/8446d6f6c681e5dc.svg",
-    "source": "data site refresh",
-    "licence": null,
-    "caption": null,
-    "isActive": true
-  },
-  {
-    "id": "derived-figures-863c088eea0a2088",
-    "path": "assets/figures/863c088eea0a2088.svg",
+    "id": "derived-figures-851c5b79b88fa8d6",
+    "path": "assets/figures/851c5b79b88fa8d6.svg",
     "source": "data site refresh",
     "licence": null,
     "caption": null,
@@ -210,22 +210,6 @@
   {
     "id": "derived-figures-b74398b6005b71d7",
     "path": "assets/figures/b74398b6005b71d7.svg",
-    "source": "data site refresh",
-    "licence": null,
-    "caption": null,
-    "isActive": true
-  },
-  {
-    "id": "derived-figures-c7b226950fd1b731",
-    "path": "assets/figures/c7b226950fd1b731.svg",
-    "source": "data site refresh",
-    "licence": null,
-    "caption": null,
-    "isActive": true
-  },
-  {
-    "id": "derived-figures-caec9126e1c35409",
-    "path": "assets/figures/caec9126e1c35409.svg",
     "source": "data site refresh",
     "licence": null,
     "caption": null,
@@ -304,6 +288,14 @@
     "isActive": true
   },
   {
+    "id": "derived-figures-e4ee19071486f08d",
+    "path": "assets/figures/e4ee19071486f08d.svg",
+    "source": "data site refresh",
+    "licence": null,
+    "caption": null,
+    "isActive": true
+  },
+  {
     "id": "derived-figures-e582dd519d458f6b",
     "path": "assets/figures/e582dd519d458f6b.svg",
     "source": "data site refresh",
@@ -320,8 +312,16 @@
     "isActive": true
   },
   {
-    "id": "derived-figures-fd7c2b0bfd30d81c",
-    "path": "assets/figures/fd7c2b0bfd30d81c.svg",
+    "id": "derived-figures-f585504295f79ae3",
+    "path": "assets/figures/f585504295f79ae3.svg",
+    "source": "data site refresh",
+    "licence": null,
+    "caption": null,
+    "isActive": true
+  },
+  {
+    "id": "derived-figures-f794e7388c915f92",
+    "path": "assets/figures/f794e7388c915f92.svg",
     "source": "data site refresh",
     "licence": null,
     "caption": null,

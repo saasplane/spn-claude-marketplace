@@ -1,12 +1,12 @@
 {
-  "version": "1.0.0",
   "code": "spn-claude-marketplace-docs",
   "name": "spn-claude-marketplace docs",
+  "version": "1.0.0",
   "description": "The docs site of spn-claude-marketplace: its settings and its own pages.",
   "referenceDate": null,
   "owner": "FOUNDATION",
   "isActive": true,
-  "updatedAt": "2026-12-30T00:05:25.940Z",
+  "updatedAt": "2026-12-30T19:44:41.000Z",
   "sources": [
     {
       "path": "CONCEPT.md",
@@ -22,7 +22,7 @@
     },
     {
       "path": "data/sites/spn-claude-marketplace-docs/records/site-page/home.json",
-      "hash": "1292781971157d7a58f9f78282d3baaf091d7c2350a4b160325a8212bcec75a0"
+      "hash": "4dafaf1d0cc09e775337281b34c42fbc87333ba1a72ca517ef53912c6add16bb"
     },
     {
       "path": "data/sites/spn-claude-marketplace-docs/records/site-part.json",
@@ -38,7 +38,7 @@
     },
     {
       "path": "docs/01-purpose/04-what.md",
-      "hash": "b3cbcc1c6e1037ff1f191089d60ed1755d7753328e1ccf58ffd064421857ec8e"
+      "hash": "8513569ccba9615ea2828ac1ae12450720c338dee52c27dc9cf29e2881637b5f"
     },
     {
       "path": "docs/01-purpose/05-how.md",
@@ -74,7 +74,7 @@
     },
     {
       "path": "docs/02-constructs/01-devex/07-providers.md",
-      "hash": "70e211e748f5b4fbd06da2a1836b481c1b53659171ae342bcf5372c09fc03040"
+      "hash": "1cca4f4de4c52506182deebb4264b456f40d60dc9e1d3c1061a46242ddc0f554"
     },
     {
       "path": "docs/02-constructs/01-devex/08-tests.md",
@@ -86,7 +86,7 @@
     },
     {
       "path": "docs/02-constructs/02-surface/01-plugin.md",
-      "hash": "cb7a6c4d64c88376843bea2437fb565bc14f9d1fa612393a4a84b1dd93884cc3"
+      "hash": "fd98553c4fd0c5d06cc66c4617465212c164c123b1e958a6fc81a0eb0aef9bd9"
     },
     {
       "path": "docs/02-constructs/02-surface/02-hooks.md",
@@ -98,7 +98,7 @@
     },
     {
       "path": "docs/02-constructs/02-surface/04-scripts.md",
-      "hash": "6de59cda8082cf1017bf9dee4e6780f4f991570d9dcbfde0ed8caa105dda560b"
+      "hash": "416422f1f1d6b2a135d0e200ad281190551836fdc84e9d7def83e089f308cc40"
     },
     {
       "path": "docs/02-constructs/02-surface/05-refs.md",
@@ -114,19 +114,19 @@
     },
     {
       "path": "docs/02-constructs/03-apps/01-plugin.md",
-      "hash": "154cc3e5f0b9ea9ac38b2f0bb77a774910d944d380528e31a5e791e295ffbd30"
+      "hash": "48a4268ba3255d67cbb5ffcb4dc060b3b46a578523bbce8a9aa87025ee6e044c"
     },
     {
       "path": "docs/02-constructs/03-apps/02-hooks.md",
-      "hash": "b2b986e87b38612ad02e2abb67128dfa45878a11e5f440eaf435772636b540c9"
+      "hash": "f42394105ecec58eb3d919aac1fe9ebb48866d74a5812c8c7a05a4f209fadece"
     },
     {
       "path": "docs/02-constructs/03-apps/03-skills.md",
-      "hash": "8c82dab28d30f097f963e3b84e230c5949a63a9ec53659311ea7c0bf55afe5aa"
+      "hash": "450bd4f13afd901812e8c0bd2d2f35381b99510d9d6a05c77efb4c395b2329ba"
     },
     {
       "path": "docs/02-constructs/03-apps/04-scripts.md",
-      "hash": "f5a8d11e0443e226b29216a3f5ed2527812ac497048b8bf5cf17c08bf8460b80"
+      "hash": "1b1dc18752eca9ee1e09f5cd25f5bda509706fd420510d8eb502d3329d861423"
     },
     {
       "path": "docs/02-constructs/03-apps/05-refs.md",
@@ -134,7 +134,7 @@
     },
     {
       "path": "docs/02-constructs/03-apps/06-providers.md",
-      "hash": "6dedac7ce53744cc5bba99d1451780dc09a58a839d63be94d908d9f8615457cd"
+      "hash": "ef5d93e1034b9be3a784d929d2d5ce166606807e3a2c858afcf1567b9af3842d"
     },
     {
       "path": "docs/02-constructs/03-apps/07-tests.md",
@@ -146,7 +146,7 @@
     },
     {
       "path": "docs/02-constructs/04-infra/01-plugin.md",
-      "hash": "ac412c82bf1e0ee0fbd823aee4c0cabd03cdfbd7e2a11dd5a1b1c29c5cdef7cd"
+      "hash": "143f2fff4c157e75c137fcc63a23b93b0e0eda90418419f3619a08ef3e967e0e"
     },
     {
       "path": "docs/02-constructs/04-infra/02-hooks.md",
@@ -154,19 +154,19 @@
     },
     {
       "path": "docs/02-constructs/04-infra/03-skills.md",
-      "hash": "bc38a387dc39bd9705e3dd3ff26c7f2a145c95f22b64baf78d0e16ad0f1248b5"
+      "hash": "91940488318ef4e9c1726db194f3cfb0fc06fa00f774ab5ae122fd83694f8e6d"
     },
     {
       "path": "docs/02-constructs/04-infra/04-scripts.md",
-      "hash": "87aab2a487a3533b8c21337e2c013e442292a20ecaf12a8314c4de706bb00d1f"
+      "hash": "748ff61c3642e72c5249941c4b6ae3ffdeb953db891ec1c292a75fc774b7380b"
     },
     {
       "path": "docs/02-constructs/04-infra/05-refs.md",
-      "hash": "fa82ed9ed8f44e23b29fab7e6ed6f0e1a90bc990a77e6bf28f2776459d598fb6"
+      "hash": "edeb8b05d001a6ec21201681384684302f9dee6fa2a3458a55540ffcfd22d7bd"
     },
     {
       "path": "docs/02-constructs/04-infra/06-providers.md",
-      "hash": "f731a16ffda8e97019fde82b89dd7c224cf816d16308ec48147aaa68484d0a74"
+      "hash": "3553f43a32b6e0cd1de969c06a5e0543b2c33dab7770bf5b445b1669356eff7b"
     },
     {
       "path": "docs/02-constructs/04-infra/07-tests.md",
@@ -186,7 +186,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/02-hooks.md",
-      "hash": "acdadae62832fae186ddd2d5d690eb294312ce04476de707ba8cef453198e41a"
+      "hash": "d23344aacfff4ab2b494cdc34ff1b9addb0632c26f5627c58b01bd2794cb85f6"
     },
     {
       "path": "docs/03-behaviors/01-devex/03-agents.md",
@@ -198,7 +198,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/05-scripts.md",
-      "hash": "f88c83a6cd364ef633fc4c2f4caae771993028bfac4e76a8d6e4ab2eb220ddde"
+      "hash": "8d4a62b44b6f2029f79dacfe697934946fb9660d705ec8d1a495d7b13302234a"
     },
     {
       "path": "docs/03-behaviors/01-devex/06-refs.md",
@@ -206,7 +206,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/07-providers.md",
-      "hash": "214410e920206ec955f779d775e06b86bdf9fed733e7dfc73e01e9124bde46d3"
+      "hash": "d7c5476efc5c7621667e94626b7c776ea39b652ccc0c8b1ac28958f4f7299f35"
     },
     {
       "path": "docs/03-behaviors/01-devex/08-tests.md",
@@ -230,7 +230,7 @@
     },
     {
       "path": "docs/03-behaviors/02-surface/04-scripts.md",
-      "hash": "ccb25293bbe59c185bcfa75f6e7d72cf30953f8345b59693783f75806184bc63"
+      "hash": "7aa813c3f0bfc61c9bd1bfab8cf596ef25b609930dc628e61f26a1ee1281c0f0"
     },
     {
       "path": "docs/03-behaviors/02-surface/05-refs.md",
@@ -318,7 +318,7 @@
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/02-hooks.md",
-      "hash": "303bd28d9cc4773ab8485a7ecbfa7fb2235c6fb9c26d4a102089b8d3212bc326"
+      "hash": "318c12c3cf90ef74e1fa3ef6d382035c75be43230d8b51b6a902c71077617754"
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/03-agents.md",
@@ -326,11 +326,11 @@
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/04-skills.md",
-      "hash": "b4a0677564224014e7f6daba3eea70ec430621397b7237a50ac0841014cc18d7"
+      "hash": "23a6d3eec3150e0f7cf0bd60874b3a61cd0ccd7f3cd81a84af11b68c569de5be"
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/05-scripts.md",
-      "hash": "ac8eb23b924bf9d07f0801412b2d801cd0fe3347976850e112a8b66638e94ac4"
+      "hash": "764e19219ad48d2e6778c5f81dd87d37388b9e8b0c5e07bc09882cb21923bbac"
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/06-refs.md",
@@ -354,7 +354,7 @@
     },
     {
       "path": "docs/04-capabilities/02-surface/plugin-spn-surface/02-hooks.md",
-      "hash": "a3a03aaa216d5a2de6ba0abceff56515539660442f402ff8c20351902ef024c7"
+      "hash": "82bef2288243413dbebe28543898e6b1cab985d800e7c051e187dc00b1673ba3"
     },
     {
       "path": "docs/04-capabilities/02-surface/plugin-spn-surface/03-skills.md",
@@ -362,7 +362,7 @@
     },
     {
       "path": "docs/04-capabilities/02-surface/plugin-spn-surface/04-scripts.md",
-      "hash": "7a11cca5476ab2ee001ffa2999384e724bab53d8257d87d42b27c271616d0967"
+      "hash": "7e8c2e43e54430d67281c2894000383b7edb1b03c5f237d6fdd637c8d02d21cc"
     },
     {
       "path": "docs/04-capabilities/02-surface/plugin-spn-surface/05-refs.md",
@@ -390,7 +390,7 @@
     },
     {
       "path": "docs/04-capabilities/03-apps/plugin-spn-apps/04-scripts.md",
-      "hash": "b14aa4dd7172f1f1727fc8402058261209bce8ab577738102115285fae60418d"
+      "hash": "d594f8c2b04c4e574ed7d6f004b54f2e91c44935b877ef6ac26fde1938c10eb2"
     },
     {
       "path": "docs/04-capabilities/03-apps/plugin-spn-apps/05-refs.md",
@@ -410,7 +410,7 @@
     },
     {
       "path": "docs/04-capabilities/04-infra/plugin-spn-infra/01-plugin.md",
-      "hash": "2eda6dcf308dd82438e9e2d1226a27a88b9b5726b5fec74d216be31008143813"
+      "hash": "6b7b33a007f4f56f57adf5859f0f75d871d22e10240165d58428b4e045a04e3f"
     },
     {
       "path": "docs/04-capabilities/04-infra/plugin-spn-infra/02-hooks.md",
@@ -418,7 +418,7 @@
     },
     {
       "path": "docs/04-capabilities/04-infra/plugin-spn-infra/03-skills.md",
-      "hash": "13129e3085e3dc9e5fd4be9038dac75531b40d84de199d69d78630d72a56bd56"
+      "hash": "0233421dca972009e252545f42dce019ecf8025367ed4ef9c08a34ff5ae583da"
     },
     {
       "path": "docs/04-capabilities/04-infra/plugin-spn-infra/04-scripts.md",
@@ -477,6 +477,10 @@
       "hash": "dd619b45e6b56c2e41700be0f1860730c3ab599d013f7c8a0f78f21206407330"
     },
     {
+      "path": "docs/assets/figures/4c3d8237e1e27194.svg",
+      "hash": "9bb43f9f0a9a5f052453781b3e7d5e9eaf0167af988ddfcf3b00c19ba768c422"
+    },
+    {
       "path": "docs/assets/figures/4f44756ec5882279.svg",
       "hash": "96bb54ccee921a859ad91114883ba2c0768ac464302209e320e7b26e1e06faa0"
     },
@@ -485,8 +489,8 @@
       "hash": "b1533eeb2bd6f2f26e2d6e0fb8a70887c1f9103917f7111a80e12adf44ad5d0e"
     },
     {
-      "path": "docs/assets/figures/58d90475e7878a91.svg",
-      "hash": "a7d09b3661c42ab170509e377d245b48c9a3fd1dcb2b3ecbad391ffedf1f47b7"
+      "path": "docs/assets/figures/5d4392e3dd45c30d.svg",
+      "hash": "d794bc2a300ddb0338d6ee6eeb85e9e758115f2e040d2557b89a87e15adb2532"
     },
     {
       "path": "docs/assets/figures/5f2d9d458623b9c5.svg",
@@ -497,12 +501,12 @@
       "hash": "58802a242371786189184938ce0670562b25af724eec6270bbb03658d192b902"
     },
     {
-      "path": "docs/assets/figures/7404b5b649adb9c5.svg",
-      "hash": "4fd196552f7baaa5bc430af20d0f86fc1da9e6301e569c96f36ff7a97349220a"
+      "path": "docs/assets/figures/72646f4f4614ca2b.svg",
+      "hash": "22bdec6971df73225bc86c31410665ffeaae70ff5ae8cd190407ac4802711524"
     },
     {
-      "path": "docs/assets/figures/7566a32a08c6303a.svg",
-      "hash": "7239cdcd2b5263c73e870e46531bbd80f411896d230f8b133e7b125cb90745a8"
+      "path": "docs/assets/figures/7404b5b649adb9c5.svg",
+      "hash": "4fd196552f7baaa5bc430af20d0f86fc1da9e6301e569c96f36ff7a97349220a"
     },
     {
       "path": "docs/assets/figures/776963664bd66693.svg",
@@ -513,12 +517,8 @@
       "hash": "fa6a7c6ff23d313851b9e737bc0c554fba199cd20c3fa1fc442e1ebfd7a02100"
     },
     {
-      "path": "docs/assets/figures/8446d6f6c681e5dc.svg",
-      "hash": "c391b98f3803ccb0151b9e35f9c3b4474d77d3467be8701b01f77497c62d5b0d"
-    },
-    {
-      "path": "docs/assets/figures/863c088eea0a2088.svg",
-      "hash": "e69a99cc7a77f1fa6a570d7a0b8f592c13a7e194e5e9f531c1085f9297729020"
+      "path": "docs/assets/figures/851c5b79b88fa8d6.svg",
+      "hash": "f4aa22dcf94bfad58656201f832fe5fa62ebb69f99f512254753e9b9ed569df4"
     },
     {
       "path": "docs/assets/figures/8e11c4cd35f3a4c5.svg",
@@ -551,14 +551,6 @@
     {
       "path": "docs/assets/figures/b74398b6005b71d7.svg",
       "hash": "cf5cb0812a947fa9ff2597a777c3a9db32288ede0ee77d699871e36d6615c8b4"
-    },
-    {
-      "path": "docs/assets/figures/c7b226950fd1b731.svg",
-      "hash": "967370a02c001d9ee9c88a1b50430f86c97345bbf6981e8d7c882b98d8a0612f"
-    },
-    {
-      "path": "docs/assets/figures/caec9126e1c35409.svg",
-      "hash": "e462602ca31903d567ec0b18365a823bcb6badaeb17cceed26afa6f44d160aed"
     },
     {
       "path": "docs/assets/figures/cf1c6a7ea0906073.svg",
@@ -597,6 +589,10 @@
       "hash": "427a0ea7287bb63bfcdd5481c2a8e06010d756733ff91532135687b3607e9ff3"
     },
     {
+      "path": "docs/assets/figures/e4ee19071486f08d.svg",
+      "hash": "82d4f81206a96eab8eeea70d72ef2ec407567fcbab05c3f28434a029d4cd0fa5"
+    },
+    {
       "path": "docs/assets/figures/e582dd519d458f6b.svg",
       "hash": "0b92daba4a52d755a50d56882400d8d57cc81b4d77d315b08b16c7a98a8692a3"
     },
@@ -605,12 +601,16 @@
       "hash": "d340f396ce731ea61c44decb9df5dd0b12e2e0cd7e0457d63c3f72f38957dc77"
     },
     {
-      "path": "docs/assets/figures/fd7c2b0bfd30d81c.svg",
-      "hash": "8084db3fcfa970706c3ce7e1c16a89a7b355ff945bb05fcb608402a866472d8f"
+      "path": "docs/assets/figures/f585504295f79ae3.svg",
+      "hash": "ed73c20f076f7e47fdcacc114a2d3522886e659b7e799f7539ceb18bd7683962"
+    },
+    {
+      "path": "docs/assets/figures/f794e7388c915f92.svg",
+      "hash": "86a5b50616e0fc2877a9de7d242ff82275ddd4b11d31065ea0b151aa70f0b6a8"
     },
     {
       "path": "docs/README.md",
-      "hash": "9b3ee03f6e089a16bbbff0213be1174770835e57ca8a558991f1731f058180ff"
+      "hash": "80377330d3f44db7cd25f5626f8cf98c7e04b75b711713b3675cb24d6f8e4a23"
     },
     {
       "path": "docs/registers/decisions.md",

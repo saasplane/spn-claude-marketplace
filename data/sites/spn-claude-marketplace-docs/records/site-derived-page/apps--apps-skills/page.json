@@ -2,8 +2,8 @@
   "code": "APPS_SKILLS",
   "slug": "skills",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-30T13:55:29.000Z",
+  "updatedAt": "2026-12-30T13:55:29.000Z",
   "name": "Skills",
   "mtype": "SEAT",
   "categoryCode": "APPS",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/03-apps/03-skills.md",
-      "seen": "bf69d89b7e6337aa4926b1e81e85582b6cfb6685"
+      "seen": "4334a21800ec3296c4468b7aec80ecbfedeb95bf"
     },
     {
       "path": "docs/03-behaviors/03-apps/03-skills.md",
@@ -121,7 +121,7 @@
             }
           ]
         },
-        "url": "assets/figures/fd7c2b0bfd30d81c.svg"
+        "url": "assets/figures/e4ee19071486f08d.svg"
       },
       {
         "mtype": "PARAGRAPH",

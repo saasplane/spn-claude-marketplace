@@ -2,8 +2,8 @@
   "code": "APPS_HOOKS",
   "slug": "hooks",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-30T13:55:29.000Z",
+  "updatedAt": "2026-12-30T13:55:29.000Z",
   "name": "Hooks",
   "mtype": "SEAT",
   "categoryCode": "APPS",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/03-apps/02-hooks.md",
-      "seen": "3ecea088e4eb65ae341feff45b35dc0258111499"
+      "seen": "562480519ceb102e3e52ce3e68cdfa60cb232b24"
     },
     {
       "path": "docs/03-behaviors/03-apps/02-hooks.md",
@@ -305,7 +305,7 @@
             }
           ]
         },
-        "url": "assets/figures/8446d6f6c681e5dc.svg"
+        "url": "assets/figures/851c5b79b88fa8d6.svg"
       },
       {
         "mtype": "HEADING",

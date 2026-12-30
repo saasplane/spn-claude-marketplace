@@ -2,8 +2,8 @@
   "code": "INFRA_SKILLS",
   "slug": "skills",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-30T13:55:29.000Z",
+  "updatedAt": "2026-12-30T13:55:29.000Z",
   "name": "Skills",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/03-skills.md",
-      "seen": "45c3470ff49232c645bbd1c4839edae3348a6324"
+      "seen": "6c2ab62d2525a207ed4334a51ee276763d8606b3"
     },
     {
       "path": "docs/03-behaviors/04-infra/03-skills.md",

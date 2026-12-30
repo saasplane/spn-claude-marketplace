@@ -2,8 +2,8 @@
   "code": "HOME",
   "slug": "home",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-29T09:28:03.000Z",
-  "updatedAt": "2026-12-29T09:28:03.000Z",
+  "publishedAt": "2026-12-30T17:05:08.000Z",
+  "updatedAt": "2026-12-30T17:05:08.000Z",
   "name": "Home",
   "mtype": "HOME",
   "categoryCode": "ROOT",
@@ -22,7 +22,7 @@
   "restates": [
     {
       "path": "docs/README.md",
-      "seen": "0a3c38c16bbaedf068f01ad4f1d1b10bc19b93b3"
+      "seen": "4e2764a0bb181e6fbd996da8c2efaa62fbaa2a02"
     },
     {
       "path": "CONCEPT.md",
@@ -36,6 +36,11 @@
     "featured": [
       "CONCEPT"
     ],
-    "popular": []
+    "popular": [
+      "DEVEX_PLUGIN",
+      "DEVEX_SKILLS",
+      "DEVEX_HOOKS",
+      "APPS_PLUGIN"
+    ]
   }
 }

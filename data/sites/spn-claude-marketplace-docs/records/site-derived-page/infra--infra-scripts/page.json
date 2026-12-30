@@ -2,8 +2,8 @@
   "code": "INFRA_SCRIPTS",
   "slug": "scripts",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-30T13:55:29.000Z",
+  "updatedAt": "2026-12-30T13:55:29.000Z",
   "name": "Scripts",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/04-scripts.md",
-      "seen": "bbe9bc5ace8d94ea05c62ef77d28578d5c6dc247"
+      "seen": "0de0a19a18ea17af4249941bb7a76207d1372163"
     },
     {
       "path": "docs/03-behaviors/04-infra/04-scripts.md",
