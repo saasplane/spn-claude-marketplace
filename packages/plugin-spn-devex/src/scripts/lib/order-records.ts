@@ -123,6 +123,38 @@ export function addEntry(order: Order, entry: Entry): { order: Order } | { fault
   return { order: { ...order, patch: [...(order.patch ?? []), entry] } };
 }
 
+const seeded = (kind: string, text: string): Step => ({ text, kind, status: "TODO", by: null, at: null, proof: null });
+
+/** The steps every committing order carries: the work, its review, the tests and the landing (commit-and-push, helper-order). */
+export const SEEDED_STEPS: readonly Step[] = [seeded("WRITE", "write the change on its branch"), seeded("REVIEW", "the change reviewer reads it whole; its findings are the proof"), seeded("TEST", "run the tier the change reaches"), seeded("LAND", "merge with the Change and Order trailers")];
+
+/** A new order of a change, PLANNED and no one's, with the seeded steps; `at` is its place among the workstream's orders, which its id carries. */
+export const newOrder = (workstream: string, changeId: string, at: number, over: { title: string; repo: string; dependsOn?: string[] }): Order => ({
+  id: `${workstream}-O${at}`, isActive: true, changeId, order: at, title: over.title, repo: over.repo, runner: null, claimedUntil: null, status: "PLANNED",
+  dependsOn: over.dependsOn ?? [], steps: SEEDED_STEPS.map((one) => ({ ...one })), ledger: [], brief: null, report: null,
+});
+
+/** The text of a step that carries an approved line: its words, then the decision it comes from. The contract's step holds one text, so the decision's id stands at its end. */
+export const stepText = (words: string, decisionId: string): string => `${words.trim()} · decision ${decisionId}`;
+
+/**
+ * `order step add`: an approved line becomes a step of the order (RULE.DEVEX.WORKSPACE.811), placed before its REVIEW step so the review reads it; with no REVIEW step it is last.
+ * Refused once the order has landed, stopped or been reviewed, since the review read no such line; for a REVIEW or LAND step, which every order already carries; and for a line
+ * the order already holds. Returns the order and the step's number.
+ */
+export function stepAdd(order: Order, words: string, decisionId: string, kind: string): { order: Order; n: number } | { fault: string } {
+  if (order.status === "LANDED" || order.status === "STOPPED") return { fault: `${order.id} is ${order.status}; the line goes on another order (\`order add\`).` };
+  if (order.review) return { fault: `${order.id} is reviewed, and its review read no such line; the line goes on another order (\`order add\`).` };
+  if (!present(words)) return { fault: "needs `--words`: the approved line, as the decision says it." };
+  if (!(STEP_KINDS as readonly string[]).includes(kind) || kind === "REVIEW" || kind === "LAND") return { fault: "`--kind` is one of WRITE, GENERATE, TEST, PROVE; an order carries its REVIEW and LAND steps from the start." };
+  const text = stepText(words, decisionId);
+  const held = order.steps.findIndex((one) => one.text === text);
+  if (held >= 0) return { fault: `${order.id} already holds this line, as step ${held + 1}.` };
+  const review = order.steps.findIndex((one) => one.kind === "REVIEW");
+  const at = review < 0 ? order.steps.length : review;
+  return { order: { ...order, steps: [...order.steps.slice(0, at), seeded(kind, text), ...order.steps.slice(at)] }, n: at + 1 };
+}
+
 /** Whether a claim still holds at `now`. */
 export const claimHolds = (order: Order, now: Date): boolean => order.runner !== null && order.claimedUntil !== null && new Date(order.claimedUntil).getTime() > now.getTime();
 

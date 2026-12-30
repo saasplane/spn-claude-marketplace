@@ -7,11 +7,12 @@
 //
 // A change (`WORKSTREAM_CHANGE`) is what answered decisions ask for, in the person's words, and says whether it is additive or breaking; an order carries it out, and
 // every change is written through the dataset command. `change open` takes only ANSWERED decisions, and KPIs only among the workstream's Measures. `change fix` writes a fix change and its one order with the
-// steps every committing order carries (commit-and-push's WRITE, REVIEW, TEST and LAND); a landed change is never reopened, so a fix is always a new change.
+// steps every committing order carries (commit-and-push's WRITE, REVIEW, TEST and LAND); a landed change is never reopened, so a fix is always a new change. The orders of
+// any other change are made by `order add`.
 
 import { existsSync, readFileSync } from "node:fs";
 import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
-import { type Order, logEvent, ordersOf, writeOrder } from "../../lib/order-records.ts";
+import { logEvent, newOrder, ordersOf, writeOrder } from "../../lib/order-records.ts";
 import { CHANGE_IMPACTS, all, datasetFault, listFrom, nextId, oneOf, read, save, writer } from "../../lib/workstream-records.ts";
 
 export const describe = "a change a workstream's answered decisions ask for, and the fix change with its order, written to the workstreams dataset";
@@ -37,11 +38,6 @@ export function changeFault(records: string, workstream: string, decisions: stri
   if (outside.length) return `${outside.join(", ")} ${outside.length === 1 ? "is" : "are"} no Measure of ${workstream}; a change's KPIs are among its workstream's (\`overview write --kpis\`).`;
   return null;
 }
-
-const step = (kind: string, text: string) => ({ text, kind, status: "TODO", by: null, at: null, proof: null });
-
-/** The steps every committing order carries: the work, its review, the tests and the landing (commit-and-push, helper-order). */
-export const SEEDED_STEPS = [step("WRITE", "write the change on its branch"), step("REVIEW", "the change reviewer reads it whole; its findings are the proof"), step("TEST", "run the tier the change reaches"), step("LAND", "merge with the Change and Order trailers")];
 
 function open(args: string[]): number {
   const words = readWords(args, { words: VALUE, decision: VALUE, deliverable: VALUE, kpis: VALUE, impact: VALUE });
@@ -112,9 +108,7 @@ function fix(args: string[]): number {
   const foundIn = words.value("found-in");
   if (foundIn && !read(records, "release", foundIn)) throw new UsageFault(`finds no release \`${foundIn}\`.`);
   const change = changeRecord(nextId(records, "change"), workstream, { words: words.value("words")!.trim(), impact, decisionIds: [], deliverableIds: [deliverableId], kpis: [], status: "RUNNING", isFix: true, foundIn });
-  const orders = ordersOf(records, workstream).length;
-  const order: Order = { id: `${workstream}-O${orders + 1}`, isActive: true, changeId: change.id, order: orders + 1, title: change.words as string, repo: words.value("repo") ?? "", runner: null, claimedUntil: null,
-    status: "PLANNED", dependsOn: [], steps: SEEDED_STEPS.map((one) => ({ ...one })), ledger: [], brief: null, report: null };
+  const order = newOrder(workstream, change.id, ordersOf(records, workstream).length + 1, { title: change.words, repo: words.value("repo") ?? "" });
   save(records, "change", change, login, "fix", { workstream, deliverable: deliverableId });
   writeOrder(records, order);
   logEvent(records, order.id, login, new Date().toISOString(), "created", { change: change.id });
