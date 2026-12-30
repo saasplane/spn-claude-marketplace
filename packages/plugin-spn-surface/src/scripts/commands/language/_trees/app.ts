@@ -145,7 +145,7 @@ function drawing(code: string, c: string, w: W): Drawn {
     case "ENTRY_OVER": return { layout: null, children: [grid([panel(w.title, null, [dataTable(w.heads, w.rows.slice(0, 4))], { full: true }), panel(String(w.rows[1][0]), "Opened from the list", [form([field(w.heads[1], String(w.rows[1][1])), field(w.heads[2], String(w.rows[1][2]))])], { footer: [btn("Save", "PRIMARY", "SOLID"), btn("Cancel", undefined, "OUTLINE")], end: btn(null, undefined, "GHOST", "X", "Close") })], 2, 1, 1)] };
     case "SETUP_INHERITED": return { layout: null, children: [col([pageHead(w.record, "Settings it inherits or overrides", undefined), ...[["Sign-in", "Follows the organization default", [["Method", "Email and password"], ["Session", "12 hours"], ["Two-step", "Required"]], "Set its own"], ["Notifications", "Holds its own values", [["Digest", "Weekly"], ["Quiet hours", "22:00 to 07:00"], ["Channel", "Email"]], "Follow the default"]].map(([t, d, vs, a]) => panel(t as string, d as string, [grid((vs as string[][]).map(([l, v]) => U("DSDataUnit", { label: l, node: v })), 3, 2, 1)], { end: btn(a as string, undefined, "OUTLINE") }))], "LG")] };
     case "LISTING_GROUPS": return { layout: null, children: groups(w, c) };
-    case "HOME_APP": return { layout: null, children: overview(w) };
+    case "APP_HOME": return { layout: null, children: overview(w) };
     case "RECORD_STEPS": {
       const steps = D ? [["Invited", "DONE"], ["Accepted", "DONE"], ["Verified", "WORKING"], ["Active", ""]] : [["Placed", "DONE"], ["Packed", "DONE"], ["On its way", "WORKING"], ["Delivered", ""]];
       const checks = D ? [["Email", "Confirmed"], ["Two-step", "Not set up"], ["Terms", "Accepted"]] : [["Carrier", "Lumen Post"], ["Tracking", "LP-88213"], ["Arrives", "Thursday"]];
