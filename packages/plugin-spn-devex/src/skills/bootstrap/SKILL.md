@@ -101,8 +101,8 @@ Write these in order, before the founder is asked anything more (`RULE.DEVEX.FUN
 
    Every other section is written `PENDING` with its Needed and its Waits on. The layout is kept beside the workstream's record, and the command prints one `spn-devex workstream page add {NNN} --title … --summary …` line for each part of the layout.
 3. **The pages**, by the lines it printed, each run as printed. Each part of a page is added after by `workstream part add <page-id> --kind <kind> --title <text>`. A partner's older arc-shaped workstream, which `open` still reads, prints `arc edit` lines instead, and those are run the old way.
-4. **The decisions**, one `spn-devex workstream decision add {NNN} --kind DIRECTION --words <text> --part <part-id>` for each part, saying the layout opened it, which is the ideate proposal (`RULE.DEVEX.WORKSPACE.539` · MUST · skill:spn-devex/bootstrap). None of them is empty, because every section names what it waits on.
-5. **The previews.** The ideate preview holds the Ground table and the flow round by round, each section with Known, Needed and Waits on; each arc's preview holds its tree of where it lands, each leaf `— not yet decided`. Start each with `spn-devex docs page new arc <path>` and take out every slot it does not fill.
+4. **The decisions**, one `spn-devex workstream decision add {NNN} --kind QUESTION --answered --words <text> --binds <part-id>` for each part, saying the layout opened it, which is the ideate proposal (`RULE.DEVEX.WORKSPACE.539` · MUST · skill:spn-devex/bootstrap). None of them is empty, because every section names what it waits on.
+5. **The previews.** The ideate preview holds the Ground table and the flow round by round, each section with Known, Needed and Waits on; each arc's preview holds its tree of where it lands, each leaf `— not yet decided`. Start each with `spn-devex docs page add arc <path>` and take out every slot it does not fill.
 6. **The Plan rows**: `spn-devex docs cycles write {NNN}`. No stamp is kept on a Plan row, and `spn-devex workstream state check {NNN}` then reads no finding.
 
 **The second workstream, 002, is written the same way**, when the partner takes it, with `--part first-build` and its own subject. **The layout is read-only.** The parts, rounds, sections, views and arcs come from the data, never from you; a change to them is a change to the book and the plugins (`RULE.DEVEX.WORKSPACE.540` · MUST · skill:spn-devex/bootstrap). A part that does not apply is struck, not deleted.
@@ -131,7 +131,7 @@ Write these in order, before the founder is asked anything more (`RULE.DEVEX.FUN
 ```sh
 spn-devex workstream layout answer {NNN} 1.2,1.3 --said "<their words, as they gave them>"
 spn-devex workstream layout decide {NNN} 1.2,1.3          # on their yes
-spn-devex workstream layout strike {NNN} 4.1 --said "<their words>"   # a part that does not apply
+spn-devex workstream layout drop {NNN} 4.1 --words "<their words>"   # a part that does not apply
 spn-devex workstream layout change {NNN} D002 --said "<their new words>"   # reopens every section citing D002
 ```
 

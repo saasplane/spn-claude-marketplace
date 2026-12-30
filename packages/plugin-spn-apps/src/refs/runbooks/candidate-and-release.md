@@ -27,7 +27,7 @@
     {
       "id": "symbols",
       "do": "Generate the symbols for each node before the dry run, since the dry run does not",
-      "command": "spnutils apps gen-symbols",
+      "command": "spnutils apps gen symbols",
       "rule": null
     },
     {
@@ -137,7 +137,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/candidate-and-release.md",
         "section": null,
-        "seen": "8567e084"
+        "seen": "0e96065b"
       }
     ]
   }
@@ -158,7 +158,7 @@ The developer has said go for a release, or a candidate is due before one. A maj
 
 1. Open the release checkout with `spnutils workspace worktree add <number> --release <repo>`, adding `--on develop` for a candidate; every step below runs in `<repo>-release` (RULE.DEVEX.WORKSPACE.780).
 2. Confirm the go. Never begin a release the developer has not asked for.
-3. Run `spnutils apps gen-symbols` per node before anything publishes.
+3. Run `spnutils apps gen symbols` per node before anything publishes.
 4. For a design-system unit or prop the release adds, find its showcase case, and add the case before the dry run where there is none: a unit joins the showcase, and a prop is shown by a case.
 5. Run the change reviewer on the batch before the dry run; ready needs the review report and a passing proof.
 6. *Registry cut.* Check the final phase: it opened on the developer's last review, and this repository's affected full run is green and newer than its last commit (RULE.DEVEX.WORKSPACE.777, RULE.DEVEX.WORKSPACE.778). While the developer still reviews, a release is local, `spnutils apps release --local`, as [the local-release loop](local-release-loop.md) writes it.
@@ -183,7 +183,7 @@ Never `npm publish` or `pnpm publish`; `publish-lockstep` refuses both.
 
 ## Why
 
-SPNHiring 1.10.0 was half published on 12-21. `apps release` publishes package by package, `gen-symbols` failed after six, and the dry run had not run the step that failed. The book says every releasable project publishes together or none does; step 2 is how the tool is brought to that.
+SPNHiring 1.10.0 was half published on 12-21. `apps release` publishes package by package, `gen symbols` failed after six, and the dry run had not run the step that failed. The book says every releasable project publishes together or none does; step 2 is how the tool is brought to that.
 
 The developer, 12-22: "why agent missed showcase for units updates and went for release". Step 3 is the answer: a unit or prop added in the release has its showcase case before the dry run, and not after the release. The rule is [RULE.SUPPORT.SURFACE.408](../../../02-support/03-surface/05-delivery/02-showcase/01-common/01-showcase.md).
 

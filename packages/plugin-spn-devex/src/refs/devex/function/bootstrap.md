@@ -139,7 +139,7 @@ ship with these plugins, beside this file:
 
 | What you are writing | Its shape |
 | --- | --- |
-| an approach page, to argue a piece of work | `spn-devex workstream open` writes it; any other hand page starts from `spn-devex docs page new <arc\|page> <path>` |
+| an approach page, to argue a piece of work | `spn-devex workstream open` writes it; any other hand page starts from `spn-devex docs page add <arc\|page> <path>` |
 | a question you cannot answer alone | [`refs/devex/workspace/docs/decision-cards.md`](../workspace/docs/decision-cards.md) — it is a card, and a card is `div.open` wrapping an `h4` whose id is its number |
 | a construct, a domain face, an overview | [`refs/devex/workspace/docs/doc-sets.md`](../workspace/docs/doc-sets.md) |
 | the markdown and figures inside any of them | [`refs/devex/workspace/docs/blocks.md` and `refs/devex/workspace/docs/figures.md`](../workspace/docs/blocks.md) |

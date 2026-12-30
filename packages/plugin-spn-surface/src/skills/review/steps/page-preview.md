@@ -33,7 +33,7 @@ A page that exists only as a design is rendered from its tree; a page that runs 
 1. **Copy each running page.** After the design language, run `spn-surface page copy <url> <folder> --name <name>` for each page, where `<folder>` is a working folder beside the page. It writes the copy of the running page into `<folder>`, which the preview then draws from. The site is only read, and nothing in it changes. A page that is not running yet is built in the worktree first, never drawn by a second renderer.
 2. **Apply what was decided in the copy only.** The decided sections, media and words are changed in the copy and never in the site, so the site stays as it is until the go. A medium is placed as the design language's section layers say, and a section's background is its own `mediaNode`.
 3. **Write each section's note from its case line.** The case line is the one line a section already has (`site-patterns.md`). A note shows the sample's own words: the question it answers, the rule it shows and where its data comes from.
-4. **Write the preview from the template of its kind.** Make a page with `spn-devex docs page new` from the `surface` template of the page's kind (app, flow, home, language, module, screen or unit), and fill it from the tree: the page's own words and its `::surface-screen` and `::surface-tree` blocks, nothing more.
+4. **Write the preview from the template of its kind.** Make a page with `spn-devex docs page add` from the `surface` template of the page's kind (app, flow, home, language, module, screen or unit), and fill it from the tree: the page's own words and its `::surface-screen` and `::surface-tree` blocks, nothing more.
 
 ## A group of pages
 

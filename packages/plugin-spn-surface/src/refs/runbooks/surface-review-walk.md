@@ -20,7 +20,7 @@
     {
       "id": "walk",
       "do": "Walk every page of the review's list in a headless browser",
-      "command": "spn-devex docs look",
+      "command": "spn-devex docs page look",
       "rule": null
     },
     {
@@ -49,7 +49,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/surface-review-walk.md",
         "section": null,
-        "seen": "73e5981f"
+        "seen": "7612875b"
       }
     ]
   }

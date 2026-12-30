@@ -391,7 +391,7 @@ which the agent drives as a running program.
 **A plugin script never runs `spnutils`, and no file sits between them.** It asks one shared module of the
 plugin for the folder it needs under `~/.saasplane/`. Where the folder is missing, the script stops with one
 line that names the `spnutils` command that makes it, and a hook says nothing: the corpus cache names
-`spnutils workspace init`; `docs look` does not stop, prints that the browser profile is missing and names
+`spnutils workspace init`; `docs page look` does not stop, prints that the browser profile is missing and names
 `spnutils infra organization up --apply`; the stop event stays silent.
 
 **The tool's home folder is the tool's own** (`RULE.DEVEX.UTILS.075` · MUST · skill:spn-devex/build). A developer and an agent are
@@ -405,7 +405,7 @@ automation on a person's default profile, so `infra organization up` provisions 
 holds live credentials for real accounts: never commit it, copy it or print from it.
 
 **Look at a page you built before you hand it over, through one action of the plugin, and never through
-a repository** (`RULE.DEVEX.UTILS.074` · MUST · check:command-shape). The action is `spn-devex docs look <page>`. It loads the page
+a repository** (`RULE.DEVEX.UTILS.074` · MUST · check:command-shape). The action is `spn-devex docs page look <page>`. It loads the page
 from disk in this profile, in light and in dark, with the global Playwright, and reports what the browser
 computed: failed requests, console errors, sideways scroll, and a screenshot. It reports *not checked*
 where no browser is installed. A partner holds the plugin and `spnutils`, and no application repository

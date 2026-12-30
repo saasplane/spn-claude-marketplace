@@ -27,9 +27,9 @@
    | The page is | Its template | Made by | Lives |
    | --- | --- | --- | --- |
    | a workstream's approach page, in the old shape (a workstream of the new shape has none: its first page is the Overview, then a page for each domain it uses, then Delivery, each from the workstream rows below) | none: the tool writes it from its own skeleton | `workstream open`, not a `page new` kind | the workstream's folder, `approach.html` |
-   | an arc's page | none: the `arc` skeleton in the tool's code | `docs page new arc`, or the arc's own write | `notes/<arc>/preview.html` |
+   | an arc's page | none: the `arc` skeleton in the tool's code | `docs page add arc`, or the arc's own write | `notes/<arc>/preview.html` |
    | the index of artifacts, or of an arc's samples | none: drawn from the pages on disk | `docs index write` | the pocket's `index.html`, or `samples/index.html` |
-   | a surface page, for review | none: a `page` | `docs page new page` | `notes/<arc>/samples/` or the pocket's `surface/` |
+   | a surface page, for review | none: a `page` | `docs page add page` | `notes/<arc>/samples/` or the pocket's `surface/` |
    | a page of a Surface site | `refs/devex/workspace/docs/templates/artifacts/surface/`: `home-template.md`, `module-template.md`, `app-template.md`, `flow-template.md` | `spnutils data site page add <site> --kind <page type>` (the Surface page types are HOME, LANGUAGE, TOPIC and CUSTOM; a module, an app and a flow are TOPIC pages; a LANGUAGE page is written by the `language` skill, and a unit, a screen or a CUSTOM page has no template, its blocks being the page) | `data/sites/surface/records/site-page/<id>/body.md`, the slug being the page's path: `home`, `language/…`, `modules/<code>/…`, `apps/<package>/…` |
    | a construct, overview, guide or Concept page | its own template | `docs page write <seat>` from a seat | the pocket's `docs/` or `reports/` folder |
    | `CONCEPT.md` | `refs/devex/workspace/docs/templates/docs/concept/concept-template.md` | copy the template to the repository root; the `ideate` skill's Outline says what Domains holds for the node's kind | the repository root |
@@ -39,7 +39,7 @@
    | a behaviors file | `refs/devex/workspace/docs/templates/docs/behaviors/behaviors-template.md` | copy the template | `docs/03-behaviors/<domain>/<NN-name>.md` |
    | a capability chapter | `refs/devex/workspace/docs/templates/docs/capabilities/capability-template.md` | copy the template | `docs/04-capabilities/<domain>/<package>/<NN-construct>.md` |
    | a guide, a move guide, a test-and-verify guide | `refs/devex/workspace/docs/templates/docs/guides/guide-template.md`, `move-template.md`, `test-and-verify-template.md` | `spnutils data record add <dataset> guide-task`, the guides items dataset's `GUIDE_TASK` record | `data/datasets/<code>/records/guide-task/<id>/body.md`, or `docs/05-guides/` |
-   | a decisions register | `refs/devex/workspace/docs/templates/docs/registers/register-template.md` | copy the template; `spn-devex docs id next` numbers a row | `docs/registers/decisions.md` |
+   | a decisions register | `refs/devex/workspace/docs/templates/docs/registers/register-template.md` | copy the template; `spn-devex docs id take` numbers a row | `docs/registers/decisions.md` |
    | a blog post | `refs/devex/workspace/docs/templates/artifacts/blog/post-template.md` | `spnutils data record add <dataset> blog-post`, the blog items dataset's `BLOG_POST` record | `data/datasets/<code>/records/blog-post/<id>/body.md` |
    | a changelog entry | `refs/devex/workspace/docs/templates/artifacts/changelog/release-template.md` | `spnutils data record add <dataset> changelog-release`, the changelog items dataset's `CHANGELOG_RELEASE` record | `data/datasets/<code>/records/changelog-release/<id>/body.md` |
    | a help article | `refs/devex/workspace/docs/templates/artifacts/help/article-template.md` | `spnutils data record add <dataset> help-article`, the help items dataset's `HELP_ARTICLE` record | `data/datasets/<code>/records/help-article/<id>/body.md` |
@@ -54,9 +54,9 @@
    | an order, in the new shape (front matter: change, order, repository, branch, model, claim, steps WRITE · GENERATE · REVIEW · TEST · PROVE · LAND, blockedBy; sections: the repository and change table, **Patch entries** keyed by kind, **The rule**, **Steps**, **Claim and review**) | the same template | `spn-devex workstream order brief <order>` writes the brief from the order's record, and `order report write` folds the report back | the order's `brief.md` and `report.md`, by reference from its record |
    | a workstreams home | `refs/devex/workspace/docs/templates/artifacts/workstreams/home-template.md` | nothing writes it: the page is drawn from the records, as cards grouped Open, Paused, Backlog and Closed | the `WORKSTREAMS_HOME` page of the site |
    | an arc record | `refs/devex/workspace/docs/templates/workstream/arc-record-template.md` | the `workstream` commands write it; read the template to know the files | `arcs/<arc>/` and `notes/<arc>/` |
-   | anything else | none: the `page` skeleton in the tool's code | `docs page new page` | where its subject is |
+   | anything else | none: the `page` skeleton in the tool's code | `docs page add page` | where its subject is |
 
-2. **Start.** `spn-devex docs page write <seat>` for a page that comes from a seat. `spn-devex docs page new <arc|page> <path> [--name <name>] [--workstream <NNN-subject>] [--arc <arc>]` for a hand page (the two kinds `page new` knows; the book keeps no HTML template for either): it writes the kind's skeleton, fills the workspace's name, the numbered names, the breadcrumb's links, the stylesheet and script links at the newest cut with their hashes, today's date and the arc's and workstream's links, refuses a path that exists, and prints each placeholder still left with the line of the template's comment that explains it. The kinds are the templates': `approach · arc · index · surface-page · construct · overview · guide · hub · report · blocks · page`.
+2. **Start.** `spn-devex docs page write <seat>` for a page that comes from a seat. `spn-devex docs page add <arc|page> <path> [--name <name>] [--workstream <NNN-subject>] [--arc <arc>]` for a hand page (the two kinds `page new` knows; the book keeps no HTML template for either): it writes the kind's skeleton, fills the workspace's name, the numbered names, the breadcrumb's links, the stylesheet and script links at the newest cut with their hashes, today's date and the arc's and workstream's links, refuses a path that exists, and prints each placeholder still left with the line of the template's comment that explains it. The kinds are the templates': `approach · arc · index · surface-page · construct · overview · guide · hub · report · blocks · page`.
 
    Read the page `page new` wrote: the comment at its top says what each placeholder is, and the skeleton holds one heading, one standfirst and one section, which you grow to the sections the page needs. Then open one real page of the same kind and read how deep its sections go and how its subsections nest before you write your own.
 
@@ -64,7 +64,7 @@
 
 4. **Check.** `spn-devex docs page check <file>`: no placeholder, no empty section, no finding. Act on every hint too; a hint is the block or figure the page should have used. Where `docs page write` named an overview it leaves owed, rewrite that overview's sections from the construct page as it now reads, then `spn-devex docs page stamp <overview>`, in the same work and unasked (`RULE.DEVEX.WORKSPACE.581` · MUST · check:doc-check).
 
-5. **Look.** `spn-devex docs look <file>`, in light and in dark, at the Mac widths of the Docs look. A page you have not looked at is a page you have not seen.
+5. **Look.** `spn-devex docs page look <file>`, in light and in dark, at the Mac widths of the Docs look. A page you have not looked at is a page you have not seen.
 
 6. **Hand on.** Link the page where it belongs: an arc's page from the approach page's Plan row, its samples from the arc's page, and a samples folder holds HTML pages only. Hand the developer the page's whole `file:///` address.
 

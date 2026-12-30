@@ -129,6 +129,7 @@ Use the `release` skill (bump `version` in `spinfrapkg.json` → `spnutils infra
 
 - **The warehouse sits behind one provider seam with ClickHouse as the first engine, and only the analytics module reads it** (`RULE.SUPPORT.ANALYTICS.027` · MUST · skill:spn-infra/implement)
 - **The dataset service is one app that Support ships, `DSETS`, turned on by an app row at the level that needs it, and its public deployment reads public datasets through a database role that cannot see a private row** (`RULE.SUPPORT.APPS.362` · MUST · skill:spn-infra/implement)
+- **The dataset service is versioned like any app: its API moves with Support's release, and its build is deployed by digest** (`RULE.SUPPORT.APPS.374` · MUST · skill:spn-infra/implement)
 - **SCM and CLOUD are the two ports a blueprint library fills** (`RULE.SUPPORT.INFRA.007` · MUST · skill:spn-infra/implement)
 - **A capability is either typed and created by SaaS Plane, or it sits outside the estate completely. There is no third answer** (`RULE.SUPPORT.INFRA.012` · MUST · skill:spn-infra/implement)
 - **shipped, not authored** (`RULE.SUPPORT.INFRA.013` · MUST · skill:spn-infra/implement)
@@ -209,3 +210,6 @@ Use the `release` skill (bump `version` in `spinfrapkg.json` → `spnutils infra
 - **An organization's admission always trusts exactly two signers, its own pipeline and SaaS Plane's release signer, and both are derived, never written** (`RULE.SUPPORT.INFRA.183` · MUST · skill:spn-infra/implement)
 - **Only what deploy copies from a repository has a row** (`RULE.SUPPORT.INFRA.184` · MUST · skill:spn-infra/implement)
 - **A shared store is read only by the environments of its own workload, and no level reaches across the boundaries the levels draw** (`RULE.SUPPORT.INFRA.185` · MUST · skill:spn-infra/implement)
+- **A released version of a dataset or a site is an unchanging snapshot under `{root}/artifacts/{sites,datasets}/{code}/{version}/`, read by its exact version or through the pointer `releases/{env}/{code}`** (`RULE.SUPPORT.INFRA.187` · MUST · skill:spn-infra/implement)
+- **A docs site opts in to a menu of its majors with `"versions": { "keep": 2 }` on its estate row, and deploy writes `versions.json` beside the pointer** (`RULE.SUPPORT.INFRA.188` · MUST · skill:spn-infra/implement)
+- **A dataset or a site ships by a bump, a release, a deploy and, when it must, a rollback, and no step of it is a code release** (`RULE.SUPPORT.INFRA.189` · MUST · skill:spn-infra/implement)

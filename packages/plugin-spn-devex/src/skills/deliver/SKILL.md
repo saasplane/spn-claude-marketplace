@@ -119,6 +119,7 @@ Report: which gates ran with their actual output, what version was produced, wha
 - **The store is cleaned at two points, and never while work is under way** (`RULE.DEVEX.FUNCTION.136` · MUST · skill:spn-devex/deliver)
 - **A plugin has a local release too** (`RULE.DEVEX.FUNCTION.144` · MUST · skill:spn-devex/deliver)
 - **A command-line build is installed from the store, and put back from the registry, by one command each** (`RULE.DEVEX.FUNCTION.145` · MUST · skill:spn-devex/deliver)
+- **A rename lands in one Support major with its move guide, with no alias and no old spelling kept** (`RULE.DEVEX.UTILS.572` · MUST · skill:spn-devex/deliver)
 - **spnutils and the plugin ship on their own trains, so Support 5.50.0 goes out first and plugins 0.89.0 after it** (`RULE.DEVEX.WORKSPACE.343` · MUST · skill:spn-devex/deliver)
 - **A bundle is stamped `X.Y.Z-dev.N` on develop, `X.Y.Z-rc.N` for each qa or uat round, and `X.Y.Z` at release, and the release is the candidate copied and never rebuilt** (`RULE.DEVEX.WORKSPACE.655` · MUST · skill:spn-devex/deliver)
 - **A pull request is previewed as a bundle, privately, and the preview goes with the request** (`RULE.DEVEX.WORKSPACE.659` · MUST · skill:spn-devex/deliver)
@@ -129,3 +130,5 @@ Report: which gates ran with their actual output, what version was produced, wha
 - **Some files are never committed, and a few habits keep a commit whole** (`RULE.DEVEX.WORKSPACE.757` · MUST · skill:spn-devex/deliver)
 - **A pull request lands only after every pull request it depends on has landed** (`RULE.DEVEX.WORKSPACE.759` · MUST · skill:spn-devex/deliver)
 - **A release is cut from `<repo>-release`, the set's own release checkout** (`RULE.DEVEX.WORKSPACE.780` · MUST · skill:spn-devex/deliver)
+- **The plugin plans and approves a release, and `ship` only calls `spnutils` in chain order** (`RULE.DEVEX.WORKSPACE.794` · MUST · skill:spn-devex/deliver)
+- **The renames land in one plugin release with the book, the runbooks and the hooks, and no alias answers** (`RULE.DEVEX.WORKSPACE.796` · MUST · skill:spn-devex/deliver)
