@@ -2,8 +2,8 @@
   "code": "SURFACE_PLUGIN",
   "slug": "plugin",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-30T13:55:29.000Z",
+  "updatedAt": "2026-12-30T13:55:29.000Z",
   "name": "The Plugin",
   "mtype": "SEAT",
   "categoryCode": "SURFACE",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/02-surface/01-plugin.md",
-      "seen": "dd6c2e36f6fef4ccc74d2adb69561b8c14ceeaa1"
+      "seen": "2f24e925bc6093a4b63ef9356e74db89390a4ddb"
     },
     {
       "path": "docs/03-behaviors/02-surface/01-plugin.md",
@@ -298,7 +298,7 @@
             }
           ]
         },
-        "url": "assets/figures/c7b226950fd1b731.svg"
+        "url": "assets/figures/f794e7388c915f92.svg"
       },
       {
         "mtype": "HEADING",

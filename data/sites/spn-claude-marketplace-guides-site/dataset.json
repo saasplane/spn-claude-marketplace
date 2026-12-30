@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
   "code": "spn-claude-marketplace-guides-site",
   "name": "Marketplace guides guides",
+  "version": "1.0.0",
   "description": "The guides site of spn-claude-marketplace: its settings and its own pages. Its items are in foundation-guides.",
   "referenceDate": null,
   "owner": "FOUNDATION",

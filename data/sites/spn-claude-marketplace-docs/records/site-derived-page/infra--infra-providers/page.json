@@ -2,8 +2,8 @@
   "code": "INFRA_PROVIDERS",
   "slug": "providers",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-30T13:55:29.000Z",
+  "updatedAt": "2026-12-30T13:55:29.000Z",
   "name": "Providers",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/06-providers.md",
-      "seen": "05d97c2371e39e0c2004b5c80d8d87cc388a5381"
+      "seen": "a02f1fff1f4f9a2adc1caa846644412c4fcfc0ff"
     },
     {
       "path": "docs/03-behaviors/04-infra/06-providers.md",

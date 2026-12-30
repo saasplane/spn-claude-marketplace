@@ -7,7 +7,7 @@
   "categoryCode": "ROOT",
   "language": "en-US",
   "title": "Rules",
-  "description": "44 rules the book states, each with its weight, one line and the page that states it.",
+  "description": "51 rules the book states, each with its weight, one line and the page that states it.",
   "tagCodes": [],
   "personaCodes": [],
   "authorCodes": [],
@@ -42,7 +42,7 @@
             {
               "code": "devex",
               "label": "spn-devex",
-              "count": 44
+              "count": 51
             }
           ]
         },
@@ -165,6 +165,22 @@
               "searchHref": "/search?q=RULE.DEVEX.AGENT.170"
             },
             {
+              "id": "rule-rule-devex-agent-205",
+              "word": "RULE.DEVEX.AGENT.205",
+              "title": "RULE.DEVEX.AGENT.205",
+              "eyebrow": "spn-devex · Agent",
+              "area": "devex",
+              "meaning": "Why — *a reviewer the agent has to remember is a reviewer that is not launched (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.AGENT.205"
+            },
+            {
               "id": "rule-rule-devex-agent-238",
               "word": "RULE.DEVEX.AGENT.238",
               "title": "RULE.DEVEX.AGENT.238",
@@ -195,11 +211,27 @@
               "href": "",
               "uses": [],
               "searchHref": "/search?q=RULE.DEVEX.AGENT.240"
+            },
+            {
+              "id": "rule-rule-devex-agent-248",
+              "word": "RULE.DEVEX.AGENT.248",
+              "title": "RULE.DEVEX.AGENT.248",
+              "eyebrow": "spn-devex · Agent",
+              "area": "devex",
+              "meaning": "What — a reply that calls a workstream, an arc or everything done is sent back once with no Audit: <n> landed · <n> partial · <n> not landed · <n> superseded line; so is a showcase called ready after a package build with no spnutils apps gen symbols since...",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.AGENT.248"
             }
           ]
         },
         "fallback": {
-          "text": "RULE.DEVEX.AGENT.034, RULE.DEVEX.AGENT.100, RULE.DEVEX.AGENT.103, RULE.DEVEX.AGENT.113, RULE.DEVEX.AGENT.163, RULE.DEVEX.AGENT.170, RULE.DEVEX.AGENT.238, RULE.DEVEX.AGENT.240"
+          "text": "RULE.DEVEX.AGENT.034, RULE.DEVEX.AGENT.100, RULE.DEVEX.AGENT.103, RULE.DEVEX.AGENT.113, RULE.DEVEX.AGENT.163, RULE.DEVEX.AGENT.170, RULE.DEVEX.AGENT.205, RULE.DEVEX.AGENT.238, RULE.DEVEX.AGENT.240, RULE.DEVEX.AGENT.248"
         }
       },
       {
@@ -214,6 +246,38 @@
         "data": {
           "mtype": "GLOSSARY_LETTER",
           "entries": [
+            {
+              "id": "rule-rule-devex-function-082",
+              "word": "RULE.DEVEX.FUNCTION.082",
+              "title": "RULE.DEVEX.FUNCTION.082",
+              "eyebrow": "spn-devex · Function",
+              "area": "devex",
+              "meaning": "Why — *two proofs side by side starve each other, and two against one repository read each other's result files (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.FUNCTION.082"
+            },
+            {
+              "id": "rule-rule-devex-function-129",
+              "word": "RULE.DEVEX.FUNCTION.129",
+              "title": "RULE.DEVEX.FUNCTION.129",
+              "eyebrow": "spn-devex · Function",
+              "area": "devex",
+              "meaning": "Why — *a table created in one migration and altered in another is said in two places, and its data is reset anyway (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.FUNCTION.129"
+            },
             {
               "id": "rule-rule-devex-function-143",
               "word": "RULE.DEVEX.FUNCTION.143",
@@ -249,7 +313,7 @@
           ]
         },
         "fallback": {
-          "text": "RULE.DEVEX.FUNCTION.143, RULE.DEVEX.FUNCTION.146"
+          "text": "RULE.DEVEX.FUNCTION.082, RULE.DEVEX.FUNCTION.129, RULE.DEVEX.FUNCTION.143, RULE.DEVEX.FUNCTION.146"
         }
       },
       {
@@ -825,11 +889,59 @@
               "href": "",
               "uses": [],
               "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.783"
+            },
+            {
+              "id": "rule-rule-devex-workspace-806",
+              "word": "RULE.DEVEX.WORKSPACE.806",
+              "title": "RULE.DEVEX.WORKSPACE.806",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *a review link that dies when the window closes sends the developer to an empty page (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.806"
+            },
+            {
+              "id": "rule-rule-devex-workspace-807",
+              "word": "RULE.DEVEX.WORKSPACE.807",
+              "title": "RULE.DEVEX.WORKSPACE.807",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "What — a reply that calls a workstream, an arc or everything done is sent back once with no Audit: <n> landed · <n> partial · <n> not landed · <n> superseded line; so is a showcase called ready after a package build with no spnutils apps gen symbols since (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.807"
+            },
+            {
+              "id": "rule-rule-devex-workspace-808",
+              "word": "RULE.DEVEX.WORKSPACE.808",
+              "title": "RULE.DEVEX.WORKSPACE.808",
+              "eyebrow": "spn-devex · Workspace",
+              "area": "devex",
+              "meaning": "Why — *a workstream was called done with decided items nobody had looked for (",
+              "definedOn": {
+                "name": "Hooks in spn-devex",
+                "href": ""
+              },
+              "contract": "MUST",
+              "href": "",
+              "uses": [],
+              "searchHref": "/search?q=RULE.DEVEX.WORKSPACE.808"
             }
           ]
         },
         "fallback": {
-          "text": "RULE.DEVEX.WORKSPACE.058, RULE.DEVEX.WORKSPACE.069, RULE.DEVEX.WORKSPACE.117, RULE.DEVEX.WORKSPACE.142, RULE.DEVEX.WORKSPACE.187, RULE.DEVEX.WORKSPACE.189, RULE.DEVEX.WORKSPACE.197, RULE.DEVEX.WORKSPACE.206, RULE.DEVEX.WORKSPACE.207, RULE.DEVEX.WORKSPACE.212, RULE.DEVEX.WORKSPACE.228, RULE.DEVEX.WORKSPACE.229, RULE.DEVEX.WORKSPACE.233, RULE.DEVEX.WORKSPACE.238, RULE.DEVEX.WORKSPACE.239, RULE.DEVEX.WORKSPACE.247, RULE.DEVEX.WORKSPACE.251, RULE.DEVEX.WORKSPACE.307, RULE.DEVEX.WORKSPACE.318, RULE.DEVEX.WORKSPACE.320, RULE.DEVEX.WORKSPACE.328, RULE.DEVEX.WORKSPACE.469, RULE.DEVEX.WORKSPACE.471, RULE.DEVEX.WORKSPACE.472, RULE.DEVEX.WORKSPACE.554, RULE.DEVEX.WORKSPACE.753, RULE.DEVEX.WORKSPACE.756, RULE.DEVEX.WORKSPACE.757, RULE.DEVEX.WORKSPACE.762, RULE.DEVEX.WORKSPACE.775, RULE.DEVEX.WORKSPACE.779, RULE.DEVEX.WORKSPACE.783"
+          "text": "RULE.DEVEX.WORKSPACE.058, RULE.DEVEX.WORKSPACE.069, RULE.DEVEX.WORKSPACE.117, RULE.DEVEX.WORKSPACE.142, RULE.DEVEX.WORKSPACE.187, RULE.DEVEX.WORKSPACE.189, RULE.DEVEX.WORKSPACE.197, RULE.DEVEX.WORKSPACE.206, RULE.DEVEX.WORKSPACE.207, RULE.DEVEX.WORKSPACE.212, RULE.DEVEX.WORKSPACE.228, RULE.DEVEX.WORKSPACE.229, RULE.DEVEX.WORKSPACE.233, RULE.DEVEX.WORKSPACE.238, RULE.DEVEX.WORKSPACE.239, RULE.DEVEX.WORKSPACE.247, RULE.DEVEX.WORKSPACE.251, RULE.DEVEX.WORKSPACE.307, RULE.DEVEX.WORKSPACE.318, RULE.DEVEX.WORKSPACE.320, RULE.DEVEX.WORKSPACE.328, RULE.DEVEX.WORKSPACE.469, RULE.DEVEX.WORKSPACE.471, RULE.DEVEX.WORKSPACE.472, RULE.DEVEX.WORKSPACE.554, RULE.DEVEX.WORKSPACE.753, RULE.DEVEX.WORKSPACE.756, RULE.DEVEX.WORKSPACE.757, RULE.DEVEX.WORKSPACE.762, RULE.DEVEX.WORKSPACE.775, RULE.DEVEX.WORKSPACE.779, RULE.DEVEX.WORKSPACE.783, RULE.DEVEX.WORKSPACE.806, RULE.DEVEX.WORKSPACE.807, RULE.DEVEX.WORKSPACE.808"
         }
       }
     ]

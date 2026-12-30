@@ -2,8 +2,8 @@
   "code": "INFRA_PLUGIN",
   "slug": "plugin",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-30T13:55:29.000Z",
+  "updatedAt": "2026-12-30T13:55:29.000Z",
   "name": "Plugin",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/01-plugin.md",
-      "seen": "2010bd7b5deb19e4647f2dc2f1a35e0595c38013"
+      "seen": "e6864c4009b9af8b760b78a2c31e6abbe355716a"
     },
     {
       "path": "docs/03-behaviors/04-infra/01-plugin.md",
@@ -378,7 +378,7 @@
             }
           ]
         },
-        "url": "assets/figures/caec9126e1c35409.svg"
+        "url": "assets/figures/4c3d8237e1e27194.svg"
       },
       {
         "mtype": "HEADING",

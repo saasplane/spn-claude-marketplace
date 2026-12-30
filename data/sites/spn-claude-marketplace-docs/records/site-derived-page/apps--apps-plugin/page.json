@@ -2,8 +2,8 @@
   "code": "APPS_PLUGIN",
   "slug": "plugin",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-30T13:55:29.000Z",
+  "updatedAt": "2026-12-30T13:55:29.000Z",
   "name": "The Plugin",
   "mtype": "SEAT",
   "categoryCode": "APPS",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/03-apps/01-plugin.md",
-      "seen": "1e9779f34c7d5da92619574ef9d74537cd068367"
+      "seen": "57c7aa401d41d6b589efc5ceea140ba37d0287bf"
     },
     {
       "path": "docs/03-behaviors/03-apps/01-plugin.md",
@@ -331,7 +331,7 @@
             }
           ]
         },
-        "url": "assets/figures/863c088eea0a2088.svg"
+        "url": "assets/figures/5d4392e3dd45c30d.svg"
       },
       {
         "mtype": "HEADING",

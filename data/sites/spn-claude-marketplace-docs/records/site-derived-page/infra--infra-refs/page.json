@@ -2,8 +2,8 @@
   "code": "INFRA_REFS",
   "slug": "refs",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-30T13:55:29.000Z",
+  "updatedAt": "2026-12-30T13:55:29.000Z",
   "name": "Refs",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/05-refs.md",
-      "seen": "1fa1e532aa4c4277db8b1ace396504c87dd3770c"
+      "seen": "2fdf6c7f6c12934c8204617ddf1baa6cdf60996f"
     },
     {
       "path": "docs/03-behaviors/04-infra/05-refs.md",

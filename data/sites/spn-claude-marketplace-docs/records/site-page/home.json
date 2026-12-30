@@ -9,6 +9,14 @@
   "keywords": [],
   "media": null,
   "sections": null,
-  "picks": null,
+  "picks": {
+    "featured": [],
+    "popular": [
+      "DEVEX_PLUGIN",
+      "DEVEX_SKILLS",
+      "DEVEX_HOOKS",
+      "APPS_PLUGIN"
+    ]
+  },
   "body": null
 }

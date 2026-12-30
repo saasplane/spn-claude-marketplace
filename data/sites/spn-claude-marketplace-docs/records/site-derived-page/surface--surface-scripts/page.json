@@ -2,8 +2,8 @@
   "code": "SURFACE_SCRIPTS",
   "slug": "scripts",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-29T15:16:40.000Z",
-  "updatedAt": "2026-12-29T15:16:40.000Z",
+  "publishedAt": "2026-12-30T13:55:29.000Z",
+  "updatedAt": "2026-12-30T13:55:29.000Z",
   "name": "Scripts",
   "mtype": "SEAT",
   "categoryCode": "SURFACE",
@@ -33,11 +33,11 @@
   "restates": [
     {
       "path": "docs/02-constructs/02-surface/04-scripts.md",
-      "seen": "13fd7d1e86e939a9431ddaacb26a5f012fadf87e"
+      "seen": "e38ba5e3935bef45b22f3e2b08d175a882250b79"
     },
     {
       "path": "docs/03-behaviors/02-surface/04-scripts.md",
-      "seen": "6398122cc8457e93edf458582571d9ef94911e44"
+      "seen": "33e9ec42f576f91ed1054c39b66e7dfcc374db8a"
     }
   ],
   "body": {

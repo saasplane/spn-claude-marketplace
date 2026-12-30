@@ -2,8 +2,8 @@
   "code": "APPS_SCRIPTS",
   "slug": "scripts",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-30T13:55:29.000Z",
+  "updatedAt": "2026-12-30T13:55:29.000Z",
   "name": "Scripts",
   "mtype": "SEAT",
   "categoryCode": "APPS",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/03-apps/04-scripts.md",
-      "seen": "257f8ad4cdfff8563d083b6a3be6c10d2cf1e304"
+      "seen": "53ad409f50393b01cec92d52e2aa535bea7461df"
     },
     {
       "path": "docs/03-behaviors/03-apps/04-scripts.md",
