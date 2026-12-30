@@ -1,9 +1,12 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An order's `patch/` holds entries (RULE.DEVEX.WORKSPACE.326)
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-//   spn-devex workstream status [--me] [--since <yyyy-mm-dd>]
+//   spn-devex workstream status [<workstream>] [--json]
+//   spn-devex workstream status --me [--since <yyyy-mm-dd>]
 //
-// Reads the records of the workstreams dataset and nothing else (no transcript): what needs the signed-in person (PROPOSED decisions whose decider they are, or whose workstream
+// WHERE EVERYTHING STANDS, READ (RULE.DEVEX.WORKSPACE.790): a change is never made through it. With no option it prints a line for each open and backlog
+// workstream of arcs (or the one named; `--json` as data), then the dataset's part below. `--me` and `--since` read the records of the workstreams dataset
+// and nothing else (no transcript): what needs the signed-in person (PROPOSED decisions whose decider they are, or whose workstream
 // they own where none is named, oldest first, at most three in full and then "and N more"), what is in flight (the orders running, with their runners and claim expiry, and the
 // changes not yet shipped), and the decisions made since a day.
 
@@ -11,8 +14,9 @@ import { FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-suppor
 import { all, writer } from "../../lib/workstream-records.ts";
 import { fetchRecords } from "../../lib/record-share.ts";
 import { ordersOf, readOrder } from "../../lib/order-records.ts";
+import { showStandings } from "./state.ts";
 
-export const describe = "what needs you, what is in flight and what was decided since, read from the workstreams dataset";
+export const describe = "where everything stands: each workstream's arcs, what needs you, what is in flight and what was decided since";
 
 const SHOWN = 3;
 
@@ -22,13 +26,23 @@ export function needsYou(decisions: readonly any[], ownerOf: (workstream: string
     .sort((a, b) => String(a.said).localeCompare(String(b.said)) || String(a.id).localeCompare(String(b.id)));
 }
 
-export const usage = "[--me] [--since <yyyy-mm-dd>]";
+export const usage = "[<workstream>] [--json] | --me [--since <yyyy-mm-dd>]";
 
 export function run(args: string[]): number {
-  const words = readWords(args, { me: FLAG, since: VALUE });
+  const words = readWords(args, { me: FLAG, since: VALUE, json: FLAG });
   const since = words.value("since");
+  if (words.paths.length > 1) throw new UsageFault("takes one workstream.");
+  // THE ARCS' STANDING comes first, unless the person asked for the dataset's part alone (`--me`, `--since`).
+  const datasetOnly = words.given("me") || since !== null;
+  if (!datasetOnly) {
+    showStandings(words.paths[0], words.given("json"));
+    if (words.paths.length || words.given("json")) return 0;
+  }
   if (since !== null && !/^\d{4}-\d{2}-\d{2}$/.test(since)) throw new UsageFault("`--since` takes a day, as `2026-12-28`.");
-  const { records, login } = writer();
+  // A workspace with no dataset beside it has only the arcs' standing, already printed.
+  let held: ReturnType<typeof writer>;
+  try { held = writer(); } catch (thrown) { if (!datasetOnly && thrown instanceof UsageFault) return 0; throw thrown; }
+  const { records, login } = held;
   const stale = fetchRecords(records);
   if (stale !== null) console.log(`note: ${stale}`);
   const workstreams = all(records, "workstream") as any[];

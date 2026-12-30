@@ -114,13 +114,13 @@ console.log("\n=== 007 — a planning job is never a step: it leaves a decided a
   ok("a step that waited on the row no longer names it as a blocker", (read("N003").rows[0].blockedBy ?? []).length === 0, JSON.stringify(read("N003").rows));
   ok("green: both arcs now read DECIDED", arcStatus(read("N002")) === "DECIDED" && arcStatus(read("N003")) === "DECIDED" && read("N002").status === "DECIDED");
   ok("each row becomes one line on its arc's log, with the title it read",
-    log("N002").filter((line) => line.kind === "discarded").length === 1 && log("N002").some((line) => line.kind === "discarded" && line.row === "0" && /plugin migration 007/.test(line.note) && line.note.includes("question 0"))
-      && log("N003").some((line) => line.kind === "discarded" && line.note.includes("notes/N003/preview.html")), JSON.stringify([log("N002"), log("N003")]));
+    log("N002").filter((line) => line.kind === "dropped").length === 1 && log("N002").some((line) => line.kind === "dropped" && line.row === "0" && /plugin migration 007/.test(line.note) && line.note.includes("question 0"))
+      && log("N003").some((line) => line.kind === "dropped" && line.note.includes("notes/N003/preview.html")), JSON.stringify([log("N002"), log("N003")]));
   ok("an arc with a landed build step, an arc never decided, a row not landed and a closed workstream stay as they are",
     ["N004", "N005", "N006"].every((id, at) => readFileSync(join(ws, "arcs", id, "state.json"), "utf8") === untouched[at])
       && readFileSync(join(closed, "state.json"), "utf8") === closedText && lines.length === 2, lines.join(" | "));
   const again = m007.script(root);
-  ok("green: 007 then finds nothing, and a second run writes nothing", m007.check(root).length === 0 && again.length === 0 && log("N002").filter((line) => line.kind === "discarded").length === 1, again.join(" | "));
+  ok("green: 007 then finds nothing, and a second run writes nothing", m007.check(root).length === 0 && again.length === 0 && log("N002").filter((line) => line.kind === "dropped").length === 1, again.join(" | "));
   const { arcFaults } = await import("../../../../src/scripts/lib/workstream-schema.ts");
   ok("every arc it wrote holds to the schema", ["N002", "N003"].every((id) => arcFaults(read(id)).length === 0), arcFaults(read("N002")).concat(arcFaults(read("N003"))).join("; "));
 }
@@ -228,7 +228,7 @@ console.log("\n=== 002 — an arc's notes folder holds the five, and nothing els
       && two.found.some((place) => /^open\/031-probe\/notes\/N001\/parked-cards\.md → .*questions\.jsonl/.test(place)), two.found.join(" | "));
   ok("a closed workstream is never read", !two.found.some((place) => place.includes("020-done")));
   ok("its steps fold card files into questions.jsonl after a check for duplicates, and rewrite links first",
-    m002.steps.some((step) => /duplicate/.test(step) && /question raise/.test(step)) && m002.steps.some((step) => /move table/.test(step) && /links?/.test(step)));
+    m002.steps.some((step) => /duplicate/.test(step) && /decision raise/.test(step)) && m002.steps.some((step) => /move table/.test(step) && /links?/.test(step)));
   const owed = applyMigrations(root, MIGRATIONS, ["002"], true);
   ok("red: write 002 refuses while 001 is pending, and 001 has nothing to do here so it is recorded as it passes, and 002 is not",
     owed.code === 1 && owed.out[0] === "001 · recorded · nothing to do" && owed.out.some((line) => line.startsWith("002 · not recorded")), owed.out.join(" | "));
@@ -372,16 +372,16 @@ console.log("\n=== 005 — no row writes a plan, and the stamp follows the arc's
   const closedText = readFileSync(join(closed, "state.json"), "utf8");
   const found = m005.check(root);
   ok("red: 005 names the arc whose row 0 writes the plan and whose Cycles row carries the stamp of its rows",
-    found.length === 1 && found[0] === "open/031-probe/arcs/N001: row 0 writes plan.md → discarded · a stamp of its rows → its goal, title and repositories", found.join(" | "));
+    found.length === 1 && found[0] === "open/031-probe/arcs/N001: row 0 writes plan.md → dropped · a stamp of its rows → its goal, title and repositories", found.join(" | "));
   const lines = m005.script(root);
   const after = arcFromWire(JSON.parse(readFileSync(join(ws, "arcs", "N001", "state.json"), "utf8")));
   const { arcStamp, stampsOn } = await import("../../../../src/scripts/lib/workstream.ts");
   const page = readFileSync(join(ws, "approach.html"), "utf8");
   ok("its script takes row 0 out, and out of every blockedBy that named it",
     !after.rows.some((row) => row.id === "0") && after.rows.find((row) => row.id === "1").blockedBy.length === 0, JSON.stringify(after.rows));
-  ok("the arc's log keeps the row's words in one discarded line",
+  ok("the arc's log keeps the row's words in one dropped line",
     readFileSync(join(ws, "arcs", "N001", "log.jsonl"), "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line))
-      .some((line) => line.kind === "discarded" && line.row === "0" && line.note.includes("write notes/N001/plan.md")));
+      .some((line) => line.kind === "dropped" && line.row === "0" && line.note.includes("write notes/N001/plan.md")));
   ok("the Plan row is restamped from the arc's goal, title and repositories", stampsOn(page).get("N001")?.stamp === arcStamp(after), lines.join(" | "));
   ok("a plan row that landed, and a closed workstream, stay as they are",
     arcFromWire(JSON.parse(readFileSync(join(ws, "arcs", "N002", "state.json"), "utf8"))).rows.some((row) => row.id === "0")
@@ -432,8 +432,8 @@ console.log("\n=== 006 — the state's version 2: the developer's words stored, 
   ok("on a decided arc every design row becomes change, landed or not", read("N005").rows.every((row) => row.kind === "change") && read("N005").rows.length === 2);
   const log = (id) => existsSync(join(ws, "arcs", id, "log.jsonl"))
     ? readFileSync(join(ws, "arcs", id, "log.jsonl"), "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line)) : [];
-  ok("each status moved is one status line in the log, and no row is discarded",
-    !log("N004").some((line) => line.kind === "discarded")
+  ok("each status moved is one status line in the log, and no row is dropped",
+    !log("N004").some((line) => line.kind === "dropped")
       && log("N002").some((line) => line.kind === "status" && line.note === "HELD → DECIDED · plugin migration 006 · wait: waits on q4"), JSON.stringify([log("N004"), log("N002")]));
   ok("an arc at version 2 and a closed workstream stay as they are",
     readFileSync(join(ws, "arcs", "N001", "state.json"), "utf8") === current && readFileSync(join(closed, "state.json"), "utf8") === closedText);

@@ -4,14 +4,17 @@
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 // Input takes either case (`q28`, `Q28`, `036/Q28`); a stored id stays lowercase and everything printed or logged names the card with the capital.
 //
-//   spn-devex workstream question list [<workstream>] [--state open|answered|withdrawn|all] [--every]
-//   spn-devex workstream question raise <workstream>/<arc> --file card.json
-//   spn-devex workstream question show Q<n> --in <notes/<arc>/arc.html>
-//   spn-devex workstream question brief <workstream>/Q<n>
-//   spn-devex workstream question answer Q<n> --key A --words "…" [--entries E7,E9]
-//   spn-devex workstream question cite Q<n> --entries E7,E9|none
-//   spn-devex workstream question land Q<n> --in <doc>[#line]      the line of the docs that took the answer (RULE.DEVEX.WORKSPACE.676)
-//   spn-devex workstream question withdraw Q<n> --words "…"
+//   spn-devex workstream decision raise <workstream>/<arc> --kind QUESTION --file card.json | --template
+//   spn-devex workstream decision show Q<n> --in <notes/<arc>/arc.html>
+//   spn-devex workstream decision brief <workstream>/Q<n>
+//   spn-devex workstream decision answer Q<n> --key A --words "…" [--entries E7,E9]
+//   spn-devex workstream decision cite Q<n> --entries E7,E9|none
+//   spn-devex workstream decision land Q<n> --in <doc>[#line]      the line of the docs that took the answer (RULE.DEVEX.WORKSPACE.676)
+//   spn-devex workstream decision drop Q<n> --words "…" [--by Q<m>]
+//   spn-devex workstream decision list [<workstream>] [--kind QUESTION] [--state open|answered|dropped|all] [--every]
+//
+// THIS FILE IS THE QUESTION KIND OF `decision` (RULE.DEVEX.WORKSPACE.791): `decision.ts` is the one command and calls the functions below for a
+// QUESTION of an arc-shaped workstream. It is a helper (its name starts with `_`), so the entry never dispatches it.
 //
 // The only writers of `questions.jsonl`. Each write renders every page's `open` block from the
 // records, so a card is the same wherever it stands and leaves every page in the same write.
@@ -26,10 +29,10 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { basename, resolve } from "node:path";
-import { type Action, FLAG, VALUE, UsageFault, readAddress, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { FLAG, VALUE, UsageFault, readAddress, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import {
-  approachOf, arcIdsOf, findWorkstream, fromWorkstream, inline, logEvent, now, questionsFileOf, readArc, readQuestions, readSheet, resolveRef, sheetFileOf, whatEntryOf,
-  workspaceOf, workstreamsOf, writeJsonl, writeOpenBlocks, writeWhole,
+  approachOf, arcIdsOf, fromWorkstream, inline, logEvent, now, questionsFileOf, readArc, readQuestions, readSheet, resolveRef, sheetFileOf, whatEntryOf,
+  workspaceOf, writeJsonl, writeOpenBlocks, writeWhole,
 } from "../../lib/workstream.ts";
 import { readGo } from "../../lib/go-plan.ts";
 import { isFile } from "../../lib/payload.ts";
@@ -37,13 +40,10 @@ import { PANELS_BLIND, raiseFaults, runningWorkFault } from "../../checks/questi
 import { panelsVisible } from "../../checks/split-plan.ts";
 import { QUESTION_ID, RECORD_VERSION, cardFaults, cardId, cardName, type Card, type Question } from "../../lib/workstream-schema.ts";
 import { precedentLines } from "../../lib/precedent.ts";
-import { windowWorkstreams } from "../../lib/window.ts";
 import { loopEvent } from "../../lib/loop-log.ts";
 import { workspaceRoot } from "../../../../../plugin-support-lib/src/lib/timing.ts";
-import { afterWrite, arcNamed, arcSignatures, listOf, refreshIfMoved, typed } from "./_shared.ts";
+import { afterWrite, arcNamed, arcSignatures, listOf, refreshIfMoved, typed, workstreamNamed as workstreamNamedFor } from "./_shared.ts";
 import { actions as goActions } from "./go.ts";
-
-export const describe = "a question card, from raised to answered or withdrawn: the record and every page's Open";
 
 /** The next question number: one past the highest the records hold or the approach page carries as an anchor. */
 export function nextQuestionId(records: readonly Question[], page: string): string {
@@ -73,37 +73,71 @@ function finish(ws: string, records: Question[]): string[] {
   return [...skipped.map((line) => `! ${line}`), ...afterWrite(ws)];
 }
 
-/** What a card's What may cite: a file and line (`scripts/commands/workstream/question.ts:68`) or a fact id (`f9`). */
+/** What a card's What may cite: a file and line (`scripts/commands/workstream/decision.ts:68`) or a fact id (`f9`). */
 const CITATION = /[\w./-]+\.\w+:\d+|(?<![\w`])f\d+\b/;
 
 /** The refusal of a What that cites nothing: the rule in plain words, one example, and the plugin's own reference. */
-const UNCITED = "refuses a card whose What cites nothing it read. Add the file and line, or a fact id, for what the card says about today, " +
-  "for example `scripts/commands/workstream/question.ts:68` or `f9`. " +
+const UNCITED = "the What cites nothing it read. Add the file and line, or a fact id, for what the card says about today, " +
+  "for example `scripts/commands/workstream/decision.ts:68` or `f9`. " +
   "The rule: refs/devex/workspace/docs/decision-cards.md, A card is only for what the rules leave open.";
 
-function raise(args: string[]): number {
-  const words = readWords(args, { file: VALUE });
+/**
+ * A complete card, every part and each closed set, for `decision raise --template` (RULE.DEVEX.WORKSPACE.792): the agent fills it in and
+ * raises it, so the refusal that follows is about the words and never about a part it did not know existed.
+ */
+export const CARD_TEMPLATE = {
+  title: "<the question, in one line a person can answer>",
+  why: "<why the question exists: the goal or the requirement it serves>",
+  what: "<what is true today, citing what you read: a file and line such as scripts/commands/workstream/decision.ts:68, or a fact id such as f9>",
+  viewsLead: "<one line saying whose views follow and what they were asked>",
+  views: [{ lens: "<a lens: strategy, lead, architect, server-dev, web-dev, qa, infra, product, ux, ui, marketing, voice, sales, business, growth, support, finance, trust, data, ai, partner>", text: "<what that lens said>", made: "FRESH | SPOKEN", words: "<the file under notes/<arc>/work/ that holds a FRESH view's whole words>" }],
+  options: [
+    { key: "A", does: "<what it does>", costs: "<what it costs>", leaveIt: true, code: "<a few lines, only what differs, where the card is about CODE>" },
+    { key: "B", does: "<what it does>", costs: "<what it costs>" },
+  ],
+  recommended: { key: "A", reason: "<why this option>", scope: "CORE | PERIPHERY" },
+  nearest: "<the path of the nearest existing construct of its kind, or \"none\">",
+  signs: ["CROSSES_REPO | CHANGES_PARTNER_SURFACE | SETS_PATTERN (a list, empty where none applies)"],
+  others: "<the options considered and set aside>",
+  noLeaveIt: "<only where no option is leaveIt: why leaving it does not apply>",
+  about: "CODE | FLOW | OTHER",
+  preview: { today: "<the Today block, only where real code exists and an option changes it>", reason: "<why the options are shown as they are, for a CODE card>" },
+  settled: { answered: "<what the lookup found: is it already answered in the book, a reference, a register, a closed card or the code>", premise: "<why the premise stands>", changes: "PRODUCT | BOUNDARY | PROMISE | TRADE_OFF" },
+};
+
+/** Every part a card is missing, in one list: the card's own parts, what it cites, what a proposal starts from, and whether it asks how the work runs. */
+export function raiseRefusals(ws: string, arc: string, card: Card & { title?: string }, root: string | null): { faults: string[]; signs: string[] } {
+  const faults = [...(typeof card.title === "string" && card.title.trim() ? [] : ["the card has no `title`"]), ...cardFaults(card)];
+  if (!CITATION.test(card.what ?? "")) faults.push(UNCITED);
+  const raised = raiseFaults(ws, arc, card, root);
+  faults.push(...raised.faults);
+  const running = runningWorkFault(ws, card.title ?? "", (Array.isArray(card.options) ? card.options : []).map((option) => option?.does));
+  if (running) faults.push(running);
+  return { faults, signs: raised.signs };
+}
+
+/** `decision raise <workstream>/<arc> --kind QUESTION --file card.json`, or `--template`, which prints a complete card and writes nothing. */
+export function raise(args: string[]): number {
+  const words = readWords(args, { file: VALUE, kind: VALUE, template: FLAG });
+  if (words.given("template")) { console.log(JSON.stringify(CARD_TEMPLATE, null, 2)); return 0; }
   const [ref, ...more] = words.paths;
   if (more.length) throw new UsageFault("takes one arc.");
   const { ws, arc } = arcNamed(ref);
   const file = words.value("file");
-  if (!file) throw new UsageFault("needs `--file card.json`: the card with its title.");
+  if (!file) throw new UsageFault("needs `--file card.json`: the card with its title (`decision raise --template` prints one whole).");
   let card: Card & { title?: string };
   try { card = JSON.parse(readFileSync(resolve(file), "utf8")); } catch { throw new UsageFault(`reads no JSON at \`${file}\`.`); }
-  const faults = [...(typeof card.title === "string" && card.title.trim() ? [] : ["the card has no `title`"]), ...cardFaults(card)];
-  if (faults.length) throw new UsageFault(`refuses a card with a part missing: ${faults.join("; ")}.`);
-  if (!CITATION.test(card.what ?? "")) throw new UsageFault(UNCITED);
+  if (!card || typeof card !== "object" || Array.isArray(card)) throw new UsageFault(`reads \`${file}\` as no card: a card is one JSON object (\`decision raise --template\` prints one).`);
   // A CARD RAISED NOW CARRIES THE FIELDS OF RULES 491 AND 492; a record read never needs them.
   const root = workspaceOf();
   // THE LOOKUP RUNS HERE, so what is already answered is the command's finding and never a line the agent types.
   const found = precedentLines(root, [card.title, card.what].filter(Boolean).join(" "), 5, true);
-  const raised = raiseFaults(ws, arc, card, root);
+  // ONE REFUSAL NAMES EVERY MISSING PART (RULE.DEVEX.WORKSPACE.792): the card's parts, its citation, what a proposal starts from and the running-work test together.
+  const raised = raiseRefusals(ws, arc, card, root);
   if (raised.faults.length) for (const line of found) console.log(line);
-  if (raised.faults.length) throw new UsageFault(`refuses a card that leaves out what a proposal starts from: ${raised.faults.join("; ")}.`);
+  if (raised.faults.length) throw new UsageFault(`refuses a card with ${raised.faults.length === 1 ? "a part" : `${raised.faults.length} parts`} missing: ${raised.faults.join("; ")}. (\`decision raise --template\` prints a whole card.)`);
   card.signs = raised.signs;
   if (root && !panelsVisible(root) && card.views.some((view) => view.made === "FRESH")) console.log(PANELS_BLIND);
-  const running = runningWorkFault(ws, card.title ?? "", (card.options ?? []).map((option) => option.does));
-  if (running) throw new UsageFault(running);
   const records = readQuestions(ws);
   const page = approachOf(ws);
   const id = nextQuestionId(records, page ? readFileSync(page, "utf8") : "");
@@ -153,7 +187,7 @@ export function briefOf(workstream: string, record: Question): string {
   ].join("\n");
 }
 
-function brief(args: string[]): number {
+export function brief(args: string[]): number {
   const words = readWords(args, {});
   const [ref, ...more] = words.paths;
   if (more.length) throw new UsageFault("takes one question.");
@@ -162,7 +196,7 @@ function brief(args: string[]): number {
   return 0;
 }
 
-function show(args: string[]): number {
+export function show(args: string[]): number {
   const words = readWords(args, { in: VALUE });
   const [ref, ...more] = words.paths;
   if (more.length) throw new UsageFault("takes one question.");
@@ -230,7 +264,7 @@ function heldEntries(ws: string, arc: string, cited: string[]): void {
 const citedLine = (cited: string[]): string => (cited.length ? `cited in ${cited.join(", ")}` : "changes no repository file");
 
 /** An answered card cited in entries of its arc's sheet, or recorded as changing no repository file; the go written again. */
-function cite(args: string[]): number {
+export function cite(args: string[]): number {
   const words = readWords(args, { entries: VALUE });
   const [ref, ...more] = words.paths;
   if (more.length) throw new UsageFault("takes one question.");
@@ -248,8 +282,8 @@ function cite(args: string[]): number {
   return 0;
 }
 
-/** `question land Q<n> --in <doc>[#line]`: record the document and line that took an answered card. */
-function land(args: string[]): number {
+/** `decision land Q<n> --in <doc>[#line]`: record the document and line that took an answered card. */
+export function land(args: string[]): number {
   const words = readWords(args, { in: VALUE });
   const [ref, ...more] = words.paths;
   if (more.length) throw new UsageFault("takes one question.");
@@ -263,8 +297,8 @@ function land(args: string[]): number {
   return 0;
 }
 
-function settle(args: string[], state: "answered" | "withdrawn"): number {
-  const words = readWords(args, state === "answered" ? { key: VALUE, words: VALUE, entries: VALUE, "landed-in": VALUE } : { words: VALUE });
+export function settle(args: string[], state: "answered" | "dropped"): number {
+  const words = readWords(args, state === "answered" ? { key: VALUE, words: VALUE, entries: VALUE, "landed-in": VALUE } : { words: VALUE, by: VALUE });
   const [ref, ...more] = words.paths;
   if (more.length) throw new UsageFault("takes one question.");
   const { ws, records, record } = recordNamed(ref);
@@ -280,7 +314,9 @@ function settle(args: string[], state: "answered" | "withdrawn"): number {
   const before = arcSignatures(ws);
   record.state = state;
   const landed = state === "answered" ? words.value("landed-in") : null;
-  record.answer = { key, words: said, at: now(), ...(cited ? { entries: cited } : {}), ...(landed ? { landedIn: landed } : {}) };
+  const by = state === "dropped" ? words.value("by") : null;
+  if (by) recordNamed(by);
+  record.answer = { key, words: said, at: now(), ...(cited ? { entries: cited } : {}), ...(landed ? { landedIn: landed } : {}), ...(by ? { supersededBy: cardId(by) } : {}) };
   const lines = finish(ws, records);
   if (readArc(ws, record.arc)) logEvent(ws, record.arc, state, null, `${cardName(record.id)}${key ? ` ${key}` : ""} · ${said}`);
   const refreshed = refreshIfMoved(ws, before);
@@ -297,54 +333,49 @@ function settle(args: string[], state: "answered" | "withdrawn"): number {
   return 0;
 }
 
-/** The states `list` reads, and `all`. Open is the default. */
-const LIST_STATES = ["open", "answered", "withdrawn", "all"] as const;
+/** The states `list` reads for a question, and `all`. Open is the default. */
+export const LIST_STATES = ["open", "answered", "dropped", "all"] as const;
 
-/**
- * The cards of the window's own workstreams, or of the one named, in one state: one line each, its id, its arc, its title and the
- * day it was raised. With no workstream named and no `--every`, it reads only the workstreams this window owns, and where it owns
- * none it says so in one line rather than scanning the others.
- */
-function list(args: string[]): number {
-  const words = readWords(args, { state: [...LIST_STATES], every: FLAG });
-  if (words.paths.length > 1) throw new UsageFault("takes one workstream at most.");
-  const every = words.given("every");
-  if (every && words.paths.length) throw new UsageFault("takes a workstream or `--every`, never both.");
-  const state = words.value("state") ?? "open";
-  const root = workspaceOf();
-  let folders: string[];
-  if (words.paths.length) {
-    const ws = findWorkstream(words.paths[0], root);
-    if (!ws) throw new UsageFault(`finds no workstream \`${words.paths[0]}\`.`);
-    folders = [ws];
-  } else {
-    if (!root) throw new UsageFault("finds no workspace here, so it has no workstream to read — name one.");
-    if (every) folders = workstreamsOf(root);
-    else {
-      const session = (process.env.CLAUDE_CODE_SESSION_ID ?? "").trim() || undefined;
-      folders = windowWorkstreams(root, session).map((name) => findWorkstream(name, root)).filter((ws): ws is string => ws !== null);
-      if (!folders.length) {
-        console.log("this window owns no open workstream, so no questions are listed: name a workstream, or pass --every to read every open and backlog one");
-        return 0;
-      }
-    }
-  }
-  for (const ws of folders) {
-    const cards = readQuestions(ws).filter((one) => state === "all" || one.state === state);
-    console.log(`${basename(ws)} · ${cards.length} ${state === "all" ? "" : `${state} `}question(s)`);
-    for (const card of cards)
-      console.log(`  ${cardName(card.id)} · ${card.arc} · ${card.title} · raised ${(card.raised ?? "").slice(0, 10)}${state === "all" ? ` · ${card.state}` : ""}`);
-  }
-  return 0;
+/** The questions of one workstream in one state, as the lines `decision list` prints: a heading, then one line each with its id, arc, title and the day it was raised. */
+export function questionLines(ws: string, state: string): string[] {
+  const cards = readQuestions(ws).filter((one) => state === "all" || one.state === state);
+  return [`${basename(ws)} · ${cards.length} ${state === "all" ? "" : `${state} `}question(s)`,
+    ...cards.map((card) => `  ${cardName(card.id)} · ${card.arc} · ${card.title} · raised ${(card.raised ?? "").slice(0, 10)}${state === "all" ? ` · ${card.state}` : ""}`)];
 }
 
-export const actions: Record<string, Action> = {
-  list: { describe: "list the cards of this window's own workstreams, or of the one named, in one state; --every reads every open and backlog workstream", usage: "[<workstream>] [--state open|answered|withdrawn|all] [--every]", run: list },
-  raise: { describe: "raise a card: the next number, the record, the card in the approach page's Open", usage: "<workstream>/<arc> --file card.json (the card holds why, what, viewsLead, views, options, recommended, nearest, signs, others, about, preview and settled)", run: raise },
-  brief: { describe: "print a fresh view's brief from the card: the problem and the constraints first, no options, the proposals to follow", usage: "<workstream>/Q<n>", run: brief },
-  show: { describe: "show an open card on an arc's page, in its Open", usage: "Q<n> --in <notes/<arc>/arc.html>", run: show },
-  answer: { describe: "answer a card in your words; it leaves every Open; with --entries, folded into the What, cited, and the go written again", usage: "Q<n> --key <option> --words \"…\" [--entries E7,E9]", run: (args) => settle(args, "answered") },
-  land: { describe: "record the document and line that took an answered card (RULE.DEVEX.WORKSPACE.676)", usage: "Q<n> --in <doc>[#line]", run: land },
-  cite: { describe: "cite an answered card in entries of its arc's sheet, or record with none that it changes no repository file; the go written again", usage: "Q<n> --entries E7,E9|none", run: cite },
-  withdraw: { describe: "withdraw a card in your words; it leaves every Open", usage: "Q<n> --words \"…\"", run: (args) => settle(args, "withdrawn") },
-};
+/** The arc a told decision belongs to where none is named: the workstream's ideate arc, else its follow-ups arc. */
+function toldArcOf(ws: string): string {
+  const arcs = arcIdsOf(ws);
+  const found = ["ideate", "follow-ups"].find((arc) => arcs.includes(arc));
+  if (!found) throw new UsageFault(`finds no ideate or follow-ups arc in ${basename(ws)} to hold a told decision: name an arc as \`${basename(ws)}/<arc>\`.`);
+  return found;
+}
+
+/**
+ * `decision add <workstream>[/<arc>] --kind QUESTION --answered --words "…" --binds Q<n>` (RULE.DEVEX.WORKSPACE.791): what the developer told without
+ * being asked is a question recorded already answered, the words quoted and what they bind named. Each is one record, `told`, whose answer is the
+ * words, so the card keeps the developer's words and the docs hold the outcome. Several go in at once as one write.
+ */
+export function addAnswered(ref: string | undefined, told: readonly { words: string; binds: string | null }[]): number {
+  const named = ref && ref.includes("/") ? arcNamed(ref) : null;
+  const ws = named ? named.ws : typed(() => workstreamNamedFor(ref));
+  const arc = named ? named.arc : toldArcOf(ws);
+  const records = readQuestions(ws);
+  const page = approachOf(ws);
+  const text = page ? readFileSync(page, "utf8") : "";
+  const made: string[] = [];
+  for (const one of told) {
+    const id = nextQuestionId(records, text);
+    const at = now();
+    const title = one.words.length > 80 ? `${one.words.slice(0, 77).trimEnd()}…` : one.words;
+    records.push({ v: RECORD_VERSION, id, arc, title, state: "answered", raised: at, shownIn: [], told: true,
+      card: { why: "The developer told this without being asked.", what: one.words, viewsLead: "", views: [], options: [{ key: "A", does: one.words, costs: "" }], recommended: { key: "A", reason: "the developer's words" } },
+      answer: { key: "A", words: one.words, at, ...(one.binds ? { binds: one.binds } : {}) } } as Question);
+    made.push(cardName(id));
+  }
+  const lines = finish(ws, records);
+  if (readArc(ws, arc)) logEvent(ws, arc, "answered", null, `${made.join(", ")} · told by the developer, recorded answered`);
+  console.log(`${made.join(" · ")} · answered · told${told.some((one) => one.binds) ? ` · binds ${told.map((one) => one.binds).filter(Boolean).join(", ")}` : ""}`);
+  for (const line of lines) console.log(line);
+  return 0;
+}

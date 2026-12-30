@@ -58,8 +58,8 @@ export function handMadeCards(before: string, after: string, records: readonly Q
   for (const [id, html] of outside(after)) {
     if (was.get(id) === html) continue;
     out.push(records.some((record) => record.id === id)
-      ? `${cardName(id)}'s card stands outside the open block — only \`workstream question\` writes a card, from its record`
-      : `${cardName(id)} has no record: raise it with \`workstream question raise\``);
+      ? `${cardName(id)}'s card stands outside the open block — only \`workstream decision\` writes a card, from its record`
+      : `${cardName(id)} has no record: raise it with \`workstream decision raise\``);
   }
   return out;
 }
@@ -81,7 +81,7 @@ export function openWithoutCard(ws: string, records: readonly Question[] = readQ
 export function cardsDiffer(ws: string, records: readonly Question[] = readQuestions(ws)): string[] {
   const out: string[] = [];
   const byId = new Map(records.map((record) => [record.id, record]));
-  // An answered or withdrawn card has left every page, so a page it names that is gone is no finding.
+  // An answered or dropped card has left every page, so a page it names that is gone is no finding.
   const pages = new Set<string>(records.filter((record) => record.state === "open").flatMap((record) => record.shownIn));
   const approach = approachOf(ws);
   if (approach) pages.add(fromWorkstream(ws, approach));

@@ -401,7 +401,7 @@ function openRefusal(ws: string): string | null {
   const open = suggestionsOf(ws).filter(suggestionOpen);
   if (!open.length) return null;
   return `${open.length === 1 ? "a suggestion" : `${open.length} suggestions`} still read${open.length === 1 ? "s" : ""} raised or shaped: ${open.map(suggestionName).join(" · ")}. ` +
-    "Decide, park or drop each with `workstream suggestion state` before the workstream closes (RULE.DEVEX.WORKSPACE.489)";
+    "Decide, park or drop each with `workstream decision state set` before the workstream closes (RULE.DEVEX.WORKSPACE.489)";
 }
 
 /** `close` on a DOMAINS workstream: the gate reads the records; where it holds, the record is stamped CLOSED with the day. */
@@ -449,7 +449,7 @@ export function run(args: string[]): number {
 
   // A DECISION IS MADE ONCE, IN A DOCUMENT (RULE.DEVEX.WORKSPACE.676): a decided card or suggestion with no `landedIn` refuses the close.
   const unlanded = unlandedItems(ws);
-  if (unlanded.length) return refuse(`${unlanded.length === 1 ? "an item is" : `${unlanded.length} items are`} decided and name no line of the docs that took ${unlanded.length === 1 ? "it" : "them"}: ${unlanded.join(" · ")}. Record each with \`workstream question land\` or \`workstream suggestion land\` (RULE.DEVEX.WORKSPACE.676)`);
+  if (unlanded.length) return refuse(`${unlanded.length === 1 ? "an item is" : `${unlanded.length} items are`} decided and name no line of the docs that took ${unlanded.length === 1 ? "it" : "them"}: ${unlanded.join(" · ")}. Record each with \`workstream decision land\` or \`workstream decision land\` (RULE.DEVEX.WORKSPACE.676)`);
 
   // WHAT THE WORK WAS FOR IS SAID BEFORE IT CLOSES (RULE.DEVEX.WORKSPACE.624): no KPI and no `noKpi`, a code the catalogue lacks, an arc KPI the workstream lacks, and a KPI change after DECIDED with no words refuse.
   const unsaid = closeValueRefusals(ws);

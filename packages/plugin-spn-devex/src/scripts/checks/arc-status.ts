@@ -163,7 +163,7 @@ function landedRefusal(payload: Payload): Verdict {
   if (!found || !found.titles.length) return null;
   return { deny:
     `${found.arc} cannot be stamped LANDED while ${found.titles.length} suggestion(s) it raised are still raised: '${found.titles[0].slice(0, 60)}'. ` +
-    `Move each on first: \`spn-devex workstream suggestion state <workstream> <sN> shaped|decided|parked|dropped\`, then stamp the arc.` };
+    `Move each on first: \`spn-devex workstream decision state set S<n> shaped|decided|parked|dropped\`, then stamp the arc.` };
 }
 
 /** Refuse a move to DECIDED whose quoted words the developer never typed in this window and the workstream never logged. */

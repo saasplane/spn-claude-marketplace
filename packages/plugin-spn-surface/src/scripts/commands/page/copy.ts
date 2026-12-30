@@ -9,7 +9,7 @@
 // frame's document from the template, so the copy holds no meta for a mode switch and listens to no message. The site is only read, and nothing in
 // it or in any repository is changed.
 //
-// THE BROWSER IS THE ONE THE MACHINE ALREADY HAS, found the way `spn-devex docs look` finds it: the global Playwright (`npm root -g`)
+// THE BROWSER IS THE ONE THE MACHINE ALREADY HAS, found the way `spn-devex docs page look` finds it: the global Playwright (`npm root -g`)
 // and its own chromium. No path into a user's own install is named, and no browser profile is opened.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";

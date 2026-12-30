@@ -63,7 +63,7 @@ const ORDER_NAME = /(?:^\d+[a-z]?(?:[-.][^/]*)?\.md$|\.(?:report|ledger)\.md$)/i
  */
 export function strayHome(name: string, folder: boolean): string {
   const lower = name.toLowerCase();
-  const cards = "records in the workstream's `questions.jsonl`, by `workstream question raise`, once each is checked against the records already there";
+  const cards = "records in the workstream's `questions.jsonl`, by `workstream decision raise`, once each is checked against the records already there";
   const facts = "records in the arc's `facts.jsonl`, by `workstream fact write`, each with the commit it was read at";
   const named = (pattern: RegExp): boolean => pattern.test(lower.replace(/\.[a-z0-9]+$/, ""));
   if (lower === "previews" || /preview[^/]*\.html$/.test(lower)) return `a section of the arc's one \`${ARC_FILE}\``;
@@ -1145,7 +1145,7 @@ export function previewOpenInside(ws: string, preview: string, questions: readon
   ].join("\n") + "\n";
 }
 
-const OPEN_SECTION_MARKER = generatedOpen("open", "workstream question show");
+const OPEN_SECTION_MARKER = generatedOpen("open", "workstream decision show");
 
 /**
  * The id of the section the tool adds for a preview's `Open`. A page numbers its own sections
@@ -1616,7 +1616,7 @@ export function suggestionName(one: { id: string; title: string }): string {
 
 /**
  * The decided items that name no line of the docs (RULE.DEVEX.WORKSPACE.676): a question answered or a suggestion decided with no `landedIn`.
- * `arc` bounds it to the items of one arc. A withdrawn question and a parked or dropped suggestion decided nothing and are not read.
+ * `arc` bounds it to the items of one arc. A dropped question and a parked or dropped suggestion decided nothing and are not read.
  */
 export function unlandedItems(ws: string, arc?: string): string[] {
   const landed = (one: Record<string, unknown>, own: unknown): boolean => (arc !== undefined && own !== arc) || (typeof one.landedIn === "string" && one.landedIn.trim() !== "");
@@ -1652,5 +1652,5 @@ export function suggestionLandingFault(ws: string, arc: string, data: ArcData, r
   const open = suggestionsOf(ws).filter((one) => one.arc === arc && suggestionOpen(one));
   if (!open.length) return null;
   return `row ${row.id} is the last row of ${arc}, and ${open.length === 1 ? "a suggestion against it is" : "suggestions against it are"} still open: ${open.map(suggestionName).join(" · ")}. ` +
-    "Decide, park or drop each with `workstream suggestion state` before the arc lands (RULE.DEVEX.WORKSPACE.488)";
+    "Decide, park or drop each with `workstream decision state set` before the arc lands (RULE.DEVEX.WORKSPACE.488)";
 }

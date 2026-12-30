@@ -364,7 +364,7 @@ console.log("\n=== a preview's one status, the arc's — RULE.DEVEX.WORKSPACE.26
   ok("and a second run writes nothing", lib.writePreviewStatus(ws).length === 0);
   const { cli } = await import("../../../helpers/workstream-fixture.mjs");
   // A step started: the arc reads RUNNING, worked out from its steps, and the preview shows it.
-  const moved = cli(root, ["workstream", "row", "state", "031/N001", "1", "running"]);
+  const moved = cli(root, ["workstream", "row", "state", "set", "031/N001", "1", "running"]);
   ok("a command that writes the arc writes the preview's status with it",
     moved.code === 0 && readFileSync(preview, "utf8").includes(`${status("RUNNING")}</span></div>`), `${moved.out}\n${readFileSync(preview, "utf8")}`);
 }
@@ -431,7 +431,7 @@ console.log("\n=== the landing gate reads the tree and names every fault — MKT
   ok("[MKT.SCRIPTS.592] crediting an entry changes no hash of its work, so a landed part is not flagged stale", entryHash({ ...entry }) === entryHash({ ...entry, credits: ["U.1"] }));
 
   const plain =await dataWorkspace("t-workstream-commits-plain");
-  const unkept = cli(plain.root, ["workstream", "row", "state", "031/N001", "1", "running"]);
+  const unkept = cli(plain.root, ["workstream", "row", "state", "set", "031/N001", "1", "running"]);
   ok("[MKT.HOOKS.324] where .spndevex is no git repository a write succeeds and commits nothing", unkept.code === 0, unkept.out);
   const kept = await dataWorkspace("t-workstream-commits");
   const keptDev = join(kept.root, ".spndevex");
@@ -439,7 +439,7 @@ console.log("\n=== the landing gate reads the tree and names every fault — MKT
   const inKept = (...args) => execFileSync("git", ["-c", "user.email=t@t", "-c", "user.name=t", ...args], { cwd: keptDev, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
   inKept("add", "-A");
   inKept("commit", "-q", "-m", "base");
-  const moved = cli(kept.root, ["workstream", "row", "state", "031/N001", "1", "running"]);
+  const moved = cli(kept.root, ["workstream", "row", "state", "set", "031/N001", "1", "running"]);
   ok("[MKT.HOOKS.324] a command that writes commits what it wrote in .spndevex", moved.code === 0 && inKept("status", "--porcelain") === "" && Number(inKept("rev-list", "--count", "HEAD")) > 1, `${moved.out}\n${inKept("status", "--porcelain")}`);
   const message = inKept("log", "-1", "--format=%s");
   const logged = readFileSync(join(kept.ws, "arcs", "N001", "log.jsonl"), "utf8").trim().split("\n").at(-1);

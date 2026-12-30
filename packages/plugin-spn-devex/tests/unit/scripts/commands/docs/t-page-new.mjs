@@ -1,5 +1,5 @@
 import { PLUGIN, CHECKS } from "../../../../helpers/harness.mjs";
-// `docs page new`, `docs page check <page.html>`, and the unfilled-page rule (RULE.DEVEX.WORKSPACE.560): a hand page starts from its kind's
+// `docs page add`, `docs page check <page.html>`, and the unfilled-page rule (RULE.DEVEX.WORKSPACE.560): a hand page starts from its kind's
 // template, and no page that still holds a slot or an empty section reaches the developer.
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -70,22 +70,22 @@ console.log("\n=== the stop hook's check");
   one("three linked pages are read in well under 5 ms", (performance.now() - t0) / 50, (ms) => ms < 5);
 }
 
-console.log("\n=== docs page new");
+console.log("\n=== docs page add");
 {
   const target = join(BASE, "hand", "a.html");
-  const made = run(["page", "new", "page", target, "--name", "Probe page"]);
+  const made = run(["page", "add", "page", target, "--name", "Probe page"]);
   one("writes the page and says the placeholders left, each with its comment's line", made.out,
     (s) => s.includes("wrote ") && s.includes("still to fill") && s.includes("{{TITLE}}") && s.includes("the page's heading, the promise the page makes"));
   const text = readFileSync(target, "utf8");
   one("fills the name and the newest cut with its hashes", text,
     (s) => s.includes("<title>Probe page</title>") && /docs-language\.css" integrity="sha384-/.test(s) && /docs-page\.js" integrity="sha384-/.test(s) && !s.includes("{{WORKSPACE}}"));
   one("leaves none of the template's notes to its author", text.includes("Placeholders:"), false);
-  one("refuses a path that exists", run(["page", "new", "page", target]), (r) => r.code === 1 && r.out.includes("exists") && r.out.includes("Nothing was written"));
-  one("refuses a kind it does not know", run(["page", "new", "poster", join(BASE, "hand", "b.html")]), (r) => r.code === 1 && r.out.includes("is no kind of page"));
+  one("refuses a path that exists", run(["page", "add", "page", target]), (r) => r.code === 1 && r.out.includes("exists") && r.out.includes("Nothing was written"));
+  one("refuses a kind it does not know", run(["page", "add", "poster", join(BASE, "hand", "b.html")]), (r) => r.code === 1 && r.out.includes("is no kind of page"));
   const ws = join(BASE, ".spndevex", "workstreams", "open", "041-improvements");
   mkdirSync(ws, { recursive: true });
   const arc = join(ws, "notes", "N018", "preview.html");
-  const arcMade = run(["page", "new", "arc", arc, "--name", "N018 Docs tooling"]);
+  const arcMade = run(["page", "add", "arc", arc, "--name", "N018 Docs tooling"]);
   one("an arc page takes its arc, the workstream's numbered name and its links", readFileSync(arc, "utf8"),
     (s) => s.includes("../../approach.html#N018") && s.includes("041 Improvements") && s.includes("ws-041-improvements-N018") && !s.includes("{{arc}}"));
   one("an arc page says what is left", arcMade, has("still to fill"));

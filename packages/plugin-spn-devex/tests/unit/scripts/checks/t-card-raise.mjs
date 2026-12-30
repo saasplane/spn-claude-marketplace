@@ -19,7 +19,7 @@ const ok = (label, condition, detail = "") => {
 
 const { root, ws } = await dataWorkspace("card-raise");
 const name = basename(ws);
-const raise = (card, env = {}) => { put(root, "c.json", JSON.stringify(card)); return cli(root, ["workstream", "question", "raise", "031/N001", "--file", "c.json"], env); };
+const raise = (card, env = {}) => { put(root, "c.json", JSON.stringify(card)); return cli(root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", "c.json"], env); };
 const { title, ...bare } = CARD;
 // A card that shows names in its options' code cites the chapter it read (E2232): `settled.answered` holds a docs/ path or a RULE id.
 const cited = { ...CARD.settled, answered: "Read docs/workspace/workstream.md: nothing there settles it." };
@@ -54,7 +54,7 @@ console.log("\n=== nearest resolves");
   ok("[MKT.SCRIPTS.422] green: `none` passes outside the builder's workspace", none.code === 0, none.out);
   const builder = raise({ ...CARD, nearest: "none" }, { SPN_DEVEX_AGENT_WORKSPACE: root });
   ok("[MKT.SCRIPTS.422] red: in the builder's workspace `none` must name an S<n> that exists", builder.code !== 0 && builder.out.includes("RULE.DEVEX.AGENT.168"), builder.out);
-  cli(root, ["workstream", "suggestion", "add", "031/N001", "the book names the construct"]);
+  cli(root, ["workstream", "decision", "raise", "--kind", "SUGGESTION", "031/N001", "the book names the construct"]);
   const linked = raise({ ...CARD, nearest: "none", others: "the gap is S1" }, { SPN_DEVEX_AGENT_WORKSPACE: root });
   ok("[MKT.SCRIPTS.422] green: and passes once it names the gap's suggestion", linked.code === 0, linked.out);
 }
@@ -90,8 +90,8 @@ console.log("\n=== signs call for fresh views, on record");
 
 console.log("\n=== a suggestion carries the same card");
 {
-  const added = (card, ref = "031/N001") => { put(root, "s.json", JSON.stringify(card)); return cli(root, ["workstream", "suggestion", "add", ref, "a suggestion with a card", "--file", "s.json"]); };
-  const plain = cli(root, ["workstream", "suggestion", "add", "031", "a title only"]);
+  const added = (card, ref = "031/N001") => { put(root, "s.json", JSON.stringify(card)); return cli(root, ["workstream", "decision", "raise", "--kind", "SUGGESTION", ref, "a suggestion with a card", "--file", "s.json"]); };
+  const plain = cli(root, ["workstream", "decision", "raise", "--kind", "SUGGESTION", "031", "a title only"]);
   ok("[MKT.SCRIPTS.424] the title-only form still raises a suggestion", plain.code === 0, plain.out);
   const half = added(drop("others"));
   ok("[MKT.SCRIPTS.424] red: a suggestion's card is held to the same new fields", half.code !== 0 && half.out.includes("`others`"), half.out);
@@ -100,13 +100,13 @@ console.log("\n=== a suggestion carries the same card");
   ok("[MKT.SCRIPTS.424] green: a whole card is kept on the record", whole.code === 0 && kept.card?.nearest === "spn-x" && kept.arc === "N001", whole.out);
   const noArc = added(CARD, "031");
   ok("[MKT.SCRIPTS.424] red: a card needs the arc whose fresh views it rests on", noArc.code !== 0 && noArc.out.includes("against an arc"), noArc.out);
-  const codeBare = cli(root, ["workstream", "suggestion", "add", "031/N001", "a code thing", "--about", "CODE"]);
+  const codeBare = cli(root, ["workstream", "decision", "raise", "--kind", "SUGGESTION", "031/N001", "a code thing", "--about", "CODE"]);
   ok("[MKT.SCRIPTS.527] red: a suggestion about CODE with no settled block is refused, naming the answers", codeBare.code !== 0 && codeBare.out.includes("settled") && codeBare.out.includes("refuses"), codeBare.out);
   const codeNoPreview = added({ ...CARD, nearest: "spn-x/packages/job/src/contract/states/job.ts" });
   ok("[MKT.SCRIPTS.527] red: a card whose nearest is a .ts file and a preview of none is refused, saying what to show", codeNoPreview.code !== 0 && codeNoPreview.out.includes("preview"), codeNoPreview.out);
   put(root, "spn-x/packages/job/src/contract/states/job.ts", "export {};\n");
   put(root, "s.json", JSON.stringify({ ...CARD, nearest: "spn-x/packages/job/src/contract/states/job.ts", options: CARD.options.map((option) => ({ ...option, code: "isActive: CDTBoolean;" })), preview: { reason: "r" }, settled: cited }));
-  const codeWithPreview = cli(root, ["workstream", "suggestion", "add", "031/N001", "a code card with its fragment", "--file", "s.json"]);
+  const codeWithPreview = cli(root, ["workstream", "decision", "raise", "--kind", "SUGGESTION", "031/N001", "a code card with its fragment", "--file", "s.json"]);
   ok("[MKT.SCRIPTS.527] green: the same card with the fragment in its preview is taken and the record keeps about and preview", codeWithPreview.code === 0 && (() => { const last = readFileSync(join(ws, "suggestions.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line)).at(-1); return last.about === "CODE" && last.preview.includes("isActive: CDTBoolean;"); })(), codeWithPreview.out);
 }
 
@@ -120,7 +120,7 @@ console.log("\n=== an old record reads clean");
 
 console.log("\n=== a fresh view's brief comes from the record");
 {
-  const brief = cli(root, ["workstream", "question", "brief", "031/Q1"]);
+  const brief = cli(root, ["workstream", "decision", "brief", "031/Q1"]);
   ok("[MKT.SCRIPTS.426] the brief names the problem, the What and the nearest construct", brief.code === 0 && brief.out.includes(readQuestions(ws)[0].card.why) && brief.out.includes("The nearest existing construct: spn-x"), brief.out);
   ok("[MKT.SCRIPTS.426] and holds no option, and ends by saying the proposals come after the view answers",
     !/does: |one way|the other/.test(brief.out) && /The proposals are not in this brief/.test(brief.out.trim().split("\n").at(-1)), brief.out);

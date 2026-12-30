@@ -55,12 +55,12 @@ console.log("\n=== an answer is kept once and cited where it lands");
   ok("[MKT.SCRIPTS.623] red: a section the layout does not hold is refused by name", none.code !== 0 && none.out.includes("9.9"), none.out);
 }
 
-console.log("\n=== a part that does not apply is struck by the founder's words");
+console.log("\n=== a part that does not apply is dropped by the founder's words");
 {
   const early = cli(root, ["workstream", "layout", "decide", "031", "1.2"]);
   ok("[MKT.SCRIPTS.626] red: layout decide refuses a section still Pending", early.code !== 0 && early.out.includes("still Pending"), early.out);
-  const struck = cli(root, ["workstream", "layout", "strike", "031", "4.1", "--said", "no estate of its own: the organization is hosted by its parent"]);
-  ok("[MKT.SCRIPTS.626] layout strike marks the section Struck by a recorded decision", struck.code === 0 && section("4.1").state === "STRUCK" && Object.keys(section("4.1").cites).length === 1, struck.out);
+  const dropped = cli(root, ["workstream", "layout", "drop", "031", "4.1", "--words", "no estate of its own: the organization is hosted by its parent"]);
+  ok("[MKT.SCRIPTS.626] layout drop marks the section Dropped by a recorded decision", dropped.code === 0 && section("4.1").state === "DROPPED" && Object.keys(section("4.1").cites).length === 1, dropped.out);
 }
 
 console.log("\n=== every section decided, the go may run; a changed answer stops it again");
@@ -68,10 +68,10 @@ console.log("\n=== every section decided, the go may run; a changed answer stops
   const layout = layoutOf();
   const open = layout.sections.filter((one) => one.state === "PENDING").map((one) => one.id);
   cli(root, ["workstream", "layout", "answer", "031", open.join(","), "--said", "agreed in the founder's words"]);
-  const ids = layoutOf().sections.filter((one) => one.state !== "STRUCK").map((one) => one.id);
+  const ids = layoutOf().sections.filter((one) => one.state !== "DROPPED").map((one) => one.id);
   const decided = cli(root, ["workstream", "layout", "decide", "031", ids.join(",")]);
   const checked = cli(root, ["workstream", "layout", "check", "031"]);
-  ok("[MKT.SCRIPTS.625] once every section is decided or struck, layout check lets the go run", decided.code === 0 && checked.code === 0 && checked.out.includes("the go may run") && !checked.out.includes("4.1"), `${decided.out}\n${checked.out}`);
+  ok("[MKT.SCRIPTS.625] once every section is decided or dropped, layout check lets the go run", decided.code === 0 && checked.code === 0 && checked.out.includes("the go may run") && !checked.out.includes("4.1"), `${decided.out}\n${checked.out}`);
 
   const changed = cli(root, ["workstream", "layout", "change", "031", "D002", "--said", "advisors join the team in the first year"]);
   ok("[MKT.SCRIPTS.624] layout change moves the decision to a new revision and reopens every section citing it", changed.code === 0 && layoutOf().decisions.find((one) => one.id === "D002").rev === 2 && section("1.3").state === "PROPOSED" && section("3.3").state === "PROPOSED" && changed.out.includes("1.3, 3.3"), changed.out);

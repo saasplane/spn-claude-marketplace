@@ -30,7 +30,7 @@ const mk = (root, path, body) => {
 
 /** What one run printed, and its exit code. */
 function next(workspace, ...words) {
-  try { return { code: 0, out: execFileSync(process.execPath, [TOOL, "docs", "id", "next", ...words], { encoding: "utf8", stdio: "pipe", cwd: workspace, env: { ...process.env, SPN_WORKSPACE: workspace } }) }; }
+  try { return { code: 0, out: execFileSync(process.execPath, [TOOL, "docs", "id", "take", ...words], { encoding: "utf8", stdio: "pipe", cwd: workspace, env: { ...process.env, SPN_WORKSPACE: workspace } }) }; }
   catch (e) { return { code: e.status, out: String(e.stdout ?? "") + String(e.stderr ?? "") }; }
 }
 

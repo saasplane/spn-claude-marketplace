@@ -1,7 +1,7 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § A proposal marks each of its parts Today, Decided
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-// A direction the developer gives is recorded as a decision in the reply that quotes it (F4.19): short form, no options, one command for a batch. This check reads a reply
+// A direction the developer gives is recorded as a question already answered in the reply that quotes it (F4.19, RULE.DEVEX.WORKSPACE.791): short form, no options, one command for a batch. This check reads a reply
 // in a workspace whose workstreams dataset holds DOMAINS workstreams, finds the developer's words it quotes as a direction, and looks each one up in the decisions' `words`.
 // A quote no decision holds is sent back once; the reply that follows is let through, so a window that cannot record is never held. Study basis 12-26 E33: of 28 quoted
 // directions on 12-26, at least 23 left no record.
@@ -59,5 +59,5 @@ export function checkDirectionRecorded(reply: string, records: string | null): A
   if (!missing.length) return [];
   return [{ check: "direction-recorded", message:
     `This reply quotes ${missing.length === 1 ? "a direction" : `${missing.length} directions`} no decision holds: "${missing[0].slice(0, 120)}". Every direction, answer or correction is a decision in the reply that quotes it: ` +
-    "write the batch with `spn-devex workstream decision batch <workstream> <file>` (lines `quote | decided`; no options, `landedIn` null until the release it rides), then say so." }];
+    "record each as a question already answered: `spn-devex workstream decision add <workstream> --kind QUESTION --answered --words \"…\" --binds Q<n>`, or `decision add <workstream> --file <file>` for several (lines `quote | binds`; no options, `landedIn` null until the release it rides), then say so." }];
 }

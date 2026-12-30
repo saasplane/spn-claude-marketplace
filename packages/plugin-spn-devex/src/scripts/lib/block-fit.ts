@@ -262,7 +262,7 @@ function treeFindings(text: string): Finding[] {
 }
 
 /** What starts a page of no kind of its own, for the finding a page with no frame draws. */
-export const PAGE_TEMPLATE = "which `spn-devex docs page new page <path>` writes";
+export const PAGE_TEMPLATE = "which `spn-devex docs page add page <path>` writes";
 
 /** Whether a page holds a docs template's frame: `.sds-page` with `.sds-wrap` and `.sds-masthead`, the index template's `index-data`, or a surface page's own frame. */
 export function holdsTemplateFrame(text: string): boolean {
@@ -274,7 +274,7 @@ export function holdsTemplateFrame(text: string): boolean {
 /** An HTML page that starts from no docs template: a finding that names the page template (rule 554). */
 export function templateFrameFindings(text: string): Finding[] {
   if (holdsTemplateFrame(text)) return [];
-  return [["RULE", `this page holds no template frame (\`.sds-page\` with \`.sds-wrap\` and \`.sds-masthead\`, or the index's \`index-data\`) — every page starts from the frame \`docs page new\` writes, and a page of a kind with no skeleton of its own is a \`page\`, ${PAGE_TEMPLATE} (RULE.DEVEX.WORKSPACE.554)`]];
+  return [["RULE", `this page holds no template frame (\`.sds-page\` with \`.sds-wrap\` and \`.sds-masthead\`, or the index's \`index-data\`) — every page starts from the frame \`docs page add\` writes, and a page of a kind with no skeleton of its own is a \`page\`, ${PAGE_TEMPLATE} (RULE.DEVEX.WORKSPACE.554)`]];
 }
 
 export type FitOptions = { kind: FitKind };

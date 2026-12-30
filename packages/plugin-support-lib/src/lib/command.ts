@@ -228,9 +228,9 @@ export function readAddress(ref: string): Address {
 
 // ---------------------------------------------------------------------------- the usage
 
-/** The words a command is typed with, after the plugin's name: `docs face check`. */
+/** The words a command is typed with, after the plugin's name: `docs face check`. A one-word command (`check`) names its group and its action alike, and is typed once. */
 export function commandWords(group: string, subject: string | null, action: string): string {
-  return [group, subject, action].filter(Boolean).join(" ");
+  return (subject === null && group === action ? [group] : [group, subject, action]).filter(Boolean).join(" ");
 }
 
 /** Usage lines as they are printed: the first after `usage: `, each further one under it. */
@@ -247,11 +247,6 @@ export function usageLine(plugin: string, words: string, usage: string): string 
 export function usageOf(plugin: string, group: string, subject: string, actions: Record<string, Action>): string {
   return usageText(Object.entries(actions).filter(([, action]) => !action.hidden).map(([name, action]) =>
     usageLine(plugin, commandWords(group, subject, name), action.usage)));
-}
-
-/** What a group typed alone prints: its usage and the files it holds. The run is no fault, so the exit code is 0. */
-export function groupUsage(plugin: string, group: string, files: string[]): string {
-  return `usage: ${plugin} ${group} [<subject>] <action> […] — \`${group}\` holds: ${files.join(" · ")}`;
 }
 
 /**

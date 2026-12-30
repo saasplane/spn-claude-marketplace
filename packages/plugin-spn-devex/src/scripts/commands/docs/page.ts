@@ -6,8 +6,10 @@
 //   spn-devex docs page check <seat…>   report each page that differs from what its seat file gives
 //   spn-devex docs page write <seat…>   write each page, and name the overviews it leaves owed
 //   spn-devex docs page stamp <overview…>   record in each overview the construct pages it summarises (RULE.DEVEX.WORKSPACE.581)
+//   spn-devex docs page add <kind> <path>   start a hand page from its kind's template
+//   spn-devex docs page look <page>         render a whole page in light and in dark (RULE.DEVEX.WORKSPACE.790)
 //
-// A SUBJECT WITH TWO ACTIONS, AND A `file` PATH. A path names one seat file, or a folder of them, and
+// A SUBJECT WITH FIVE ACTIONS, AND A `file` PATH. A path names one seat file, or a folder of them, and
 // the command acts on exactly those. Both actions need a path, because a page is produced from the
 // seat file that is named and from no other.
 
@@ -21,6 +23,7 @@ import { overviewsOwedBy, stampFor, summarisesOf, withSummarises } from "../../l
 import { check as docCheck, unfilledPage } from "../../checks/doc-check.ts";
 import { PAGE_KINDS, writeNewPage } from "../../lib/page-new.ts";
 import { Refusal } from "./_pages.ts";
+import * as look from "./_look.ts";
 
 export const describe = "each construct page, produced from its seat file";
 
@@ -53,7 +56,7 @@ function run(args: string[], write: boolean): number {
   // A PAGE IS READ AS ONE: an `.html` file named is checked as a page, a seat file as a seat.
   const pages = all.filter((path) => /\.html?$/i.test(path) && existsSync(path));
   if (pages.length) {
-    if (write) { console.log("`docs page write` produces a page from a seat; a hand page is started with `docs page new <kind> <path>`"); return 1; }
+    if (write) { console.log("`docs page write` produces a page from a seat; a hand page is started with `docs page add <kind> <path>`"); return 1; }
     const failed = pages.map((page) => checkPage(page, workspace)).some(Boolean);
     const rest = all.filter((path) => !pages.includes(path));
     return (rest.length ? run(rest, write) : 0) || (failed ? 1 : 0);
@@ -113,11 +116,11 @@ function stamp(args: string[]): number {
   return failed ? 1 : 0;
 }
 
-/** `docs page new <kind> <path>`: a hand page from its kind's template. */
+/** `docs page add <kind> <path>`: a hand page from its kind's template. */
 function made(args: string[]): number {
   const words = readWords(args, { name: VALUE, workstream: VALUE, arc: VALUE });
   const [kind, path, ...more] = words.paths;
-  if (!kind || !path || more.length) throw new UsageFault(`takes a kind and a path: \`page new <kind> <path>\`. The kinds: ${Object.keys(PAGE_KINDS).join(" · ")}`);
+  if (!kind || !path || more.length) throw new UsageFault(`takes a kind and a path: \`page add <kind> <path>\`. The kinds: ${Object.keys(PAGE_KINDS).join(" · ")}`);
   const workstream = words.value("workstream");
   try {
     for (const line of writeNewPage(kind, resolve(path), { name: words.value("name") ?? undefined, arc: words.value("arc") ?? undefined, workstream: workstream ? resolve(workstream) : undefined })) console.log(line);
@@ -145,9 +148,14 @@ export const actions: Record<string, Action> = {
     usage: "<overview…>",
     run: stamp,
   },
-  new: {
+  add: {
     describe: "start a hand page from its kind's template: the tool fills what it knows and names the placeholders still to fill",
     usage: "<kind> <path> [--name <name>] [--workstream <NNN-subject>] [--arc <arc>]",
     run: made,
+  },
+  look: {
+    describe: look.describe,
+    usage: look.usage,
+    run: look.run,
   },
 };

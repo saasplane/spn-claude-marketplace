@@ -17,7 +17,7 @@ export const LETTER: Record<RecordType, string> = { page: "P", part: "T", decisi
 export const DOMAINS = ["PRODUCT", "APPS", "INFRA", "SURFACE", "ANALYTICS"] as const;
 export const PART_KINDS = ["PURPOSE", "DOMAIN", "CONSTRUCT", "JOURNEY", "GOALS", "MODULE", "APP", "PACKAGE", "NODE", "SCREEN", "FLOW", "UNIT", "LANGUAGE", "DASHBOARD", "REPORT", "SOURCE"] as const;
 export const PART_STATUS = ["DRAFT", "READY", "DECIDED", "LANDED"] as const;
-export const DECISION_KINDS = ["DIRECTION", "QUESTION", "SUGGESTION"] as const;
+export const DECISION_KINDS = ["QUESTION", "SUGGESTION"] as const;
 
 /** The lenses whose findings a part of a domain needs before it is DECIDED (F4.16): the page's domain decides which. */
 export const DOMAIN_LENSES: Record<string, readonly string[]> = {
@@ -124,17 +124,17 @@ export function nextQuestion(decisions: readonly { workstreamId: string; kind: s
   return Math.max(asked.length, ...asked.map((one) => one.number ?? 0)) + 1;
 }
 
-/** `decision batch` lines: `quote | decided | …` — the developer's quoted words, then what was decided. Blank and `#` lines are skipped. */
-export function parseBatch(textOf: string): { words: string; decided: string }[] | { fault: string } {
-  const out: { words: string; decided: string }[] = [];
+/** `decision add --file` lines: `quote | binds` — the developer's quoted words, then what they bind (optional). Blank and `#` lines are skipped. */
+export function parseTold(textOf: string): { words: string; binds: string | null }[] | { fault: string } {
+  const out: { words: string; binds: string | null }[] = [];
   for (const [i, raw] of textOf.split("\n").entries()) {
     const line = raw.trim();
     if (!line || line.startsWith("#")) continue;
-    const [words, decided] = line.split("|").map((one) => one.trim());
-    if (!text(words) || !text(decided)) return { fault: `line ${i + 1}: needs \`quote | decided\`.` };
-    out.push({ words, decided });
+    const [words, binds] = line.split("|").map((one) => one.trim());
+    if (!text(words)) return { fault: `line ${i + 1}: needs \`quote | binds\`.` };
+    out.push({ words, binds: text(binds) ? binds : null });
   }
-  return out.length ? out : { fault: "the batch holds no line." };
+  return out.length ? out : { fault: "the file holds no line." };
 }
 
 // ---------------------------------------------------------------------------- where a command writes

@@ -55,7 +55,7 @@ console.log("\n=== the commands hold it: arc edit refuses a word outside the sto
   const ref = `${basename(ws).slice(0, 3)}/N001`;
   const refused = cli(root, ["workstream", "arc", "edit", ref, "--status", "DONE"]);
   ok("known-bad: `arc edit --status DONE` is refused and writes nothing", refused.code !== 0 && statusOfData(ws, "N001") === "DECIDED", refused.out);
-  cli(root, ["workstream", "row", "state", ref, "1", "running"]);
+  cli(root, ["workstream", "row", "state", "set", ref, "1", "running"]);
   ok("a step started is read as RUNNING through the owner", statusOfData(ws, "N001") === "RUNNING");
   const moved = cli(root, ["workstream", "arc", "edit", ref, "--status", "CARRIED", "--reason", "to another workstream", "--note", "the developer: move it"]);
   ok("a stored word of the set is written", moved.code === 0 && statusOfData(ws, "N001") === "CARRIED", moved.out);
@@ -114,7 +114,7 @@ console.log("\n=== a LANDED stamp waits for the suggestions the arc raised");
   const raised = make("arc-landed-raised", [sug("s1", "raised", "notes/N001/preview.html"), sug("s2", "decided", "notes/N001/preview.html")]);
   const refused = checkArcStatus(edit(raised));
   ok("[MKT.SCRIPTS.381] a suggestion the arc raised, still raised, keeps it from LANDED", kind(refused) === "deny", JSON.stringify(refused));
-  ok("[MKT.SCRIPTS.381] the refusal names the corrected form", /suggestion state/.test(refused?.deny ?? "") && /suggestion s1/.test(refused?.deny ?? ""), refused?.deny);
+  ok("[MKT.SCRIPTS.381] the refusal names the corrected form", /decision state set/.test(refused?.deny ?? "") && /suggestion s1/.test(refused?.deny ?? ""), refused?.deny);
   const moved = make("arc-landed-moved", [sug("s1", "parked", "notes/N001/preview.html")]);
   ok("[MKT.SCRIPTS.381] every suggestion moved on lets it through", kind(checkArcStatus(edit(moved))) === "silent");
   ok("[MKT.SCRIPTS.381] a raised suggestion of another arc is not this arc's", kind(checkArcStatus(edit(make("arc-landed-other", [sug("s1", "raised", "notes/N002/preview.html")])))) === "silent");

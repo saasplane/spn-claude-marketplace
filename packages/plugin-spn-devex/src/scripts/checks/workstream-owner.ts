@@ -24,8 +24,8 @@ const WRITERS: Record<string, string> = {
   "log.jsonl": "every `workstream` write, which appends its event",
   "facts.jsonl": "`workstream fact write`",
   "sheet.json": "the `workstream sheet` commands, and the opening write of `workstream arc edit`",
-  "questions.jsonl": "the `workstream question` commands",
-  "suggestions.jsonl": "`workstream suggestion add`, `suggestion state` and `suggestion edit`",
+  "questions.jsonl": "the `workstream decision` commands",
+  "suggestions.jsonl": "`workstream decision raise --kind SUGGESTION`, `decision state set` and `decision edit`",
   "layout.json": "the `workstream layout` commands",
 };
 
@@ -43,7 +43,7 @@ export function ownedRefusal(path: string): string | null {
     : "the `workstream` commands");
   return `Denied: \`${owned.file}\` is written only by ${writer}, and never by hand ` +
     `(01-workstream.md § A script or an agent writes each file, never both). Run \`spn-devex workstream\` for the change, ` +
-    `or \`spn-devex workstream state show\` to read it.`;
+    `or \`spn-devex workstream status\` to read it.`;
 }
 
 const NOTES_ENTRY = new RegExp(`^(.*/${DEVEX_WORKSTREAMS.replace(/\./g, "\\.")}/(?:open|backlog)/[^/]+/${NOTES}/N\\d+[a-z]?)/([^/]+)(/.*)?$`);
@@ -140,7 +140,7 @@ export function pageRefusal(payload: Payload): string | null {
 }
 
 function blockRefusal(kind: string): string {
-  const writer = kind === "progress" ? "`spn-devex workstream progress write`" : "the `spn-devex workstream question` commands";
+  const writer = kind === "progress" ? "`spn-devex workstream progress write`" : "the `spn-devex workstream decision` commands";
   return `Denied: this write touches the generated \`${kind}\` block, between its \`<!-- spn:region {"type":"GENERATED","kind":"${kind}"…} -->\` marker and its closing ` +
     `marker. ${writer} write it, and a hand edit there is lost at the next write. Every other part of the page is yours.`;
 }

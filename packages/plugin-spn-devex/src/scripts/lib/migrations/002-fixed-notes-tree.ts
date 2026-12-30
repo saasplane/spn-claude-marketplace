@@ -110,9 +110,9 @@ export const migration002: Migration = {
     "Each fact pinned to a commit becomes a record in the arc's `facts.jsonl` by `spn-devex workstream fact write`, its pin " +
       "kept. A fact with no pin is a line of the plan's section instead.",
     "Each card file is read against the workstream's `questions.jsonl` first: a card already recorded there is a duplicate, " +
-      "and the file only goes. One that is not becomes a record by `spn-devex workstream question raise <arc> --file <card.json>` " +
-      "(the card JSON written in the session's scratch folder, never in the arc), then `question answer` with the developer's " +
-      "words for one already answered, or `question withdraw` for one dropped; a parked one stays open. Then remove the file.",
+      "and the file only goes. One that is not becomes a record by `spn-devex workstream decision raise <arc> --kind QUESTION --file <card.json>` " +
+      "(the card JSON written in the session's scratch folder, never in the arc), then `decision answer` with the developer's " +
+      "words for one already answered, or `decision drop` for one dropped; a parked one stays open. Then remove the file.",
     "Rewrite every link to an arc's data — `arcs/N<nnn>/state.json` in the approach page, the previews, the plans and the " +
       "orders — to the arc's address: `approach.html#N<nnn>` from the approach page, `../../approach.html#N<nnn>` from a " +
       "preview or a plan, `../../../approach.html#N<nnn>` from an order.",

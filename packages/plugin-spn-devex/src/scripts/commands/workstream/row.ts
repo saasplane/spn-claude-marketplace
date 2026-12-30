@@ -3,10 +3,10 @@
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 //   spn-devex workstream row add <workstream>/<arc> "<title>" --repo <repo> --work <work> [--kind change] [--state ready] …
-//   spn-devex workstream row state <workstream>/<arc> <row> <state> [--on "<what it waits on>"] [--note "…"] [--run <name>]
+//   spn-devex workstream row state set <workstream>/<arc> <row> <state> [--on "<what it waits on>"] [--note "…"] [--run <name>]
 //   spn-devex workstream row note <workstream>/<arc> <row> "<text>"
 //   spn-devex workstream row edit <workstream>/<arc> <row> [--title …] [--kind …] [--repo …] [--work …] [--proved-by N<nnn>|none] …
-//   spn-devex workstream row discard <workstream>/<arc> <row> --note "<the developer's words>"
+//   spn-devex workstream row drop <workstream>/<arc> <row> --words "<the developer's words>"
 //
 // One command per target: a positional word is the target and its one value, an option is named, and a required option left out is
 // refused (RULE.DEVEX.WORKSPACE.321). An arc's fields are `arc edit`'s. `row write` is retired and refuses, naming the command that fits.
@@ -22,7 +22,7 @@ import { stepRowFindings } from "../../checks/workstream-state.ts";
 import { mapOrderOf } from "../../lib/go-plan.ts";
 import { applies as pluginLandedApplies, pluginLandedRefusal } from "../../checks/plugin-landed.ts";
 
-export const describe = "add a row, move its state, write a note on it, change its fields, or discard one found invalid";
+export const describe = "add a row, move its state, write a note on it, change its fields, or drop one found invalid";
 
 const ROW_TEXT = ["parent", "title", "repo", "mechanism", "acceptance", "model", "proof", "order"] as const;
 const ROW_LISTS: Record<string, keyof ArcRow> = { "blocked-by": "blockedBy", touches: "touches", decisions: "decisions", facts: "facts", entries: "entries" };
@@ -165,11 +165,11 @@ function add(args: string[]): number {
 function state(args: string[]): number {
   const words = readWords(args, { note: VALUE, run: VALUE, on: VALUE });
   const [ref, rowId, next, ...more] = words.paths;
-  if (!rowId || !next || more.length) throw new UsageFault(`takes an arc, a row and the state: \`row state <workstream>/<arc> <row> <state>\`, one of ${ROW_STATES.join(" · ")}.`);
+  if (!rowId || !next || more.length) throw new UsageFault(`takes an arc, a row and the state: \`row state set <workstream>/<arc> <row> <state>\`, one of ${ROW_STATES.join(" · ")}.`);
   if (!(ROW_STATES as readonly string[]).includes(next)) throw new UsageFault(`takes a state from ${ROW_STATES.join(" · ")}, and \`${next}\` is none of them.`);
   // `--on` says what a waiting row waits on outside the window (RULE.DEVEX.WORKSPACE.469); no other state takes it.
   const on = words.value("on");
-  if (on !== null && next !== "waiting") throw new UsageFault(`takes \`--on\` only with \`waiting\`: row ${rowId} moves to ${next}, which waits on nothing — \`row state … waiting --on "<what it waits on>"\` is the form.`);
+  if (on !== null && next !== "waiting") throw new UsageFault(`takes \`--on\` only with \`waiting\`: row ${rowId} moves to ${next}, which waits on nothing — \`row state set … waiting --on "<what it waits on>"\` is the form.`);
   if (on !== null && !on.trim()) throw new UsageFault("takes `--on` with the words of what the row waits on, and none were given.");
   const { ws, arc, data, row } = rowOf(ref, rowId);
   const was = stateOfRow(data.rows, row);
@@ -212,7 +212,7 @@ function note(args: string[]): number {
 
 function edit(args: string[]): number {
   refuseFlags(args, ARC_FLAGS, (name) => `does not take \`--${name}\`: it is the arc's — \`arc edit <workstream>/<arc> --${name} …\` changes it.`);
-  refuseFlags(args, ["state"], () => "does not take `--state`: a row's state moves with `row state <workstream>/<arc> <row> <state>`.");
+  refuseFlags(args, ["state"], () => "does not take `--state`: a row's state moves with `row state set <workstream>/<arc> <row> <state>`.");
   refuseFlags(args, ["note"], () => "does not take `--note`: a line on a row's log is `row note <workstream>/<arc> <row> \"<text>\"`.");
   const words = readWords(args, EDIT_OPTIONS);
   const [ref, rowId, ...more] = words.paths;
@@ -255,22 +255,22 @@ function write(args: string[]): number {
     try { known = !!arcOf(ref).data.rows.find((one) => one.id === rowId); } catch { known = true; }
     const rest = given.filter((name) => name !== "state" && name !== "note");
     if (!known) fits = `row add ${arcRef} "<title>" --repo <repo> --work <work> ${flags(given.filter((name) => name !== "title" && name !== "repo" && name !== "work"))}`;
-    else if (given.includes("state") && !rest.length) fits = `row state ${arcRef} ${rowId} ${words.value("state") ?? "<state>"}${given.includes("note") ? ' --note "…"' : ""}`;
+    else if (given.includes("state") && !rest.length) fits = `row state set ${arcRef} ${rowId} ${words.value("state") ?? "<state>"}${given.includes("note") ? ' --note "…"' : ""}`;
     else if (given.length === 1 && given[0] === "note") fits = `row note ${arcRef} ${rowId} "<text>"`;
-    else fits = `row edit ${arcRef} ${rowId} ${flags(rest)}${given.includes("state") ? `; then \`row state ${arcRef} ${rowId} ${words.value("state")}\`` : ""}`;
+    else fits = `row edit ${arcRef} ${rowId} ${flags(rest)}${given.includes("state") ? `; then \`row state set ${arcRef} ${rowId} ${words.value("state")}\`` : ""}`;
   }
   throw new UsageFault(`is retired, and writes nothing: type \`spn-devex workstream ${fits.replace(/\s+/g, " ").trim()}\`.`);
 }
 
-/** The states a row may be discarded from: none of them has reached its node. */
+/** The states a row may be dropped from: none of them has reached its node. */
 const DISCARDABLE = new Set(["waiting", "ready", "deferred"]);
 
-function discard(args: string[]): number {
-  const words = readWords(args, { note: VALUE });
+function drop(args: string[]): number {
+  const words = readWords(args, { words: VALUE });
   const [ref, rowId, ...more] = words.paths;
-  if (!rowId || more.length) throw new UsageFault("takes an arc and one row: `row discard <workstream>/<arc> <row> --note \"…\"`.");
-  const note = words.value("note");
-  if (!note?.trim()) throw new UsageFault(`discards row ${rowId} with \`--note\` carrying the developer's words, so nobody raises it again.`);
+  if (!rowId || more.length) throw new UsageFault("takes an arc and one row: `row drop <workstream>/<arc> <row> --words \"…\"`.");
+  const note = words.value("words");
+  if (!note?.trim()) throw new UsageFault(`drops row ${rowId} with \`--words\` carrying the developer's words, so nobody raises it again.`);
   const { ws, arc } = arcNamed(ref, true);
   renameFirstRead(ws, arc);
   const data = readArc(ws, arc);
@@ -278,11 +278,11 @@ function discard(args: string[]): number {
   const row = data.rows.find((one) => one.id === rowId);
   if (!row) throw new UsageFault(`finds no row ${rowId} in ${arc}.`);
   const under = data.rows.filter((one) => one.parent === rowId).map((one) => one.id);
-  if (under.length) throw new UsageFault(`keeps row ${rowId}: rows ${under.join(", ")} sit under it — discard or move them first.`);
+  if (under.length) throw new UsageFault(`keeps row ${rowId}: rows ${under.join(", ")} sit under it — drop or move them first.`);
   const waiting = data.rows.filter((one) => one.blockedBy?.includes(rowId)).map((one) => one.id);
   if (waiting.length) throw new UsageFault(`keeps row ${rowId}: rows ${waiting.join(", ")} wait on it — rewrite their \`--blocked-by\` first.`);
   if (!DISCARDABLE.has(row.state!))
-    throw new UsageFault(`keeps row ${rowId}: it is ${row.state}, and only a row that never reached its node is discarded — waiting, ready or deferred (RULE.DEVEX.WORKSPACE.279).`);
+    throw new UsageFault(`keeps row ${rowId}: it is ${row.state}, and only a row that never reached its node is dropped — waiting, ready or deferred (RULE.DEVEX.WORKSPACE.279).`);
 
   const before = arcSignatures(ws);
   data.rows = data.rows.filter((one) => one !== row);
@@ -290,10 +290,10 @@ function discard(args: string[]): number {
   const parent = data.rows.find((one) => one.id === row.parent);
   if (parent && !parentIds(data.rows).has(parent.id)) parent.state = row.state;
   typed(() => writeArc(ws, data));
-  logEvent(ws, arc, "discarded", rowId, `${note} · the row read: ${row.title}`);
+  logEvent(ws, arc, "dropped", rowId, `${note} · the row read: ${row.title}`);
   const refreshed = refreshIfMoved(ws, before);
   const { done, total } = doneOf(data);
-  console.log(`ok · ${arc} ${done}/${total} · ${[`row ${rowId} discarded`, ...refreshed.said].join(" · ")}`);
+  console.log(`ok · ${arc} ${done}/${total} · ${[`row ${rowId} dropped`, ...refreshed.said].join(" · ")}`);
   for (const line of [...refreshed.lines, ...afterWrite(ws)]) console.log(line);
   return 0;
 }
@@ -304,7 +304,7 @@ export const actions: Record<string, Action> = {
     usage: "<workstream>/<arc> \"<title>\" --repo <repo> --work <work> [--kind change] [--state ready] [--blocked-by …] [--touches …] [--entries E1,E2] [--position …] [--model …] [--proved-by N<nnn>] [--note …]",
     run: add,
   },
-  state: {
+  "state set": {
     describe: "move a row to a state; --on names what a waiting row waits on outside the window, --note carries the words beside the move, and --run names the run a CODE or PROOF row of a sheet arc lands on",
     usage: "<workstream>/<arc> <row> <state> [--on \"<what it waits on>\"] [--note …] [--run <name>]",
     run: state,
@@ -319,10 +319,10 @@ export const actions: Record<string, Action> = {
     usage: "<workstream>/<arc> <row> [--title …] [--kind …] [--repo …] [--work …] [--model …] [--blocked-by …] [--touches …] [--entries E1,E2] [--position …] [--proof …] [--proved-by N<nnn>|none]",
     run: edit,
   },
-  discard: {
-    describe: "take a row found invalid or not needed out of the arc; --note carries the developer's words into its one log line",
-    usage: "<workstream>/<arc> <row> --note \"…\"",
-    run: discard,
+  drop: {
+    describe: "take a row found invalid or not needed out of the arc; --words carries the developer's words into its one log line",
+    usage: "<workstream>/<arc> <row> --words \"…\"",
+    run: drop,
   },
   write: {
     describe: "retired: refuses, and names the command that fits what it was typed with",

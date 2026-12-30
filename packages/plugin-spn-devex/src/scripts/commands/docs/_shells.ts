@@ -2,7 +2,7 @@
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // The shells of the two produced pages `docs index write` and `docs guide write` fill. The book keeps no HTML template (F2.14), so each shell is
-// held here, in the tool's own code, the way `docs page new` holds its skeletons. A shell holds structure and no rule: the head, the side or the
+// held here, in the tool's own code, the way `docs page add` holds its skeletons. A shell holds structure and no rule: the head, the side or the
 // steps, the block of data, and the lines that load the shared stylesheet and script, which the writers replace at the newest cut.
 
 export const INDEX_SHELL = `<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The index of artifacts — one page that opens every other · § One stylesheet, served in versions

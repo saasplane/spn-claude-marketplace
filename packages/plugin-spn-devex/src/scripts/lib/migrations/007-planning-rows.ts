@@ -68,7 +68,7 @@ function writeAll(root: string): string[] {
       return `${one.name}: not written — ${thrown instanceof Error ? thrown.message : String(thrown)}`;
     }
     for (const row of rows)
-      logEvent(ws, data.arc, "discarded", row.id, `plugin migration 007: a planning job is never a step (RULE.DEVEX.WORKSPACE.278) · the row read: ${row.title}`);
+      logEvent(ws, data.arc, "dropped", row.id, `plugin migration 007: a planning job is never a step (RULE.DEVEX.WORKSPACE.278) · the row read: ${row.title}`);
     return `${one.name}: ${rows.map((row) => `row ${row.id}`).join(", ")} → the log`;
   });
 }

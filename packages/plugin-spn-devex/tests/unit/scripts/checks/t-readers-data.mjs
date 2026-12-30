@@ -93,7 +93,7 @@ console.log("\n=== the Stop hook: no stamp is kept on a Plan row, so a row in an
   ok("another window's workstream is not this window's to hear", checkWorkstreamState(root, new Set(["099-other"])).length === 0);
   ok("no row running, so work does not run in this window", workRuns(root, new Set(["031-probe"])) === false);
   cli(root, ["workstream", "arc", "edit", "031/N001", "--status", "RUNNING"]);
-  cli(root, ["workstream", "row", "state", "031/N001", "2", "running"]);
+  cli(root, ["workstream", "row", "state", "set", "031/N001", "2", "running"]);
   ok("a row of an arc kept as data set running is work that runs", workRuns(root, new Set(["031-probe"])) === true);
   ok("and only for this window's workstream", workRuns(root, new Set(["099-other"])) === false);
   put(root, ".spndevex/workstreams/open/026-old/arcs/N001-old.md", "# N001 — old\n\nStatus: **RUNNING**\n");

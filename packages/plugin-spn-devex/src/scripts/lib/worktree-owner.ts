@@ -2,7 +2,7 @@
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // Whose a workstream's worktree set is (F4.20). `spnutils workspace worktree add` opens `.worktrees/<nnn>-<subject>/`; the plugin records the login that works in it as
-// `owner.json` beside it, so a teammate sees whose set it is and a sweep never removes another person's. Support's `worktree sweep` removes a merged, clean, idle set.
+// `owner.json` beside it, so a teammate sees whose set it is. `spnutils workspace worktree sweep` removes a merged, clean, idle set, and the plugin keeps only this owner record (RULE.DEVEX.WORKSPACE.793).
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -26,10 +26,4 @@ export function recordOwner(set: string, login: string, at: Date): string | null
   if (held !== null && held !== login) return `the set is ${held}'s; ${login} works on feat/<nnn>-<subject>-${login} in a set of their own.`;
   writeWhole(join(set, "owner.json"), `${JSON.stringify({ login, at: at.toISOString() }, null, 2)}\n`);
   return null;
-}
-
-/** A fault, or null: a sweep of the set is its owner's, or anyone's where no owner is recorded. */
-export function sweepFault(set: string, login: string): string | null {
-  const held = ownerOfSet(set);
-  return held !== null && held !== login ? `the set is ${held}'s to sweep, not ${login}'s.` : null;
 }

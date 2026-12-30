@@ -4,7 +4,7 @@
 //
 //   spn-devex workstream sheet write <workstream>/<arc> --file <sheet.json>
 //   spn-devex workstream sheet edit  <workstream>/<arc> <E> [--what …] [--op …] [--file …] [--decided-by …] [--facts …] [--then …] …
-//   spn-devex workstream sheet drop  <workstream>/<arc> <E> --note "…"
+//   spn-devex workstream sheet drop  <workstream>/<arc> <E> --words "…"
 //   spn-devex workstream sheet patch <workstream>/<arc> <E>
 //   spn-devex workstream sheet stack <workstream>/<arc> <E>
 //   spn-devex workstream sheet show  <workstream>/<arc> [--row <id>] [--part <part>] [--json]
@@ -291,11 +291,11 @@ function edit(args: string[]): number {
 }
 
 function drop(args: string[]): number {
-  const words = readWords(args, { note: VALUE });
+  const words = readWords(args, { words: VALUE });
   const [ref, id, ...more] = words.paths;
-  if (!id || more.length) throw new UsageFault("takes an arc and one entry: `sheet drop <workstream>/<arc> <E> --note \"…\"`.");
-  const note = words.value("note");
-  if (!note?.trim()) throw new UsageFault(`drops ${id} with \`--note\` carrying why the entry is no longer needed.`);
+  if (!id || more.length) throw new UsageFault("takes an arc and one entry: `sheet drop <workstream>/<arc> <E> --words \"…\"`.");
+  const note = words.value("words");
+  if (!note?.trim()) throw new UsageFault(`drops ${id} with \`--words\` carrying why the entry is no longer needed.`);
   const { ws, arc } = arcNamed(ref);
   const sheet = sheetOf(ws, arc);
   if (!sheet.entries.some((one) => one.id === id)) throw new UsageFault(`finds no entry ${id} in ${arc}'s sheet.`);
@@ -926,7 +926,7 @@ function check(args: string[]): number {
 export const actions: Record<string, Action> = {
   write: { describe: "write the arc's whole sheet from a file, every entry validated and every fact one the arc holds", usage: "<workstream>/<arc> --file <sheet.json>", run: write },
   edit: { describe: "change one entry of the sheet, or with --budget one figure of the sheet's budgets; a missing entry is refused, and `sheet write` is named", usage: "<workstream>/<arc> <E> [--what …] [--op …] [--file …] [--decided-by …] [--facts …] [--then …] [--rules …] [--callers …] [--docs …] [--book …] [--tiers unit=ID,ID;contract=ID] [--credits ID,ID|none] [--trace \"…\"] [--judged|--mechanical] [--kind change|step] [--command \"…\"] [--proof \"…\"] [--landed <sha,sha>|none] · <workstream>/<arc> --budget sessionStart|toolHook=<number>", run: edit },
-  drop: { describe: "take an entry out of the sheet; --note carries why into its one log line", usage: "<workstream>/<arc> <E> --note \"…\"", run: drop },
+  drop: { describe: "take an entry out of the sheet; --words carries why into its one log line", usage: "<workstream>/<arc> <E> --words \"…\"", run: drop },
   show: { describe: "print the sheet, or one row's or one go part's entries; --json prints every field", usage: "<workstream>/<arc> [--row <id>] [--part <part>] [--json]", run: show },
   patch: { describe: "keep an entry's uncommitted change as a diff against the commit its facts pin and name it in the entry; the worktree file is never changed, and a change already committed is refused with the `sheet edit --landed <shas>` line that names its commits; --trace and --judged/--mechanical are recorded with it", usage: "<workstream>/<arc> <E> [--trace \"…\"] [--judged|--mechanical]", run: patch },
   stack: { describe: "apply the arc's kept patches that stand ahead of an entry in the sheet's order, each in its repository's worktree, so the entry is written on top of them", usage: "<workstream>/<arc> <E>", run: stack },

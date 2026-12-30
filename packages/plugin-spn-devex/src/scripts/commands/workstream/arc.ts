@@ -162,7 +162,7 @@ function raisedGuard(ws: string, arc: string, was: string, words: Words): void {
   const root = workspaceOf(ws);
   const found = root ? raisedSuggestions(root, `${basename(ws)}/${arc}`, ws) : null;
   if (!found?.titles.length) return;
-  throw new UsageFault(`keeps ${arc} at ${was}: ${found.titles.length} suggestion(s) it raised are still raised, such as '${found.titles[0].slice(0, 60)}'. Move each on first — \`workstream suggestion state <workstream> <sN> shaped|decided|parked|dropped\` — then store LANDED (RULE.DEVEX.WORKSPACE.307).`);
+  throw new UsageFault(`keeps ${arc} at ${was}: ${found.titles.length} suggestion(s) it raised are still raised, such as '${found.titles[0].slice(0, 60)}'. Move each on first — \`workstream decision state set S<n> shaped|decided|parked|dropped\` — then store LANDED (RULE.DEVEX.WORKSPACE.307).`);
 }
 
 /** What one run of the page pieces did: each piece of an arc's opening, written or kept. */

@@ -223,7 +223,7 @@ const READY_NOT = /\b(?:not|never|no|until|before|once|when|if|should|must|will|
 /**
  * A showcase or site page is never called ready before it has been looked at against its template (RULE.DEVEX.AGENT.239): a reply that says
  * so while the window's ledger holds no template review of a page is sent back once, with the table the developer is told ready with. A
- * template review is the surface review skill, or a `docs page check` or `docs look` of a page. A window that wrote nothing is not held.
+ * template review is the surface review skill, or a `docs page check` or `docs page look` of a page. A window that wrote nothing is not held.
  */
 export function checkTemplateReviewed(reply: string, ledger: Ledger, on: boolean): Warning[] {
   if (!on) return [];

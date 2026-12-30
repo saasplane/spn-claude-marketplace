@@ -27,7 +27,7 @@
 // hash and nothing else — so two builds of the same sources are byte-identical, which is the gate
 // this arc names: `node scripts/build-plugins.mjs` run twice must not move a single byte.
 //
-// EVERY COMMAND SHIPS BUNDLED, ONE FILE PER COMMAND. `commands/<group>/<file>.ts` →
+// EVERY COMMAND SHIPS BUNDLED, ONE FILE PER COMMAND. A one-word command, a file directly under `commands/` (`check.ts`), → `dist/commands/check.mjs`, and `commands/<group>/<file>.ts` →
 // `dist/commands/<group>/<file>.mjs`, and the bundled `cli.mjs` dispatches there. A command file
 // imports `plugin-support-lib` by a path that exists only in this repository — five folders up — so
 // the unbundled source reached the installed plugin with its imports pointing outside it, and every
@@ -95,7 +95,7 @@ const PLUGINS = named.length > 0 ? named : ALL_PLUGINS;
 function isFile(path) { try { return statSync(path).isFile(); } catch { return false; } }
 function isDir(path) { try { return statSync(path).isDirectory(); } catch { return false; } }
 
-/** `{ outName: absoluteSourcePath }` — `cli` (if the plugin ships one), every `commands/<group>/<file>`, and every `events/<name>`. */
+/** `{ outName: absoluteSourcePath }` — `cli` (if the plugin ships one), every one-word `commands/<file>`, every `commands/<group>/<file>`, and every `events/<name>`. */
 function entriesOf(pluginDir) {
   const scripts = join(pluginDir, "src", "scripts");
   const entries = {};
@@ -103,6 +103,10 @@ function entriesOf(pluginDir) {
   if (isFile(cli)) entries.cli = cli;
   const commandsDir = join(scripts, "commands");
   if (isDir(commandsDir)) {
+    // A ONE-WORD COMMAND is a file directly under `commands/` (`spn-devex check`): it ships as `dist/commands/<name>.mjs` beside the groups' folders.
+    for (const file of readdirSync(commandsDir).sort()) {
+      if (file.endsWith(".ts") && !file.startsWith("_") && isFile(join(commandsDir, file))) entries[`commands/${file.slice(0, -3)}`] = join(commandsDir, file);
+    }
     for (const group of readdirSync(commandsDir).sort()) {
       if (group.startsWith("_") || !isDir(join(commandsDir, group))) continue;
       for (const file of readdirSync(join(commandsDir, group)).sort()) {

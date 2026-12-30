@@ -9,7 +9,7 @@ import { join } from "node:path";
 /** What a script prints when the home is missing, naming the command that makes it. */
 export const MISSING_HOME_LINE = "spn-devex: no ~/.saasplane/ on this machine — run `spnutils workspace init` to make it";
 
-/** What `docs look` prints when the browser profile is missing, naming the command that stands it up. */
+/** What `docs page look` prints when the browser profile is missing, naming the command that stands it up. */
 export const MISSING_PROFILE_LINE =
   "browser profile  none at ~/.saasplane/state/browser/chrome — `spnutils infra organization up --apply` stands it up; rendered with Playwright's chromium";
 
