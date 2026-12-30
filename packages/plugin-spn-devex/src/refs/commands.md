@@ -241,6 +241,8 @@ spn-devex workstream fact write <workstream>/<arc> --source <repository>/<path>[
 
 spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact "…" [--used-by <decision-id,…>] [--deliverable <id>] — add one fact to a DOMAINS workstream's records, the source's current commit pinned
 
+spn-devex workstream finding add <decision-id> --lens <lens> --words "…" — record one lens's finding on a decision of the dataset, which its answer waits for
+
 spn-devex workstream finding write <workstream>/<arc> --file findings.json — save a review's findings from a file as open records
 
 spn-devex workstream finding decide <workstream>/<arc> F<n> --carried E1,E2 | --decided Q<n> | --dropped "<reason>" — answer a finding: carried into entries that exist, decided on a card that exists, or dropped with a reason

@@ -26,7 +26,7 @@
     {
       "id": "land",
       "do": "Open the change that carries the decision into the docs or the code, so an answered question leads to a file that took it",
-      "command": "spn-devex workstream change open <workstream> --words \"…\" --decision <id>",
+      "command": "spn-devex workstream change open <workstream> --words \"…\" --decision <id> --impact ADDITIVE|BREAKING",
       "rule": "RULE.DEVEX.WORKSPACE.676"
     },
     {
@@ -49,7 +49,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/recording-a-decision.md",
         "section": null,
-        "seen": "ec4864b7"
+        "seen": "a5a212ca"
       }
     ]
   }
@@ -70,7 +70,7 @@ The person has decided: a question answered, or a plain yes to a recommendation.
 
 1. Record the answer in the reply that gives it: `spn-devex workstream decision add <workstream> --kind QUESTION --answered --words "…" --binds Q<n>`, the person's own words quoted and `--binds` naming what the words settle; several in one reply go in one file, `decision add <workstream> --file <file>`, the file's lines being `quote | binds`. A decision the person tells is a question recorded already answered, never a kind of its own.
 2. When the card was raised open as a question or a suggestion, run `spn-devex workstream decision answer <decision-id> --words "…"`; only its decider answers. A question that fell away, or that a newer one replaces, is dropped with `decision drop <decision-id> --words "…" [--by <new-decision-id>]`, the one verb that removes; a suggestion that waits is moved with `decision state set <decision-id> parked`. Then fold the answer into the docs with `decision land <decision-id> --in <doc>`, and into the book's decisions register where it binds beyond the workstream.
-3. Run `spn-devex workstream change open <workstream> --words "…" --decision <id>`, so the decision leads to a change that names the file that took it. An answered question with no change is refused at the close gate.
+3. Run `spn-devex workstream change open <workstream> --words "…" --decision <id> --impact ADDITIVE|BREAKING`, so the decision leads to a change that names the file that took it. An answered question with no change is refused at the close gate.
 4. Say in one line what was recorded and where.
 
 ## Done when
