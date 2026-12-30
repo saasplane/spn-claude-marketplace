@@ -28,7 +28,11 @@ const same = (label, got, expected) => {
   console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok ? "" : `\n        got ${JSON.stringify(got)}\n        expected ${JSON.stringify(expected)}`}`);
 };
 
-const env = () => { const copy = { ...process.env }; delete copy.SPN_TELEMETRY; return copy; };
+// The heavy-run check asks `ps` what runs on the machine and refuses a second suite. Every hook here is answered with an empty
+// list, so a release going on beside the suite never decides a case.
+const BIN = mkdtempSync(join(tmpdir(), "bash-timing-bin-"));
+writeFileSync(join(BIN, "ps"), "#!/bin/sh\nexit 0\n", { mode: 0o755 });
+const env = () => { const copy = { ...process.env, PATH: `${BIN}:${process.env.PATH}` }; delete copy.SPN_TELEMETRY; return copy; };
 const hook = (entry, payload) => {
   try {
     return execFileSync("node", [join(EVENTS, `${entry}.ts`)], { input: JSON.stringify(payload), env: env(), encoding: "utf8",
@@ -275,11 +279,7 @@ console.log("\n=== a background test run is written from its verdict — MKT.SCR
       { id: "full-spn-infra-ts", repo: "spn-infra-ts", work: "TEST", entries: [], tests: [], minutes: null, measuredFrom: null, waitsOn: [], model: "sonnet", signature: "", state: "running" }] })}\n` });
   const home = mkdtempSync(join(tmpdir(), "bash-timing-home-"));
   const room = join(home, "cache", "verdicts", "org", "repo");
-  // The heavy-run check asks `ps` what runs on the machine and refuses a second suite; this case answers it with an empty list,
-  // so a release going on beside the test never decides it.
-  mkdirSync(join(home, "bin"), { recursive: true });
-  writeFileSync(join(home, "bin", "ps"), "#!/bin/sh\nexit 0\n", { mode: 0o755 });
-  const withHome = { ...env(), SPN_MACHINE_HOME: home, PATH: `${join(home, "bin")}:${process.env.PATH}` };
+  const withHome = { ...env(), SPN_MACHINE_HOME: home };
   const run = (entry, payload) => { try { return execFileSync("node", [join(EVENTS, `${entry}.ts`)], { input: JSON.stringify(payload), env: withHome, encoding: "utf8", cwd: payload.cwd, stdio: ["pipe", "pipe", "pipe"] }); } catch (error) { return String(error.stdout ?? ""); } };
   const launch = call(root, "toolu_tests", "spnutils apps test unit full-036-n017 utility-ts", { input: { run_in_background: true } });
   run("pretooluse", { ...launch, hook_event_name: "PreToolUse" });
