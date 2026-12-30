@@ -12,7 +12,7 @@ import type { Verdict } from "../../../../plugin-support-lib/src/lib/payload.ts"
 
 const IS_HARNESS = /\/tests\/(?:[^/]+\/)*run\.sh$/;
 const EMBEDS_PYTHON = /python3?\s+(?:<<|-c\b)/;
-const READS_A_MANIFEST = /\b(spkind|spestate|spinfrapkg|sprepo)\.json\b/;
+const READS_A_MANIFEST = /\bspn\.(apps\.kind|infra\.estate|infra\.package|devex\.repo)\.json\b/;
 
 export const RULES: Rule[] = [
   {

@@ -21,7 +21,7 @@
   "shared": {
     "BRAND": {
       "source": "NONE",
-      "why": "Base is brand-free: it says nothing of how a brand's marks are used, and holds no colour, because an app's colours are its own theme's, set in its src/spn.surface.json.",
+      "why": "Base is brand-free: it says nothing of how a brand's marks are used, and holds no colour, because an app's colours are its own theme's, set in its src/spn.surface.app.json.",
       "values": {
         "mtype": "BRAND"
       },

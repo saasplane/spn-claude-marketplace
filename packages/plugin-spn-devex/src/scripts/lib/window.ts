@@ -291,7 +291,7 @@ export function windowGoes(root: string, session: string | undefined): Set<strin
   return new Set(Object.keys(readWindow(root, session).goes));
 }
 
-/** The member repositories (folders with an `sprepo.json`) these paths sit under, by folder name. */
+/** The member repositories (folders with an `spn.devex.repo.json`) these paths sit under, by folder name. */
 function reposWrittenUnder(root: string, cwd: string, paths: string[]): string[] {
   const out = new Set<string>();
   for (const path of paths) {
@@ -299,7 +299,7 @@ function reposWrittenUnder(root: string, cwd: string, paths: string[]): string[]
     const within = relative(root, resolve(isAbsolute(cwd) ? cwd : root, path));
     if (!within || within.startsWith("..") || isAbsolute(within)) continue;
     const head = within.split("/")[0];
-    if (head && !head.startsWith(".") && head !== "node_modules" && existsSync(join(root, head, "sprepo.json"))) out.add(head);
+    if (head && !head.startsWith(".") && head !== "node_modules" && existsSync(join(root, head, "spn.devex.repo.json"))) out.add(head);
   }
   return [...out];
 }

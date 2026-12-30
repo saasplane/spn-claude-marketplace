@@ -13,7 +13,7 @@ const ok = (label, condition, detail = "") => {
   failed += 1;
   console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`);
 };
-const root = workspace("where-it-runs", { "spn-x/sprepo.json": "{}", ".worktrees/031-probe/spn-x/sprepo.json": "{}" },
+const root = workspace("where-it-runs", { "spn-x/spn.devex.repo.json": "{}", ".worktrees/031-probe/spn-x/spn.devex.repo.json": "{}" },
   [".spndevex/workstreams/open/031-probe/notes", "spn-x/src", ".worktrees/031-probe/spn-x"]);
 const folder = join(root, ".spndevex/workstreams/open/031-probe/notes");
 const bash = (cwd, command) => ({ tool_name: "Bash", cwd, tool_input: { command } });

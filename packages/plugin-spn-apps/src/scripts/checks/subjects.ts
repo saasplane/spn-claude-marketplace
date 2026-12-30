@@ -5,7 +5,7 @@
 // states no rule of its own.
 //
 // **THIS FILE IS THE GATE, AND IT KNOWS NO STACK.** It names the subjects an apps node has and the
-// order they run in, then hands each one to the provider the node's own `sprepo.json` declares.
+// order they run in, then hands each one to the provider the node's own `spn.devex.repo.json` declares.
 // A second stack joins by adding `providers/<stack>/scripts/checks/`, and nothing here changes.
 //
 // **THE SUBJECTS ARE TWO, BECAUSE `contract` WAS NEVER A PEER OF `src`.** Every contract rule

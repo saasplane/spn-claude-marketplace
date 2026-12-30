@@ -87,7 +87,7 @@ console.log("\n=== the write check reaches it");
 {
   const book = join(ROOT, "spn-foundation");
   const chapter = join(book, "docs", "04-capabilities", "x.md");
-  put(join(book, "sprepo.json"), "{}");
+  put(join(book, "spn.devex.repo.json"), "{}");
   let chapter2;
   const runAt = (file, content) => {
     try { return execFileSync("node", [resolve(PLUGIN, "src", "scripts", "checks", "doc-check.ts"), "--stdin"],

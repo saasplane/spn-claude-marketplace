@@ -27,7 +27,7 @@ function repo(files, { type = "APPS" } = {}) {
   made += 1;
   const root = join(BASE, `r${made}`);
   mkdirSync(root, { recursive: true });
-  writeFileSync(join(root, "sprepo.json"), JSON.stringify({ type, name: "t", config: null }));
+  writeFileSync(join(root, "spn.devex.repo.json"), JSON.stringify({ type, name: "t", config: null }));
   for (const [path, text] of Object.entries(files)) {
     const full = join(root, path);
     mkdirSync(dirname(full), { recursive: true });
@@ -130,7 +130,7 @@ console.log("\n=== a capability folder names a package, and every package has a 
     [`docs/${SEAT.constructs}/01-core/01-boot.md`]: seat("boot"),
     [`docs/${SEAT.behaviors}/01-core/01-boot.md`]: register("b", []),
     [`docs/${SEAT.capabilities}/01-core/pkg-ts/01-boot.md`]: "# Boot\n",
-    "packages/pkg-ts/spkind.json": kind,
+    "packages/pkg-ts/spn.apps.kind.json": kind,
   };
   one("a folder named after a real package is clean", run(repo(good), ["parity", "check", "."]), lacks("mirror"));
 
@@ -139,19 +139,19 @@ console.log("\n=== a capability folder names a package, and every package has a 
       has("`ghost-ts` is a folder of the capabilities seat and no package"));
 
   one("a package with no folder is reported the other way",
-      run(repo({ ...good, "packages/orphan-ts/spkind.json": kind }), ["parity", "check", "."]),
+      run(repo({ ...good, "packages/orphan-ts/spn.apps.kind.json": kind }), ["parity", "check", "."]),
       has(`\`orphan-ts\` declares itself a package and \`${SEAT.capabilities}/\` carries no folder`));
 
   // A MANIFEST SITS TWO LEVELS DOWN AND NO DEEPER. A module inside an app and a fixture estate under
   // `tests/` each declare something that is not a package of this repository.
   one("a module inside a package is not a second package",
-      run(repo({ ...good, "packages/pkg-ts/src/modules/order/spkind.json": kind }), ["parity", "check", "."]),
+      run(repo({ ...good, "packages/pkg-ts/src/modules/order/spn.apps.kind.json": kind }), ["parity", "check", "."]),
       lacks("`order` declares itself a package"));
   one("and a fixture estate under tests is not one either",
-      run(repo({ ...good, "packages/pkg-ts/tests/fixtures/estate/packages/infra-x/spinfrapkg.json": "{}" }), ["parity", "check", "."]),
+      run(repo({ ...good, "packages/pkg-ts/tests/fixtures/estate/packages/infra-x/spn.infra.package.json": "{}" }), ["parity", "check", "."]),
       lacks("`infra-x` declares itself a package"));
   one("a built copy under dist is not a second package",
-      run(repo({ ...good, "packages/pkg-ts/dist/spkind.json": kind }), ["parity", "check", "."]),
+      run(repo({ ...good, "packages/pkg-ts/dist/spn.apps.kind.json": kind }), ["parity", "check", "."]),
       lacks("`dist` declares itself a package"));
 
   // A BOOK MIRRORS NO PACKAGES. The foundation's capabilities seat is the standard per topic, and its
@@ -161,7 +161,7 @@ console.log("\n=== a capability folder names a package, and every package has a 
       run(repo({ [`docs/${SEAT.capabilities}/01-devex/04-workspace/04-docs.md`]: "# d\n" }, { type: "FOUNDATION" }), ["parity", "check", "."]),
       lacks("mirror"));
   one("and an APPS repository with the same shape is not",
-      run(repo({ [`docs/${SEAT.capabilities}/01-devex/04-workspace/04-docs.md`]: "# d\n", "packages/pkg-ts/spkind.json": kind }), ["parity", "check", "."]),
+      run(repo({ [`docs/${SEAT.capabilities}/01-devex/04-workspace/04-docs.md`]: "# d\n", "packages/pkg-ts/spn.apps.kind.json": kind }), ["parity", "check", "."]),
       has("`04-workspace` is a folder of the capabilities seat and no package"));
 
   one("a repository declaring no package at all says so rather than reading clean",

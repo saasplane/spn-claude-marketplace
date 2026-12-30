@@ -34,11 +34,11 @@ console.log("\n=== RULE.DEVEX.WORKSPACE.623 — no package or no dataset gives n
   check("[MKT.SCRIPTS.750] [RULE.DEVEX.WORKSPACE.623] refused: a folder with no workspace repository has no catalogue", kpiCatalogue(none) === null);
   const bare = fresh();
   mkdirSync(join(bare, "spn-ws"), { recursive: true });
-  writeFileSync(join(bare, "spn-ws", "sprepo.json"), JSON.stringify({ type: "WORKSPACE" }));
+  writeFileSync(join(bare, "spn-ws", "spn.devex.repo.json"), JSON.stringify({ type: "WORKSPACE" }));
   check("[MKT.SCRIPTS.750] [RULE.DEVEX.WORKSPACE.623] refused: a workspace repository with no dataset has no catalogue", kpiCatalogue(bare) === null);
   const folder = fresh();
   mkdirSync(join(folder, "spn-ws", "data", "fixture-workspace"), { recursive: true });
-  writeFileSync(join(folder, "spn-ws", "sprepo.json"), JSON.stringify({ type: "WORKSPACE" }));
+  writeFileSync(join(folder, "spn-ws", "spn.devex.repo.json"), JSON.stringify({ type: "WORKSPACE" }));
   check("[MKT.SCRIPTS.750] [RULE.DEVEX.WORKSPACE.623] refused: a dataset folder with no `dataset.json` is no dataset", kpiCatalogue(folder) === null);
   const noPackage = fresh();
   writeCatalogue(noPackage, [{ code: "KPI.ACTIVATION" }]);

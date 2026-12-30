@@ -4,8 +4,8 @@ import { one, done, tree } from "../../../../../helpers/harness.mjs";
 const SRC = "packages/thing-ts/src/app/UserService.ts";
 const SPEC = "packages/thing-ts/src/app/UserService.spec.ts";
 const server = (kind = "APP_SERVER") => ({
-  "sprepo.json": '{"world":"APPS","stacks":["spn-apps"]}\n',
-  "packages/thing-ts/spkind.json": '{"kind":"' + kind + '","config":null}\n',
+  "spn.devex.repo.json": '{"world":"APPS","stacks":["spn-apps"]}\n',
+  "packages/thing-ts/spn.apps.kind.json": '{"kind":"' + kind + '","config":null}\n',
 });
 
 const CHAIN = "export async function load() {\n  return fetchUser().then((user) => user.id);\n}\n";
@@ -72,7 +72,7 @@ one("a spec beside the source", {
 
 one("a file with no node manifest above it", {
   script: "await-sequencing",
-  root: tree({ "sprepo.json": '{"world":"APPS"}\n', [SRC]: CHAIN }),
+  root: tree({ "spn.devex.repo.json": '{"world":"APPS"}\n', [SRC]: CHAIN }),
   input: { file_path: SRC, content: CHAIN }, expect: "",
 });
 

@@ -1,5 +1,5 @@
 // RESTATES: docs/04-capabilities/02-support/04-apps/06-tests/README.md § Kind decides the tier — the kind
-// sits in the node's own `spkind.json`, and its runtime is the kind's second word.
+// sits in the node's own `spn.apps.kind.json`, and its runtime is the kind's second word.
 //
 // Which files the Surface check reads: a `.tsx` file in the `src/` of a node whose kind runs in a browser.
 // The walk is spn-surface's own, because a plugin never imports a neighbour's file.
@@ -26,11 +26,11 @@ export const isTsxSource = (path: string): boolean => {
 export function nodeKind(path: string): string | null {
   let here = dirname(resolve(path));
   for (;;) {
-    const text = read(join(here, "spkind.json"));
+    const text = read(join(here, "spn.apps.kind.json"));
     if (text !== null) {
       try { return (JSON.parse(text) as { kind?: string }).kind ?? null; } catch { return null; }
     }
-    if (isFile(join(here, "sprepo.json")) || isDir(join(here, ".git"))) return null;
+    if (isFile(join(here, "spn.devex.repo.json")) || isDir(join(here, ".git"))) return null;
     const up = dirname(here);
     if (up === here) return null;
     here = up;

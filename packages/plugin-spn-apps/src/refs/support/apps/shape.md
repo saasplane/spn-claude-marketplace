@@ -29,7 +29,7 @@ Before you touch a node's folders, find its kind. A node declares one fact about
 | Family | `SPAppsKindFamilyType` | the first token of a kind's name — `TOOLCHAIN` · `SUPPORT` · `MODULE` · `APP` · `CLIENT` |
 | Runtime | `SPAppsKindRuntimeType` | where code runs — `SERVER` · `WEB` · `UNIVERSAL` — implied by the kind, never declared on its own |
 | Stack | `SPAppsKindStackType` | the language ecosystem a node is built in; a stack declares which runtimes it joins, and kinds exist only for the runtimes it covers |
-| Kind manifest | `SPAppsKind` | the file `spkind.json` at a node's root, the only file the kind system reads |
+| Kind manifest | `SPAppsKind` | the file `spn.apps.kind.json` at a node's root, the only file the kind system reads |
 | Kind config | `SPAppsKindConfig` | the per-kind extra the manifest carries — `null` where a kind needs none |
 | Mnemonic | `code` | the 2–4 letter word a module declares, inherited by every class, permission and configuration key it owns |
 | App code | `code` | the word an application declares, naming the code the estate's own rows grant a place to run |
@@ -109,9 +109,9 @@ If you carry a tier the kind never owed, that is correct, not a breach — never
 
 **Write one line per command, never one line per variant.** Pass a tier, a flavour, or a serving mode as an argument to the one command — `test unit`, `dev --mode API` — never invent a second command to spell it. If you find a second spelling of a command in a node's manifest, treat it as a defect: it hides whether the node lacks the command or merely names it differently. Reach for `dev` to run from source and watch it; reach for `start` to run what was built; give a one-shot task (a migration, a generation step) its own command rather than folding it into a serving mode. When you are deciding whether a line belongs in a node's own manifest or in the stack's shared toolchain, apply one test: **a line moves when the kind decides something about it** — the runner, the configuration, what ships.
 
-## `spkind.json` — the one declaration
+## `spn.apps.kind.json` — the one declaration
 
-Look for `spkind.json` at a node's own root — it is the only file the kind system reads, and it exists because two kinds of node have nowhere else to declare themselves: a module living inside an application has no project manifest of its own, and a project in a stack whose ecosystem carries no such manifest has nowhere to put it either.
+Look for `spn.apps.kind.json` at a node's own root — it is the only file the kind system reads, and it exists because two kinds of node have nowhere else to declare themselves: a module living inside an application has no project manifest of its own, and a project in a stack whose ecosystem carries no such manifest has nowhere to put it either.
 
 ```ts
 export interface SPAppsKind {
@@ -124,16 +124,16 @@ export interface SPAppsKind {
 Write `config` as `null` for `TOOLCHAIN`, every `SUPPORT_*` kind and `CLIENT_API` — never as an empty object. Add the mnemonic for a module; add the app code for an application; for `APP_UTILITY` add a second fact, the standards version range it implements — write it as `null` while none is published yet, never simply omit it.
 
 ```jsonc
-// an app-owned module — apps/service-sample-ts/src/modules/order/spkind.json
+// an app-owned module — apps/service-sample-ts/src/modules/order/spn.apps.kind.json
 { "kind": "MODULE_SERVER", "name": "Orders", "config": { "mtype": "MODULE_SERVER", "code": "ORD" } }
 
-// a support package — packages/support-contract-ts/spkind.json
+// a support package — packages/support-contract-ts/spn.apps.kind.json
 { "kind": "SUPPORT_UNIVERSAL", "name": "Contract", "config": null }
 ```
 
-**Never write into the manifest what you can derive.** Not the runtime, the folders, the publish shape, the barrel, or the test tiers — read those off `kind` instead. Not the stack — the node's own toolchain answers that. Not dependencies — the package manager owns them. And no estate configuration: leave ports, entry declarations, and resource sizing in `spestate.json`, owned by the operator and changing on infrastructure's own clock rather than the node's identity clock. `spkind.json` **replaces** any kind key a stack's own project file might otherwise carry, so if you find one duplicated there, remove it — two places declaring one fact is drift waiting to happen.
+**Never write into the manifest what you can derive.** Not the runtime, the folders, the publish shape, the barrel, or the test tiers — read those off `kind` instead. Not the stack — the node's own toolchain answers that. Not dependencies — the package manager owns them. And no estate configuration: leave ports, entry declarations, and resource sizing in `spn.infra.estate.json`, owned by the operator and changing on infrastructure's own clock rather than the node's identity clock. `spn.apps.kind.json` **replaces** any kind key a stack's own project file might otherwise carry, so if you find one duplicated there, remove it — two places declaring one fact is drift waiting to happen.
 
-**Treat the authored manifest as what makes a folder a node at all.** A folder carrying `spkind.json` (or `spestate.json`) is a node you can act on; a folder with neither is only a folder, whatever it contains. A repository's own root carries neither — it declares its world once in `sprepo.json`, and you never treat a root as a node.
+**Treat the authored manifest as what makes a folder a node at all.** A folder carrying `spn.apps.kind.json` (or `spn.infra.estate.json`) is a node you can act on; a folder with neither is only a folder, whatever it contains. A repository's own root carries neither — it declares its world once in `spn.devex.repo.json`, and you never treat a root as a node.
 
 **Check the declaration; never infer it.** Compare a node's name and its workspace folder against the declared kind rather than guessing the kind from either. If you find a `MODULE_SERVER` named `service-…`, or sitting among applications, flag it — that is a visible defect the moment you validate it, not an ambiguity to resolve by eye. The manifest's shape is a contract state with a generated validator, so expect a malformed file to fail the way a malformed command does. The one exception you will meet is the readable `name`: its not-blank rule lives in the validation command rather than the generated schema, because a schema refusing a blank name would throw inside the read before the command that reports the omission ever runs.
 

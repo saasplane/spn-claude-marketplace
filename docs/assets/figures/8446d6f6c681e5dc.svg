@@ -24,7 +24,7 @@
   <text class="dl-wlabel" x="476" y="208">runs</text>
   <rect class="dl-tile" x="340" y="224" width="248" height="64" rx="10"/>
   <text class="dl-name" x="352" y="245">the dispatcher</text>
-  <text class="dl-detail" x="352" y="260">reads the nearest sprepo.json and</text>
+  <text class="dl-detail" x="352" y="260">reads the nearest spn.devex.repo.json and</text>
   <text class="dl-detail" x="352" y="275">resolves the subjects</text>
   <path class="dl-wire" d="M464 288 L464 328"/>
   <text class="dl-wlabel" x="476" y="312">returns</text>

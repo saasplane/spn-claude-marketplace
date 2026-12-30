@@ -53,10 +53,10 @@ function fixture(name, files = {}, repos = ["repo-a"]) {
   mkdirSync(join(root, ".spndevex"), { recursive: true });
   for (const repo of repos) {
     mkdirSync(join(root, repo, "docs"), { recursive: true });
-    writeFileSync(join(root, repo, "sprepo.json"), `{ "world": "GENERAL", "name": "${repo}" }\n`, "utf8");
+    writeFileSync(join(root, repo, "spn.devex.repo.json"), `{ "world": "GENERAL", "name": "${repo}" }\n`, "utf8");
   }
   // THE DECOY IS LOAD-BEARING. A folder holding `docs/` is not a member of the workspace; a folder
-  // declaring `sprepo.json` is. Without this the check would happily walk anything.
+  // declaring `spn.devex.repo.json` is. Without this the check would happily walk anything.
   mkdirSync(join(root, "not-a-repo", "docs"), { recursive: true });
   writeFileSync(join(root, "not-a-repo", "docs", "loose.md"), `# not in a declared repo\n\nbody\n`, "utf8");
   for (const [path, body] of Object.entries(files)) {
@@ -149,7 +149,7 @@ console.log("\n=== corpus — the trigger, against a known-bad corpus");
   rmSync(join(root, "repo-a", "docs", "bad.md"), { force: true });
   check("removing it makes the run silent again", !run(root).warned);
   const later = new Date(Date.now() + 60_000);
-  utimesSync(join(root, "repo-a", "sprepo.json"), later, later);
+  utimesSync(join(root, "repo-a", "spn.devex.repo.json"), later, later);
   const touched = run(root);
   check("[MKT.HOOKS.28] a touch that changes no byte replays rather than re-running", touched.subjects["repo-a/docs"] === "replayed",
     touched.out.slice(0, 300));
@@ -281,7 +281,7 @@ console.log("\n=== corpus — the trigger, against a known-bad corpus");
   emptyStore();
   const root = fixture("decoy");
   const { warned, out } = run(root);
-  check("a folder with docs/ but no sprepo.json is not walked",
+  check("a folder with docs/ but no spn.devex.repo.json is not walked",
     !warned && !out.includes("loose.md"), out.slice(0, 300));
 }
 
@@ -339,7 +339,7 @@ console.log("\n=== corpus — the trigger, against a known-bad corpus");
   const worktree = (root, files = {}) => {
     const place = join(root, ".worktrees", "035-org-shape", "repo-a");
     mkdirSync(join(place, "docs"), { recursive: true });
-    writeFileSync(join(place, "sprepo.json"), `{ "world": "GENERAL", "name": "repo-a" }\n`, "utf8");
+    writeFileSync(join(place, "spn.devex.repo.json"), `{ "world": "GENERAL", "name": "repo-a" }\n`, "utf8");
     for (const [name, body] of Object.entries(files)) writeFileSync(join(place, "docs", name), body, "utf8");
   };
   emptyStore();
@@ -382,7 +382,7 @@ console.log("\n=== corpus — the trigger, against a known-bad corpus");
   const place = (workstream, name) => {
     const dir = join(root, ".worktrees", workstream, name);
     mkdirSync(join(dir, "docs"), { recursive: true });
-    writeFileSync(join(dir, "sprepo.json"), `{ "world": "GENERAL", "name": "repo-a" }\n`, "utf8");
+    writeFileSync(join(dir, "spn.devex.repo.json"), `{ "world": "GENERAL", "name": "repo-a" }\n`, "utf8");
     return join(dir, "docs");
   };
   const own = place("035-org-shape", "repo-a");

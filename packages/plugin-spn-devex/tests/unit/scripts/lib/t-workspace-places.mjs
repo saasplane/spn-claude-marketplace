@@ -1,5 +1,5 @@
 // `lib/workspace-places.ts` and the place parts of `lib/file-kinds.ts` — a kind's place as a real path in a workspace, derived from its
-// members' `sprepo.json` worlds and its nodes' `spkind.json` kinds; and the name claim that tells a new file in the wrong place.
+// members' `spn.devex.repo.json` worlds and its nodes' `spn.apps.kind.json` kinds; and the name claim that tells a new file in the wrong place.
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -48,18 +48,18 @@ const ROOT = realpathSync(mkdtempSync(join(tmpdir(), "spn-devex-places-")));
 process.on("exit", () => rmSync(ROOT, { recursive: true, force: true }));
 const write = (rel, text = "{}") => {
   mkdirSync(join(ROOT, rel, ".."), { recursive: true }); writeFileSync(join(ROOT, rel), text);
-  // A node is a folder whose `spkind.json` sits beside a `package.json`.
-  if (rel.endsWith("/spkind.json")) writeFileSync(join(ROOT, rel, "..", "package.json"), JSON.stringify({ name: rel.split("/")[2] }));
+  // A node is a folder whose `spn.apps.kind.json` sits beside a `package.json`.
+  if (rel.endsWith("/spn.apps.kind.json")) writeFileSync(join(ROOT, rel, "..", "package.json"), JSON.stringify({ name: rel.split("/")[2] }));
 };
-write("spn-apps-ts/sprepo.json", JSON.stringify({ type: "APPS", config: { stack: "TS" } }));
+write("spn-apps-ts/spn.devex.repo.json", JSON.stringify({ type: "APPS", config: { stack: "TS" } }));
 write("spn-apps-ts/package.json", JSON.stringify({ name: "apps" }));
-write("spn-apps-ts/packages/module-server-bbb-ts/spkind.json", JSON.stringify({ kind: "MODULE_SERVER" }));
-write("spn-apps-ts/packages/module-server-aaa-ts/spkind.json", JSON.stringify({ kind: "MODULE_SERVER" }));
-write("spn-apps-ts/packages/module-contract-aaa-ts/spkind.json", JSON.stringify({ kind: "CONTRACT" }));
-write("spn-apps-ts/packages/support-contract-ts/spkind.json", JSON.stringify({ kind: "CONTRACT" }));
+write("spn-apps-ts/packages/module-server-bbb-ts/spn.apps.kind.json", JSON.stringify({ kind: "MODULE_SERVER" }));
+write("spn-apps-ts/packages/module-server-aaa-ts/spn.apps.kind.json", JSON.stringify({ kind: "MODULE_SERVER" }));
+write("spn-apps-ts/packages/module-contract-aaa-ts/spn.apps.kind.json", JSON.stringify({ kind: "CONTRACT" }));
+write("spn-apps-ts/packages/support-contract-ts/spn.apps.kind.json", JSON.stringify({ kind: "CONTRACT" }));
 mkdirSync(join(ROOT, "spn-apps-ts/packages/module-server-aaa-ts/src/app/services"), { recursive: true });
 mkdirSync(join(ROOT, "spn-apps-ts/packages/module-contract-aaa-ts/src/contract/states"), { recursive: true });
-write("spn-book/sprepo.json", JSON.stringify({ type: "FOUNDATION" }));
+write("spn-book/spn.devex.repo.json", JSON.stringify({ type: "FOUNDATION" }));
 mkdirSync(join(ROOT, "spn-book/docs/02-constructs"), { recursive: true });
 mkdirSync(join(ROOT, "spn-book/docs/04-capabilities"), { recursive: true });
 mkdirSync(join(ROOT, "spn-book/data/datasets/guides/records/guide-task"), { recursive: true });

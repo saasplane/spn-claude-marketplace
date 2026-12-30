@@ -251,7 +251,7 @@
               "textParts": [
                 {
                   "mtype": "CODE",
-                  "text": "sprepo.json"
+                  "text": "spn.devex.repo.json"
                 }
               ],
               "facts": [],
@@ -325,7 +325,7 @@
           },
           {
             "mtype": "CODE",
-            "text": "sprepo.json"
+            "text": "spn.devex.repo.json"
           },
           {
             "mtype": "TEXT",
@@ -357,7 +357,7 @@
             {
               "id": "d",
               "label": "an INFRA repository",
-              "note": "its own sprepo.json decides this plugin is loaded"
+              "note": "its own spn.devex.repo.json decides this plugin is loaded"
             }
           ],
           "links": [

@@ -42,7 +42,7 @@ What runs today: a dataset's folder form, the file and fetch providers, and the 
 
 ## Use what exists first
 
-**Before a module declares a State, look at what Data and the platform already hold.** `.claude/saasplane/spn-symbols.json` lists the common data a module may reuse and the Platform modules it may adopt. The platform's [Reference Data](../../platform/modules/reference-data.md) registers every record type, and [Records](../../platform/modules/records.md) gives any record its tags, comments, attachments, custom fields and history. The implement skill's contract step says what to state in a proposal.
+**Before a module declares a State, look at what Data and the platform already hold.** `.claude/saasplane/spn.apps.symbols.json` lists the common data a module may reuse and the Platform modules it may adopt. The platform's [Reference Data](../../platform/modules/reference-data.md) registers every record type, and [Records](../../platform/modules/records.md) gives any record its tags, comments, attachments, custom fields and history. The implement skill's contract step says what to state in a proposal.
 
 ## Who owns what
 

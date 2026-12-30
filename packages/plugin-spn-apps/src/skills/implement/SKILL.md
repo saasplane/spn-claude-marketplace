@@ -73,7 +73,7 @@ Scope reads to what the step needs — the inventory tells you which packages ex
 
 ## 3. Walk the steps
 
-**Each step is a file at `providers/{stack}/skills/implement/steps/{step}.md`**, and **the stack is the node's own, read from the nearest `sprepo.json` — never typed on a command and never assumed from a file extension.** This skill names the steps and their order; it never names a stack. Open them by composing that path.
+**Each step is a file at `providers/{stack}/skills/implement/steps/{step}.md`**, and **the stack is the node's own, read from the nearest `spn.devex.repo.json` — never typed on a command and never assumed from a file extension.** This skill names the steps and their order; it never names a stack. Open them by composing that path.
 
 | | Step | What it settles |
 | --- | --- | --- |
@@ -265,7 +265,7 @@ Three more that decide whether a symbol appears at all:
 - **A stack declares coverage, and answers *out of coverage* rather than skipping** (`RULE.SUPPORT.APPS.007` · MUST · skill:spn-apps/implement)
 - **A contract state's comment is the API description** (`RULE.SUPPORT.APPS.009` · MUST · skill:spn-apps/implement)
 - **A kind that has module layers keeps `app/` out of the published index, `app/entities/` and `app/utils/` excepted** (`RULE.SUPPORT.APPS.010` · MUST · skill:spn-apps/implement)
-- **a node declares itself in one file, `spkind.json`, at its root** (`RULE.SUPPORT.APPS.029` · MUST · skill:spn-apps/implement)
+- **a node declares itself in one file, `spn.apps.kind.json`, at its root** (`RULE.SUPPORT.APPS.029` · MUST · skill:spn-apps/implement)
 - **Versioning is lockstep within a repository and independent across repositories, and the version is not stored in source** (`RULE.SUPPORT.APPS.034` · MUST · skill:spn-apps/implement)
 - **Every project name leads with its family token, on every stack** (`RULE.SUPPORT.APPS.037` · MUST · skill:spn-apps/implement)
 - **Who owns this** (`RULE.SUPPORT.APPS.040` · MUST · skill:spn-apps/implement)

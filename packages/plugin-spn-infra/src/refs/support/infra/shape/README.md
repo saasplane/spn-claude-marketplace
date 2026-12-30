@@ -84,7 +84,7 @@ Beside the layers: `logs <spc> [service]` · `show <spc>` (resolution per layer,
 
 ## Doors — who may run what, where
 
-The commands divide by **what is being changed**, never by who runs them. Each group has a door, and the repository's own `sprepo.json` is the door.
+The commands divide by **what is being changed**, never by who runs them. Each group has a door, and the repository's own `spn.devex.repo.json` is the door.
 
 | Group | Subject | Door |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ The commands divide by **what is being changed**, never by who runs them. Each g
 | a cloud command with a missing layer below → **named refusal** | in the cloud each layer has its own principals; locally prerequisites converge in place instead |
 | an apply that ran from a checkout | an apply fetches the published version and applies *that* — a path ref resolves only where the sibling checkout exists, and deliberately not in CI |
 | a whole-estate command | "all layers" of an unstated subject is a context nothing can resolve |
-| an `<spc>` in an apps repository that differs from its `sprepo.json` pin | the platform is named on every platform-scoped command, and the repository already says which one it belongs to (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/build) |
+| an `<spc>` in an apps repository that differs from its `spn.devex.repo.json` pin | the platform is named on every platform-scoped command, and the repository already says which one it belongs to (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/build) |
 | `down` on stateful resources | teardown removes network and compute and **refuses its data** — destroying data is a separate act, named and confirmed separately; `--clean` runs only on an explicit instruction against a named target |
 | an unknown `${…}` reference at `config diff` or `config render` | one direction, one pass, resolved against the composed rungs — a literal `${…}` reaching a vendor is the failure this stops; credentials themselves never live in files, see `../README.md` § 2 |
 | a release version already present in the registry pair | a published version is immutable — bump instead, never re-publish; the machine store keeps the same rule |

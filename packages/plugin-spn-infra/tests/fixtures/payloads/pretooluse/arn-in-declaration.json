@@ -3,7 +3,7 @@
   "cwd": "/tmp",
   "tool_name": "Write",
   "tool_input": {
-    "file_path": "/tmp/estate/src/spestate.json",
+    "file_path": "/tmp/estate/src/spn.infra.estate.json",
     "content": "{\"note\":\"arn:aws:iam::111111111111:role/deploy\"}"
   }
 }

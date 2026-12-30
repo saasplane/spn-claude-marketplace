@@ -76,7 +76,7 @@ const denial = (verdict) => verdict?.deny ?? "";
 /** An apps node `pkg` of the given kind, with a source file and a case file, committed, then a source change staged. */
 function appsRepo(name, kind = "SUPPORT_WEB") {
   const repo = repository(name, {
-    "pkg/spkind.json": JSON.stringify({ kind, name: "Pkg", config: { mtype: kind } }),
+    "pkg/spn.apps.kind.json": JSON.stringify({ kind, name: "Pkg", config: { mtype: kind } }),
     "pkg/package.json": JSON.stringify({ name: "pkg", private: true }),
     "pkg/src/a.ts": "export const a = 1;\n",
     "pkg/tests/unit/a.spec.ts": "it('a', () => {});\n",
@@ -110,9 +110,9 @@ console.log("=== a push that touches no tier passes");
 console.log("\n=== an app-owned module is part of its app's run");
 {
   const repo = repository("app-module", {
-    "app/spkind.json": JSON.stringify({ kind: "APP_WEB", name: "App", config: { mtype: "APP_WEB" } }),
+    "app/spn.apps.kind.json": JSON.stringify({ kind: "APP_WEB", name: "App", config: { mtype: "APP_WEB" } }),
     "app/package.json": JSON.stringify({ name: "app", private: true }),
-    "app/src/modules/site/spkind.json": JSON.stringify({ kind: "MODULE_WEB", name: "Site", config: { mtype: "MODULE_WEB" } }),
+    "app/src/modules/site/spn.apps.kind.json": JSON.stringify({ kind: "MODULE_WEB", name: "Site", config: { mtype: "MODULE_WEB" } }),
     "app/src/modules/site/entry/page.ts": "export const page = 1;\n",
   });
   write(repo, { "app/src/modules/site/entry/page.ts": "export const page = 2;\n" });
@@ -125,7 +125,7 @@ console.log("\n=== an app-owned module is part of its app's run");
 console.log("\n=== a CONTRACT package owes the unit tier at a push");
 {
   const repo = repository("contract-kind", {
-    "pkg/spkind.json": JSON.stringify({ kind: "CONTRACT", name: "module-contract-iam-ts", config: { mtype: "CONTRACT", code: "IAM" } }),
+    "pkg/spn.apps.kind.json": JSON.stringify({ kind: "CONTRACT", name: "module-contract-iam-ts", config: { mtype: "CONTRACT", code: "IAM" } }),
     "pkg/package.json": JSON.stringify({ name: "module-contract-iam-ts", private: true }),
     "pkg/src/contract/states/Role.ts": "export type IRole = { id: string };\n",
   });
@@ -210,7 +210,7 @@ console.log("\n=== a node that owes a tier and carries no case of it yet passes 
 {
   // An APP_WEB node whose component folder is kept by `.gitkeep` alone, as an app with no screen to mount leaves it.
   const repo = repository("no-case-yet", {
-    "app/spkind.json": JSON.stringify({ kind: "APP_WEB", name: "App", config: { mtype: "APP_WEB" } }),
+    "app/spn.apps.kind.json": JSON.stringify({ kind: "APP_WEB", name: "App", config: { mtype: "APP_WEB" } }),
     "app/package.json": JSON.stringify({ name: "app", private: true }),
     "app/src/a.ts": "export const a = 1;\n",
     "app/tests/component/.gitkeep": "",
@@ -231,7 +231,7 @@ console.log("\n=== a node that owes a tier and carries no case of it yet passes 
     (warned?.note ?? "").includes("`app` owes the component tier and carries no case of it yet") && (warned?.note ?? "").includes("RULE.SUPPORT.APPS.114"), warned?.note);
 
   const narrowedEmpty = repository("no-case-yet-narrowed", {
-    "app/spkind.json": JSON.stringify({ kind: "APP_WEB", name: "App", config: { mtype: "APP_WEB" } }),
+    "app/spn.apps.kind.json": JSON.stringify({ kind: "APP_WEB", name: "App", config: { mtype: "APP_WEB" } }),
     "app/package.json": JSON.stringify({ name: "app", private: true }),
     "app/tests/component/.gitkeep": "",
   });
@@ -258,7 +258,7 @@ console.log("\n=== a node a later arc proves, and a go's full run (E2229, E2230)
     writeFileSync(join(arc, "sheet.json"), JSON.stringify({ schemaVersion: 1, releaseChain: [], dependsOn: [], stack: null, entries }), "utf8");
     if (go) writeFileSync(join(arc, "go.json"), JSON.stringify(go), "utf8");
     const repo = repository(`${name}/spn-probe`, {
-      "pkg/spkind.json": JSON.stringify({ kind: "SUPPORT_WEB", name: "Pkg", config: { mtype: "SUPPORT_WEB" } }),
+      "pkg/spn.apps.kind.json": JSON.stringify({ kind: "SUPPORT_WEB", name: "Pkg", config: { mtype: "SUPPORT_WEB" } }),
       "pkg/package.json": JSON.stringify({ name: "pkg", private: true }),
       "pkg/src/a.ts": "export const a = 1;\n",
       "pkg/src/b.ts": "export const b = 1;\n",
@@ -334,11 +334,11 @@ console.log("\n=== a whole green stamped run on exactly this content passes");
   ok("[MKT.HOOKS.65] a kind that owes only contract and journey asks for no tier at the push", verdictOf(checkPushTiers(push(owesNone))) === "silent");
 }
 
-console.log("\n=== an infra node is found by spinfrapkg.json");
+console.log("\n=== an infra node is found by spn.infra.package.json");
 {
   const infra = (name) => repository(name, {
-    "packages/infra-org/spinfrapkg.json": JSON.stringify({ name: "@spn/infra-org", version: "0.1.0" }),
-    "packages/infra-org/src/spestate.json": JSON.stringify({ type: "ORGANIZATION", config: { mtype: "ORGANIZATION" } }),
+    "packages/infra-org/spn.infra.package.json": JSON.stringify({ name: "@spn/infra-org", version: "0.1.0" }),
+    "packages/infra-org/src/spn.infra.estate.json": JSON.stringify({ type: "ORGANIZATION", config: { mtype: "ORGANIZATION" } }),
     "packages/infra-org/src/main.tf": "# tf\n",
   });
   const repo = infra("infra-red");
@@ -358,10 +358,10 @@ console.log("\n=== an infra node is found by spinfrapkg.json");
 console.log("\n=== a manifest inside another node's tests/ folder is a fixture, never a node");
 {
   const repo = repository("fixture-manifest", {
-    "tool/spkind.json": JSON.stringify({ kind: "APP_UTILITY", name: "Tool", config: { mtype: "APP_UTILITY" } }),
+    "tool/spn.apps.kind.json": JSON.stringify({ kind: "APP_UTILITY", name: "Tool", config: { mtype: "APP_UTILITY" } }),
     "tool/package.json": JSON.stringify({ name: "tool", private: true }),
-    "tool/tests/fixtures/estate-x/spinfrapkg.json": JSON.stringify({ name: "@spn/estate-x", version: "0.1.0" }),
-    "tool/tests/fixtures/estate-x/src/spestate.json": JSON.stringify({ type: "ORGANIZATION", config: { mtype: "ORGANIZATION" } }),
+    "tool/tests/fixtures/estate-x/spn.infra.package.json": JSON.stringify({ name: "@spn/estate-x", version: "0.1.0" }),
+    "tool/tests/fixtures/estate-x/src/spn.infra.estate.json": JSON.stringify({ type: "ORGANIZATION", config: { mtype: "ORGANIZATION" } }),
     "tool/tests/fixtures/estate-x/src/main.tf": "# tf\n",
   });
   write(repo, { "tool/tests/fixtures/estate-x/src/main.tf": "# tf changed\n" });
@@ -440,8 +440,8 @@ console.log("\n=== a push of a TypeScript node also waits for the repository's o
   /** A TypeScript repository with one node, the stub installed unless `installed` is false, and `.prettierignore` as given. */
   function fmtRepo(name, { stack = "TS", installed = true, ignore = "" } = {}) {
     const repo = repository(name, {
-      "sprepo.json": JSON.stringify({ type: "APPS", name: "R", config: { mtype: "APPS", stack } }),
-      "pkg/spkind.json": JSON.stringify({ kind: "APP_SERVER", name: "Pkg", config: { mtype: "APP_SERVER" } }),
+      "spn.devex.repo.json": JSON.stringify({ type: "APPS", name: "R", config: { mtype: "APPS", stack } }),
+      "pkg/spn.apps.kind.json": JSON.stringify({ kind: "APP_SERVER", name: "Pkg", config: { mtype: "APP_SERVER" } }),
       "pkg/package.json": JSON.stringify({ name: "pkg", private: true }),
       "pkg/src/a.ts": FORMATTED,
       "pkg/src/gen/g.ts": FORMATTED,
@@ -528,8 +528,8 @@ console.log("\n=== the push gate asks `spnutils repo prove --plan` where the rep
   /** A TypeScript repository whose one node owes unit and component, a source change committed after the base. */
   function proveRepo(name, { change = true } = {}) {
     const repo = repository(name, {
-      "sprepo.json": JSON.stringify({ type: "APPS", name: "R", config: { mtype: "APPS", stack: "TS" } }),
-      "pkg/spkind.json": JSON.stringify({ kind: "SUPPORT_WEB", name: "Pkg", config: { mtype: "SUPPORT_WEB" } }),
+      "spn.devex.repo.json": JSON.stringify({ type: "APPS", name: "R", config: { mtype: "APPS", stack: "TS" } }),
+      "pkg/spn.apps.kind.json": JSON.stringify({ kind: "SUPPORT_WEB", name: "Pkg", config: { mtype: "SUPPORT_WEB" } }),
       "pkg/package.json": JSON.stringify({ name: "pkg", private: true }),
       "pkg/src/a.ts": "export const a = 1;\n",
       "pkg/tests/unit/a.spec.ts": "it('a', () => {});\n",
@@ -625,9 +625,9 @@ console.log("\n=== the push gate asks `spnutils repo prove --plan` where the rep
   ok("[MKT.HOOKS.614] verdicts reused for the keys of the pushed tree count as a whole green run: the push passes with no run file", checkPushTiers(push(reusedKey)) === null);
 
   const infra = repository("prove-infra", {
-    "sprepo.json": JSON.stringify({ type: "INFRA", name: "I", config: { mtype: "INFRA", stack: "TS" } }),
-    "node/spinfrapkg.json": JSON.stringify({ name: "node" }),
-    "node/src/spestate.json": JSON.stringify({ type: "SUPPORT" }),
+    "spn.devex.repo.json": JSON.stringify({ type: "INFRA", name: "I", config: { mtype: "INFRA", stack: "TS" } }),
+    "node/spn.infra.package.json": JSON.stringify({ name: "node" }),
+    "node/src/spn.infra.estate.json": JSON.stringify({ type: "SUPPORT" }),
     "node/src/a.json": "{}\n",
   });
   write(infra, { "node/src/a.json": '{"a":1}\n' });

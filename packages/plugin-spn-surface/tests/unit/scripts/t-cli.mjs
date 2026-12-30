@@ -55,8 +55,8 @@ console.log("\n=== cli — `check scan` reads Surface code whole, and says what 
 {
   const root = realpathSync(mkdtempSync(join(tmpdir(), "spn-surface-scan-")));
   const put = (path, body) => { mkdirSync(join(root, path, ".."), { recursive: true }); writeFileSync(join(root, path), body, "utf8"); };
-  put("sprepo.json", JSON.stringify({ type: "APPS", config: { mtype: "APPS", stack: "TS" } }));
-  put("packages/web/spkind.json", JSON.stringify({ kind: "MODULE_WEB" }));
+  put("spn.devex.repo.json", JSON.stringify({ type: "APPS", config: { mtype: "APPS", stack: "TS" } }));
+  put("packages/web/spn.apps.kind.json", JSON.stringify({ kind: "MODULE_WEB" }));
   put("packages/web/src/Page.tsx", "import { DSButton, DSVariantType } from '@saasplane/support-web-ds-ts';\n" +
     "export const Page = () => (\n  <div>\n    <DSButton variant={DSVariantType.SOLID} label=\"Save\" />\n    <DSButton variant={DSVariantType.SOLID} label=\"Cancel\" />\n  </div>\n);\n");
   const { out, code } = run("check", "scan", root);

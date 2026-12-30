@@ -26,11 +26,11 @@ const TIER_FOLDERS: ReadonlyArray<{ tier: string; folder: string; match: RegExp 
 /** A `describe`, `it` or `test` call's title. A `.skip` or `.todo` call is not a case that can prove anything. */
 const TITLE_CALL = /\b(?:describe|it|test)(?:\.(?!skip|todo)\w+)?\s*\(\s*(['"`])([\s\S]*?)\1/g;
 
-/** The kind the nearest `spkind.json` above a file declares, or null. */
+/** The kind the nearest `spn.apps.kind.json` above a file declares, or null. */
 function kindAbove(file: string, root: string): string | null {
   let here = dirname(file);
   while (here.startsWith(root)) {
-    const text = read(join(here, "spkind.json"));
+    const text = read(join(here, "spn.apps.kind.json"));
     if (text !== null) {
       try { return (JSON.parse(text) as { kind?: string }).kind ?? null; } catch { return null; }
     }

@@ -31,7 +31,7 @@ This construct realizes the book's `01-devex/02-agent/04-plugins`.
 | a subject | `rendering` · `manifest` | one kind of file with one parse — built output, or a declaration somebody edits |
 | a rule | `scripts/lib/<name>.ts` | one thing the gate knows how to recognise, carrying its own name and its own refusal message |
 | the new text | `content` · `new_string` | what this call would add — a write's content, or an edit's replacement — which is what the rules read |
-| the estate manifest | `spestate.json` | the declaration file where one rule applies and nowhere else |
+| the estate manifest | `spn.infra.estate.json` | the declaration file where one rule applies and nowhere else |
 | a sanctioned home | `region` | the place a provider's own string is legitimate, which is removed from the text before that rule searches |
 | allowing | — | the answer to anything the gate cannot read: no decision, and the ordinary permission flow continues |
 

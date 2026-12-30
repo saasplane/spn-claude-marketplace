@@ -3,7 +3,7 @@
 // is built. An estate declaration is such a decision. The chapter is the source of truth; a rule change is edited
 // there first, then here.
 //
-// Refuses a `Write` or `Edit` to an estate declaration (`spestate.json`, `spinfrapkg.json`) or a file under a
+// Refuses a `Write` or `Edit` to an estate declaration (`spn.infra.estate.json`, `spn.infra.package.json`) or a file under a
 // `blueprints/` folder unless an ANSWERED card of an open workstream names the change: the package folder the file
 // sits in, or the file's own name where it sits in none. A card that is still open, dropped or about something else
 // does not name it.
@@ -21,7 +21,7 @@ import { emit, readPayload, runAlone, workspaceRoot, type Payload, type Verdict 
 import { readQuestions } from "../lib/workstream.ts";
 
 /** The files a change to which is a decision about the estate's shape. */
-const GUARDED = /(?:^|\/)(?:spestate\.json|spinfrapkg\.json)$|(?:^|\/)blueprints\/[^/]+/;
+const GUARDED = /(?:^|\/)(?:spn\.infra\.estate\.json|spn\.infra\.package\.json)$|(?:^|\/)blueprints\/[^/]+/;
 
 /** Whether a path could be an estate declaration or blueprint input: one pattern, so every other path pays that and stops. */
 export function applies(path: string): boolean {

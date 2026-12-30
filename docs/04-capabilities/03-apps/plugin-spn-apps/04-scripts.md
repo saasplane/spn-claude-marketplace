@@ -35,7 +35,7 @@ The folder divides by what calls each file. `events/` holds the one process the 
 | Part of the construct | Lives in | What it is |
 | --- | --- | --- |
 | The gate | `src/scripts/checks/subjects.ts` | names the subjects and their order, resolves the stack, imports the provider's half |
-| The stack read | `packages/plugin-support-lib/src/lib/stack.ts` | walks to the nearest `sprepo.json` and returns the declared stack, or nothing; one copy in the shared support folder, which spn-surface imports as well |
+| The stack read | `packages/plugin-support-lib/src/lib/stack.ts` | walks to the nearest `spn.devex.repo.json` and returns the declared stack, or nothing; one copy in the shared support folder, which spn-surface imports as well |
 | The dispatcher | `src/scripts/events/pretooluse.ts` | one process behind the entry: keeps the first refusal, joins the advice |
 | How a source file is read | `src/scripts/lib/source.ts` and `packages/plugin-support-lib/src/lib/source.ts` | the folders to skip, the node a file sits in and whether this write introduced a finding here; masking and the source as the pending write would leave it in the shared support folder, which spn-surface imports as well |
 | The payload and verdict shapes | `packages/plugin-support-lib/src/lib/payload.ts` | one copy in the shared support folder, bundled into every plugin that reads a hook payload |

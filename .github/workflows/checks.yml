@@ -1,4 +1,4 @@
-# Written by `spnutils repo agent-sync` 31.0.0 from this repository's sprepo.json (CLAUDE_MARKETPLACE).
+# Written by `spnutils repo agent-sync` 31.0.0 from this repository's spn.devex.repo.json (CLAUDE_MARKETPLACE).
 # Never edit it: a re-run rewrites it.
 #
 # Each job id is a status check the branch rulesets require, so a job that fails blocks the merge,

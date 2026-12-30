@@ -17,7 +17,7 @@ export const RULES: Rule[] = [
     name: "dist-is-build-output",
     applies: (path) => path.includes("/dist/"),
     run: (path) => ({
-      deny: `Denied: ${path} is under dist/ — the artifact is staged by the build (spinfrapkg.json + src/**, whole) and published as-is. Edit the source under src/ and rebuild; never hand-edit dist/.`,
+      deny: `Denied: ${path} is under dist/ — the artifact is staged by the build (spn.infra.package.json + src/**, whole) and published as-is. Edit the source under src/ and rebuild; never hand-edit dist/.`,
     }),
   },
 ];

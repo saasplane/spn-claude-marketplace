@@ -73,10 +73,10 @@
 - **A grid of peers takes no drawing beside it** (`RULE.SUPPORT.SURFACE.569` · MUST · skill:spn-surface/language)
 - **A dotted line comes in two strengths: a guide, at weight 0.75 in the accent at 24%, and a boundary that holds parts, at weight 1 with round ends in the accent at 45% in light and 55% in dark, the token `--draw-dot-strong-color`; a line's style sets its pattern, its weight its thickness (a dotted line's dot size) and its role its colour, and a dotted line that must be seen is never below weight 1** (`RULE.SUPPORT.SURFACE.570` · MUST · skill:spn-surface/language)
 - **The repository's design language is the one source of how its pages are built, look and move, and it holds no colour or theme value and names no app** (`RULE.SUPPORT.SURFACE.571` · MUST · skill:spn-surface/language)
-- **Each web app keeps its theme as data in `src/spn.surface.json`, set by the app and never written from its language** (`RULE.SUPPORT.SURFACE.572` · MUST · skill:spn-surface/language)
+- **Each web app keeps its theme as data in `src/spn.surface.app.json`, set by the app and never written from its language** (`RULE.SUPPORT.SURFACE.572` · MUST · skill:spn-surface/language)
 - **A theme is layered in one order: the design system's defaults, then the theme of the page's surface category, then an account's branding** (`RULE.SUPPORT.SURFACE.575` · MUST · skill:spn-surface/language)
 - **A language is written as one spec file, `spdl.json`, and its page draws the whole spec as one generated section** (`RULE.SUPPORT.SURFACE.578` · MUST · skill:spn-surface/language)
-- **Every web package declares `spsurface.json` beside `spkind.json`: the language it is designed in, and the languages it ships** (`RULE.SUPPORT.SURFACE.586` · MUST · skill:spn-surface/language)
+- **Every web package declares `spn.surface.json` beside `spn.apps.kind.json`: the language it is designed in, and the languages it ships** (`RULE.SUPPORT.SURFACE.586` · MUST · skill:spn-surface/language)
 - **A drawing beside the words stays legible at the narrowest column it stands in, which is the column at 1024 px** (`RULE.SUPPORT.SURFACE.589` · MUST · skill:spn-surface/language)
 - **No part holds a pointer in place of its rule, and a part with nothing of the app's own names the design system's default it follows** (`RULE.SUPPORT.SURFACE.590` · MUST · skill:spn-surface/language)
 - **A sample page draws each drawing in a frame that scales it whole and carries the app's own tokens** (`RULE.SUPPORT.SURFACE.591` · MUST · skill:spn-surface/language)
@@ -93,7 +93,7 @@
 - **A design comes before its build, and the repository is where it is made** (`RULE.SUPPORT.SURFACE.638` · MUST · skill:spn-surface/language)
 - **Every design starts from the node's language, in any tool** (`RULE.SUPPORT.SURFACE.639` · MUST · skill:spn-surface/language)
 - **A language is resolved live, in one order: the repository's own, then an installed package's, then a language the plugin lists, then the plugin's `base`** (`RULE.SUPPORT.SURFACE.640` · MUST · skill:spn-surface/language)
-- **A web package says what it ships: `shippedLanguages` in its `spsurface.json` names each language its build carries for whoever installs it** (`RULE.SUPPORT.SURFACE.641` · MUST · skill:spn-surface/language)
+- **A web package says what it ships: `shippedLanguages` in its `spn.surface.json` names each language its build carries for whoever installs it** (`RULE.SUPPORT.SURFACE.641` · MUST · skill:spn-surface/language)
 - **A language is described for each surface category it states, in the same seven parts, in the groups Structure and Style, beside one Shared group** (`RULE.SUPPORT.SURFACE.642` · MUST · skill:spn-surface/language)
 - **The base site is laid out by the catalogue's categories, in one shape: Shared, then each category's Layouts, Pages, Containers, Widgets, Media, Motion and Words** (`RULE.SUPPORT.SURFACE.643` · MUST · skill:spn-surface/language)
 - **A record carries the media its definition has, as IMAGE fields holding asset ids listed in `assets.json`, and a proof strip draws a logo image or a wide logo alone** (`RULE.SUPPORT.SURFACE.645` · MUST · skill:spn-surface/language)
@@ -108,7 +108,7 @@
 
 Read this before a page of a site or an app is drawn, and while a partner's design language is being made. 
 
-A language is kept as the repository's design language, a construct over its `spdl.json`, and each app's capability chapter says how that app fills it. The construct holds how the brand's marks are used and the decisions of each surface category in seven parts: the layouts the category picks, as pointers to the app's layout setting, its pages, containers and widgets, and its media, motion and words. It holds no colour, mode, size or radius: those are each app's own theme, in `src/spn.surface.json`. It names no app; an app names its language in its `spsurface.json`. It is the one source of how the platform's pages are built, look and move, for the apps and for the agent. The construct records only the decisions. The rounds that led to them are kept beside it, so the next partner's language is made the same way.
+A language is kept as the repository's design language, a construct over its `spdl.json`, and each app's capability chapter says how that app fills it. The construct holds how the brand's marks are used and the decisions of each surface category in seven parts: the layouts the category picks, as pointers to the app's layout setting, its pages, containers and widgets, and its media, motion and words. It holds no colour, mode, size or radius: those are each app's own theme, in `src/spn.surface.app.json`. It names no app; an app names its language in its `spn.surface.json`. It is the one source of how the platform's pages are built, look and move, for the apps and for the agent. The construct records only the decisions. The rounds that led to them are kept beside it, so the next partner's language is made the same way.
 
 ## Before any page
 
@@ -146,7 +146,7 @@ Record each thing the partner shares, each with where it came from and the day:
 1. **Show a round**: the options, each with what it chose and why.
 2. **Record the pick** in the round's own file beside the construct, with what the partner said, the day, and what was dropped.
 3. **Fold the decisions into the construct**, each at its part and subsection id: how the brand's marks are used, and each category's decisions in its seven parts, the layout as a pointer to the app's layout setting and never copied into a theme. Where the construct marks figures to be filled, run `spn-surface language write <app>` so they follow.
-4. **Keep each web app's theme apart**: an app's colours and theme settings are set in its own `src/spn.surface.json`, `{ themes: { main, categories } }`, one whole theme for each category it serves, when the developer sets them, and never written from the language; `spnutils apps validate` holds the file to its contract state.
+4. **Keep each web app's theme apart**: an app's colours and theme settings are set in its own `src/spn.surface.app.json`, `{ themes: { main, categories } }`, one whole theme for each category it serves, when the developer sets them, and never written from the language; `spnutils apps validate` holds the file to its contract state.
 5. **Run `spn-surface check page` on every spec** and `spn-surface check module` on every module's folders. Tokens only: a drawing takes its colours from the theme's tokens or mixes of them.
 
 ## When a section's container kind is picked

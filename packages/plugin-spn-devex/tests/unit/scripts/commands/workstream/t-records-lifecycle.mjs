@@ -8,7 +8,7 @@ let failed = 0;
 let total = 0;
 const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
-const root = workspace("records-lifecycle", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }) });
+const root = workspace("records-lifecycle", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) });
 const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
 for (const folder of ["workstream", "decision", "part", "page", "change", "order", "release", "value", "value-kpi"]) mkdirSync(join(records, `workstreams-${folder}`), { recursive: true });
 const put = (folder, id, body) => writeFileSync(join(records, `workstreams-${folder}`, `${id}.json`), JSON.stringify({ id, isActive: true, ...body }));

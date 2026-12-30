@@ -77,7 +77,7 @@ createGroup(command: CreateGroupCommand): Promise<Group>;
 
 **Before you write a State, find out what Support and the platform already hold, and say in the proposal what you reuse.** A module that rebuilds a field type, a record shape, a tag system or a comment thread is a second, worse copy that nothing keeps in step with the first.
 
-1. **Read `.claude/saasplane/spn-symbols.json`** for the common data a module may reuse (values, fields, records, the dataset subject) and for the Platform modules it may adopt. Read the Data refs (`refs/support/data/`, this plugin) for what each one decides.
+1. **Read `.claude/saasplane/spn.apps.symbols.json`** for the common data a module may reuse (values, fields, records, the dataset subject) and for the Platform modules it may adopt. Read the Data refs (`refs/support/data/`, this plugin) for what each one decides.
 2. **State in the proposal, in these words:**
    - **the field types and the record shapes it reuses**: which `SPDataFieldType`, `SPDataValue`, `SPDataRecordSummary`, `SPDataRecordDetails` and `SPDataRecordItemView` the States build on, and which it adds and why. A new field type is added to the one closed list and never beside it.
    - **SYSTEM or CUSTOM, by the rule** (`refs/support/data/records.md`): a type is SYSTEM when the product's own code or promise depends on its fields, a core type that varies by organization is SYSTEM with custom fields, and a type is CUSTOM only when the organization knows the shape. Never make a core concept CUSTOM to skip a contract.

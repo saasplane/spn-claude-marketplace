@@ -6,7 +6,7 @@
 // So a hook may read the book where it exists and may never require it. A check that crashes on its
 // absence takes the whole hook down, and the partner sees a broken agent rather than a missing input.
 //
-// This builds a repo carrying only what a partner actually has — `sprepo.json`, `spkind.json`,
+// This builds a repo carrying only what a partner actually has — `spn.devex.repo.json`, `spn.apps.kind.json`,
 // `CONCEPT.md`, `README.md` — and runs every hook against it. A crash is a failure; a finding is not.
 // Findings are that repo's business. SILENCE ON A MISSING INPUT IS THE CONTRACT.
 //
@@ -33,8 +33,8 @@ export type PluginHome = { name: string; root: string; installed: boolean };
 const HERE = resolve(import.meta.dirname);
 
 const FIXTURE: Record<string, string> = {
-  "sprepo.json": '{"world":"APPS","stacks":["spn-devex","spn-surface","spn-apps"]}\n',
-  "spkind.json": '{"kind":"APP_WEB","config":null}\n',
+  "spn.devex.repo.json": '{"world":"APPS","stacks":["spn-devex","spn-surface","spn-apps"]}\n',
+  "spn.apps.kind.json": '{"kind":"APP_WEB","config":null}\n',
   "CONCEPT.md": "# Partner Platform — Concept\n\n## What this is\n\n" +
     "A partner platform built on SaaS Plane. You read this to learn its shape.\n\n" +
     "### Boundary\n\nOne deployable, one API face, one browser face.\n",

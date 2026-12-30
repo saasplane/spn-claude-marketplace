@@ -27,7 +27,7 @@ This construct realizes the book's `01-devex/02-agent/04-plugins`.
 | the manifest | `plugin.json` | the file at `.claude-plugin/plugin.json` claiming a name, a version, a description and an author |
 | the name | `name` | what an install, a marketplace entry and a session all address this folder by |
 | the description | `description` | the sentences matched against the work at hand, which is how this plugin's material is reached at all |
-| the world | `sprepo.json` | what a repository declares about itself, from which its plugin set is derived |
+| the world | `spn.devex.repo.json` | what a repository declares about itself, from which its plugin set is derived |
 | the version | `version` | the number saying which bytes are published, `0.1.0` until the first release |
 
 ## Model
@@ -43,7 +43,7 @@ A repository's claim declares a world, and then:
   "title": "From a repository's claim to a session",
   "caption": "Nobody types a plugin name into a workspace: the declaration is read and the set follows from it.",
   "boxes": [
-    { "id": "a", "label": "a repository's claim", "note": "sprepo.json, the world it answers to" },
+    { "id": "a", "label": "a repository's claim", "note": "spn.devex.repo.json, the world it answers to" },
     { "id": "b", "label": "the derived set", "note": "which plugins this repository is entitled to load" },
     { "id": "c", "label": "the installed copy", "note": "found by name and by the version the manifest carries" },
     { "id": "d", "label": "a session", "note": "matches the description against the work at hand", "em": true }

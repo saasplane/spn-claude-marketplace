@@ -47,7 +47,7 @@ export function join(rows: DeclaredRow[], declared: Set<string>, cases: Case[]):
 if (runAlone("behaviour-join.ts")) {
   const argv = process.argv.slice(2);
   const root = resolve(argv.find((a) => !a.startsWith("--")) ?? ".");
-  const stack = stackOf(`${root}/sprepo.json`);
+  const stack = stackOf(`${root}/spn.devex.repo.json`);
   let cases: Case[] = [];
   let filesRead = 0;
   if (stack) {

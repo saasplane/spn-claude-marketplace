@@ -92,7 +92,7 @@ realizes them. A realization may extend the contract and may never narrow it.
 | `store` | the machine store of local builds — show, sweep, move, and install a tool's local build | anywhere — it reads the machine, not a repository |
 
 **A command exists where its subject lives, and refuses by name everywhere else.** The repository's
-own `sprepo.json` is the door; nobody types which set applies. One command per domain *mints* the
+own `spn.devex.repo.json` is the door; nobody types which set applies. One command per domain *mints* the
 claim (`apps scaffold repo`, `infra scaffold repo`) and every other command reads it back.
 `workspace` is the deliberate exception with no door, because minting the folder is what you do
 before any repository exists to declare one.
@@ -186,8 +186,8 @@ gate. A command refusing to move a folder is theatre — the agent can move the 
 **content** of code, tests or documents, which is `apps`'s.
 
 **A `∗`-door command reads SPN manifests and nothing else — MUST.** Its wiring has three parts: the
-core half (`sprepo.json`) reads no stack's file and always runs; the node inventory (`spkind.json` /
-`spinfrapkg.json`) is a per-world question, always run, keyed by the world rather than a stack; the
+core half (`spn.devex.repo.json`) reads no stack's file and always runs; the node inventory (`spn.apps.kind.json` /
+`spn.infra.package.json`) is a per-world question, always run, keyed by the world rather than a stack; the
 stack half runs only where the claim names that stack. A `∗`-door command reaching past those three
 is broken rather than fussy.
 
@@ -276,7 +276,7 @@ whole-estate command**, because *all layers* of an unstated subject is a context
 `infra platform <verb> <spc>`, `infra environment <verb> <spc> <env>`, and the same for `config`,
 `show`, `logs`, `web` and `domain register`. `infra platform up|down|status` also takes `--space <code>` or `--module <code>` to act on that one group alone; `down` names the apps that would lose it and refuses a module an app still uses unless `--force`. The organization layer takes none, because a repository
 has at most one organization. In an apps repository the `<spc>` is checked against the
-`sprepo.json` pin, and one that differs is refused. No environment entry selects a platform.
+`spn.devex.repo.json` pin, and one that differs is refused. No environment entry selects a platform.
 
 **Every provisioning run names its mode, and there is no default.** `up`/`down` take exactly one of
 `--plan`/`--apply` (or the flag pair the local form uses); naming neither or both is refused. A

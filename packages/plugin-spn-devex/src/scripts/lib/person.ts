@@ -1,6 +1,6 @@
 // Who the day rows of a workstream's usage are written for (`workstream usage roll`): the signed-in Git user. The local usage log holds no person.
 //
-// The person is a `PERSON` record of the workspace's dataset, `data/datasets/<org>-workspace` of the repository whose `sprepo.json` says `WORKSPACE`, read through
+// The person is a `PERSON` record of the workspace's dataset, `data/datasets/<org>-workspace` of the repository whose `spn.devex.repo.json` says `WORKSPACE`, read through
 // Support's file provider (`SPDatasetProviderFile`) the way `kpis.ts` reads the catalogue, never by a path into its files. The username is the GitHub handle the GitHub
 // CLI is signed in as on this machine (the developer, 29 Dec 2026: "lets use github handle as just username"), spelled as the record spells it. With no GitHub sign-in,
 // the record holds a `login` and a `name` and no email, so the Git email is matched by what it names: its local part, or the login after the `+` of a GitHub no-reply

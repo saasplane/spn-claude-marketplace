@@ -28,17 +28,17 @@ process.on("exit", () => rmSync(BASE, { recursive: true, force: true }));
 const root = join(BASE, "ws");
 const write = (rel, text = "{}") => {
   mkdirSync(join(root, rel, ".."), { recursive: true }); writeFileSync(join(root, rel), text);
-  if (rel.endsWith("/spkind.json")) writeFileSync(join(root, rel, "..", "package.json"), JSON.stringify({ name: rel.split("/")[2] }));
+  if (rel.endsWith("/spn.apps.kind.json")) writeFileSync(join(root, rel, "..", "package.json"), JSON.stringify({ name: rel.split("/")[2] }));
 };
 const git = (repo, ...args) => execFileSync("git", ["-C", join(root, repo), ...args], { stdio: "pipe", env: { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" } });
 mkdirSync(join(root, ".spndevex", ".debug", "sessions", "s1"), { recursive: true });
 mkdirSync(join(root, ".spndevex", "workstreams", "open", "007-demo", "notes", "N001", "orders"), { recursive: true });
-write("spn-apps-ts/sprepo.json", JSON.stringify({ type: "APPS", config: { stack: "TS" } }));
+write("spn-apps-ts/spn.devex.repo.json", JSON.stringify({ type: "APPS", config: { stack: "TS" } }));
 write("spn-apps-ts/package.json", JSON.stringify({ name: "apps" }));
-write("spn-apps-ts/packages/module-server-aaa-ts/spkind.json", JSON.stringify({ kind: "MODULE_SERVER" }));
+write("spn-apps-ts/packages/module-server-aaa-ts/spn.apps.kind.json", JSON.stringify({ kind: "MODULE_SERVER" }));
 write("spn-apps-ts/packages/module-server-aaa-ts/src/app/services/AAAKnownService.ts", "export class AAAKnownService {}\n");
 write("spn-apps-ts/packages/module-server-aaa-ts/src/stray/notes.txt", "x\n");
-write("spn-book/sprepo.json", JSON.stringify({ type: "FOUNDATION" }));
+write("spn-book/spn.devex.repo.json", JSON.stringify({ type: "FOUNDATION" }));
 write("spn-book/docs/02-constructs/01-devex/01-page.md", "# x\n");
 for (const repo of ["spn-apps-ts", "spn-book"]) { git(repo, "init", "-q"); git(repo, "add", "."); git(repo, "commit", "-q", "-m", "x"); }
 

@@ -159,7 +159,7 @@ export function levelRows<Row extends { file: string; status: string | null }>(
 
 /** A repository whose type is FOUNDATION: its rows are promises, so there is nothing built or proved to count. */
 export function foundationAbsence(root: string): Record<string, unknown> | null {
-  const text = read(join(root, "sprepo.json"));
+  const text = read(join(root, "spn.devex.repo.json"));
   if (text === null) return null;
   let type: string | undefined;
   try { type = (JSON.parse(text) as { type?: string }).type; } catch { return null; }

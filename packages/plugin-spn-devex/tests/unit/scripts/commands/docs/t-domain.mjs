@@ -18,7 +18,7 @@ function book(extra = {}) {
   const root = join(BASE, `w${made}`);
   const repo = join(root, "bookrepo");
   const files = {
-    "sprepo.json": JSON.stringify({ type: "GENERAL", name: "t", config: null }),
+    "spn.devex.repo.json": JSON.stringify({ type: "GENERAL", name: "t", config: null }),
     "docs/02-constructs/README.md": "## Overview\n\nThe domains.\n",
     "docs/02-constructs/01-core/README.md": "<!-- spn:doc\n{\"id\":\"core\",\"title\":\"Core\"}\n-->\n\n## Overview\n\nSee [boot](01-boot.md) and [the part](02-sub/01-a.md).\n",
     "docs/02-constructs/01-core/01-boot.md": "# Boot\n\nSee [a](02-sub/01-a.md), [the row](../../03-behaviors/01-core/01-boot.md) and [up](../README.md#top).\n",
@@ -127,7 +127,7 @@ console.log("\n=== docs domain move — mirrors, links and references follow");
   const { repo: third } = book();
   one("a target already there is refused", run(third, ["move", "01-core/01-boot.md", "02-more/01-m.md"]), (g) => g.code === 1 && g.out.includes("already there"));
   one("a target in no category is refused", run(third, ["move", "01-core/01-boot.md", "09-none/01-boot.md"]), (g) => g.code === 1 && g.out.includes("no category"));
-  one("a path outside docs/ is a usage fault", run(third, ["move", "../sprepo.json", "02-more/x.md"]), (g) => g.code === 2);
+  one("a path outside docs/ is a usage fault", run(third, ["move", "../spn.devex.repo.json", "02-more/x.md"]), (g) => g.code === 2);
   one("a missing source is refused", run(third, ["move", "01-core/09-x.md", "02-more/09-x.md"]), (g) => g.code === 1 && g.out.includes("not in the constructs seat"));
 }
 

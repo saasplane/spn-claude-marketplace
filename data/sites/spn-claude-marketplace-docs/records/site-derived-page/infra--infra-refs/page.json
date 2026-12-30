@@ -152,7 +152,7 @@
               "textParts": [
                 {
                   "mtype": "CODE",
-                  "text": "spestate.json"
+                  "text": "spn.infra.estate.json"
                 },
                 {
                   "mtype": "TEXT",
@@ -160,7 +160,7 @@
                 },
                 {
                   "mtype": "CODE",
-                  "text": "spinfrapkg.json"
+                  "text": "spn.infra.package.json"
                 }
               ],
               "facts": [],

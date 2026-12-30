@@ -1597,7 +1597,7 @@
                     {
                       "text": "Be refused a push of an infra node without a whole run of every tier its type owes",
                       "id": "MKT.HOOKS.66",
-                      "description": "A node found by spinfrapkg.json is refused until each tier its type owes has a whole, green, stamped run, and the refusal names spnutils infra test — proven in tests/unit/scripts/checks/t-push-tiers.mjs",
+                      "description": "A node found by spn.infra.package.json is refused until each tier its type owes has a whole, green, stamped run, and the refusal names spnutils infra test — proven in tests/unit/scripts/checks/t-push-tiers.mjs",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -1696,7 +1696,7 @@
                   ],
                   [
                     {
-                      "text": "Be refused a commit on develop, qa, uat or main of a SaaS Plane repository, one whose root holds sprepo.json",
+                      "text": "Be refused a commit on develop, qa, uat or main of a SaaS Plane repository, one whose root holds spn.devex.repo.json",
                       "id": "MKT.HOOKS.69",
                       "description": "The refusal names the branch and the pull request, and says to commit on the workstream's branch feat/- — proven in tests/unit/scripts/checks/t-permanent-branch.mjs, the cases a commit on a permanent branch is refused",
                       "titleFacts": [
@@ -1799,7 +1799,7 @@
                     {
                       "text": "Commit in a repository SaaS Plane does not know, the workspace's own .spndevex among them, without a refusal",
                       "id": "MKT.HOOKS.84",
-                      "description": "A repository whose root holds no sprepo.json gets no verdict, so the agent commits its own workstream files in .spndevex on main, while a member repository beside it on main is still refused — proven in tests/unit/scripts/checks/t-permanent-branch.mjs, the cases a repository SaaS Plane does not know is not judged",
+                      "description": "A repository whose root holds no spn.devex.repo.json gets no verdict, so the agent commits its own workstream files in .spndevex on main, while a member repository beside it on main is still refused — proven in tests/unit/scripts/checks/t-permanent-branch.mjs, the cases a repository SaaS Plane does not know is not judged",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -1943,7 +1943,7 @@
                     {
                       "text": "Push a change to a test fixture that holds a manifest and be asked only for the tiers of the node whose tests hold it",
                       "id": "MKT.HOOKS.78",
-                      "description": "A spkind.json or spinfrapkg.json inside another node's tests/ folder is a fixture, never a node, so its files count toward the outer node and no tier of the fixture is asked for — proven in tests/unit/scripts/checks/t-push-tiers.mjs, the cases a manifest inside another node's tests/ folder is a fixture",
+                      "description": "A spn.apps.kind.json or spn.infra.package.json inside another node's tests/ folder is a fixture, never a node, so its files count toward the outer node and no tier of the fixture is asked for — proven in tests/unit/scripts/checks/t-push-tiers.mjs, the cases a manifest inside another node's tests/ folder is a fixture",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -18912,7 +18912,7 @@
                     {
                       "text": "Ask how much of an estate repository or a marketplace is written, built and proved",
                       "id": "MKT.SCRIPTS.744",
-                      "description": "Coverage measure and behaviours coverage count each package that declares itself in its world's own manifest: an estate package by its spinfrapkg.json and a plugin by its src/.claude-plugin/plugin.json, as an application's package by its spkind.json; a folder that declares nothing is no package",
+                      "description": "Coverage measure and behaviours coverage count each package that declares itself in its world's own manifest: an estate package by its spn.infra.package.json and a plugin by its src/.claude-plugin/plugin.json, as an application's package by its spn.apps.kind.json; a folder that declares nothing is no package",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -29818,7 +29818,7 @@
                     {
                       "text": "Have a go leave app themes alone when a design language changes",
                       "id": "MKT.SCRIPTS.614",
-                      "description": "Workstream go write adds no part that checks an app's theme for a design-language change: the language holds no theme value, and each app's src/spn.surface.json is its own",
+                      "description": "Workstream go write adds no part that checks an app's theme for a design-language change: the language holds no theme value, and each app's src/spn.surface.app.json is its own",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -43408,7 +43408,7 @@
                     {
                       "text": "Tell which instance a session is working in without being told",
                       "id": "MKT.PROVIDERS.02",
-                      "description": "Each gate reads it from the nearest sprepo.json, so no command carries it and no extension implies it",
+                      "description": "Each gate reads it from the nearest spn.devex.repo.json, so no command carries it and no extension implies it",
                       "titleFacts": [
                         {
                           "mtype": "CODE",

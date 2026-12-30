@@ -71,8 +71,8 @@ function one(label, { root, input, expect, says }) {
 // THE MANIFEST IS THE REAL SHAPE, because the gate reads `config.stack` from it to decide which
 // provider answers. The fixture carried a shape no repository has ever written — `world` and
 // `stacks[]` — and nothing noticed while no code read it.
-const REPO = { "sprepo.json": '{"type":"APPS","name":"Probe","config":{"mtype":"APPS","stack":"TS"}}\n' };
-const APP = { "apps/api/spkind.json": '{"kind":"APP_SERVER","config":null}\n' };
+const REPO = { "spn.devex.repo.json": '{"type":"APPS","name":"Probe","config":{"mtype":"APPS","stack":"TS"}}\n' };
+const APP = { "apps/api/spn.apps.kind.json": '{"kind":"APP_SERVER","config":null}\n' };
 
 console.log("=== dispatcher — each refusal still arrives");
 

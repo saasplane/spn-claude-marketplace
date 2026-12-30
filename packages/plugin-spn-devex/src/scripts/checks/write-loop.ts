@@ -39,7 +39,7 @@ function outcomesOf(session: string): string {
 export function testsOfFile(top: string, file: string): string[] {
   if (stackOf(top) !== "TS" || !SOURCE.test(file)) return [];
   const node = nodeOf(top, relative(top, file));
-  if (!node || node.manifest !== "spkind.json") return [];
+  if (!node || node.manifest !== "spn.apps.kind.json") return [];
   const root = join(top, node.folder);
   const inside = relative(root, file).split(sep);
   if (inside[0] === "tests" && LOOPED.includes(inside[1] ?? "") && TEST_FILE.test(file)) return existsSync(file) ? [file] : [];
@@ -62,7 +62,7 @@ export type WritePlan = { folder: string; name: string; mode: "suite" | "node"; 
 export function planOfFile(top: string, file: string): WritePlan | null {
   if (stackOf(top) !== "TS" || !SOURCE.test(file)) return null;
   const node = nodeOf(top, relative(top, file));
-  if (!node || node.manifest !== "spkind.json") return null;
+  if (!node || node.manifest !== "spn.apps.kind.json") return null;
   let name = basename(node.folder === "." ? top : node.folder);
   try { const held = JSON.parse(readFileSync(join(top, node.folder, "package.json"), "utf8")) as { name?: string }; if (held.name) name = held.name; } catch { /* a node with no package.json is named by its folder */ }
   const tests = testsOfFile(top, file);

@@ -274,7 +274,7 @@ console.log("\n=== a whole suite in a lane's worktree is read by its checkout's 
   });
   // A worktree of `spn-x` named `spn-x-proof`, a checkout whose origin names `spn-x`.
   const lane = (name, parts, remote = "git@github.com:saasplane/spn-x.git") => {
-    const root = workspace(name, { "spn-x/README.md": "x\n", "spn-x/sprepo.json": "{}\n", "spn-y/README.md": "y\n", "spn-y/sprepo.json": "{}\n", ".worktrees/036-probe/spn-x-proof/sprepo.json": "{}\n", ...goOf(...parts) });
+    const root = workspace(name, { "spn-x/README.md": "x\n", "spn-x/spn.devex.repo.json": "{}\n", "spn-y/README.md": "y\n", "spn-y/spn.devex.repo.json": "{}\n", ".worktrees/036-probe/spn-x-proof/spn.devex.repo.json": "{}\n", ...goOf(...parts) });
     const dir = join(root, ".worktrees", "036-probe", "spn-x-proof");
     execFileSync("git", ["init", "-q", dir]);
     execFileSync("git", ["-C", dir, "remote", "add", "origin", remote]);

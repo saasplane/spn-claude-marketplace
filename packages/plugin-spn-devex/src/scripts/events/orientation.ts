@@ -5,7 +5,7 @@
 // The orientation a session opens with — read from the ground, never from a typed list.
 //
 // A workspace file naming its members in prose goes stale the first time somebody clones an eighth
-// repo, so nothing here is typed: the script walks the root, reads each `sprepo.json` for the world
+// repo, so nothing here is typed: the script walks the root, reads each `spn.devex.repo.json` for the world
 // and the stack claim, checks each repo's wiring against what that claim implies, and lists the
 // workstreams in all three states.
 //
@@ -40,7 +40,7 @@
 // folder name is assigned once in creation order and never reused, so it is an identity rather than
 // a priority — a workstream keeps it when it moves state.
 //
-// Day zero is the special case. No `sprepo.json` anywhere means there is no code to read, so the
+// Day zero is the special case. No `spn.devex.repo.json` anywhere means there is no code to read, so the
 // agent asks instead of reading and the rung points at the `bootstrap` skill.
 //
 // Exit code is always 0 and every read is wrapped: a broken orientation must never cost a window.
@@ -83,7 +83,7 @@ const WORLD_PLUGINS: Record<string, string[]> = {
   FOUNDATION: [CORE], INFRA: [CORE, "spn-infra"], APPS: [CORE, "spn-surface", "spn-apps"] };
 const SKIP = new Set(["node_modules", ".git", "dist", "build", ".nx", "coverage", ".output",
   "tool-results", "__pycache__", ".venv"]);
-const NODE_MANIFEST: Record<string, string> = { APPS: "spkind.json", INFRA: "spinfrapkg.json" };
+const NODE_MANIFEST: Record<string, string> = { APPS: "spn.apps.kind.json", INFRA: "spn.infra.package.json" };
 // The lifecycle, in the order a window reads it: what you can pick up, what is parked, what is done.
 // A workstream's state is its parent folder and nothing else.
 const STATES = WORKSTREAM_STATES;
@@ -151,7 +151,7 @@ function wrap(text: string, width: number): string[] {
 }
 
 function hasLaw(path: string): boolean {
-  return isFile(join(path, "sprepo.json"));
+  return isFile(join(path, "spn.devex.repo.json"));
 }
 
 /**
@@ -175,7 +175,7 @@ export function workspaceRootOf(start: string): string {
 }
 
 /**
- * A member is a checkout sitting beside the others. Its law is `sprepo.json`; a member without one is
+ * A member is a checkout sitting beside the others. Its law is `spn.devex.repo.json`; a member without one is
  * an artifact surface rather than a governed repo, and says so.
  */
 function members(root: string): Array<[string, string]> {
@@ -190,7 +190,7 @@ function members(root: string): Array<[string, string]> {
 
 /** World, stack claim and infra pins — from the manifest, never from the folder name. */
 function lawOf(path: string): { world: string | null; stack: string | null; pins: string[] } {
-  const manifest = readJson(join(path, "sprepo.json")) ?? {};
+  const manifest = readJson(join(path, "spn.devex.repo.json")) ?? {};
   const config = manifest.config ?? {};
   const pins: string[] = [];
   for (const [role, key] of [["org", "organization"], ["plt", "platform"]]) {
@@ -212,7 +212,7 @@ function enabledPlugins(path: string): Set<string> {
 }
 
 /**
- * A node declares itself. `spkind.json` for an apps node, `spinfrapkg.json` for an estate one — a
+ * A node declares itself. `spn.apps.kind.json` for an apps node, `spn.infra.package.json` for an estate one — a
  * per-world question, never a per-stack one.
  */
 function countNodes(path: string, world: string | null): number | null {
@@ -468,7 +468,7 @@ type Repo = { name: string; path: string; world: string | null; stack: string | 
  * and the network, so this stops where the workspace can answer.
  */
 function rung(repos: Repo[]): [number, string] {
-  if (!repos.length) return [0, "empty — no sprepo.json anywhere"];
+  if (!repos.length) return [0, "empty — no spn.devex.repo.json anywhere"];
   const apps = repos.filter((r) => r.world === "APPS");
   if (!apps.length) return [1, "estate only — no APPS repo yet"];
   const withoutConcept = apps.filter((r) => !isFile(join(r.path, "CONCEPT.md")));
@@ -1054,7 +1054,7 @@ export function orient(root: string, cwd: string, whole = true, now: number = Da
           "and prefix that comes after, and each one lands in a file as you give it — so " +
           "nothing rests on this window staying open. Say no and nothing is created.\n\n" +
           "Would you like to start a new platform?\n");
-    const note = "\n---\nDay-0 mode: no sprepo.json under " + root + ". You have no code to read, " +
+    const note = "\n---\nDay-0 mode: no spn.devex.repo.json under " + root + ". You have no code to read, " +
       "so do not orient — open your first reply with the welcome above, word for word and whole, whatever the prompt, then " +
       "load the `bootstrap` skill and walk it. " +
       (started

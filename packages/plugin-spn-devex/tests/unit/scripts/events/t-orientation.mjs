@@ -95,7 +95,7 @@ if (IN_WORKSPACE) compare("this workspace, as a window actually sees it", `${WOR
 
 console.log("\n=== orientation — the states this workspace is not in");
 
-compare("day zero: no sprepo.json anywhere, and workspace init already ran",
+compare("day zero: no spn.devex.repo.json anywhere, and workspace init already ran",
   fixture("day-zero", { "README.md": "nothing here yet\n", ".spndevex/README.md": "the workspace state, and no repo cloned yet\n" }),
   ["Your workspace is set up, and it holds no repository yet",
    // Act 0 is a door, and the render has to BE the door rather than announce a form. The screen
@@ -120,7 +120,7 @@ compare("day zero: no sprepo.json anywhere, and workspace init already ran",
   console.log(`  ${ok ? "PASS" : "FAIL"}  day zero: an empty folder nobody minted`);
 }
 
-// THE WINDOW THAT CLOSES AFTER THE THIRD QUESTION. Still no sprepo.json, so this is still day 0 —
+// THE WINDOW THAT CLOSES AFTER THE THIRD QUESTION. Still no spn.devex.repo.json, so this is still day 0 —
 // and offering the door again asks somebody to name their organization twice. The screen has to
 // find the workstream its own act 2 opened.
 compare("day zero resumed: a new-platform workstream is already open",
@@ -138,13 +138,13 @@ compare("day zero resumed: a new-platform workstream is already open",
 compare("a partner's repository below a folder whose .spndevex holds only .debug: not day 0",
   join(fixture("stray-debug", {
     ".spndevex/.debug/sessions/s1/stop.json": "{}\n",
-    "partner/acme-orders/sprepo.json": repo("APPS", { stack: "TS" }),
+    "partner/acme-orders/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
   }), "partner", "acme-orders"),
-  ["1 repo"], ["This folder is empty", "Day-0 mode", "no sprepo.json under"]);
+  ["1 repo"], ["This folder is empty", "Day-0 mode", "no spn.devex.repo.json under"]);
 
 compare("an estate-only workspace, rung 1",
   fixture("estate-only", {
-    "spn-infra/sprepo.json": repo("INFRA"),
+    "spn-infra/spn.devex.repo.json": repo("INFRA"),
     "spn-infra/.claude/settings.json": JSON.stringify({ enabledPlugins: { "spn-devex@saasplane": true, "spn-infra@saasplane": true } }),
     ".spndevex/README.md": "state\n",
   }),
@@ -152,7 +152,7 @@ compare("an estate-only workspace, rung 1",
 
 compare("an APPS repo carrying no CONCEPT.md, rung 2",
   fixture("no-concept", {
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/.claude/settings.json": JSON.stringify({ enabledPlugins: { "spn-devex@saasplane": true } }),
     ".spndevex/README.md": "state\n",
   }),
@@ -162,7 +162,7 @@ compare("an APPS repo carrying no CONCEPT.md, rung 2",
 // three other windows are live here, so it exists only as a fixture.
 const one = compare("exactly one workstream open: the standing offer appears",
   fixture("one-open", {
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
     "spn-app-ts/.claude/settings.json": JSON.stringify({ enabledPlugins: { "spn-devex@saasplane": true, "spn-surface@saasplane": true, "spn-apps@saasplane": true } }),
     [`.spndevex/${WORKSTREAMS}/open/042-widget-pricing/arcs/N1/state.json`]: "{}\n",
@@ -175,7 +175,7 @@ const one = compare("exactly one workstream open: the standing offer appears",
 // ARCS NUMBERED WITH THREE DIGITS ARE COUNTED, beside one numbered with one digit, each by its data. The
 // notes folder `notes/N001/` holds no arc, whatever sits in it, and a Markdown arc file is no arc.
 const threeDigit = fixture("three-digit-arcs", {
-  "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+  "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
   "spn-app-ts/CONCEPT.md": "# concept\n",
   [`.spndevex/${WORKSTREAMS}/open/042-widget-pricing/arcs/N001/state.json`]: "{}\n",
   [`.spndevex/${WORKSTREAMS}/open/042-widget-pricing/arcs/N002/state.json`]: "{}\n",
@@ -195,7 +195,7 @@ const threeDigit = fixture("three-digit-arcs", {
 
 compare("two open: no offer is made, because naming one would be choosing for you",
   fixture("two-open", {
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
     [`.spndevex/${WORKSTREAMS}/open/042-widget-pricing/arcs/N1/state.json`]: "{}\n",
     [`.spndevex/${WORKSTREAMS}/open/044-another/arcs/N1/state.json`]: "{}\n",
@@ -205,7 +205,7 @@ compare("two open: no offer is made, because naming one would be choosing for yo
 // THE CONTAINER'S OLDER NAME STILL READS, and a bare Markdown arc under `.spndevex/arcs/`, the shape
 // before workstreams, is no workstream.
 const legacyRoot = fixture("legacy", {
-  "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+  "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
   "spn-app-ts/CONCEPT.md": "# concept\n",
   ".spndevex/sessions/open/old-subject/arcs/N1/state.json": "{}\n",
   ".spndevex/arcs/arc-older-subject.md": "# arc\n",
@@ -220,7 +220,7 @@ const legacyRoot = fixture("legacy", {
 
 compare("a repo with no claim at all still counts as a member, rather than being guessed at",
   fixture("no-claim", {
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
     "some-repo/.git/HEAD": "ref: refs/heads/main\n",
     ".spndevex/README.md": "state\n",
@@ -231,7 +231,7 @@ compare("a repo with no claim at all still counts as a member, rather than being
 // one, the way it names a branch behind develop: a set whose workstream is in `closed/`, and a set no
 // workstream folder carries. A set whose workstream is open or in backlog is in use, and says nothing.
 const SETS = (extra = {}) => ({
-  "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+  "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
   "spn-app-ts/CONCEPT.md": "# concept\n",
   [`.spndevex/${WORKSTREAMS}/open/031-in-use/arcs/N1/state.json`]: "{}\n",
   [`.spndevex/${WORKSTREAMS}/closed/033-finished/arcs/N1/state.json`]: "{}\n",
@@ -259,7 +259,7 @@ const left = compare("sets left behind: one for a closed workstream, one no work
 compare("no set on disk: the status line says nothing about sets", fixture("sets-none", SETS({ ".worktrees/031-in-use/spn-app-ts/README.md": "a worktree\n" })),
   ["1 workstream open (031)"], ["worktree set", "left behind"]);
 compare("no .worktrees folder at all: the status line says nothing about sets", fixture("sets-no-folder", {
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
     [`.spndevex/${WORKSTREAMS}/closed/033-finished/arcs/N1/state.json`]: "{}\n",
   }), ["1 repo"], ["worktree set", "left behind"]);
@@ -330,7 +330,7 @@ console.log("\n=== a window says when it loaded wiring older than what is instal
   const ROOT = join(BASE, "ws");
   mkdirSync(join(ROOT, ".spndevex"), { recursive: true });
   mkdirSync(join(ROOT, "spn-infra"), { recursive: true });
-  writeFileSync(join(ROOT, "spn-infra", "sprepo.json"), JSON.stringify({ type: "INFRA" }));
+  writeFileSync(join(ROOT, "spn-infra", "spn.devex.repo.json"), JSON.stringify({ type: "INFRA" }));
   const installed = join(cache, "0.0.1", "scripts", "events", "orientation.ts");
 
   const check = (label, text, must, mustNot = []) => {
@@ -366,7 +366,7 @@ console.log("\n=== a window says when it loaded wiring older than what is instal
     const RECORDED = join(BASE, "ws-recorded");
     mkdirSync(join(RECORDED, ".spndevex", ".debug"), { recursive: true });
     mkdirSync(join(RECORDED, "spn-infra"), { recursive: true });
-    writeFileSync(join(RECORDED, "spn-infra", "sprepo.json"), JSON.stringify({ type: "INFRA" }));
+    writeFileSync(join(RECORDED, "spn-infra", "spn.devex.repo.json"), JSON.stringify({ type: "INFRA" }));
     writeFileSync(join(RECORDED, ".spndevex", "README.md"), "# .spndevex\n");
     writeFileSync(join(RECORDED, ".spndevex", ".debug", "switches.json"), JSON.stringify({ telemetry: true }));
     const env = { ...process.env, HOME: join(BASE, "home-recorded") };
@@ -425,7 +425,7 @@ console.log("\n=== orientation — the closing question is asked only when nothi
   };
 
   const ground = fixture("conditional-ask", {
-    "spn-infra/sprepo.json": repo("INFRA"),
+    "spn-infra/spn.devex.repo.json": repo("INFRA"),
     ".spndevex/README.md": "state\n",
   });
   const text = run("node", [`${HOOKS}/src/scripts/events/orientation.ts`, ground], ground);
@@ -494,10 +494,10 @@ console.log("\n=== orientation — the welcome word for word, and one status lin
 
   // A first visit is a workspace with no workstream in any state, and nothing else decides it.
   const first = fixture("first-visit", {
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
     "spn-app-ts/.claude/settings.json": wired,
-    "spn-infra/sprepo.json": repo("INFRA"),
+    "spn-infra/spn.devex.repo.json": repo("INFRA"),
     "spn-infra/.claude/settings.json": JSON.stringify({ enabledPlugins: { "spn-devex@saasplane": true, "spn-infra@saasplane": true } }),
     ".spndevex/README.md": "state\n",
   });
@@ -520,7 +520,7 @@ console.log("\n=== orientation — the welcome word for word, and one status lin
     isWelcome(hook(first, null).message, "# 👋 Welcome to SaaS Plane. Let's build something great."));
 
   const returning = fixture("returning", {
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
     "spn-app-ts/.claude/settings.json": wired,
     [`.spndevex/${WORKSTREAMS}/closed/041-finished/arcs/N1/state.json`]: "{}\n",
@@ -547,10 +547,10 @@ console.log("\n=== orientation — the welcome word for word, and one status lin
 
   // THE STATUS LINE: counts only, each dropped at zero. Every problem is a clause of the agent's ground line instead.
   const busy = fixture("status-busy", {
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
     "spn-app-ts/.claude/settings.json": wired,
-    "spn-app-py/sprepo.json": repo("APPS", { stack: "PY" }),
+    "spn-app-py/spn.devex.repo.json": repo("APPS", { stack: "PY" }),
     "spn-app-py/CONCEPT.md": "# concept\n",
     "spn-app-py/.claude/settings.json": wired,
     [`.spndevex/${WORKSTREAMS}/open/042-widget-pricing/arcs/N1/state.json`]: "{}\n",
@@ -571,10 +571,10 @@ console.log("\n=== orientation — the welcome word for word, and one status lin
     plain.context.includes("So, Dhruv — what are we building today?") && hook(returning, null).context.includes("So — what are we building today?"));
 
   const nodes = {};
-  for (const node of ["a", "b", "c"]) nodes[`spn-app-ts/apps/${node}/spkind.json`] = "{}";
+  for (const node of ["a", "b", "c"]) nodes[`spn-app-ts/apps/${node}/spn.apps.kind.json`] = "{}";
   const ordinary = fixture("status-ordinary", {
     ...nodes,
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
     "spn-app-ts/.claude/settings.json": wired,
     [`.spndevex/${WORKSTREAMS}/open/042-widget-pricing/arcs/N1/state.json`]: "{}\n",
@@ -584,7 +584,7 @@ console.log("\n=== orientation — the welcome word for word, and one status lin
 
   const unwired = fixture("status-unwired", {
     ...nodes,
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
     "spn-app-ts/.claude/settings.json": JSON.stringify({ enabledPlugins: { "spn-devex@saasplane": true } }),
     ".spndevex/README.md": "state\n",
@@ -596,7 +596,7 @@ console.log("\n=== orientation — the welcome word for word, and one status lin
   says("the stack claim selects no plugin: an APPS repo loading spn-surface and spn-apps is wired",
     !statusOf(hook(ordinary, null).message).includes("unwired"));
   const appsAlone = fixture("status-apps-without-surface", {
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/.claude/settings.json": JSON.stringify({ enabledPlugins: { "spn-devex@saasplane": true, "spn-apps@saasplane": true } }),
     ".spndevex/README.md": "state\n",
   });
@@ -604,7 +604,7 @@ console.log("\n=== orientation — the welcome word for word, and one status lin
     hook(appsAlone, null).context.includes(`${GROUND}1 unwired`));
 
   const lower = fixture("status-lower-rung", {
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/.claude/settings.json": wired,
     ".spndevex/README.md": "state\n",
   });
@@ -612,7 +612,7 @@ console.log("\n=== orientation — the welcome word for word, and one status lin
   const emptyRoot = fixture("rung-0", { ".spndevex/README.md": "state\n" });
   says("[MKT.HOOKS.487] the four rungs are the book's four rows: empty, estate only, a concept missing, and building (silent)",
     hook(emptyRoot, null).context.includes("Day-0 mode")
-    && hook(fixture("rung-1", { "spn-infra/sprepo.json": repo("INFRA"), ".spndevex/README.md": "state\n" }), null).context.includes("rung 1: estate only")
+    && hook(fixture("rung-1", { "spn-infra/spn.devex.repo.json": repo("INFRA"), ".spndevex/README.md": "state\n" }), null).context.includes("rung 1: estate only")
     && lowerOut.context.includes(`${GROUND}rung 2: an APPS repo carries no CONCEPT.md`)
     && !hook(ordinary, null).context.includes("rung "));
   says("a lower rung is a clause of the agent's ground line, never the status line",
@@ -622,7 +622,7 @@ console.log("\n=== orientation — the welcome word for word, and one status lin
   // A STALE PLUGIN: a marketplace source whose bytes differ from the newest cached copy.
   const stale = fixture("status-stale", {
     ...nodes,
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
     "spn-app-ts/.claude/settings.json": wired,
     "market/.claude-plugin/marketplace.json": JSON.stringify({ plugins: [{ name: "spn-devex", source: "./devex" }] }),
@@ -864,7 +864,7 @@ console.log("\n=== orientation — a pending plugin migration is the agent's fir
   };
   const HEADING = "### Plugin migrations — before any other work";
   const ground = {
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
     ".spndevex/README.md": "state\n",
   };
@@ -923,7 +923,7 @@ console.log("\n=== orientation — the fetch, the behind-develop clause and the 
   git(seed, "add", "-A"); git(seed, "commit", "-q", "-m", "base");
   git(seed, "remote", "add", "origin", origin); git(seed, "push", "-q", "origin", "develop");
   execFileSync("git", ["clone", "-q", origin, member]);
-  writeFileSync(join(member, "sprepo.json"), repo("APPS", { stack: "TS" }));
+  writeFileSync(join(member, "spn.devex.repo.json"), repo("APPS", { stack: "TS" }));
   git(member, "checkout", "-q", "-b", "feat/031-x");
   execFileSync("git", ["clone", "-q", origin, other]);
   writeFileSync(join(other, "b.txt"), "b\n");
@@ -955,7 +955,7 @@ console.log("\n=== orientation — the fetch, the behind-develop clause and the 
     const name = `spn-a-rather-long-member-name-${String(at).padStart(2, "0")}`;
     crowdedNames.push(name);
     execFileSync("git", ["clone", "-q", origin, join(crowded, name)]);
-    writeFileSync(join(crowded, name, "sprepo.json"), repo("APPS", { stack: "TS" }));
+    writeFileSync(join(crowded, name, "spn.devex.repo.json"), repo("APPS", { stack: "TS" }));
     writeFileSync(join(crowded, name, "CONCEPT.md"), "# concept\n");
     git(join(crowded, name), "checkout", "-q", "-b", `feat/0${at}-a-rather-long-workstream-subject`, "HEAD~1");
   }
@@ -974,12 +974,12 @@ console.log("\n=== orientation — the fetch, the behind-develop clause and the 
   mkdirSync(join(slow, "spn-slow"), { recursive: true });
   execFileSync("git", ["init", "-q", "-b", "feat/x", join(slow, "spn-slow")]);
   git(join(slow, "spn-slow"), "remote", "add", "origin", "ssh://example.invalid/x.git");
-  writeFileSync(join(slow, "spn-slow", "sprepo.json"), repo("APPS", { stack: "TS" }));
+  writeFileSync(join(slow, "spn-slow", "spn.devex.repo.json"), repo("APPS", { stack: "TS" }));
   const waited = hookIn(slow, { GIT_SSH_COMMAND: "sh -c 'sleep 30' sh" });
   says("a remote that never answers is given up on within the five-second budget, and the window still opens",
     waited.ms < 9000 && waited.ms >= 4000 && waited.message.includes("🧭 We'll take things from the first idea"), `${waited.ms} ms`);
   // THE WINDOW-START WORK ITSELF (map, facts, welcome forms, presence) stays a small share of the budget: no remote, no wait.
-  const bare = fixture("start-share", { ".spndevex/README.md": "state\n", "spn-a/sprepo.json": repo("APPS", { stack: "TS" }) });
+  const bare = fixture("start-share", { ".spndevex/README.md": "state\n", "spn-a/spn.devex.repo.json": repo("APPS", { stack: "TS" }) });
   orient(bare, bare);
   const began = performance.now();
   for (let at = 0; at < 5; at += 1) orient(bare, bare);
@@ -993,7 +993,7 @@ console.log("\n=== orientation — the fetch, the behind-develop clause and the 
     mkdirSync(join(parallel, name), { recursive: true });
     execFileSync("git", ["init", "-q", "-b", "feat/x", join(parallel, name)]);
     git(join(parallel, name), "remote", "add", "origin", "ssh://example.invalid/x.git");
-    writeFileSync(join(parallel, name, "sprepo.json"), repo("APPS", { stack: "TS" }));
+    writeFileSync(join(parallel, name, "spn.devex.repo.json"), repo("APPS", { stack: "TS" }));
   }
   const together = hookIn(parallel, { GIT_SSH_COMMAND: "sh -c 'sleep 30' sh" });
   says("three members that never answer cost one budget, not three: the fetches run in parallel", together.ms < 9000, `${together.ms} ms`);
@@ -1011,16 +1011,16 @@ console.log("\n=== orientation — the fetch, the behind-develop clause and the 
     says(`the session-start output stays inline, under ${SESSION_START_CEILING} characters (${real.context.length})`, sized("this workspace's", real.context));
   }
   const big = hookIn(fixture("size-ordinary", {
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
     [`.spndevex/${WORKSTREAMS}/open/042-widget-pricing/arcs/N1/state.json`]: "{}\n",
   }));
   says(`a fixture workspace's session-start output stays inline (${big.context.length} characters)`, sized("a fixture workspace's", big.context));
   // SEVERAL OPEN WORKSTREAMS: the listing grows with every folder, and the text still stays under the line.
   const crowd = {
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
-    "spn-web-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-web-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
   };
   for (let at = 1; at <= 12; at += 1) {
     const name = `${String(40 + at).padStart(3, "0")}-a-long-workstream-subject-number-${at}`;
@@ -1080,7 +1080,7 @@ console.log("\n=== orientation — the running go at the session start");
     waitsOn: [], model: "opus", signature: "abc12345", state });
   const plan = (parts) => `${JSON.stringify({ schemaVersion: 1, lead: "N001", scope: ["N001"], writtenAt: "2026-10-31T00:00:00Z", parts }, null, 2)}\n`;
   const member = {
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
     "spn-app-ts/.claude/settings.json": JSON.stringify({ enabledPlugins: { "spn-devex@saasplane": true } }),
   };
@@ -1114,7 +1114,7 @@ console.log("\n=== orientation — the short welcome, and the whole one for ever
     waitsOn: [], model: "opus", signature: "abc12345", state });
   const plan = (parts) => `${JSON.stringify({ schemaVersion: 1, lead: "N001", scope: ["N001"], writtenAt: "2026-10-31T00:00:00Z", parts }, null, 2)}\n`;
   const files = {
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
     "spn-app-ts/.claude/settings.json": JSON.stringify({ enabledPlugins: { "spn-devex@saasplane": true } }),
   };
@@ -1170,7 +1170,7 @@ console.log("\n=== orientation — the clock line under the status line");
   const { utimesSync } = await import("node:fs");
   const says = (label, ok, detail = "") => { n += 1; if (!ok) failed += 1; console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok || !detail ? "" : `\n        ${String(detail).slice(0, 400)}`}`); };
   const files = {
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
     "spn-app-ts/.claude/settings.json": JSON.stringify({ enabledPlugins: { "spn-devex@saasplane": true } }),
   };
@@ -1212,7 +1212,7 @@ console.log("\n=== orientation — parked suggestions that change how you work")
   const says = (label, ok, detail = "") => { n += 1; if (!ok) failed += 1; console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok || !detail ? "" : `\n        ${String(detail).slice(0, 400)}`}`); };
   const suggestion = (id, title, state, extra = {}) => JSON.stringify({ v: 1, id, title, state, preview: null, words: null, ...extra });
   const rooted = (name, records) => fixture(name, {
-    "spn-app-ts/sprepo.json": repo("APPS", { stack: "TS" }),
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
     "spn-app-ts/.claude/settings.json": JSON.stringify({ enabledPlugins: { "spn-devex@saasplane": true } }),
     [`.spndevex/${WORKSTREAMS}/open/037-probe/arcs/N001/state.json`]: "{}\n",

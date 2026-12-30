@@ -34,7 +34,7 @@ function runsIn(command: string, cwd: string): string {
 /** The release command of the repository around a folder, or null where it has none. */
 export function releaseCommand(dir: string): string | null {
   for (let at = resolve(dir); ; at = dirname(at)) {
-    const repo = join(at, "sprepo.json");
+    const repo = join(at, "spn.devex.repo.json");
     if (existsSync(repo)) {
       try {
         const type = (JSON.parse(readFileSync(repo, "utf8")) as { type?: string }).type;

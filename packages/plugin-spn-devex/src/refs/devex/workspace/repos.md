@@ -22,7 +22,7 @@ What a repository declares about itself, which manifests carry identity, how a p
 
 ## One declaration decides everything that follows
 
-**A repository carries one manifest at its root, `sprepo.json`, and that manifest names its world.** The world is not a label for humans to read — it decides which kinds of node may exist below the root, which command families work inside it, and which rules you apply to a file you open there. The same command can be correct in one world and refused by name in another.
+**A repository carries one manifest at its root, `spn.devex.repo.json`, and that manifest names its world.** The world is not a label for humans to read — it decides which kinds of node may exist below the root, which command families work inside it, and which rules you apply to a file you open there. The same command can be correct in one world and refused by name in another.
 
 ```ts
 export enum SPDevExRepoType {
@@ -73,15 +73,15 @@ export interface SPDevExRepo {
 
 | File sits at | Answers | Read by |
 | --- | --- | --- |
-| every repository root, alone (`sprepo.json`) | which world this repository is, and its claims | the rulebook dispatch, an agent's descent, and which commands exist here |
-| an apps node's root (`spkind.json`) | what this node **is** in the apps domain | the kind system, and nothing else |
-| an estate node's root (`spestate.json`) | what this node **is** in the estate domain | the estate, and nothing else |
+| every repository root, alone (`spn.devex.repo.json`) | which world this repository is, and its claims | the rulebook dispatch, an agent's descent, and which commands exist here |
+| an apps node's root (`spn.apps.kind.json`) | what this node **is** in the apps domain | the kind system, and nothing else |
+| an estate node's root (`spn.infra.estate.json`) | what this node **is** in the estate domain | the estate, and nothing else |
 
 **No system reads another system's file.** That is what lets a new domain arrive as one world value plus its own manifest family, with nothing existing touched. **Roots are never nodes** — a repository root carries its own manifest and nothing else that identifies it, and every node beneath it self-declares. You never find a second repository manifest further down.
 
-**The packaging manifest, `spinfrapkg.json`, is not a fourth identity file.** It shares the family's naming and is easy to mistake for one. The release and reference-resolution machinery reads it, nothing else does, and it never decides what a node **is** — it says what an artifact publishes. The one word it shares with the others is `version`: inside a package reference it is what a pin resolves to; inside the packaging manifest it is the artifact's own number. Same word, same fact, wherever you meet it.
+**The packaging manifest, `spn.infra.package.json`, is not a fourth identity file.** It shares the family's naming and is easy to mistake for one. The release and reference-resolution machinery reads it, nothing else does, and it never decides what a node **is** — it says what an artifact publishes. The one word it shares with the others is `version`: inside a package reference it is what a pin resolves to; inside the packaging manifest it is the artifact's own number. Same word, same fact, wherever you meet it.
 
-**Every SaaS Plane file is named by its root type, in the pattern `spn.<domain>.<noun>.json`.** A root type is the kind of root the file belongs to, such as repo, kind or estate. The names above, `sprepo.json`, `spkind.json` and `spestate.json`, are the ones read today; the older ones are read for one major release, and each repository switches by one command. Keep the current names until the new file names are fixed.
+**Every SaaS Plane file is named by its root type, in the pattern `spn.<domain>.<noun>.json`.** A root type is the kind of root the file belongs to, such as repo, kind or estate. The names above, `spn.devex.repo.json`, `spn.apps.kind.json` and `spn.infra.estate.json`, are the ones read today; the older ones are read for one major release, and each repository switches by one command. Keep the current names until the new file names are fixed.
 
 **The file's own name says which system owns its values.** No value inside any of these files carries a system prefix, because you already know which system a value belongs to from the file it sits in.
 
@@ -162,7 +162,7 @@ Each product page carries a **Realized by** table: one row for each kind of thin
 
 The check reads each locator and refuses one that does not resolve. Each workspace domain's face also carries one line for each repository that realizes it, naming the repository and the module or node in it, and a product's page lists its repositories from those lines.
 
-A code repository writes nothing new for this. Its `sprepo.json` already names its organization, so the workspace is found by the organization, and the code repository's link back is drawn from the map and never typed. The check refuses a code repository's domain that the map does not name, and a mapped repository with no such domain.
+A code repository writes nothing new for this. Its `spn.devex.repo.json` already names its organization, so the workspace is found by the organization, and the code repository's link back is drawn from the map and never typed. The check refuses a code repository's domain that the map does not name, and a mapped repository with no such domain.
 
 ## Documentation follows the same dispatch
 
@@ -187,7 +187,7 @@ A team's workspace then holds its own service, and usually the organization's bo
 | --- | --- |
 | write a config claim in a `FOUNDATION`, `DEVEX`, `INFRA`, `CLAUDE_MARKETPLACE` or `GENERAL` repository | there is nothing for the claim to be about — write `null` instead |
 | infer a repository's world from what you find inside it | you have replaced a declared fact with a guess, and the guess disagrees with the next reader's guess |
-| add a second `sprepo.json` beneath the root | roots are never nodes — no system expects to find one there, and nothing reads it |
+| add a second `spn.devex.repo.json` beneath the root | roots are never nodes — no system expects to find one there, and nothing reads it |
 | write a "demand" file naming what the estate must grant | there is no such file — a grant belongs where it is reviewed, in the estate's own row |
 | use a path package reference in a pipeline | it resolves only where the sibling checkout exists, which a pipeline does not have |
 | run an `apps` or `infra` command against a `CLAUDE_MARKETPLACE` repository | it refuses by name — that repository grants no nodes for the command to act on |

@@ -24,11 +24,11 @@ description: Author an estate node - locate it, write the choices a person actua
 
 **Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
 
-**The estate declares; it never implements what it declares.** A change to what exists is an edit to a `src/spestate.json` (or a `spinfrapkg.json`), and the whole change must read back as the small set of choices it makes. Read `refs/support/infra/packages.md`, in this plugin, for the manifest shapes and the locator rules; `refs/support/infra/README.md` (the estate laws) for the lines no edit may cross; `refs/support/infra/apps.md` for app rows by level and shipped apps; `refs/support/infra/modules.md` for what a module is and where it may attach.
+**The estate declares; it never implements what it declares.** A change to what exists is an edit to a `src/spn.infra.estate.json` (or a `spn.infra.package.json`), and the whole change must read back as the small set of choices it makes. Read `refs/support/infra/packages.md`, in this plugin, for the manifest shapes and the locator rules; `refs/support/infra/README.md` (the estate laws) for the lines no edit may cross; `refs/support/infra/apps.md` for app rows by level and shipped apps; `refs/support/infra/modules.md` for what a module is and where it may attach.
 
 ## 1 · Locate the node
 
-Find the node root by `spinfrapkg.json` and read the type from `src/spestate.json` — never infer it from the folder name. Organization-scoped choices (regions, packages, blueprint pin, and the `organization` level of `resources`, `apps`, `modules` and `artifacts`) belong to the `ORGANIZATION` node; platform-scoped ones (environments, and the `shared` and `environment` levels of the same four lists) to the `PLATFORM` node. An edit landing in the wrong scope, or in the wrong level, is the first finding.
+Find the node root by `spn.infra.package.json` and read the type from `src/spn.infra.estate.json` — never infer it from the folder name. Organization-scoped choices (regions, packages, blueprint pin, and the `organization` level of `resources`, `apps`, `modules` and `artifacts`) belong to the `ORGANIZATION` node; platform-scoped ones (environments, and the `shared` and `environment` levels of the same four lists) to the `PLATFORM` node. An edit landing in the wrong scope, or in the wrong level, is the first finding.
 
 **Pick the level before the row** (`RULE.SUPPORT.INFRA.176` · MUST · skill:spn-infra/implement). Each level declares `resources`, `apps`, `artifacts` and `modules` in one grammar, and anything not declared is not created:
 
@@ -46,7 +46,7 @@ Something every environment of one workload reads alike (a product-wide bundle, 
 | --- | --- |
 | codes, regions, `networkIndex` values, environments, sizes, hosting, deploy triggers, schema rows, module rows, app grant rows, a shipped app's `source` pin, package refs, ports, a static bucket's `lifecycle` rules | derived names or addresses · discovered identifiers · secrets, ARNs, account ids · provider strings outside a cloud entry |
 
-- **`src/spestate.json` opens on `type`**, with `config` discriminated by its `mtype`. **`spinfrapkg.json` names the publishable artifact** — `name` · `version` (the semver) · `description` · `author` · `license` — and an infra tree holds no `package.json` (`RULE.SUPPORT.INFRA.066` · MUST · skill:spn-infra/implement).
+- **`src/spn.infra.estate.json` opens on `type`**, with `config` discriminated by its `mtype`. **`spn.infra.package.json` names the publishable artifact** — `name` · `version` (the semver) · `description` · `author` · `license` — and an infra tree holds no `package.json` (`RULE.SUPPORT.INFRA.066` · MUST · skill:spn-infra/implement).
 - **`networkIndex` is append-only, forever** — a freed index is never reused. An index places its region, platform or environment in the cloud address plan and says nothing about local ports.
 - **Every local port sits inside the five hundred the platform declares in `providers.local.ports: { first, last }`, in the part of it that holds its kind of listener** (`RULE.SUPPORT.INFRA.062` · MUST · skill:spn-infra/implement) — engines `+000`–`099` (the platform at `+000`, each space ten more), services `+100`–`149`, health at the service's port plus 50, remote at plus 100, web apps `+300`–`399`, modules and vendors `+400`–`449`. Module and space ports derive, so type one only as an override. `infra validate` refuses a port outside the range or in the wrong part of it.
 - **The organization and shared levels take ports by the same parts.** Organization apps and modules take the organization's range, `9500`–`9999`: services from `9600`, web apps from `9800`, modules from `9900`. Shared apps and modules take the platform's range, each port declared on its `apps.shared` or `modules.shared` row. A shared or an organization database is a database on the local Postgres, with no new port.
@@ -77,7 +77,7 @@ The code is a **purpose, never a product** — `idp`, not a vendor name — so s
 
 ## 4 · The identity-only manifest
 
-`src/spestate.json` is `{ "type": "MODULE", "config": null }`; `spinfrapkg.json` gives `name: "@{org}/infra-module-{code}"` with `version` the module's **semver**, plus `description` · `author` · `license` — and no `package.json` beside it (`RULE.SUPPORT.INFRA.066` · MUST · skill:spn-infra/implement). **Usage stays on the referencing `modules.{level}` row** — the module defines its variables; the declaring row values them. Nothing about a consumer ever enters the module.
+`src/spn.infra.estate.json` is `{ "type": "MODULE", "config": null }`; `spn.infra.package.json` gives `name: "@{org}/infra-module-{code}"` with `version` the module's **semver**, plus `description` · `author` · `license` — and no `package.json` beside it (`RULE.SUPPORT.INFRA.066` · MUST · skill:spn-infra/implement). **Usage stays on the referencing `modules.{level}` row** — the module defines its variables; the declaring row values them. Nothing about a consumer ever enters the module.
 
 ## 5 · Renderings derive from the tree
 
@@ -117,7 +117,7 @@ spnutils infra platform up <spc> --plan   # the shared and environment levels, l
 
 ## 9 · Release, then flip the pin
 
-Use the `release` skill (bump `version` in `spinfrapkg.json` → `spnutils infra release <package>`, to the org's registry pair). Then flip the consuming row: `source: "@{org}/infra-module-<code>"`, `version` a semver — and run `spnutils infra platform up <spc> --plan --cloud` to see the gate open. Refs flip at each consumer's own pace.
+Use the `release` skill (bump `version` in `spn.infra.package.json` → `spnutils infra release <package>`, to the org's registry pair). Then flip the consuming row: `source: "@{org}/infra-module-<code>"`, `version` a semver — and run `spnutils infra platform up <spc> --plan --cloud` to see the gate open. Refs flip at each consumer's own pace.
 
 ## Hand-off
 

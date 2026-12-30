@@ -276,7 +276,7 @@
               "textParts": [
                 {
                   "mtype": "CODE",
-                  "text": "spinfrapkg.json"
+                  "text": "spn.infra.package.json"
                 }
               ],
               "facts": [],

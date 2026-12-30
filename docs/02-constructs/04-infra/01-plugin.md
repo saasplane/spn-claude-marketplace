@@ -30,12 +30,12 @@ This construct realizes the book's `01-devex/02-agent/04-plugins`.
 | the name | `spn-infra` | what the marketplace entry and every install refer to this folder by |
 | the description | `description` | the sentence a session matches the work at hand against; it decides whether this plugin is loaded |
 | the version | `version` | which published bytes a session is reading, shared with the other three plugins |
-| an INFRA repository | `sprepo.json` | a repository whose declared world is `INFRA` — the estate repository, and the blueprint repository beside it |
+| an INFRA repository | `spn.devex.repo.json` | a repository whose declared world is `INFRA` — the estate repository, and the blueprint repository beside it |
 | the plugin root | `CLAUDE_PLUGIN_ROOT` | the installed copy a session reads, and the base every wired command is written against |
 
 ## Model
 
-A session never reads this checkout. The marketplace entry names this plugin and the folder holding it, and points at `plugin.json`, the plugin's own claim of its name, version and description. An install copies that folder, and the session reads the installed copy, found by the plugin's name together with the version its manifest carries. It loads that copy only into an INFRA repository, because the repository's own `sprepo.json` declares the world this plugin serves.
+A session never reads this checkout. The marketplace entry names this plugin and the folder holding it, and points at `plugin.json`, the plugin's own claim of its name, version and description. An install copies that folder, and the session reads the installed copy, found by the plugin's name together with the version its manifest carries. It loads that copy only into an INFRA repository, because the repository's own `spn.devex.repo.json` declares the world this plugin serves.
 
 ```dg
 { "kind": "map",
@@ -44,7 +44,7 @@ A session never reads this checkout. The marketplace entry names this plugin and
     { "id": "a", "label": "the marketplace entry", "note": "names this plugin and the folder holding it" },
     { "id": "b", "label": "plugin.json", "note": "name, version, description — the plugin's own claim" },
     { "id": "c", "label": "the installed copy", "note": "found by name and version together" },
-    { "id": "d", "label": "an INFRA repository", "note": "its own sprepo.json decides this plugin is loaded" }
+    { "id": "d", "label": "an INFRA repository", "note": "its own spn.devex.repo.json decides this plugin is loaded" }
   ],
   "links": [
     { "from": "a", "to": "b", "label": "points at" },

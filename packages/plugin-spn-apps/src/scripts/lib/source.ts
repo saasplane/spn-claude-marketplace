@@ -49,18 +49,18 @@ export function lineOf(source: string, offset: number): number {
  * A rule that governs servers must not fire in a browser package, and the manifest is the only
  * thing that says which a folder is.
  *
- * THE WALK STOPS AT THE REPOSITORY ROOT — a `sprepo.json` or a `.git` — so a file outside every node
+ * THE WALK STOPS AT THE REPOSITORY ROOT — a `spn.devex.repo.json` or a `.git` — so a file outside every node
  * answers null rather than borrowing a kind from somewhere further up the machine. Without that
  * stop, a fixture in a temporary directory inherits whatever node happens to sit above it.
  */
 export function nodeKind(path: string): string | null {
   let here = dirname(resolve(path));
   for (;;) {
-    const text = read(join(here, "spkind.json"));
+    const text = read(join(here, "spn.apps.kind.json"));
     if (text !== null) {
       try { return (JSON.parse(text) as { kind?: string }).kind ?? null; } catch { return null; }
     }
-    if (isFile(join(here, "sprepo.json")) || isDir(join(here, ".git"))) return null;
+    if (isFile(join(here, "spn.devex.repo.json")) || isDir(join(here, ".git"))) return null;
     const up = dirname(here);
     if (up === here) return null;
     here = up;

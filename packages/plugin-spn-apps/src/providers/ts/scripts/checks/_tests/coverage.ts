@@ -89,7 +89,7 @@ const DECLARES_TESTS = /^\s*(?:export\s+)?(?:test|it|describe)\s*[.(]/m;
 export function repoRoot(path: string): string | null {
   let here = dirname(resolve(path));
   for (;;) {
-    if (isFile(join(here, "sprepo.json"))) return here;
+    if (isFile(join(here, "spn.devex.repo.json"))) return here;
     const up = dirname(here);
     if (up === here) return null;
     here = up;
@@ -138,11 +138,11 @@ export function testText(scope: string): string {
   return joined;
 }
 
-/** The node that owns this file — the nearest `spkind.json` above it, inside the repo. */
+/** The node that owns this file — the nearest `spn.apps.kind.json` above it, inside the repo. */
 export function nodeRoot(path: string, root: string): string | null {
   let here = dirname(resolve(path));
   while (here.startsWith(root)) {
-    if (isFile(join(here, "spkind.json"))) return here;
+    if (isFile(join(here, "spn.apps.kind.json"))) return here;
     const up = dirname(here);
     if (up === here) break;
     here = up;
@@ -154,13 +154,13 @@ export function nodeRoot(path: string, root: string): string | null {
  * The application this file is deployed inside, or null for a published package.
  *
  * An app-owned module sits under its host, so the host is found by continuing up past the module's
- * own `spkind.json` to the outermost `APP_*` node still inside the repo.
+ * own `spn.apps.kind.json` to the outermost `APP_*` node still inside the repo.
  */
 export function owningApp(path: string, root: string): string | null {
   let here = dirname(resolve(path));
   let found: string | null = null;
   while (here.startsWith(root)) {
-    const text = read(join(here, "spkind.json"));
+    const text = read(join(here, "spn.apps.kind.json"));
     if (text !== null) {
       try {
         const kind = (JSON.parse(text) as { kind?: string }).kind ?? "";
@@ -217,11 +217,11 @@ export function isSpec(path: string, source: string): boolean {
   return [...TEST_DIRS].some((d) => normalized.includes(`/${d}/`)) && DECLARES_TESTS.test(source);
 }
 
-/** The declared kind of the node holding this file, from its own `spkind.json`. */
+/** The declared kind of the node holding this file, from its own `spn.apps.kind.json`. */
 export function kindOf(path: string, root: string | null): string | null {
   const node = root ? nodeRoot(path, root) : null;
   if (!node) return null;
-  const text = read(join(node, "spkind.json"));
+  const text = read(join(node, "spn.apps.kind.json"));
   if (text === null) return null;
   try { return (JSON.parse(text) as { kind?: string }).kind ?? null; } catch { return null; }
 }

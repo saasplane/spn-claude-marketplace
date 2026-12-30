@@ -16,7 +16,7 @@ const ok = (label, condition, detail = "") => {
 
 const root = mkdtempSync(join(tmpdir(), "t-check-"));
 mkdirSync(join(root, "repo", "docs"), { recursive: true });
-writeFileSync(join(root, "repo", "sprepo.json"), '{"type":"APPS"}');
+writeFileSync(join(root, "repo", "spn.devex.repo.json"), '{"type":"APPS"}');
 mkdirSync(join(root, ".spndevex", "workstreams", "open", "031-probe"), { recursive: true });
 writeFileSync(join(root, "repo", "docs", "page.html"), "<p>x</p>");
 

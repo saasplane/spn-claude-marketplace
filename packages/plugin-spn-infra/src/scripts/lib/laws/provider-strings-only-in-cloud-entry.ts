@@ -45,7 +45,7 @@ export function rulesFor(strings: ProviderStrings): Rule[] {
   return [
     {
       name: "provider-string-outside-cloud",
-      applies: (path) => path.endsWith("spestate.json"),
+      applies: (path) => path.endsWith("spn.infra.estate.json"),
       run: (path, text) => {
         const scrubbed = SANCTIONED.reduce((t, pattern) => t.replace(pattern, ""), text);
         if (strings.region.test(scrubbed))

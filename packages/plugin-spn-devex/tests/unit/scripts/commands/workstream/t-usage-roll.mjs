@@ -24,7 +24,7 @@ const { root, ws } = await dataWorkspace("usage-roll");
 const dataset = writeCatalogue(root, [], { org: "usageroll" });
 writeFileSync(join(dataset, "records", "person.json"), JSON.stringify([{ id: "asha", isActive: true, login: "asha", name: "Asha" }, { id: "gone", isActive: false, login: "Gone-Ben", name: "Gone" }], null, 2));
 mkdirSync(join(root, "spn-devex"), { recursive: true });
-writeFileSync(join(root, "spn-devex", "sprepo.json"), JSON.stringify({ type: "DEVEX" }));
+writeFileSync(join(root, "spn-devex", "spn.devex.repo.json"), JSON.stringify({ type: "DEVEX" }));
 mkdirSync(join(root, ".spndevex", ".debug", "telemetry"), { recursive: true });
 writeFileSync(join(root, ".spndevex", ".debug", "telemetry", "usage.jsonl"), [
   turn("a", "2026-12-17T05:00:00Z"), turn("b", "2026-12-17T06:00:00Z", { stage: "IDEATE" }), turn("c", "2026-12-17T07:00:00Z", { workstream: null, arcType: null, arc: null, stage: null }),

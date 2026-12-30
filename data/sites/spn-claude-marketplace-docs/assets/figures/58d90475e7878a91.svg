@@ -14,7 +14,7 @@
 </style>
   <rect class="dl-tile" x="332" y="16" width="264" height="64" rx="10"/>
   <text class="dl-name" x="344" y="37">the claim</text>
-  <text class="dl-detail" x="344" y="52">the stack the nearest sprepo.json</text>
+  <text class="dl-detail" x="344" y="52">the stack the nearest spn.devex.repo.json</text>
   <text class="dl-detail" x="344" y="67">declares</text>
   <rect class="dl-tile" x="332" y="136" width="264" height="64" rx="10"/>
   <text class="dl-name" x="344" y="157">the composed path</text>

@@ -4210,7 +4210,7 @@
                     {
                       "text": "Be refused a language that holds a Theme part",
                       "id": "MKT.SCRIPTS.726",
-                      "description": "Language check refuses categories..THEME and says to move its values to the app's src/spn.surface.json",
+                      "description": "Language check refuses categories..THEME and says to move its values to the app's src/spn.surface.app.json",
                       "titleFacts": [
                         {
                           "mtype": "CODE",

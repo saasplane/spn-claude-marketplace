@@ -1,4 +1,4 @@
-// `stack.ts` — the stack of the repository that owns a path, read from the nearest `sprepo.json` and
+// `stack.ts` — the stack of the repository that owns a path, read from the nearest `spn.devex.repo.json` and
 // never typed or guessed. spn-apps resolves its provider with it and spn-surface will too, so the
 // cases are proven once here.
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -21,7 +21,7 @@ const root = mkdtempSync(join(tmpdir(), "support-lib-stack-"));
 process.on("exit", () => rmSync(root, { recursive: true, force: true }));
 const repo = (name, manifest) => {
   mkdirSync(join(root, name, "apps", "web", "src"), { recursive: true });
-  if (manifest !== undefined) writeFileSync(join(root, name, "sprepo.json"), manifest);
+  if (manifest !== undefined) writeFileSync(join(root, name, "spn.devex.repo.json"), manifest);
   return join(root, name, "apps", "web", "src", "a.tsx");
 };
 
@@ -37,7 +37,7 @@ same("the walk stops at the first manifest, so a nearer one without a stack hide
   (() => {
     const inner = repo("outer", JSON.stringify({ config: { stack: "TS" } }));
     mkdirSync(join(root, "outer", "apps", "web", "nested"), { recursive: true });
-    writeFileSync(join(root, "outer", "apps", "web", "sprepo.json"), JSON.stringify({ config: {} }));
+    writeFileSync(join(root, "outer", "apps", "web", "spn.devex.repo.json"), JSON.stringify({ config: {} }));
     return stackOf(inner);
   })(), null);
 same("a path inside no repository answers null", stackOf(join(root, "outside", "a.tsx")), null);

@@ -4,7 +4,7 @@
 // The workspace map's levels, derived from the workspace and never typed: a real path for a new file of a kind.
 //
 // WHERE EACH LEVEL COMES FROM. The members of the workspace and each one's world come from `workspaceMapOf` (the go's repository map,
-// `lib/go-plan.ts`, which reads each member's `sprepo.json`), and each node's kind from its `spkind.json`. The book's placeholder table
+// `lib/go-plan.ts`, which reads each member's `spn.devex.repo.json`), and each node's kind from its `spn.apps.kind.json`. The book's placeholder table
 // says which world and node kind a placeholder such as `<server module>` stands for, so a new node kind is a row of the table and never
 // a line here. A folder the place names that has children (a seat, a dataset, a workstream) is read from disk: the first child, or the
 // newest for a workstream and an arc.
@@ -45,7 +45,7 @@ const timeOf = (dir: string): number => { try { return statSync(dir).mtimeMs; } 
 function memberOf(root: string, cwd: string): string | null {
   const rel = resolve(cwd).slice(resolve(root).length + 1);
   const first = rel.split("/")[0];
-  return first && existsSync(join(root, first, "sprepo.json")) ? first : null;
+  return first && existsSync(join(root, first, "spn.devex.repo.json")) ? first : null;
 }
 
 /**
@@ -96,7 +96,7 @@ export function resolvePlace(template: string, root: string, placeholders: reado
         const next = parts.slice(1).findIndex((one) => one.startsWith("<"));
         const literal = parts.slice(1, next < 0 ? parts.length - 1 : next + 1).join("/");
         const order = [...(home ? [home] : []), ...map.order, ...map.repos.map((one) => one.repo)];
-        const found = order.find((repo, at2) => order.indexOf(repo) === at2 && existsSync(join(root, repo, "sprepo.json")) && (!literal || existsSync(join(root, repo, literal))));
+        const found = order.find((repo, at2) => order.indexOf(repo) === at2 && existsSync(join(root, repo, "spn.devex.repo.json")) && (!literal || existsSync(join(root, repo, literal))));
         if (!found) return null;
         at = join(root, found);
         continue;

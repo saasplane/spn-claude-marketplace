@@ -621,7 +621,7 @@
             "the product repository from its skeleton, CONCEPT.md from the domains",
             "the contract package: validators, the API description, the client",
             "the dataset, checked against the contract",
-            "each web app: public pages under the site layout, signed-in pages under the app shell, its spsurface.json and its theme for each surface category",
+            "each web app: public pages under the site layout, signed-in pages under the app shell, its spn.surface.json and its theme for each surface category",
             "the website draft and the legal drafts"
           ]
         },

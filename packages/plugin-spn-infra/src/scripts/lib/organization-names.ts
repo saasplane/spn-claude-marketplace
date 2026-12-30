@@ -10,9 +10,9 @@ import type { Verdict } from "../../../../plugin-support-lib/src/lib/payload.ts"
 
 const TOKEN = /^[a-z][a-z0-9]*$/;
 
-/** Whether this path is an organization declaration: `spestate.json` in an `infra-organization` package. */
+/** Whether this path is an organization declaration: `spn.infra.estate.json` in an `infra-organization` package. */
 export function applies(path: string): boolean {
-  return /(?:^|\/)infra-organization\/src\/spestate\.json$/.test(path);
+  return /(?:^|\/)infra-organization\/src\/spn\.infra\.estate\.json$/.test(path);
 }
 
 /** The refusal for the declaration's text, or null. */

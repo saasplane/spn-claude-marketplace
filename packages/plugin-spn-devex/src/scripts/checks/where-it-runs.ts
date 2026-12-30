@@ -80,7 +80,7 @@ export function checkRepoSync(payload: Payload): Verdict {
     const within = relative(root, run.dir);
     if (!within || within.startsWith("..")) continue;
     const head = within.split(sep)[0];
-    const kind = head === ".worktrees" ? "a worktree" : existsSync(join(root, head, "sprepo.json")) ? "a workspace member" : "";
+    const kind = head === ".worktrees" ? "a worktree" : existsSync(join(root, head, "spn.devex.repo.json")) ? "a workspace member" : "";
     if (!kind) continue;
     return { deny:
       `Refused: \`spnutils repo agent-sync\` is run in ${kind} (${within}), and it would converge that checkout alone.\n` +

@@ -73,7 +73,7 @@ const PY_MANIFEST_CHECK = [
   "#!/usr/bin/env bash",
   "python3 <<'PY'",
   "import json",
-  "d = json.load(open('spkind.json'))",
+  "d = json.load(open('spn.apps.kind.json'))",
   "assert d['type'] == 'MODULE'",
   "PY",
 ].join("\n");

@@ -37,8 +37,8 @@ function workspaceRoot() {
   const root = mkdtempSync(join(tmpdir(), "unit-find-workspace-"));
   mkdirSync(join(root, ".spndevex"), { recursive: true });
   mkdirSync(join(root, "spn-platform", ".claude", "saasplane"), { recursive: true });
-  writeFileSync(join(root, "spn-platform", "sprepo.json"), "{}\n");
-  writeFileSync(join(root, "spn-platform", ".claude", "saasplane", "spn-symbols.json"), readFileSync(join(FIXTURE, "spn-symbols.json"), "utf8"));
+  writeFileSync(join(root, "spn-platform", "spn.devex.repo.json"), "{}\n");
+  writeFileSync(join(root, "spn-platform", ".claude", "saasplane", "spn.apps.symbols.json"), readFileSync(join(FIXTURE, "spn.apps.symbols.json"), "utf8"));
   return root;
 }
 
@@ -87,8 +87,8 @@ console.log("\n=== unit find — one repository, by --repo");
 {
   const root = workspaceRoot();
   mkdirSync(join(root, "spn-other", ".claude", "saasplane"), { recursive: true });
-  writeFileSync(join(root, "spn-other", "sprepo.json"), "{}\n");
-  writeFileSync(join(root, "spn-other", ".claude", "saasplane", "spn-symbols.json"), JSON.stringify({ capabilities: [] }));
+  writeFileSync(join(root, "spn-other", "spn.devex.repo.json"), "{}\n");
+  writeFileSync(join(root, "spn-other", ".claude", "saasplane", "spn.apps.symbols.json"), JSON.stringify({ capabilities: [] }));
   const named = runIn(root, "unit", "find", "factor", "verified", "--repo", "spn-platform");
   ok("--repo with the member that holds the unit finds it", named.code === 0 && first(named.out).startsWith("IdentityFactorVerificationBadge"), named.out);
   const other = runIn(root, "unit", "find", "factor", "verified", "--repo", "spn-other");

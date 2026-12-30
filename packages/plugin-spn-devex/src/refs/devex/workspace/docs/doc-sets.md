@@ -88,7 +88,7 @@ Documentation is not one place. Resolve which surface a change belongs to **befo
 
 | Surface | Sits at | Says | Written by | Moves when |
 | --- | --- | --- | --- | --- |
-| `CONCEPT.md` | **repository root**, beside `sprepo.json` | what the repo **is** — boundary, domains, surfaces, refusals | `ideate`, one agreed block at a time | the shape moves |
+| `CONCEPT.md` | **repository root**, beside `spn.devex.repo.json` | what the repo **is** — boundary, domains, surfaces, refusals | `ideate`, one agreed block at a time | the shape moves |
 | `README.md` | repository root | how to get in — identity, children map, doc map | scaffold, then by hand | the children change |
 | `README.md` | **node** root — package, app, module | this node in a paragraph, and links into the seats it realizes. About twenty-five lines, and **none of the house words** (`RULE.DEVEX.WORKSPACE.088` · GUIDE) (`RULE.DEVEX.WORKSPACE.125` · GUIDE) | scaffold, then by hand | the node's identity moves |
 | `docs/README.md` | the repository's one docs tree | the tree's face — the seats, and the map | generated map, hand-written identity | the file set changes |
@@ -378,7 +378,7 @@ every time — nothing there derives from a node's kind, because there are no no
 
 | | What still holds | What it resolves to |
 | --- | --- | --- |
-| a **capability chapter's folder** | it names a package the repository declares, and every declared package carries one | a **plugin** is what it resolves to here, read from the marketplace's own declaration rather than from a manifest — a plugin is a package with no `spkind.json` of its own |
+| a **capability chapter's folder** | it names a package the repository declares, and every declared package carries one | a **plugin** is what it resolves to here, read from the marketplace's own declaration rather than from a manifest — a plugin is a package with no `spn.apps.kind.json` of its own |
 | a **behaviour** row | the id, `Who`, `Does`, `Sees` and `Type` | **`Tier` derives from a node's kind, and there is none** — so the row carries the repository's own runner or `—`, and `Status` stays `PLANNED` unless that runner writes it. Nothing owes a tier it cannot have |
 | the **source-folder index** | it is generated, never a list somebody maintains | it has **no node to sit on**, because a node's own `README.md` is where it is generated. That is honest rather than a gap: a folder no chapter covers is still reported against the whole tree, which is where that finding belongs |
 
@@ -1099,7 +1099,7 @@ So a document routinely exists **before** the thing it describes, carrying 🔮 
 
 A rule lives in its chapter, with its id on it. A **governing node** carries `registers/` and keeps there only what a chapter cannot hold: a choice weighed against another, a reversal, and a conflict between the book and the code. The register **self-shrinks** — an open item is a card with a recommendation, and the moment it is decided the card compresses to a row.
 
-**Every id names its kind, the place it lives and its number**: `RULE.<AREA>.<DOMAIN>.<NNN>` for a rule the book states, `DEC.<AREA>.<DOMAIN>.<NNN>` for a register row, and `RULE.<DOMAIN>.<GROUP>.<NNN>` for a repository's own rule. `RULE` and `DEC` share one number line for each place. In any other repository the domain is the name the repository declares in `sprepo.json`, in capitals with its spaces as underscores, never its folder or its stack, and the group is a folder of its own `docs/02-constructs/` tree, written in capitals and without its number — a register never invents a classification of its own.
+**Every id names its kind, the place it lives and its number**: `RULE.<AREA>.<DOMAIN>.<NNN>` for a rule the book states, `DEC.<AREA>.<DOMAIN>.<NNN>` for a register row, and `RULE.<DOMAIN>.<GROUP>.<NNN>` for a repository's own rule. `RULE` and `DEC` share one number line for each place. In any other repository the domain is the name the repository declares in `spn.devex.repo.json`, in capitals with its spaces as underscores, never its folder or its stack, and the group is a folder of its own `docs/02-constructs/` tree, written in capitals and without its number — a register never invents a classification of its own.
 
 | Repository | The place | Its ids | For example |
 | --- | --- | --- | --- |

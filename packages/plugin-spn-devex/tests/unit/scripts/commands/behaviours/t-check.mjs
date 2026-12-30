@@ -26,7 +26,7 @@ const repo = (rows, runs = []) => {
   const root = mkdtempSync(join(tmpdir(), "behaviours-check-"));
   kept.push(root);
   const write = (path, body) => { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), body, "utf8"); };
-  write("sprepo.json", '{"type":"APPS","config":{"mtype":"APPS","stack":"TS"}}\n');
+  write("spn.devex.repo.json", '{"type":"APPS","config":{"mtype":"APPS","stack":"TS"}}\n');
   write(`docs/${SEAT.behaviors}/login.md`, [
     "| Id | Who | Does | Sees | Type | Tier | Status | Updated at | Realizes |",
     "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",

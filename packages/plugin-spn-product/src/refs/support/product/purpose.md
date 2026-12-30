@@ -48,7 +48,7 @@ A purpose also says what sets the product apart from what a person could use ins
 
 ## The levels, and the template each takes
 
-**Purpose is written at three levels, and a level exists only when it says something its parent does not** (`RULE.DEVEX.WORKSPACE.736` · MUST · skill:spn-product/shape). The level of a repository is read from its manifest (the workspace repository's `sprepo.json`) and from the product records (the lead repository and the parts of each product); there is no seat type for a level, and it is never declared twice. The level picks the template, which lives in `refs/devex/workspace/docs/templates/docs/purpose/` (spn-devex):
+**Purpose is written at three levels, and a level exists only when it says something its parent does not** (`RULE.DEVEX.WORKSPACE.736` · MUST · skill:spn-product/shape). The level of a repository is read from its manifest (the workspace repository's `spn.devex.repo.json`) and from the product records (the lead repository and the parts of each product); there is no seat type for a level, and it is never declared twice. The level picks the template, which lives in `refs/devex/workspace/docs/templates/docs/purpose/` (spn-devex):
 
 | Level | Lives in | Pages, each from its own template | Starts from |
 | --- | --- | --- | --- |

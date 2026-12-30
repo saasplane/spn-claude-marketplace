@@ -47,16 +47,16 @@ const digestOf = (value: unknown): string =>
 /** A cell left empty on purpose — a row that declares no tier says so with a dash. */
 const isBlankCell = (cell: string): boolean => /^[\s`—–-]*$/.test(cell);
 
-/** The kind a folder declares in its `spkind.json`, or null. */
+/** The kind a folder declares in its `spn.apps.kind.json`, or null. */
 const kindOf = (folder: string): string | null => {
-  const text = read(join(folder, "spkind.json"));
+  const text = read(join(folder, "spn.apps.kind.json"));
   if (text === null) return null;
   try { return (JSON.parse(text) as { kind?: string }).kind ?? null; } catch { return null; }
 };
 
 /**
  * Every node: the root, each project under `apps/` and `packages/` that declares a kind in its
- * `spkind.json`, and the modules an application owns. The manifest is SaaS Plane's own, so no
+ * `spn.apps.kind.json`, and the modules an application owns. The manifest is SaaS Plane's own, so no
  * stack's package file is read.
  */
 export function nodesOf(root: string): string[] {
@@ -66,12 +66,12 @@ export function nodesOf(root: string): string[] {
     try { entries = readdirSync(join(root, folder)).sort(); } catch { continue; }
     for (const entry of entries) {
       const project = join(root, folder, entry);
-      if (!isDir(project) || !isFile(join(project, "spkind.json"))) continue;
+      if (!isDir(project) || !isFile(join(project, "spn.apps.kind.json"))) continue;
       nodes.push(project);
       let modules: string[];
       try { modules = readdirSync(join(project, "src", "modules")).sort(); } catch { continue; }
       for (const module of modules) {
-        if (isFile(join(project, "src", "modules", module, "spkind.json"))) nodes.push(join(project, "src", "modules", module));
+        if (isFile(join(project, "src", "modules", module, "spn.apps.kind.json"))) nodes.push(join(project, "src", "modules", module));
       }
     }
   }
@@ -80,7 +80,7 @@ export function nodesOf(root: string): string[] {
 
 /** A foundation repository's answer: its rows are promises with no status and no tier, so nothing is measured. */
 export function foundationAbsence(root: string): Record<string, unknown> | null {
-  const text = read(join(root, "sprepo.json"));
+  const text = read(join(root, "spn.devex.repo.json"));
   if (text === null) return null;
   let type: string | undefined;
   try { type = (JSON.parse(text) as { type?: string }).type; } catch { return null; }
