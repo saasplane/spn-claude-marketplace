@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "1eb9b2ea"
+    "commit": "0a44585c"
   },
   "rules": [
     {
@@ -36481,6 +36481,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "A dataset or a site ships on its own version"
+        },
+        {
           "plugin": "spn-infra",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
@@ -36499,6 +36504,11 @@
       "heading": "A released dataset or site is an unchanging snapshot",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "A dataset or a site ships on its own version"
+        },
         {
           "plugin": "spn-infra",
           "path": "skills/implement/SKILL.md",
@@ -36551,6 +36561,16 @@
           "plugin": "spn-product",
           "path": "refs/support/product/README.md",
           "heading": "An org holds products, and a product is written as pages"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/brief/SKILL.md",
+          "heading": "What you do"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/review/SKILL.md",
+          "heading": "What you read, page by page"
         },
         {
           "plugin": "spn-product",
@@ -37556,6 +37576,11 @@
         },
         {
           "plugin": "spn-product",
+          "path": "skills/growth/SKILL.md",
+          "heading": "Never"
+        },
+        {
+          "plugin": "spn-product",
           "path": "skills/review/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -38216,6 +38241,11 @@
           "plugin": "spn-product",
           "path": "refs/support/product/goals.md",
           "heading": "Goals by shipped form"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/growth/SKILL.md",
+          "heading": "What you do"
         },
         {
           "plugin": "spn-product",
