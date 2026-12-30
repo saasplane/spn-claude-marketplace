@@ -1,0 +1,115 @@
+{
+  "kind": "SETUP_COMPARE",
+  "pageKind": "SETUP_COMPARE",
+  "title": "Setup compare",
+  "category": "DASHBOARD",
+  "maxContentWidth": null,
+  "isSharedEdge": false,
+  "head": {
+    "maxHeight": {},
+    "role": "COMPACT"
+  },
+  "requiredParts": [
+    "head",
+    "table"
+  ],
+  "marks": {},
+  "sections": [
+    {
+      "part": "head",
+      "container": "HEAD_PAGE",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "table",
+      "container": "SETUP_COMPARISON",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "edit",
+      "container": "ENTRY_FORM",
+      "maxScreens": null,
+      "maxItems": null
+    }
+  ],
+  "text": {},
+  "gapBeforeFooter": null,
+  "maxBelowFooter": null,
+  "parts": [
+    {
+      "part": "head",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "HEAD_PAGE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "always: the title and a line",
+          "container": "HEAD_PAGE",
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "part": "table",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "COMPARISON",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "a setting in each row, a kind in each column",
+          "container": "SETUP_COMPARISON",
+          "widgets": [
+            "VALUE_STATE"
+          ],
+          "status": "BUILT",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "part": "edit",
+      "isRequired": false,
+      "options": [
+        {
+          "code": "DIALOG",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "an Edit under each kind opens that kind's values",
+          "container": "ENTRY_FORM",
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        }
+      ]
+    }
+  ],
+  "basis": [
+    {
+      "value": "sections",
+      "from": "BOOK",
+      "ref": "the kind's section of docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md: its parts and their order, and the catalogue's PAGES placement"
+    },
+    {
+      "value": "parts",
+      "from": "BOOK",
+      "ref": "RULE.SUPPORT.SURFACE.735 and RULE.SUPPORT.SURFACE.735: each option is picked by a fact of the page and names the catalogue's container and widget codes it is drawn with; a language may change a default and a page may depart with its facts line saying why (RULE.SUPPORT.SURFACE.736)"
+    },
+    {
+      "value": "head.role",
+      "from": "BOOK",
+      "ref": "the page level of the kind in docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md: the head of a page of an app is a title and a line"
+    }
+  ]
+}

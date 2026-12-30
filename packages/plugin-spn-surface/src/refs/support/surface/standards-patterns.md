@@ -317,7 +317,7 @@ The levels are the layout, the page level, the containers, the widgets and cards
 - **Both parts are in view at a desktop only** (`RULE.SUPPORT.SURFACE.079` · MUST · skill:spn-surface/design). On a tablet and on a phone the items of the chosen group take the place of the groups, with the way back above their title. Where the items are a list beside a detail, the page is three parts, the groups drawn flat as navigation, and `DSPageFrameGroups` places them, so no more than two containers stand side by side (`RULE.SUPPORT.SURFACE.625` · MUST · skill:spn-surface/design). On the web the swap also changes the address: see *On the web: the address of a screen* below.
 - **Many groups a person searches fit the `LIST` layout of `DSDataTable`, and not its `TABLE` layout** (`RULE.SUPPORT.SURFACE.069` · GUIDE). The part is narrow, and a person picks one group by its name.
 
-### `HOME_APP`
+### `APP_HOME`
 
 - **Before anything is counted.** A new place holds nothing yet, and a row of zeros tells a person nothing about what to do. **While the place holds nothing, the page says what it shows before anything is counted** (`RULE.SUPPORT.SURFACE.365` · GUIDE): the welcome, once, and one card that names the first step with its action, in place of the row of numbers. The numbers appear once there is something to count.
 - **Each number loads and fails by itself, with Try again** (`RULE.SUPPORT.SURFACE.365` · GUIDE). A number the person may not see is not drawn. First run, in `flow-patterns.md`, is the flow that starts here.
@@ -456,7 +456,7 @@ This ref states the four groups of the surface patterns, which task pattern cove
 | `RULE.SUPPORT.SURFACE.333` | where two page kinds fit a page's data, the person decides between them |
 | `RULE.SUPPORT.SURFACE.363` | switched-off rows stay in their own list, each with the badge *Inactive*. It is advice |
 | `RULE.SUPPORT.SURFACE.364` | a case beside `SIGN_IN` takes the sign-in's panel. It is advice |
-| `RULE.SUPPORT.SURFACE.365` | `HOME_APP` says what it shows before anything is counted. It is advice |
+| `RULE.SUPPORT.SURFACE.365` | `APP_HOME` says what it shows before anything is counted. It is advice |
 | `RULE.SUPPORT.SURFACE.366` | on the web an entry in a dialog or a sheet is an address |
 | `RULE.SUPPORT.SURFACE.221` | a card that shows its own info is a `DSCard`, and a `DSCardWidget` is a card with a head |
 | `RULE.SUPPORT.SURFACE.371` | a hero's state is a `PRIMARY` badge eyebrow, and its stack is `OUTLINE` `DEFAULT` badge facts, as `site-patterns.md` states. It is advice |

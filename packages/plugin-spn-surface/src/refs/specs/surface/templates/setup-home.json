@@ -1,0 +1,151 @@
+{
+  "kind": "SETUP_HOME",
+  "pageKind": "SETUP_HOME",
+  "title": "Setup home",
+  "category": "DASHBOARD",
+  "maxContentWidth": null,
+  "isSharedEdge": false,
+  "head": {
+    "maxHeight": {},
+    "role": "COMPACT"
+  },
+  "requiredParts": [
+    "head",
+    "areas"
+  ],
+  "marks": {},
+  "sections": [
+    {
+      "part": "head",
+      "container": "HEAD_PAGE",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "areas",
+      "container": "SETUP_SECTION",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "frame",
+      "container": "HEAD_PAGE",
+      "maxScreens": null,
+      "maxItems": null
+    }
+  ],
+  "text": {},
+  "gapBeforeFooter": null,
+  "maxBelowFooter": null,
+  "parts": [
+    {
+      "part": "head",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "HEAD_PAGE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "always: the title, a line and one search over every area",
+          "container": "HEAD_PAGE",
+          "widgets": [
+            "BROWSE_SEARCH"
+          ],
+          "status": "BUILT",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "part": "areas",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "ONE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "one area: that area's own page, and this page is not drawn",
+          "container": null,
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "TABS",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "two to five areas, each its own page kind",
+          "container": "SETUP_SECTION",
+          "widgets": [
+            "VALUE_STATE"
+          ],
+          "status": "PLANNED"
+        },
+        {
+          "code": "AREA_CARDS",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "more than five areas: groups of area cards, each with its icon, one line and its state",
+          "container": "SETUP_SECTION",
+          "widgets": [
+            "CARD_DEFAULT.AREA",
+            "VALUE_STATE"
+          ],
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "part": "frame",
+      "isRequired": false,
+      "options": [
+        {
+          "code": "STACK",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "an app's Settings in DASHBOARD",
+          "container": "HEAD_PAGE",
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "DOCK",
+          "in": [
+            "PORTAL"
+          ],
+          "pickedBy": "a person's own account in PORTAL: the areas are the dock's entries",
+          "container": "HEAD_PAGE",
+          "widgets": [],
+          "status": "BUILT"
+        }
+      ]
+    }
+  ],
+  "basis": [
+    {
+      "value": "sections",
+      "from": "BOOK",
+      "ref": "the kind's section of docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md: its parts and their order, and the catalogue's PAGES placement"
+    },
+    {
+      "value": "parts",
+      "from": "BOOK",
+      "ref": "RULE.SUPPORT.SURFACE.731 and RULE.SUPPORT.SURFACE.735: each option is picked by a fact of the page and names the catalogue's container and widget codes it is drawn with; a language may change a default and a page may depart with its facts line saying why (RULE.SUPPORT.SURFACE.736)"
+    },
+    {
+      "value": "head.role",
+      "from": "BOOK",
+      "ref": "the page level of the kind in docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md: the head of a page of an app is a title and a line"
+    }
+  ]
+}

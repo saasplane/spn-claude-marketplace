@@ -1,0 +1,64 @@
+{
+  "kind": "COMMON_SERVER_ERROR",
+  "pageKind": "COMMON_SERVER_ERROR",
+  "title": "Server error floor page",
+  "category": "DASHBOARD",
+  "maxContentWidth": null,
+  "isSharedEdge": false,
+  "head": {
+    "maxHeight": {},
+    "role": "COMPACT"
+  },
+  "requiredParts": [
+    "floor"
+  ],
+  "marks": {},
+  "sections": [
+    {
+      "part": "floor",
+      "container": "COMMON_FLOOR",
+      "maxScreens": null,
+      "maxItems": null
+    }
+  ],
+  "text": {},
+  "gapBeforeFooter": null,
+  "maxBelowFooter": null,
+  "parts": [
+    {
+      "part": "floor",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "FLOOR",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "always: an icon, a title, one line and the actions",
+          "container": "COMMON_FLOOR",
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        }
+      ]
+    }
+  ],
+  "basis": [
+    {
+      "value": "sections",
+      "from": "BOOK",
+      "ref": "the kind's section of docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md: its parts and their order, and the catalogue's PAGES placement"
+    },
+    {
+      "value": "parts",
+      "from": "BOOK",
+      "ref": "RULE.SUPPORT.SURFACE.735 and RULE.SUPPORT.SURFACE.735: each option is picked by a fact of the page and names the catalogue's container and widget codes it is drawn with; a language may change a default and a page may depart with its facts line saying why (RULE.SUPPORT.SURFACE.736)"
+    },
+    {
+      "value": "head.role",
+      "from": "BOOK",
+      "ref": "the page level of the kind in docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md: the head of a page of an app is a title and a line"
+    }
+  ]
+}

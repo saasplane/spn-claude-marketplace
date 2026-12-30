@@ -1,0 +1,246 @@
+{
+ "kind": "skeleton",
+ "title": "RECORD_VIEW, case CONVERSATION: the detail of a message list",
+ "caption": "The record is a thread and its composer. The thread reads in the order the messages were sent, each line led by who wrote it; the composer stands in the footer, so it stays at the foot while the thread scrolls. At a desktop the page is a list of conversations beside the thread, attached as one surface and each scrolling on its own. On a phone the thread has the screen, with a way back to the list, and the composer stands above the keyboard.",
+ "layout": {
+  "type": "RAIL",
+  "body": {
+   "width": "FULL"
+  },
+  "navigation": {
+   "attached": true,
+   "nav": [
+    "Dashboard",
+    "Orders",
+    "Customers",
+    "Invoices",
+    "Catalogue",
+    "Integrations",
+    "Team",
+    "Settings"
+   ],
+   "chosen": "Team"
+  },
+  "content": {
+   "attached": true
+  }
+ },
+ "views": [
+  {
+   "viewport": "DESKTOP",
+   "page": {
+    "item": {
+     "title": "Messages"
+    }
+   },
+   "frame": {
+    "size": "XS",
+    "rows": [
+     {
+      "items": [
+       {
+        "frame": {
+         "unit": "DSPanelContainer",
+         "rows": [
+          {
+           "items": [
+            {
+             "item": {
+              "title": "Refund request",
+              "meta": [
+               "Aarav D'Souza",
+               "2h"
+              ]
+             },
+             "fill": true
+            }
+           ]
+          },
+          {
+           "items": [
+            {
+             "item": {
+              "title": "Seat change",
+              "meta": [
+               "Hana Sato",
+               "5h"
+              ]
+             },
+             "fill": true
+            }
+           ]
+          },
+          {
+           "items": [
+            {
+             "item": {
+              "title": "Invoice question",
+              "meta": [
+               "Dev Menon",
+               "Yesterday"
+              ]
+             },
+             "fill": true
+            }
+           ]
+          }
+         ],
+         "label": "Inbox",
+         "width": "1/3"
+        }
+       },
+       {
+        "frame": {
+         "unit": "DSPanelContainer",
+         "rows": [
+          {
+           "items": [
+            {
+             "item": {
+              "title": "Aarav D'Souza",
+              "meta": [
+               "Over 5,000, since Monday"
+              ]
+             },
+             "fill": true
+            }
+           ]
+          },
+          {
+           "items": [
+            {
+             "item": {
+              "title": "Hana Sato",
+              "meta": [
+               "Waiting for approval"
+              ]
+             },
+             "fill": true
+            }
+           ]
+          },
+          {
+           "items": [
+            {
+             "item": {
+              "title": "Aarav D'Souza",
+              "meta": [
+               "Thank you"
+              ]
+             },
+             "fill": true
+            }
+           ]
+          }
+         ],
+         "label": "Refund request · Aarav D'Souza",
+         "footer": [
+          {
+           "items": [
+            {
+             "control": "field",
+             "text": "Type a reply",
+             "fill": true
+            },
+            {
+             "control": "button",
+             "text": "Send",
+             "main": true
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "MOBILE",
+   "page": {
+    "item": {
+     "title": "Refund request"
+    },
+    "back": true
+   },
+   "frame": {
+    "size": "XS",
+    "rows": [
+     {
+      "items": [
+       {
+        "frame": {
+         "unit": "DSPanelContainer",
+         "rows": [
+          {
+           "items": [
+            {
+             "item": {
+              "title": "Aarav D'Souza",
+              "meta": [
+               "Over 5,000, since Monday"
+              ]
+             },
+             "fill": true
+            }
+           ]
+          },
+          {
+           "items": [
+            {
+             "item": {
+              "title": "Hana Sato",
+              "meta": [
+               "Waiting for approval"
+              ]
+             },
+             "fill": true
+            }
+           ]
+          },
+          {
+           "items": [
+            {
+             "item": {
+              "title": "Aarav D'Souza",
+              "meta": [
+               "Thank you"
+              ]
+             },
+             "fill": true
+            }
+           ]
+          }
+         ],
+         "label": "Aarav D'Souza",
+         "footer": [
+          {
+           "items": [
+            {
+             "control": "field",
+             "text": "Type a reply",
+             "fill": true
+            }
+           ]
+          },
+          {
+           "items": [
+            {
+             "control": "button",
+             "text": "Send",
+             "main": true
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

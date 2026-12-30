@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "c3ceac35"
+    "commit": "71922fef"
   },
   "rules": [
     {
@@ -3587,7 +3587,13 @@
       "chapter": "02-constructs/01-devex/03-agent/01-agent.md",
       "heading": "Discussion — How the agent talks in a discussion",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.246",
@@ -3600,7 +3606,13 @@
       "chapter": "02-constructs/01-devex/03-agent/01-agent.md",
       "heading": "Discussion — How the agent talks in a discussion",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.247",
@@ -3613,7 +3625,13 @@
       "chapter": "02-constructs/01-devex/03-agent/01-agent.md",
       "heading": "Discussion — How the agent talks in a discussion",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.007",
@@ -6759,6 +6777,11 @@
       "decision": "DEC.DEVEX.UTILS.544",
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "The agent's commands"
+        },
+        {
           "plugin": "spn-devex",
           "path": "refs/devex/utils/spnutils.md",
           "heading": "data — datasets and sites, refreshed and checked"
@@ -6782,6 +6805,11 @@
       "heading": "data — the datasets a repository holds",
       "decision": "DEC.DEVEX.UTILS.545",
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "The agent's commands"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/utils/spnutils.md",
@@ -6882,7 +6910,13 @@
       "chapter": "02-constructs/01-devex/04-utils/01-spnutils.md",
       "heading": "One grammar across groups",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.571",
@@ -6895,7 +6929,13 @@
       "chapter": "02-constructs/01-devex/04-utils/01-spnutils.md",
       "heading": "One grammar across groups",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/verify/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.UTILS.572",
@@ -6908,7 +6948,13 @@
       "chapter": "02-constructs/01-devex/04-utils/01-spnutils.md",
       "heading": "One grammar across groups",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.006",
@@ -20089,6 +20135,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "The agent's commands"
+        },
+        {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/artifacts.md",
           "heading": "The site types"
@@ -21171,7 +21222,13 @@
       "chapter": "02-constructs/01-devex/05-workspace/04-docs.md",
       "heading": "Docs by release — a reader opens the release they run",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.786",
@@ -21184,7 +21241,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "The go's three phases",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.790",
@@ -21202,6 +21265,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "The commands"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -21221,6 +21289,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "The commands"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -21240,6 +21313,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "The commands"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -21254,7 +21332,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "One grammar for the plugin's commands",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.794",
@@ -21267,7 +21351,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "One grammar for the plugin's commands",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.795",
@@ -21280,7 +21370,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "One grammar for the plugin's commands",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.796",
@@ -21293,7 +21389,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "One grammar for the plugin's commands",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.LAUNCHPAD.CONTROL_PLANE.001",
@@ -30499,6 +30601,16 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Nothing is deleted"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/fields.md",
+          "heading": "Inactive and fixed"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         },
@@ -30523,6 +30635,11 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "What a dataset holds"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -30540,6 +30657,11 @@
       "heading": "A definition stands alone",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Nothing is deleted"
+        },
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
@@ -30561,6 +30683,16 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Nothing is deleted"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/fields.md",
+          "heading": "Inactive and fixed"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -30578,6 +30710,16 @@
       "heading": "A field and a code are fixed",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Nothing is deleted"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/fields.md",
+          "heading": "Inactive and fixed"
+        },
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
@@ -30599,6 +30741,11 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "The seam and its providers"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -30618,6 +30765,16 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "The folder form"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Sites are datasets; a long text is a file"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -30635,6 +30792,11 @@
       "heading": "One seam, one form",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Sites are datasets; a long text is a file"
+        },
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
@@ -31040,6 +31202,11 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "A dataset stays generic"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -31057,6 +31224,11 @@
       "heading": "A dataset stays generic",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "A dataset stays generic"
+        },
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
@@ -31078,6 +31250,11 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Ids and nesting"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -31095,6 +31272,11 @@
       "heading": "An entity carries its id",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Ids and nesting"
+        },
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
@@ -31116,6 +31298,11 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Known datasets, and a command's output"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -31133,6 +31320,11 @@
       "heading": "A command's output stays a raw contract",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Known datasets, and a command's output"
+        },
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
@@ -31159,6 +31351,11 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Sites are datasets; a long text is a file"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -31176,6 +31373,11 @@
       "heading": "A long text is held by reference",
       "decision": "DEC.SUPPORT.APPS.351",
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Sites are datasets; a long text is a file"
+        },
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
@@ -31207,6 +31409,11 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Sites are datasets; a long text is a file"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -31224,6 +31431,11 @@
       "heading": "A known dataset has one folder, and one file for each record type",
       "decision": "DEC.SUPPORT.APPS.353",
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Known datasets, and a command's output"
+        },
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
@@ -31282,6 +31494,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Scenarios: a dataset is sized by the stories it plays"
+        },
+        {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
@@ -31309,6 +31526,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Scenarios: a dataset is sized by the stories it plays"
+        },
+        {
           "plugin": "spn-devex",
           "path": "skills/test/SKILL.md",
           "heading": "Data and isolation"
@@ -31327,6 +31549,11 @@
       "heading": "Codes lead with the level",
       "decision": "DEC.SUPPORT.APPS.358",
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Codes, places and one writer"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
@@ -31347,6 +31574,11 @@
       "decision": "DEC.SUPPORT.APPS.359",
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Codes, places and one writer"
+        },
+        {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
@@ -31365,6 +31597,16 @@
       "heading": "One writer and one engine",
       "decision": "DEC.SUPPORT.APPS.360",
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Codes, places and one writer"
+        },
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "The agent's commands"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/artifacts.md",
@@ -31390,6 +31632,11 @@
       "decision": "DEC.SUPPORT.APPS.361",
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Codes, places and one writer"
+        },
+        {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
@@ -31408,6 +31655,11 @@
       "heading": "The dataset service",
       "decision": "DEC.SUPPORT.APPS.362",
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Codes, places and one writer"
+        },
         {
           "plugin": "spn-infra",
           "path": "skills/implement/SKILL.md",
@@ -31544,6 +31796,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "A dataset stays generic"
+        },
+        {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
@@ -31562,6 +31819,11 @@
       "heading": "One writer and one engine",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "A dataset stays generic"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
@@ -31582,6 +31844,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "A dataset stays generic"
+        },
+        {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
@@ -31600,6 +31867,11 @@
       "heading": "Where run detail lives",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Known datasets, and a command's output"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/report/SKILL.md",
@@ -31657,7 +31929,13 @@
       "chapter": "02-constructs/02-support/02-data/04-datasets.md",
       "heading": "Versions",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.373",
@@ -31670,7 +31948,13 @@
       "chapter": "02-constructs/02-support/02-data/04-datasets.md",
       "heading": "Versions",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.APPS.374",
@@ -31683,7 +31967,13 @@
       "chapter": "04-capabilities/02-support/02-data/04-datasets/01-datasets.md",
       "heading": "A dataset owns its version",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.DATA.001",
@@ -31697,6 +31987,11 @@
       "heading": "A reader gets a typed value and a file holds a raw one",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/values.md",
+          "heading": "Two forms and one mapping"
+        },
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
@@ -31718,6 +32013,11 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/values.md",
+          "heading": "Compound values"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -31737,6 +32037,11 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/values.md",
+          "heading": "Nesting"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -31754,6 +32059,11 @@
       "heading": "The field types are one closed list",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/fields.md",
+          "heading": "The field types are one closed list"
+        },
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
@@ -31780,6 +32090,11 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/fields.md",
+          "heading": "A definition holds what a list and a form need"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -31797,6 +32112,11 @@
       "heading": "Custom values stand beside the State",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/records.md",
+          "heading": "Custom values stand beside the State"
+        },
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
@@ -31823,6 +32143,11 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/records.md",
+          "heading": "Search answers active records by default"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         },
@@ -31847,6 +32172,11 @@
       "restated": [
         {
           "plugin": "spn-apps",
+          "path": "refs/support/data/shapes.md",
+          "heading": "The rule that places a shape"
+        },
+        {
+          "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -31864,6 +32194,11 @@
       "heading": "Chart data sends each member once and lists its gaps",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/shapes.md",
+          "heading": "Chart data"
+        },
         {
           "plugin": "spn-apps",
           "path": "skills/implement/SKILL.md",
@@ -35830,11 +36165,17 @@
         "skill": "spn-infra/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A released version of a dataset or a site is an unchanging snapshot under `{root}/artifacts/{sites,datasets}/{code}/{version}/`, read by its exact version or through the pointer `releases/{env}/{code}`",
+      "sentence": "A released version of a dataset or a site is an unchanging snapshot under `{root}/artifacts/{sites,datasets}/{code}/{version}/`, read by its exact version or through the pointer `releases/{env}/{repo}/{code}`",
       "chapter": "04-capabilities/02-support/05-infra/08-operate/01-deployments.md",
       "heading": "A released dataset or site is an unchanging snapshot",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.INFRA.188",
@@ -35847,7 +36188,13 @@
       "chapter": "04-capabilities/02-support/05-infra/08-operate/01-deployments.md",
       "heading": "A released dataset or site is an unchanging snapshot",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.INFRA.189",
@@ -35860,7 +36207,13 @@
       "chapter": "04-capabilities/02-support/05-infra/08-operate/01-deployments.md",
       "heading": "A released dataset or site is an unchanging snapshot",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.PRODUCT.001",
@@ -38571,7 +38924,7 @@
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
-          "heading": "Write the facts down"
+          "heading": "The page's facts come first, and the template turns them into parts"
         },
         {
           "plugin": "spn-surface",
@@ -47599,18 +47952,18 @@
       "class": "guidance",
       "sentence": "While the place holds nothing, the page says what it shows before anything is counted",
       "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
-      "heading": "HOME_APP",
+      "heading": "APP_HOME",
       "decision": null,
       "restated": [
         {
           "plugin": "spn-surface",
           "path": "refs/support/surface/standards-patterns.md",
-          "heading": "HOME_APP"
+          "heading": "APP_HOME"
         },
         {
           "plugin": "spn-surface",
           "path": "refs/support/surface/standards-patterns.md",
-          "heading": "HOME_APP"
+          "heading": "APP_HOME"
         }
       ]
     },
@@ -54365,6 +54718,246 @@
           "heading": "The rules this step holds"
         }
       ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.724",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "The first fact written down for a record home is its record category, and it sets the defaults for the rest",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
+      "heading": "The record category: the first fact of a record home",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The page's facts come first, and the template turns them into parts"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.725",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "Facets are decided by the domain, and not by today's count",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
+      "heading": "The axes of a record home",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.726",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": null,
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
+      "heading": "The axes of a record home",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.727",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "`LIST_DETAIL` and `GROUPS` stand their panes attached by default, and so do the three panes of a [builder](#builder)",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
+      "heading": "The frames",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.728",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A record home is composed from parts the context picks, and its cases are named combinations of them",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
+      "heading": "The parts of a record home",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The page's facts come first, and the template turns them into parts"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.729",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A summary lead takes the plan from the record view",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
+      "heading": "The parts of a record home",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.730",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A fixed set is `ALL_KINDS` where a kind holds a few records and every kind is a choice, and `SECTIONS` where a kind holds many",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
+      "heading": "LISTING_GROUPS: a set split by fixed kinds",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.731",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "The count of areas picks the form",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
+      "heading": "SETUP_HOME",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.732",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": null,
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
+      "heading": "BUILDER",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.733",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": null,
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
+      "heading": "Case CONVERSATION: a thread and its composer",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.734",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": null,
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
+      "heading": "The case IMPORT",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.735",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "Each app page kind has a template, and the agent walks it from the facts of a page to its blocks",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
+      "heading": "The template of a page kind",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The page's facts come first, and the template turns them into parts"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/steps/given-design.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.736",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A template is a default that a design language bends, and a page may depart from it",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
+      "heading": "Defaults, not walls",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The page's facts come first, and the template turns them into parts"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/review/SKILL.md",
+          "heading": "The steps"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.737",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "The rule lives once, in the catalogue, and four habits keep every agent on it",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
+      "heading": "How the agent learns it",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The page's facts come first, and the template turns them into parts"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/review/SKILL.md",
+          "heading": "The steps"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.738",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A page a person points at is a reference, filed by what it is and never copied",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
+      "heading": "How the agent learns it",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The page's facts come first, and the template turns them into parts"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.739",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "A record home draws its records in one of the layouts of the data table, and offers the switch only where more than one layout suits them",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
+      "heading": "The record layouts",
+      "decision": null,
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.740",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "Every chart and table of the page is a panel with its head inside the frame",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
+      "heading": "ANALYTICS_HOME",
+      "decision": null,
+      "restated": []
     }
   ]
 }

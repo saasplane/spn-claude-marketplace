@@ -1,0 +1,217 @@
+{
+  "kind": "RECORD_ENTRY",
+  "pageKind": "RECORD_ENTRY",
+  "title": "Record entry",
+  "category": "DASHBOARD",
+  "maxContentWidth": null,
+  "isSharedEdge": false,
+  "head": {
+    "maxHeight": {},
+    "role": "COMPACT"
+  },
+  "requiredParts": [
+    "form"
+  ],
+  "marks": {},
+  "sections": [
+    {
+      "part": "form",
+      "container": "ENTRY_FORM",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "steps",
+      "container": "ENTRY_STEPS",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "preview",
+      "container": "ENTRY_PREVIEW",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "after",
+      "container": "ENTRY_REVEAL",
+      "maxScreens": null,
+      "maxItems": null
+    }
+  ],
+  "text": {},
+  "gapBeforeFooter": null,
+  "maxBelowFooter": null,
+  "parts": [
+    {
+      "part": "form",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "DIALOG",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "small: 1 to 4 fields",
+          "container": "ENTRY_FORM",
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "SHEET",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "medium: groups of fields, or the entry of a list that grows",
+          "container": "ENTRY_FORM",
+          "widgets": [],
+          "status": "BUILT"
+        },
+        {
+          "code": "PAGE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "large: sections, steps, or records of their own",
+          "container": "ENTRY_FORM",
+          "widgets": [],
+          "status": "BUILT"
+        }
+      ]
+    },
+    {
+      "part": "steps",
+      "isRequired": false,
+      "options": [
+        {
+          "code": "NONE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "one sitting",
+          "container": null,
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "STEPS",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the form is in steps, one group of fields a screen (RESUMABLE saves the place)",
+          "container": "ENTRY_STEPS",
+          "widgets": [
+            "PROGRESS_STEPS"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "IMPORT",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "records come from a file: upload, map, preview, run",
+          "container": "ENTRY_STEPS",
+          "widgets": [
+            "ENTRY_MAPPING",
+            "PROGRESS_STEPS",
+            "NOTICE_DEFAULT"
+          ],
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "part": "preview",
+      "isRequired": false,
+      "options": [
+        {
+          "code": "NONE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "nothing to see beside the writing",
+          "container": null,
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "PREVIEW",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "content a person writes, with its result beside it",
+          "container": "ENTRY_PREVIEW",
+          "widgets": [],
+          "status": "BUILT"
+        }
+      ]
+    },
+    {
+      "part": "after",
+      "isRequired": false,
+      "options": [
+        {
+          "code": "NONE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the entry ends in its page",
+          "container": null,
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "REVEAL",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "a value shown once after the save",
+          "container": "ENTRY_REVEAL",
+          "widgets": [],
+          "status": "BUILT"
+        },
+        {
+          "code": "STEP_UP",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the person proves it is them again",
+          "container": "ENTRY_STEP_UP",
+          "widgets": [],
+          "status": "BUILT"
+        }
+      ]
+    }
+  ],
+  "basis": [
+    {
+      "value": "sections",
+      "from": "BOOK",
+      "ref": "the kind's section of docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md: its parts and their order, and the catalogue's PAGES placement"
+    },
+    {
+      "value": "parts",
+      "from": "BOOK",
+      "ref": "RULE.SUPPORT.SURFACE.049 and RULE.SUPPORT.SURFACE.735: each option is picked by a fact of the page and names the catalogue's container and widget codes it is drawn with; a language may change a default and a page may depart with its facts line saying why (RULE.SUPPORT.SURFACE.736)"
+    },
+    {
+      "value": "head.role",
+      "from": "BOOK",
+      "ref": "the page level of the kind in docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md: the head of a page of an app is a title and a line"
+    }
+  ]
+}
