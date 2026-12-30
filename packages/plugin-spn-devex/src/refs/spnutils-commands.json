@@ -70,6 +70,10 @@
       "signature": "spnutils apps release [options] [version]"
     },
     {
+      "command": "apps reload",
+      "signature": "spnutils apps reload [options] <package>"
+    },
+    {
       "command": "apps scaffold",
       "signature": "spnutils apps scaffold [options] <selector> [value]"
     },
@@ -198,8 +202,16 @@
       "signature": "spnutils data definition deactivate [options] <dataset> <definition>"
     },
     {
+      "command": "data definition edit",
+      "signature": "spnutils data definition edit [options] <dataset> <definition>"
+    },
+    {
       "command": "data definition update",
       "signature": "spnutils data definition update [options] <dataset> <definition>"
+    },
+    {
+      "command": "data definition upgrade",
+      "signature": "spnutils data definition upgrade [options] <dataset>"
     },
     {
       "command": "data field activate",
@@ -216,6 +228,10 @@
     {
       "command": "data field update",
       "signature": "spnutils data field update [options] <dataset> <definition> <field>"
+    },
+    {
+      "command": "data publish",
+      "signature": "spnutils data publish [options] <dataset>"
     },
     {
       "command": "data record activate",

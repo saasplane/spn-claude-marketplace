@@ -275,7 +275,11 @@ console.log("\n=== a background test run is written from its verdict — MKT.SCR
       { id: "full-spn-infra-ts", repo: "spn-infra-ts", work: "TEST", entries: [], tests: [], minutes: null, measuredFrom: null, waitsOn: [], model: "sonnet", signature: "", state: "running" }] })}\n` });
   const home = mkdtempSync(join(tmpdir(), "bash-timing-home-"));
   const room = join(home, "cache", "verdicts", "org", "repo");
-  const withHome = { ...env(), SPN_MACHINE_HOME: home };
+  // The heavy-run check asks `ps` what runs on the machine and refuses a second suite; this case answers it with an empty list,
+  // so a release going on beside the test never decides it.
+  mkdirSync(join(home, "bin"), { recursive: true });
+  writeFileSync(join(home, "bin", "ps"), "#!/bin/sh\nexit 0\n", { mode: 0o755 });
+  const withHome = { ...env(), SPN_MACHINE_HOME: home, PATH: `${join(home, "bin")}:${process.env.PATH}` };
   const run = (entry, payload) => { try { return execFileSync("node", [join(EVENTS, `${entry}.ts`)], { input: JSON.stringify(payload), env: withHome, encoding: "utf8", cwd: payload.cwd, stdio: ["pipe", "pipe", "pipe"] }); } catch (error) { return String(error.stdout ?? ""); } };
   const launch = call(root, "toolu_tests", "spnutils apps test unit full-036-n017 utility-ts", { input: { run_in_background: true } });
   run("pretooluse", { ...launch, hook_event_name: "PreToolUse" });
