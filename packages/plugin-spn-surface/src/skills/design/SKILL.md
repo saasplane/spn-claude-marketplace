@@ -500,7 +500,7 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **A site's tool `SITES`, beside `SEARCH` and `THEME`, opens a switcher drawn at build** (`RULE.DEVEX.WORKSPACE.729` · MUST · skill:spn-surface/design)
 - **A page only places units, and every section it draws is a container of the Artifacts package named for its layer and what it draws** (`RULE.DEVEX.WORKSPACE.735` · MUST · skill:spn-surface/design)
 - **A product's site is live only, and a new idea is designed where it is made** (`RULE.DEVEX.WORKSPACE.770` · MUST · skill:spn-surface/design)
-- **The home draws a door for each caption and each page** (`RULE.DEVEX.WORKSPACE.771` · MUST · skill:spn-surface/design)
+- **The home draws one door for each group of the sidebar** (`RULE.DEVEX.WORKSPACE.771` · MUST · skill:spn-surface/design)
 - **Surface is only box layout and styling, and the nodes placed inside decide how they render** (`RULE.DEVEX.WORKSPACE.772` · MUST · skill:spn-surface/design)
 - **A component, a property and a variable each carry the name the book gives the block, the prop and the token** (`RULE.SUPPORT.APPS.140` · MUST · skill:spn-surface/design)
 - **Each shared state has one picture, on every block and on every platform** (`RULE.SUPPORT.APPS.142` · MUST · skill:spn-surface/design)

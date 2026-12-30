@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/home-template.md",
         "section": null,
-        "seen": "eca565d8"
+        "seen": "54ebcf51"
       }
     ]
   },
@@ -42,7 +42,7 @@
   "page": {
     "id": "template-surface-home",
     "title": "Surface home page",
-    "description": "The outline a surface home page is written to: a hero, then a door for each caption and each page.",
+    "description": "The outline a surface home page is written to: a hero, then one door for each group of its sidebar.",
     "status": "DONE"
   }
 }
@@ -88,7 +88,7 @@
 
 ### What it holds
 
-<!-- Heading: "What it holds", level 2. Blocks: doors, `:::items{view=grid}`, a door for each caption the site has, Design language, Modules and Apps (a caption the repository has nothing for is left out), and a door for each page the sidebar does not group under a caption, such as a flow; each door is a link with its line, and the home repeats no group the sidebar holds. Reader gets: the doors. -->
+<!-- Heading: "What it holds", level 2. Blocks: doors, `:::items{view=grid}`, one door for each group of the site's sidebar: Design language, Modules and Apps on a repository's site (a group the repository has nothing for is left out), Design language and the five categories on the base language's site; no door for a single page, a module, an app or a flow; each door is a link with its line. Reader gets: the doors. -->
 
 ### Where the records come from
 
