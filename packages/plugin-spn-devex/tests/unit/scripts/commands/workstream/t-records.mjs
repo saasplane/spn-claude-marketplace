@@ -38,8 +38,7 @@ ok("[MKT.SCRIPTS.761] green: a told line is the quote and what it binds", parseT
 
 console.log("\n=== the commands write the dataset");
 {
-  // The devex repository is declared under the manifest's old name and its new one, so the case reads whichever the tree names.
-  const root = workspace("records-cli", { "devex/sprepo.json": JSON.stringify({ type: "DEVEX" }), "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) });
+  const root = workspace("records-cli", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) });
   writeCatalogue(root, [{ code: "SRC.LATENCY" }]);
   const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
   mkdirSync(join(records, "workstream"), { recursive: true });
@@ -90,6 +89,23 @@ console.log("\n=== the commands write the dataset");
   const fixed = ana("change", "fix", "51", "--deliverable", delId, "--words", "say it plainly", "--impact", "ADDITIVE", "--repo", "spn-x");
   ok("[MKT.SCRIPTS.762] green: a fix change writes one order with the committing steps", fixed.code === 0 && existsSync(join(records, "workstream-order", "51-O1.json"))
     && JSON.parse(readFileSync(join(records, "workstream-order", "51-O1.json"), "utf8")).steps.map((s) => s.kind).join() === "WRITE,REVIEW,TEST,LAND", fixed.out);
+
+  const fixId = idOf(fixed.out, "fix change");
+  ok("[MKT.SCRIPTS.762] red: a change, a fix and a release name a workstream the dataset holds, never an old-shape folder",
+    [ana("change", "open", "042-old", "--words", "w", "--impact", "ADDITIVE", "--decision", decId), ana("change", "fix", "042-old", "--deliverable", delId, "--words", "w", "--impact", "ADDITIVE"), ana("release", "plan", "042-old", "--change", changeId)]
+      .every((one) => one.code !== 0 && /old shape/.test(one.out)));
+  const merged = join(root, "spn-x");
+  mkdirSync(merged, { recursive: true });
+  execFileSync("git", ["-C", merged, "init", "-q"]);
+  execFileSync("git", ["-C", merged, "-c", "user.email=a@b.c", "-c", "user.name=a", "commit", "-q", "--allow-empty", "-m", `merge\n\nChange: ${fixId}\nOrder: 51-O1`]);
+  const merge = execFileSync("git", ["-C", merged, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  const done = (n, ...more) => ana("order", "step", "done", "51-O1", String(n), "--proof", "p", ...more);
+  ana("order", "claim", "51-O1");
+  done(1); done(2, "--lens", "qa", "--result", "nothing found");
+  const midway = done(4, "--merge", merge);
+  ok("[MKT.SCRIPTS.757] red: a change is not LANDED while a step of its order is open", midway.code === 0 && rec("workstream-order", "51-O1").status === "RUNNING" && rec("workstream-change", fixId).status === "RUNNING", midway.out);
+  const last = done(3);
+  ok("[MKT.SCRIPTS.757] green: the last step lands the order and its change with it", last.code === 0 && rec("workstream-order", "51-O1").status === "LANDED" && rec("workstream-change", fixId).status === "LANDED", last.out);
 
   const planned = ana("release", "plan", "51", "--change", changeId);
   const relId = /release (\d+)/.exec(planned.out)?.[1];

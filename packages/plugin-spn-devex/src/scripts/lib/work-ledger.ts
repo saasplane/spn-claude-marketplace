@@ -13,7 +13,7 @@
 // refresh says the source is not written and why, and never writes a row Support would refuse.
 //
 // A ROW IS A DAY. `DAY` is the UTC date of the line, `WORKSTREAM` its number (`NONE` for work that names none) and `STAGE`
-// one of Ideate, Design, Build, Test, Deliver or `NONE`, which a page shows as Outside a stage. Bootstrap is no stage (the book's lifecycle chapter): work
+// one of Ideate, Design, Build, Test, Deliver or `NONE`; `DELIVERABLE` is the id of the deliverable the line was spent on, left out where it names none. A page shows `NONE` as Outside a stage. Bootstrap is no stage (the book's lifecycle chapter): work
 // the telemetry tags `BOOTSTRAP` is Ideate work and is counted as `IDEATE`. The telemetry's other stages (Measure, Operate) have no row in
 // Support's set, so they count as `NONE` and are noted, never dropped.
 
@@ -46,12 +46,12 @@ const [RELEASES, REWORK, PROVING_SHARE] = KPI_METRICS;
 /** A KPI reading: a day and a value, with no workstream and no stage. */
 export type KpiRow = { metricCode: string; value: number; dimensions: { DAY: string }; labels: null };
 
-export type LedgerRow = { metricCode: string; value: number; dimensions: { DAY: string; WORKSTREAM: string; STAGE: string }; labels: null };
+export type LedgerRow = { metricCode: string; value: number; dimensions: { DAY: string; WORKSTREAM: string; STAGE: string; DELIVERABLE?: string }; labels: null };
 
 /** What the ledger found beside its rows: lines with a time that name no stage or no workstream, and stages outside the source's set. */
 export type LedgerNotes = { outsideStage: number; outsideWorkstream: number; foreignStage: number; unpriced: number };
 
-type Line = { mtype?: string; at?: string; model?: string | null; ms?: number | null; workstream?: number | string | null; stage?: string | null;
+type Line = { mtype?: string; at?: string; model?: string | null; ms?: number | null; workstream?: number | string | null; deliverable?: string | null; stage?: string | null;
               tokens?: { in?: number; out?: number; cacheRead?: number; cacheWrite?: number } };
 
 /** `a.b.c` as three numbers, or null where it is not one. */
@@ -143,7 +143,7 @@ export function ledgerRows(lines: Line[]): { rows: LedgerRow[]; notes: LedgerNot
   const sums = new Map<string, LedgerRow>();
   const notes: LedgerNotes = { outsideStage: 0, outsideWorkstream: 0, foreignStage: 0, unpriced: 0 };
   const add = (metric: string, dimensions: LedgerRow["dimensions"], value: number): void => {
-    const key = `${metric}|${dimensions.DAY}|${dimensions.WORKSTREAM}|${dimensions.STAGE}`;
+    const key = `${metric}|${dimensions.DAY}|${dimensions.WORKSTREAM}|${dimensions.STAGE}|${dimensions.DELIVERABLE ?? ""}`;
     const held = sums.get(key);
     if (held) held.value += value; else sums.set(key, { metricCode: metric, value, dimensions, labels: null });
   };
@@ -155,7 +155,9 @@ export function ledgerRows(lines: Line[]): { rows: LedgerRow[]; notes: LedgerNot
     const foreign = stage !== LEDGER_NONE && !(LEDGER_STAGES as readonly string[]).includes(stage);
     if (foreign) stage = LEDGER_NONE;
     const workstream = line.workstream === null || line.workstream === undefined ? LEDGER_NONE : String(line.workstream);
-    const dimensions = { DAY: line.at.slice(0, 10), WORKSTREAM: workstream, STAGE: stage };
+    // A `deliverable` tag is also an order's id or a go part's name; only a digit string is a deliverable's id.
+    const deliverable = typeof line.deliverable === "string" && /^\d+$/.test(line.deliverable) ? { DELIVERABLE: line.deliverable } : {};
+    const dimensions = { DAY: line.at.slice(0, 10), WORKSTREAM: workstream, STAGE: stage, ...deliverable };
     const minutes = typeof line.ms === "number" && line.ms > 0 ? line.ms / 60000 : 0;
     if (minutes > 0) {
       if (stage === LEDGER_NONE) notes.outsideStage += 1;

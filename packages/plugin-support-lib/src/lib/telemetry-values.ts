@@ -195,7 +195,6 @@ export function arcSplit(folder: unknown): { arcType: SPDevExWorkstreamArcType |
   return found ? { arcType: SPDevExWorkstreamArcType.BUILD, arc: Number(found[1]) } : { arcType: null, arc: null };
 }
 
-/** The workstream and arc fields a row's head holds, from the folders a call touched. */
 /** A row's head: the workstream's id as a digit string (`42`, the contract's), and its arc split into type and number. */
 export function workHead(workstream: unknown, arc: unknown): { workstream: string | null; arcType: SPDevExWorkstreamArcType | null; arc: number | null } {
   const number = workstreamNumber(held(workstream, WORKSTREAM_PATTERN));
@@ -217,8 +216,8 @@ export function rowArcAddress(row: { arcType?: unknown; arc?: unknown }): string
   return typeof row.arc === "string" ? row.arc : null;
 }
 
-/** The workstream, arc, part and retry patterns a row's free-text fields are held to; the first three are the contract's own. */
-export const WORKSTREAM_PATTERN = /^\d{3}-[a-z0-9][a-z0-9-]*$/;
+/** The workstream (its old-shape folder, or its dataset id), arc, part and retry patterns a row's free-text fields are held to. */
+export const WORKSTREAM_PATTERN = /^(?:\d{3}-[a-z0-9][a-z0-9-]*|[1-9]\d*)$/;
 export const ARC_PATTERN = /^(N\d{3}|ideate|follow-ups)$/;
 export const PART_PATTERN = /^[a-z0-9][a-z0-9-]*(?:-O\d+)?$/;
 /** A row's id, or the id of the row a retry points at: a message id or a short random id. */

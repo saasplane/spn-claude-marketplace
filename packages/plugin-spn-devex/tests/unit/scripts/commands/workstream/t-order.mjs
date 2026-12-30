@@ -4,7 +4,8 @@ import { join } from "node:path";
 import { workspace } from "../../../../helpers/fixture.mjs";
 import { cli } from "../../../../helpers/workstream-fixture.mjs";
 import { datasetWorkReadings, machineWorkReadings, datasetDeliveryRows } from "../../../../../src/scripts/lib/usage-rows.ts";
-import { claim, take, entryFaults, stepDone, usageLines, appendUsage, readUsage, allUsage, claimantFault, trailersFault, usageFile, briefText, briefFault, foldReport } from "../../../../../src/scripts/lib/order-records.ts";
+import { changeStatusAfter } from "../../../../../src/scripts/lib/record-lifecycle.ts";
+import { claim, take, entryFaults, stepDone, usageLines, appendUsage, readUsage, allUsage, claimantFault, trailersFault, usageFile, briefText, briefFault, foldReport, stepDrop } from "../../../../../src/scripts/lib/order-records.ts";
 
 let failed = 0;
 let total = 0;
@@ -20,6 +21,9 @@ ok("[MKT.SCRIPTS.755] red: an entry with no formReason is refused", entryFaults(
 ok("[MKT.SCRIPTS.755] red: a TRANSFORM with no dry-run report is refused", entryFaults({ kind: "TRANSFORM", formReason: "x", script: "s.mjs", scope: "a", inputs: ["i"] }).some((f) => /dryRunReport/.test(f)));
 ok("[MKT.SCRIPTS.755] red: a field of another kind is refused", entryFaults({ kind: "WRITTEN", formReason: "x", repo: "r", path: "p", branch: "feat/051-x", baseCommit: "abcdef1", headCommit: "abcdef2", script: "s.mjs" }).some((f) => /leaves out `script`/.test(f)));
 ok("[MKT.SCRIPTS.755] green: a PLANNED entry with its fields stands", entryFaults({ kind: "PLANNED", formReason: "one file", repo: "r", path: "p", operation: "MODIFY", reason: "why" }).length === 0);
+
+ok("[MKT.SCRIPTS.755] green: a PLANNED entry names its deliverable, and no other kind does", entryFaults({ kind: "PLANNED", formReason: "x", repo: "r", path: "p", operation: "MODIFY", reason: "why", deliverableId: "3" }).length === 0
+  && entryFaults({ kind: "GENERATE", formReason: "x", command: "c", deliverableId: "3" }).some((f) => /deliverableId/.test(f)));
 
 console.log("\n=== a claim holds three days and is taken with a reason");
 const held = claim(base, "ana", now).order;
@@ -47,6 +51,19 @@ ok("[MKT.SCRIPTS.757] red: LAND refuses a merge commit with no Order trailer", /
 ok("[MKT.SCRIPTS.757] red: LAND refuses a merge commit with no Change trailer", /Change: 51-x-C1/.test(trailersFault(reviewed, "merge\n\nOrder: 51-x-O1\n") ?? ""));
 const landed = stepDone(reviewed, 3, { ...done, merge: "abcdef1", message: "merge\n\nChange: 51-x-C1\nOrder: 51-x-O1\n" }).order;
 ok("[MKT.SCRIPTS.757] green: LAND after REVIEW records the merge and lands the order", landed.status === "LANDED" && landed.mergeCommit === "abcdef1");
+
+const early = { ...reviewed, steps: [{ ...step("WRITE") }, reviewed.steps[1], { ...step("LAND"), status: "DONE" }] };
+ok("[MKT.SCRIPTS.757] green: dropping the last open step of a merged order lands it", stepDrop(early, 1, "not needed", "ana", done.at).order?.status === "LANDED");
+const bare = { ...held, steps: [step("WRITE")] };
+ok("[MKT.SCRIPTS.757] red: an order with no review recorded is never LANDED, though every step is done", /no review recorded/.test(stepDone(bare, 1, done).fault ?? "") && /no review recorded/.test(stepDrop(bare, 1, "x", "ana", done.at).fault ?? ""));
+
+console.log("\n=== a change follows its orders");
+const asked = { id: "51-x-C1", status: "PLANNED" };
+const sibling = { ...base, id: "51-x-O2", status: "RUNNING" };
+ok("[MKT.SCRIPTS.757] green: a change is RUNNING from the first claim", changeStatusAfter(asked, [base], held) === "RUNNING");
+ok("[MKT.SCRIPTS.757] red: a change is not LANDED while an order of it has an open step", changeStatusAfter({ ...asked, status: "RUNNING" }, [held, sibling], landed) === null);
+ok("[MKT.SCRIPTS.757] green: a change is LANDED once every order of it not stopped has landed", changeStatusAfter({ ...asked, status: "RUNNING" }, [held, { ...sibling, status: "STOPPED" }], landed) === "LANDED");
+ok("[MKT.SCRIPTS.757] red: a shipped change is never moved", changeStatusAfter({ ...asked, status: "SHIPPED" }, [], landed) === null);
 
 console.log("\n=== usage lines are appended once, for finished days, in the login's part of the usage log");
 const line = (at, stage, agent, model = null) => ({ at, stage, agent, ms: 1_800_000, input: 10, cacheWrite: 5, output: 7, model });
@@ -150,6 +167,11 @@ console.log("\n=== the readings come from the shared records");
   ], "cy");
   ok("[MKT.SCRIPTS.759] green: this machine's ledger days are the signed-in person's readings, each with its workstream",
     machine.length === 2 && machine[0].person === "cy" && machine[0].agentMinutes === 9 && machine[1].agentMinutes === 45 && machine[1].tokens === 900 && machine[1].cost === null && machine[1].id === "2026-12-21-cy-7-design", JSON.stringify(machine));
+  const cut = machineWorkReadings([
+    { metricCode: "DVX.WORK.AGENT_MINUTES", value: 5, dimensions: { DAY: "2026-12-21", WORKSTREAM: "55", STAGE: "BUILD", DELIVERABLE: "3" }, labels: null },
+    { metricCode: "DVX.WORK.AGENT_MINUTES", value: 7, dimensions: { DAY: "2026-12-21", WORKSTREAM: "55", STAGE: "BUILD" }, labels: null },
+  ], "cy");
+  ok("[MKT.SCRIPTS.759] green: this machine's days are cut by deliverable too", cut.length === 2 && cut.find((r) => r.deliverable === "3")?.agentMinutes === 5 && cut.find((r) => r.deliverable === null)?.agentMinutes === 7, JSON.stringify(cut));
   put("workstream-decision/1.json", { id: "1", status: "ANSWERED", decidedAt: "2026-12-10T00:00:00Z" });
   put("workstream-change/1.json", { id: "1", decisionIds: ["1"], foundIn: null });
   put("workstream-change/2.json", { id: "2", decisionIds: [], foundIn: "1" });

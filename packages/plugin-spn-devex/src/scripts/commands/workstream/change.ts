@@ -12,7 +12,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { type Order, logEvent, ordersOf, writeOrder } from "../../lib/order-records.ts";
-import { CHANGE_IMPACTS, all, listFrom, nextId, oneOf, read, save, writer } from "../../lib/workstream-records.ts";
+import { CHANGE_IMPACTS, all, datasetFault, listFrom, nextId, oneOf, read, save, writer } from "../../lib/workstream-records.ts";
 
 export const describe = "a change a workstream's answered decisions ask for, and the fix change with its order, written to the workstreams dataset";
 
@@ -22,8 +22,10 @@ export function changeRecord(id: string, workstream: string, over: { words: stri
     isFix: over.isFix ?? false, foundIn: over.foundIn ?? null, releaseId: null, kpis: over.kpis, proof: null, pullRequests: [] };
 }
 
-/** A fault, or null: each id names an ANSWERED decision, each deliverable exists, and each KPI is one of the workstream's Measures. */
+/** A fault, or null: the dataset holds the workstream, each id names an ANSWERED decision, each deliverable exists, and each KPI is one of the workstream's Measures. */
 export function changeFault(records: string, workstream: string, decisions: string[], deliverables: string[], kpis: string[]): string | null {
+  const missing = datasetFault(records, workstream);
+  if (missing) return missing;
   for (const id of decisions) {
     const one = read<any>(records, "decision", id);
     if (!one) return `finds no decision \`${id}\`.`;
@@ -101,6 +103,8 @@ function fix(args: string[]): number {
   const [workstream] = words.paths;
   if (!workstream) throw new UsageFault("needs a workstream, as its dataset id.");
   const { records, login } = writer();
+  const missing = datasetFault(records, workstream);
+  if (missing) throw new UsageFault(missing);
   const deliverableId = words.value("deliverable");
   if (!deliverableId || !read(records, "deliverable", deliverableId)) throw new UsageFault("needs `--deliverable`, the id of the deliverable that does not meet its page.");
   if (!words.value("words")?.trim()) throw new UsageFault("needs `--words`: what the deliverable must do.");

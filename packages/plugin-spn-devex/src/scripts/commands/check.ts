@@ -13,13 +13,14 @@ import { execFileSync } from "node:child_process";
 import { existsSync, statSync } from "node:fs";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { FLAG, UsageFault, readWords, repositoryOf } from "../../../../plugin-support-lib/src/lib/command.ts";
+import { DEVEX, WORKSTREAMS } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 
 export const describe = "run every check the path owes, and print one list: a line for each check and what it found";
 export const usage = "[<path>] [--list]";
 
 /** The workstream folder a path sits in (`…/.spndevex/workstreams/open/<NNN-subject>/…`), or null. */
 function workstreamAt(path: string): string | null {
-  const found = /\/\.spndevex\/workstreams\/(?:open|backlog)\/([^/]+)/.exec(path.split("\\").join("/"));
+  const found = new RegExp(`/\\${DEVEX}/${WORKSTREAMS}/(?:open|backlog)/([^/]+)`).exec(path.split("\\").join("/"));
   return found ? found[1] : null;
 }
 

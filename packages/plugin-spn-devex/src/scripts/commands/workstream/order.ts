@@ -9,7 +9,8 @@
 //   spn-devex workstream order usage
 //
 // The only writer of an order's claim, steps, patch entries and review, and of the login's part of the usage log. Records are the files of
-// the `spn-workstreams` dataset in the devex repository; each write appends a line of `by` and `at` to the order's `events.jsonl`.
+// the `spn-workstreams` dataset in the devex repository; each write appends a line of `by` and `at` to the order's `events.jsonl`. An order's change follows it:
+// RUNNING from the first claim, and LANDED once every order of it has landed, which an open step or a missing review refuses.
 
 import { recordCommandTimings } from "../../lib/command-timing.ts";
 import { execFileSync } from "node:child_process";
@@ -21,6 +22,7 @@ import { currentPerson } from "../../lib/person.ts";
 import { readFileSync } from "node:fs";
 import { workspaceOf, writeWhole } from "../../lib/workstream.ts";
 import { shareWhenDone } from "../../lib/record-share.ts";
+import { moveChange } from "../../lib/record-lifecycle.ts";
 import { frontMatter } from "../../lib/front-matter.ts";
 import {
   type Entry, type Order, addEntry, briefFault, briefText, foldReport, appendUsage, claim, claimantFault, ensureUnion, logEvent, orderDir, readOrder, recordsOf, stepDone, stepDrop, take, usageLines, usageStage, writeOrder,
@@ -48,9 +50,11 @@ const orderNamed = (records: string, id: string | undefined): Order => {
   return order;
 };
 
-const saved = (records: string, order: Order, by: string, what: string, detail: Record<string, unknown> = {}): void => {
+const saved = (records: string, order: Order, by: string, what: string, detail: Record<string, unknown> = {}): "RUNNING" | "LANDED" | null => {
+  const moved = moveChange(records, order, by);
   writeOrder(records, order);
   logEvent(records, order.id, by, new Date().toISOString(), what, detail);
+  return moved;
 };
 
 /** The claimant's to write: refuses a login that is not the order's runner. */
@@ -97,14 +101,14 @@ const stop = (status: "HELD" | "STOPPED") => (args: string[]): number => {
 };
 
 function entryRun(args: string[]): number {
-  const words = readWords(args, { kind: VALUE, "form-reason": VALUE, repo: VALUE, path: VALUE, operation: VALUE, reason: VALUE, part: VALUE, branch: VALUE, base: VALUE, head: VALUE,
+  const words = readWords(args, { kind: VALUE, "form-reason": VALUE, repo: VALUE, path: VALUE, operation: VALUE, reason: VALUE, deliverable: VALUE, branch: VALUE, base: VALUE, head: VALUE,
     script: VALUE, input: VALUE, scope: VALUE, "dry-run-report": VALUE, command: VALUE });
   if (words.paths[0] !== "add") throw new UsageFault("takes `add <order-id>`.");
   const { records, login } = where();
   const order = orderNamed(records, words.paths[1]);
   const entry: Entry = { kind: (words.value("kind") ?? "").toUpperCase(), formReason: words.value("form-reason") ?? "" };
   const put = (key: keyof Entry, option: string): void => { const v = words.value(option); if (v !== null) (entry as Record<string, unknown>)[key] = key === "operation" ? v.toUpperCase() : v; };
-  put("repo", "repo"); put("path", "path"); put("operation", "operation"); put("reason", "reason"); put("partId", "part"); put("branch", "branch"); put("baseCommit", "base"); put("headCommit", "head");
+  put("repo", "repo"); put("path", "path"); put("operation", "operation"); put("reason", "reason"); put("deliverableId", "deliverable"); put("branch", "branch"); put("baseCommit", "base"); put("headCommit", "head");
   put("script", "script"); put("scope", "scope"); put("dryRunReport", "dry-run-report"); put("command", "command");
   if (words.given("input")) entry.inputs = words.values("input");
   claimedBy(order, login);
@@ -141,8 +145,8 @@ function stepRun(args: string[]): number {
         branch: words.value("branch") ?? undefined, base: words.value("base") ?? undefined, head: words.value("head") ?? undefined, merge: words.value("merge") ?? undefined,
         commits: words.values("commit").map((one) => { const [repo, commit] = one.split("="); return { repo, commit }; }) });
   const next = must(result).order;
-  saved(records, next, login, `step ${verb}`, { step: n });
-  console.log(`ok · ${order.id} step ${n} ${verb === "done" ? "DONE" : "DROPPED"}${next.status === "LANDED" ? " · the order is LANDED" : ""}`);
+  const moved = saved(records, next, login, `step ${verb}`, { step: n });
+  console.log(`ok · ${order.id} step ${n} ${verb === "done" ? "DONE" : "DROPPED"}${next.status === "LANDED" ? " · the order is LANDED" : ""}${moved === "LANDED" ? ` · its change ${order.changeId} is LANDED` : ""}`);
   return 0;
 }
 
@@ -214,7 +218,7 @@ export const actions: Record<string, Action> = {
   take: { describe: "take an order another holds, with the reason", usage: "<order-id> --reason <why>", run: takeRun },
   hold: { describe: "hold an order while an ask changes what it builds", usage: "<order-id> --reason <why>", run: stop("HELD") },
   stop: { describe: "stop an order cut short", usage: "<order-id> --reason <why>", run: stop("STOPPED") },
-  entry: { describe: "add a patch entry (PLANNED, WRITTEN, TRANSFORM or GENERATE) with the line on why it took that form", usage: "add <order-id> --kind <kind> --form-reason <why> [--repo --path --operation --reason --part --branch --base --head --script --input --scope --dry-run-report --command]", run: entryRun },
+  entry: { describe: "add a patch entry (PLANNED, WRITTEN, TRANSFORM or GENERATE) with the line on why it took that form", usage: "add <order-id> --kind <kind> --form-reason <why> [--repo --path --operation --reason --deliverable --branch --base --head --script --input --scope --dry-run-report --command]", run: entryRun },
   step: { describe: "mark a step done with its proof (REVIEW records the review, LAND the merge commit), or drop it with its reason", usage: "done|drop <order-id> <n> --proof <text> | --reason <text> [--lens --result --branch --base --head --merge --commit <repo>=<sha>]", run: stepRun },
   brief: { describe: "write a helper's brief from the order's steps and patch entries, with its model and limits", usage: "<order-id> --model <model> --limits <text>", run: briefRun },
   report: { describe: "fold a helper's report into the order (the order must have sent a brief)", usage: "write <order-id> <report.md>", run: reportRun },

@@ -456,7 +456,7 @@ const wsDir = (spec) => {
   const root = mkdtempSync(join(tmpdir(), "go-map-"));
   const put = (path, body) => { mkdirSync(join(root, path, ".."), { recursive: true }); writeFileSync(join(root, path), typeof body === "string" ? body : JSON.stringify(body)); };
   for (const [repo, one] of Object.entries(spec)) {
-    put(`${repo}/spn.devex.repo.json`, one.sprepo ?? { type: one.type, config: { ...(one.stack ? { stack: one.stack } : {}), ...(one.infra ? { infra: one.infra } : {}) } });
+    put(`${repo}/spn.devex.repo.json`, one.manifest ?? { type: one.type, config: { ...(one.stack ? { stack: one.stack } : {}), ...(one.infra ? { infra: one.infra } : {}) } });
     put(`${repo}/package.json`, { name: one.name ?? repo, dependencies: one.deps ?? {} });
     for (const [folder, node] of Object.entries(one.nodes ?? {})) {
       put(`${repo}/${folder}/${node.manifest ?? "spn.apps.kind.json"}`, node.manifest === "spn.infra.package.json" ? { name: node.name } : { kind: node.kind });
@@ -525,7 +525,7 @@ const clients = workspaceMapOf(wsDir({
 same("[MKT.SCRIPTS.565] services pinning each other's clients are ordered by the pins, the one that is pinned first", clients.order, ["svc-c", "svc-b", "svc-a"]);
 same("[MKT.SCRIPTS.565] a package the workspace does not hold is a pin, not a wait", clients.repos.find((one) => one.repo === "svc-a").consumes.map((edge) => edge.repo), ["svc-b"]);
 
-const broken = workspaceMapOf(wsDir({ "spn-foundation": { type: "FOUNDATION" }, broken: { sprepo: { name: "x" } } }));
+const broken = workspaceMapOf(wsDir({ "spn-foundation": { type: "FOUNDATION" }, broken: { manifest: { name: "x" } } }));
 same("[MKT.SCRIPTS.566] a folder whose spn.devex.repo.json has no readable type is unplaced, with its reason, and is not in the order",
   [broken.unplaced, broken.order, broken.repos.find((one) => one.repo === "broken").unread], [["broken"], ["spn-foundation"], "spn.devex.repo.json has no type"]);
 const brokenGo = deriveGo([{ arc: "N1", sheet: mapSheet([mapEntry("E1", "broken:src/a.ts"), mapEntry("E2", "spn-foundation:docs/a.md")], ["broken"]) }], { map: broken, passes: () => appsPasses });

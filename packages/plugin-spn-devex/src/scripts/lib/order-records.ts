@@ -29,7 +29,7 @@ export const USAGE_STAGES = ["IDEATE", "DESIGN", "BUILD", "TEST", "DELIVER", "ME
 export const CLAIM_DAYS = 3;
 
 export type Entry = {
-  kind: string; formReason: string; repo?: string | null; path?: string | null; operation?: string | null; reason?: string | null; partId?: string | null;
+  kind: string; formReason: string; repo?: string | null; path?: string | null; operation?: string | null; reason?: string | null; deliverableId?: string | null;
   branch?: string | null; baseCommit?: string | null; headCommit?: string | null; script?: string | null; inputs?: string[] | null; scope?: string | null;
   dryRunReport?: string | null; command?: string | null;
 };
@@ -80,10 +80,10 @@ export function logEvent(records: string, id: string, by: string, at: string, wh
 
 /** The fields each kind of entry holds; the contract says a kind "leaves the rest out", so a field of another kind is refused. */
 export const KIND_FIELDS: Record<string, readonly string[]> = {
-  PLANNED: ["repo", "path", "operation", "reason", "partId"],
-  WRITTEN: ["repo", "path", "operation", "reason", "partId", "branch", "baseCommit", "headCommit"],
-  TRANSFORM: ["script", "inputs", "scope", "dryRunReport", "partId"],
-  GENERATE: ["command", "partId", "repo"],
+  PLANNED: ["repo", "path", "operation", "reason", "deliverableId"],
+  WRITTEN: ["repo", "path", "operation", "reason", "branch", "baseCommit", "headCommit"],
+  TRANSFORM: ["script", "inputs", "scope", "dryRunReport"],
+  GENERATE: ["command", "repo"],
 };
 
 /** What refuses a patch entry: the kind and the one line on why it took that form (RULE.DEVEX.WORKSPACE.773), and the fields its kind names. [] where it stands. */
@@ -164,7 +164,8 @@ export type Done = { message?: string; proof: string; by: string; at: string; le
  * `order step done <id> <n>`: the step is DONE with its proof. Three steps carry what they must:
  * - REVIEW (RULE.DEVEX.WORKSPACE.326, .773) refuses an order whose entries do not all name their kind and a form reason, and any entry still PLANNED (the code is not
  *   on its branch), and records the review (`--lens`, `--result`) and the branch with its base and head commits.
- * - LAND refuses while a REVIEW step stands undone or no review is recorded (F4.16), and records the merge commit; it lands the order when every step is done or dropped.
+ * - LAND refuses while a REVIEW step stands undone or no review is recorded (F4.16), and records the merge commit.
+ * - the order is LANDED once every step is done or dropped, and never while one is open or with no review recorded (RULE.DEVEX.WORKSPACE.811, .812).
  * - any other step refuses a step number out of range, a step already done, and an empty proof.
  */
 export function stepDone(order: Order, n: number, done: Done): { order: Order } | { fault: string } {
@@ -197,8 +198,14 @@ export function stepDone(order: Order, n: number, done: Done): { order: Order } 
     next = { ...next, mergeCommit: done.merge, ledger: [...order.ledger, ...(done.commits ?? [])] };
   }
   next.steps = order.steps.map((one, i) => (i === at ? { ...one, status: "DONE", by: done.by, at: done.at, proof: done.proof } : one));
-  if (next.steps.every((one) => one.status !== "TODO")) next.status = "LANDED";
-  return { order: next };
+  return landedWhenDone(next);
+}
+
+/** The order as it stands after a step is done or dropped: LANDED once none is open, refused where that would land it with no review recorded. */
+function landedWhenDone(order: Order): { order: Order } | { fault: string } {
+  if (order.steps.some((one) => one.status === "TODO")) return { order };
+  if (!order.review) return { fault: `cannot land ${order.id} with no review recorded: a REVIEW step, read by someone who did not do the work, records it.` };
+  return { order: { ...order, status: "LANDED" } };
 }
 
 /** `order step drop`: the step is dropped with its reason as its proof; a REVIEW step is never dropped, since LAND needs it. */
@@ -209,7 +216,7 @@ export function stepDrop(order: Order, n: number, reason: string, by: string, at
   if (step.kind === "REVIEW" || step.kind === "LAND") return { fault: `a ${step.kind} step is never dropped.` };
   if (!present(reason)) return { fault: "needs a `--reason`; a dropped step carries it as its proof." };
   const steps = order.steps.map((one, i) => (i === n - 1 ? { ...one, status: "DROPPED", by, at, proof: reason } : one));
-  return { order: { ...order, steps } };
+  return landedWhenDone({ ...order, steps });
 }
 
 // ---------------------------------------------------------------------------- brief and report

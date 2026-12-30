@@ -1,13 +1,13 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The commands · § The formats
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-//   spn-devex workstream open --file <block.json> --note "<the developer's words>" [--done-when "<how we know>"] [--shape ARCS] (--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "<why none>") [--backlog "<the blocker>"]
+//   spn-devex workstream open --file <block.json> --note "<the developer's words>" [--done-when "<how we know>"] (--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "<why none>") [--backlog "<the blocker>"]
 //
 // A workstream says which KPIs it expects to move, from the workspace's catalogue, or why it moves none (never both): `value.json` is written when the arcs are.
 //
 // Where the workstreams dataset stands beside the workspace, a workstream opens as a record of it (`WORKSTREAM`, its id its number as a digit string), with its
-// Overview and Measures written by `overview write` in the same command, through the dataset command, and no arc; `--shape ARCS` (or no dataset) opens the
-// arc-shaped folder below. A record whose Overview is refused is taken out of use.
+// Overview and Measures written by `overview write` in the same command, through the dataset command, and no arc; `--shape ARCS` is
+// refused there, so the two shapes never open side by side. With no dataset, the arc-shaped folder below opens. A record whose Overview is refused is taken out of use.
 //
 // A workstream opens from the six things the agent must know before it exists: the subject, the goal, why now, what it
 // reaches, what the developer wants to see first, and the limits. A block with one missing is refused. Then the next
@@ -30,7 +30,7 @@ import { actions as arcActions } from "./arc.ts";
 import { writeOverview } from "./overview.ts";
 
 export const describe = "open a workstream from the six-things block: the next number, its folder, its approach page, its ideate arc and its follow-up arc";
-export const usage = "--file <block.json> --note \"<the developer's words>\" (--kpis <CODE>,… --how <CODE>=\"A … so …\" [--expected <CODE>=<n> | --expected-text <CODE>=\"…\"] [--basis <CODE>=\"…\"] | --no-kpi \"<why none>\") [--backlog \"<the blocker>\"] [--done-when \"<how we know>\"] [--domains PRODUCT,APPS,…] [--shape ARCS]";
+export const usage = "--file <block.json> --note \"<the developer's words>\" (--kpis <CODE>,… --how <CODE>=\"A … so …\" [--expected <CODE>=<n> | --expected-text <CODE>=\"…\"] [--basis <CODE>=\"…\"] | --no-kpi \"<why none>\") [--backlog \"<the blocker>\"] [--done-when \"<how we know>\"]";
 
 /** The six things, in the order the block names them, and the words a refusal calls each. */
 const SIX = [
@@ -122,7 +122,6 @@ export function ensureUnion(records: string): string[] {
   return add;
 }
 
-/** The same KPI flags, as the arguments `value set` takes. */
 /** Opens a workstream of the dataset: its record, owned by the signed-in person, then its Overview and Measures; the record is taken out of use if the Overview is refused. */
 function openRecord(root: string, block: Block, words: ReturnType<typeof readWords>, note: string, blocker: string | null): number {
   const { records, login } = writer();
@@ -184,7 +183,8 @@ export function run(args: string[]): number {
   const shape = words.value("shape")?.trim().toUpperCase() ?? "";
   if (shape && shape !== "ARCS" && shape !== "DOMAINS") return refuse(`\`--shape ${shape}\` is ARCS or DOMAINS`);
   if (shape === "DOMAINS" && !recordsOf(root)) return refuse("finds no `spn-workstreams` dataset in the devex repository beside the workspace, which a DOMAINS workstream is written to");
-  if (shape !== "ARCS" && recordsOf(root)) {
+  if (shape === "ARCS" && recordsOf(root)) return refuse("a workstream of the old shape is not opened beside the `spn-workstreams` dataset: leave `--shape` out and it opens as a record");
+  if (recordsOf(root)) {
     const noHow = lines.filter((line) => !line.how.trim()).map((line) => line.kpi);
     if (noHow.length) return refuse(`${noHow[0]} has no \`how\`: \`--how ${noHow[0]}="A … so …"\``);
     return openRecord(root, block, words, note, blocker);

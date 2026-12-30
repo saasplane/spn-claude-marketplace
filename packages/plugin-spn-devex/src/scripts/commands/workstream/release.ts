@@ -13,7 +13,7 @@
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
-import { all, listFrom, nextId, ownerFault, read, save, writer } from "../../lib/workstream-records.ts";
+import { all, datasetFault, listFrom, nextId, ownerFault, read, save, writer } from "../../lib/workstream-records.ts";
 import { ordersOf, readOrder } from "../../lib/order-records.ts";
 
 export const describe = "a release of a workstream's landed changes: planned, approved by the owner and shipped, written to the workstreams dataset";
@@ -68,6 +68,8 @@ function plan(args: string[]): number {
   const [workstream] = words.paths;
   if (!workstream) throw new UsageFault("needs a workstream, as its dataset id.");
   const { records, login } = writer();
+  const missing = datasetFault(records, workstream);
+  if (missing) throw new UsageFault(missing);
   const ids = listFrom(words.value("change"));
   if (!ids.length) throw new UsageFault("needs `--change`: the changes the release carries.");
   const changes = ids.map((id) => { const one = read<any>(records, "change", id); if (!one) throw new UsageFault(`finds no change \`${id}\`.`); return one; });
@@ -115,7 +117,7 @@ export function stepsOf(versions: { repo: string; version: string }[], packages:
   return [
     ...versions.flatMap(({ repo, version }): Step[] => [{ cwd: repo, words: ["apps", "version", "bump", version] }, { cwd: repo, words: ["apps", "release"] }]),
     ...packages.map(({ repo, value }): Step => ({ cwd: null, words: ["infra", "release", repo, value] })),
-    ...deploys.map((code): Step => ({ cwd: null, words: ["infra", "artifacts", "deploy", "--code", code] })),
+    ...deploys.map((code): Step => ({ cwd: null, words: [..."infra artifacts deploy".split(" "), "--code", code] })),
   ];
 }
 

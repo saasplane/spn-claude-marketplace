@@ -2,9 +2,9 @@
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // What `go`, `close` and `handover` read of a DOMAINS workstream: its orders, changes, decisions and releases, one file each of the `spn-workstreams` dataset
-// (F4.18, F4.16). The functions take the dataset's `records` folder and read it; they write nothing.
+// (F4.18, F4.16), and the one write a change takes from its orders, `moveChange`. The functions take the dataset's `records` folder.
 
-import { all, read } from "./workstream-records.ts";
+import { all, read, save } from "./workstream-records.ts";
 import { type Order, briefFault, briefText, logEvent, orderDir, ordersOf, readOrder, writeOrder } from "./order-records.ts";
 import { writeWhole } from "./workstream.ts";
 
@@ -128,6 +128,27 @@ export function writeBriefs(records: string, workstream: string, opts: { model: 
     written.push(order.id);
   }
   return { written };
+}
+
+/**
+ * Where a change stands once `order` is written (RULE.DEVEX.WORKSPACE.811): RUNNING from the first of its orders claimed, and LANDED when every order that was not stopped
+ * has landed, so never while a step of one is open. A landed or shipped change is not moved. Null where it stays as it is.
+ */
+export function changeStatusAfter(change: { id: string; status: string }, orders: readonly Order[], order: Order): "RUNNING" | "LANDED" | null {
+  if (change.status === "LANDED" || change.status === "SHIPPED") return null;
+  const own = [...orders.filter((one) => one.id !== order.id), order].filter((one) => one.changeId === change.id && one.isActive !== false && one.status !== "STOPPED");
+  if (own.length && own.every((one) => one.status === "LANDED")) return "LANDED";
+  return change.status !== "RUNNING" && own.some((one) => one.status === "RUNNING" || one.status === "LANDED") ? "RUNNING" : null;
+}
+
+/** Writes the status an order's write gives its change, through the dataset command, before the order itself, so a refusal leaves both as they were. Returns it, or null. */
+export function moveChange(records: string, order: Order, by: string): "RUNNING" | "LANDED" | null {
+  const change = read<any>(records, "change", order.changeId);
+  if (change === null) return null;
+  const orders = ordersOf(records, change.workstreamId).map((id) => readOrder(records, id)).filter((one): one is Order => one !== null);
+  const status = changeStatusAfter(change, orders, order);
+  if (status !== null) save(records, "change", { ...change, status }, by, status === "LANDED" ? "landed" : "running", { order: order.id });
+  return status;
 }
 
 /** Moves every order of the workstream that stands at `from` to `to` (hold: RUNNING to HELD; resume: HELD to RUNNING), each with its event line. Returns the ids moved. */
