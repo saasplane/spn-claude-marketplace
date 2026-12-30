@@ -48,7 +48,7 @@
       }
     },
     "serving": {
-      "titleSuffix": null,
+      "titleSuffix": "Marketplace docs",
       "description": null,
       "image": null,
       "isIndexable": false,
