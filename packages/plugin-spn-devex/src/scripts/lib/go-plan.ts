@@ -281,7 +281,9 @@ export function fullRunMinutes(root: string): number | null {
       if (!raw.trim()) continue;
       try {
         const line = JSON.parse(raw) as TestLine;
-        if (line.v !== 1 || line.mtype !== "TEST" || typeof line.part !== "string" || !line.part.startsWith("full-")) continue;
+        // A row's `deliverable` names the part it ran for; a row written before the rename names it `part`.
+        const part = (line as { deliverable?: unknown }).deliverable ?? line.part;
+        if (line.v !== 1 || line.mtype !== "TEST" || typeof part !== "string" || !part.startsWith("full-")) continue;
         const run = line.test?.run, from = Date.parse(String(line.at)), ms = line.ms;
         if (!run || Number.isNaN(from) || typeof ms !== "number") continue;
         const held = runs.get(run) ?? { from, to: from + ms, green: true };

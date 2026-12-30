@@ -27,12 +27,12 @@ import { writer } from "../../lib/workstream-records.ts";
 function recordsFor(ref: string | undefined): string | null {
   const root = workspaceOf();
   const records = root ? recordsOf(root) : null;
-  return ref && records && existsSync(join(records, "workstreams-workstream", `${ref}.json`)) ? records : null;
+  return ref && records && existsSync(join(records, "workstream", `${ref}.json`)) ? records : null;
 }
 
 /** The day of the workstream's last handover, which the next one counts decisions from; null for none. */
 function lastHandover(records: string, ref: string): string | null {
-  const log = join(records, "workstreams-workstream", ref, "events.jsonl");
+  const log = join(records, "workstream", ref, "events.jsonl");
   if (!existsSync(log)) return null;
   const days = readFileSync(log, "utf8").split("\n").filter(Boolean).flatMap((line) => { try { const one = JSON.parse(line); return one.what === "handover" ? [String(one.at).slice(0, 10)] : []; } catch { return []; } });
   return days.at(-1) ?? null;
@@ -135,7 +135,7 @@ export function run(args: string[]): number {
   if (records) {
     const { records: dir, login } = writer();
     const text = handoverText(dir, words.paths[0], lastHandover(dir, words.paths[0]), { continue: words.value("continue") ?? undefined, doNotTouch: words.value("do-not-touch") ?? undefined });
-    const log = join(dir, "workstreams-workstream", words.paths[0], "events.jsonl");
+    const log = join(dir, "workstream", words.paths[0], "events.jsonl");
     mkdirSync(dirname(log), { recursive: true });
     appendFileSync(log, `${JSON.stringify({ at: new Date().toISOString(), by: login, what: "handover", note: text })}\n`);
     console.log(`\`\`\`text\n${text}\n\`\`\``);

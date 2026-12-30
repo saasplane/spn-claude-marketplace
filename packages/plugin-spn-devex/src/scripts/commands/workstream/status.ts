@@ -22,8 +22,8 @@ const SHOWN = 3;
 
 /** The PROPOSED decisions `login` is to answer: named as decider, or the owner of the workstream where none is named. Oldest first. */
 export function needsYou(decisions: readonly any[], ownerOf: (workstream: string) => string | null, login: string): any[] {
-  return decisions.filter((one) => one.isActive !== false && one.status === "PROPOSED" && (one.decider ?? ownerOf(one.workstreamId)) === login)
-    .sort((a, b) => String(a.said).localeCompare(String(b.said)) || String(a.id).localeCompare(String(b.id)));
+  return decisions.filter((one) => one.isActive !== false && one.status === "OPEN" && (one.decider ?? ownerOf(one.workstreamId)) === login)
+    .sort((a, b) => String(a.raisedAt).localeCompare(String(b.raisedAt)) || Number(a.id) - Number(b.id));
 }
 
 export const usage = "[<workstream>] [--json] | --me [--since <yyyy-mm-dd>]";
@@ -52,7 +52,7 @@ export function run(args: string[]): number {
   if (mine) {
     const asks = needsYou(decisions, owner, login);
     console.log(`needs you, ${login}: ${asks.length}`);
-    for (const one of asks.slice(0, SHOWN)) console.log(`  ${one.id} · ${one.kind} · ${one.workstreamId} · ${one.words}${one.neededFor ? ` · needed for ${one.neededFor}` : ""}`);
+    for (const one of asks.slice(0, SHOWN)) console.log(`  ${one.id} · ${one.kind} · ${one.workstreamId} · ${one.title || one.words}`);
     if (asks.length > SHOWN) console.log(`  and ${asks.length - SHOWN} more`);
   }
   const running = workstreams.flatMap((ws) => ordersOf(records, ws.id)).map((id) => readOrder(records, id)).filter((one): one is NonNullable<typeof one> => one !== null && one.status === "RUNNING");
@@ -61,10 +61,10 @@ export function run(args: string[]): number {
   const open = (all(records, "change") as any[]).filter((one) => one.status !== "SHIPPED");
   console.log(`  ${open.length} change(s) not yet shipped`);
   if (since !== null) {
-    const made = decisions.filter((one: any) => one.status === "DECIDED" && one.decided && String(one.decided) >= since)
-      .sort((a: any, b: any) => String(a.decided).localeCompare(String(b.decided)));
+    const made = decisions.filter((one: any) => one.status === "ANSWERED" && one.decidedAt && String(one.decidedAt).slice(0, 10) >= since)
+      .sort((a: any, b: any) => String(a.decidedAt).localeCompare(String(b.decidedAt)));
     console.log(`decided since ${since}: ${made.length}`);
-    for (const one of made) console.log(`  ${one.decided} · ${one.id} · ${one.workstreamId} · ${one.words}${one.decider ? ` · by ${one.decider}` : ""}`);
+    for (const one of made) console.log(`  ${String(one.decidedAt).slice(0, 10)} · ${one.id} · ${one.workstreamId} · ${one.answer ?? one.words}${one.decider ? ` · by ${one.decider}` : ""}`);
   }
   return 0;
 }

@@ -1,0 +1,39 @@
+#!/usr/bin/env node
+// A stand-in for `spnutils data record add|update`, which the workstream commands write every record through: it writes the record the way the dataset command
+// lays it out (`records/<code in lowercase with dashes>/<id>.json`, a member set as JSON or else as text, a text member's `@<file>` copied to `<id>/<member>.md`
+// and held as `file:<member>.md`), refuses an add of an id its folder holds and an update of one it does not, and records each call in `spnutils-calls.jsonl`
+// beside the records so a case can read what was asked. It checks no contract: the suites prove what the plugin asks, and Support's own suites prove the check.
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+
+const [group, noun, verb, dataset, code, ...rest] = process.argv.slice(2);
+if (group !== "data" || noun !== "record" || !["add", "update"].includes(verb)) { console.error(`the stand-in runs only data record add|update, not ${process.argv.slice(2).join(" ")}`); process.exit(2); }
+const sets = [];
+let id = null;
+for (let i = 0; i < rest.length; i += 1) {
+  if (rest[i] === "--set") sets.push(rest[++i]);
+  else if (rest[i] === "--id") id = rest[++i];
+  else if (verb === "update" && id === null) id = rest[i];
+}
+const records = join(process.cwd(), "data", "datasets", dataset, "records");
+const folder = join(records, code.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
+const file = join(folder, `${id}.json`);
+mkdirSync(records, { recursive: true });
+appendFileSync(join(records, "spnutils-calls.jsonl"), `${JSON.stringify({ verb, code, id, sets })}\n`);
+if (verb === "add" && existsSync(file)) { console.error(`data add: ${dataset} already holds a ${code} '${id}'; an id is never reused.`); process.exit(1); }
+if (verb === "update" && !existsSync(file)) { console.error(`data update: ${dataset} holds no ${code} '${id}'.`); process.exit(1); }
+const record = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { id, isActive: true };
+for (const pair of sets) {
+  const at = pair.indexOf("=");
+  const member = pair.slice(0, at), text = pair.slice(at + 1);
+  if (text.startsWith("@")) {
+    const target = join(folder, id, `${member}.md`);
+    mkdirSync(dirname(target), { recursive: true });
+    copyFileSync(resolve(text.slice(1)), target);
+    record[member] = `file:${member}.md`;
+    continue;
+  }
+  try { record[member] = JSON.parse(text); } catch { record[member] = text; }
+}
+mkdirSync(folder, { recursive: true });
+writeFileSync(file, `${JSON.stringify(record, null, 2)}\n`);

@@ -9,14 +9,15 @@
 //
 // ONE ROW FAMILY, READ BY ITS `mtype`: every row holds the base (`LINE_KEYS`, in this order) — `v` (1), `mtype`,
 // `id` (a short random id; a model turn's is its message id), `at` (UTC, ending in `Z`, when the thing started),
-// `ms`, `event`, then the head `session`, `agent`, `workstream`, `arc`, `part`, `skill`, `stage`, `work`, `retryOf` — and
+// `ms`, `event`, then the head `session`, `agent`, `workstream` (its id, a digit string), `arc`, `deliverable` (the piece the row was spent on: a
+// deliverable or an order of a workstream of records, a go part of an arc-shaped one), `skill`, `stage`, `work`, `retryOf` — and
 // its variant adds only what its kind needs. This library writes two variants: a hook check's run, `CHECK`
 // (`check`, `verdict` PASS, NOTE or DENY, `out`), and a command, `COMMAND` (`call` { program, group, action },
 // `exit`), and a review panel's verdict, `PANEL` (`lens`, `verdict`), written by `writePanel`. A model turn is `usage.ts`'s, a test run the test runner's. The values are the
 // contract's, copied into `telemetry-values.ts`, which toolchain-ts holds to the contract.
 //
 // A ROW HOLDS IDS, TIMES, COUNTS AND NAMES, NEVER WHAT WAS TYPED: a command is its program, group and action and
-// never its arguments, and a free-text field (`workstream`, `arc`, `part`, `check`) that does not match its
+// never its arguments, and a free-text field (`workstream`, `arc`, `deliverable`, `check`) that does not match its
 // pattern is written as null.
 //
 // `verdict` is what a hook check decided: `PASS` (it said nothing), `NOTE` (it added words to the context) or
@@ -58,7 +59,7 @@ const DEVEX = ".spndevex", LOG = "hooks.jsonl";
 const CARRIED = "tags.json";
 
 /** Every key each row carries, in the order it is written; a variant adds its own after them. */
-export const LINE_KEYS = ["v", "mtype", "id", "at", "ms", "event", "session", "agent", "workstream", "arcType", "arc", "part", "skill", "stage",
+export const LINE_KEYS = ["v", "mtype", "id", "at", "ms", "event", "session", "agent", "workstream", "arcType", "arc", "deliverable", "skill", "stage",
   "work", "retryOf"] as const;
 
 /** What a hook check decided: said nothing, added words to the context, or refused the call or held the turn. */
@@ -431,7 +432,7 @@ export function write(root: string | null, facts: Facts, entries: Entry[], cwd?:
     try { if (root) work = carryTags(root, facts); } catch { /* the call's own ids stand */ }
     const head = {
       session: facts.session ?? null, agent: facts.agent ?? null,
-      ...workHead(work.workstream, work.arc), part: held(work.part, PART_PATTERN),
+      ...workHead(work.workstream, work.arc), deliverable: held(work.part, PART_PATTERN),
       skill: known(SPDevExAgentSkillType, work.skill), stage: known(SPDevExStageType, work.stage),
       work: known(SPDevExWorkstreamWorkType, facts.work) ?? workOfPart(held(work.part, PART_PATTERN)),
       retryOf: null,
@@ -483,7 +484,7 @@ export function writePanel(root: string | null, facts: Facts, panel: { lens: str
       v: SPDevExWorkspaceTelemetryVersionType.V1, mtype: SPDevExWorkspaceTelemetryRowType.PANEL, id: rowId(), at: utcNow(ms), ms,
       event: SPDevExWorkspaceTelemetryEventType.SUBAGENT_STOP,
       session: facts.session ?? null, agent: facts.agent ?? null,
-      ...workHead(work.workstream, work.arc), part,
+      ...workHead(work.workstream, work.arc), deliverable: part,
       skill: known(SPDevExAgentSkillType, work.skill), stage: known(SPDevExStageType, work.stage),
       work: known(SPDevExWorkstreamWorkType, facts.work) ?? workOfPart(part), retryOf: null,
       lens, verdict,
@@ -518,7 +519,7 @@ export function writeTest(root: string | null, facts: Facts, row: {
       v: SPDevExWorkspaceTelemetryVersionType.V1, mtype: SPDevExWorkspaceTelemetryRowType.TEST, id: rowId(), at: utcNow(ms), ms,
       event: SPDevExWorkspaceTelemetryEventType.COMMAND,
       session: facts.session ?? null, agent: facts.agent ?? null,
-      ...workHead(work.workstream, work.arc), part: held(work.part, PART_PATTERN),
+      ...workHead(work.workstream, work.arc), deliverable: held(work.part, PART_PATTERN),
       // A test run is the Test stage whatever stage the window is in.
       skill: known(SPDevExAgentSkillType, work.skill), stage: SPDevExStageType.TEST,
       work: SPDevExWorkstreamWorkType.TEST, retryOf: null,

@@ -37,7 +37,8 @@ ok("an email whose local part is a record's login reads as that login", personFo
 ok("an email no record names reads as its local part", personForEmail(root, "dev@example.com") === "dev");
 ok("a record out of use is no person: its login is read as the local part", personForEmail(root, "gone-ben@example.com") === "gone-ben");
 ok("no email reads as no person", personForEmail(root, null) === null);
-{ Object.assign(process.env, gitConfig("4521+asha@users.noreply.github.com")); ok("the current person is read from `git config user.email`", currentPerson(root) === "asha"); }
+// The GitHub CLI is pointed at an empty folder, so the machine's own sign-in never decides the person here.
+{ Object.assign(process.env, gitConfig("4521+asha@users.noreply.github.com"), { GH_CONFIG_DIR: join(root, ".no-gh") }); ok("the current person is read from `git config user.email`", currentPerson(root) === "asha"); }
 
 console.log("\n=== the roll");
 const first = cli(root, ["workstream", "usage", "roll", "031"], gitConfig("4521+asha@users.noreply.github.com"));

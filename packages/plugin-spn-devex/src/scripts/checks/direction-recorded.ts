@@ -34,15 +34,15 @@ export function quotedDirections(reply: string): string[] {
 /** The words of every active decision the dataset holds; empty where it holds none. */
 export function decisionWords(records: string): string[] {
   let names: string[] = [];
-  try { names = readdirSync(join(records, "workstreams-decision")).filter((name) => name.endsWith(".json")); } catch { return []; }
-  return names.flatMap((name) => { try { const one = JSON.parse(readFileSync(join(records, "workstreams-decision", name), "utf8")); return one.isActive === false ? [] : [plain(String(one.words ?? ""))]; } catch { return []; } });
+  try { names = readdirSync(join(records, "workstream-decision")).filter((name) => name.endsWith(".json")); } catch { return []; }
+  return names.flatMap((name) => { try { const one = JSON.parse(readFileSync(join(records, "workstream-decision", name), "utf8")); return one.isActive === false ? [] : [plain(String(one.words ?? ""))]; } catch { return []; } });
 }
 
-/** Whether the dataset holds a DOMAINS workstream that is open: the only workspaces this check reads. */
+/** Whether the dataset holds a workstream that is open (every workstream of the dataset is one of records): the only workspaces this check reads. */
 export function hasOpenRecordWorkstream(records: string): boolean {
   try {
-    return readdirSync(join(records, "workstreams-workstream")).filter((name) => name.endsWith(".json")).some((name) => {
-      try { const one = JSON.parse(readFileSync(join(records, "workstreams-workstream", name), "utf8")); return one.shape === "DOMAINS" && one.status === "OPEN"; } catch { return false; }
+    return readdirSync(join(records, "workstream")).filter((name) => name.endsWith(".json")).some((name) => {
+      try { const one = JSON.parse(readFileSync(join(records, "workstream", name), "utf8")); return one.status === "OPEN"; } catch { return false; }
     });
   } catch { return false; }
 }

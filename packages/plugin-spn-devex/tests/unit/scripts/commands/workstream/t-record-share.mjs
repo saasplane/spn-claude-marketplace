@@ -14,11 +14,12 @@ console.log("\n=== the branch names");
 ok("[MKT.SCRIPTS.774] green: the owner's records go on feat/<nnn>-<subject>, padded and lowercase", branchFor("43-Search-Module", "ana", "ana") === "feat/043-search-module");
 ok("[MKT.SCRIPTS.774] green: a second claimant works on feat/<nnn>-<subject>-<login>", branchFor("43-search", "Bo", "ana") === "feat/043-search-bo");
 ok("[MKT.SCRIPTS.774] green: a fix runs on fix/<nnn>-<subject>, never a second-claimant name", branchFor("43-search", "bo", "ana", "fix") === "fix/043-search");
+ok("[MKT.SCRIPTS.774] green: a digit id takes its branch from its number and its record's subject", branchFor("43", "ana", "ana", "feat", "search") === "feat/043-search" && branchFor("43", "ana", "ana") === null);
 ok("[MKT.SCRIPTS.774] red: an id that is not <number>-<subject> has no branch, and none is ws/*", branchFor("search", "ana", "ana") === null);
 
 console.log("\n=== a record belongs to a workstream");
-ok("[MKT.SCRIPTS.774] green: a workstream record, an order and a decision name their workstream", workstreamOfRecord("/r/workstreams-workstream/43-s.json") === "43-s" && workstreamOfRecord("/r/workstreams-order/43-s-O2.json") === "43-s"
-  && workstreamOfRecord("/r/workstreams-decision/D1.json", () => ({ workstreamId: "43-s" })) === "43-s");
+ok("[MKT.SCRIPTS.774] green: a workstream record, an order and a decision name their workstream", workstreamOfRecord("/r/workstream/43.json") === "43" && workstreamOfRecord("/r/workstream-order/43-O2.json") === "43"
+  && workstreamOfRecord("/r/workstream-overview/43.json") === "43" && workstreamOfRecord("/r/workstream-decision/1.json", () => ({ workstreamId: "43" })) === "43");
 ok("[MKT.SCRIPTS.774] red: a file outside the dataset belongs to none", workstreamOfRecord("/r/other/x.json") === null);
 
 console.log("\n=== commit and push, two clones");
@@ -27,15 +28,15 @@ const remote = join(base, "remote.git");
 execFileSync("git", ["init", "--bare", "-q", remote]);
 const clone = (name) => { const dir = join(base, name); execFileSync("git", ["clone", "-q", remote, dir], { stdio: "ignore" }); git(dir, "config", "user.email", `${name}@example.com`); git(dir, "config", "user.name", name); return dir; };
 const ana = clone("ana");
-mkdirSync(join(ana, "data/records/workstreams-workstream"), { recursive: true });
+mkdirSync(join(ana, "data/records/workstream"), { recursive: true });
 writeFileSync(join(ana, "README.md"), "x\n");
 git(ana, "add", "."); git(ana, "commit", "-qm", "init"); git(ana, "push", "-q", "origin", "HEAD:develop");
 const records = join(ana, "data/records");
-writeFileSync(join(records, "workstreams-workstream/43-search.json"), JSON.stringify({ id: "43-search", owner: "ana" }));
+writeFileSync(join(records, "workstream/43.json"), JSON.stringify({ id: "43", subject: "search", owner: "ana" }));
 let shared = shareRecords(records, "ana", "workstream open");
 ok("[MKT.SCRIPTS.774] green: the owner's write is committed and pushed on feat/043-search", shared.length === 1 && shared[0].branch === "feat/043-search" && shared[0].pushed, JSON.stringify(shared));
 ok("[MKT.SCRIPTS.774] green: the branch is on the remote", git(remote, "branch", "--list", "feat/043-search").includes("feat/043-search"));
-writeFileSync(join(records, "workstreams-workstream/43-search.json"), JSON.stringify({ id: "43-search", owner: "ana", summary: "s" }));
+writeFileSync(join(records, "workstream/43.json"), JSON.stringify({ id: "43", subject: "search", owner: "ana", summary: "s" }));
 writeFileSync(join(ana, "scratch.txt"), "mine");
 shared = shareRecords(records, "ana", "workstream value set");
 ok("[MKT.SCRIPTS.774] green: only the records go in the commit, not a neighbouring file", shared[0]?.pushed && git(ana, "status", "--porcelain").includes("scratch.txt") && !git(ana, "show", "--stat", "--format=", "HEAD").includes("scratch"));
@@ -43,9 +44,9 @@ ok("[MKT.SCRIPTS.774] green: nothing changed is no commit", shareRecords(records
 
 const bo = clone("bo");
 git(bo, "checkout", "-q", "feat/043-search");
-ok("[MKT.SCRIPTS.774] green: a second clone reads what the first pushed", readFileSync(join(bo, "data/records/workstreams-workstream/43-search.json"), "utf8").includes("summary"));
-mkdirSync(join(bo, "data/records/workstreams-decision"), { recursive: true });
-writeFileSync(join(bo, "data/records/workstreams-decision/D1.json"), JSON.stringify({ id: "D1", workstreamId: "43-search" }));
+ok("[MKT.SCRIPTS.774] green: a second clone reads what the first pushed", readFileSync(join(bo, "data/records/workstream/43.json"), "utf8").includes("summary"));
+mkdirSync(join(bo, "data/records/workstream-decision"), { recursive: true });
+writeFileSync(join(bo, "data/records/workstream-decision/1.json"), JSON.stringify({ id: "1", workstreamId: "43" }));
 shared = shareRecords(join(bo, "data/records"), "bo", "workstream decision add");
 ok("[MKT.SCRIPTS.774] green: the second claimant commits on feat/043-search-bo and pushes it", shared[0]?.branch === "feat/043-search-bo" && shared[0].pushed, JSON.stringify(shared));
 

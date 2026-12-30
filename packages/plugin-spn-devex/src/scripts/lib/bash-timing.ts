@@ -185,7 +185,7 @@ function headOf(root: string, payload: Payload, tags: WorkTags): Record<string, 
   const part = held(work.part, PART_PATTERN);
   return {
     session, agent: tags.agent,
-    ...workHead(work.workstream, work.arc), part,
+    ...workHead(work.workstream, work.arc), deliverable: part,
     skill: known(SPDevExAgentSkillType, work.skill), stage: known(SPDevExStageType, (work as { stage?: string | null }).stage ?? null),
     work: workOfPart(part) ?? null,
   };
@@ -257,9 +257,10 @@ const FILE_TOOLS: Record<string, string> = {
  */
 /** The entry a file serves: among the entries of the part the call runs under, the one whose file it is, as the go names it (`N013/E3`). */
 function entryOf(root: string, head: Record<string, unknown>, file: string | null): string | null {
-  const { workstream, arcType, arc: arcNumber, part } = head;
+  // The head names the workstream by its digit-string id and the go part it runs under as its `deliverable`.
+  const { workstream, arcType, arc: arcNumber, deliverable: part } = head;
   const arc = arcAddressOf(arcType, arcNumber);
-  if (!file || typeof workstream !== "number" || !arc || typeof part !== "string") return null;
+  if (!file || typeof workstream !== "string" || !/^\d+$/.test(workstream) || !arc || typeof part !== "string") return null;
   try {
     const ws = findWorkstream(String(workstream).padStart(3, "0"), root);
     if (!ws) return null;

@@ -153,9 +153,10 @@ const dayIn = (zone: string | null) => (at: string): string => {
 };
 
 /**
- * Appends this machine's finished days to the signed-in login's part of the usage log (`workstreams-usage/<login>.jsonl`). A line holds the contract's fields of Support 30.0.1:
- * a day, the stage, the hours, the tokens, the cost and the helper runs, and now the workstream's number, the order (the turns' `part`, where it is an order's id) and the count of
- * turns whose model has no price (`unpricedTurns`), which add tokens and no cost. A day is one line for each workstream and order it worked on.
+ * Appends this machine's finished days to the signed-in login's part of the usage log (`workstreams-usage/<login>.jsonl`). A line holds the contract's fields: a day, the
+ * stage, the hours, the tokens, the cost and the helper runs; the workstream's id (a digit string), the deliverable and the order (the turns' `deliverable` tag, where it is a
+ * deliverable's id or an order's) and the count of turns whose model has no price (`unpricedTurns`), which add tokens and no cost. A day is one line for each workstream,
+ * deliverable and order it worked on; the totals show on the Insights site only.
  * The stage of a turn is its own; one that names none is BUILD where it ran under an order and IDEATE elsewhere.
  */
 function usageRun(): number {

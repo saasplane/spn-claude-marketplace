@@ -28,6 +28,8 @@ import { checkGo, renameGo } from "./go.ts";
 import { workstreamNamed } from "./_shared.ts";
 import { closeFaults } from "../../lib/record-lifecycle.ts";
 import { recordsOf } from "../../lib/order-records.ts";
+import { save as saveRecord } from "../../lib/workstream-records.ts";
+import { currentPerson } from "../../lib/person.ts";
 
 export const describe = "close a workstream: run the close gate, stamp the approach page DONE, and move the folder into closed/";
 export const usage = "<workstream>";
@@ -154,7 +156,8 @@ function retroOf(ws: string, root: string): Retro {
   const ordered = [...rows].sort((a, b) => String(a.at).localeCompare(String(b.at)));
   for (const one of ordered) {
     const mtype = text(one.mtype);
-    const id = text(one.part);
+    // A row's `deliverable` names the piece it was spent on; a row written before the rename names it `part`.
+    const id = text(one.deliverable ?? one.part);
     const work = text(one.work);
     if (mtype === "TURN") {
       const stage = stageOf(text(one.skill), work) ?? "none";
@@ -410,12 +413,10 @@ function closeRecord(records: string, ref: string, root: string): number {
   const standing = worktreeRefusal(root, ref);
   if (standing) faults.push(standing);
   if (faults.length) return refuse(`${ref} is not ready to close: ${faults.join("; ")}`);
-  const file = join(records, "workstreams-workstream", `${ref}.json`);
-  const held = JSON.parse(readFileSync(file, "utf8"));
+  // The record is written CLOSED through the dataset command, which appends the event line.
+  const held = JSON.parse(readFileSync(join(records, "workstream", `${ref}.json`), "utf8"));
   const day = new Date().toISOString().slice(0, 10);
-  writeWhole(file, `${JSON.stringify({ ...held, status: "CLOSED", closedAt: day, updatedAt: day }, null, 2)}\n`);
-  mkdirSync(join(records, "workstreams-workstream", ref), { recursive: true });
-  appendFileSync(join(records, "workstreams-workstream", ref, "events.jsonl"), `${JSON.stringify({ at: new Date().toISOString(), what: "close" })}\n`);
+  saveRecord(records, "workstream", { ...held, status: "CLOSED", closedAt: day, updatedAt: day }, currentPerson(root) ?? "unknown", "close");
   console.log(`ok · ${ref} closed`);
   return 0;
 }
@@ -425,10 +426,10 @@ export function run(args: string[]): number {
   const [ref, ...more] = words.paths;
   if (more.length) throw new UsageFault("takes one workstream.");
   const dataset = (() => { const where = workspaceOf(); return where ? recordsOf(where) : null; })();
-  if (ref && dataset && existsSync(join(dataset, "workstreams-workstream", `${ref}.json`))) {
+  if (ref && dataset && existsSync(join(dataset, "workstream", `${ref}.json`))) {
     const where = workspaceOf();
     if (!where) throw new UsageFault("runs inside a workspace.");
-    if (JSON.parse(readFileSync(join(dataset, "workstreams-workstream", `${ref}.json`), "utf8")).status === "CLOSED") return refuse(`${ref} is already closed`);
+    if (JSON.parse(readFileSync(join(dataset, "workstream", `${ref}.json`), "utf8")).status === "CLOSED") return refuse(`${ref} is already closed`);
     return closeRecord(dataset, ref, where);
   }
   const ws = workstreamNamed(ref);

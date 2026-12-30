@@ -55,6 +55,8 @@ export function foldersByNumber(root: string): Map<number, string> {
  */
 export function workstreamKey(value: unknown, folders: Map<number, string>): string | null {
   if (typeof value === "number" && Number.isInteger(value)) return folders.get(value) ?? String(value).padStart(3, "0");
+  // A digit-string id (`42`, the contract's) names the same folder a number did.
+  if (typeof value === "string" && /^\d+$/.test(value)) return folders.get(Number(value)) ?? value;
   return text(value);
 }
 
@@ -90,7 +92,7 @@ export function readLines(root: string): Line[] {
         if (id) { if (seen.has(id)) continue; seen.add(id); }
         const tokens = (one.tokens && typeof one.tokens === "object" ? one.tokens : {}) as Record<string, unknown>;
         lines.push({ at: text(one.at), session: text(one.session), agent: text(one.agent), workstream: workstreamKey(one.workstream, folders),
-          arc: arcKey(one.arcType, one.arc), part: text(one.part), skill: text(one.skill), stage: text(one.stage), work: text(one.work), id, model: text(one.model), ms: count(one.ms),
+          arc: arcKey(one.arcType, one.arc), part: text(one.deliverable ?? one.part), skill: text(one.skill), stage: text(one.stage), work: text(one.work), id, model: text(one.model), ms: count(one.ms),
           input: count(tokens.in), cacheRead: count(tokens.cacheRead), cacheWrite: count(tokens.cacheWrite), output: count(tokens.out) });
       } catch { /* a torn last line is skipped */ }
     }

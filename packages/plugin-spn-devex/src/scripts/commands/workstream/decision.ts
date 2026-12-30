@@ -6,8 +6,9 @@
 //
 // THE ONE COMMAND A CARD LIVES UNDER. A card is a QUESTION (open, answered or dropped) or a SUGGESTION (raised, shaped, decided, parked or dropped), and the
 // verbs are the same for both and for every workstream: an arc-shaped one keeps its cards in `questions.jsonl` and `suggestions.jsonl` (the helpers
-// `_question.ts` and `_suggestion.ts` write them), a workstream of records keeps them as decisions of the `spn-workstreams` dataset (written below). The
-// address names which: `Q<n>` and `S<n>` (with `<workstream>/` before them) are the arc-shaped records, and a decision id is the dataset's.
+// `_question.ts` and `_suggestion.ts` write them), a workstream of records keeps them as decisions of the `spn-workstreams` dataset (`WORKSTREAM_DECISION`,
+// written below through the dataset command: OPEN until its decider answers it, then ANSWERED, or PARKED or DROPPED; a DIRECTION is a kind there too). The
+// address names which: `Q<n>` and `S<n>` (with `<workstream>/` before them) are the arc-shaped records, and a decision id, a digit string, is the dataset's.
 //
 //   spn-devex workstream decision raise <workstream>[/<arc>] --kind QUESTION|SUGGESTION --file <card.json> | --template | --words "…"
 //   spn-devex workstream decision add <workstream>[/<arc>] --kind QUESTION --answered --words "…" --binds Q<n>      what you told, a question recorded already answered
@@ -30,7 +31,7 @@ import { BECAUSE, DECIDED_KIND, type LogLine } from "../../lib/workstream-schema
 import { windowWorkstreams } from "../../lib/window.ts";
 import { recordsOf } from "../../lib/order-records.ts";
 import { arcNamed } from "./_shared.ts";
-import { all, deciderFault, listFrom, must, nextId, nextQuestion, oneOf, parseTold, read, save, today, writer } from "../../lib/workstream-records.ts";
+import { DECISION_KINDS, all, deciderFault, listFrom, must, nextId, oneOf, parseTold, read, save, workstreamOf, writer } from "../../lib/workstream-records.ts";
 import { LIST_STATES, addAnswered, brief as briefQuestion, cite as citeQuestion, land as landQuestion, questionLines, raise as raiseQuestion, settle, show as showQuestion } from "./_question.ts";
 import { edit as editSuggestion, land as landSuggestion, raiseSuggestion, stateSet as stateSetSuggestion, suggestionLines } from "./_suggestion.ts";
 import { ARC_ID, SUGGESTION_STATES } from "../../lib/workstream-schema.ts";
@@ -99,40 +100,41 @@ function kindOf(value: string | null, fallback: string | null = null): (typeof K
 
 // ---------------------------------------------------------------------------- a workstream of records
 
-const ownerOf = (records: string, workstream: string): string | null => {
-  try { return JSON.parse(readFileSync(`${records}/workstreams-workstream/${workstream}.json`, "utf8")).owner ?? null; } catch { return null; }
-};
+const ownerOf = (records: string, workstream: string): string | null => workstreamOf(records, workstream)?.owner ?? null;
 
+/** A decision as the contract holds it; its id is the next of the dataset's decisions, which questions, suggestions and directions share. */
 const decisionRecord = (records: string, login: string, workstream: string, over: Record<string, unknown>): any => ({
-  id: nextId(records, "decision", login, today()), isActive: true, workstreamId: workstream, kind: "QUESTION", words: "", said: today(), decided: null, decider: null, status: "PROPOSED",
-  at: null, by: null, landedIn: null, partIds: [], supersedes: null, neededFor: null, raisedBy: login, number: null, ...over,
+  id: nextId(records, "decision"), isActive: true, workstreamId: workstream, kind: "QUESTION", status: "OPEN", title: "", words: "", answer: null, decider: null,
+  raisedBy: login, deliverableIds: [], raisedAt: new Date().toISOString(), decidedAt: null, ...over,
 });
 
-/** A card file's words for a workstream of records: the title and the why, which is what the record holds of a card. */
-function wordsOfCard(file: string): string {
+/** A card file's title and words for a workstream of records: its title, and its why, which is what the record holds of a card. */
+function cardOf(file: string): { title: string; words: string } {
   let card: { title?: string; why?: string };
   try { card = JSON.parse(readFileSync(resolve(file), "utf8")); } catch { throw new UsageFault(`reads no JSON at \`${file}\`.`); }
-  const text = [card.title, card.why].filter((one) => typeof one === "string" && one.trim()).join(" — ");
-  if (!text) throw new UsageFault(`reads no \`title\` and no \`why\` in \`${file}\`.`);
-  return text;
+  const title = typeof card.title === "string" ? card.title.trim() : "";
+  const words = typeof card.why === "string" ? card.why.trim() : "";
+  if (!title || !words) throw new UsageFault(`reads no \`title\` or no \`why\` in \`${file}\`.`);
+  return { title, words };
 }
 
 function raiseRecord(args: string[]): number {
-  const words = readWords(args, { kind: VALUE, words: VALUE, file: VALUE, part: VALUE, decider: VALUE, "needed-for": VALUE, "raised-by": VALUE, template: FLAG });
+  const words = readWords(args, { kind: VALUE, title: VALUE, words: VALUE, file: VALUE, deliverable: VALUE, decider: VALUE, "raised-by": VALUE, template: FLAG });
   const [workstream] = words.paths;
   if (!workstream) throw new UsageFault("needs a workstream, as its dataset id.");
-  const text = words.value("words")?.trim() || (words.value("file") ? wordsOfCard(words.value("file")!) : "");
-  if (!text) throw new UsageFault("needs `--words`, or `--file <card.json>`: the question or the suggestion.");
+  const card = words.value("file") ? cardOf(words.value("file")!) : { title: words.value("title")?.trim() ?? "", words: words.value("words")?.trim() ?? "" };
+  if (!card.title || !card.words) throw new UsageFault("needs `--title` and `--words`, or `--file <card.json>`: what the decision is called and the words it is raised in.");
   const { records, login } = writer();
-  const kind = kindOf(words.value("kind"));
+  if (!words.value("kind")) throw new UsageFault(`needs \`--kind\`: ${DECISION_KINDS.join(", ")}.`);
+  const kind = oneOf(words.value("kind"), DECISION_KINDS, "a kind");
+  const deliverables = listFrom(words.value("deliverable"));
+  const missing = deliverables.filter((id) => !read(records, "deliverable", id));
+  if (missing.length) throw new UsageFault(`finds no deliverable ${missing.map((id) => `\`${id}\``).join(", ")}.`);
   const raisedBy = words.value("raised-by");
   if (raisedBy !== null && raisedBy !== "agent") throw new UsageFault("`--raised-by` is `agent` for a gap the agent found; a person's own is the signed-in login.");
-  const held = all(records, "decision");
-  // The `Q<n>` is the decision's `number` (Support 30.0.1): written for a question, null for a suggestion.
-  const number = kind === "QUESTION" ? nextQuestion(held, workstream) : null;
-  const one = decisionRecord(records, login, workstream, { kind, number, words: text, partIds: listFrom(words.value("part")), decider: words.value("decider"), neededFor: words.value("needed-for"), raisedBy: raisedBy ?? login });
+  const one = decisionRecord(records, login, workstream, { kind, title: card.title, words: card.words, deliverableIds: deliverables, decider: words.value("decider"), raisedBy: raisedBy ?? login });
   save(records, "decision", one, login, "raise", { workstream });
-  console.log(`ok · ${number === null ? "" : `Q${number} · `}${one.id} · ${kind} PROPOSED`);
+  console.log(`ok · ${kind[0]}${one.id} · ${kind} OPEN`);
   return 0;
 }
 
@@ -140,11 +142,11 @@ function addRecords(workstream: string, told: readonly { words: string; binds: s
   const { records, login } = writer();
   const made: string[] = [];
   for (const one of told) {
-    const held = all(records, "decision");
-    const record = decisionRecord(records, login, workstream, { kind: "QUESTION", number: nextQuestion(held, workstream), words: one.words, decided: one.words,
-      status: "DECIDED", at: new Date().toISOString(), by: login, neededFor: one.binds ? `binds ${one.binds}` : null });
+    // WHAT YOU TOLD IS ITS OWN ANSWER: the quote is the decision's title, its words and its answer, and what it binds stays on its event line.
+    const at = new Date().toISOString();
+    const record = decisionRecord(records, login, workstream, { kind: "QUESTION", status: "ANSWERED", title: one.words, words: one.words, answer: one.words, decider: login, decidedAt: at });
     save(records, "decision", record, login, "told, recorded answered", { workstream, ...(one.binds ? { binds: one.binds } : {}) });
-    made.push(`Q${record.number} ${record.id}`);
+    made.push(`Q${record.id}`);
   }
   console.log(`ok · ${made.length} told decision(s) recorded as questions already answered: ${made.join(", ")}`);
   return 0;
@@ -160,24 +162,22 @@ function decisionNamed(ref: string | undefined): { records: string; login: strin
   return { records, login, one };
 }
 
-function moveRecord(to: "DECIDED" | "PARKED" | "DROPPED", ref: string | undefined, said: string | null, by: string | null = null): number {
-  if (!said?.trim()) throw new UsageFault(`needs \`--words "…"\`: ${to === "DECIDED" ? "what was decided, in the decider's words" : "the reason, in your words"}.`);
+function moveRecord(to: "ANSWERED" | "PARKED" | "DROPPED", ref: string | undefined, said: string | null, by: string | null = null): number {
+  if (!said?.trim()) throw new UsageFault(`needs \`--words "…"\`: ${to === "ANSWERED" ? "the answer, in the decider's words" : "the reason, in your words"}.`);
   const { records, login, one } = decisionNamed(ref);
   // A decision that replaces this one must exist before anything is written.
   const next = by ? read<any>(records, "decision", by) : null;
   if (by && !next) throw new UsageFault(`finds no decision \`${by}\` for \`--by\`: it names the decision that replaces this one, of the dataset.`);
-  save(records, "decision", { ...one, status: to, decided: said, at: new Date().toISOString(), by: login, ...(by ? { isActive: false } : {}) }, login, by ? "superseded" : to.toLowerCase(), by ? { by } : {});
-  if (next) save(records, "decision", { ...next, supersedes: one.id }, login, "supersedes", { old: one.id });
+  // A decision that another replaces is taken out of use; which one replaced it is on both event lines, since the contract holds no member for it.
+  save(records, "decision", { ...one, status: to, answer: said.trim(), decidedAt: new Date().toISOString(), ...(by ? { isActive: false } : {}) }, login, by ? "superseded" : to.toLowerCase(), by ? { by } : {});
+  if (next) save(records, "decision", next, login, "supersedes", { old: one.id });
   console.log(`ok · ${one.id} is ${to}${by ? ` · superseded by ${by}` : ""}`);
   return 0;
 }
 
-function landRecord(ref: string | undefined, where: string | null): number {
-  if (!where?.trim()) throw new UsageFault("needs `--in <doc>[#line]`: the document, and the line, that states the outcome.");
-  const { records, login, one } = decisionNamed(ref);
-  save(records, "decision", { ...one, landedIn: where.trim() }, login, "landed", { in: where.trim() });
-  console.log(`ok · ${one.id} landed in ${where.trim()}`);
-  return 0;
+/** A decision of the dataset lands with the change that carries it: its record holds no `landedIn`, and the release it rides is read from that change. */
+function landRecord(ref: string | undefined): number {
+  throw new UsageFault(`lands no decision of the dataset${ref ? ` (${ref})` : ""}: a decision rides the change opened from it (\`change open --decision\`) and the release that ships that change.`);
 }
 
 /** `decision list` for a workstream of records: its decisions, one line each. */
@@ -185,10 +185,10 @@ function recordLines(workstream: string, kind: string | null, state: string): st
   const dir = workspaceOf();
   const records = dir ? recordsOf(dir) : null;
   if (!records) return [];
-  const status: Record<string, string> = { open: "PROPOSED", answered: "DECIDED", decided: "DECIDED", parked: "PARKED", dropped: "DROPPED" };
-  const found = all<any>(records, "decision").filter((one) => one.workstreamId === workstream && (!kind || one.kind === kind) && (state === "all" || one.status === status[state] || (state === "open" && one.status === "PROPOSED")));
+  const status: Record<string, string> = { open: "OPEN", answered: "ANSWERED", decided: "ANSWERED", parked: "PARKED", dropped: "DROPPED" };
+  const found = all<any>(records, "decision").filter((one) => one.workstreamId === workstream && (!kind || one.kind === kind) && (state === "all" || one.status === status[state]));
   return [`${workstream} · ${found.length} ${state === "all" ? "" : `${state} `}decision(s)`,
-    ...found.map((one) => `  ${one.number ? `Q${one.number} · ` : ""}${one.id} · ${one.kind} · ${one.status} · ${String(one.words).slice(0, 100)}`)];
+    ...found.map((one) => `  ${String(one.kind)[0]}${one.id} · ${one.kind} · ${one.status} · ${String(one.title || one.words).slice(0, 100)}`)];
 }
 
 // ---------------------------------------------------------------------------- the verbs
@@ -197,11 +197,11 @@ function recordLines(workstream: string, kind: string | null, state: string): st
 const toldFrom = (file: string): { words: string; binds: string | null }[] => must(parseTold(readFileSync(resolve(file), "utf8")));
 
 function raise(args: string[]): number {
-  const words = readWords(args, { kind: VALUE, file: VALUE, template: FLAG, words: VALUE, preview: VALUE, about: VALUE, part: VALUE, decider: VALUE, "needed-for": VALUE, "raised-by": VALUE });
+  const words = readWords(args, { kind: VALUE, file: VALUE, template: FLAG, words: VALUE, title: VALUE, preview: VALUE, about: VALUE, deliverable: VALUE, decider: VALUE, "raised-by": VALUE });
   if (words.given("template")) return raiseQuestion(args);
-  const kind = kindOf(words.value("kind"));
   const [ref] = words.paths;
   if (isRecordWorkstream(ref)) return raiseRecord(args);
+  const kind = kindOf(words.value("kind"));
   return kind === "QUESTION" ? raiseQuestion(args) : raiseSuggestion(args);
 }
 
@@ -222,7 +222,7 @@ function add(args: string[]): number {
 function answer(args: string[]): number {
   const words = readWords(args, { key: VALUE, words: VALUE, entries: VALUE, "landed-in": VALUE });
   const [ref] = words.paths;
-  return addressKind(ref) === "Q" ? settle(args, "answered") : addressKind(ref) === "D" ? moveRecord("DECIDED", ref, words.value("words")) : refuse("answer", "a question, `Q<n>`; a suggestion is moved with `decision state set`");
+  return addressKind(ref) === "Q" ? settle(args, "answered") : addressKind(ref) === "D" ? moveRecord("ANSWERED", ref, words.value("words")) : refuse("answer", "a question, `Q<n>`; a suggestion is moved with `decision state set`");
 }
 
 function drop(args: string[]): number {
@@ -240,7 +240,7 @@ function stateSet(args: string[]): number {
   const kind = addressKind(ref);
   if (kind === "Q") throw new UsageFault("moves a suggestion or a decision of the dataset: a question is answered with `decision answer` and dropped with `decision drop`.");
   if (kind === "S") return stateSetSuggestion(args);
-  const moves: Record<string, "DECIDED" | "PARKED" | "DROPPED"> = { decided: "DECIDED", parked: "PARKED", dropped: "DROPPED" };
+  const moves: Record<string, "ANSWERED" | "PARKED" | "DROPPED"> = { decided: "ANSWERED", answered: "ANSWERED", parked: "PARKED", dropped: "DROPPED" };
   if (!to || !Object.hasOwn(moves, to)) throw new UsageFault(`moves a decision of the dataset to one of ${Object.keys(moves).join(" · ")}.`);
   return moveRecord(moves[to], ref, words.value("words"));
 }
@@ -249,7 +249,7 @@ function land(args: string[]): number {
   const words = readWords(args, { in: VALUE });
   const [ref] = words.paths;
   const kind = addressKind(ref);
-  return kind === "Q" ? landQuestion(args) : kind === "S" ? landSuggestion(args) : landRecord(ref, words.value("in"));
+  return kind === "Q" ? landQuestion(args) : kind === "S" ? landSuggestion(args) : landRecord(ref);
 }
 
 function refuse(verb: string, what: string): number {
@@ -309,7 +309,7 @@ function list(args: string[]): number {
 }
 
 export const actions: Record<string, Action> = {
-  raise: { describe: "raise a card of kind QUESTION or SUGGESTION: the next number, the record, the card in the approach page's Open; --template prints a complete card", usage: "<workstream>/<arc> --kind QUESTION|SUGGESTION --file card.json | --template   (a suggestion: \"<title>\" [--preview …] [--about CODE|FLOW|OTHER]; a workstream of records: <workstream> --words \"…\" [--part <id>] [--decider <login>])", run: raise },
+  raise: { describe: "raise a card of kind QUESTION or SUGGESTION: the next number, the record, the card in the approach page's Open; --template prints a complete card", usage: "<workstream>/<arc> --kind QUESTION|SUGGESTION --file card.json | --template   (a suggestion: \"<title>\" [--preview …] [--about CODE|FLOW|OTHER]; a workstream of records: <workstream> --kind QUESTION|SUGGESTION|DIRECTION --title \"…\" --words \"…\" [--deliverable <id>,…] [--decider <login>] [--raised-by agent])", run: raise },
   add: { describe: "record what you told as a question already answered, the words quoted and what they bind", usage: "<workstream>[/<arc>] --kind QUESTION --answered --words \"…\" --binds Q<n> | --file <file> (lines `quote | binds`)", run: add },
   answer: { describe: "answer a question in your words; it leaves every Open; with --entries, folded into the What, cited, and the go written again", usage: "<Q<n>|decision-id> --key <option> --words \"…\" [--entries E7,E9]", run: answer },
   drop: { describe: "drop a card with your words, the one verb that removes; it leaves every Open", usage: "<Q<n>|S<n>|decision-id> --words \"…\" [--by <new-decision-id>]", run: drop },

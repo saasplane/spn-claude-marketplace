@@ -1838,14 +1838,14 @@ export function checkProposalRecorded(reply: string, root: string, mine: Set<str
   const named = [...new Set(withoutFences(reply).match(/\b[QSqs]\d+\b/g) ?? [])].map((one) => one.toLowerCase());
   const folders = scoped(openWorkstreamFolders(root), mine);
   const held = new Set<string>();
-  // A workstream of records holds its cards as QUESTION decisions, and their `Q<n>` is the count in order, shown by `decision raise` and never written.
+  // A workstream of records holds its cards as decisions, each shown as its kind's letter and its digit id (`Q12`), as `decision raise` prints it.
   const dataset = recordsOf(root);
   if (dataset !== null) {
-    const decisions = allRecords<{ workstreamId: string; kind: string }>(dataset, "decision");
+    const decisions = allRecords<{ id: string; workstreamId: string; kind: string }>(dataset, "decision");
     for (const ws of folders) {
-      // The folder is padded (`051-x`) and the record's id is not (`51-x`).
-      const name = basename(ws).replace(/^0+(?=\d)/, "");
-      for (let n = 1; n <= decisions.filter((one) => one.workstreamId === name && one.kind === "QUESTION").length; n++) held.add(`q${n}`);
+      // The folder is padded and named (`051-x`); the workstream's id is its number alone (`51`).
+      const name = String(Number(/^(\d+)/.exec(basename(ws))?.[1] ?? NaN));
+      for (const one of decisions.filter((d) => d.workstreamId === name)) held.add(`${String(one.kind)[0]?.toLowerCase()}${one.id}`);
     }
   }
   for (const ws of folders) {

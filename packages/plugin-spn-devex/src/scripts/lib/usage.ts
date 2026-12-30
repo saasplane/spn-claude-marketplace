@@ -166,7 +166,7 @@ export function recordUsage(root: string | null, facts: Facts, transcript: strin
     // A helper that carries no work of its own keeps the stage its window carried.
     const arcStage = stageOf(null, work) ?? (facts.agent ? known(SPDevExStageType, tags.stage) : null);
     const headFor = (stage: string) => ({
-      session, agent: facts.agent ?? null, ...workHead(tags.workstream, tags.arc), part,
+      session, agent: facts.agent ?? null, ...workHead(tags.workstream, tags.arc), deliverable: part,
       skill, stage, work, retryOf: null,
     });
     appendLog(join(dir, USAGE_LOG), turns.map((one) => {

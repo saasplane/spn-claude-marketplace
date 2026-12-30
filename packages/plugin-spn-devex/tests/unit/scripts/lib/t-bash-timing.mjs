@@ -15,7 +15,7 @@ import { workspace } from "../../../helpers/fixture.mjs";
 
 const EVENTS = resolve(PLUGIN, "src", "scripts", "events");
 // Every row of the family holds the base, in this order; a variant adds only what its kind needs.
-const BASE = ["v", "mtype", "id", "at", "ms", "event", "session", "agent", "workstream", "arcType", "arc", "part", "skill", "stage", "work", "retryOf"];
+const BASE = ["v", "mtype", "id", "at", "ms", "event", "session", "agent", "workstream", "arcType", "arc", "deliverable", "skill", "stage", "work", "retryOf"];
 const COMMAND_KEYS = [...BASE, "call", "exit", "refusal"];
 const CHECK_KEYS = [...BASE, "check", "verdict", "out", "pluginVersion"];
 const TEST_KEYS = [...BASE, "call", "status", "test"];
@@ -311,7 +311,7 @@ console.log("\n=== a file tool writes a FILE row — MKT.SCRIPTS.500");
   const rows = logOf(root).filter((line) => line.mtype === "FILE");
   same("[MKT.SCRIPTS.500] an Edit call writes one FILE row, and a tool that is not a file tool writes none", rows.length, 1);
   same("[MKT.SCRIPTS.500] the row names the tool, the file as <repo>:<path>, a null entry and the tool's own time", [rows[0]?.event, rows[0]?.tool, rows[0]?.file, rows[0]?.entry, rows[0]?.ms], ["POST_TOOL_USE", "EDIT", "spn-infra-ts:src/a.ts", null, 12]);
-  same("[MKT.SCRIPTS.500] the row carries the call's workstream and arc", [rows[0]?.workstream, rows[0]?.arcType, rows[0]?.arc], [35, "BUILD", 13]);
+  same("[MKT.SCRIPTS.500] the row carries the call's workstream and arc", [rows[0]?.workstream, rows[0]?.arcType, rows[0]?.arc], ["35", "BUILD", 13]);
 }
 
 console.log("\n=== a FILE row names the entry the file serves in the call's part — MKT.SCRIPTS.500");
@@ -332,7 +332,7 @@ console.log("\n=== a FILE row names the entry the file serves in the call's part
   hook("closed", edit("a.ts", "toolu_e2"));
   hook("closed", edit("c.ts", "toolu_e3"));
   const rows = logOf(root).filter((line) => line.mtype === "FILE");
-  same("[MKT.SCRIPTS.500] a file one of the part's entries names carries that entry, and one no entry names carries null", rows.map((row) => [row.part, row.entry]),
+  same("[MKT.SCRIPTS.500] a file one of the part's entries names carries that entry, and one no entry names carries null", rows.map((row) => [row.deliverable, row.entry]),
     [["code-spn-infra-ts-1", "N013/E2"], ["code-spn-infra-ts-1", null]]);
 }
 

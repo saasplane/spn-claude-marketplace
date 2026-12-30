@@ -56,14 +56,14 @@ export function layoutDataOf(file: string | null = null, part: string | null = n
 
 export const layoutFileOf = (ws: string): string => join(ws, "arcs", LAYOUT_ARC, LAYOUT_FILE);
 
-/** Where a workstream's layout lives: an arc folder (`arcs/ideate/layout.json`, events in the arc's log), or, for a DOMAINS record, `workstreams-workstream/<id>/layout.json` with events beside it. */
+/** Where a workstream's layout lives: an arc folder (`arcs/ideate/layout.json`, events in the arc's log), or, for a DOMAINS record, `workstream/<id>/layout.json` with events beside it. */
 type Place = { file: string; log: (kind: string, note: string, extra?: Record<string, unknown>) => void; records: boolean };
 
 function placeOf(ref: string | undefined): Place {
   const root = workspaceOf();
   const records = root ? recordsOf(root) : null;
-  if (ref && records && existsSync(join(records, "workstreams-workstream", `${ref}.json`))) {
-    const dir = join(records, "workstreams-workstream", ref);
+  if (ref && records && existsSync(join(records, "workstream", `${ref}.json`))) {
+    const dir = join(records, "workstream", ref);
     return {
       file: join(dir, LAYOUT_FILE), records: true,
       log: (kind, note, extra = {}) => { mkdirSync(dir, { recursive: true }); appendFileSync(join(dir, "events.jsonl"), `${JSON.stringify({ at: new Date().toISOString(), what: `layout ${kind}`, note, ...extra })}\n`); },
@@ -151,7 +151,7 @@ function write(args: string[]): number {
   // The arcs open from the same data, each by the command that owns an arc, and its note says the layout proposed it.
   // A DOMAINS record opens no arc: each arc of the layout is a custom page.
   for (const arc of data.arcs)
-    if (place.records) console.log(`  spn-devex workstream page add ${words.paths[0]} --title "${arc.title}" --summary "${arc.goal}"`);
+    if (place.records) console.log(`  spn-devex workstream page add ${words.paths[0]} --domain CUSTOM --title "${arc.title}" --summary "${arc.goal}"`);
     else console.log(`  spn-devex workstream arc edit <workstream>/${arc.id} --title "${arc.title}" --subject ${arc.subject} --goal "${arc.goal}" --note "opened from bootstrap's layout: every section names what it waits on"`);
   return 0;
 }

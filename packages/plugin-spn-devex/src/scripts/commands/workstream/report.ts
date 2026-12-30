@@ -52,7 +52,7 @@ function measuredCost(ws: string, arc: string, part: string): Cost | null {
         try {
           const one = JSON.parse(raw) as Record<string, unknown>;
           if (one.v !== 1 || one.mtype !== "TURN") continue;
-          if (one.workstream !== basename(ws) || String(one.arc).toUpperCase() !== arc.toUpperCase() || one.part !== part) continue;
+          if (one.workstream !== basename(ws) || String(one.arc).toUpperCase() !== arc.toUpperCase() || (one.deliverable ?? one.part) !== part) continue;
           if (typeof one.id === "string" && one.id) { if (seen.has(one.id)) continue; seen.add(one.id); }
           const n = (value: unknown): number => (typeof value === "number" && Number.isFinite(value) ? value : 0);
           const used = (one.tokens ?? {}) as Record<string, unknown>;
