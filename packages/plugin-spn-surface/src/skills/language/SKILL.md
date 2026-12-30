@@ -13,11 +13,11 @@ description: Read, start, write or change a SaaS Plane design language, the one 
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "a3a0e8ce"
+        "seen": "e670df76"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "cd5db71e"
+        "seen": "04dc4857"
       }
     ]
   }

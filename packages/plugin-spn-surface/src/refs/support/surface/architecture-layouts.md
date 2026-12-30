@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/02-architecture/05-layouts.md",
-        "seen": "b8bca080"
+        "seen": "ae4b0ebd"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/05-layouts/",
@@ -115,6 +115,7 @@ A layout has three parts for its look, whatever its type. Each part owns one thi
 - **Where two parts both float, the space between them is one `--layout-space`, never two.**
 - **A top navigation holds the few entries that fit, on one line, and moves none of them** (`RULE.SUPPORT.SURFACE.173` · MUST · skill:spn-surface/design). `DSNavBarTop` keeps every label to one line, and its start node, its list and its end node never shrink. An app with many sections takes `RAIL` or `DOCK`. Below `md` the entries stand in the drawer.
 - **The layout's measures are named in the scale**: the rail open (one value for each size step: 224, 240, 256, 288 and 320 px, `XS` to `XL`, by the rail's `size`), shut and in the drawer, the room above and below the brand in the head of the rail (the padding one step below the rail's `size`, `XS` keeping its own: 8, 8, 12, 16 and 20 px), the height of a bar (`layout-bar`, 48, 56, 56, 64 and 72 px by the layout's `size`), the width of the dock's column (`layout-dock-column`, 224, 240, 256, 288 and 320 px by the dock's `size`), the widest body at `XWIDE`, `WIDE`, `MEDIUM` and `NARROW` (`layout-xwide`, `layout-shell`, `layout-medium`, `layout-narrow`), and `layout-space`. No layout holds one as a number (`RULE.SUPPORT.APPS.152` · MUST · skill:spn-apps/implement).
+- **A rail may be `resizable`:** a handle on its open edge drags the width between 224 and 480 px, the arrow keys move it 16 px, and a double-click returns it to its step. The width starts at `navWidth` where that is in px or rem, and `onNavWidthChange` hands the app the width to keep and give back. The handle never stands on a phone or on a shut rail.
 
 ## The places — 🔮
 

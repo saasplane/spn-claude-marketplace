@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/05-delivery/01-library.md",
-        "seen": "1e67ddd9"
+        "seen": "02691a28"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/01-library/",
-        "seen": "c204fb86"
+        "seen": "30b400e5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/03-providers/01-figma/",
@@ -22,7 +22,7 @@
 
 # Delivery Library — Where the Look Is Drawn
 
-Source of truth: the foundation's Delivery Library construct (`docs/02-constructs/02-support/03-surface/05-delivery/01-library.md`) and its capability chapters (`docs/04-capabilities/02-support/03-surface/05-delivery/01-library/`). Delivery Library is the first construct of the Delivery group, the last of Surface's five groups — where the library is drawn and what every stack shows as proof.
+Source of truth: the foundation's Delivery Library construct (`docs/02-constructs/02-support/03-surface/05-delivery/01-library.md`) and its capability chapters (`docs/04-capabilities/02-support/03-surface/05-delivery/01-library/`). Delivery Library is the first construct of the Delivery group, the last of Surface's five groups — where the library is drawn and what every stack shows as proof. **A library is optional**: a team keeps one where its designers work in a design tool, and a team without one designs a page in words or as a mock and reads the look from the book and the showcase.
 
 Read this before you add a token or a block to the library, or before you ask whether a look may live only in one stack's code. The units the book names are the Base units, and the library draws those. A stack may provide further units of its own, as `architecture-components.md` states. The book does not name them, so the library does not draw them, and the order of a change does not bind them.
 
@@ -305,7 +305,7 @@ After a page is arranged, the agent reads it back through the connector before t
 
 ## The work on the library
 
-- **A unit or a prop of the library goes construct, then Figma, then stack, then showcase, and its work starts from the domain and the user's goals** (`RULE.SUPPORT.SURFACE.397` · MUST · skill:spn-surface/design).
+- **A unit or a prop goes construct, then stack, then showcase, and a Figma library, where one is kept, is drawn from the same construct. Its work starts from the domain and the user's goals** (`RULE.SUPPORT.SURFACE.397` · MUST · skill:spn-surface/design).
 - **The Figma library holds a unit's properties, values, defaults and states rather than its pixels, and it draws the values of each property once** (`RULE.SUPPORT.SURFACE.401` · GUIDE). The showcase shows every combination.
 - **A Figma task starts at the design skill's own walk, its shipped scripts and the cached surface status, and never at the connector's generic discovery calls or a script made during the run** (`RULE.SUPPORT.SURFACE.403` · MUST · skill:spn-surface/design).
 - **A Figma file is named `DS <n>-<Name>`, with a hyphen and no middle dot, and its theme collections are named the same way** (`RULE.SUPPORT.SURFACE.407` · MUST · skill:spn-surface/design).
@@ -314,7 +314,7 @@ After a page is arranged, the agent reads it back through the connector before t
 
 **A Figma library is optional.** A design is a tree and a mock and is complete without one, and no pass waits for one. What follows binds a repository that keeps a library.
 
-The library is the baseline, and a stack is brought to it; this turned on 2026-10-10, when all five library files were published. A set of the library is built by the plugin from the CONSTRUCT snapshot, and no model draws a set (`RULE.SUPPORT.SURFACE.295` · MUST · skill:spn-surface/design). The look the plugin draws each unit in is read from the running showcase, so the library is the baseline for a decision while its drawing is read from what ships (`RULE.SUPPORT.SURFACE.411` · MUST · skill:spn-surface/design). A design change runs in four steps: a unit is changed in Lab as a proposal, the comparison lists it as held by the library and lacked by the stack, the web is built to it and released, and the next run of the plugin reads the showcase and draws the library files again. A change of the surface is stated in the construct first, drawn in the library second and built in the web or a native stack third, and an improvement is taken in the same order. So the library never draws what the book does not name, and a stack never builds a Base unit that the library does not draw. **This order binds the Base units, which are the ones the book names. It does not bind a unit that a stack provides on its own** (`RULE.SUPPORT.SURFACE.082` · MUST · skill:spn-surface/design). The book does not name a stack's own unit, so the library does not draw it as a published component. A stack's own unit that every stack should build joins the book first, and the library draws it then. **The library MUST NOT draw a task pattern, an app page kind, a skeleton or a sample page** (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/design). A pattern is a way to use the units and not a unit, so a drawing of one would be a second place where a page is decided, and it would fall behind the book. The book states each pattern with its skeleton, and a page is built from the units the library draws. The agent changes the library through the Figma connector and in no other way.
+The library is the baseline, and a stack is brought to it; this turned on 2026-10-10, when all five library files were published. A set of the library is built by the plugin from the CONSTRUCT snapshot, and no model draws a set (`RULE.SUPPORT.SURFACE.295` · MUST · skill:spn-surface/design). The look the plugin draws each unit in is read from the running showcase, so the library is the baseline for a decision while its drawing is read from what ships (`RULE.SUPPORT.SURFACE.411` · MUST · skill:spn-surface/design). A design change runs in four steps: a unit is changed in Lab as a proposal, the comparison lists it as held by the library and lacked by the stack, the web is built to it and released, and the next run of the plugin reads the showcase and draws the library files again. A change of the surface is stated in the construct first, and the web or a native stack builds from the construct while the library is drawn from the same construct, so no code waits for a drawing. So the library never draws what the book does not name, and a stack never builds a Base unit that the book does not name. **This order binds the Base units, which are the ones the book names. It does not bind a unit that a stack provides on its own** (`RULE.SUPPORT.SURFACE.082` · MUST · skill:spn-surface/design). The book does not name a stack's own unit, so the library does not draw it as a published component. A stack's own unit that every stack should build joins the book first, and the library draws it then. **The library MUST NOT draw a task pattern, an app page kind, a skeleton or a sample page** (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/design). A pattern is a way to use the units and not a unit, so a drawing of one would be a second place where a page is decided, and it would fall behind the book. The book states each pattern with its skeleton, and a page is built from the units the library draws. The agent changes the library through the Figma connector and in no other way.
 
 | Step | What happens |
 | --- | --- |
@@ -894,7 +894,7 @@ This ref states what the library draws, how its files are layered, and what stay
 
 | Rule | What it decides |
 | --- | --- |
-| `RULE.SUPPORT.APPS.141` | the design library draws the look of each named block, and behavior stays in words |
+| `RULE.SUPPORT.APPS.141` | a design library, where a team keeps one, draws the look of each named block from the book, and behavior stays in words. It is advice |
 | `RULE.SUPPORT.SURFACE.006` | the design library is not a provider |
 | `RULE.SUPPORT.SURFACE.023` | a design system is compared through one neutral snapshot, and a person or a model reads only the gaps |
 | `RULE.SUPPORT.SURFACE.024` | the tool reads the units of a library file from Figma and builds its inventory, and the connector reads the variables and the styles and makes every write |

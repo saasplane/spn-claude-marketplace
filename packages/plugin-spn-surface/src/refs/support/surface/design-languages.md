@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",
-        "seen": "dfd212a8"
+        "seen": "05aa6fa3"
       }
     ]
   }
@@ -67,7 +67,7 @@ The groups and parts are the language's outline and the outline of its samples. 
 - **No part holds a pointer in place of its rule, and a part with nothing of the app's own names the design system's default it follows** (`RULE.SUPPORT.SURFACE.590` · MUST · skill:spn-surface/language). A part the language sets holds the choice; one it leaves to the design system has the status `DEFAULT` and names the default; one it does not use has `NONE`. `spn-surface language check` refuses a part whose words are a pointer alone, such as *Decided in the hiring arc.*
 - **A sample page draws each drawing in a frame that scales it whole and carries the app's own tokens** (`RULE.SUPPORT.SURFACE.591` · MUST · skill:spn-surface/language). A drawing placed at a width of its own making with no token map draws black fills and overlapping units.
 - **A review of a site, and an arc's final re-check of one, walks every page of the live site at a phone, a tablet and a desktop width, in light and dark, by computed values** (`RULE.SUPPORT.SURFACE.592` · MUST · skill:spn-surface/review), with `skills/review/scripts/site-walk.mjs`. The widths are the design system's screen classes (`RULE.SUPPORT.SURFACE.588` · MUST · skill:spn-surface/design): phone under 768 px, tablet from 768 to 1023 px, desktop from 1024 px.
-- **A reference site is read into the same parts.** One reference read for each site, written from the reference template, records part by part what the site does, the values measured from it, our choice, and whether that choice is MAPPED, a GAP in the design system or NOT_TAKEN. The construct's references compare each site with the language part by part.
+- **A reference site is read into the same parts, in the workstream's own notes.** A language may be built from two or three. One reference read for each site, written from the reference template, records part by part what the site does, the values measured from it, our choice, and whether that choice is MAPPED, a GAP in the design system or NOT_TAKEN. No reference is written into `spdl.json`, a site or a page: which reference shaped which section is kept only in the workstream's notes, because a partner may not want its references written down.
 
 - **A backdrop may move, and stands still for a visitor who asked for reduced motion** (`RULE.SUPPORT.SURFACE.444` · MUST · skill:spn-surface/language). The visitor's setting outranks the interaction style, and the backdrop stands still too where the app's own motion setting is off.
 - **A site page stands roomier than an app.** An ordinary section stands at `MD` and the hero at `LG` or `XL`; a design language may set it calmer or tighter, and one that sets none keeps `MD`. `architecture-layouts.md` states the prop that carries it.

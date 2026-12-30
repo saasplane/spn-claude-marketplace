@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/01-standards/05-names.md",
-        "seen": "b4198e7e"
+        "seen": "25cc8a9e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/05-names/",
-        "seen": "9a089536"
+        "seen": "ade04c28"
       }
     ]
   }
@@ -137,7 +137,7 @@ A design and its code agree on a prop only when they agree on what it takes. Wit
 - **The design library carries such a prop under the same name and the same values, and every stack takes it under the same name and the same values** (`RULE.SUPPORT.SURFACE.041` · MUST · skill:spn-surface/design). This is the rule that a name is the contract, applied to the values of a prop.
 - **A vocabulary is either the design system's own or a shared one of the platform** (`RULE.SUPPORT.SURFACE.042` · MUST · skill:spn-surface/design). The design system's own is `DS<Component><Word>Type`, and it drops the component where several blocks take it, as `SPSurfaceAlignOrientationType` does. A shared one is `SP…Type`. It is realized once, in the Support contract, so that a service and a surface use the same values, and a design system never defines a shared one again.
 - **An alignment takes the core's vocabulary of its axis, on any unit** (`RULE.SUPPORT.SURFACE.249` · MUST · skill:spn-surface/design). There is one for each axis: `SPSurfaceAlignHorizontalType`, `START` · `CENTER` · `END` in the reading direction, and `SPSurfaceAlignVerticalType`, `TOP` · `CENTER` · `BOTTOM`. They are the design system's own and drop the component, as `SPSurfaceAlignOrientationType` does, because any unit takes them. The prop keeps the unit's word, such as `mediaAlign`, `afterAlign`, `verticalAlignment` or `textAlign`, and no unit defines an alignment vocabulary of its own (`architecture-core.md`).
-- **A unit or a prop of the design library follows one order: the construct in the book, then the library in Figma as its visual proof, then each stack, then the showcase** (`RULE.SUPPORT.SURFACE.043` · MUST · skill:spn-surface/design). Each step follows the one before it. A component that belongs to one app does not follow this order.
+- **A unit or a prop follows one order: the construct in the book, then each stack, then the showcase** (`RULE.SUPPORT.SURFACE.043` · MUST · skill:spn-surface/design). Each step follows the one before it. A Figma library is optional: where a team keeps one, it is drawn from the construct beside the stacks, and no stack waits for it. A component that belongs to one app does not follow this order.
 - **The order binds a Base unit and its props, which are the ones the book names. It does not bind a unit that a stack provides on its own** (`RULE.SUPPORT.SURFACE.082` · MUST · skill:spn-surface/design). The foundation does not drive such a unit, as `architecture-components.md` states. The stack builds it and states it in its own docs, and the showcase shows it marked as the stack's own. A stack's own unit that is to join the Base units takes the order from its first step.
 
 **The design system's own vocabularies.** A yes-or-no prop takes no vocabulary. The default is the value shown with "when unset".
@@ -415,7 +415,7 @@ This ref states which three props mean one thing everywhere, which of the two si
 | `RULE.SUPPORT.SURFACE.041` | the design library carries such a prop, and every stack takes it, under the same name and the same values |
 | `RULE.SUPPORT.SURFACE.042` | a vocabulary is the design system's own or a shared one of the platform, and a shared one is realized once in the Support contract |
 | `RULE.SUPPORT.SURFACE.249` | an alignment takes `SPSurfaceAlignHorizontalType` or `SPSurfaceAlignVerticalType` on any unit, and no unit defines an alignment vocabulary of its own |
-| `RULE.SUPPORT.SURFACE.043` | a unit or a prop of the design library follows the order construct, Figma, stack, showcase |
+| `RULE.SUPPORT.SURFACE.043` | a unit or a prop follows the order construct, each stack, showcase, with a Figma library optional and drawn beside the stacks |
 | `RULE.SUPPORT.SURFACE.082` | that order binds the Base units, and not a unit that a stack provides on its own |
 | `RULE.SUPPORT.SURFACE.650` | every closed list a Surface chapter names is the contract's, placed by the rule of the states folder, and each stack uses it by that name |
 | `RULE.SUPPORT.SURFACE.657` | a state is drawn by its look and a status stays its entity's own (a guide, proposed) |
