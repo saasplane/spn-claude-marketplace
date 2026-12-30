@@ -145,7 +145,7 @@ console.log("\n=== stop — an arc is read from its data: state.json, log.jsonl 
   };
   const raise = (root) => {
     writeFileSync(join(root, "card.json"), JSON.stringify(DATA_CARD));
-    return cli(root, ["workstream", "question", "raise", "031/N001", "--file", join(root, "card.json")]);
+    return cli(root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", join(root, "card.json")]);
   };
   const arcAt = (ws) => join(ws, "arcs", "N001");
   const editData = (ws, change) => {
@@ -159,7 +159,7 @@ console.log("\n=== stop — an arc is read from its data: state.json, log.jsonl 
   {
     const { root } = await dataWorkspace("d17-runnable");
     stopAt(root, "d17-r");                                    // the session's first Stop: its baseline
-    command(root, "d17-r", ["workstream", "row", "state", "031/N001", "1", "landed"]);
+    command(root, "d17-r", ["workstream", "row", "state", "set", "031/N001", "1", "landed"]);
     const out = stopAt(root, "d17-r");
     check("known-bad: a row landed by this window's `row state`, the next row ready and no card open, is runnable work",
       /\[runnable\].*stopped with runnable work/.test(out) && out.includes("row 2 — build it") && out.includes("031-probe/arcs/N001"), out);
@@ -167,7 +167,7 @@ console.log("\n=== stop — an arc is read from its data: state.json, log.jsonl 
   {
     const { root } = await dataWorkspace("d17-runnable-other");
     stopAt(root, "d17-other");
-    cli(root, ["workstream", "row", "state", "031/N001", "1", "landed"]);   // another window's command
+    cli(root, ["workstream", "row", "state", "set", "031/N001", "1", "landed"]);   // another window's command
     check("the same write by another window, which this window's note does not record, is not its work",
       !/\[runnable\]/.test(stopAt(root, "d17-other")));
   }
@@ -179,14 +179,14 @@ console.log("\n=== stop — an arc is read from its data: state.json, log.jsonl 
   }
   {
     const { root } = await dataWorkspace("d17-runnable-first");
-    command(root, "d17-first", ["workstream", "row", "state", "031/N001", "1", "landed"]);
+    command(root, "d17-first", ["workstream", "row", "state", "set", "031/N001", "1", "landed"]);
     check("a session's first Stop has no baseline of its own, so it stays quiet", !/\[runnable\]/.test(stopAt(root, "d17-first")));
   }
   {
     const { root } = await dataWorkspace("d17-runnable-card");
     stopAt(root, "d17-card");
     raise(root);
-    command(root, "d17-card", ["workstream", "row", "state", "031/N001", "1", "landed"]);
+    command(root, "d17-card", ["workstream", "row", "state", "set", "031/N001", "1", "landed"]);
     check("a card open in questions.jsonl holds the turn, so the rows are not called runnable", !/\[runnable\]/.test(stopAt(root, "d17-card")));
   }
   {
@@ -199,7 +199,7 @@ console.log("\n=== stop — an arc is read from its data: state.json, log.jsonl 
   }
   {
     const { root, ws } = await dataWorkspace("d17-running-row");
-    cli(root, ["workstream", "row", "state", "031/N001", "1", "running"]);
+    cli(root, ["workstream", "row", "state", "set", "031/N001", "1", "running"]);
     const arc = arcAt(ws);
     const found = checkRunnable(root, Date.now() - 60_000, { [arc]: "a-different-mark" }, new Set([arc]), everyone(root));
     check("known-bad: a running row is named with how long it has run (RULE.DEVEX.WORKSPACE.184)",
@@ -235,7 +235,7 @@ console.log("\n=== stop — an arc is read from its data: state.json, log.jsonl 
     const mark = stepsMark(root, everyone(root));
     cli(root, ["workstream", "arc", "edit", "031/N001", "--goal", "a goal written again"]);
     check("the rows mark does not move on a header write", stepsMark(root, everyone(root)) === mark);
-    cli(root, ["workstream", "row", "state", "031/N001", "1", "landed"]);
+    cli(root, ["workstream", "row", "state", "set", "031/N001", "1", "landed"]);
     check("known-bad: it moves when a row's state moves",
       stepsMark(root, everyone(root)) !== mark && rowsMark(JSON.parse(readFileSync(join(arcAt(ws), "state.json"), "utf8"))) !== before);
   }
@@ -254,9 +254,9 @@ console.log("\n=== stop — an arc is read from its data: state.json, log.jsonl 
     const answered = async (name, { shown = true, movePreview = false } = {}) => {
       const { root, ws } = await dataWorkspace(name);
       raise(root);
-      if (shown) cli(root, ["workstream", "question", "show", "q1", "--in", "notes/N001/preview.html"]);
+      if (shown) cli(root, ["workstream", "decision", "show", "q1", "--in", "notes/N001/preview.html"]);
       stopAt(root, name);
-      command(root, name, ["workstream", "question", "answer", "q1", "--key", "A", "--words", "the first way"]);
+      command(root, name, ["workstream", "decision", "answer", "q1", "--key", "A", "--words", "the first way"]);
       if (movePreview) writeFileSync(join(ws, "notes", "N001", "preview.html"), readFileSync(join(ws, "notes", "N001", "preview.html"), "utf8") + "<p>the first way</p>\n");
       return stopAt(root, name, NEEDS + "q1 answered.");
     };
@@ -829,8 +829,8 @@ console.log("\n=== stop — the hook reads this window's arc rows to tell a prog
   const running = async (name) => {
     const { root } = await dataWorkspace(name);
     writeFileSync(join(root, "card.json"), JSON.stringify(DATA_CARD));
-    cli(root, ["workstream", "question", "raise", "031/N001", "--file", join(root, "card.json")]);
-    cli(root, ["workstream", "row", "state", "031/N001", "1", "running"]);
+    cli(root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", join(root, "card.json")]);
+    cli(root, ["workstream", "row", "state", "set", "031/N001", "1", "running"]);
     return root;
   };
   one("a progress reply over an older card, while a row is running, is silent",
@@ -1303,15 +1303,15 @@ ${tableOf(cyclesOf(folder))}
     return run("node", [HOOK], { cwd: root, session_id: session, last_assistant_message: reply, ...extra }, root);
   };
   const W = `.spndevex/${WORKSTREAMS}/open/031-probe`;
-  const write = (root, session, args) => { cli(root, ["workstream", "row", "state", "031/N001", ...args]); wroteArcs(root, session); };
+  const write = (root, session, args) => { cli(root, ["workstream", "row", "state", "set", "031/N001", ...args]); wroteArcs(root, session); };
   // A card the preview shows, raised before the session's first turn end; its answer is what the notes check reads.
   const showCard = (root) => {
     writeFileSync(join(root, "card.json"), JSON.stringify(DATA_CARD));
-    cli(root, ["workstream", "question", "raise", "031/N001", "--file", join(root, "card.json")]);
-    cli(root, ["workstream", "question", "show", "q1", "--in", "notes/N001/preview.html"]);
+    cli(root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", join(root, "card.json")]);
+    cli(root, ["workstream", "decision", "show", "q1", "--in", "notes/N001/preview.html"]);
   };
   const logAnswer = (root, session) => {
-    cli(root, ["workstream", "question", "answer", "q1", "--key", "B", "--words", "the second reading"]);
+    cli(root, ["workstream", "decision", "answer", "q1", "--key", "B", "--words", "the second reading"]);
     wroteArcs(root, session);
   };
   // Row 2 lands in the data alone, so a page the case broke stays broken and its finding is the same one.
@@ -1673,7 +1673,7 @@ console.log("\n=== stop — the needs-you check judges only the cards this windo
   const raised = async (name, session) => {
     const { root, ws } = await dataWorkspace(name);
     writeFileSync(join(root, "card.json"), JSON.stringify(DATA_CARD));
-    cli(root, ["workstream", "question", "raise", "031/N001", "--file", join(root, "card.json")], session ? { CLAUDE_CODE_SESSION_ID: session } : {});
+    cli(root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", join(root, "card.json")], session ? { CLAUDE_CODE_SESSION_ID: session } : {});
     return { root, ws };
   };
   const stopAs = (root, session) => {
@@ -1683,7 +1683,7 @@ console.log("\n=== stop — the needs-you check judges only the cards this windo
   {
     const { root, ws } = await raised("raiser-recorded", "window-a");
     const record = JSON.parse(readFileSync(join(ws, "questions.jsonl"), "utf8").trim().split("\n")[0]);
-    check("`question raise` records the window that raised the card", record.raisedBy === "window-a", JSON.stringify(record).slice(0, 200));
+    check("`decision raise` records the window that raised the card", record.raisedBy === "window-a", JSON.stringify(record).slice(0, 200));
     check("the window that raised the card is asked for **Needs you**", /\[needs-you\]/.test(stopAs(root, "window-a")));
     check("another window on that workstream is not asked for a card it did not raise", !/\[needs-you\]/.test(stopAs(root, "window-b")));
   }
@@ -2076,9 +2076,9 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
   const editRows = (ws, change) => { const data = JSON.parse(readFileSync(arcFile(ws), "utf8")); change(data); writeFileSync(arcFile(ws), `${JSON.stringify(data, null, 2)}\n`); };
   const PROMISE = "The page is written and its checks are green.\n\nNext I'll build it.";
 
-  check("[MKT.HOOKS.341] the fourteen checks about the reply are one set in lib/payload.ts",
-    payloadLib.REPLY_CHECKS instanceof Set && payloadLib.REPLY_CHECKS.size === 14
-      && ["needs-you", "reply-shape", "handover", "how-it-runs", "partner-words", "page-path", "unfilled-page", "close-message", "card-case", "in-flight", "proposal-record", "welcome", "window", "hold"].every((name) => payloadLib.REPLY_CHECKS.has(name)),
+  check("[MKT.HOOKS.341] the fifteen checks about the reply are one set in lib/payload.ts",
+    payloadLib.REPLY_CHECKS instanceof Set && payloadLib.REPLY_CHECKS.size === 15
+      && ["needs-you", "reply-shape", "handover", "how-it-runs", "partner-words", "page-path", "unfilled-page", "close-message", "card-case", "in-flight", "proposal-record", "reply-blocks", "welcome", "window", "hold"].every((name) => payloadLib.REPLY_CHECKS.has(name)),
     JSON.stringify([...(payloadLib.REPLY_CHECKS ?? [])]));
 
   // The suite runs with SPN_TELEMETRY=off (tests/run.mjs); these cases read the rows a hook writes, so they take it out
@@ -2252,11 +2252,11 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
       stopModule.toolResultsOf(turnOfCommand("go-show-turn", "spn-devex workstream go show 031-probe/N011", ROW_LANDED)).length === 0
         && stopModule.toolResultsOf(turnOfCommand("grep-turn", "grep -r 'spn-devex workstream row' docs", ROW_LANDED)).length === 0);
     check("[MKT.HOOKS.478] the result of a row command, a report write and a go part still settles the moment",
-      ["spn-devex workstream row state 031-probe/N011 3 landed", "cd /x && spn-devex workstream report write 031-probe notes/N011/orders/a.report.md", "spn-devex workstream go start 031-probe/N011 p1"]
+      ["spn-devex workstream row state set 031-probe/N011 3 landed", "cd /x && spn-devex workstream report write 031-probe notes/N011/orders/a.report.md", "spn-devex workstream go start 031-probe/N011 p1"]
         .every((command, i) => stopModule.toolResultsOf(turnOfCommand(`maker-${i}`, command, ROW_LANDED)).length === 1));
     const queued = { type: "attachment", attachment: { type: "queued_command", prompt: [{ type: "text", text: "and one more thing" }], origin: { kind: "human" } } };
     const midTurn = join(BASE, "mid-turn.jsonl");
-    writeFileSync(midTurn, [entry("user", "go"), entry("assistant", [{ type: "tool_use", id: "m1", name: "Bash", input: { command: "spn-devex workstream row state 031-probe/N011 3 landed" } }]),
+    writeFileSync(midTurn, [entry("user", "go"), entry("assistant", [{ type: "tool_use", id: "m1", name: "Bash", input: { command: "spn-devex workstream row state set 031-probe/N011 3 landed" } }]),
       entry("user", [{ type: "tool_result", tool_use_id: "m1", content: ROW_LANDED }]), JSON.stringify(queued)].join("\n") + "\n");
     check("[MKT.HOOKS.479] a message of the developer's surfaced inside the running turn starts the turn: results before it owe nothing after it",
       stopModule.toolResultsOf(midTurn).length === 0, JSON.stringify(stopModule.toolResultsOf(midTurn)));
@@ -2343,12 +2343,12 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
     const check1 = (reply) => stopModule.checkProposalRecorded(reply, root, mine);
     // The Q22 chat reply: a table of lettered options, no number.
     check("[MKT.HOOKS.427] red: a reply that sets out a lettered table and names no Q<n> or S<n> is sent back, naming the way to record it and the rule",
-      check1(table).length === 1 && check1(table)[0].check === "proposal-record" && check1(table)[0].message.includes("RULE.DEVEX.WORKSPACE.493") && check1(table)[0].message.includes("question raise"), JSON.stringify(check1(table)));
+      check1(table).length === 1 && check1(table)[0].check === "proposal-record" && check1(table)[0].message.includes("RULE.DEVEX.WORKSPACE.493") && check1(table)[0].message.includes("decision raise"), JSON.stringify(check1(table)));
     check("[MKT.HOOKS.427] red: a list of A. and B. options with no number is sent back too", check1(list).length === 1, JSON.stringify(check1(list)));
     check("[MKT.HOOKS.427] red: a number that holds no record in the window's workstream is sent back", check1(`Q77 is open.\n\n${table}`).length === 1);
-    cli(root, ["workstream", "question", "raise", "031/N001", "--file", put(root, "p.json", JSON.stringify(DATA_CARD)) ?? "p.json"]);
+    cli(root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", put(root, "p.json", JSON.stringify(DATA_CARD)) ?? "p.json"]);
     check("[MKT.HOOKS.427] green: a number that holds a record passes", check1(`Q1 records this.\n\n${table}`).length === 0, JSON.stringify(check1(`Q1 records this.\n\n${table}`)));
-    cli(root, ["workstream", "suggestion", "add", "031/N001", "a better way"]);
+    cli(root, ["workstream", "decision", "raise", "--kind", "SUGGESTION", "031/N001", "a better way"]);
     check("[MKT.HOOKS.427] green: and so does a suggestion's number", check1(`S1 records this.\n\n${list}`).length === 0);
     // A workstream of records holds its cards as QUESTION decisions, and its `Q<n>` is their count.
     {
@@ -2359,10 +2359,15 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
       const asked = (reply) => stopModule.checkProposalRecorded(reply, rec, new Set(["051-x"]));
       check("[MKT.HOOKS.427] red: a record workstream with no question decision holds no Q1", asked(`Q1 records this.\n\n${table}`).length === 1);
       writeFileSync(join(dir, "workstreams-decision", "D20261228-ana-1.json"), JSON.stringify({ id: "D20261228-ana-1", workstreamId: "51-x", kind: "QUESTION", status: "PROPOSED" }));
-      check("[MKT.HOOKS.427] green: a question decision of the record workstream holds its Q1, and the fix names `decision add`", asked(`Q1 records this.\n\n${table}`).length === 0 && asked(table)[0].message.includes("decision add"), JSON.stringify(asked(table)));
+      check("[MKT.HOOKS.427] green: a question decision of the record workstream holds its Q1, and the fix names `decision raise`", asked(`Q1 records this.\n\n${table}`).length === 0 && asked(table)[0].message.includes("decision raise"), JSON.stringify(asked(table)));
     }
     check("[MKT.HOOKS.427] green: a reply with no lettered options owes no number", check1("The page is written and the checks are green. See A. Smith's note.").length === 0);
     check("[MKT.HOOKS.427] green: a fenced list is a quotation and sets out nothing", check1("The block:\n\n```\nA. one\nB. two\n```").length === 0);
+    // RULE.DEVEX.AGENT.245, .246: approving a Proposal is the decision, and only a Question's options owe a record.
+    const proposal = "**Proposal**\n\nThe parts:\n\nA. one thing\nB. another thing\n\n**Decided here**\n- the plugin keeps only the owner of worktrees\n\nApprove this, or change it?";
+    check("[MKT.HOOKS.656] green: a Proposal's lettered parts and a closing ask to approve owe no card", check1(proposal).length === 0, JSON.stringify(check1(proposal)));
+    check("[MKT.HOOKS.656] green: an approval ask that names two things is no either-or", check1("The proposal is above.\n\nShall I go ahead with it, or wait?").length === 0);
+    check("[MKT.HOOKS.656] red: a Question's lettered options still owe a recorded card", check1("**Question**\n\nA. one\nB. two\n").length === 1);
     check("[MKT.HOOKS.427] the check is about the reply", payloadLib.REPLY_CHECKS.has("proposal-record"));
     // S49: a choice put as an either-or question is a card too.
     const either = "The shape is settled, but one point is open.\n\nShould the queue carry it in the headers, or as a field on every event?";
