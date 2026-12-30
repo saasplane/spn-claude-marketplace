@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/04-resources/",
-        "seen": "047c8752"
+        "seen": "e4b08be5"
       }
     ]
   }
@@ -291,7 +291,7 @@ While a site or a dataset is being written, the machine needs the files over HTT
 | What it maps | the workspace root: the URL path is the file's path in the workspace |
 | What it answers | the paths the workspace's rules allow, `*/data/*` to start, where a `*` is one path segment, the repository |
 | What it never answers | the fixed deny list, checked first, which no rule lifts: `.env*`, `.git/`, `.spndevex/`, `.claude/`, `node_modules/` and key and certificate files |
-| Who reads it | a reader's artifact key, `{APP}_REMOTE_ARTIFACT_{CODE}_ENDPOINTS`, which takes the host plus the repository's folder as its local base URL, derived at configure |
+| Who reads it | a reader's key, `{APP}_REMOTE_SITE_{CODE}_ENDPOINTS` for a site or `{APP}_REMOTE_DATASET_{CODE}_ENDPOINTS` for a dataset, which takes the host plus the repository's folder as its local base URL, derived at configure |
 | What fills it | the checkouts themselves: a site's and a dataset's folders as they are, a derived site's records as its last `data site refresh` wrote them, and nothing written to a bucket |
 
 **Locally, one machine-only host, `workspace-static.lc-{company domain}`, maps the workspace root and answers only the paths the workspace's rules allow, after a fixed deny list that no rule lifts, and iterating writes nothing to a bucket** (`RULE.SUPPORT.INFRA.174` · MUST · skill:spn-infra/run). Anything no rule names is not answered. The word `workspace-static` is a reserved host word, like `static` and `{world}-static`, so the estate's subdomain check refuses a site row that takes it. A site and a dataset are each served from their own checked folder with no build, and the viewer reads each by its key. A reader's key takes the host plus the repository's folder as its local base URL, so a site's links stay relative and work under it as under a bucket's. Deploying into the local organization, shared or environment buckets, with their versions and pointers, and pointing a site's host at them stay an independent choice, made by `infra artifacts deploy` as in the cloud.

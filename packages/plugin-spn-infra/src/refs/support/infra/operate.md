@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/08-operate.md",
-        "seen": "5b855474"
+        "seen": "a680df67"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/08-operate/",
-        "seen": "56cfdb42"
+        "seen": "e5f030a2"
       }
     ]
   }
@@ -27,6 +27,8 @@ A running estate owes what a deployment must derive rather than have authored, w
 | Trigger | `SPInfraEstateDeploy` | what starts a deployment into one environment: a branch, an approved tag, or a person |
 | Promotion | `SPInfraEstateDeployTagApproval.promotesFrom` | moving an already-proven artifact to the next environment, skipping no rung |
 | Health listener | — | the separate port a long-running process answers probes on, never the serving port |
+| Released version | — | one stored version of a dataset or a site, which never changes once written |
+| Versions file | `versions.json` | what deploy writes beside the pointer for a docs site that opts in with `versions.keep` (planned) |
 | Edge seam | — | the one door that makes a hostname serve: it issues the certificate, binds it at the edge and writes the host's route |
 | Web releases store | — | an environment's own store of immutable web releases |
 | Declared state | — | what the manifests say should exist |
@@ -34,7 +36,7 @@ A running estate owes what a deployment must derive rather than have authored, w
 | Drift | — | a difference between declared and actual, reported rather than corrected without a decision |
 | Reconciliation loop | — | a controller that reads desired state continuously; it changes who acts, never what is deployed |
 | `FILES` | — | the provider a dataset reader gets when the dataset is files: it reads them over HTTP from a static pair, a published version through its pointer or a storage folder |
-| `API` | — | the provider a dataset reader gets when the dataset is held by the level's dataset service: it reads through the service's client |
+| `SERVICE` | — | the provider a dataset reader gets when the dataset is held by the level's dataset service: it reads through the service's client |
 
 ## Nothing about a deployment is authored
 
@@ -175,9 +177,15 @@ Files that are publicly readable version by riding the release, so a rollback re
 
 A site row is `{ repo, code, expose, subdomains, port }`: it is served at each of its subdomains by its level's host grammar (an organization site at `{subdomain}.{domain}`, a shared one at `{workload}-{subdomain}.{domain}`) and under `{root}/artifacts/sites/{code}/{version}/`. A dataset row is `{ repo, code, expose }`: a dataset published by version, served by path at `{root}/artifacts/datasets/{code}/{version}/` with a release pointer, and never a subdomain. A row always names its `repo`, and a `code` leads with its level's codes (`spn-foundation-docs`). `infra artifacts deploy`, run by each listing estate's pipeline role, copies the bundle into the pair, writes the pointer `{root}/artifacts/releases/{env}/{code}` (a shared level's names its workload), invalidates the CDN path and writes an audit line; `infra artifacts rollback` writes an earlier pointer. A subdomain two rows claim, a row that names no repository and a subdomain on a dataset are refused. **There is no `artifacts.renderer`:** the renderer every site is drawn by, `ARTFW`, is an app SaaS Plane ships, declared as an `apps.environment` row with `source: { package, version }`, so one pin serves both. **Data written directly into storage, or kept in the dataset service, has no row**: it is data, as an app's records are, and the `spnutils data` commands or the service's API manage it.
 
-**A bundle's exposure is a fact of the estate row, never of the bundle: each deployment says `expose`, `PUBLIC` or `PRIVATE`, and a bundle that says `privateOnly` is refused a `PUBLIC` deployment** (`RULE.SUPPORT.INFRA.172` · MUST · skill:spn-infra/implement). A bundle is built once and may be public in one estate and private in another, so `expose` leaves `site.json` and `dataset.json`. A site or a dataset says `privateOnly` where its data must never be public, and deploy refuses the listing before anything is copied.
+**A bundle's exposure is a fact of the estate row, never of the bundle: each deployment says `expose`, `PUBLIC` or `PRIVATE`, and a `PUBLIC` row is refused for a dataset or a site that holds a field classed PII, PHI or RESTRICTED** (`RULE.SUPPORT.INFRA.172` · MUST · skill:spn-infra/implement). A bundle may be public in one estate and private in another, so `expose` leaves `site.json` and `dataset.json`. The estate check reads the data class of each field a listed dataset holds, and refuses a `PUBLIC` listing before anything is copied.
 
-**A published dataset is read by its path, through its reader's link key, and has no host of its own.** A reader of a dataset, such as the workstreams site that builds its navigation from the workspace's private dataset, owes the key `{APP}_REMOTE_ARTIFACT_{CODE}_ENDPOINTS`, and its value is the dataset's pointer `{root}/artifacts/releases/{env}/{code}` on the level's static host, the internal host for a `PRIVATE` row and the public host for a `PUBLIC` one, with no subdomain and no port. The reader reads the pointer for the version and the dataset's checked folder at `{root}/artifacts/datasets/{code}/{version}/`; a value that names a version folder pins that version. A dataset kept in storage (`{root}/datasets/{code}/` in its level's pair) or in the level's dataset service has no row: its reader names the dataset, and where it lives, in its own env file, and `infra config` gives it the endpoint key and the provider: `FILES`, the dataset's files over HTTP from a static pair, or `API`, the dataset service's client.
+**A released version of a dataset or a site is an unchanging snapshot under `{root}/artifacts/{sites,datasets}/{code}/{version}/`, read by its exact version or through the pointer `releases/{env}/{code}`** (`RULE.SUPPORT.INFRA.187` · MUST · skill:spn-infra/implement). The version is the one `dataset.json` names. Deploy copies it into the level's static pair and moves the pointer; a deploy of a version whose content differs from what is stored is refused, and `--version` is for a rollback or an exact redeploy of a stored one.
+
+**A dataset or a site ships by a bump, a release, a deploy and, when it must, a rollback, and no step is a code release** (`RULE.SUPPORT.INFRA.189` · MUST · skill:spn-infra/implement). `infra artifacts rollback --version <stored version>` writes the earlier version to the pointer, with no copy. A fix to an older major is made on `release/<major>.x`, and only that major's entry in the menu moves.
+
+**A docs site opts in to a menu of its majors with `"versions": { "keep": 2 }` on its estate row, and deploy writes `versions.json` beside the pointer** (`RULE.SUPPORT.INFRA.188` · MUST · skill:spn-infra/implement), as the sibling key `releases/{env}/{code}.versions.json`. `keep` counts majors only, the current one included; a new major drops the oldest kept one from the menu and its files stay stored. A row without `versions` serves one current version, and `infra validate` refuses `versions` on a site that is not a versioned docs site (planned).
+
+**A published dataset is read by its path, through its reader's link key, and has no host of its own.** A reader of a dataset, such as the workstreams site that builds its navigation from the workspace's private dataset, owes the key `{APP}_REMOTE_DATASET_{CODE}_ENDPOINTS`, and its value is the dataset's pointer `{root}/artifacts/releases/{env}/{code}` on the level's static host, the internal host for a `PRIVATE` row and the public host for a `PUBLIC` one, with no subdomain and no port. The reader reads the pointer for the version and the dataset's checked folder at `{root}/artifacts/datasets/{code}/{version}/`; a value that names a version folder pins that version. A dataset kept in storage (`{root}/datasets/{code}/` in its level's pair) or in the level's dataset service has no row: its reader names the dataset, and where it lives, in its own env file, and `infra config` gives it the endpoint key and the provider: `FILES`, the dataset's files over HTTP from a static pair, or `SERVICE`, the dataset service's generated client.
 
 The cache contract derives from the tree and is rendered twice, never configured:
 

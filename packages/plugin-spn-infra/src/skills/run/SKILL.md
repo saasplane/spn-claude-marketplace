@@ -13,7 +13,7 @@ description: Realize the estate - bring a layer up, take it down, read its statu
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "43511c10"
+        "seen": "e3b82f42"
       }
     ]
   }
@@ -88,7 +88,7 @@ spnutils infra app down <package> [--clean]
 ```text
 spnutils infra show <spc> [--json]                  # which declaration reaches here, and PINNED @ version per layer
 spnutils infra platform status <spc> [--cloud]      # what is running; organization status takes no <spc>
-spnutils infra logs <spc> [service] [--cloud]       # tail the realization, optionally one service
+spnutils infra logs tail <spc> [service] [--cloud]  # tail the realization, optionally one service
 ```
 
 When a layer will not come up, `show` first: a path ref that resolves on one machine and not in CI, or a pin that is not what you thought, explains more failures than the logs do.
