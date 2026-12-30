@@ -122,7 +122,7 @@ A fix that will miss its deadline names why and the new date, and a finding kept
 
 ## Produces to
 
-- **The trust chapter, the build invariants, people and access, and the contract's disciplines** — held by the authorization and audit hooks, and by `apps check`.
+- **The trust chapter, the build invariants, people and access, and the contract's disciplines** — held by the authorization and audit hooks, and by `apps lint`.
   - **Every mutation is authorized at the service layer** — the gate rides the contract method with its permission codes. A mutation whose only gate is a hidden button is ungated.
   - **Every new module capability or page answers a three-question gate check at design, before it is built** (`RULE.PLATFORM.CORE.081` · MUST · skill:spn-apps/implement). Does it vary per person? A permission. Does it vary per organization category? An enablement, offered down the category tree and narrowed, never widened. Does it vary by amount? A limit on an enablement. A capability that varies by none says so in one line, so the next reader knows the question was asked.
   - **Every mutation lands in the audit trail**, attributed to a principal, in an organization context: which principal, which action, which organization, under which policy — for people, the system and agents alike.

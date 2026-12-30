@@ -26,7 +26,7 @@ that shifts, information nobody can read or measure, or a choice that is people'
 
 **There is no reviewer lens, and no review after the fact** (`RULE.DEVEX.AGENT.100` · GUIDE). Quality is held in three layers:
 
-1. **The machine refuses at write time** — the plugin's hooks, lint and type checks, `spnutils apps check`. A rule a machine can check lives there and nowhere else.
+1. **The machine refuses at write time** — the plugin's hooks, lint and type checks, `spnutils apps lint`. A rule a machine can check lives there and nowhere else.
 2. **The owning lens is worn while producing**, so there is nothing to catch afterwards. Wearing a lens is never a review: the context that drafted something already agrees with its own reasoning.
 3. **A fresh reading only at a judgment gate** — the design gate, a change to the published surface, and a release. The lenses that own the decision are convened through `spn-panel`, and `LEAD` picks which. Code is never convened over as a routine.
 

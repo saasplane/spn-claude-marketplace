@@ -24,7 +24,7 @@ The tree has four seats. **How** is the repository's [guide site](../data/sites/
 
 Two folders sit beside the seats. They are **pockets**: you look something up in a pocket rather than read it from start to end, which is why the pockets carry no number. `registers/` holds this repository's own rules and decisions, and [`artifacts/`](artifacts/README.md) holds its overview and construct pages and the reports somebody asked for.
 
-## From the concept: `packages/` is source
+## `packages/` is source
 
 The capabilities seat is one chapter per construct, inside the one folder named for the plugin that
 ships it — `01-devex/plugin-spn-devex/`, `02-surface/plugin-spn-surface/`, `03-apps/plugin-spn-apps/`, `04-infra/plugin-spn-infra/`. Here the package **is**

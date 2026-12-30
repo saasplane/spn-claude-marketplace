@@ -89,14 +89,14 @@
 
 ## Produces to
 
-- **The structure of the system, and of the work on it** (`RULE.DEVEX.AGENT.087` · MUST · skill:spn-devex/ideate), restated in `refs/devex/agent/lenses.md` — held by this lens worn, and by `apps check` where a boundary is checkable.
+- **The structure of the system, and of the work on it** (`RULE.DEVEX.AGENT.087` · MUST · skill:spn-devex/ideate), restated in `refs/devex/agent/lenses.md` — held by this lens worn, and by `apps lint` where a boundary is checkable.
   - **Structure before content.** Units, names and grouping are designed before anything is put in them.
   - **Ownership, and the direction of a dependency.** Who owns this, and which of two things knows the name of the other.
   - **Every place a change lands**: each repository, the estate and the cloud, the local stack, the book and the plugin. A place nobody followed it to is where the correction comes from later.
   - **What the work needs written.** Before an arc's rows, decide what goes on the approach page, in a preview, a sample, the plan and an order, each judged by its reader (`refs/devex/workspace/workstream.md` § *What each file of an arc holds is decided by its reader*).
   - **The order of the steps inside one piece of work**: every decision that sets a shape before anything is built on it, one release after the last change it carries, the first piece built as the pattern, independent pieces side by side, each piece on the cheapest mechanism that does it properly (§ *The order of execution is set before the rows are written*). Ordering pieces of work against each other is `LEAD`'s.
   - **The build.** Read the code that was written against the design before a row lands.
-- **The module, the contract and the saas model** — held by `apps check` and the contract hooks.
+- **The module, the contract and the saas model** — held by `apps lint` and the contract hooks.
   - **One module owns it.** Cross-module needs pass through the other module's contract services — or a queue for writes — never its internals or storage.
   - **Call or queue, chosen deliberately.** A synchronous contract call where the caller needs the answer, a queue event where it needs the fact. Audit, notification and schedule ride queues.
   - **The data model is right in SaaS Plane terms.** States follow the read ladder (`Meta ⊂ Info ⊂ State`, `Details` by composition); collections are keyed maps or ordered lists by what the answer means; vocabularies are closed, `UPPER_SNAKE_CASE` and additive; a polymorphic family carries one discriminator.

@@ -52,7 +52,7 @@
 
 **Work is produced to its standards by the lens that owns it, and there is no reviewer lens and no review after the fact** (`RULE.DEVEX.AGENT.100` · GUIDE).
 
-1. **The machine refuses at write time**: the plugin's hooks, lint and type checks, `spnutils apps check`. A checkable standard lives there and nowhere else.
+1. **The machine refuses at write time**: the plugin's hooks, lint and type checks, `spnutils apps lint`. A checkable standard lives there and nowhere else.
 2. **The owning lens is worn while producing.** Wearing a lens makes the work right the first time, and is never a review, because the context that drafted something already agrees with its own reasoning.
 3. **A fresh reading only at a judgment gate**: the design gate, a change to the published surface, and a release. The owning lenses are convened through `spn-panel`, and `LEAD` picks which. Code is never convened over as a routine.
 
