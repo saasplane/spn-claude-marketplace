@@ -31,8 +31,8 @@
     },
     {
       "id": "questions",
-      "do": "Record each open part as a decision of kind QUESTION, with its options and a recommendation in its words, on its part",
-      "command": "spn-devex workstream decision add <workstream> --kind QUESTION --words \"…\" [--part <id>] [--decider <login>] [--needed-for \"…\"]",
+      "do": "Raise a question only for a fork that would change the proposal, naming what it changes, with two or three real options and the recommendation marked",
+      "command": "spn-devex workstream decision raise <workstream> --kind QUESTION --file <card.json> [--part <id>] [--decider <login>]",
       "rule": null
     },
     {
@@ -44,7 +44,7 @@
   ],
   "doneWhen": {
     "check": null,
-    "artifact": "The reply is one proposal whose open parts are decisions of the workstream, and every part carries its mark."
+    "artifact": "The reply is one proposal whose open parts are questions of the workstream, and every part carries its mark."
   },
   "blocking": false,
   "trust": false,
@@ -55,7 +55,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/proposal-reply.md",
         "section": null,
-        "seen": "77c1f22b"
+        "seen": "17507bd3"
       }
     ]
   }
@@ -77,12 +77,12 @@ A shape is discussed in chat: a new domain, a boundary, a model. The reply is a 
 1. Ask first whether what has already been said in the exchange answers the point, and record the answer where it does.
 2. A proposal with one sign of complexity or more goes to one fresh panel, given the problem and the nearest constructs, before the person sees it.
 3. Keep one proposal current in place and show it at the depth asked; never a second copy.
-4. Record each open part as a decision of kind `QUESTION` with its options and a recommendation, using `spn-devex workstream decision add <workstream> --kind QUESTION --words "…" [--part <id>]`; the person answers it and it is decided with `decision decide`.
+4. Raise a question only for a fork that would change the proposal, never to restate a choice already settled: `spn-devex workstream decision raise <workstream> --kind QUESTION --file <card.json>`, whose template `decision raise --template` prints complete, so the refusal names every missing part at once. The person answers it and it is answered with `decision answer`; the proposal itself is approved as a whole, and approving it is the decision.
 5. Mark each part decided, open or undecided, and call the discussion enough only when the lenses were convened fresh.
 
 ## Done when
 
-No check reads this yet. The reply is one proposal whose open parts are decisions of the workstream, and every part carries its mark.
+No check reads this yet. The reply is one proposal whose open parts are questions of the workstream, and every part carries its mark.
 
 ## Why
 

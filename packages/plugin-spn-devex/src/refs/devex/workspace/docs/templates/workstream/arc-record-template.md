@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/workstream/arc-record-template.md",
         "section": null,
-        "seen": "ec0ec1a3"
+        "seen": "0114e708"
       }
     ]
   },
@@ -71,7 +71,7 @@
      `notes/<arc>/` holds what the agent writes: `arc.html`, `samples/`, `plan.md`, `orders/`, `scripts/` and `work/`.
      This file is not copied into a workstream. It shows the commands that write the arc's data and what each field
      holds, then the agent's own files, so an arc is opened and run the same way every time. No card lives in an arc:
-     a question is a record in `questions.jsonl`, raised with `workstream question raise`. -->
+     a question is a record in `questions.jsonl`, raised with `workstream decision raise`. -->
 # {{arc}} — the arc, as data and as the agent's files
 
 ## Open it — the commands write `arcs/{{arc}}/`
@@ -91,7 +91,7 @@ spn-devex workstream fact write {{arc}} --source {{repository/path:line}} --fact
 spn-devex workstream row add {{arc}} "{{the row's What: the files, or plan § k}}" --kind {{fix · change · question}} --repo {{repo or —}} --work {{DOCS · CODE · GENERATED · RELEASE · PROOF}} --mechanism "{{by hand · script · command · agents}}" --acceptance "{{`command` → before → after}}" --model {{the row's model}} --blocked-by {{row or q<n>, or none}} --touches {{repository:place}} --decisions {{q<n>}} --facts {{f<n>}}
 
 # a row's state, its note, and its fields: one command each, the row after the arc
-spn-devex workstream row state {{arc}} {{row}} {{ready · running · landed · stopped · deferred}} --note "{{what landed, or why it stopped}}"
+spn-devex workstream row state set {{arc}} {{row}} {{ready · running · landed · stopped · deferred}} --note "{{what landed, or why it stopped}}"
 spn-devex workstream row note {{arc}} {{row}} "{{a line on the row's log}}"
 spn-devex workstream row edit {{arc}} {{row}} --title "{{the row's What}}" --blocked-by {{row or q<n>, or none}}
 

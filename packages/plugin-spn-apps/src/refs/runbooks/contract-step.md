@@ -20,25 +20,25 @@
     {
       "id": "validators",
       "do": "Regenerate the contract state validators",
-      "command": "spnutils apps gen-validators <package>",
+      "command": "spnutils apps gen validators <package>",
       "rule": null
     },
     {
       "id": "barrel",
       "do": "Regenerate the package's barrel",
-      "command": "spnutils apps gen-barrel <package>",
+      "command": "spnutils apps gen barrel <package>",
       "rule": null
     },
     {
       "id": "symbols",
       "do": "Regenerate the symbol index",
-      "command": "spnutils apps gen-symbols <package>",
+      "command": "spnutils apps gen symbols <package>",
       "rule": null
     },
     {
       "id": "check",
       "do": "Typecheck and lint the node",
-      "command": "spnutils apps check <package>",
+      "command": "spnutils apps lint <package>",
       "rule": null
     },
     {
@@ -50,7 +50,7 @@
   ],
   "doneWhen": {
     "check": null,
-    "artifact": "The generated files are current and `spnutils apps check` passes."
+    "artifact": "The generated files are current and `spnutils apps lint` passes."
   },
   "blocking": false,
   "trust": false,
@@ -61,7 +61,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/contract-step.md",
         "section": null,
-        "seen": "f113a75b"
+        "seen": "6efdedf6"
       }
     ]
   }
@@ -81,15 +81,15 @@ A requirement changes what a module publishes: a state, a record, a route or a p
 ## Steps
 
 1. Change the contract first, in the package that owns it.
-2. Run `spnutils apps gen-validators <package>`.
-3. Run `spnutils apps gen-barrel <package>`.
-4. Run `spnutils apps gen-symbols <package>`.
-5. Run `spnutils apps check <package>` and read the output.
+2. Run `spnutils apps gen validators <package>`.
+3. Run `spnutils apps gen barrel <package>`.
+4. Run `spnutils apps gen symbols <package>`.
+5. Run `spnutils apps lint <package>` and read the output.
 6. Run the contract review before the layers above the contract are written.
 
 ## Done when
 
-No check reads this yet. The generated files are current and `spnutils apps check` passes.
+No check reads this yet. The generated files are current and `spnutils apps lint` passes.
 
 ## Why
 

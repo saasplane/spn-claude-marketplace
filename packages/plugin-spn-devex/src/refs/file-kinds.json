@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "d93a24dc"
+    "commit": "c3ceac35"
   },
   "kinds": [
     {
@@ -319,7 +319,7 @@
       "rules": [
         "RULE.DEVEX.WORKSPACE.680"
       ],
-      "checks": "`spnutils data dataset check`",
+      "checks": "`spnutils data validate`",
       "family": "hand-written",
       "command": "",
       "card": "full",
@@ -349,7 +349,7 @@
         "RULE.DEVEX.WORKSPACE.651",
         "RULE.DEVEX.WORKSPACE.721"
       ],
-      "checks": "`spnutils data site check` and `data dataset check`",
+      "checks": "`spnutils data validate`",
       "family": "hand-written",
       "command": "",
       "card": "full",
@@ -780,7 +780,7 @@
         "RULE.SUPPORT.APPS.344",
         "RULE.SUPPORT.APPS.345"
       ],
-      "checks": "`spnutils data dataset check`",
+      "checks": "`spnutils data validate`",
       "family": "hand-written",
       "command": "",
       "card": "full",
@@ -805,7 +805,7 @@
         "RULE.SUPPORT.SURFACE.635",
         "RULE.SUPPORT.SURFACE.645"
       ],
-      "checks": "`spnutils data dataset check`",
+      "checks": "`spnutils data validate`",
       "family": "hand-written",
       "command": "",
       "card": "full",
@@ -834,7 +834,7 @@
         "RULE.DEVEX.WORKSPACE.680",
         "RULE.SUPPORT.APPS.325"
       ],
-      "checks": "`spnutils data site check` and `data dataset check`",
+      "checks": "`spnutils data validate`",
       "family": "hand-written",
       "command": "",
       "card": "full",
@@ -1081,7 +1081,7 @@
       "rules": [],
       "checks": "the write hook refuses a hand edit and names the command",
       "family": "command-written",
-      "command": "spn-devex workstream question",
+      "command": "spn-devex workstream decision",
       "card": "full",
       "place": "",
       "places": []
@@ -1103,7 +1103,7 @@
       "rules": [],
       "checks": "the write hook refuses a hand edit and names the command",
       "family": "command-written",
-      "command": "spnutils apps gen-validators",
+      "command": "spnutils apps gen validators",
       "card": "full",
       "place": "",
       "places": []
@@ -1126,7 +1126,7 @@
       "rules": [],
       "checks": "the write hook refuses a hand edit and names the command",
       "family": "command-written",
-      "command": "spnutils apps gen-barrel",
+      "command": "spnutils apps gen barrel",
       "card": "full",
       "place": "",
       "places": []
@@ -1195,7 +1195,7 @@
       "rules": [],
       "checks": "the write hook refuses a hand edit and names the command",
       "family": "command-written",
-      "command": "spnutils data dataset check",
+      "command": "spnutils data validate",
       "card": "full",
       "place": "",
       "places": []

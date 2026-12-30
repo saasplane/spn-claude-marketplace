@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/workstream/order-template.md",
         "section": null,
-        "seen": "e6e22424"
+        "seen": "f09ed280"
       }
     ]
   },
@@ -115,7 +115,7 @@ parts. **Hand back** at most 8 lines; save the report, at most 15 lines, as the 
 
 **Read first:** {{the references of the order's kind of work, as `spn-devex precedent find "<subject>" --work <kind>` prints them: `<plugin> <path>` · …}}
 
-**Write a page by the runbook, `refs/devex/workspace/docs/writing-a-page.md`** (RULE.DEVEX.WORKSPACE.560): pick the template, start it with `docs page write` or `docs page new`, fill every slot and section, check, look, hand on; a page with a slot or an empty section never reaches the developer.
+**Write a page by the runbook, `refs/devex/workspace/docs/writing-a-page.md`** (RULE.DEVEX.WORKSPACE.560): pick the template, start it with `docs page write` or `docs page add`, fill every slot and section, check, look, hand on; a page with a slot or an empty section never reaches the developer.
 
 **A name, a shape or a construct no entry of this order holds is not yours to make up** (RULE.DEVEX.WORKSPACE.495): stop, return `needs-you`, and list each one under `unnamed:` in the report.
 

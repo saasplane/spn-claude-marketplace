@@ -20,8 +20,8 @@
     },
     {
       "id": "open-records",
-      "do": "List what still stands on the workstream before the close: each decision decided, parked or dropped with its reason, each change landed or dropped, each order landed or stopped, each release shipped",
-      "command": "spn-devex workstream state show <workstream>",
+      "do": "List what still stands on the workstream before the close: each question answered or dropped with its reason, each suggestion decided, parked or dropped, each change landed or dropped, each order landed or stopped, each release shipped",
+      "command": "spn-devex workstream status <workstream>",
       "rule": "RULE.DEVEX.WORKSPACE.762"
     },
     {
@@ -68,7 +68,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/close-and-retire.md",
         "section": null,
-        "seen": "3329b555"
+        "seen": "f20cc729"
       }
     ]
   }
@@ -88,7 +88,7 @@ The developer tells you to retire this window, or a workstream is closed, or the
 ## Steps
 
 1. Pick the shape from the closing moments table in the [agent construct](../../../../../02-constructs/01-devex/03-agent/01-agent.md).
-2. For a workstream, read what still stands first with `spn-devex workstream state show <workstream>`: each decision is decided, parked or dropped with its reason; each change is landed or dropped; each order is landed or stopped; each release is shipped.
+2. For a workstream, read what still stands first with `spn-devex workstream status <workstream>`: each question is answered or dropped with its reason, and each suggestion is decided, parked or dropped; each change is landed or dropped; each order is landed or stopped; each release is shipped.
 3. Remove its worktree set with `spnutils workspace worktree remove <NNN>`, before the close and never after.
 4. Run `spn-devex workstream close <workstream>`; it checks the gate over decisions, changes, orders and releases, writes the retro and stamps CLOSED.
 5. Write the message in the shape below. The close command names it as the next step.

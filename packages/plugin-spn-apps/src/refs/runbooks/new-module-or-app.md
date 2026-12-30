@@ -32,7 +32,7 @@
     {
       "id": "check",
       "do": "Typecheck and lint it",
-      "command": "spnutils apps check <package>",
+      "command": "spnutils apps lint <package>",
       "rule": null
     },
     {
@@ -55,7 +55,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/new-module-or-app.md",
         "section": null,
-        "seen": "ba766b87"
+        "seen": "ad3a1176"
       }
     ]
   }
@@ -77,7 +77,7 @@ A requirement needs a node that does not exist: a module, an app or a package.
 1. Choose the node's declared kind and its code; the kind decides its layout.
 2. Run `spnutils apps scaffold <selector> [value]`.
 3. Run `spnutils apps validate` on the new node.
-4. Run `spnutils apps check <package>`.
+4. Run `spnutils apps lint <package>`.
 5. Record the node in the workstream part that names it.
 
 ## Done when

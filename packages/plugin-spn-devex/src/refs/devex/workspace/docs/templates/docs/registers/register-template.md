@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/registers/register-template.md",
         "section": null,
-        "seen": "3690b21f"
+        "seen": "74248200"
       }
     ]
   },
@@ -71,7 +71,7 @@
      agent drafts it. Naming and conformance registers are not covered here.
      Placeholders: {{NODE}} the node the register governs · {{AREA}} and {{DOMAIN}} the place, in capitals and without
      numbers (in a repository that is not the foundation, `{{DOMAIN}}` and its group) · {{NNN}} the zero-padded number
-     from `spn-devex docs id next` · {{YYYY-MM}} the month it was decided. -->
+     from `spn-devex docs id take` · {{YYYY-MM}} the month it was decided. -->
 
 ## Overview
 

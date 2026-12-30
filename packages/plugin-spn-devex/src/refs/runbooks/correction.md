@@ -13,7 +13,7 @@
     {
       "id": "decision",
       "do": "Record the correction as a decision in the same reply, before the work moves, with the developer's words quoted",
-      "command": "spn-devex workstream decision add <workstream> --kind DIRECTION --words \"…\"",
+      "command": "spn-devex workstream decision add <workstream> --kind QUESTION --answered --words \"…\"",
       "rule": "RULE.DEVEX.AGENT.243"
     },
     {
@@ -48,7 +48,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/correction.md",
         "section": null,
-        "seen": "079e37a6"
+        "seen": "ff2d0021"
       }
     ]
   }
@@ -67,7 +67,7 @@ The developer corrects a file, a proposal or a reply the agent made, and the cor
 
 ## Steps
 
-1. Record the correction as a decision in the same reply, before the work moves: `spn-devex workstream decision add <workstream> --kind DIRECTION --words "…"` with the developer's words quoted, or `decision batch` when there are several. The decision is the record the next window reads, and a change opens from it.
+1. Record the correction as a decision in the same reply, before the work moves: `spn-devex workstream decision add <workstream> --kind QUESTION --answered --words "…"` with the developer's words quoted, or `decision add <workstream> --file <file>` when there are several. The decision is the record the next window reads, and a change opens from it.
 2. State in the decision's words the change and its one owner, then the reason: whether it holds beyond that owner, its scope (`NONE`, `PRODUCT`, `STACK` or `BOOK`) and its strength (`RULE` or `GUIDANCE`). Log them with `spn-devex workstream correction add <workstream> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--owner <path> --reason "…" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners> --decision <id>]`;.
 3. Write it at the highest node that owns it, and only where the reason holds: scope NONE is a decision of its owner and suggests nothing for the book or the plugins.
 4. Run a backwards pass only over the owners the reason breaks today.
