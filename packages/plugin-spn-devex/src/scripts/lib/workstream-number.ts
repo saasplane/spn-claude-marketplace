@@ -28,5 +28,35 @@ export function numbersTaken(records: string, working: readonly number[]): numbe
   return [...working, ...refs.flatMap((ref) => numbersOnRef(root, ref, rel))];
 }
 
+/** The refs whose records count as taken: every local branch and every branch of origin, origin fetched once for each process. */
+const refsSeen = new Map<string, { root: string; refs: string[] } | null>();
+function refsOf(records: string): { root: string; refs: string[] } | null {
+  const held = refsSeen.get(records);
+  if (held !== undefined) return held;
+  const root = attempt(dirname(records), ["rev-parse", "--show-toplevel"]).trim();
+  if (root !== "" && process.env.SPN_DEVEX_NO_SHARE !== "1") attempt(root, ["fetch", "--quiet", "origin"]);
+  const made = root === "" ? null : { root, refs: attempt(root, ["for-each-ref", "--format=%(refname)", "refs/heads", "refs/remotes/origin"]).split("\n").filter(Boolean) };
+  refsSeen.set(records, made);
+  return made;
+}
+
+/** The highest number the ids of a record type's folder carry on any branch, so two branches never give one id to two records: `7` in `7.json`, `2` in `55-O2.json`. */
+export function topOnBranches(records: string, folder: string, idOf: RegExp): number {
+  const at = refsOf(records);
+  if (at === null) return 0;
+  const rel = `${relative(at.root, realpathSync(records))}/${folder}/`;
+  let top = 0;
+  for (const ref of at.refs) for (const line of attempt(at.root, ["ls-tree", "--name-only", ref, rel]).split("\n")) top = Math.max(top, Number(idOf.exec(line.slice(rel.length))?.[1] ?? 0));
+  return top;
+}
+
+/** The highest line id a LOG record type's parts carry on any branch. */
+export function topLineOnBranches(records: string, folder: string): number {
+  const at = refsOf(records);
+  if (at === null || !at.refs.length) return 0;
+  const found = attempt(at.root, ["grep", "-h", "-o", "-E", '"id": ?"[0-9]+"', ...at.refs, "--", `${relative(at.root, realpathSync(records))}/${folder}/`]);
+  return found.split("\n").reduce((top, line) => Math.max(top, Number(/(\d+)"$/.exec(line)?.[1] ?? 0)), 0);
+}
+
 /** The next free number: one past the highest taken. */
 export const nextNumber = (taken: readonly number[]): number => Math.max(0, ...taken) + 1;

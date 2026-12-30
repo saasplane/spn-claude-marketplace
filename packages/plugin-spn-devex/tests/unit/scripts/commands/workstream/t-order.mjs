@@ -1,11 +1,11 @@
 // `workstream order` — the claim, the patch entries, the steps and the usage lines of an order of a DOMAINS workstream, written to the workstreams dataset.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { workspace } from "../../../../helpers/fixture.mjs";
 import { cli } from "../../../../helpers/workstream-fixture.mjs";
 import { datasetWorkReadings, machineWorkReadings, datasetDeliveryRows } from "../../../../../src/scripts/lib/usage-rows.ts";
 import { changeStatusAfter } from "../../../../../src/scripts/lib/record-lifecycle.ts";
-import { claim, take, entryFaults, stepDone, usageLines, appendUsage, readUsage, allUsage, claimantFault, trailersFault, usageFile, briefText, briefFault, foldReport, stepDrop } from "../../../../../src/scripts/lib/order-records.ts";
+import { claim, take, entryFaults, stepDone, usageLines, freshUsage, readUsage, allUsage, claimantFault, trailersFault, usageFile, briefText, briefFault, foldReport, stepDrop } from "../../../../../src/scripts/lib/order-records.ts";
 
 let failed = 0;
 let total = 0;
@@ -44,8 +44,9 @@ ok("[MKT.SCRIPTS.757] red: LAND with REVIEW undone is refused", /REVIEW/.test(st
 const unformed = { ...wrote, patch: [{ kind: "GENERATE", formReason: "" }] };
 ok("[MKT.SCRIPTS.757] red: REVIEW refuses an entry with no form reason", /no kind or no/.test(stepDone(unformed, 2, { ...done, lens: "qa", result: "ok" }).fault ?? ""));
 ok("[MKT.SCRIPTS.757] red: REVIEW refuses an entry still PLANNED", /still PLANNED/.test(stepDone({ ...wrote, patch: [{ kind: "PLANNED", formReason: "x" }] }, 2, { ...done, lens: "qa", result: "ok" }).fault ?? ""));
-const reviewed = stepDone(wrote, 2, { ...done, lens: "qa", result: "found nothing" }).order;
-ok("[MKT.SCRIPTS.757] green: REVIEW records the review", reviewed.review?.lens === "qa");
+const reviewed = stepDone(wrote, 2, { ...done, by: "bo", lens: "qa", result: "found nothing" }).order;
+ok("[RULE.DEVEX.WORKSPACE.812] red: a review by the order's holder is refused", /did not do the work/.test(stepDone(wrote, 2, { ...done, lens: "qa", result: "found nothing" }).fault ?? ""));
+ok("[MKT.SCRIPTS.757] green: REVIEW records the review", reviewed.review?.lens === "QA");
 ok("[MKT.SCRIPTS.757] red: LAND refuses a merge commit whose message is unread", /message/.test(stepDone(reviewed, 3, { ...done, merge: "abcdef1" }).fault ?? ""));
 ok("[MKT.SCRIPTS.757] red: LAND refuses a merge commit with no Order trailer", /Order: 51-x-O1/.test(stepDone(reviewed, 3, { ...done, merge: "abcdef1", message: "merge\n\nChange: 51-x-C1\n" }).fault ?? ""));
 ok("[MKT.SCRIPTS.757] red: LAND refuses a merge commit with no Change trailer", /Change: 51-x-C1/.test(trailersFault(reviewed, "merge\n\nOrder: 51-x-O1\n") ?? ""));
@@ -66,6 +67,13 @@ ok("[MKT.SCRIPTS.757] green: a change is LANDED once every order of it not stopp
 ok("[MKT.SCRIPTS.757] red: a shipped change is never moved", changeStatusAfter({ ...asked, status: "SHIPPED" }, [], landed) === null);
 
 console.log("\n=== usage lines are appended once, for finished days, in the login's part of the usage log");
+// The lines a login is still owed, written to its part as the dataset command appends them.
+const appendUsage = (records, login, lines, before) => {
+  const fresh = freshUsage(readUsage(usageFile(records, login)), lines, before);
+  mkdirSync(join(records, "workstreams-usage"), { recursive: true });
+  appendFileSync(usageFile(records, login), fresh.map((one) => `${JSON.stringify(one)}\n`).join(""));
+  return fresh;
+};
 const line = (at, stage, agent, model = null) => ({ at, stage, agent, ms: 1_800_000, input: 10, cacheWrite: 5, output: 7, model });
 const dayOf = (at) => at.slice(0, 10);
 const rolled = usageLines([line("2026-12-27T01:00:00Z", "build", null), line("2026-12-27T02:00:00Z", "build", "h1"), line("2026-12-28T02:00:00Z", null, null)], "ana", "IDEATE", dayOf);
@@ -97,8 +105,10 @@ writeFileSync(join(datasetRoot, "data", "definitions.json"), "[]");
 const first = appendUsage(records0, "ana", rolled, "2026-12-28");
 const again = appendUsage(records0, "ana", rolled, "2026-12-28");
 ok("[MKT.SCRIPTS.758] green: today is not appended and a second append adds nothing", first.length === 1 && again.length === 0 && readUsage(usageFile(records0, "ana")).length === 1);
-ok("[MKT.SCRIPTS.758] green: the log is registered where the provider and the check read it", JSON.parse(readFileSync(join(datasetRoot, "data", "definitions.json"), "utf8")).some((d) => d.code === "WORKSTREAMS_USAGE" && d.layout === "LOG" && d.partitionBy === "login")
-  && readFileSync(join(records0, "workstreams-usage", "files.jsonl"), "utf8").includes("ana.jsonl"));
+const outside = usageLines([{ ...line("2026-12-27T05:00:00Z", "build", null), workstream: "042-old", part: null }], "ana", "IDEATE", dayOf);
+const mixed = usageLines([{ ...line("2026-12-27T05:00:00Z", "build", null), workstream: "042-old", part: null }, owned("2026-12-27T06:00:00Z", "55", null, null)], "ana", "IDEATE", dayOf);
+ok("[MKT.SCRIPTS.758] green: a line of work outside a workstream stands beside a workstream's of the same day and stage, and neither is counted twice",
+  outside[0].workstream === null && freshUsage(outside, mixed, "2026-12-28").length === 1 && freshUsage(outside, mixed, "2026-12-28")[0].workstream === "55" && freshUsage(mixed, mixed, "2026-12-28").length === 0);
 const grown = usageLines([line("2026-12-27T01:00:00Z", "build", null), line("2026-12-27T02:00:00Z", "build", "h1"), line("2026-12-27T23:00:00Z", "build", null)], "ana", "IDEATE", dayOf);
 const more = appendUsage(records0, "ana", grown, "2026-12-28");
 ok("[MKT.SCRIPTS.758] green: a turn that arrives after its day was written is appended as the difference", more.length === 1 && more[0].agentHours === 0.5 && allUsage(records0).reduce((sum, one) => sum + one.agentHours, 0) === 1.5, JSON.stringify(more));
@@ -133,9 +143,9 @@ console.log("\n=== the command writes the dataset");
   ok("[MKT.SCRIPTS.764] red: a brief names a model of the set", badModel.code !== 0 && /--model/.test(badModel.out), badModel.out);
   const briefed = run("brief", "51-x-O1", "--model", "sonnet", "--limits", "this repo only; stop at 150k context");
   const text = readFileSync(join(records, "workstream-order", "51-x-O1", "brief.md"), "utf8");
-  ok("[MKT.SCRIPTS.764] green: the brief names the steps, the patch entries with their form and the limits", briefed.code === 0 && read().brief === "51-x-O1/brief.md" && /WRITE/.test(text) && /GENERATE · `build` · form: generated/.test(text) && /stop at 150k/.test(text), briefed.out + text);
+  ok("[MKT.SCRIPTS.764] green: the brief names the steps, the patch entries with their form and the limits", briefed.code === 0 && read().brief === "file:brief.md" && /WRITE/.test(text) && /GENERATE · `build` · form: generated/.test(text) && /stop at 150k/.test(text), briefed.out + text);
   const folded = run("report", "write", "51-x-O1", report);
-  ok("[MKT.SCRIPTS.764] green: the report folds into the order, its commits join the ledger and its unnamed list is shown", folded.code === 0 && read().report === "51-x-O1/report.md" && read().ledger.some((l) => l.commit === "abcdef1") && /the Offers construct/.test(folded.out), folded.out);
+  ok("[MKT.SCRIPTS.764] green: the report folds into the order, its commits join the ledger and its unnamed list is shown", folded.code === 0 && read().report === "file:report.md" && read().ledger.some((l) => l.commit === "abcdef1") && /the Offers construct/.test(folded.out), folded.out);
   writeFileSync(report, "---\npart: \"51-x-O1\"\n---\n");
   ok("[MKT.SCRIPTS.764] red: a report with no outcome or proof is refused", run("report", "write", "51-x-O1", report).code !== 0);
 }

@@ -2,12 +2,13 @@
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // The order records of a DOMAINS workstream: claim, steps, patch entries, review and usage, as files of the `spn-workstreams` dataset
-// (see the book's workstream chapter for the layout). Every write appends a line to the order's `events.jsonl`.
+// (see the book's workstream chapter for the layout). Every write goes through the dataset command and appends a line to the order's `events.jsonl`.
 // The pure parts take and return values and touch no file.
 
-import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { writeWhole } from "./workstream.ts";
+import { save } from "./workstream-records.ts";
 import { devexRepoOf } from "./kpis.ts";
 import { priceOf } from "./model-prices.ts";
 import type { Line } from "./cost.ts";
@@ -22,9 +23,11 @@ export const USAGE_FOLDER = "workstreams-usage";
 export const ENTRY_KINDS = ["PLANNED", "WRITTEN", "TRANSFORM", "GENERATE"] as const;
 export const OPERATIONS = ["ADD", "MODIFY", "REMOVE", "MOVE", "GENERATE"] as const;
 export const STEP_KINDS = ["WRITE", "GENERATE", "REVIEW", "TEST", "PROVE", "LAND"] as const;
-export const LENSES = ["strategy", "lead", "architect", "server-dev", "web-dev", "qa", "infra", "product", "ux", "ui", "marketing", "voice", "sales", "business", "growth", "support", "finance", "trust", "data", "ai", "partner"] as const;
+export const LENSES = ["STRATEGY", "LEAD", "ARCHITECT", "SERVER_DEV", "WEB_DEV", "QA", "INFRA", "PRODUCT", "UX", "UI", "MARKETING", "VOICE", "SALES", "BUSINESS", "GROWTH", "SUPPORT", "FINANCE", "TRUST", "DATA", "AI", "PARTNER"] as const;
 /** The stages a usage line may name: the contract's `SPDevExStageType`. */
 export const USAGE_STAGES = ["IDEATE", "DESIGN", "BUILD", "TEST", "DELIVER", "MEASURE", "OPERATE"] as const;
+/** A lens as the records hold it, whatever case or dash it was typed in: `server-dev` is `SERVER_DEV`. */
+export const lensOf = (typed: string): string => typed.trim().toUpperCase().replace(/-/g, "_");
 /** How long a claim holds, renewed by the claimant's push. */
 export const CLAIM_DAYS = 3;
 
@@ -67,15 +70,9 @@ export function readOrder(records: string, id: string): Order | null {
   try { return JSON.parse(readFileSync(orderFile(records, id), "utf8")) as Order; } catch { return null; }
 }
 
-export function writeOrder(records: string, order: Order): void {
-  writeWhole(orderFile(records, order.id), `${JSON.stringify(order, null, 2)}\n`);
-}
-
-/** A line of the order's event log: who did what, when. Append-only; the file is merged by union. */
-export function logEvent(records: string, id: string, by: string, at: string, what: string, detail: Record<string, unknown> = {}): void {
-  const file = join(orderDir(records, id), "events.jsonl");
-  mkdirSync(dirname(file), { recursive: true });
-  appendFileSync(file, `${JSON.stringify({ at, by, what, ...detail })}\n`);
+/** Writes an order through the dataset command, which refuses what its contract does not take, and appends its event line: who did what, when. A text (`brief`, `report`) is given as its file. */
+export function writeOrder(records: string, order: Order, by: string, what: string, detail: Record<string, unknown> = {}, texts: { brief?: string; report?: string } = {}): void {
+  save(records, "order", order, by, what, detail, texts);
 }
 
 /** The fields each kind of entry holds; the contract says a kind "leaves the rest out", so a field of another kind is refused. */
@@ -129,13 +126,16 @@ const seeded = (kind: string, text: string): Step => ({ text, kind, status: "TOD
 export const SEEDED_STEPS: readonly Step[] = [seeded("WRITE", "write the change on its branch"), seeded("REVIEW", "the change reviewer reads it whole; its findings are the proof"), seeded("TEST", "run the tier the change reaches"), seeded("LAND", "merge with the Change and Order trailers")];
 
 /** A new order of a change, PLANNED and no one's, with the seeded steps; `at` is its place among the workstream's orders, which its id carries. */
-export const newOrder = (workstream: string, changeId: string, at: number, over: { title: string; repo: string; dependsOn?: string[] }): Order => ({
+export const newOrder = (workstream: string, changeId: string, at: number, over: { title: string; repo: string; summary?: string | null; dependsOn?: string[] }): Order => ({
   id: `${workstream}-O${at}`, isActive: true, changeId, order: at, title: over.title, repo: over.repo, runner: null, claimedUntil: null, status: "PLANNED",
-  dependsOn: over.dependsOn ?? [], steps: SEEDED_STEPS.map((one) => ({ ...one })), ledger: [], brief: null, report: null,
+  dependsOn: over.dependsOn ?? [], steps: SEEDED_STEPS.map((one) => ({ ...one })), ledger: [], brief: null, report: null, summary: over.summary ?? null,
 });
 
 /** The text of a step that carries an approved line: its words, then the decision it comes from. The contract's step holds one text, so the decision's id stands at its end. */
 export const stepText = (words: string, decisionId: string): string => `${words.trim()} · decision ${decisionId}`;
+
+/** The decision a step carries a line of, by its id, or null for a step every order carries. */
+export const decisionOfStep = (step: Pick<Step, "text">): string | null => / · decision (\d+)$/.exec(step.text)?.[1] ?? null;
 
 /**
  * `order step add`: an approved line becomes a step of the order (RULE.DEVEX.WORKSPACE.811), placed before its REVIEW step so the review reads it; with no REVIEW step it is last.
@@ -195,7 +195,7 @@ export type Done = { message?: string; proof: string; by: string; at: string; le
 /**
  * `order step done <id> <n>`: the step is DONE with its proof. Three steps carry what they must:
  * - REVIEW (RULE.DEVEX.WORKSPACE.326, .773) refuses an order whose entries do not all name their kind and a form reason, and any entry still PLANNED (the code is not
- *   on its branch), and records the review (`--lens`, `--result`) and the branch with its base and head commits.
+ *   on its branch), and a reader who holds the order (RULE.DEVEX.WORKSPACE.812), and records the review (`--lens`, `--result`) and the branch with its base and head commits.
  * - LAND refuses while a REVIEW step stands undone or no review is recorded (F4.16), and records the merge commit.
  * - the order is LANDED once every step is done or dropped, and never while one is open or with no review recorded (RULE.DEVEX.WORKSPACE.811, .812).
  * - any other step refuses a step number out of range, a step already done, and an empty proof.
@@ -213,12 +213,13 @@ export function stepDone(order: Order, n: number, done: Done): { order: Order } 
     if (unformed.length) return { fault: `refuses the review: entr${unformed.length === 1 ? "y" : "ies"} ${unformed.join(", ")} name${unformed.length === 1 ? "s" : ""} no kind or no \`formReason\` (rule 773).` };
     const planned = (order.patch ?? []).flatMap((entry, i) => (entry.kind === "PLANNED" ? [i + 1] : []));
     if (planned.length) return { fault: `refuses the review: entr${planned.length === 1 ? "y" : "ies"} ${planned.join(", ")} still PLANNED; the code is written on the branch and recorded as WRITTEN, TRANSFORM or GENERATE before it is reviewed.` };
-    if (!present(done.lens) || !(LENSES as readonly string[]).includes(done.lens)) return { fault: `needs \`--lens\`, one of ${LENSES.join(", ")}.` };
+    if (!present(done.lens) || !(LENSES as readonly string[]).includes(lensOf(done.lens))) return { fault: `needs \`--lens\`, one of ${LENSES.join(", ")}.` };
+    if (done.by === order.runner) return { fault: `refuses the review: ${done.by} holds ${order.id}, and a review is read by someone who did not do the work (rule 812). Name its reader with \`--by\`: a teammate's GitHub handle, or the agent that read it, such as \`spn-change-reviewer\`.` };
     if (!present(done.result)) return { fault: "needs `--result`: what the review found." };
     const branch = done.branch ?? order.branch, base = done.base ?? order.baseCommit, head = done.head ?? order.headCommit;
     if ((order.patch ?? []).some((entry) => entry.kind === "WRITTEN") && (!present(branch) || !present(base) || !present(head)))
       return { fault: "the order holds WRITTEN entries, so the review needs `--branch`, `--base` and `--head`." };
-    next = { ...next, review: { lens: done.lens, by: done.by, at: done.at, result: done.result }, branch: branch ?? null, baseCommit: base ?? null, headCommit: head ?? null };
+    next = { ...next, review: { lens: lensOf(done.lens), by: done.by, at: done.at, result: done.result }, branch: branch ?? null, baseCommit: base ?? null, headCommit: head ?? null };
   } else if (step.kind === "LAND") {
     const open = order.steps.flatMap((one, i) => (one.kind === "REVIEW" && one.status === "TODO" ? [i + 1] : []));
     if (open.length) return { fault: `cannot land with the REVIEW step ${open.join(", ")} undone (F4.16).` };
@@ -382,32 +383,28 @@ export function allUsage(records: string): UsageLine[] {
 }
 
 /**
- * Appends a login's finished days to its part of the usage log (`before` is today, so a day still running is never written). The log is append-only and merged by
- * union, so a line is never rewritten: a person's day and stage is written once, and where more of it is found later (a turn that arrived after the day was written)
- * only the difference is appended as a further line, which every reader sums with the first. Returns what was appended.
+ * What a login's finished days still owe its part of the usage log, given the lines it holds (`before` is today, so a day still running is never written). The log is
+ * append-only and merged by union, so a line is never rewritten: a person's day and stage is written once, and where more of it is found later (a turn that arrived after
+ * the day was written) only the difference is owed as a further line, which every reader sums with the first.
  */
-export function appendUsage(records: string, login: string, lines: readonly UsageLine[], before: string): UsageLine[] {
-  const file = usageFile(records, login);
-  const sums = new Map<string, UsageLine>();
-  const legacy = new Set<string>();
+export function freshUsage(written: readonly UsageLine[], lines: readonly UsageLine[], before: string): UsageLine[] {
   const sum = (held: UsageLine | undefined, one: UsageLine): UsageLine => held ? { ...held, agentHours: held.agentHours + one.agentHours, tokensIn: held.tokensIn + one.tokensIn, tokensOut: held.tokensOut + one.tokensOut,
     cost: held.cost + one.cost, helperRuns: held.helperRuns + one.helperRuns, unpricedTurns: unpriced(held) + unpriced(one) } : { ...one };
-  for (const one of readUsage(file)) {
-    // A line with no workstream and no order is the whole of its day and stage where it was written before 30.0.1; the day is then held under the day and stage alone.
-    const whole = one.workstream == null && one.order == null;
-    if (whole) legacy.add(dayStageKey(one));
-    const key = whole ? dayStageKey(one) : usageKey(one);
-    sums.set(key, sum(sums.get(key), one));
-  }
-  // A day and stage that holds a whole line is differenced as one line (the groups of it summed), so a day written before 30.0.1 is never counted twice under its workstream and order.
-  const incoming = new Map<string, UsageLine>();
-  for (const one of lines) {
-    const whole = legacy.has(dayStageKey(one));
-    const key = whole ? dayStageKey(one) : usageKey(one);
-    incoming.set(key, sum(incoming.get(key), whole ? { ...one, workstream: null, deliverable: null, order: null } : one));
-  }
+  // A line written before 30.0.1 has neither member at all and is the whole of its day and stage; one with a null workstream is work outside a workstream, and stands beside the others.
+  const legacy = new Set(written.filter((one) => one.workstream === undefined && one.order === undefined).map(dayStageKey));
+  // A day and stage that holds a whole line is differenced as one line, its written lines and its new ones each summed, so it is never counted again under its workstreams and orders.
+  const group = (from: readonly UsageLine[]): Map<string, UsageLine> => {
+    const sums = new Map<string, UsageLine>();
+    for (const one of from) {
+      const whole = legacy.has(dayStageKey(one));
+      const key = whole ? dayStageKey(one) : usageKey(one);
+      sums.set(key, sum(sums.get(key), whole ? { ...one, workstream: null, deliverable: null, order: null } : one));
+    }
+    return sums;
+  };
+  const sums = group(written);
   const fresh: UsageLine[] = [];
-  for (const [key, one] of incoming) {
+  for (const [key, one] of group(lines)) {
     if (one.day >= before) continue;
     const held = sums.get(key);
     if (!held) { fresh.push(one); continue; }
@@ -415,28 +412,7 @@ export function appendUsage(records: string, login: string, lines: readonly Usag
       helperRuns: Math.max(0, one.helperRuns - held.helperRuns), unpricedTurns: Math.max(0, unpriced(one) - unpriced(held)) };
     if (more.agentHours > 0 || more.tokensIn > 0 || more.tokensOut > 0) fresh.push(more);
   }
-  if (fresh.length === 0) return [];
-  mkdirSync(dirname(file), { recursive: true });
-  appendFileSync(file, fresh.map((one) => `${JSON.stringify(one)}\n`).join(""));
-  registerUsagePart(records, login);
   return fresh;
-}
-
-/** The usage log's definition in the dataset's `definitions.json` and the login's part in its `files.jsonl`, so the provider and `data dataset check` see the lines. */
-export function registerUsagePart(records: string, login: string): void {
-  const definitions = join(dirname(records), "definitions.json");
-  if (existsSync(definitions)) {
-    const list = JSON.parse(readFileSync(definitions, "utf8")) as { code: string }[];
-    if (!list.some((one) => one.code === "WORKSTREAMS_USAGE")) {
-      list.push({ code: "WORKSTREAMS_USAGE", name: "Usage", description: "A person's day at a stage, rolled up from the machine's telemetry; one part for each login.", isActive: true, mtype: "CONTRACT",
-        contract: "SPDSTWorkstreamsUsage", layout: "LOG", partitionBy: "login", item: { titleFieldCode: "day", descriptionFieldCode: null, factFieldCodes: [], mediaFieldCode: null, sortFieldCode: null }, fields: [] } as never);
-      writeWhole(definitions, `${JSON.stringify(list, null, 2)}\n`);
-    }
-  }
-  const index = join(records, USAGE_FOLDER, "files.jsonl");
-  const held = existsSync(index) ? readFileSync(index, "utf8").split("\n").filter(Boolean) : [];
-  const name = JSON.stringify(`${login}.jsonl`);
-  if (!held.includes(name)) writeWhole(index, `${[...held, name].sort().join("\n")}\n`);
 }
 
 /** The union merge of a dataset's list files, written once beside the records so two clones' appended lines never conflict (F4.20). */

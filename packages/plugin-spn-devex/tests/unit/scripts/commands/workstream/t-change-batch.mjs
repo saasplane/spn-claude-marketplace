@@ -13,9 +13,11 @@ const records = join(root, "devex", "data", "datasets", "spn-workstreams", "reco
 for (const folder of ["workstream", "workstream-decision", "workstream-deliverable", "workstream-change"]) mkdirSync(join(records, folder), { recursive: true });
 const put = (folder, id, body) => writeFileSync(join(records, folder, `${id}.json`), JSON.stringify({ id, ...body }));
 put("workstream", "51", { subject: "x", owner: "ana" });
-put("workstream-decision", "1", { status: "ANSWERED" });
-put("workstream-decision", "2", { status: "OPEN" });
-put("workstream-deliverable", "1", {});
+put("workstream-decision", "1", { workstreamId: "51", status: "ANSWERED" });
+put("workstream-decision", "2", { workstreamId: "51", status: "OPEN" });
+mkdirSync(join(records, "workstream-page"), { recursive: true });
+put("workstream-page", "1", { workstreamId: "51", domain: "APPS" });
+put("workstream-deliverable", "1", { pageId: "1" });
 const git = join(root, "gitconfig-ana");
 writeFileSync(git, "[user]\n\temail = ana@example.com\n");
 const env = { GIT_CONFIG_GLOBAL: git };

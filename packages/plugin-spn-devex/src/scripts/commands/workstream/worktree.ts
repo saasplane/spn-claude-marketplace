@@ -8,16 +8,16 @@
 
 import { type Action, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { ownerOfSet, recordOwner, setOf } from "../../lib/worktree-owner.ts";
-import { writer } from "../../lib/workstream-records.ts";
+import { writer, workstreamOf } from "../../lib/workstream-records.ts";
 
 export const describe = "the owner of a workstream's worktree set";
 
 function setFor(args: string[]): { set: string; login: string } {
   const [workstream] = readWords(args).paths;
   if (!workstream) throw new UsageFault("needs a workstream, as its dataset id.");
-  const { root, login } = writer();
-  const set = setOf(root, workstream);
-  if (set === null) throw new UsageFault(`\`${workstream}\` is not \`<number>-<subject>\`.`);
+  const { root, records, login } = writer();
+  const set = setOf(root, workstream, workstreamOf(records, workstream)?.subject ?? null);
+  if (set === null) throw new UsageFault(`\`${workstream}\` is no workstream of the dataset and no \`<number>-<subject>\`.`);
   return { set, login };
 }
 

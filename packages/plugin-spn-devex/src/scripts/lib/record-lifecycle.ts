@@ -5,8 +5,10 @@
 // (F4.18, F4.16), and the one write a change takes from its orders, `moveChange`. The functions take the dataset's `records` folder.
 
 import { all, read, save } from "./workstream-records.ts";
-import { type Order, briefFault, briefText, logEvent, orderDir, ordersOf, readOrder, writeOrder } from "./order-records.ts";
-import { writeWhole } from "./workstream.ts";
+import { type Order, briefFault, briefText, ordersOf, readOrder, writeOrder } from "./order-records.ts";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 export type Wave = { tier: string; orders: Order[] };
 
@@ -51,15 +53,15 @@ export function releasePlan(records: string, workstream: string): { waves: Wave[
   return { waves };
 }
 
-/** One line for each wave, and the lines the release then needs: one approval, one full run and one pull request for each repository. */
+/** One line for each wave, and the lines the release then needs: one full run for each repository, each change's proof, one approval and one pull request each. */
 export function planLines(waves: readonly Wave[]): string[] {
   const out = waves.map((wave, i) => `wave ${i + 1} · ${wave.tier} · ${wave.orders.map((one) => `${one.id} (${one.repo || "no repository"})`).join(", ")}${wave.orders.length > 1 ? " · in parallel" : ""}`);
   const repos = [...new Set(waves.flatMap((wave) => wave.orders.map((one) => one.repo).filter(Boolean)))];
-  if (repos.length) out.push(`then one approval, one full run for each repository (${repos.join(", ")}), one pull request each, the tags, the ship`);
+  if (repos.length) out.push(`then one full run for each repository (${repos.join(", ")}), each change's proof, one approval, one pull request each, the tags, the ship`);
   return out;
 }
 
-/** What stops a close, one line each: an OPEN decision, a change running or LANDED and in no SHIPPED release, a workstream whose Overview names no measure and no reason for none. */
+/** What stops a close, one line each: an OPEN decision, a change not shipped or LANDED and in no SHIPPED release, an order neither landed nor stopped, a workstream whose Overview names no measure and no reason for none. */
 export function closeFaults(records: string, workstream: string): string[] {
   const faults: string[] = [];
   const decisions = all<any>(records, "decision").filter((one) => one.workstreamId === workstream && one.isActive !== false);
@@ -68,10 +70,12 @@ export function closeFaults(records: string, workstream: string): string[] {
   }
   const releases = all<any>(records, "release").filter((one) => one.workstreamId === workstream);
   for (const one of all<any>(records, "change").filter((c) => c.workstreamId === workstream && c.isActive !== false)) {
-    if (one.status === "RUNNING") faults.push(`${one.id} is still RUNNING`);
+    if (["ASKED", "PLANNED", "RUNNING"].includes(one.status)) faults.push(`change ${one.id} is still ${one.status}`);
     else if (one.status === "LANDED") faults.push(`${one.id} has LANDED and no SHIPPED release carries it`);
     else if (one.status === "SHIPPED" && !releases.some((r) => r.status === "SHIPPED" && r.changeIds.includes(one.id))) faults.push(`${one.id} is SHIPPED in no SHIPPED release`);
   }
+  for (const one of ordersOf(records, workstream).map((id) => readOrder(records, id)))
+    if (one !== null && one.isActive !== false && one.status !== "LANDED" && one.status !== "STOPPED") faults.push(`order ${one.id} is still ${one.status}`);
   const overview = read<any>(records, "overview", workstream);
   const measures = all<any>(records, "measure").filter((one) => one.workstreamId === workstream && one.isActive !== false);
   if (overview === null) faults.push("it has no Overview: `workstream overview write` says its goal, its done when and the KPIs it moves, or why none");
@@ -101,17 +105,22 @@ export function handoverText(records: string, workstream: string, since: string 
 export const isRecordWorkstream = (records: string, workstream: string): boolean => all<any>(records, "workstream").some((one) => one.id === workstream);
 
 /**
- * A fault, or null: the go may start. A release of the workstream is APPROVED and not shipped, and the plan has an order to run; one release is open at a time, so the
- * approved one is the release the go runs.
+ * A fault, or null: the go may start, where the plan has an order to run. The order of the work is build, proof, then the release: a change's orders run and land, its
+ * proof is written, and the owner then approves the release that carries it, so a go waits for no release.
  */
 export function startFault(records: string, workstream: string): string | null {
-  const open = all<any>(records, "release").filter((one) => one.workstreamId === workstream && one.status !== "SHIPPED" && one.isActive !== false);
-  if (!open.length) return "no release is planned: `workstream release plan` first.";
-  const approved = open.find((one) => one.status === "APPROVED");
-  if (!approved) return `${open[0].id} is ${open[0].status}; the owner approves it (\`workstream release approve\`) before the go starts.`;
   const plan = releasePlan(records, workstream);
   if ("fault" in plan) return plan.fault;
-  return plan.waves.length ? null : "no order is waiting.";
+  return plan.waves.length ? null : "no order is waiting: `workstream order add <change-id>` makes one.";
+}
+
+/** Writes an order's brief from its steps and patch entries, a text of its record, through the dataset command. */
+export function writeBrief(records: string, order: Order, opts: { model: string; limits: string }, by: string, detail: Record<string, unknown> = {}): void {
+  const folder = mkdtempSync(join(tmpdir(), "spn-brief-"));
+  try {
+    writeFileSync(join(folder, "brief.md"), briefText(order, opts));
+    writeOrder(records, order, by, "brief", { model: opts.model, ...detail }, { brief: join(folder, "brief.md") });
+  } finally { rmSync(folder, { recursive: true, force: true }); }
 }
 
 /** The briefs a go writes: one `brief.md` for each open order that has none, with the model and limits given. Returns the ids written, or a fault. */
@@ -122,9 +131,7 @@ export function writeBriefs(records: string, workstream: string, opts: { model: 
   for (const order of plan.waves.flatMap((wave) => wave.orders).filter((one) => !one.brief)) {
     const fault = briefFault(order, opts);
     if (fault) return { fault: `${order.id}: ${fault}` };
-    writeWhole(`${orderDir(records, order.id)}/brief.md`, briefText(order, opts));
-    writeOrder(records, { ...order, brief: `${order.id}/brief.md` });
-    logEvent(records, order.id, by, new Date().toISOString(), "brief", { model: opts.model, by: "go write" });
+    writeBrief(records, order, opts, by, { from: "go write" });
     written.push(order.id);
   }
   return { written };
@@ -157,8 +164,7 @@ export function moveOrders(records: string, workstream: string, from: "RUNNING" 
   for (const id of ordersOf(records, workstream)) {
     const order = readOrder(records, id);
     if (order === null || order.status !== from) continue;
-    writeOrder(records, { ...order, status: to });
-    logEvent(records, id, by, new Date().toISOString(), to === "HELD" ? "hold" : "resume", { reason, by: "go" });
+    writeOrder(records, { ...order, status: to }, by, to === "HELD" ? "hold" : "resume", { reason, from: "go" });
     moved.push(id);
   }
   return moved;

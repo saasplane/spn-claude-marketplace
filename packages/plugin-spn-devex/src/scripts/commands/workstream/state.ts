@@ -1,26 +1,29 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The commands
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
+//   spn-devex workstream state set <workstream> OPEN|PAUSED|BACKLOG --words "…"   move a workstream of the dataset
 //   spn-devex workstream state check [<workstream>] [--facts] [--json]  whether each open and backlog workstream is whole
 //
-// WHERE THINGS STAND IS READ BY `workstream status`, never by this command (RULE.DEVEX.WORKSPACE.790): change and read are kept apart, so `state` only checks.
+// WHERE THINGS STAND IS READ BY `workstream status`, never by this command (RULE.DEVEX.WORKSPACE.790): change and read are kept apart: `set` changes
+// a workstream of the dataset, and `check` reads.
 // `check` exits 1 on a finding. `--facts` also names each fact whose source moved since its pin, as a
 // note that never fails the check.
 
 import { readdirSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
-import { type Action, FLAG, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { TERMINAL } from "../../checks/arc-status.ts";
 import { checkWorkstream, staleFacts } from "../../checks/workstream-state.ts";
 import {
   arcIdsOf, arcStatus, doneOf, logFileOf, markdownArcsOf, notesDirOf, readArc, readJsonl, readQuestions, stateOfRow, suggestionsFileOf, workspaceOf, workstreamsOf, writeOpenBlocks,
 } from "../../lib/workstream.ts";
 import { type ArcData, type LogLine, type Suggestion } from "../../lib/workstream-schema.ts";
+import { WORKSTREAM_STATUS, oneOf, ownerFault, save, today, workstreamOf, writer } from "../../lib/workstream-records.ts";
 import { workstreamNamed } from "./_shared.ts";
 import { correctionsOf, type Corrections } from "./correction.ts";
 import { decisionsOf } from "./decision.ts";
 
-export const describe = "whether a workstream is whole";
+export const describe = "a workstream's state: set it, or check that the workstream is whole";
 
 export type Standing = {
   workstream: string; moved: boolean;
@@ -134,6 +137,24 @@ function check(args: string[]): number {
   return findings.length ? 1 : 0;
 }
 
+/** `state set`: a workstream of the dataset moves between OPEN, PAUSED and BACKLOG by its owner's word; CLOSED is the close gate's alone. */
+function set(args: string[]): number {
+  const words = readWords(args, { words: VALUE });
+  const [workstream, to] = words.paths;
+  if (!workstream) throw new UsageFault("needs a workstream, as its dataset id.");
+  const { records, login } = writer();
+  const fault = ownerFault(records, workstream, login, "its state");
+  if (fault) throw new UsageFault(fault);
+  const status = oneOf(to ?? null, WORKSTREAM_STATUS.filter((one) => one !== "CLOSED"), "a state");
+  if (!words.value("words")?.trim()) throw new UsageFault("needs `--words`: why it moves, in the words it was asked in.");
+  const held = workstreamOf(records, workstream);
+  if (held.status === "CLOSED" || held.status === status) throw new UsageFault(`${workstream} is already ${held.status}.`);
+  save(records, "workstream", { ...held, status, updatedAt: today() }, login, "state set", { from: held.status, to: status, words: words.value("words")!.trim() });
+  console.log(`ok · ${workstream} is ${status}`);
+  return 0;
+}
+
 export const actions: Record<string, Action> = {
+  set: { describe: "move a workstream of the dataset (the owner's) between OPEN, PAUSED and BACKLOG, with the words that say why; `workstream close` closes one", usage: "<workstream> OPEN|PAUSED|BACKLOG --words \"…\"", run: set },
   check: { describe: "whether each open and backlog workstream is whole: its data, previews, samples, notes folders, stamps, cards and step files", usage: "[<workstream>] [--facts] [--json]", run: check },
 };

@@ -3,16 +3,17 @@
 //
 // The records of a workstream of the `spn-workstreams` dataset, as Support's contracts hold them: the Workstream, its Overview, its Pages, their Deliverables, its
 // Decisions, Changes, Releases and Measures, its Samples, Orders and Facts. A record is one file of its record type's folder, the type's code in lowercase with dashes
-// (`WORKSTREAM_PAGE` is `records/workstream-page/<id>.json`), and its id is a digit string: a workstream's is its number, an Overview's is its workstream's, and every
-// other id is one past the highest its type holds. Every record is written through the dataset command, `spnutils data record add|update`, which checks it against its
+// (`WORKSTREAM_PAGE` is `records/workstream-page/<id>.json`), and its id is a digit string: a workstream's is its number, an Overview's is its workstream's, an
+// order's is its workstream's and its number there (`55-O2`), and every other id is one past the highest its type holds on any branch. Every record is written through the dataset command, `spnutils data record add|update|append`, which checks it against its
 // contract and writes nothing it refuses, a text member as `@<file>`; each write then appends a line of `by` and `at` to the record's `events.jsonl`
 // (RULE.DEVEX.WORKSPACE.732), and there is no other way to change a record. The person is the GitHub handle (`person.ts`). The pure parts take and return values.
 
 import { execFileSync } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { writeWhole } from "./workstream.ts";
 import { ensureUnion } from "./order-records.ts";
+import { topLineOnBranches, topOnBranches } from "./workstream-number.ts";
 
 /** The dataset every workstream record belongs to: its code, as `spnutils data record` takes it. */
 export const DATASET_CODE = "spn-workstreams";
@@ -31,6 +32,7 @@ export const CODES = {
   order: "WORKSTREAM_ORDER",
   fact: "WORKSTREAM_FACT",
   correction: "WORKSTREAMS_CORRECTION",
+  usage: "WORKSTREAMS_USAGE",
 } as const;
 export type RecordType = keyof typeof CODES;
 
@@ -60,7 +62,7 @@ export const recordFile = (records: string, type: RecordType, id: string): strin
 /** Whether an id is a digit string, as every id of the dataset is (`55`, never `055` or `55-search`). */
 export const isDigitId = (id: unknown): id is string => typeof id === "string" && /^(0|[1-9]\d*)$/.test(id);
 
-/** The next id of a record type: one past the highest digit id its folder holds, as a digit string; `1` for an empty one. */
+/** The next id of a record type: one past the highest digit id its folder holds, here or on any local or origin branch, as a digit string; `1` for an empty one. */
 export function nextId(records: string, type: RecordType): string {
   let top = 0;
   try {
@@ -69,7 +71,7 @@ export function nextId(records: string, type: RecordType): string {
       if (made) top = Math.max(top, Number(made[1]));
     }
   } catch { /* none yet */ }
-  return String(top + 1);
+  return String(Math.max(top, topOnBranches(records, folderOf(type), /^(\d+)\.json$/)) + 1);
 }
 
 export function read<T = any>(records: string, type: RecordType, id: string): T | null {
@@ -92,7 +94,7 @@ export const repositoryOf = (records: string): string => dirname(dirname(dirname
  * `data record update <dataset> <CODE> <id> --set …`. A member is set as JSON (`title="Search"`, `order=2`, `deliverableIds=["3"]`), so a digit string stays a string;
  * a text member takes `@<file>` from `texts`, is cleared with `null` on an add that gives none, and is left as it stands on an update that gives none.
  */
-export function writeWords(type: RecordType, record: Record<string, unknown>, isNew: boolean, texts: Record<string, string> = {}): string[] {
+export function writeWords(type: RecordType, record: object & { id?: string }, isNew: boolean, texts: Record<string, string> = {}): string[] {
   const id = String(record.id);
   const textMembers = TEXT_MEMBERS[type] ?? [];
   const sets: string[] = [];
@@ -108,19 +110,27 @@ export function writeWords(type: RecordType, record: Record<string, unknown>, is
   return [...head, ...sets.flatMap((one) => ["--set", one])];
 }
 
+/** Runs the dataset command in the checkout the records stand in; a refusal of it is the command's refusal, in its words, and nothing is written. */
+function runDataset(records: string, words: string[], what: string): void {
+  try {
+    execFileSync("spnutils", words, { cwd: repositoryOf(records), encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 16 * 1024 * 1024, timeout: 120_000 });
+  } catch (thrown) {
+    const said = String((thrown as { stderr?: string }).stderr ?? "").trim() || String((thrown as { stdout?: string }).stdout ?? "").trim() || (thrown as Error).message;
+    throw new UsageFault(`writes no ${what}: the dataset command refused it:\n${said}`);
+  }
+}
+
+/** An order's id: its workstream's and its number there, `55-O2`. Every other record's is a digit string. */
+const isRecordId = (type: RecordType, id: string): boolean => (type === "order" ? /^.+-O[1-9]\d*$/.test(id) : isDigitId(id));
+
 /**
  * Writes a record through the dataset command (add when its folder holds no file of its id, else update), then appends the event line: who did what, when.
  * A refusal of the dataset command is the command's refusal, in its words, and nothing is written.
  */
-export function save(records: string, type: RecordType, record: { id: string } & Record<string, unknown>, by: string, what: string, detail: Record<string, unknown> = {}, texts: Record<string, string> = {}): void {
-  if (!isDigitId(record.id)) throw new UsageFault(`writes no ${CODES[type]}: \`${record.id}\` is no digit string, and every id of the dataset is one.`);
+export function save(records: string, type: RecordType, record: { id: string }, by: string, what: string, detail: Record<string, unknown> = {}, texts: Record<string, string> = {}): void {
+  if (!isRecordId(type, record.id)) throw new UsageFault(`writes no ${CODES[type]}: \`${record.id}\` is no ${type === "order" ? "order id, `<workstream>-O<n>`" : "digit string, and every id of the dataset is one"}.`);
   const isNew = !existsSync(recordFile(records, type, record.id));
-  try {
-    execFileSync("spnutils", writeWords(type, record, isNew, texts), { cwd: repositoryOf(records), encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 16 * 1024 * 1024, timeout: 120_000 });
-  } catch (thrown) {
-    const said = String((thrown as { stderr?: string }).stderr ?? "").trim() || String((thrown as { stdout?: string }).stdout ?? "").trim() || (thrown as Error).message;
-    throw new UsageFault(`writes no ${CODES[type]} ${record.id}: the dataset command refused it:\n${said}`);
-  }
+  runDataset(records, writeWords(type, record, isNew, texts), `${CODES[type]} ${record.id}`);
   const log = join(records, folderOf(type), record.id, "events.jsonl");
   mkdirSync(dirname(log), { recursive: true });
   appendFileSync(log, `${JSON.stringify({ at: new Date().toISOString(), by, what, ...detail })}\n`);
@@ -135,6 +145,25 @@ export const workstreamOf = (records: string, workstream: string): any => read(r
 export function datasetFault(records: string, workstream: string): string | null {
   if (workstreamOf(records, workstream) !== null) return null;
   return `finds no workstream \`${workstream}\` in the dataset.${/^\d+$/.test(workstream) && isDigitId(workstream) ? "" : " A workstream of the old shape is written by its arc, row and sheet commands."}`;
+}
+
+/** The workstream a record of the dataset belongs to: its own `workstreamId`, or its page's, or its deliverable's page's; null where the chain breaks. */
+export function workstreamOwning(records: string, record: any): string | null {
+  if (typeof record?.workstreamId === "string") return record.workstreamId;
+  if (typeof record?.pageId === "string") return workstreamOwning(records, read(records, "page", record.pageId));
+  if (typeof record?.deliverableId === "string") return workstreamOwning(records, read(records, "deliverable", record.deliverableId));
+  return null;
+}
+
+/** A fault, or null: each id names a record of the type, and of this workstream, never another's. */
+export function outsideFault(records: string, workstream: string, type: "decision" | "deliverable" | "change" | "release", ids: readonly string[]): string | null {
+  for (const id of ids) {
+    const one = read(records, type, id);
+    if (one === null) return `finds no ${type} \`${id}\`.`;
+    const owner = workstreamOwning(records, one);
+    if (owner !== workstream) return `${type} ${id} is workstream ${owner ?? "none"}'s, not ${workstream}'s.`;
+  }
+  return null;
 }
 
 /** A fault, or null: the workstream record names `login` as its owner. */
@@ -213,37 +242,24 @@ export function supportAtLeast(major: number, minor: number, patch: number, pin:
   return c >= patch;
 }
 
-/** The LOG record types: a part for each workstream, `<folder>/<workstreamId>.jsonl`, listed in `files.jsonl`, appended and merged by union. */
-const LOGS = {
-  fact: { code: CODES.fact, name: "Facts", description: "A fact read while ideating, pinned to its commit; one part for each workstream.", contract: "SPDSTWorkstreamFact", title: "fact" },
-  correction: { code: CODES.correction, name: "Corrections", description: "A correction the developer made on something already answered; one part for each workstream.", contract: "SPDSTWorkstreamsCorrection", title: "said" },
-} as const;
-
-/** One line of a LOG type's part for a workstream: its id (one past the highest id any part holds, a digit string), the line, the definition and the part listed. Returns the id. */
-export function appendLog(records: string, type: "fact" | "correction", workstream: string, line: Record<string, unknown>): string {
+/**
+ * Lines of a LOG type, appended through the dataset command to the parts their partition names (a workstream's facts and corrections, a login's usage), each with the
+ * next id of the type: one past the highest any part holds, here or on any branch, as a digit string. Returns the ids.
+ */
+export function appendLog(records: string, type: "fact" | "correction" | "usage", lines: readonly object[]): string[] {
+  if (!lines.length) return [];
   const folder = join(records, folderOf(type));
-  let top = 0;
+  let top = topLineOnBranches(records, folderOf(type));
   try {
     for (const name of readdirSync(folder).filter((one) => one.endsWith(".jsonl") && one !== "files.jsonl"))
-      for (const held of readFileSync(join(folder, name), "utf8").split("\n")) { const made = /^\{"id":"(\d+)"/.exec(held); if (made) top = Math.max(top, Number(made[1])); }
+      for (const held of readFileSync(join(folder, name), "utf8").split("\n")) top = Math.max(top, Number(/"id": ?"(\d+)"/.exec(held)?.[1] ?? 0));
   } catch { /* none yet */ }
-  const id = String(top + 1);
-  mkdirSync(folder, { recursive: true });
-  appendFileSync(join(folder, `${workstream}.jsonl`), `${JSON.stringify({ id, isActive: true, ...line })}\n`);
-  const index = join(folder, "files.jsonl");
-  const listed = existsSync(index) ? readFileSync(index, "utf8").split("\n").filter(Boolean) : [];
-  const name = JSON.stringify(`${workstream}.jsonl`);
-  if (!listed.includes(name)) writeWhole(index, `${[...listed, name].sort().join("\n")}\n`);
-  const definitions = join(dirname(records), "definitions.json");
-  const log = LOGS[type];
-  if (existsSync(definitions)) {
-    const list = JSON.parse(readFileSync(definitions, "utf8")) as { code: string }[];
-    if (!list.some((one) => one.code === log.code)) {
-      list.push({ code: log.code, name: log.name, description: log.description, isActive: true, mtype: "CONTRACT", contract: log.contract, layout: "LOG", partitionBy: "workstreamId",
-        item: { titleFieldCode: log.title, descriptionFieldCode: null, factFieldCodes: [], mediaFieldCode: null, sortFieldCode: null }, fields: [] } as never);
-      writeWhole(definitions, `${JSON.stringify(list, null, 2)}\n`);
-    }
-  }
+  const made = lines.map((line, at) => ({ id: String(top + at + 1), isActive: true, ...line }));
+  const batch = mkdtempSync(join(tmpdir(), "spn-log-"));
+  try {
+    writeFileSync(join(batch, "lines.jsonl"), made.map((one) => `${JSON.stringify(one)}\n`).join(""));
+    runDataset(records, ["data", "record", "append", DATASET_CODE, CODES[type], "--file", join(batch, "lines.jsonl")], CODES[type]);
+  } finally { rmSync(batch, { recursive: true, force: true }); }
   ensureUnion(records);
-  return id;
+  return made.map((one) => one.id);
 }

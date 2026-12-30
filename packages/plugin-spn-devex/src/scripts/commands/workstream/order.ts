@@ -1,7 +1,7 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An order's `patch/` holds entries (RULE.DEVEX.WORKSPACE.326)
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-//   spn-devex workstream order add <change-id> --repo <repo> [--title "…"] [--after <order-id>,…]
+//   spn-devex workstream order add <change-id> --repo <repo> [--title "…"] [--summary "…"] [--after <order-id>,…]
 //   spn-devex workstream order claim|take|hold|stop <order-id> …
 //   spn-devex workstream order entry add <order-id> --kind PLANNED|WRITTEN|TRANSFORM|GENERATE --form-reason "…" …
 //   spn-devex workstream order step add <order-id> --words "…" --decision <id> [--kind WRITE|GENERATE|TEST|PROVE]
@@ -18,18 +18,20 @@
 import { recordCommandTimings } from "../../lib/command-timing.ts";
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { type Action, UsageFault, VALUE, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { readLines } from "../../lib/cost.ts";
 import { currentPerson } from "../../lib/person.ts";
 import { readFileSync } from "node:fs";
-import { workspaceOf, writeWhole } from "../../lib/workstream.ts";
+import { workspaceOf } from "../../lib/workstream.ts";
 import { shareWhenDone } from "../../lib/record-share.ts";
-import { moveChange } from "../../lib/record-lifecycle.ts";
-import { listFrom, read } from "../../lib/workstream-records.ts";
+import { moveChange, writeBrief } from "../../lib/record-lifecycle.ts";
+import { appendLog, listFrom, read, workstreamOf } from "../../lib/workstream-records.ts";
+import { topOnBranches } from "../../lib/workstream-number.ts";
+import { setOf } from "../../lib/worktree-owner.ts";
 import { frontMatter } from "../../lib/front-matter.ts";
 import {
-  type Entry, type Order, addEntry, briefFault, briefText, foldReport, appendUsage, claim, claimantFault, ensureUnion, logEvent, orderDir, readOrder, recordsOf, stepDone, stepDrop, take, usageLines, usageStage, writeOrder, newOrder, ordersOf, stepAdd,
+  type Entry, type Order, addEntry, briefFault, foldReport, claim, claimantFault, ensureUnion, orderDir, readOrder, readUsage, usageFile, freshUsage, recordsOf, stepDone, stepDrop, take, usageLines, usageStage, writeOrder, newOrder, ordersOf, stepAdd,
 } from "../../lib/order-records.ts";
 
 const readJsonSafe = (path: string): any => { try { return JSON.parse(readFileSync(path, "utf8")); } catch { return null; } };
@@ -54,10 +56,9 @@ const orderNamed = (records: string, id: string | undefined): Order => {
   return order;
 };
 
-const saved = (records: string, order: Order, by: string, what: string, detail: Record<string, unknown> = {}): "RUNNING" | "LANDED" | null => {
+const saved = (records: string, order: Order, by: string, what: string, detail: Record<string, unknown> = {}, texts: { brief?: string; report?: string } = {}): "RUNNING" | "LANDED" | null => {
   const moved = moveChange(records, order, by);
-  writeOrder(records, order);
-  logEvent(records, order.id, by, new Date().toISOString(), what, detail);
+  writeOrder(records, order, by, what, detail, texts);
   return moved;
 };
 
@@ -72,9 +73,15 @@ const must = <T extends object>(result: T | { fault: string }): T => {
   return result;
 };
 
+/** The next order number of a workstream: one past the highest its orders carry, here or on any branch. */
+export function nextOrder(records: string, workstream: string): number {
+  const here = ordersOf(records, workstream).reduce((most, id) => Math.max(most, Number(/-O(\d+)$/.exec(id)?.[1] ?? 0)), 0);
+  return Math.max(here, topOnBranches(records, "workstream-order", new RegExp(`^${workstream}-O(\\d+)\\.json$`))) + 1;
+}
+
 /** `order add`: one more order of a change that has not landed, for one repository, with the steps every order carries; its approved lines are added after by `order step add`. */
 function addRun(args: string[]): number {
-  const words = readWords(args, { repo: VALUE, title: VALUE, after: VALUE });
+  const words = readWords(args, { repo: VALUE, title: VALUE, summary: VALUE, after: VALUE });
   const { records, login } = where();
   const change = words.paths[0] ? read<any>(records, "change", words.paths[0]) : null;
   if (!change || change.isActive === false) throw new UsageFault("needs the id of a change of the dataset (`change open` makes one).");
@@ -84,10 +91,8 @@ function addRun(args: string[]): number {
   const held = ordersOf(records, change.workstreamId), after = listFrom(words.value("after"));
   const outside = after.filter((id) => !held.includes(id));
   if (outside.length) throw new UsageFault(`\`--after\` names ${outside.join(", ")}, no order of ${change.workstreamId}.`);
-  const top = held.reduce((most, id) => Math.max(most, Number(/-O(\d+)$/.exec(id)?.[1] ?? 0)), 0);
-  const order = newOrder(change.workstreamId, change.id, top + 1, { title: words.value("title")?.trim() || change.words, repo, dependsOn: after });
-  writeOrder(records, order);
-  logEvent(records, order.id, login, new Date().toISOString(), "created", { change: change.id });
+  const order = newOrder(change.workstreamId, change.id, nextOrder(records, change.workstreamId), { title: words.value("title")?.trim() || change.words, summary: words.value("summary")?.trim() || null, repo, dependsOn: after });
+  writeOrder(records, order, login, "created", { change: change.id });
   console.log(`ok · order ${order.id} · change ${change.id} · ${repo} · ${order.steps.length} steps`);
   return 0;
 }
@@ -104,8 +109,7 @@ function stepAddRun(args: string[]): number {
   if (decision.status !== "ANSWERED") throw new UsageFault(`${id} is ${decision.status}; a step carries a line of an ANSWERED decision.`);
   if (!change.isFix && !change.decisionIds.includes(id)) throw new UsageFault(`change ${change.id} does not rest on decision ${id}; the line goes on an order of a change opened from it.`);
   const { order: next, n } = must(stepAdd(order, words.value("words") ?? "", id, (words.value("kind") ?? "WRITE").toUpperCase()));
-  writeOrder(records, next);
-  logEvent(records, order.id, login, new Date().toISOString(), "step add", { step: n, decision: id });
+  writeOrder(records, next, login, "step add", { step: n, decision: id });
   console.log(`ok · ${order.id} step ${n} added · decision ${id}`);
   return 0;
 }
@@ -166,25 +170,31 @@ function entryRun(args: string[]): number {
 
 function stepRun(args: string[]): number {
   if (args[0] === "add") return stepAddRun(args);
-  const words = readWords(args, { proof: VALUE, reason: VALUE, lens: VALUE, result: VALUE, branch: VALUE, base: VALUE, head: VALUE, merge: VALUE, commit: VALUE });
+  const words = readWords(args, { proof: VALUE, reason: VALUE, lens: VALUE, by: VALUE, result: VALUE, branch: VALUE, base: VALUE, head: VALUE, merge: VALUE, commit: VALUE });
   const [verb, id, number] = words.paths;
   if (verb !== "done" && verb !== "drop") throw new UsageFault("takes `add <order-id>`, `done <order-id> <n>` or `drop <order-id> <n>`.");
   const n = Number(number);
   if (!Number.isInteger(n) || n < 1) throw new UsageFault("needs the step's number, counted from 1.");
   const { root, records, login } = where();
   const order = orderNamed(records, id);
-  claimedBy(order, login);
+  // A REVIEW IS READ BY SOMEONE WHO DID NOT DO THE WORK (RULE.DEVEX.WORKSPACE.812): another login records their own, or the claimant names the reader with `--by`.
+  const reviewing = verb === "done" && order.steps[n - 1]?.kind === "REVIEW";
+  if (words.given("by") && !reviewing) throw new UsageFault("`--by` names the reader of a REVIEW step; any other step is its claimant's.");
+  const reader = words.value("by")?.trim() || login;
+  if (!/^[A-Za-z0-9][A-Za-z0-9-]*$/.test(reader)) throw new UsageFault("`--by` is a GitHub handle, or the name of the agent that read it.");
+  if (!reviewing || order.runner === null) claimedBy(order, login);
   const at = new Date().toISOString();
   let message: string | undefined;
   if (verb === "done" && words.value("merge")) {
-    const roots = [join(root, order.repo), join(root, ".worktrees", id.replace(/-O\d+$/, ""), order.repo)];
+    const workstream = id.replace(/-O\d+$/, ""), set = setOf(root, workstream, workstreamOf(records, workstream)?.subject ?? null);
+    const roots = [join(root, order.repo), ...(set ? [join(set, order.repo)] : [])];
     for (const dir of roots) {
       try { message = execFileSync("git", ["-C", dir, "log", "-1", "--format=%B", words.value("merge") as string], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }); break; } catch { /* not this checkout */ }
     }
   }
   const result = verb === "drop"
     ? stepDrop(order, n, words.value("reason") ?? "", login, at)
-    : stepDone(order, n, { message, proof: words.value("proof") ?? "", by: login, at, lens: words.value("lens") ?? undefined, result: words.value("result") ?? undefined,
+    : stepDone(order, n, { message, proof: words.value("proof") ?? "", by: reader, at, lens: words.value("lens") ?? undefined, result: words.value("result") ?? undefined,
         branch: words.value("branch") ?? undefined, base: words.value("base") ?? undefined, head: words.value("head") ?? undefined, merge: words.value("merge") ?? undefined,
         commits: words.values("commit").map((one) => { const [repo, commit] = one.split("="); return { repo, commit }; }) });
   const next = must(result).order;
@@ -215,7 +225,8 @@ function usageRun(): number {
     .map((one) => ({ ...one, stage: usageStage(one, one.part !== null && /-O\d+$/.test(one.part) ? "BUILD" : "IDEATE") }));
   ensureUnion(records);
   // A finished day is written once; a turn that arrives after its day was written is appended as the difference, so a day can still grow. Today is never written.
-  const fresh = appendUsage(records, login, usageLines(own, login, "IDEATE", dayOf), today);
+  const fresh = freshUsage(readUsage(usageFile(records, login)), usageLines(own, login, "IDEATE", dayOf), today);
+  appendLog(records, "usage", fresh);
   recordCommandTimings(root);
   console.log(`ok · usage appended for ${login}: ${fresh.length ? `${fresh.length} line(s), ${fresh.slice(0, 4).map((one) => `${one.day} ${one.stage}`).join(", ")}${fresh.length > 4 ? ", …" : ""}` : "no finished day to add"}`);
   return 0;
@@ -230,8 +241,7 @@ function briefRun(args: string[]): number {
   const opts = { model: words.value("model") ?? "", limits: words.value("limits") ?? "" };
   const fault = briefFault(order, opts);
   if (fault) throw new UsageFault(fault);
-  writeWhole(join(orderDir(records, order.id), "brief.md"), briefText(order, opts));
-  saved(records, { ...order, brief: `${order.id}/brief.md` }, login, "brief", { model: opts.model });
+  writeBrief(records, order, opts, login);
   console.log(`ok · ${order.id} brief written to ${join(orderDir(records, order.id), "brief.md")}`);
   return 0;
 }
@@ -249,21 +259,20 @@ function reportRun(args: string[]): number {
   const meta = frontMatter(text);
   if (meta === null) throw new UsageFault("the report opens with no front matter between two `---` lines.");
   const folded = must(foldReport(order, meta));
-  writeWhole(join(orderDir(records, order.id), "report.md"), text);
-  saved(records, { ...folded.order, report: `${order.id}/report.md` }, login, "report", { outcome: meta.outcome as string, unnamed: folded.unnamed.length });
+  saved(records, folded.order, login, "report", { outcome: meta.outcome as string, unnamed: folded.unnamed.length }, { report: resolve(file) });
   console.log(`ok · ${order.id} report folded (${String(meta.outcome)})`);
   if (folded.unnamed.length) console.log(`unnamed, to answer before new work:\n${folded.unnamed.map((one) => `  - ${one}`).join("\n")}`);
   return 0;
 }
 
 export const actions: Record<string, Action> = {
-  add: { describe: "add an order to a change that has not landed, for one repository, with the steps every order carries", usage: "<change-id> --repo <repo> [--title <text>] [--after <order-id>,…]", run: addRun },
+  add: { describe: "add an order to a change that has not landed, for one repository, with the steps every order carries", usage: "<change-id> --repo <repo> [--title <text>] [--summary <text>] [--after <order-id>,…]", run: addRun },
   claim: { describe: "claim an order for three days", usage: "<order-id>", run: claimRun },
   take: { describe: "take an order another holds, with the reason", usage: "<order-id> --reason <why>", run: takeRun },
   hold: { describe: "hold an order while an ask changes what it builds", usage: "<order-id> --reason <why>", run: stop("HELD") },
   stop: { describe: "stop an order cut short", usage: "<order-id> --reason <why>", run: stop("STOPPED") },
   entry: { describe: "add a patch entry (PLANNED, WRITTEN, TRANSFORM or GENERATE) with the line on why it took that form", usage: "add <order-id> --kind <kind> --form-reason <why> [--repo --path --operation --reason --deliverable --branch --base --head --script --input --scope --dry-run-report --command]", run: entryRun },
-  step: { describe: "add an approved line of a decision as a step, before the review; mark a step done with its proof (REVIEW records the review, LAND the merge commit), or drop it with its reason", usage: "add <order-id> --words <text> --decision <id> [--kind WRITE|GENERATE|TEST|PROVE] | done|drop <order-id> <n> --proof <text> | --reason <text> [--lens --result --branch --base --head --merge --commit <repo>=<sha>]", run: stepRun },
+  step: { describe: "add an approved line of a decision as a step, before the review; mark a step done with its proof (REVIEW records the review of a reader who did not do the work, LAND the merge commit), or drop it with its reason", usage: "add <order-id> --words <text> --decision <id> [--kind WRITE|GENERATE|TEST|PROVE] | done|drop <order-id> <n> --proof <text> | --reason <text> [--lens --by <reader> --result --branch --base --head --merge --commit <repo>=<sha>]", run: stepRun },
   brief: { describe: "write a helper's brief from the order's steps and patch entries, with its model and limits", usage: "<order-id> --model <model> --limits <text>", run: briefRun },
   report: { describe: "fold a helper's report into the order (the order must have sent a brief)", usage: "write <order-id> <report.md>", run: reportRun },
   usage: { describe: "append this machine's finished days to the signed-in login's part of the usage log", usage: "", run: () => usageRun() },

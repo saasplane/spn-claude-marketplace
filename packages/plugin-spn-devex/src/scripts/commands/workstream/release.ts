@@ -1,20 +1,23 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An order's `patch/` holds entries (RULE.DEVEX.WORKSPACE.326)
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-//   spn-devex workstream release plan <workstream> --change <id>[,<id>]
+//   spn-devex workstream release plan <workstream> --change <id>[,<id>] [--note <file.md>]
+//   spn-devex workstream release write <release-id> --note <file.md>
 //   spn-devex workstream release approve <release-id> --proof <change-id>=<passed>/<total>… [--pr <repo>=<url>…]
 //   spn-devex workstream release ship <release-id> --version <repo>=<version>… [--package <package>=<version>…] [--deploy <code>[,<code>]] [--pr <repo>=<url>] [--proof …] [--dry-run]
 //
 // A release carries changes through pr-and-merge and the milestone. One is open at a time for a workstream (a release of fix changes alone may stand beside it); the workstream's
-// owner approves it once every change carries its proof, the cases that passed of all, which `--proof` gives; `ship` needs the approval and every change LANDED,
+// owner approves it once every change carries its proof, the cases that passed of all, which `--proof` gives, every decision it covers is built, parked or dropped, and a
+// breaking one has its note; `ship` needs the approval and every change LANDED,
 // runs `spnutils` in chain order (`apps version bump`, `apps release`, `infra release`, `infra artifacts deploy`; RULE.DEVEX.WORKSPACE.794), and then stamps the
 // changes SHIPPED. Each `--pr` is the release's, and a change's own are those of the repositories its orders run in. Every record is written through the dataset command.
 
 import { execFileSync } from "node:child_process";
-import { join } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
-import { all, datasetFault, listFrom, nextId, ownerFault, read, save, writer } from "../../lib/workstream-records.ts";
-import { ordersOf, readOrder } from "../../lib/order-records.ts";
+import { all, datasetFault, listFrom, nextId, outsideFault, ownerFault, read, save, writer } from "../../lib/workstream-records.ts";
+import { decisionOfStep, ordersOf, readOrder } from "../../lib/order-records.ts";
 
 export const describe = "a release of a workstream's landed changes: planned, approved by the owner and shipped, written to the workstreams dataset";
 
@@ -34,15 +37,42 @@ export function proofsOf(values: string[]): Map<string, { passed: number; total:
 
 /**
  * The release's audit gate, run again at its approval (the 12-30 amendment, a review after done at each level): every decision the release covers, those its changes
- * rest on and those that name a deliverable its changes build, is answered or dropped by its decider's word, or parked for later; one still OPEN is unexplained, and
- * refuses the approval. Returns each fault; [] where the audit holds. Its result is written on the release's event line, since the contract holds no member for it.
+ * rest on and those that name a deliverable its changes build, is built, or dropped or parked by its decider's word. An OPEN one is undecided; an ANSWERED one is built
+ * where a change rests on it and a step of that change's orders carries it, done or dropped with its reason. A fix rests on the deliverable's page and names no decision.
+ * Returns each fault; [] where the audit holds. Its result is written on the release's event line, since the contract holds no member for it.
  */
-export function auditFaults(changes: any[], decisions: any[]): string[] {
+export function auditFaults(changes: any[], decisions: any[], every: { changes: any[]; orders: any[] }): string[] {
   const rests = new Set(changes.flatMap((one) => one.decisionIds ?? []));
   const builds = new Set(changes.flatMap((one) => one.deliverableIds ?? []));
   const covered = decisions.filter((one) => one.isActive !== false && (rests.has(one.id) || (one.deliverableIds ?? []).some((id: string) => builds.has(id))));
-  return covered.filter((one) => one.status === "OPEN").map((one) => `${String(one.kind ?? "D")[0]}${one.id} (${one.title || one.words}) is still OPEN`);
+  return covered.flatMap((one) => {
+    const name = `${String(one.kind ?? "D")[0]}${one.id} (${one.title || one.words})`;
+    if (one.status === "OPEN") return [`${name} is still OPEN`];
+    if (one.status !== "ANSWERED") return [];
+    const carriers = every.changes.filter((change) => change.isActive !== false && (change.decisionIds ?? []).includes(one.id)).map((change) => change.id);
+    if (!carriers.length) return [`${name} is answered, and no change rests on it`];
+    // Carried by a change of another release: that release's audit reads it.
+    const here = carriers.filter((id) => changes.some((change) => change.id === id));
+    if (!here.length) return [];
+    const steps = every.orders.filter((order) => here.includes(order.changeId)).flatMap((order) => (order.steps ?? []).map((step: any, at: number) => ({ step, at: at + 1, order: order.id })))
+      .filter(({ step }) => decisionOfStep(step) === one.id);
+    if (!steps.length) return [`${name} is answered, and no step of an order carries it (\`order step add --decision ${one.id}\`)`];
+    const open = steps.filter(({ step }) => step.status === "TODO");
+    return open.length ? [`${name} is not built: ${open.map(({ order, at }) => `step ${at} of ${order}`).join(", ")} still open`] : [];
+  });
 }
+
+/** Refuses a breaking release with no note: the note holds the move its consumers make. */
+const noteFault = (changes: any[], hasNote: boolean): string | null =>
+  !hasNote && changes.some((one) => one.impact === "BREAKING") ? "it breaks, and has no note: `release write <release-id> --note <file.md>` says the move its consumers make" : null;
+
+/** The note file given, as the dataset command takes it, or none. */
+const noteOf = (words: ReturnType<typeof readWords>): Record<string, string> => {
+  const file = words.value("note");
+  if (file === null) return {};
+  if (!existsSync(file) || !readFileSync(file, "utf8").trim()) throw new UsageFault(`finds no text in \`${file}\` for \`--note\`.`);
+  return { note: resolve(file) };
+};
 
 /** The pull requests held once each, the held ones first. */
 const mergePullRequests = (held: { repo: string; url: string }[], given: { repo: string; url: string }[]) =>
@@ -64,7 +94,7 @@ function stampChanges(records: string, login: string, changes: any[], proofs: Ma
 }
 
 function plan(args: string[]): number {
-  const words = readWords(args, { change: VALUE });
+  const words = readWords(args, { change: VALUE, note: VALUE });
   const [workstream] = words.paths;
   if (!workstream) throw new UsageFault("needs a workstream, as its dataset id.");
   const { records, login } = writer();
@@ -72,7 +102,9 @@ function plan(args: string[]): number {
   if (missing) throw new UsageFault(missing);
   const ids = listFrom(words.value("change"));
   if (!ids.length) throw new UsageFault("needs `--change`: the changes the release carries.");
-  const changes = ids.map((id) => { const one = read<any>(records, "change", id); if (!one) throw new UsageFault(`finds no change \`${id}\`.`); return one; });
+  const outside = outsideFault(records, workstream, "change", ids);
+  if (outside) throw new UsageFault(outside);
+  const changes = ids.map((id) => read<any>(records, "change", id));
   const taken = changes.find((one) => one.releaseId !== null);
   if (taken) throw new UsageFault(`${taken.id} already rides ${taken.releaseId}.`);
   const open = all<any>(records, "release").filter((one) => one.workstreamId === workstream && one.status !== "SHIPPED" && one.isActive);
@@ -81,7 +113,7 @@ function plan(args: string[]): number {
   const number = all<any>(records, "release").filter((one) => one.workstreamId === workstream).length + 1;
   const release = { id: nextId(records, "release"), isActive: true, workstreamId: workstream, number, status: "PLANNED", changeIds: ids, versions: [], pullRequests: [], approvedBy: null, approvedAt: null,
     shippedAt: null };
-  save(records, "release", release, login, "plan", { workstream });
+  save(records, "release", release, login, "plan", { workstream }, noteOf(words));
   for (const one of changes) save(records, "change", { ...one, releaseId: release.id }, login, "rides", { release: release.id });
   console.log(`ok · release ${release.id} · number ${number} · PLANNED · ${ids.length} change(s)`);
   return 0;
@@ -97,12 +129,27 @@ function approve(args: string[]): number {
   if (one.status !== "PLANNED") throw new UsageFault(`${one.id} is ${one.status}.`);
   const pullRequests = mergePullRequests(one.pullRequests ?? [], pairs(words.values("pr"), "a pull request").map(({ repo, value }) => ({ repo, url: value })));
   const changes = one.changeIds.map((id: string) => read<any>(records, "change", id)).filter(Boolean);
-  const audit = auditFaults(changes, all<any>(records, "decision").filter((d) => d.workstreamId === one.workstreamId));
-  if (audit.length) throw new UsageFault(`refuses the approval: the audit of the decisions ${one.id} covers finds ${audit.length} unexplained — ${audit.join("; ")}. Answer, park or drop each first.`);
+  const audit = auditFaults(changes, all<any>(records, "decision").filter((d) => d.workstreamId === one.workstreamId),
+    { changes: all<any>(records, "change").filter((c) => c.workstreamId === one.workstreamId), orders: ordersOf(records, one.workstreamId).map((id) => readOrder(records, id)).filter(Boolean) });
+  if (audit.length) throw new UsageFault(`refuses the approval: the audit of the decisions ${one.id} covers finds ${audit.length} unexplained — ${audit.join("; ")}. Build, answer, park or drop each first.`);
+  const unnoted = noteFault(changes, one.note != null);
+  if (unnoted) throw new UsageFault(`refuses the approval of ${one.id}: ${unnoted}.`);
   stampChanges(records, login, changes, proofsOf(words.values("proof")), pullRequests, true, "proved");
   const { note: _note, ...release } = one;
-  save(records, "release", { ...release, status: "APPROVED", pullRequests, approvedBy: login, approvedAt: new Date().toISOString() }, login, "approve", { audit: "every decision it covers answered, parked or dropped" });
+  save(records, "release", { ...release, status: "APPROVED", pullRequests, approvedBy: login, approvedAt: new Date().toISOString() }, login, "approve", { audit: "every decision it covers built, parked or dropped" });
   console.log(`ok · ${one.id} is APPROVED by ${login}`);
+  return 0;
+}
+
+/** `release write`: the release's note, in Markdown; a breaking one says the move. */
+function write(args: string[]): number {
+  const words = readWords(args, { note: VALUE });
+  const { records, login } = writer();
+  const one = read<any>(records, "release", words.paths[0] ?? "");
+  if (!one) throw new UsageFault("needs the id of a release.");
+  if (!words.value("note")) throw new UsageFault("needs `--note <file.md>`.");
+  save(records, "release", one, login, "write", {}, noteOf(words));
+  console.log(`ok · release ${one.id} has its note`);
   return 0;
 }
 
@@ -156,7 +203,8 @@ function ship(args: string[]): number {
 }
 
 export const actions: Record<string, Action> = {
-  plan: { describe: "plan a release of changes", usage: "<workstream> --change <id>[,<id>]", run: plan },
+  plan: { describe: "plan a release of changes", usage: "<workstream> --change <id>[,<id>] [--note <file.md>]", run: plan },
+  write: { describe: "write a release's note; one that breaks says the move its consumers make", usage: "<release-id> --note <file.md>", run: write },
   approve: { describe: "approve a planned release (the workstream's owner), with each change's proof and the release's pull requests", usage: "<release-id> --proof <change-id>=<passed>/<total>… [--pr <repo>=<url>…]", run: approve },
   ship: { describe: "ship an approved release whose changes have landed: run spnutils in chain order for each version, package and deploy, then record it SHIPPED", usage: "<release-id> --version <repo>=<version>… [--package <package>=<version>…] [--deploy <code>[,<code>]] [--pr <repo>=<url>] [--proof <change-id>=<passed>/<total>] [--dry-run]", run: ship },
 };

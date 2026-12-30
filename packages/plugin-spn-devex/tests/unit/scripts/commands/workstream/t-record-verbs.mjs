@@ -72,7 +72,7 @@ console.log("\n=== the plugin keeps only the owner of a worktree set, and refuse
   ok("[MKT.SCRIPTS.775] green: the owner is recorded", ana("worktree", "owner", "51-x").code === 0);
   ok("[MKT.SCRIPTS.775] red: another login cannot take the set", bo("worktree", "owner", "51-x").code !== 0);
   const noId = ana("worktree", "owner", "search");
-  ok("[MKT.SCRIPTS.775] red: a workstream that is no `<number>-<subject>` is refused", noId.code !== 0 && /not `<number>-<subject>`/.test(noId.out), noId.out);
+  ok("[MKT.SCRIPTS.775] red: a workstream that is no `<number>-<subject>` is refused", noId.code !== 0 && /no `<number>-<subject>`/.test(noId.out), noId.out);
   ok("[MKT.SCRIPTS.793] red: the plugin has no sweep", ana("worktree", "sweep", "51-x").code !== 0);
 }
 console.log(failed ? `\n${failed} failed` : `\nall ${total} passed`);
