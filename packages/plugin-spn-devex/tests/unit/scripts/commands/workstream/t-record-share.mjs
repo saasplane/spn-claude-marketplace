@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { branchFor, workstreamOfRecord, shareRecords, fetchRecords } from "../../../../../src/scripts/lib/record-share.ts";
+import { SHARED, branchFor, workstreamOfRecord, shareRecords, fetchRecords } from "../../../../../src/scripts/lib/record-share.ts";
 
 let failed = 0;
 let total = 0;
@@ -18,8 +18,12 @@ ok("[MKT.SCRIPTS.774] green: a digit id takes its branch from its number and its
 ok("[MKT.SCRIPTS.774] red: an id that is not <number>-<subject> has no branch, and none is ws/*", branchFor("search", "ana", "ana") === null);
 
 console.log("\n=== a record belongs to a workstream");
-ok("[MKT.SCRIPTS.774] green: a workstream record, an order and a decision name their workstream", workstreamOfRecord("/r/workstream/43.json") === "43" && workstreamOfRecord("/r/workstream-order/43-O2.json") === "43"
-  && workstreamOfRecord("/r/workstream-overview/43.json") === "43" && workstreamOfRecord("/r/workstream-decision/1.json", () => ({ workstreamId: "43" })) === "43");
+ok("[MKT.SCRIPTS.774] green: a workstream record, an order and a decision name their workstream", workstreamOfRecord("/r/records/workstream/43.json") === "43" && workstreamOfRecord("/r/records/workstream-order/43-O2.json") === "43"
+  && workstreamOfRecord("/r/records/workstream-overview/43.json") === "43" && workstreamOfRecord("/r/records/workstream-decision/1.json", () => ({ workstreamId: "43" })) === "43");
+const chain = (path) => path.endsWith("workstream-deliverable/3.json") ? { pageId: "2" } : path.endsWith("workstream-page/2.json") ? { workstreamId: "43" } : path.endsWith("workstream-sample/1.json") ? { deliverableId: "3" } : null;
+ok("[MKT.SCRIPTS.774] green: a deliverable and a sample name their workstream through their page, a fact and a correction by their part, and a part list is shared",
+  workstreamOfRecord("/r/records/workstream-deliverable/3.json", chain) === "43" && workstreamOfRecord("/r/records/workstream-sample/1/body.md", chain) === "43"
+  && workstreamOfRecord("/r/records/workstream-fact/43.jsonl") === "43" && workstreamOfRecord("/r/records/workstreams-correction/43.jsonl") === "43" && workstreamOfRecord("/r/records/workstream-fact/files.jsonl") === SHARED);
 ok("[MKT.SCRIPTS.774] red: a file outside the dataset belongs to none", workstreamOfRecord("/r/other/x.json") === null);
 
 console.log("\n=== commit and push, two clones");
@@ -49,6 +53,14 @@ mkdirSync(join(bo, "data/records/workstream-decision"), { recursive: true });
 writeFileSync(join(bo, "data/records/workstream-decision/1.json"), JSON.stringify({ id: "1", workstreamId: "43" }));
 shared = shareRecords(join(bo, "data/records"), "bo", "workstream decision add");
 ok("[MKT.SCRIPTS.774] green: the second claimant commits on feat/043-search-bo and pushes it", shared[0]?.branch === "feat/043-search-bo" && shared[0].pushed, JSON.stringify(shared));
+
+const set = join(base, ".worktrees", "042-restructure", "devex");
+execFileSync("git", ["clone", "-q", "--branch", "feat/043-search", remote, set], { stdio: "ignore" });
+git(set, "config", "user.email", "ana@example.com"); git(set, "config", "user.name", "ana"); git(set, "checkout", "-q", "-b", "feat/042-restructure");
+for (const [id, subject] of [["55", "one"], ["56", "two"]]) writeFileSync(join(set, "data/records/workstream", `${id}.json`), JSON.stringify({ id, subject, owner: "ana" }));
+shared = shareRecords(join(set, "data/records"), "ana", "workstream open");
+ok("[MKT.SCRIPTS.774] green: a checkout of a worktree set stays on its branch, whichever workstreams its records name", shared.length === 2 && shared.every((one) => one.branch === "feat/042-restructure" && one.pushed)
+  && git(set, "rev-parse", "--abbrev-ref", "HEAD") === "feat/042-restructure" && git(set, "status", "--porcelain") === "", JSON.stringify(shared));
 
 console.log("\n=== status fetches");
 git(ana, "checkout", "-q", "feat/043-search");

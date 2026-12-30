@@ -31,7 +31,7 @@ import { BECAUSE, DECIDED_KIND, type LogLine } from "../../lib/workstream-schema
 import { windowWorkstreams } from "../../lib/window.ts";
 import { recordsOf } from "../../lib/order-records.ts";
 import { arcNamed } from "./_shared.ts";
-import { DECISION_KINDS, all, deciderFault, listFrom, must, nextId, oneOf, parseTold, read, save, workstreamOf, writer } from "../../lib/workstream-records.ts";
+import { DECISION_KINDS, all, deciderFault, listFrom, must, nextId, oneOf, parseTold, read, save, workstreamOf, writer, datasetFault, outsideFault } from "../../lib/workstream-records.ts";
 import { LIST_STATES, addAnswered, brief as briefQuestion, cite as citeQuestion, land as landQuestion, questionLines, raise as raiseQuestion, settle, show as showQuestion } from "./_question.ts";
 import { edit as editSuggestion, land as landSuggestion, raiseSuggestion, stateSet as stateSetSuggestion, suggestionLines } from "./_suggestion.ts";
 import { ARC_ID, SUGGESTION_STATES } from "../../lib/workstream-schema.ts";
@@ -128,8 +128,8 @@ function raiseRecord(args: string[]): number {
   if (!words.value("kind")) throw new UsageFault(`needs \`--kind\`: ${DECISION_KINDS.join(", ")}.`);
   const kind = oneOf(words.value("kind"), DECISION_KINDS, "a kind");
   const deliverables = listFrom(words.value("deliverable"));
-  const missing = deliverables.filter((id) => !read(records, "deliverable", id));
-  if (missing.length) throw new UsageFault(`finds no deliverable ${missing.map((id) => `\`${id}\``).join(", ")}.`);
+  const missing = datasetFault(records, workstream) ?? outsideFault(records, workstream, "deliverable", deliverables);
+  if (missing) throw new UsageFault(missing);
   const raisedBy = words.value("raised-by");
   if (raisedBy !== null && raisedBy !== "agent") throw new UsageFault("`--raised-by` is `agent` for a gap the agent found; a person's own is the signed-in login.");
   const one = decisionRecord(records, login, workstream, { kind, title: card.title, words: card.words, deliverableIds: deliverables, decider: words.value("decider"), raisedBy: raisedBy ?? login });
@@ -140,6 +140,8 @@ function raiseRecord(args: string[]): number {
 
 function addRecords(workstream: string, told: readonly { words: string; binds: string | null }[]): number {
   const { records, login } = writer();
+  const missing = datasetFault(records, workstream);
+  if (missing) throw new UsageFault(missing);
   const made: string[] = [];
   for (const one of told) {
     // WHAT YOU TOLD IS ITS OWN ANSWER: the quote is the decision's title, its words and its answer, and what it binds stays on its event line.
@@ -220,7 +222,7 @@ function add(args: string[]): number {
 }
 
 function answer(args: string[]): number {
-  const words = readWords(args, { key: VALUE, words: VALUE, entries: VALUE, "landed-in": VALUE });
+  const words = readWords(args, { key: VALUE, words: VALUE, entries: VALUE });
   const [ref] = words.paths;
   return addressKind(ref) === "Q" ? settle(args, "answered") : addressKind(ref) === "D" ? moveRecord("ANSWERED", ref, words.value("words")) : refuse("answer", "a question, `Q<n>`; a suggestion is moved with `decision state set`");
 }
@@ -235,7 +237,7 @@ function drop(args: string[]): number {
 }
 
 function stateSet(args: string[]): number {
-  const words = readWords(args, { words: VALUE, arc: VALUE, "changes-work": FLAG, "landed-in": VALUE });
+  const words = readWords(args, { words: VALUE, arc: VALUE, "changes-work": FLAG });
   const [ref, to] = words.paths;
   const kind = addressKind(ref);
   if (kind === "Q") throw new UsageFault("moves a suggestion or a decision of the dataset: a question is answered with `decision answer` and dropped with `decision drop`.");
@@ -313,8 +315,8 @@ export const actions: Record<string, Action> = {
   add: { describe: "record what you told as a question already answered, the words quoted and what they bind", usage: "<workstream>[/<arc>] --kind QUESTION --answered --words \"…\" --binds Q<n> | --file <file> (lines `quote | binds`)", run: add },
   answer: { describe: "answer a question in your words; it leaves every Open; with --entries, folded into the What, cited, and the go written again", usage: "<Q<n>|decision-id> --key <option> --words \"…\" [--entries E7,E9]", run: answer },
   drop: { describe: "drop a card with your words, the one verb that removes; it leaves every Open", usage: "<Q<n>|S<n>|decision-id> --words \"…\" [--by <new-decision-id>]", run: drop },
-  "state set": { describe: "move a suggestion or a decision of the dataset on: shaped, decided, parked or dropped, with the words beside the move", usage: "<S<n>|decision-id> shaped|decided|parked|dropped [--words \"…\"] [--arc <arc>] [--changes-work] [--landed-in <doc>[#line]]", run: stateSet },
-  land: { describe: "record the document and line that took an answered question or a decided suggestion (RULE.DEVEX.WORKSPACE.676)", usage: "<Q<n>|S<n>|decision-id> --in <doc>[#line]", run: land },
+  "state set": { describe: "move a suggestion or a decision of the dataset on: shaped, decided, parked or dropped, with the words beside the move", usage: "<S<n>|decision-id> shaped|decided|parked|dropped [--words \"…\"] [--arc <arc>] [--changes-work]", run: stateSet },
+  land: { describe: "record the document and line that took an answered question or a decided suggestion of an arc-shaped workstream (RULE.DEVEX.WORKSPACE.676); a decision of the dataset lands with its change", usage: "<Q<n>|S<n>> --in <doc>[#line]", run: land },
   cite: { describe: "cite an answered question in entries of its arc's sheet, or record with none that it changes no repository file; the go written again", usage: "Q<n> --entries E7,E9|none", run: ofQuestion("cite", citeQuestion) },
   show: { describe: "show an open question on an arc's page, in its Open", usage: "Q<n> --in <notes/<arc>/arc.html>", run: ofQuestion("show", showQuestion) },
   brief: { describe: "print a fresh view's brief from the card: the problem and the constraints first, no options, the proposals to follow", usage: "<workstream>/Q<n>", run: ofQuestion("brief", briefQuestion) },

@@ -6,7 +6,7 @@
 //
 // WHERE EVERYTHING STANDS, READ (RULE.DEVEX.WORKSPACE.790): a change is never made through it. With no option it prints a line for each open and backlog
 // workstream of arcs (or the one named; `--json` as data), then the dataset's part below. `--me` and `--since` read the records of the workstreams dataset
-// and nothing else (no transcript): what needs the signed-in person (PROPOSED decisions whose decider they are, or whose workstream
+// and nothing else (no transcript): what needs the signed-in person (OPEN decisions whose decider they are, or whose workstream
 // they own where none is named, oldest first, at most three in full and then "and N more"), what is in flight (the orders running, with their runners and claim expiry, and the
 // changes not yet shipped), and the decisions made since a day.
 
@@ -20,7 +20,7 @@ export const describe = "where everything stands: each workstream's arcs, what n
 
 const SHOWN = 3;
 
-/** The PROPOSED decisions `login` is to answer: named as decider, or the owner of the workstream where none is named. Oldest first. */
+/** The OPEN decisions `login` is to answer: named as decider, or the owner of the workstream where none is named. Oldest first. */
 export function needsYou(decisions: readonly any[], ownerOf: (workstream: string) => string | null, login: string): any[] {
   return decisions.filter((one) => one.isActive !== false && one.status === "OPEN" && (one.decider ?? ownerOf(one.workstreamId)) === login)
     .sort((a, b) => String(a.raisedAt).localeCompare(String(b.raisedAt)) || Number(a.id) - Number(b.id));

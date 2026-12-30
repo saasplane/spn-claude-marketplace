@@ -298,7 +298,7 @@ export function land(args: string[]): number {
 }
 
 export function settle(args: string[], state: "answered" | "dropped"): number {
-  const words = readWords(args, state === "answered" ? { key: VALUE, words: VALUE, entries: VALUE, "landed-in": VALUE } : { words: VALUE, by: VALUE });
+  const words = readWords(args, state === "answered" ? { key: VALUE, words: VALUE, entries: VALUE } : { words: VALUE, by: VALUE });
   const [ref, ...more] = words.paths;
   if (more.length) throw new UsageFault("takes one question.");
   const { ws, records, record } = recordNamed(ref);
@@ -313,10 +313,9 @@ export function settle(args: string[], state: "answered" | "dropped"): number {
   const off = pagesOf(record);
   const before = arcSignatures(ws);
   record.state = state;
-  const landed = state === "answered" ? words.value("landed-in") : null;
   const by = state === "dropped" ? words.value("by") : null;
   if (by) recordNamed(by);
-  record.answer = { key, words: said, at: now(), ...(cited ? { entries: cited } : {}), ...(landed ? { landedIn: landed } : {}), ...(by ? { supersededBy: cardId(by) } : {}) };
+  record.answer = { key, words: said, at: now(), ...(cited ? { entries: cited } : {}), ...(by ? { supersededBy: cardId(by) } : {}) };
   const lines = finish(ws, records);
   if (readArc(ws, record.arc)) logEvent(ws, record.arc, state, null, `${cardName(record.id)}${key ? ` ${key}` : ""} · ${said}`);
   const refreshed = refreshIfMoved(ws, before);

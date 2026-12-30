@@ -6,7 +6,7 @@
 // Input takes either case (`q28`, `Q28`, `036/Q28`); a stored id stays lowercase and everything printed or logged names the card with the capital.
 //
 //   spn-devex workstream decision raise <workstream>[/<arc>] --kind SUGGESTION "<title>" [--preview …] [--about CODE|FLOW|OTHER] [--file card.json]   raise the next one, against the arc it names
-//   spn-devex workstream decision state set [<workstream>/]S<n> <state> [--words "…"] [--arc <arc>] [--changes-work] [--landed-in <doc>[#line]]   move it on; shaped or decided with --arc sets or moves its arc; parked with --changes-work marks that it changes how you work
+//   spn-devex workstream decision state set [<workstream>/]S<n> <state> [--words "…"] [--arc <arc>] [--changes-work]   move it on; shaped or decided with --arc sets or moves its arc; parked with --changes-work marks that it changes how you work
 //   spn-devex workstream decision edit [<workstream>/]S<n> [--title …] [--preview …]         change its title or its preview
 //   spn-devex workstream decision land [<workstream>/]S<n> --in <doc>[#line]                  the line of the docs that took a decided suggestion
 //   spn-devex workstream decision drop [<workstream>/]S<n> --words "…"                        the one verb that removes
@@ -120,7 +120,7 @@ export function raiseSuggestion(args: string[]): number {
 
 /** `decision state set [<workstream>/]S<n> <state>`: move a suggestion on, or drop it with `--words`. */
 export function stateSet(args: string[]): number {
-  const words = readWords(args, { words: VALUE, arc: VALUE, "changes-work": FLAG, "landed-in": VALUE });
+  const words = readWords(args, { words: VALUE, arc: VALUE, "changes-work": FLAG });
   const [ref, to, ...more] = words.paths;
   if (!ref || !to || more.length) throw new UsageFault(`takes a suggestion and a state: \`decision state set [<workstream>/]S<n> <${MOVES.join(" · ")}> [--words "…"]\`.`);
   if (!(MOVES as readonly string[]).includes(to)) throw new UsageFault(`reads \`${to}\` as no state to move to — one of ${MOVES.join(" · ")}. (A suggestion is raised by \`decision raise --kind SUGGESTION\`.)`);
@@ -137,11 +137,6 @@ export function stateSet(args: string[]): number {
   if (words.given("changes-work")) {
     if (to !== "parked") throw new UsageFault(`takes \`--changes-work\` only with \`parked\`: ${cardName(record.id)} moves to ${to}, and the mark is what a parked suggestion carries to the next window's start.`);
     record.changesWork = true;
-  }
-  const landed = words.value("landed-in");
-  if (landed !== null) {
-    if (to !== "decided") throw new UsageFault(`takes \`--landed-in\` only with \`decided\`: ${cardName(record.id)} moves to ${to}, and only a decision names the line of the docs that took it.`);
-    record.landedIn = landed.trim();
   }
   const said = words.value("words");
   if (to === "dropped" && !said?.trim()) throw new UsageFault("drops a suggestion with `--words \"…\"`, the reason in your words.");

@@ -1,13 +1,29 @@
 #!/usr/bin/env node
-// A stand-in for `spnutils data record add|update`, which the workstream commands write every record through: it writes the record the way the dataset command
+// A stand-in for `spnutils data record add|update|append`, which the workstream commands write every record through: it writes the record the way the dataset command
 // lays it out (`records/<code in lowercase with dashes>/<id>.json`, a member set as JSON or else as text, a text member's `@<file>` copied to `<id>/<member>.md`
 // and held as `file:<member>.md`), refuses an add of an id its folder holds and an update of one it does not, and records each call in `spnutils-calls.jsonl`
-// beside the records so a case can read what was asked. It checks no contract: the suites prove what the plugin asks, and Support's own suites prove the check.
+// beside the records so a case can read what was asked. It checks no contract: `t-records-dataset.mjs` runs the same commands against the real one.
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
 const [group, noun, verb, dataset, code, ...rest] = process.argv.slice(2);
-if (group !== "data" || noun !== "record" || !["add", "update"].includes(verb)) { console.error(`the stand-in runs only data record add|update, not ${process.argv.slice(2).join(" ")}`); process.exit(2); }
+if (group !== "data" || noun !== "record" || !["add", "update", "append"].includes(verb)) { console.error(`the stand-in runs only data record add|update|append, not ${process.argv.slice(2).join(" ")}`); process.exit(2); }
+if (verb === "append") {
+  // The lines go to the part their record type is partitioned by (a login's for usage, else a workstream's), listed in `files.jsonl`; a held id is refused.
+  const folder = join(process.cwd(), "data", "datasets", dataset, "records", code.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
+  mkdirSync(folder, { recursive: true });
+  const parts = existsSync(join(folder, "files.jsonl")) ? readFileSync(join(folder, "files.jsonl"), "utf8").split("\n").filter(Boolean) : [];
+  const held = new Set(parts.flatMap((name) => readFileSync(join(folder, JSON.parse(name)), "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line).id)));
+  for (const line of readFileSync(rest[rest.indexOf("--file") + 1], "utf8").split("\n").filter(Boolean)) {
+    const one = JSON.parse(line);
+    if (held.has(one.id)) { console.error(`data append: ${dataset} already holds a ${code} '${one.id}'.`); process.exit(1); }
+    const name = `${code === "WORKSTREAMS_USAGE" ? one.login : one.workstreamId}.jsonl`;
+    appendFileSync(join(folder, name), `${line}\n`);
+    if (!parts.includes(JSON.stringify(name))) parts.push(JSON.stringify(name));
+  }
+  writeFileSync(join(folder, "files.jsonl"), `${parts.sort().join("\n")}\n`);
+  process.exit(0);
+}
 const sets = [];
 let id = null;
 for (let i = 0; i < rest.length; i += 1) {

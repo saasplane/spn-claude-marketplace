@@ -32,12 +32,12 @@ r = run("ana", "go", "write", WS, "--model", "sonnet", "--limits", "only the plu
 ok("[MKT.SCRIPTS.776] green: run again it writes none", /nothing to write/.test(r.out), r.out);
 
 console.log("\n=== go start");
-put("release", "1", { workstreamId: WS, number: 1, changeIds: ["1"], status: "PLANNED", versions: [], pullRequests: [] });
+order(1, { status: "LANDED" });
 r = run("ana", "go", "start", WS);
-ok("[MKT.SCRIPTS.776] red: a release not approved does not start", r.code !== 0 && /approves it/.test(r.out), r.out);
-put("release", "1", { workstreamId: WS, number: 1, changeIds: ["1"], status: "APPROVED", versions: [], pullRequests: [] });
+ok("[MKT.SCRIPTS.776] red: with no order waiting nothing starts", r.code !== 0 && /no order is waiting/.test(r.out), r.out);
+order(1);
 r = run("ana", "go", "start", WS);
-ok("[MKT.SCRIPTS.776] green: an approved release starts, naming the first wave and the claim command", r.code === 0 && /wave 1/.test(r.out) && /order claim/.test(r.out), r.out);
+ok("[MKT.SCRIPTS.776] green: the build starts before any release is approved, naming the first wave and the claim command", r.code === 0 && /wave 1/.test(r.out) && /order claim/.test(r.out), r.out);
 
 console.log("\n=== go hold and resume");
 order(1, { status: "RUNNING", runner: "ana", brief: "x" });

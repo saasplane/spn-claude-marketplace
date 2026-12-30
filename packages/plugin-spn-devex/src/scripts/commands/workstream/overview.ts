@@ -1,7 +1,7 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § A workstream says what it is for (RULE.DEVEX.WORKSPACE.623)
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-//   spn-devex workstream overview write <workstream> [--goal "…"] [--done-when "…"] [--file <body.md>]
+//   spn-devex workstream overview write <workstream> [--goal "…"] [--done-when "…"] [--description "…"] [--summary "…"] [--keywords a,b] [--file <body.md>]
 //                                       [--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "<why none>"]
 //
 // The one writer of a workstream's Overview (`WORKSTREAM_OVERVIEW`, under the workstream's own id) and of its Measures (`WORKSTREAM_MEASURE`, one for each KPI it
@@ -89,13 +89,16 @@ export function writeOverview(records: string, root: string, login: string, work
         expected: line.expected ?? null, expectedText: line.expectedText ?? null, basis: line.basis ?? null }, login, old ? "measure write" : "measure add");
     }
   }
+  // The Overview's head draws the workstream's own title, description, summary and keywords, so they are written here.
   const one = workstreamOf(records, workstream);
-  if (one && held) save(records, "workstream", { ...one, updatedAt: today() }, login, "overview write");
+  const head = { ...(words.given("description") ? { description: words.value("description")?.trim() || null } : {}), ...(words.given("summary") ? { summary: words.value("summary")?.trim() || null } : {}),
+    ...(words.given("keywords") ? { keywords: listOf(words, "keywords") ?? [] } : {}) };
+  if (one && (held || Object.keys(head).length)) save(records, "workstream", { ...one, ...head, updatedAt: today() }, login, "overview write");
   return `ok · ${workstream} Overview written${body ? " with its body" : ""} · ${lines !== null ? (lines.length ? lines.map((line) => line.kpi).join(", ") : "no measure") : overview.noKpi ? `no KPI: ${overview.noKpi}` : "measures kept"}`;
 }
 
 function write(args: string[]): number {
-  const words = readWords(args, { file: VALUE, goal: VALUE, "done-when": VALUE, kpis: VALUE, how: VALUE, expected: VALUE, "expected-text": VALUE, basis: VALUE, "no-kpi": VALUE });
+  const words = readWords(args, { description: VALUE, summary: VALUE, keywords: VALUE, file: VALUE, goal: VALUE, "done-when": VALUE, kpis: VALUE, how: VALUE, expected: VALUE, "expected-text": VALUE, basis: VALUE, "no-kpi": VALUE });
   const [workstream, ...more] = words.paths;
   if (!workstream || more.length) throw new UsageFault("needs one workstream, as its dataset id.");
   const { root, records, login } = writer();
@@ -107,8 +110,8 @@ function write(args: string[]): number {
 
 export const actions: Record<string, Action> = {
   write: {
-    describe: "write the Overview (the owner's): its goal, done when, the KPIs it moves as Measures or why none, and its body under Why, What, How and Risks",
-    usage: "<workstream> [--goal <text>] [--done-when <text>] [--file <body.md>] [--kpis <CODE>,… --how <CODE>=\"A … so …\" [--expected <CODE>=<n> | --expected-text <CODE>=\"…\"] [--basis <CODE>=\"…\"] | --no-kpi \"…\"]",
+    describe: "write the Overview (the owner's): its head's description, summary and keywords, its goal, done when, the KPIs it moves as Measures or why none, and its body under Why, What, How and Risks",
+    usage: "<workstream> [--goal <text>] [--done-when <text>] [--description <text>] [--summary <text>] [--keywords <word>,…] [--file <body.md>] [--kpis <CODE>,… --how <CODE>=\"A … so …\" [--expected <CODE>=<n> | --expected-text <CODE>=\"…\"] [--basis <CODE>=\"…\"] | --no-kpi \"…\"]",
     run: write,
   },
 };

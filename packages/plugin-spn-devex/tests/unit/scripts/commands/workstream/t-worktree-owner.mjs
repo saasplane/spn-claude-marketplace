@@ -10,6 +10,7 @@ const ok = (label, condition, detail = "") => { total += 1; if (condition) conso
 
 const root = mkdtempSync(join(tmpdir(), "wt-"));
 ok("[MKT.SCRIPTS.775] green: the set is .worktrees/<nnn>-<subject>, padded and lowercase", setOf(root, "43-Search") === join(root, ".worktrees", "043-search"));
+ok("[MKT.SCRIPTS.775] green: a workstream of the dataset has its set by its number and its record's subject, and none with no subject", setOf(root, "55", "search") === join(root, ".worktrees", "055-search") && setOf(root, "55") === null);
 ok("[MKT.SCRIPTS.775] red: an id with no number has no set", setOf(root, "search") === null);
 const set = setOf(root, "43-search");
 ok("[MKT.SCRIPTS.775] red: a set that is not open cannot be claimed", /finds no worktree set/.test(recordOwner(set, "ana", new Date()) ?? ""));

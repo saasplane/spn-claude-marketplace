@@ -29,8 +29,8 @@ import { kpiLinesFrom, listOf } from "./_shared.ts";
 import { actions as arcActions } from "./arc.ts";
 import { writeOverview } from "./overview.ts";
 
-export const describe = "open a workstream from the six-things block: the next number, its folder, its approach page, its ideate arc and its follow-up arc";
-export const usage = "--file <block.json> --note \"<the developer's words>\" (--kpis <CODE>,… --how <CODE>=\"A … so …\" [--expected <CODE>=<n> | --expected-text <CODE>=\"…\"] [--basis <CODE>=\"…\"] | --no-kpi \"<why none>\") [--backlog \"<the blocker>\"] [--done-when \"<how we know>\"]";
+export const describe = "open a workstream from the six-things block: the next number, its record owned by you, and its Overview with its Measures (with no workstreams dataset, the folder of the old shape)";
+export const usage = "--file <block.json> --note \"<the developer's words>\" (--kpis <CODE>,… --how <CODE>=\"A … so …\" [--expected <CODE>=<n> | --expected-text <CODE>=\"…\"] [--basis <CODE>=\"…\"] | --no-kpi \"<why none>\") [--backlog \"<the blocker>\"] [--done-when \"<how we know>\"] [--description \"…\"] [--keywords a,b]";
 
 /** The six things, in the order the block names them, and the words a refusal calls each. */
 const SIX = [
@@ -142,18 +142,18 @@ function openRecord(root: string, block: Block, words: ReturnType<typeof readWor
   return 0;
 }
 
-const OVERVIEW_WORDS = { goal: VALUE, "done-when": VALUE, kpis: VALUE, how: VALUE, expected: VALUE, "expected-text": VALUE, basis: VALUE, "no-kpi": VALUE } as const;
+const OVERVIEW_WORDS = { description: VALUE, summary: VALUE, keywords: VALUE, goal: VALUE, "done-when": VALUE, kpis: VALUE, how: VALUE, expected: VALUE, "expected-text": VALUE, basis: VALUE, "no-kpi": VALUE } as const;
 
 /** The KPI words `open` was given, passed on to the Overview as they were typed. */
 function overviewArgs(words: ReturnType<typeof readWords>): string[] {
   const out: string[] = [];
-  for (const name of ["kpis", "how", "expected", "expected-text", "basis", "no-kpi"])
+  for (const name of ["description", "keywords", "kpis", "how", "expected", "expected-text", "basis", "no-kpi"])
     if (words.given(name)) for (const one of words.values(name)) out.push(`--${name}`, one);
   return out;
 }
 
 export function run(args: string[]): number {
-  const words = readWords(args, { "done-when": VALUE, shape: VALUE, file: VALUE, note: VALUE, backlog: VALUE, kpis: VALUE, how: VALUE, expected: VALUE, "expected-text": VALUE, basis: VALUE, "no-kpi": VALUE });
+  const words = readWords(args, { description: VALUE, keywords: VALUE, "done-when": VALUE, shape: VALUE, file: VALUE, note: VALUE, backlog: VALUE, kpis: VALUE, how: VALUE, expected: VALUE, "expected-text": VALUE, basis: VALUE, "no-kpi": VALUE });
   if (words.paths.length) throw new UsageFault("takes the block as `--file <block.json>`.");
   const file = words.value("file");
   const note = words.value("note")?.trim();

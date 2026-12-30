@@ -2,7 +2,7 @@
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // How a workstream's records are shared (F4.20, amended 12-28): each writing command commits its records by path and pushes them to the branch every repository uses for the
-// workstream, `feat/<nnn>-<subject>`; there is no `ws/*` branch. Git runs inside the devex repository and never throws: a refused push is a line, and the commit stays.
+// workstream, `feat/<nnn>-<subject>`, or to the branch a worktree set's checkout is on; there is no `ws/*` branch. Git runs inside the devex repository and never throws: a refused push is a line, and the commit stays.
 
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
@@ -24,32 +24,50 @@ export function branchFor(workstream: string, login: string, owner: string | nul
   return `${kind}/${stem}${second ? `-${login.toLowerCase()}` : ""}`;
 }
 
+/** What a file under the dataset is shared as: a workstream's own, or SHARED for one every workstream's records stand beside, or null for a file no command wrote. */
+export const SHARED = "SHARED";
+
+const jsonOf = (path: string): any => { try { return JSON.parse(readFileSync(path, "utf8")); } catch { return null; } };
+const linesOf = (path: string): any[] => { try { return readFileSync(path, "utf8").split("\n").filter(Boolean).flatMap((line) => { try { return [JSON.parse(line)]; } catch { return []; } }); } catch { return []; } };
+
 /**
- * The workstream a record file of the dataset belongs to: a workstream record's own id, an order's id prefix (`<ws>-O<n>`), or the `workstreamId` of any other record.
- * Null where the file is none of these.
+ * The workstream a file of the dataset belongs to: a workstream's record and its Overview by their own id, an order by its id's prefix (`<ws>-O<n>`), any other record by
+ * its `workstreamId`, or by its page's or its deliverable's where it names only those (a deliverable, a sample), a part of the facts or corrections by its name, and a
+ * login's usage by the newest workstream it names. SHARED is a file every workstream's records stand beside: a part list, `definitions.json`, `dataset.json`, the union
+ * lines. Null where the file is none of these.
  */
-export function workstreamOfRecord(file: string, read: (path: string) => any = (path) => { try { return JSON.parse(readFileSync(path, "utf8")); } catch { return null; } }): string | null {
+export function workstreamOfRecord(file: string, read: (path: string) => any = jsonOf): string | null {
   const parts = file.split("/");
-  const at = parts.findIndex((one) => one === "workstream" || one.startsWith("workstream-"));
+  const name = parts.at(-1) as string;
+  if (["files.jsonl", "definitions.json", "dataset.json", "assets.json", ".gitattributes"].includes(name)) return SHARED;
+  const at = parts.findIndex((one, n) => (one === "workstream" || one.startsWith("workstream-") || one.startsWith("workstreams-")) && parts[n - 1] === "records");
   if (at < 0) return null;
-  const folder = parts[at];
-  const top = (parts[at + 1] ?? "").replace(/\.json$/, "");
-  // A workstream's record and its Overview are both kept under the workstream's own id.
-  if (folder === "workstream" || folder === "workstream-overview") return top || null;
+  const folder = parts[at], records = parts.slice(0, at).join("/");
+  const top = (parts[at + 1] ?? "").replace(/\.jsonl?$/, "");
+  if (["workstream", "workstream-overview", "workstream-fact", "workstreams-correction"].includes(folder)) return top || null;
   if (folder === "workstream-order") return /^(.+)-O\d+$/.exec(top)?.[1] ?? null;
-  const record = read(join(parts.slice(0, at).join("/"), folder, `${top}.json`));
-  return typeof record?.workstreamId === "string" ? record.workstreamId : null;
+  if (folder === "workstreams-usage") return linesOf(file).filter((one) => typeof one.workstream === "string").at(-1)?.workstream ?? null;
+  const of = (type: string, id: string): string | null => {
+    const record = read(join(records, type, `${id}.json`));
+    if (typeof record?.workstreamId === "string") return record.workstreamId;
+    if (typeof record?.pageId === "string") return of("workstream-page", record.pageId);
+    return typeof record?.deliverableId === "string" ? of("workstream-deliverable", record.deliverableId) : null;
+  };
+  return of(folder, top);
 }
 
 const git = (repo: string, args: string[]): string => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 60000 }).trimEnd();
 const attempt = (repo: string, args: string[]): string | null => { try { return git(repo, args); } catch { return null; } };
 
+/** Whether a checkout is one of a worktree set, `.worktrees/<nnn>-<subject>/<repository>`. */
+const inSet = (root: string): boolean => /\/\.worktrees\//.test(root);
+
 /** The git root holding the records, or null where the devex repository is not a git checkout. */
 const rootOf = (records: string): string | null => attempt(dirname(records), ["rev-parse", "--show-toplevel"]);
 
-/** Every file under the records that is changed or new and not yet committed, as paths under the repository root. */
+/** Every file of the dataset, and the union lines beside it, that is changed or new and not yet committed, as paths under the repository root. */
 function changed(root: string, records: string): string[] {
-  const out = attempt(root, ["status", "--porcelain", "--untracked-files=all", "--", relative(root, realpathSync(records))]);
+  const out = attempt(root, ["status", "--porcelain", "--untracked-files=all", "--", relative(root, realpathSync(dirname(records))), ...[join(root, ".gitattributes"), join(dirname(dirname(realpathSync(records))), ".gitattributes")].map((one) => relative(root, one))]);
   return (out ?? "").split("\n").filter(Boolean).map((line) => line.slice(3).replace(/^"|"$/g, ""));
 }
 
@@ -97,7 +115,7 @@ function renumber(root: string, files: string[], from: string, branchFrom: strin
   }
   git(root, ["add", "-A", "--", ...new Set(moved)]);
   git(root, ["commit", "--amend", "--no-edit", "-m", `records(${to}): renumbered from ${from} — ${login}`]);
-  const branch = branchFor(to, login, owner, "feat", subject) as string;
+  const branch = inSet(root) ? branchFrom : branchFor(to, login, owner, "feat", subject) as string;
   if (branch !== branchFrom) git(root, ["branch", "-m", branchFrom, branch]);
   return { to, branch };
 }
@@ -110,15 +128,21 @@ export function shareRecords(records: string, login: string, what: string, kind:
   const root = rootOf(records);
   if (root === null || process.env.SPN_DEVEX_NO_SHARE === "1") return [];
   const byWorkstream = new Map<string, string[]>();
+  const beside: string[] = [];
   for (const file of changed(root, records)) {
     const ws = workstreamOfRecord(join(root, file));
-    if (ws !== null) byWorkstream.set(ws, [...(byWorkstream.get(ws) ?? []), file]);
+    if (ws === SHARED) beside.push(file);
+    else if (ws !== null) byWorkstream.set(ws, [...(byWorkstream.get(ws) ?? []), file]);
   }
+  // The files every record stands beside go with the first workstream's commit; with no record changed they wait for the next one.
+  const [first] = byWorkstream.keys();
+  if (first !== undefined) byWorkstream.set(first, [...byWorkstream.get(first)!, ...beside]);
   const shared: Shared[] = [];
   for (const [ws, files] of byWorkstream) {
     let owner: string | null = null, subject: string | null = null;
     try { ({ owner = null, subject = null } = JSON.parse(readFileSync(join(records, "workstream", `${ws}.json`), "utf8"))); } catch { /* a workstream with no record yet */ }
-    let branch = branchFor(ws, login, owner, kind, subject);
+    // A checkout in a worktree set is its workstream's own and stays on its branch: the records written there are that branch's, whichever workstream they name.
+    let branch = inSet(root) ? attempt(root, ["rev-parse", "--abbrev-ref", "HEAD"]) : branchFor(ws, login, owner, kind, subject);
     if (branch === null) continue;
     let name = ws;
     let nowFiles = files;

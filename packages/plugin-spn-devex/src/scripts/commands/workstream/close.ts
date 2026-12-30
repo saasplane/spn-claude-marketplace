@@ -28,8 +28,8 @@ import { checkGo, renameGo } from "./go.ts";
 import { workstreamNamed } from "./_shared.ts";
 import { closeFaults } from "../../lib/record-lifecycle.ts";
 import { recordsOf } from "../../lib/order-records.ts";
-import { save as saveRecord } from "../../lib/workstream-records.ts";
-import { currentPerson } from "../../lib/person.ts";
+import { ownerFault, save as saveRecord, today, workstreamOf, writer } from "../../lib/workstream-records.ts";
+import { setOf } from "../../lib/worktree-owner.ts";
 
 export const describe = "close a workstream: run the close gate, stamp the approach page DONE, and move the folder into closed/";
 export const usage = "<workstream>";
@@ -407,16 +407,18 @@ function openRefusal(ws: string): string | null {
     "Decide, park or drop each with `workstream decision state set` before the workstream closes (RULE.DEVEX.WORKSPACE.489)";
 }
 
-/** `close` on a DOMAINS workstream: the gate reads the records; where it holds, the record is stamped CLOSED with the day. */
-function closeRecord(records: string, ref: string, root: string): number {
+/** `close` on a DOMAINS workstream: its owner's; the gate reads the records, and where it holds, the record is stamped CLOSED with the day and shared. */
+function closeRecord(ref: string): number {
+  const { root, records, login } = writer();
+  const foreign = ownerFault(records, ref, login, "a close");
+  if (foreign) return refuse(foreign.replace(/\.$/, ""));
+  const held = workstreamOf(records, ref);
   const faults = closeFaults(records, ref);
-  const standing = worktreeRefusal(root, ref);
+  const standing = worktreeRefusal(root, basename(setOf(root, ref, held.subject) ?? ref));
   if (standing) faults.push(standing);
   if (faults.length) return refuse(`${ref} is not ready to close: ${faults.join("; ")}`);
-  // The record is written CLOSED through the dataset command, which appends the event line.
-  const held = JSON.parse(readFileSync(join(records, "workstream", `${ref}.json`), "utf8"));
-  const day = new Date().toISOString().slice(0, 10);
-  saveRecord(records, "workstream", { ...held, status: "CLOSED", closedAt: day, updatedAt: day }, currentPerson(root) ?? "unknown", "close");
+  const day = today();
+  saveRecord(records, "workstream", { ...held, status: "CLOSED", closedAt: day, updatedAt: day }, login, "close");
   console.log(`ok · ${ref} closed`);
   return 0;
 }
@@ -427,10 +429,8 @@ export function run(args: string[]): number {
   if (more.length) throw new UsageFault("takes one workstream.");
   const dataset = (() => { const where = workspaceOf(); return where ? recordsOf(where) : null; })();
   if (ref && dataset && existsSync(join(dataset, "workstream", `${ref}.json`))) {
-    const where = workspaceOf();
-    if (!where) throw new UsageFault("runs inside a workspace.");
     if (JSON.parse(readFileSync(join(dataset, "workstream", `${ref}.json`), "utf8")).status === "CLOSED") return refuse(`${ref} is already closed`);
-    return closeRecord(dataset, ref, where);
+    return closeRecord(ref);
   }
   const ws = workstreamNamed(ref);
   const root = workspaceOf();

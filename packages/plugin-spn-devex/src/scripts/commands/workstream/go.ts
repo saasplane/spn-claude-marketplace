@@ -341,16 +341,15 @@ function writeRecords(workstream: string, args: string[]): number {
   return 0;
 }
 
-/** `go start <workstream>` on a DOMAINS workstream: refused unless the release is APPROVED; prints the first wave to claim, and logs the start on the release. */
+/** `go start <workstream>` on a DOMAINS workstream: refused where no order is waiting; prints the first wave to claim, and logs the start on the workstream. The release is approved after, on each change's proof. */
 function startRecords(workstream: string): number {
   const { records, login } = writer();
   const fault = startFault(records, workstream);
   if (fault) { console.log(`Refused: ${fault} Nothing was changed.`); return 1; }
   const plan = releasePlan(records, workstream);
   if ("fault" in plan) { console.log(`Refused: ${plan.fault}`); return 1; }
-  const release = all<any>(records, "release").find((one) => one.workstreamId === workstream && one.status === "APPROVED" && one.isActive !== false);
-  saveRecord(records, "release", release, login, "start", { workstream });
-  console.log(`ok · ${release.id} starts: claim each order of the first wave with \`workstream order claim\``);
+  saveRecord(records, "workstream", all<any>(records, "workstream").find((one) => one.id === workstream), login, "go start", { orders: plan.waves.flatMap((wave) => wave.orders.map((one) => one.id)) });
+  console.log(`ok · ${workstream} starts: claim each order of the first wave with \`workstream order claim\``);
   for (const line of planLines(plan.waves.slice(0, 1))) console.log(line);
   return 0;
 }

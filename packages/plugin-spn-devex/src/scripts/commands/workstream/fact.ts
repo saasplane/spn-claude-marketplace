@@ -3,7 +3,7 @@
 //
 //   spn-devex workstream fact write <workstream>/<arc> --source <repository>/<path>[:<line>] --fact "…" [--used-by q59,57]
 //
-//   spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact "…" [--used-by <decision-id,…>] [--deliverable <id>]     (a DOMAINS workstream: one line of the workstream's part of the facts log, `workstreams-fact/<workstream>.jsonl`)
+//   spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact "…" [--used-by <decision-id,…>] [--deliverable <id>]     (a DOMAINS workstream: one line of the workstream's part of the facts log, `workstream-fact/<workstream>.jsonl`)
 //
 // One fact, read while ideating, pinned to the source repository's current commit (the workstream's own branch where it has one),
 // which `git` gives so the agent never types a commit.
@@ -15,7 +15,8 @@ import { type Action, VALUE, UsageFault, readWords } from "../../../../../plugin
 import { appendJsonl, factsFileOf, logEvent, now, readJsonl, workspaceOf } from "../../lib/workstream.ts";
 import { RECORD_VERSION, factFaults, versioned, type Fact } from "../../lib/workstream-schema.ts";
 import { arcNamed, listOf } from "./_shared.ts";
-import { all, appendLog, listFrom, writer } from "../../lib/workstream-records.ts";
+import { appendLog, datasetFault, listFrom, outsideFault, workstreamOf, writer } from "../../lib/workstream-records.ts";
+import { setOf } from "../../lib/worktree-owner.ts";
 
 export const describe = "one fact, read while ideating, pinned to the commit of its source";
 
@@ -67,12 +68,13 @@ function add(args: string[]): number {
   if (deliverables.length > 1) throw new UsageFault("`--deliverable` names one deliverable: a fact is about one deliverable, or the workstream as a whole.");
   const deliverable = deliverables[0] ?? null;
   const { root, records } = writer();
-  if (!all(records, "workstream").some((one: { id: string }) => one.id === workstream)) throw new UsageFault(`finds no workstream \`${workstream}\` in the dataset.`);
+  const missing = datasetFault(records, workstream) ?? outsideFault(records, workstream, "deliverable", deliverables);
+  if (missing) throw new UsageFault(missing);
   const repository = source.split("/")[0];
-  const own = join(root, ".worktrees", workstream, repository);
+  const own = join(setOf(root, workstream, workstreamOf(records, workstream).subject) ?? root, repository);
   const commit = (existsSync(own) ? headOf(own) : null) ?? headOf(join(root, repository));
   if (!commit) throw new UsageFault(`finds no checkout \`${repository}\` beside the workspace — the source starts with its repository.`);
-  const id = appendLog(records, "fact", workstream, { v: RECORD_VERSION, workstreamId: workstream, deliverableId: deliverable, fact: text, source, commit, readAt: now(), usedBy: listFrom(words.value("used-by")) });
+  const [id] = appendLog(records, "fact", [{ v: RECORD_VERSION, workstreamId: workstream, deliverableId: deliverable, fact: text, source, commit, readAt: now(), usedBy: listFrom(words.value("used-by")) }]);
   console.log(`${id} · pinned ${commit}`);
   return 0;
 }

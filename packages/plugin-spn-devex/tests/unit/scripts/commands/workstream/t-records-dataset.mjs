@@ -1,0 +1,121 @@
+// The workstream commands against the real `spnutils data record`, on a dataset made new in a scratch checkout: a workstream from open to shipped, its records checked by
+// Support's own contracts. The other suites run a stand-in that checks no contract, so what only the contract refuses is proved here. Skipped where `spnutils` is not installed.
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { workspace } from "../../../../helpers/fixture.mjs";
+import { cli, writeCatalogue } from "../../../../helpers/workstream-fixture.mjs";
+
+let failed = 0;
+let total = 0;
+const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
+
+const PATH = process.env.PATH ?? "";
+try { execFileSync("spnutils", ["data", "record", "append", "--help"], { stdio: "ignore" }); }
+catch { console.log("  SKIP 1 no `spnutils` with `data record append` on the path\nall 0 passed"); process.exit(0); }
+
+const root = workspace("records-dataset", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX", name: "Scratch devex", config: null }) });
+writeCatalogue(root, [{ code: "SRC.LATENCY" }]);
+const devex = join(root, "devex");
+const git = (cwd, ...args) => execFileSync("git", ["-C", cwd, "-c", "user.email=ana@example.com", "-c", "user.name=ana", ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+mkdirSync(join(devex, "data", "datasets"), { recursive: true });
+git(devex, "init", "-q", "-b", "develop");
+execFileSync("spnutils", ["data", "dataset", "add", "spn-workstreams", "--known", "workstreams", "--name", "Workstreams", "--description", "Scratch workstreams."], { cwd: devex, stdio: "ignore" });
+git(devex, "add", "."); git(devex, "commit", "-q", "-m", "the dataset");
+const origin = join(root, "origin.git");
+execFileSync("git", ["init", "-q", "--bare", origin]);
+git(devex, "remote", "add", "origin", origin); git(devex, "push", "-q", "origin", "develop");
+const records = join(devex, "data", "datasets", "spn-workstreams", "records");
+mkdirSync(join(records, "workstream"), { recursive: true });
+
+const as = (login) => { const file = join(root, `gitconfig-${login}`); writeFileSync(file, `[user]\n\temail = ${login}@example.com\n\tname = ${login}\n`); return (...args) => cli(root, ["workstream", ...args], { GIT_CONFIG_GLOBAL: file, PATH }); };
+const ana = as("ana");
+as("bo");
+const rec = (folder, id) => JSON.parse(readFileSync(join(records, folder, `${id}.json`), "utf8"));
+const file = (name, text) => { const at = join(root, name); writeFileSync(at, text); return at; };
+const idOf = (out, what) => new RegExp(`${what} (\\d+)`).exec(out)?.[1];
+const good = (label, result, more = () => true) => ok(label, result.code === 0 && more(), result.out);
+
+console.log("\n=== a workstream, its pages and its decisions");
+const six = file("six.json", JSON.stringify({ subject: "search", goal: "Find a record fast", whyNow: "People scroll", reaches: "every list", seeFirst: "one search box", limits: "no new vendor" }));
+good("[MKT.SCRIPTS.760] green: a workstream opens as a record the contract takes", ana("open", "--file", six, "--note", "open search", "--no-kpi", "a sample", "--description", "One search box.", "--keywords", "search,index"));
+const ws = "1";
+ok("[MKT.SCRIPTS.760] green: its description and keywords are written with it", rec("workstream", ws).description === "One search box." && rec("workstream", ws).keywords.length === 2);
+good("[MKT.SCRIPTS.760] green: it pauses and opens again by its owner's words", ana("state", "set", ws, "PAUSED", "--words", "wait for the review"), () => rec("workstream", ws).status === "PAUSED");
+ana("state", "set", ws, "OPEN", "--words", "go on");
+const page = idOf(ana("page", "add", ws, "--domain", "APPS", "--title", "Module").out, "page");
+good("[MKT.SCRIPTS.760] green: a domain holds more than one page", ana("page", "add", ws, "--domain", "APPS", "--title", "Client"));
+const made = ana("deliverable", "add", page, "--kind", "MODULE", "--title", "Search module", "--new");
+const deliverable = idOf(made.out, "deliverable");
+const branch = "feat/001-search";
+ok("[MKT.SCRIPTS.774] green: a deliverable is committed on its workstream's branch and pushed", made.code === 0 && git(devex, "ls-tree", "-r", "--name-only", `origin/${branch}`).includes(`workstream-deliverable/${deliverable}.json`), made.out);
+const told = ana("decision", "add", ws, "--kind", "QUESTION", "--answered", "--words", "one index for each record type");
+const decision = /Q(\d+)/.exec(told.out)?.[1];
+good("[MKT.SCRIPTS.761] green: a told decision is a record", told);
+ok("[MKT.SCRIPTS.761] red: a decision on a workstream the dataset lacks is refused", ana("decision", "add", "99", "--kind", "QUESTION", "--answered", "--words", "nowhere at all").code !== 0
+  && ana("decision", "raise", "99", "--kind", "QUESTION", "--title", "t", "--words", "w").code !== 0);
+
+console.log("\n=== a planned change, its order and its steps");
+const asked = ana("change", "add", ws, "--words", "add the search module", "--impact", "BREAKING", "--deliverable", deliverable);
+const change = idOf(asked.out, "change");
+good("[MKT.SCRIPTS.762] green: an ask is a change before its decisions are answered", asked, () => rec("workstream-change", change).status === "ASKED");
+good("[MKT.SCRIPTS.762] green: it is planned on the answered decision", ana("change", "state", "set", change, "PLANNED", "--decision", decision), () => rec("workstream-change", change).status === "PLANNED");
+const added = ana("order", "add", change, "--repo", "spn-x", "--summary", "The module and its index.");
+const order = `${ws}-O1`;
+good("[MKT.SCRIPTS.757] green: an order opens for a change that is no fix", added, () => rec("workstream-order", order).changeId === change && rec("workstream-order", order).summary === "The module and its index.");
+good("[RULE.DEVEX.WORKSPACE.811] green: the approved line is its step", ana("order", "step", "add", order, "--words", "one index for each record type", "--decision", decision));
+good("[MKT.SCRIPTS.756] green: go starts before any release is approved", ana("go", "start", ws));
+good("[MKT.SCRIPTS.756] green: the order is claimed", ana("order", "claim", order), () => rec("workstream-change", change).status === "RUNNING");
+good("[MKT.SCRIPTS.764] green: its brief is a text of the record", ana("order", "brief", order, "--model", "sonnet", "--limits", "spn-x only"), () => /one index for each record type/.test(readFileSync(join(records, "workstream-order", order, "brief.md"), "utf8")));
+good("[MKT.SCRIPTS.755] green: a patch entry is one the contract takes", ana("order", "entry", "add", order, "--kind", "GENERATE", "--command", "build", "--form-reason", "generated"));
+for (const n of ["1", "2"]) good(`[MKT.SCRIPTS.757] green: step ${n} is done`, ana("order", "step", "done", order, n, "--proof", "exit 0"));
+
+console.log("\n=== a review by someone who did not do the work");
+const own = ana("order", "step", "done", order, "3", "--proof", "read whole", "--lens", "architect", "--result", "nothing found");
+ok("[RULE.DEVEX.WORKSPACE.812] red: the order's holder does not review it", own.code !== 0 && /did not do the work/.test(own.out), own.out);
+good("[RULE.DEVEX.WORKSPACE.812] green: another person's review is recorded by their name, its lens as the contract names it", ana("order", "step", "done", order, "3", "--proof", "read whole", "--by", "bo", "--lens", "server-dev", "--result", "nothing found"),
+  () => rec("workstream-order", order).review.by === "bo" && rec("workstream-order", order).review.lens === "SERVER_DEV");
+good("[MKT.SCRIPTS.757] green: the reviewed order takes its next write", ana("order", "step", "done", order, "4", "--proof", "12 passed"));
+
+console.log("\n=== land, release, ship");
+// The merge commit stands in the workstream's worktree set, `.worktrees/001-search/`, and in no other checkout.
+const set = join(root, ".worktrees", "001-search", "spn-x");
+mkdirSync(set, { recursive: true });
+git(set, "init", "-q"); git(set, "commit", "-q", "--allow-empty", "-m", `merge\n\nChange: ${change}\nOrder: ${order}`);
+const merge = git(set, "rev-parse", "HEAD");
+good("[MKT.SCRIPTS.757] green: LAND reads the merge commit from the workstream's own set, and the last step lands the change", ana("order", "step", "done", order, "5", "--proof", "merged", "--merge", merge, "--commit", `spn-x=${merge}`),
+  () => rec("workstream-order", order).status === "LANDED" && rec("workstream-change", change).status === "LANDED");
+good("[MKT.SCRIPTS.779] green: a fact is pinned to the set's commit", ana("fact", "add", ws, "--source", "spn-x/src/a.ts:1", "--fact", "the module has no index", "--deliverable", deliverable),
+  () => { const line = JSON.parse(readFileSync(join(records, "workstream-fact", `${ws}.jsonl`), "utf8").trim()); return merge.startsWith(line.commit) && line.id === "1"; });
+good("[MKT.SCRIPTS.779] green: a second fact takes the next id", ana("fact", "add", ws, "--source", "spn-x/src/b.ts", "--fact", "it has one now"), () => readFileSync(join(records, "workstream-fact", `${ws}.jsonl`), "utf8").trim().split("\n").length === 2);
+good("[MKT.SCRIPTS.779] green: a correction is a line of the log", ana("correction", "add", ws, "--said", "keep it plain", "--answered-by", "book", "--ref", "a.md:1", "--work", "doc-page"), () => existsSync(join(records, "workstreams-correction", `${ws}.jsonl`)));
+ok("[MKT.SCRIPTS.774] green: the facts, the corrections and the part lists are on the branch too", ["workstream-fact/1.jsonl", "workstream-fact/files.jsonl", "workstreams-correction/1.jsonl"].every((one) => git(devex, "ls-tree", "-r", "--name-only", `origin/${branch}`).includes(one))
+  && git(devex, "status", "--porcelain") === "", git(devex, "status", "--porcelain"));
+const planned = ana("release", "plan", ws, "--change", change);
+const release = idOf(planned.out, "release");
+good("[MKT.SCRIPTS.763] green: a release is planned", planned);
+const bare = ana("release", "approve", release, "--proof", `${change}=12/12`);
+ok("[MKT.SCRIPTS.763] red: a breaking release with no note is not approved", bare.code !== 0 && /has no note/.test(bare.out), bare.out);
+good("[MKT.SCRIPTS.763] green: its note is written", ana("release", "write", release, "--note", file("note.md", "Move `find` to `search`.\n")), () => rec("workstream-release", release).note === "file:note.md");
+good("[MKT.SCRIPTS.763] green: the owner approves it on the change's proof", ana("release", "approve", release, "--proof", `${change}=12/12`), () => rec("workstream-release", release).status === "APPROVED" && rec("workstream-change", change).proof.passed === 12);
+// `ship` runs `spnutils apps …` in the repository: those words are only recorded here, and every record write still reaches the real command.
+const real = execFileSync("sh", ["-c", "command -v spnutils"], { encoding: "utf8" }).trim();
+const bin = join(root, "bin"); mkdirSync(bin, { recursive: true }); mkdirSync(join(root, "spn-x"), { recursive: true });
+writeFileSync(join(bin, "spnutils"), `#!/bin/sh\nif [ "$1" = data ]; then exec "${real}" "$@"; fi\necho "$*" >> "${join(root, "ran.log")}"\n`, { mode: 0o755 });
+const shipped = cli(root, ["workstream", "release", "ship", release, "--version", "spn-x=1.0.0"], { GIT_CONFIG_GLOBAL: join(root, "gitconfig-ana"), PATH: `${bin}:${PATH}` });
+good("[MKT.SCRIPTS.763] green: it ships, and its change with it", shipped, () => rec("workstream-release", release).status === "SHIPPED" && rec("workstream-change", change).status === "SHIPPED");
+good("[MKT.SCRIPTS.760] green: a sample stands under its deliverable", ana("sample", "add", deliverable, "--group", "screens", "--title", "Results", "--site-type", "SURFACE", "--page-type", "SCREEN", "--decision", decision, "--file", file("s.md", "The page.\n")));
+
+console.log("\n=== the close, and the whole dataset");
+// The other person closes from the same checkout, so nothing of theirs is shared: their branch is their own.
+const foreign = cli(root, ["workstream", "close", ws], { GIT_CONFIG_GLOBAL: join(root, "gitconfig-bo"), PATH, SPN_DEVEX_NO_SHARE: "1" });
+ok("[MKT.SCRIPTS.772] red: only the owner closes", foreign.code !== 0 && /owner/.test(foreign.out), foreign.out);
+const late = ana("change", "open", ws, "--words", "rank by date", "--impact", "ADDITIVE", "--decision", decision);
+const early = ana("close", ws);
+ok("[MKT.SCRIPTS.772] red: a planned change, and the worktree set still standing, hold the close", late.code === 0 && early.code !== 0 && /still PLANNED/.test(early.out) && /001-search/.test(early.out), early.out);
+let read = "", code = 0;
+try { read = execFileSync("spnutils", ["data", "validate", "spn-workstreams"], { cwd: devex, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); } catch (thrown) { code = thrown.status ?? 1; read = `${thrown.stdout ?? ""}${thrown.stderr ?? ""}`; }
+ok("[MKT.SCRIPTS.760] green: the dataset the commands wrote validates against the contracts", code === 0, read.slice(0, 2000));
+
+console.log(failed ? `\n${failed} failed` : `\nall ${total} passed`);
+process.exit(failed ? 1 : 0);

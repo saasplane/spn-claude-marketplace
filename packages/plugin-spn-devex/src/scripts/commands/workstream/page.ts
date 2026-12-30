@@ -37,7 +37,6 @@ function add(args: string[]): number {
   const missing = ownerFault(records, workstream, login, "a page");
   if (missing && /finds no/.test(missing)) throw new UsageFault(missing);
   const held = all<any>(records, "page").filter((one) => one.workstreamId === workstream && one.isActive !== false);
-  if (domain !== "CUSTOM" && held.some((one) => one.domain === domain)) throw new UsageFault(`${workstream} already has its ${domain} page; add deliverables to it with \`deliverable add\`.`);
   const file = words.value("file");
   const body = file ? bodyFile(file, "page", (text) => pageFaults(domain, text)) : null;
   const page = {
