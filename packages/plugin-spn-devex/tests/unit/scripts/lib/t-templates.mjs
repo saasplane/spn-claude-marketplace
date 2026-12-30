@@ -63,13 +63,13 @@ console.log("\n=== the templates are laid out by where the made file lives, and 
   const files = filesUnder(COPY).filter((file) => file !== "README.md");
   const folders = new Set(files.map((file) => file.split(/[\\/]/)[0]));
   // THE FOLDERS ARE THE BOOK'S TEMPLATE FOLDERS: artifacts (the Markdown pages of a site), docs, plugin, runbook and workstream. The book keeps
-  // no built HTML page template (F2.14): `docs page new` writes from skeletons in the tool's code, and the old pages, seat-files, agent and surface folders are gone.
+  // no built HTML page template (F2.14): `docs page add` writes from skeletons in the tool's code, and the old pages, seat-files, agent and surface folders are gone.
   const bookFolders = ["artifacts", "docs", "plugin", "runbook", "workstream"];
   ok("[MKT.SCRIPTS.407] the folders are the book's template folders (artifacts, docs, plugin, runbook and workstream), and the old pages, seat-files, agent and surface folders are gone",
     [...folders].sort().join() === bookFolders.join() && !folders.has("pages") && !folders.has("seat-files") && !folders.has("agent") && !folders.has("surface")
       && !files.some((file) => file.startsWith(join("docs", "pages"))) && files.some((file) => file.startsWith(join("docs", "constructs"))), [...folders].join());
   const pages = files.filter((file) => file.endsWith(".html"));
-  ok("[MKT.SCRIPTS.407] no HTML page template is kept: a page's frame is a skeleton in the code of `docs page new`, whose kinds are `arc` and `page`", pages.length === 0, pages.join(", "));
+  ok("[MKT.SCRIPTS.407] no HTML page template is kept: a page's frame is a skeleton in the code of `docs page add`, whose kinds are `arc` and `page`", pages.length === 0, pages.join(", "));
   const text = (file) => readFileSync(join(COPY, file), "utf8");
   const markdown = files.filter((file) => file.endsWith(".md"));
   const hasPlaceholders = (file) => /<!-- Placeholders:\n[\s\S]*?-->/.test(text(file));

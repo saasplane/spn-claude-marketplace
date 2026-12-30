@@ -5,7 +5,7 @@
 //
 // Refuses a `Write` or `Edit` to an estate declaration (`spestate.json`, `spinfrapkg.json`) or a file under a
 // `blueprints/` folder unless an ANSWERED card of an open workstream names the change: the package folder the file
-// sits in, or the file's own name where it sits in none. A card that is still open, withdrawn or about something else
+// sits in, or the file's own name where it sits in none. A card that is still open, dropped or about something else
 // does not name it.
 //
 // A REFUSAL, BECAUSE A DECLARATION BUILT BEFORE THE DEVELOPER SAID YES IS A SHAPE NOBODY CHOSE. Its fast path is one
@@ -56,7 +56,7 @@ export function refusal(path: string, cwd: string): string | null {
   const name = nameOf(path);
   if (answeredCardNames(root, name)) return null;
   return `\`${basename(path)}\` declares the estate's shape, and no answered card names ${name}. ` +
-    `Put the change to the developer first: \`spn-devex workstream question raise\` a card that names ${name}, and build after its answer ` +
+    `Put the change to the developer first: \`spn-devex workstream decision raise\` a card that names ${name}, and build after its answer ` +
     `(RULE.DEVEX.WORKSPACE.239).`;
 }
 

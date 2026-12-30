@@ -6,7 +6,7 @@
 //   spn-devex workstream layout answer <workstream> <section>[,<section>…] --said "…" [--known "…"]
 //   spn-devex workstream layout change <workstream> <decision> --said "…"
 //   spn-devex workstream layout decide <workstream> <section>[,<section>…]
-//   spn-devex workstream layout strike <workstream> <section>[,<section>…] --said "…"
+//   spn-devex workstream layout drop <workstream> <section>[,<section>…] --words "…"
 //   spn-devex workstream layout check <workstream>
 //   spn-devex workstream layout show <workstream> [--json]
 //
@@ -26,7 +26,7 @@ export const describe = "a workstream written whole from bootstrap's layout data
 
 export const LAYOUT_FILE = "layout.json";
 export const LAYOUT_ARC = "ideate";
-export const SECTION_STATES = ["PENDING", "PROPOSED", "DECIDED", "STRUCK"] as const;
+export const SECTION_STATES = ["PENDING", "PROPOSED", "DECIDED", "DROPPED"] as const;
 type SectionState = (typeof SECTION_STATES)[number];
 
 type LayoutSection = { id: string; title: string; needed: string; waitsOn: string[]; lands: string[] };
@@ -106,7 +106,7 @@ function sectionsNamed(layout: Layout, list: string | undefined): Section[] {
 export function layoutFindings(layout: Layout): string[] {
   const out: string[] = [];
   for (const section of layout.sections) {
-    if (section.state === "STRUCK") continue;
+    if (section.state === "DROPPED") continue;
     if (section.state === "PENDING") { out.push(`${section.id} ${section.title} is Pending: ${section.needed}`); continue; }
     for (const [id, rev] of Object.entries(section.cites)) {
       const decision = layout.decisions.find((one) => one.id === id);
@@ -193,7 +193,7 @@ function change(args: string[]): number {
   decision.rev += 1;
   // EVERY SECTION THAT CITES IT REOPENS: its Known is the new words, it reads Proposed, and the revision it cites stays the old
   // one until the founder decides it again, so the go refuses it meanwhile.
-  const reopened = layout.sections.filter((one) => id in one.cites && one.state !== "STRUCK");
+  const reopened = layout.sections.filter((one) => id in one.cites && one.state !== "DROPPED");
   for (const section of reopened) { section.state = "PROPOSED"; section.known = said; }
   save(place, layout);
   place.log("answer-changed", said, { decision: id, rev: decision.rev, reopened: reopened.map((one) => one.id) });
@@ -211,7 +211,7 @@ function decide(args: string[]): number {
   const pending = sections.filter((one) => one.state === "PENDING");
   if (pending.length) throw new UsageFault(`finds ${pending.map((one) => one.id).join(", ")} still Pending: answer a section before it is decided.`);
   for (const section of sections) {
-    if (section.state === "STRUCK") continue;
+    if (section.state === "DROPPED") continue;
     section.state = "DECIDED";
     for (const id of Object.keys(section.cites)) section.cites[id] = layout.decisions.find((one) => one.id === id)?.rev ?? section.cites[id];
   }
@@ -221,20 +221,20 @@ function decide(args: string[]): number {
   return 0;
 }
 
-function strike(args: string[]): number {
-  const words = readWords(args, { said: VALUE });
+function drop(args: string[]): number {
+  const words = readWords(args, { words: VALUE });
   const [ref, list, ...more] = words.paths;
-  if (!ref || more.length) throw new UsageFault("takes a workstream and its sections: `layout strike <workstream> <section>[,<section>…] --said \"…\"`.");
+  if (!ref || more.length) throw new UsageFault("takes a workstream and its sections: `layout drop <workstream> <section>[,<section>…] --words \"…\"`.");
   const place = placeOf(ref);
-  const said = words.value("said");
-  if (!said?.trim()) throw new UsageFault("needs `--said`: a part is struck only by the founder's recorded words.");
+  const said = words.value("words");
+  if (!said?.trim()) throw new UsageFault("needs `--words`: a part is dropped only by the founder's recorded words.");
   const layout = layoutOf(place);
   const sections = sectionsNamed(layout, list);
   const decision = newDecision(layout, said);
-  for (const section of sections) { section.state = "STRUCK"; section.known = said; section.cites[decision.id] = decision.rev; }
+  for (const section of sections) { section.state = "DROPPED"; section.known = said; section.cites[decision.id] = decision.rev; }
   save(place, layout);
-  place.log("struck", said, { decision: decision.id, sections: sections.map((one) => one.id) });
-  console.log(`struck ${sections.map((one) => one.id).join(", ")} by ${decision.id}`);
+  place.log("dropped", said, { decision: decision.id, sections: sections.map((one) => one.id) });
+  console.log(`dropped ${sections.map((one) => one.id).join(", ")} by ${decision.id}`);
   return 0;
 }
 
@@ -271,7 +271,7 @@ export const actions: Record<string, Action> = {
   answer: { describe: "record the founder's answer once, as a decision every named section cites, each then Proposed", usage: "<workstream> <section>[,<section>…] --said \"…\" [--known \"…\"]", run: answer },
   change: { describe: "change a recorded answer, reopening every section that cites it", usage: "<workstream> <decision> --said \"…\"", run: change },
   decide: { describe: "mark sections Decided on the founder's yes", usage: "<workstream> <section>[,<section>…]", run: decide },
-  strike: { describe: "strike a part that does not apply, by the founder's recorded words", usage: "<workstream> <section>[,<section>…] --said \"…\"", run: strike },
+  drop: { describe: "drop a part that does not apply, by the founder's recorded words", usage: "<workstream> <section>[,<section>…] --words \"…\"", run: drop },
   check: { describe: "refuse the go while a section is Pending or cites a decision newer than itself", usage: "<workstream>", run: check },
   show: { describe: "print each section's state, Known or Needed, and the decisions", usage: "<workstream> [--json]", run: show },
 };

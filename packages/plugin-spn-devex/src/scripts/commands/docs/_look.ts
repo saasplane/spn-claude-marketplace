@@ -1,6 +1,8 @@
 // A whole page, rendered in light and in dark.
 //
-//     spn-devex docs look <page> [--out <folder>]
+//     spn-devex docs page look <page> [--out <folder>]
+//
+// A helper of `docs page` (its name starts with `_`): `page.ts` names it as its `look` action.
 //
 // `docs figure render` takes a picture of one figure. This takes a picture of the page, twice: once
 // with the browser asking for a light colour scheme and once for a dark one, and saves both as PNG

@@ -3,12 +3,15 @@
 //
 //   spn-devex workstream release plan <workstream> --change <id>[,<id>]
 //   spn-devex workstream release approve <release-id>
-//   spn-devex workstream release ship <release-id> --version <repo>=<version> [--pr <repo>=<url>]
+//   spn-devex workstream release ship <release-id> --version <repo>=<version>… [--package <package>=<version>…] [--deploy <code>[,<code>]] [--pr <repo>=<url>] [--dry-run]
 //
 // A release carries changes through pr-and-merge and the milestone. One is open at a time for a workstream (a release of fix changes alone may stand beside it); the workstream's
-// owner approves; `ship` needs the approval and every change LANDED, and stamps the changes SHIPPED and their decisions with the release they rode.
+// owner approves; `ship` needs the approval and every change LANDED, runs `spnutils` in chain order (`apps version bump`, `apps release`, `infra release`,
+// `infra artifacts deploy`; RULE.DEVEX.WORKSPACE.794), and then stamps the changes SHIPPED and their decisions with the release they rode.
 
-import { type Action, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { execFileSync } from "node:child_process";
+import { join } from "node:path";
+import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { all, listFrom, nextId, ownerFault, read, save, today, writer } from "../../lib/workstream-records.ts";
 
 export const describe = "a release of a workstream's landed changes: planned, approved by the owner and shipped, written to the workstreams dataset";
@@ -50,9 +53,24 @@ function approve(args: string[]): number {
   return 0;
 }
 
+/** One step of a ship: the repository it runs in (or the workspace), and the `spnutils` words. */
+type Step = { cwd: string | null; words: string[] };
+
+/**
+ * The `spnutils` commands a release runs, in chain order (RULE.DEVEX.WORKSPACE.794): for each repository, in the order its `--version` is typed, `apps version bump`
+ * then `apps release`; then each `--package`'s `infra release`, and each `--deploy`'s `infra artifacts deploy`. The plugin decides and `spnutils` does.
+ */
+export function stepsOf(versions: { repo: string; version: string }[], packages: { repo: string; value: string }[], deploys: string[]): Step[] {
+  return [
+    ...versions.flatMap(({ repo, version }): Step[] => [{ cwd: repo, words: ["apps", "version", "bump", version] }, { cwd: repo, words: ["apps", "release"] }]),
+    ...packages.map(({ repo, value }): Step => ({ cwd: null, words: ["infra", "release", repo, value] })),
+    ...deploys.map((code): Step => ({ cwd: null, words: ["infra", "artifacts", "deploy", "--code", code] })),
+  ];
+}
+
 function ship(args: string[]): number {
-  const words = readWords(args, { version: VALUE, pr: VALUE });
-  const { records, login } = writer();
+  const words = readWords(args, { version: VALUE, pr: VALUE, package: VALUE, deploy: VALUE, "dry-run": FLAG });
+  const { root, records, login } = writer();
   const one = read<any>(records, "release", words.paths[0] ?? "");
   if (!one) throw new UsageFault("needs the id of a release.");
   if (one.status !== "APPROVED") throw new UsageFault(`${one.id} is ${one.status}; the owner approves it first.`);
@@ -60,8 +78,22 @@ function ship(args: string[]): number {
   const open = changes.filter((c: any) => c.status !== "LANDED");
   if (open.length) throw new UsageFault(`${open.map((c: any) => c.id).join(", ")} ${open.length === 1 ? "is" : "are"} not LANDED; a release ships landed changes.`);
   const versions = pairs(words.values("version"), "a version").map(({ repo, value }) => ({ repo, version: value }));
-  if (!versions.length) throw new UsageFault("needs `--version <repo>=<version>`, one for each repository the release versions.");
+  const packages = pairs(words.values("package"), "a package");
+  if (!versions.length && !packages.length) throw new UsageFault("needs `--version <repo>=<version>`, one for each repository the release versions, or `--package <package>=<version>` for an estate package.");
+  const deploys = words.values("deploy").flatMap((one) => one.split(",")).map((one) => one.trim()).filter(Boolean);
   const pullRequests = pairs(words.values("pr"), "a pull request").map(({ repo, value }) => ({ repo, url: value }));
+  const steps = stepsOf(versions, packages, deploys);
+  const shown = (step: Step): string => `${step.cwd ? `(in ${step.cwd}) ` : ""}spnutils ${step.words.join(" ")}`;
+  if (words.given("dry-run")) {
+    for (const step of steps) console.log(`would run · ${shown(step)}`);
+    return 0;
+  }
+  // THE COMMANDS RUN IN CHAIN ORDER AND STOP AT THE FIRST THAT FAILS: the release is recorded SHIPPED only once every one has run.
+  for (const step of steps) {
+    console.log(`run · ${shown(step)}`);
+    try { execFileSync("spnutils", step.words, { cwd: step.cwd ? join(root, step.cwd) : root, stdio: "inherit" }); }
+    catch { throw new UsageFault(`stopped at \`${shown(step)}\`: it failed, and ${one.id} stays APPROVED. Fix it and ship again.`); }
+  }
   save(records, "release", { ...one, status: "SHIPPED", shippedAt: new Date().toISOString(), versions, pullRequests }, login, "ship");
   for (const c of changes) {
     save(records, "change", { ...c, status: "SHIPPED" }, login, "shipped", { release: one.id });
@@ -74,5 +106,5 @@ function ship(args: string[]): number {
 export const actions: Record<string, Action> = {
   plan: { describe: "plan a release of changes", usage: "<workstream> --change <id>[,<id>]", run: plan },
   approve: { describe: "approve a planned release (the workstream's owner)", usage: "<release-id>", run: approve },
-  ship: { describe: "ship an approved release whose changes have landed, with its versions and pull requests", usage: "<release-id> --version <repo>=<version> [--pr <repo>=<url>]", run: ship },
+  ship: { describe: "ship an approved release whose changes have landed: run spnutils in chain order for each version, package and deploy, then record it SHIPPED", usage: "<release-id> --version <repo>=<version>… [--package <package>=<version>…] [--deploy <code>[,<code>]] [--pr <repo>=<url>] [--dry-run]", run: ship },
 };

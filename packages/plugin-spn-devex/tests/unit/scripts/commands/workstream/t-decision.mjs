@@ -1,5 +1,5 @@
 // `workstream decision` — an engineering call the agent decided: logged with what settles it and the one line that reverses it, listed by
-// `decision show`, and counted by `state show` (MKT.SCRIPTS.529).
+// `decision list --calls`, and counted by `status` (MKT.SCRIPTS.529).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cli, dataWorkspace } from "../../../../helpers/workstream-fixture.mjs";
@@ -22,10 +22,10 @@ console.log("=== a call is logged with its reversal");
   const line = readFileSync(join(ws, "arcs", "N001", "log.jsonl"), "utf8").trim().split("\n").map((one) => JSON.parse(one)).find((one) => one.kind === "decided");
   ok("[MKT.SCRIPTS.529] decision write logs the call, what settles it, the reference and the one line that reverses it", wrote.code === 0 && line.because === "purpose" && line.reverse.startsWith("say 'keep") && line.ref.endsWith("iam-org.ts:87"), wrote.out);
   ok("[MKT.SCRIPTS.529] and says it is the agent's, to be reported in one line", wrote.out.includes("decided by the agent") && wrote.out.includes("report it in one line") && wrote.out.includes("reverse:"), wrote.out);
-  const shown = cli(root, ["workstream", "decision", "show", "031/N001"]);
-  ok("[MKT.SCRIPTS.529] decision show lists it with its reversal", shown.out.includes("org_types becomes") && shown.out.includes("reverse: say 'keep"), shown.out);
-  const state = cli(root, ["workstream", "state", "show", "031"]);
-  ok("[MKT.SCRIPTS.529] state show counts the call and lists it with its one-line reversal", state.out.includes("1 call decided by the agent") && state.out.includes("(reverse: say 'keep the string list'"), state.out);
+  const shown = cli(root, ["workstream", "decision", "list", "031/N001", "--calls"]);
+  ok("[MKT.SCRIPTS.529] decision list --calls lists it with its reversal", shown.out.includes("org_types becomes") && shown.out.includes("reverse: say 'keep"), shown.out);
+  const state = cli(root, ["workstream", "status", "031"]);
+  ok("[MKT.SCRIPTS.529] status counts the call and lists it with its one-line reversal", state.out.includes("1 call decided by the agent") && state.out.includes("(reverse: say 'keep the string list'"), state.out);
 }
 
 console.log("\n=== a call with nothing settling it is refused");

@@ -1,7 +1,7 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The templates — the pages, and the two seat files behind them · § One stylesheet, served in versions
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-// `spn-devex docs page new <kind> <path>`: a hand page started from its kind's template. It fills what the tool can
+// `spn-devex docs page add <kind> <path>`: a hand page started from its kind's template. It fills what the tool can
 // know, refuses a path that exists, and says which placeholders are still the author's, each with the line of the
 // template's comment that explains it.
 
@@ -125,7 +125,7 @@ export function pageFromKind(kind: string, path: string, where: Where): { text: 
   return { text, left };
 }
 
-/** `docs page new`: write the page and say what is still the author's. Refuses a path that exists. */
+/** `docs page add`: write the page and say what is still the author's. Refuses a path that exists. */
 export function writeNewPage(kind: string, path: string, where: Where): string[] {
   if (existsSync(path)) throw new Refusal(`${path} exists: \`page new\` never overwrites a page`);
   const { text, left } = pageFromKind(kind, path, where);

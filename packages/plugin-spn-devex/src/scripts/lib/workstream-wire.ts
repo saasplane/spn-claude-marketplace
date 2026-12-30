@@ -124,6 +124,8 @@ function questionFromWire(raw: Loose): Loose {
     out = address ? { ...rest, arc: address } : rest;
   }
   if ("status" in out && !("state" in out)) out = renamed(out, "status", "state", lower);
+  // A QUESTION IS OPEN, ANSWERED OR DROPPED (RULE.DEVEX.WORKSPACE.791); a record written before the rename says `withdrawn`, and it reads as dropped.
+  if (out.state === "withdrawn") out.state = "dropped";
   return out;
 }
 

@@ -4,7 +4,7 @@
 //   spn-devex workstream part add <page-id> --kind <kind> --title "…" [--group --place --new --nearest --summary]
 //   spn-devex workstream part write <part-id> [--today-file <file>] [--proposed-file <file>]
 //   spn-devex workstream part finding <part-id> --lens <lens> --result "…"
-//   spn-devex workstream part status <part-id> READY|DECIDED|LANDED
+//   spn-devex workstream part state set <part-id> READY|DECIDED|LANDED
 //
 // The only writer of a part of a page: its Today and Proposed are Markdown by reference (`<id>/today.md`, `<id>/proposed.md`). A part moves one step at a time, and READY → DECIDED
 // needs the findings of the lenses of its page's domain (F4.16).
@@ -93,5 +93,5 @@ export const actions: Record<string, Action> = {
   add: { describe: "add a part to a page", usage: "<page-id> --kind <kind> --title <text> [--group --place --nearest --summary --new]", run: add },
   write: { describe: "write a part's Today and Proposed Markdown from files", usage: "<part-id> [--today-file <file>] [--proposed-file <file>]", run: write },
   finding: { describe: "record what one lens found on a part", usage: "<part-id> --lens <lens> --result <text>", run: finding },
-  status: { describe: "move a part one step: READY, DECIDED (needs its lenses' findings) or LANDED", usage: "<part-id> READY|DECIDED|LANDED", run: status },
+  "state set": { describe: "move a part one step: READY, DECIDED (needs its lenses' findings) or LANDED", usage: "<part-id> READY|DECIDED|LANDED", run: status },
 };

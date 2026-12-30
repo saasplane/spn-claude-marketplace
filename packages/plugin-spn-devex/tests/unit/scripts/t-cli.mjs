@@ -79,11 +79,31 @@ console.log("\n=== cli — help lists every action, as a reading and as data");
   // prints that usage line, so a command with none would be refused with nothing to show.
   const withoutUsage = [];
   for (const listed of parsed.commands) {
-    const file = await import(pathToFileURL(join(PLUGIN, "src", "scripts", "commands", listed.group, `${listed.subject ?? listed.action}.ts`)).href);
+    const oneWord = listed.subject === null && listed.group === listed.action;
+    const file = await import(pathToFileURL(join(PLUGIN, "src", "scripts", "commands", ...(oneWord ? [`${listed.action}.ts`] : [listed.group, `${listed.subject ?? listed.action}.ts`]))).href);
     const usage = listed.subject === null ? file.usage : file.actions?.[listed.action]?.usage;
     if (typeof usage !== "string") withoutUsage.push(listed.command);
   }
   ok("every command `help --json` lists carries a usage line", withoutUsage.length === 0, `no usage: ${withoutUsage.join(" · ")}`);
+}
+
+console.log("\n=== cli — --help at every level prints what that level holds (RULE.DEVEX.WORKSPACE.790)");
+{
+  const top = await capture(["--help"]);
+  ok("[MKT.SCRIPTS.807] `--help` alone prints every command", top.code === 0 && top.out.includes("workstream decision raise") && top.out.includes("check"), top.out.slice(0, 200));
+  const group = await capture(["workstream", "--help"]);
+  ok("[MKT.SCRIPTS.807] a group's `--help` prints that group's commands, and none of another's", group.code === 0 && group.out.includes("workstream row state set") && !group.out.includes("docs audit"), group.out.slice(0, 200));
+  const bare = await capture(["workstream"]);
+  ok("[MKT.SCRIPTS.807] a group typed alone prints the same list", bare.code === 0 && bare.out === group.out);
+  const subject = await capture(["workstream", "decision", "--help"]);
+  ok("[MKT.SCRIPTS.807] a subject's `--help` prints its actions", subject.code === 0 && subject.out.includes("workstream decision state set") && subject.out.includes("workstream decision drop") && !subject.out.includes("workstream row"), subject.out.slice(0, 200));
+  const action = await capture(["workstream", "row", "state", "set", "--help"]);
+  ok("[MKT.SCRIPTS.807] an action of two words answers `--help` with its own line", action.code === 0 && action.out.includes("workstream row state set") && !action.out.includes("workstream row note"), action.out);
+  const removed = await capture(["workstream", "question", "list"]);
+  ok("[MKT.SCRIPTS.806] red: the retired `question` family answers nothing", removed.code === 2, removed.err);
+  const names = ["presence set", "workstream go finish", "docs id take", "docs page add", "docs page look", "workstream row drop", "workstream decision list"];
+  const all = (await capture(["help"])).out;
+  ok("[MKT.SCRIPTS.807] every renamed command is listed, and none of the old spellings", names.every((one) => all.includes(`  ${one}`)) && !/workstream (question|suggestion) |presence (away|present|watching)|go final|docs id next|docs page new|row discard|state show/.test(all), all.split("\n").filter((line) => /question|suggestion/.test(line)).join(" | "));
 }
 
 console.log("\n=== cli — an unknown group or command refuses with the list, never a crash");

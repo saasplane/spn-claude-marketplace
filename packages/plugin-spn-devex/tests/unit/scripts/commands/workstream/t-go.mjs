@@ -67,7 +67,7 @@ console.log("\n=== write: a sheet with a finding is refused");
 {
   putSheet([entry("E1", "spn-x:docs/a.md"), entry("E2", "spn-x:src/b.ts"), entry("E3", "spn-x:src/c.ts")]);
   cli(root, ["workstream", "sheet", "write", "N001", "--file", sheetIn, "--because", "the developer added E3"]);
-  cli(root, ["workstream", "sheet", "drop", "N001", "E3", "--note", "not needed"]);
+  cli(root, ["workstream", "sheet", "drop", "N001", "E3", "--words", "not needed"]);
   const refused = go("write", "N001");
   ok("[MKT.SCRIPTS.303] a sheet finding refuses the go and names the finding", refused.code === 1 && refused.out.includes("E3") && !existsSync(goFile), refused.out);
   putSheet([entry("E1", "spn-x:docs/a.md"), entry("E2", "spn-x:src/b.ts")]);
@@ -309,14 +309,14 @@ console.log("\n=== start: a full run is refused on a tree that holds uncommitted
     ["baseline-spn-x", "apply-spn-x", "code-spn-x-1"].every((id) => phaseOfPart({ id }) === "build") && phaseOfPart({ id: "pins-spn-x" }) === "final" && phaseOfPart({ id: "code-spn-x-2", phase: "review" }) === "review");
   const early = cli(dirty.root, ["workstream", "go", "start", "N001", "full-spn-x"]);
   ok("[MKT.SCRIPTS.787] [RULE.DEVEX.WORKSPACE.777] before the developer's last review a full run is refused, naming the phase and the command that opens the final",
-    early.code === 1 && early.out.includes("build and iterate") && early.out.includes("workstream go final") && stateOfFull() === "ready", early.out);
+    early.code === 1 && early.out.includes("build and iterate") && early.out.includes("workstream go finish") && stateOfFull() === "ready", early.out);
   ok("[MKT.SCRIPTS.787] [RULE.DEVEX.WORKSPACE.777] go show names the phase", cli(dirty.root, ["workstream", "go", "show", "N001"]).out.includes("phase: build and iterate"));
-  const wordless = cli(dirty.root, ["workstream", "go", "final", "N001"]);
-  ok("[MKT.SCRIPTS.788] [RULE.DEVEX.WORKSPACE.777] go final with no words is refused, and the phase stays", wordless.code !== 0 && !json(file).final, wordless.out);
-  const opened = cli(dirty.root, ["workstream", "go", "final", "N001", "--words", "all good, do the full runs"]);
-  ok("[MKT.SCRIPTS.788] [RULE.DEVEX.WORKSPACE.777] go final records the words as typed and opens the final phase",
+  const wordless = cli(dirty.root, ["workstream", "go", "finish", "N001"]);
+  ok("[MKT.SCRIPTS.788] [RULE.DEVEX.WORKSPACE.777] go finish with no words is refused, and the phase stays", wordless.code !== 0 && !json(file).final, wordless.out);
+  const opened = cli(dirty.root, ["workstream", "go", "finish", "N001", "--words", "all good, do the full runs"]);
+  ok("[MKT.SCRIPTS.788] [RULE.DEVEX.WORKSPACE.777] go finish records the words as typed and opens the final phase",
     opened.code === 0 && json(file).final?.words === "all good, do the full runs" && cli(dirty.root, ["workstream", "go", "show", "N001"]).out.includes("phase: the final phase"), opened.out);
-  ok("[MKT.SCRIPTS.788] [RULE.DEVEX.WORKSPACE.777] a second go final is refused, naming when the phase opened", cli(dirty.root, ["workstream", "go", "final", "N001", "--words", "again"]).code === 1);
+  ok("[MKT.SCRIPTS.788] [RULE.DEVEX.WORKSPACE.777] a second go finish is refused, naming when the phase opened", cli(dirty.root, ["workstream", "go", "finish", "N001", "--words", "again"]).code === 1);
   cli(dirty.root, ["workstream", "go", "write", "N001"]);
   ok("[MKT.SCRIPTS.788] [RULE.DEVEX.WORKSPACE.777] deriving the plan again keeps the final phase", json(file).final?.words === "all good, do the full runs");
   writeFileSync(join(dirty.repo, "pending.ts"), "export const b = 2;\n");
@@ -340,7 +340,7 @@ console.log("\n=== start: a ready proof part, after the releases, is taken, and 
   cli(proving.root, ["workstream", "go", "write", "N001"]);
   // The plan as it stands once the code and the releases have landed: every part landed but the proof, which is ready.
   const file = join(proving.ws, "arcs", "N001", "go.json");
-  cli(proving.root, ["workstream", "go", "final", "N001", "--words", "reviewed"]);
+  cli(proving.root, ["workstream", "go", "finish", "N001", "--words", "reviewed"]);
   const plan = json(file);
   const held = plan.parts.filter((p) => !p.id.startsWith("proof-")).map((p) => ({ ...p, state: "landed" }));
   const proof = plan.parts.find((p) => p.id === "proof-spn-x")

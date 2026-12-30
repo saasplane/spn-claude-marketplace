@@ -246,7 +246,7 @@ export function checkWholeSuite(payload: Payload): Verdict {
     `(RULE.DEVEX.WORKSPACE.207).` +
     // THE FULL RUNS WAIT FOR THE LAST REVIEW (RULE.DEVEX.WORKSPACE.777): before the final phase the refusal names the phase and what opens it.
     (named.plan.final || proof ? "" : `\n${go} is in ${PHASE_WORDS[phaseOfGo(named.plan)]}: a change runs only the touched projects' specs and tiers, and the full runs ` +
-      `wait for the developer's last review, which \`workstream go final ${go} --words "…"\` records (RULE.DEVEX.WORKSPACE.777).`) };
+      `wait for the developer's last review, which \`workstream go finish ${go} --words "…"\` records (RULE.DEVEX.WORKSPACE.777).`) };
 }
 
 /** A call as the words that name it: the program, group and action, never its arguments. */

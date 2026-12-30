@@ -483,7 +483,7 @@ export function pageFurniture(text: string): Finding[] {
   return [[FURNITURE,
     `The outline is not built and does not fold: the page carries a rail and loads no \`${PAGE_SCRIPT}\`. ` +
     "The shared script builds the rail from the headings and folds it (05-pages.md, The page itself) · " +
-    "add the script's line at the end of the page — `spn-devex docs page new page <path>` writes a page with it"]];
+    "add the script's line at the end of the page — `spn-devex docs page add page <path>` writes a page with it"]];
 }
 
 /** The first word of every `<h2>`, lowercased — what decides a page's kind. */
@@ -858,7 +858,7 @@ export function slotsLeft(text: string): string[] {
 /**
  * A page's boxes open and close in pairs (RULE.DEVEX.WORKSPACE.579). One stray `</section>` closes its parent early, and every
  * block after it falls out of the section and loses the section's look: the blocks template's FOLD and COMPARISON did, on
- * 2026-11-24, and `docs look` passed it because its layout held. Read with comments, scripts, styles and `pre` blanked out.
+ * 2026-11-24, and `docs page look` passed it because its layout held. Read with comments, scripts, styles and `pre` blanked out.
  */
 const PAIRED = /<(\/?)(section|div|details|table|main|article|aside|nav|header|footer)\b[^>]*>/gi;
 export function unpairedTags(text: string): Finding[] {

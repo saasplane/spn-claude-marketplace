@@ -19,27 +19,27 @@ const { root, ws } = await dataWorkspace("questions");
 const page = join(ws, "approach.html");
 const preview = join(ws, "notes", "N001", "preview.html");
 put(root, "card.json", JSON.stringify(CARD));
-const raised = cli(root, ["workstream", "question", "raise", "031/N001", "--file", "card.json"]);
+const raised = cli(root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", "card.json"]);
 ok("a card is raised through its command", raised.code === 0 && /^Q1 · open · approach.html Open — Q1/.test(raised.out), raised.out);
-const shown = cli(root, ["workstream", "question", "show", "031/q1", "--in", "notes/N001/preview.html"]);
+const shown = cli(root, ["workstream", "decision", "show", "031/q1", "--in", "notes/N001/preview.html"]);
 ok("and shown on its arc's preview", shown.code === 0 && /Q1 · shown in 1 preview/.test(shown.out), shown.out);
 const records = readQuestions(ws);
 
 console.log("\n=== list — a window lists its own workstreams' cards, and every one only when told");
 {
   const { bindNamed } = await import("../../../../src/scripts/lib/window.ts");
-  const unbound = cli(root, ["workstream", "question", "list"], { CLAUDE_CODE_SESSION_ID: "lists-none" });
+  const unbound = cli(root, ["workstream", "decision", "list"], { CLAUDE_CODE_SESSION_ID: "lists-none" });
   ok("a window that owns no workstream lists none, and says so in one line", unbound.code === 0 && unbound.out.trim().split("\n").length === 1
     && /owns no open workstream.*--every/.test(unbound.out), unbound.out);
   bindNamed(root, "lists-own", "031-probe", "prompt");
-  const own = cli(root, ["workstream", "question", "list"], { CLAUDE_CODE_SESSION_ID: "lists-own" });
+  const own = cli(root, ["workstream", "decision", "list"], { CLAUDE_CODE_SESSION_ID: "lists-own" });
   ok("a window that owns a workstream lists its open cards: id, arc, title and the day raised", own.code === 0
     && /^031-probe · 1 open question\(s\)\n {2}Q1 · N001 · .+ · raised \d{4}-\d{2}-\d{2}$/m.test(own.out), own.out);
-  const every = cli(root, ["workstream", "question", "list", "--every"], { CLAUDE_CODE_SESSION_ID: "lists-none" });
+  const every = cli(root, ["workstream", "decision", "list", "--every"], { CLAUDE_CODE_SESSION_ID: "lists-none" });
   ok("--every reads every open and backlog workstream", every.code === 0 && /031-probe · 1 open/.test(every.out), every.out);
-  const named = cli(root, ["workstream", "question", "list", "031", "--state", "answered"], { CLAUDE_CODE_SESSION_ID: "lists-none" });
+  const named = cli(root, ["workstream", "decision", "list", "031", "--state", "answered"], { CLAUDE_CODE_SESSION_ID: "lists-none" });
   ok("a workstream named is read in the state asked for", named.code === 0 && /031-probe · 0 answered question\(s\)/.test(named.out), named.out);
-  const both = cli(root, ["workstream", "question", "list", "031", "--every"]);
+  const both = cli(root, ["workstream", "decision", "list", "031", "--every"]);
   ok("a workstream and --every together are refused", both.code !== 0 && /never both/.test(both.out), both.out);
 }
 
@@ -57,7 +57,7 @@ console.log("\n=== hand-made — no card on a page that is not in the record (th
   const forged = cardHtml({ id: "q99", title: "a card typed by hand", card: records[0].card }, "");
   const after = before.replace("</section>\n<section id=\"s3\"", `${forged}\n</section>\n<section id="s3"`);
   const red = handMadeCards(before, after, records);
-  ok("[MKT.SCRIPTS.395] red: a card with no record fails, in the hook's words, naming it with a capital", red.some((line) => line === "Q99 has no record: raise it with `workstream question raise`"), red.join(" | "));
+  ok("[MKT.SCRIPTS.395] red: a card with no record fails, in the hook's words, naming it with a capital", red.some((line) => line === "Q99 has no record: raise it with `workstream decision raise`"), red.join(" | "));
   const copied = before.replace("</section>\n<section id=\"s3\"", `${cardHtml(records[0], "")}\n</section>\n<section id="s3"`);
   ok("red: a recorded card copied outside the block fails", handMadeCards(before, copied, records).some((line) => /Q1's card stands outside the open block/.test(line)));
   ok("green: a write that adds no card passes", handMadeCards(before, before.replace("<p>the probe</p>", "<p>the probe, said better</p>"), records).length === 0);
@@ -87,7 +87,7 @@ console.log("\n=== same — each page's card equal to its record's (state check)
   ok("red: a preview's card drifting from its record fails", red.includes("notes/N001/preview.html's Q1 differs from its record"), red.join(" | "));
   writeFileSync(preview, good);
   ok("green: the card rendered again, it passes", cardsDiffer(ws, records).length === 0);
-  const answered = cli(root, ["workstream", "question", "answer", "031/q1", "--key", "A", "--words", "Q1 - A"]);
+  const answered = cli(root, ["workstream", "decision", "answer", "031/q1", "--key", "A", "--words", "Q1 - A"]);
   ok("an answer takes the card off both pages", answered.code === 0 && /Q1 · answered A · off 2 pages · owed: N001's construct in What, its Log line/.test(answered.out), answered.out);
   const after = readQuestions(ws);
   ok("green: nothing differs once the card is off every page", cardsDiffer(ws, after).length === 0 && openWithoutCard(ws, after).length === 0, cardsDiffer(ws, after).join(" | "));
@@ -126,8 +126,8 @@ console.log("\n=== a preview's Open follows the records on every write");
   ok("[MKT.HOOKS.83] red first: a workstream write drops the template's empty Open from a preview no card is shown on",
     !cleared.includes('"kind":"open"') && !cleared.includes("{{"), cleared.slice(-400));
   put(root, "card2.json", JSON.stringify({ ...CARD, title: "a second probe" }));
-  cli(root, ["workstream", "question", "raise", "031/N001", "--file", "card2.json"]);
-  cli(root, ["workstream", "question", "show", "031/q2", "--in", "notes/N001/preview.html"]);
+  cli(root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", "card2.json"]);
+  cli(root, ["workstream", "decision", "show", "031/q2", "--in", "notes/N001/preview.html"]);
   writePreviewStatus(ws);
   const kept = readFileSync(preview, "utf8");
   ok("[MKT.HOOKS.83] green: a preview showing an open card keeps its Open through the same write",
@@ -140,22 +140,22 @@ console.log("\n=== a card that asks how the work runs is refused at raise, unles
   // A workstream like 035: its arc reaches spn-x only, even in the builder's workspace.
   const plain = await dataWorkspace("questions-baseline");
   put(plain.root, "runs.json", JSON.stringify(RUNS));
-  const refused = cli(plain.root, ["workstream", "question", "raise", "031/N001", "--file", "runs.json"], { SPN_DEVEX_AGENT_WORKSPACE: plain.root });
+  const refused = cli(plain.root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", "runs.json"], { SPN_DEVEX_AGENT_WORKSPACE: plain.root });
   ok("[MKT.HOOKS.311] the baseline card is refused at raise in a workstream whose arc does not reach the marketplace",
     refused.code !== 0 && refused.out.includes("it asks how the work runs") && readQuestions(plain.ws).length === 0, refused.out);
   put(plain.root, "card.json", JSON.stringify(CARD));
-  const goalAgain = cli(plain.root, ["workstream", "question", "raise", "031/N001", "--file", "card.json"], { SPN_DEVEX_AGENT_WORKSPACE: plain.root });
+  const goalAgain = cli(plain.root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", "card.json"], { SPN_DEVEX_AGENT_WORKSPACE: plain.root });
   ok("[MKT.HOOKS.311] a card about a goal is raised in the same workstream", goalAgain.code === 0 && /^Q1 · open/.test(goalAgain.out), goalAgain.out);
 
   // A design card in a builder workstream with an arc in spn-claude-marketplace.
   const row = (id, repo) => ({ id, parent: "N001", title: `row ${id}`, kind: "change", repo, work: "CODE", blockedBy: [], touches: [`marketplace:${id}`], state: "waiting" });
   const builder = await dataWorkspace("questions-builder", { rows: [row("1", "spn-claude-marketplace")] });
   put(builder.root, "runs.json", JSON.stringify(RUNS));
-  const design = cli(builder.root, ["workstream", "question", "raise", "031/N001", "--file", "runs.json"], { SPN_DEVEX_AGENT_WORKSPACE: builder.root });
+  const design = cli(builder.root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", "runs.json"], { SPN_DEVEX_AGENT_WORKSPACE: builder.root });
   ok("[MKT.HOOKS.312] a design card is raised in a builder workstream with an arc in spn-claude-marketplace", design.code === 0 && /^Q1 · open/.test(design.out), design.out);
   const outside = await dataWorkspace("questions-outside", { rows: [row("1", "spn-claude-marketplace")] });
   put(outside.root, "runs.json", JSON.stringify(RUNS));
-  const away = cli(outside.root, ["workstream", "question", "raise", "031/N001", "--file", "runs.json"], { SPN_DEVEX_AGENT_WORKSPACE: "" });
+  const away = cli(outside.root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", "runs.json"], { SPN_DEVEX_AGENT_WORKSPACE: "" });
   ok("[MKT.HOOKS.312] the same arc outside the builder's workspace is still refused", away.code !== 0 && away.out.includes("it asks how the work runs"), away.out);
 }
 
@@ -177,7 +177,7 @@ console.log("\n=== MKT.SCRIPTS.485 — the ideate arc's preview and work folder 
   cli(role.root, ["docs", "cycles", "write", "031"]);
   const fresh = { ...CARD, views: [{ lens: "Architect", text: "Keep it in one place.", made: "FRESH", words: "notes/ideate/work/architect.md" }] };
   put(role.root, "fresh.json", JSON.stringify(fresh));
-  const raisedFresh = cli(role.root, ["workstream", "question", "raise", "031/ideate", "--file", "fresh.json"]);
+  const raisedFresh = cli(role.root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/ideate", "--file", "fresh.json"]);
   ok("green: [MKT.SCRIPTS.485] a FRESH view's words file under `notes/ideate/work/` resolves", raisedFresh.code === 0 && /^Q1 · open/m.test(raisedFresh.out) && !/has no words file|words file .*(not found|resolves to nothing)/.test(raisedFresh.out), raisedFresh.out);
 }
 

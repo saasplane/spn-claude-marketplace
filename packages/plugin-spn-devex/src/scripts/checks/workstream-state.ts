@@ -466,7 +466,7 @@ export function staleFacts(ws: string, arc: string, root: string): string[] {
 
 /**
  * A suggestion an arc takes up reads shaped, at the arc's go decided, and at its drop dropped: one still at `raised`
- * while an arc carries it was missed by that move. Only `suggestion edit --arc` takes one up; a log line that
+ * while an arc carries it was missed by that move. Only `decision edit --arc` takes one up; a log line that
  * mentions a suggestion is a mention, not a take-up.
  */
 export function carriedSuggestionFindings(ws: string): string[] {
@@ -479,7 +479,7 @@ export function carriedSuggestionFindings(ws: string): string[] {
     const data = readJson(stateFileOf(ws, arc)) as Record<string, unknown> | null;
     const carried = Array.isArray(data?.carries) ? (data!.carries as unknown[]).filter((id): id is string => typeof id === "string") : [];
     for (const id of raised)
-      if (carried.includes(id)) out.push(`${id} is still raised and ${arc} carries it — a suggestion an arc carries reads shaped, and decided at the arc's go; move it with \`spn-devex workstream suggestion\``);
+      if (carried.includes(id)) out.push(`${id} is still raised and ${arc} carries it — a suggestion an arc carries reads shaped, and decided at the arc's go; move it with \`spn-devex workstream decision state set S<n> shaped|decided\``);
   }
   return out;
 }

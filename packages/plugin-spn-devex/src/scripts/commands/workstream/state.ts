@@ -1,9 +1,9 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The commands
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-//   spn-devex workstream state show [<workstream>] [--json]            where everything stands, a line per workstream
 //   spn-devex workstream state check [<workstream>] [--facts] [--json]  whether each open and backlog workstream is whole
 //
+// WHERE THINGS STAND IS READ BY `workstream status`, never by this command (RULE.DEVEX.WORKSPACE.790): change and read are kept apart, so `state` only checks.
 // `check` exits 1 on a finding. `--facts` also names each fact whose source moved since its pin, as a
 // note that never fails the check.
 
@@ -20,7 +20,7 @@ import { workstreamNamed } from "./_shared.ts";
 import { correctionsOf, type Corrections } from "./correction.ts";
 import { decisionsOf } from "./decision.ts";
 
-export const describe = "where a workstream stands, and whether it is whole";
+export const describe = "whether a workstream is whole";
 
 export type Standing = {
   workstream: string; moved: boolean;
@@ -97,23 +97,21 @@ export function standingLine(standing: Standing): string {
   return parts.join(" · ");
 }
 
-function chosen(target: string | undefined): string[] {
+export function chosen(target: string | undefined): string[] {
   if (target) return [workstreamNamed(target)];
   const root = workspaceOf();
   if (!root) throw new UsageFault("needs a workstream here, because the folder it is run from is in no workspace.");
   return workstreamsOf(root);
 }
 
-function show(args: string[]): number {
-  const words = readWords(args, { json: FLAG });
-  if (words.paths.length > 1) throw new UsageFault("takes one workstream.");
-  const standings = chosen(words.paths[0]).map(standingOf);
-  if (words.given("json")) console.log(JSON.stringify(standings, null, 2));
+/** `workstream status`' reading of the arc-shaped workstreams: a line each (or `--json`), and the calls the agent decided under it. */
+export function showStandings(target: string | undefined, json: boolean): void {
+  const standings = chosen(target).map(standingOf);
+  if (json) console.log(JSON.stringify(standings, null, 2));
   else for (const standing of standings) {
     console.log(standingLine(standing));
     for (const call of standing.decisions) console.log(`  decided: ${call.said} (reverse: ${call.reverse})`);
   }
-  return 0;
 }
 
 function check(args: string[]): number {
@@ -137,6 +135,5 @@ function check(args: string[]): number {
 }
 
 export const actions: Record<string, Action> = {
-  show: { describe: "where each open and backlog workstream stands, in a line; with --json, as data", usage: "[<workstream>] [--json]", run: show },
   check: { describe: "whether each open and backlog workstream is whole: its data, previews, samples, notes folders, stamps, cards and step files", usage: "[<workstream>] [--facts] [--json]", run: check },
 };

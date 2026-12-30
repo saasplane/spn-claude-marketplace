@@ -3,7 +3,7 @@
 //
 // The next free number of an id's place.
 //
-//   spn-devex docs id next <AREA.DOMAIN> [<repository>]   the next RULE. and DEC. id of that place
+//   spn-devex docs id take <AREA.DOMAIN> [<repository>]   the next RULE. and DEC. id of that place
 //
 // `RULE` and `DEC` share one number line per place, so it is one past the highest of either, read
 // from the register and chapters of the repository that owns the place. A place no id carries is refused.
@@ -62,7 +62,7 @@ function ownersOf(place: string, workspace: string): string[] {
   return owners;
 }
 
-function next(args: string[]): number {
+function take(args: string[]): number {
   const words = readWords(args);
   const [place, ...rest] = words.paths;
   if (!place || !PLACE.test(place)) throw new UsageFault("needs a place written `<AREA.DOMAIN>`, such as `SUPPORT.SURFACE`.");
@@ -93,9 +93,9 @@ function next(args: string[]): number {
 }
 
 export const actions: Record<string, Action> = {
-  next: {
+  take: {
     describe: "the next RULE. and DEC. id of a place, one past the highest of either kind in the register and chapters of the repository that owns it",
     usage: "<AREA.DOMAIN> [<repository>]",
-    run: next,
+    run: take,
   },
 };

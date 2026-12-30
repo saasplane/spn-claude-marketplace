@@ -85,7 +85,7 @@ export function planMigration(folder: string, records: string, owner: string, to
 
   // ---- decisions: every card
   const decision = (id: string, over: Record<string, unknown>): Record<string, unknown> => ({
-    id, isActive: true, workstreamId: ws, kind: "DIRECTION", words: "", said: today, decided: null, decider: owner, status: "PROPOSED", at: null, by: null, landedIn: null,
+    id, isActive: true, workstreamId: ws, kind: "QUESTION", words: "", said: today, decided: null, decider: owner, status: "PROPOSED", at: null, by: null, landedIn: null,
     partIds: [], supersedes: null, neededFor: null, raisedBy: owner, number: null, ...over,
   });
   const decisionsOfArc = new Map<string, string[]>();

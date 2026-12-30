@@ -98,7 +98,7 @@ function pageFrom(block: Block, number: string, workspace: string, blocker: stri
     `</section>`,
     ``,
     `<section id="s4" data-block="reasons">`,
-    `  ${generatedOpen("open", "workstream question")}`,
+    `  ${generatedOpen("open", "workstream decision")}`,
     `  <div class="sds-section-head"><h2>Open &mdash; no card is open</h2></div>`,
     `  ${REGION_CLOSE}`,
     `</section>`,

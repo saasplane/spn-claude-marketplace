@@ -92,17 +92,17 @@ console.log("\n=== presence — the commands");
   const root = developerRoot("presence-commands");
   const shown = cli(root, ["presence", "show"]);
   check("[MKT.SCRIPTS.593] command: `presence show` prints the state, how it was decided and the developer's local time", shown.code === 0 && /^presence\s+PRESENT/m.test(shown.out) && /local time\s+\d\d:\d\d/.test(shown.out), shown.out);
-  const away = cli(root, ["presence", "away", "--said", "going to sleep"]);
-  check("[MKT.SCRIPTS.593] command: `presence away --said` writes AWAY with the words, since now", away.code === 0 && stateOf(root).presence.state === "AWAY" && stateOf(root).presence.said === "going to sleep" && /^\d{4}-\d\d-\d\dT\d\d:\d\d[+-]\d\d:\d\d$/.test(stateOf(root).presence.since), JSON.stringify(stateOf(root).presence));
+  const away = cli(root, ["presence", "set", "away", "--said", "going to sleep"]);
+  check("[MKT.SCRIPTS.593] command: `presence set away --said` writes AWAY with the words, since now", away.code === 0 && stateOf(root).presence.state === "AWAY" && stateOf(root).presence.said === "going to sleep" && /^\d{4}-\d\d-\d\dT\d\d:\d\d[+-]\d\d:\d\d$/.test(stateOf(root).presence.since), JSON.stringify(stateOf(root).presence));
   check("[MKT.SCRIPTS.593] command: it keeps the other nodes, the developer's included, as they were", JSON.stringify(stateOf(root).developer) === JSON.stringify(DEVELOPER) && stateOf(root).workstreams.lastNumber === 1);
   check("[MKT.SCRIPTS.593] command: `presence show` reads it back as said", /^presence\s+AWAY/m.test(cli(root, ["presence", "show"]).out) && /decided\s+said/.test(cli(root, ["presence", "show"]).out));
   check("[MKT.SCRIPTS.593] command: `presence show --json` is data", JSON.parse(cli(root, ["presence", "show", "--json"]).out).state === "AWAY");
-  check("[MKT.SCRIPTS.593] command: `presence watching` writes WATCHING", cli(root, ["presence", "watching", "--said", "on remote control"]).code === 0 && stateOf(root).presence.state === "WATCHING");
-  check("[MKT.SCRIPTS.593] command: `presence present` writes PRESENT", cli(root, ["presence", "present"]).code === 0 && stateOf(root).presence.state === "PRESENT" && stateOf(root).presence.said === null);
+  check("[MKT.SCRIPTS.593] command: `presence set watching` writes WATCHING", cli(root, ["presence", "set", "watching", "--said", "on remote control"]).code === 0 && stateOf(root).presence.state === "WATCHING");
+  check("[MKT.SCRIPTS.593] command: `presence set present` writes PRESENT", cli(root, ["presence", "set", "present"]).code === 0 && stateOf(root).presence.state === "PRESENT" && stateOf(root).presence.said === null);
   const noFile = workspace("presence-commands-nofile", {});
-  const refused = cli(noFile, ["presence", "away"]);
+  const refused = cli(noFile, ["presence", "set", "away"]);
   check("[MKT.SCRIPTS.593] command: with no state file the plugin starts none, and says so", refused.code === 2 && /spnutils makes it/.test(refused.out), refused.out);
-  check("[MKT.SCRIPTS.593] command: an option it does not take is refused", cli(root, ["presence", "away", "--force"]).code === 2);
+  check("[MKT.SCRIPTS.593] command: an option it does not take is refused", cli(root, ["presence", "set", "away", "--force"]).code === 2);
 }
 
 console.log("\n=== presence — the prompt hook hears the developer");

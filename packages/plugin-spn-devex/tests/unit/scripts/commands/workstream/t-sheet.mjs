@@ -184,24 +184,24 @@ console.log("\n=== check");
   sheet("edit", "N001", "E2", "--tiers", "unit=T.2.01");
 
   for (const one of ["E1", "E2"]) sheet("edit", "N001", one, "--decided-by", "s2");
-  const raised = cli(root, ["workstream", "question", "raise", "N001", "--file", put("card.json", CARD)]);
+  const raised = cli(root, ["workstream", "decision", "raise", "--kind", "QUESTION", "N001", "--file", put("card.json", CARD)]);
   const id = /[Qq]\d+/.exec(raised.out)?.[0];
-  const answered = id ? cli(root, ["workstream", "question", "answer", id, "--key", "A", "--words", "A it is"]) : raised;
+  const answered = id ? cli(root, ["workstream", "decision", "answer", id, "--key", "A", "--words", "A it is"]) : raised;
   const fourth = sheet("check", "N001");
   ok("an answered card no entry cites is found", id && fourth.out.includes(`${id} is answered and no entry cites it`) || false, `${raised.out} ${answered.out} ${fourth.out}`);
-  const stray = id ? cli(root, ["workstream", "question", "cite", id, "--entries", "E1,E8"]) : raised;
+  const stray = id ? cli(root, ["workstream", "decision", "cite", id, "--entries", "E1,E8"]) : raised;
   ok("[MKT.HOOKS.402] red: `question cite` names an entry the sheet does not hold, and records nothing", stray.code === 2 && stray.out.includes("E8") &&
     lines(join(ws, "questions.jsonl")).find((row) => row.id === id?.toLowerCase())?.answer?.entries === undefined, stray.out);
-  const none = id ? cli(root, ["workstream", "question", "cite", id, "--entries", "none"]) : raised;
+  const none = id ? cli(root, ["workstream", "decision", "cite", id, "--entries", "none"]) : raised;
   const after = sheet("check", "N001");
   ok("[MKT.HOOKS.402] `question cite --entries none` records that the answer changes no repository file", none.code === 0 && none.out.includes("changes no repository file") &&
     JSON.stringify(lines(join(ws, "questions.jsonl")).find((row) => row.id === id?.toLowerCase())?.answer?.entries) === "[]", none.out);
   ok("[MKT.HOOKS.402] the sheet check no longer finds a card recorded as changing no file", !after.out.includes(`${id} is answered and no entry cites it`), after.out);
-  const open = cli(root, ["workstream", "question", "raise", "N001", "--file", put("card2.json", CARD)]);
+  const open = cli(root, ["workstream", "decision", "raise", "--kind", "QUESTION", "N001", "--file", put("card2.json", CARD)]);
   const openId = /[qQ]\d+/.exec(open.out)?.[0]?.toLowerCase();
-  const early = openId ? cli(root, ["workstream", "question", "cite", openId, "--entries", "none"]) : open;
+  const early = openId ? cli(root, ["workstream", "decision", "cite", openId, "--entries", "none"]) : open;
   ok("[MKT.HOOKS.402] red: `question cite` refuses an open card", early.code === 2 && early.out.includes("is open"), early.out);
-  if (openId) cli(root, ["workstream", "question", "answer", openId, "--key", "A", "--words", "A, a local fix", "--entries", "none"]);
+  if (openId) cli(root, ["workstream", "decision", "answer", openId, "--key", "A", "--words", "A, a local fix", "--entries", "none"]);
 
   const sheetData = json(sheetFile);
   sheetData.stack = null;
@@ -259,10 +259,10 @@ console.log("\n=== drop");
 {
   const noNote = sheet("drop", "N001", "E1");
   ok("drop needs a note", noNote.code !== 0 && json(sheetFile).entries.length === 2, noNote.out);
-  const run = sheet("drop", "N001", "E1", "--note", "no longer needed");
+  const run = sheet("drop", "N001", "E1", "--words", "no longer needed");
   ok("the entry is taken out", run.code === 0 && json(sheetFile).entries.length === 1 && json(sheetFile).entries[0].id === "E2", run.out);
   ok("the note goes to its log line", lines(log).at(-1).note.includes("no longer needed") && lines(log).at(-1).kind === "sheet");
-  const again = sheet("drop", "N001", "E1", "--note", "x");
+  const again = sheet("drop", "N001", "E1", "--words", "x");
   ok("a missing entry is refused", again.code !== 0, again.out);
 }
 

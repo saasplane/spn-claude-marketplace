@@ -5,28 +5,31 @@
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 // Input takes either case (`q28`, `Q28`, `036/Q28`); a stored id stays lowercase and everything printed or logged names the card with the capital.
 //
-//   spn-devex workstream suggestion add <workstream>[/<arc>] "<title>" [--preview …]        raise the next one, against the arc it names
-//   spn-devex workstream suggestion state <workstream> S<n> <state> [--words "…"] [--arc <arc>] [--changes-work] [--landed-in <doc>[#line]]   move it on; shaped or decided with --arc sets or moves its arc; parked with --changes-work marks that it changes how you work
-//   spn-devex workstream suggestion edit <workstream> S<n> [--title …] [--preview …]         change its title or its preview
+//   spn-devex workstream decision raise <workstream>[/<arc>] --kind SUGGESTION "<title>" [--preview …] [--about CODE|FLOW|OTHER] [--file card.json]   raise the next one, against the arc it names
+//   spn-devex workstream decision state set [<workstream>/]S<n> <state> [--words "…"] [--arc <arc>] [--changes-work] [--landed-in <doc>[#line]]   move it on; shaped or decided with --arc sets or moves its arc; parked with --changes-work marks that it changes how you work
+//   spn-devex workstream decision edit [<workstream>/]S<n> [--title …] [--preview …]         change its title or its preview
+//   spn-devex workstream decision land [<workstream>/]S<n> --in <doc>[#line]                  the line of the docs that took a decided suggestion
+//   spn-devex workstream decision drop [<workstream>/]S<n> --words "…"                        the one verb that removes
+//
+// THIS FILE IS THE SUGGESTION KIND OF `decision` (RULE.DEVEX.WORKSPACE.791): `decision.ts` is the one command and calls the functions below for a
+// SUGGESTION of an arc-shaped workstream. It is a helper (its name starts with `_`), so the entry never dispatches it. A suggestion is raised, shaped,
+// decided, parked or dropped, and `state set` is the only way to move it; `drop` is `state set dropped` with the reason as `--words`.
 
 import { basename } from "node:path";
-import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { FLAG, VALUE, UsageFault, readAddress, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { PANELS_BLIND, raiseFaults, runningWorkFault } from "../../checks/questions.ts";
 import { panelsVisible } from "../../checks/split-plan.ts";
 import { precedentLines } from "../../lib/precedent.ts";
-import { followUpArcOf, readArc, readJsonl, suggestionsFileOf, workspaceOf, writeJsonl } from "../../lib/workstream.ts";
+import { followUpArcOf, readArc, readJsonl, resolveRef, suggestionsFileOf, workspaceOf, writeJsonl } from "../../lib/workstream.ts";
 import { ABOUT, RECORD_VERSION, SUGGESTION_ID, SUGGESTION_STATES, cardAbout, cardFaults, cardId, cardName, suggestionFaults, suggestionRaisedFaults, type Card, type Suggestion } from "../../lib/workstream-schema.ts";
-import { arcNamed, refuseFlags, workstreamNamed } from "./_shared.ts";
+import { arcNamed, typed, workstreamNamed } from "./_shared.ts";
 
-export const describe = "a suggestion, raised the moment it is raised and moved on as it is shaped, decided, parked or dropped";
-
-/** The states `suggestion state` moves to: every state but the one a suggestion is raised in. */
+/** The states `decision state set` moves a suggestion to: every state but the one a suggestion is raised in. */
 const MOVES = SUGGESTION_STATES.filter((one) => one !== "raised");
 
-/** Every option `suggestion write` ever took, read loosely: the refusal needs the words, not their values. */
-const RETIRED = { title: VALUE, state: VALUE, preview: VALUE, words: VALUE } as const;
+
 
 /** The workstream a reference names, and the arc where it is `<workstream>/<arc>` (RULE.DEVEX.WORKSPACE.488); a suggestion raised against the workstream alone belongs to its `follow-ups` arc where it holds that folder, else to none. */
 function placeOf(ref: string | undefined): { ws: string; arc: string | null } {
@@ -38,18 +41,17 @@ function placeOf(ref: string | undefined): { ws: string; arc: string | null } {
   return { ws, arc: followUpArcOf(ws) };
 }
 
-function load(ref: string | undefined): { file: string; records: Suggestion[] } {
-  const file = suggestionsFileOf(placeOf(ref).ws);
+/** The suggestion an address names (`S<n>` or `<workstream>/S<n>`), with its workstream's records. */
+function locate(ref: string | undefined): { file: string; records: Suggestion[]; record: Suggestion; ws: string } {
+  if (!ref) throw new UsageFault("needs a suggestion, as `S<n>` or `<workstream>/S<n>`.");
+  const address = readAddress(cardId(ref));
+  const { ws, id } = typed(() => resolveRef(address.workstream ? `${address.workstream}/${address.id}` : address.id, (folder, one) => readJsonl(suggestionsFileOf(folder)).some((line) => (line as Suggestion | undefined)?.id === one)));
+  const file = suggestionsFileOf(ws);
   const records = readJsonl(file).filter((line): line is Suggestion => !!line && typeof line === "object");
-  return { file, records };
-}
-
-function find(records: Suggestion[], typed: string): Suggestion {
-  const id = cardId(typed);
-  if (!SUGGESTION_ID.test(id)) throw new UsageFault(`reads \`${typed}\` as no suggestion — a suggestion is \`S<n>\`.`);
-  const found = records.find((one) => one.id === id);
-  if (!found) throw new UsageFault(`finds no ${cardName(id)} in this workstream.`);
-  return found;
+  if (!SUGGESTION_ID.test(id)) throw new UsageFault(`reads \`${id}\` as no suggestion — a suggestion is \`S<n>\`.`);
+  const record = records.find((one) => one.id === id);
+  if (!record) throw new UsageFault(`finds no ${cardName(id)} in ${basename(ws)}.`);
+  return { file, records, record, ws };
 }
 
 function save(file: string, records: Suggestion[], record: Suggestion): number {
@@ -60,11 +62,9 @@ function save(file: string, records: Suggestion[], record: Suggestion): number {
   return 0;
 }
 
-function add(args: string[]): number {
-  refuseFlags(args, ["state"], () => "does not take `--state`: a suggestion is raised, and `suggestion state <workstream> S<n> <state>` moves it on.");
-  refuseFlags(args, ["words"], () => "does not take `--words`: the words come beside a move, `suggestion state <workstream> S<n> <state> --words \"…\"`.");
-  refuseFlags(args, ["title"], () => "does not take `--title`: the title is the second word, `suggestion add <workstream> \"<title>\"`.");
-  const words = readWords(args, { preview: VALUE, file: VALUE, about: VALUE });
+/** `decision raise <workstream>[/<arc>] --kind SUGGESTION "<title>"`: the next `S<n>`, raised. */
+export function raiseSuggestion(args: string[]): number {
+  const words = readWords(args, { preview: VALUE, file: VALUE, about: VALUE, kind: VALUE, template: FLAG });
   const [ref, given, ...more] = words.paths;
   // A suggestion MAY CARRY THE SAME CARD A QUESTION DOES (RULE.DEVEX.WORKSPACE.491); the title-only form stays for one raised without it.
   const cardFile = words.value("file");
@@ -73,9 +73,10 @@ function add(args: string[]): number {
     try { card = JSON.parse(readFileSync(resolve(cardFile), "utf8")); } catch { throw new UsageFault(`reads no JSON at \`${cardFile}\`.`); }
   }
   const title = given ?? card?.title;
-  if (!title?.trim() || more.length) throw new UsageFault("takes a workstream, or an arc as `<workstream>/<arc>`, and one title: `suggestion add <workstream>[/<arc>] \"<title>\" [--preview …]`.");
-  const { file, records } = load(ref);
+  if (!title?.trim() || more.length) throw new UsageFault("takes a workstream, or an arc as `<workstream>/<arc>`, and one title: `decision raise <workstream>[/<arc>] --kind SUGGESTION \"<title>\" [--preview …]`.");
   const place = placeOf(ref);
+  const file = suggestionsFileOf(place.ws);
+  const records = readJsonl(file).filter((line): line is Suggestion => !!line && typeof line === "object");
   const running = runningWorkFault(place.ws, title);
   if (running) throw new UsageFault(running);
   let kept: Card | null = null;
@@ -89,7 +90,7 @@ function add(args: string[]): number {
   const settled = card?.settled;
   const derived = card ? cardAbout({ about: about ?? card.about, nearest: card.nearest }) : about;
   if (card) {
-    if (!place.arc || !ref?.includes("/")) throw new UsageFault("takes a card against an arc, `suggestion add <workstream>/<arc> \"<title>\" --file card.json`: its fresh views are on record for that arc.");
+    if (!place.arc || !ref?.includes("/")) throw new UsageFault("takes a card against an arc, `decision raise <workstream>/<arc> --kind SUGGESTION \"<title>\" --file card.json`: its fresh views are on record for that arc.");
     const { title: _title, ...rest } = card;
     if (typeof rest.preview === "string") delete rest.preview;
     const root = workspaceOf();
@@ -117,19 +118,18 @@ function add(args: string[]): number {
   return saved;
 }
 
-function state(args: string[]): number {
-  refuseFlags(args, ["title", "preview"], (name) => `does not take \`--${name}\`: it is the suggestion's own — \`suggestion edit <workstream> S<n> --${name} …\` changes it.`);
+/** `decision state set [<workstream>/]S<n> <state>`: move a suggestion on, or drop it with `--words`. */
+export function stateSet(args: string[]): number {
   const words = readWords(args, { words: VALUE, arc: VALUE, "changes-work": FLAG, "landed-in": VALUE });
-  const [ref, id, to, ...more] = words.paths;
-  if (!id || !to || more.length) throw new UsageFault(`takes a workstream, a suggestion and a state: \`suggestion state <workstream> S<n> <${MOVES.join(" · ")}> [--words "…"]\`.`);
-  if (!(MOVES as readonly string[]).includes(to)) throw new UsageFault(`reads \`${to}\` as no state to move to — one of ${MOVES.join(" · ")}. (A suggestion is raised by \`suggestion add\`.)`);
-  const { file, records } = load(ref);
-  const record = find(records, id);
+  const [ref, to, ...more] = words.paths;
+  if (!ref || !to || more.length) throw new UsageFault(`takes a suggestion and a state: \`decision state set [<workstream>/]S<n> <${MOVES.join(" · ")}> [--words "…"]\`.`);
+  if (!(MOVES as readonly string[]).includes(to)) throw new UsageFault(`reads \`${to}\` as no state to move to — one of ${MOVES.join(" · ")}. (A suggestion is raised by \`decision raise --kind SUGGESTION\`.)`);
+  const { file, records, record, ws } = locate(ref);
   // `--arc` sets or moves the arc a suggestion belongs to (RULE.DEVEX.WORKSPACE.488), and goes with the moves that give an arc its plan.
   const arc = words.value("arc");
   if (arc !== null) {
     if (to !== "shaped" && to !== "decided") throw new UsageFault(`takes \`--arc\` only with \`shaped\` or \`decided\`: ${cardName(record.id)} moves to ${to}, and an arc takes up a suggestion it shapes or decides.`);
-    const named = arcNamed(`${basename(placeOf(ref).ws)}/${arc}`);
+    const named = arcNamed(`${basename(ws)}/${arc}`);
     if (!readArc(named.ws, named.arc)) throw new UsageFault(`finds no arc ${arc} in ${basename(named.ws)}.`);
     record.arc = named.arc;
   }
@@ -143,66 +143,44 @@ function state(args: string[]): number {
     if (to !== "decided") throw new UsageFault(`takes \`--landed-in\` only with \`decided\`: ${cardName(record.id)} moves to ${to}, and only a decision names the line of the docs that took it.`);
     record.landedIn = landed.trim();
   }
-  record.state = to as Suggestion["state"];
   const said = words.value("words");
+  if (to === "dropped" && !said?.trim()) throw new UsageFault("drops a suggestion with `--words \"…\"`, the reason in your words.");
+  record.state = to as Suggestion["state"];
   if (said !== null) record.words = said;
   return save(file, records, record);
 }
 
-/** `suggestion land <workstream> S<n> --in <doc>[#line]`: record the document and line that took a decided suggestion (RULE.DEVEX.WORKSPACE.676). */
-function land(args: string[]): number {
+/** `decision land <workstream> S<n> --in <doc>[#line]`: record the document and line that took a decided suggestion (RULE.DEVEX.WORKSPACE.676). */
+export function land(args: string[]): number {
   const words = readWords(args, { in: VALUE });
-  const [ref, id, ...more] = words.paths;
-  if (!id || more.length) throw new UsageFault("takes a workstream and one suggestion: `suggestion land <workstream> S<n> --in <doc>[#line]`.");
+  const [ref, ...more] = words.paths;
+  if (!ref || more.length) throw new UsageFault("takes one suggestion: `decision land [<workstream>/]S<n> --in <doc>[#line]`.");
   const where = words.value("in");
   if (!where || !where.trim()) throw new UsageFault("needs `--in <doc>[#line]`: the document, and the line, that states the decision.");
-  const { file, records } = load(ref);
-  const record = find(records, id);
+  const { file, records, record } = locate(ref);
   if (record.state !== "decided") throw new UsageFault(`records where a decision landed, and ${cardName(record.id)} is ${record.state}.`);
   record.landedIn = where.trim();
   return save(file, records, record);
 }
 
-function edit(args: string[]): number {
-  refuseFlags(args, ["state"], () => "does not take `--state`: a suggestion's state moves with `suggestion state <workstream> S<n> <state>`.");
-  refuseFlags(args, ["words"], () => "does not take `--words`: the words come beside a move, `suggestion state <workstream> S<n> <state> --words \"…\"`.");
+/** `decision edit [<workstream>/]S<n> [--title …] [--preview …]`: a suggestion's title or preview, never its state. */
+export function edit(args: string[]): number {
   const words = readWords(args, { title: VALUE, preview: VALUE });
-  const [ref, id, ...more] = words.paths;
-  if (!id || more.length) throw new UsageFault("takes a workstream and one suggestion: `suggestion edit <workstream> S<n> [--title …] [--preview …]`.");
+  const [ref, ...more] = words.paths;
+  if (!ref || more.length) throw new UsageFault("takes one suggestion: `decision edit [<workstream>/]S<n> [--title …] [--preview …]`.");
   const title = words.value("title");
   const preview = words.value("preview");
   if (title === null && preview === null) throw new UsageFault("changes its title or its preview: give `--title …`, `--preview …`, or both.");
-  const { file, records } = load(ref);
-  const record = find(records, id);
+  const { file, records, record } = locate(ref);
   if (title !== null) record.title = title;
   if (preview !== null) record.preview = preview;
   return save(file, records, record);
 }
 
-/** `suggestion write` is retired: it names the command that fits the words it was typed with, and writes nothing. */
-function write(args: string[]): number {
-  const words = readWords(args, RETIRED);
-  const [ref, id] = words.paths;
-  const given = Object.keys(RETIRED).filter((name) => words.given(name));
-  const flags = (names: string[]): string => names.map((name) => `--${name} …`).join(" ");
-  const at = ref ?? "<workstream>";
-  let fits: string;
-  if (id === undefined) fits = `add ${at} "${words.value("title") ?? "<title>"}" ${flags(given.filter((name) => name === "preview"))}`;
-  else {
-    const move = given.includes("state") || given.includes("words");
-    const change = given.filter((name) => name === "title" || name === "preview");
-    const moveFits = `state ${at} ${id} ${words.value("state") ?? "<state>"}${given.includes("words") ? ' --words "…"' : ""}`;
-    if (move && !change.length) fits = moveFits;
-    else if (!move) fits = `edit ${at} ${id} ${flags(change)}`;
-    else fits = `edit ${at} ${id} ${flags(change)}; then \`suggestion ${moveFits}\``;
-  }
-  throw new UsageFault(`is retired, and writes nothing: type \`spn-devex workstream suggestion ${fits.replace(/\s+/g, " ").trim()}\`.`);
+/** The suggestions of one workstream in one state, as the lines `decision list` prints. `open` is every suggestion not yet decided, parked or dropped. */
+export function suggestionLines(ws: string, state: string): string[] {
+  const found = readJsonl(suggestionsFileOf(ws)).filter((line): line is Suggestion => !!line && typeof line === "object")
+    .filter((one) => state === "all" || one.state === state || (state === "open" && (one.state === "raised" || one.state === "shaped")));
+  return [`${basename(ws)} · ${found.length} ${state === "all" ? "" : `${state} `}suggestion(s)`,
+    ...found.map((one) => `  ${cardName(one.id)} · ${one.arc ?? "no arc"} · ${one.title}${state === "all" || state === "open" ? ` · ${one.state}` : ""}`)];
 }
-
-export const actions: Record<string, Action> = {
-  add: { describe: "raise a suggestion: the next number, raised; it also prints the decisions and rules that already speak to its title", usage: "<workstream>[/<arc>] \"<title>\" [--preview …] [--about CODE|FLOW|OTHER] [--file card.json]", run: add },
-  land: { describe: "record the document and line that took a decided suggestion (RULE.DEVEX.WORKSPACE.676)", usage: "<workstream> S<n> --in <doc>[#line]", run: land },
-  state: { describe: "move it on: shaped, decided, parked or dropped, with the words beside the move", usage: "<workstream> S<n> <state> [--words \"…\"] [--arc <arc>] [--changes-work]", run: state },
-  edit: { describe: "change its title or its preview, never its state", usage: "<workstream> S<n> [--title …] [--preview …]", run: edit },
-  write: { describe: "retired: refuses, and names the command that fits what it was typed with", usage: "<workstream> [S<n>] …", hidden: true, run: write },
-};

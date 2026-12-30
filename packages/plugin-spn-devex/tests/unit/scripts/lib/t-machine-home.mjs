@@ -8,7 +8,7 @@ import { join, resolve } from "node:path";
 import { PLUGIN } from "../../../helpers/harness.mjs";
 
 const LIB = resolve(PLUGIN, "src", "scripts", "lib", "machine-home.ts");
-const LOOK = resolve(PLUGIN, "src", "scripts", "commands", "docs", "look.ts");
+const LOOK = resolve(PLUGIN, "src", "scripts", "commands", "docs", "_look.ts");
 const CORPUS = resolve(PLUGIN, "src", "scripts", "checks", "corpus.ts");
 const CACHE = resolve(PLUGIN, "src", "scripts", "lib", "corpus-cache.ts");
 
@@ -52,7 +52,7 @@ console.log("\n=== machine-home — the home, the rooms, the missing line");
   same("a room spnutils made is found at its place", ask(made, lib, "m.findRoom('state','browser','chrome')"), join(made, ".saasplane", "state", "browser", "chrome"));
 }
 
-console.log("\n=== docs look — the profile through the module");
+console.log("\n=== docs page look — the profile through the module");
 {
   const made = homeOf("look", true);
   same("the profile is at `state/browser/chrome`", ask(made, `import * as l from ${JSON.stringify(LOOK)};`, "l.PROFILE"),

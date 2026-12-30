@@ -2,7 +2,7 @@
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // Migration 005, in open and backlog workstreams kept as data: a row 0 that writes `plan.md` and has not landed
-// leaves its arc as `row discard` takes a row out (RULE.DEVEX.WORKSPACE.227). A Cycles row current under the stamp
+// leaves its arc as `row drop` takes a row out (RULE.DEVEX.WORKSPACE.227). A Cycles row current under the stamp
 // of its rows is restamped from the arc's goal, title and repositories, and one behind stays behind
 // (RULE.DEVEX.WORKSPACE.251). Migration 001 applies first, and `closed/` is never read.
 
@@ -51,7 +51,7 @@ function owedArcs(root: string): Owed[] {
 /** Each arc still in the old shape, with what it is owed. */
 export function arcsOwedLean(root: string): string[] {
   return owedArcs(root).map((one) => `${one.name}: ${[
-    one.planRow ? "row 0 writes plan.md → discarded" : "",
+    one.planRow ? "row 0 writes plan.md → dropped" : "",
     one.restamp ? "a stamp of its rows → its goal, title and repositories" : "",
   ].filter(Boolean).join(" · ")}`);
 }
@@ -71,8 +71,8 @@ function writeAll(root: string): string[] {
       try { writeArcAsIs(ws, data); } catch (thrown) {
         return `${one.name}: not written — ${thrown instanceof Error ? thrown.message : String(thrown)}`;
       }
-      logEvent(ws, data.arc, "discarded", "0", `plugin migration 005: no row writes a plan (RULE.DEVEX.WORKSPACE.227) · the row read: ${title}`);
-      said.push("row 0 discarded");
+      logEvent(ws, data.arc, "dropped", "0", `plugin migration 005: no row writes a plan (RULE.DEVEX.WORKSPACE.227) · the row read: ${title}`);
+      said.push("row 0 dropped");
     }
     if (one.restamp) {
       const page = approachOf(ws)!;

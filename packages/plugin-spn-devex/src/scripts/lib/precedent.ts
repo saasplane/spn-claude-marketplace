@@ -1,7 +1,7 @@
 // What is already decided, written or built for a subject: the decision rows of every repository's register, the rules of the
 // rules index, the headings and bold sentences of every plugin's references, the answered cards of every workstream, the shared
 // contract types and, with `--code`, the exported names under a contract. `precedent find` prints them for any task, and
-// `suggestion add` and `question raise` run the same search, so it is made by the command and never left to memory.
+// `decision raise --kind SUGGESTION` and `decision raise` run the same search, so it is made by the command and never left to memory.
 
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -230,8 +230,8 @@ const cut = (text: string, to = 110): string => (text.length > to ? `${text.slic
 export const precedentLine = (one: Precedent): string => `  ${one.id} · ${cut(one.text)} · ${one.where}${one.line ? `:${one.line}` : ""}`;
 
 /**
- * The lines a command prints for a subject: none where nothing speaks to it. `full` reads every source (`question raise` and
- * `suggestion add` use it); without it only the registers and the rules speak, as when an arc opens.
+ * The lines a command prints for a subject: none where nothing speaks to it. `full` reads every source (`decision raise` and
+ * `decision raise --kind SUGGESTION` use it); without it only the registers and the rules speak, as when an arc opens.
  */
 export function precedentLines(root: string | null, subject: string, limit = 5, full = false): string[] {
   const found = full ? lookup(root, subject) : precedentFor(subject, candidatesAt(root));

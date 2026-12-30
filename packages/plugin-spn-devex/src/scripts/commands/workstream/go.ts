@@ -649,15 +649,15 @@ function start(args: string[]): number {
 export function finalHeld(go: string, plan: GoPlan, part: GoPart): string | null {
   if (phaseOfPart(part) !== "final" || plan.final) return null;
   return `Refused: ${part.id} is a part of the final phase, and ${go} is in ${PHASE_WORDS[phaseOfGo(plan)]}.\n` +
-    `The final phase opens on the developer's last review: \`workstream go final ${go} --words "…"\` (RULE.DEVEX.WORKSPACE.777). Nothing was changed.`;
+    `The final phase opens on the developer's last review: \`workstream go finish ${go} --words "…"\` (RULE.DEVEX.WORKSPACE.777). Nothing was changed.`;
 }
 
-/** `go final <workstream>/<arc> --words "…"`: the developer's last review, recorded with their words, opens the final phase. */
-function final(args: string[]): number {
+/** `go finish <workstream>/<arc> --words "…"`: the developer's last review, recorded with their words, opens the final phase. */
+function finish(args: string[]): number {
   const words = readWords(args, { words: VALUE });
   const [ref, ...more] = words.paths;
   const said = words.value("words");
-  if (!ref || more.length || !said?.trim()) throw new UsageFault("takes an arc and the developer's words: `go final <workstream>/<arc> --words \"…\"`.");
+  if (!ref || more.length || !said?.trim()) throw new UsageFault("takes an arc and the developer's words: `go finish <workstream>/<arc> --words \"…\"`.");
   const { ws, arc } = arcNamed(ref);
   const plan = planOf(ws, arc);
   if (plan.final) { console.log(`Refused: ${arc}'s final phase opened at ${plan.final.at}, on "${plan.final.words}". Nothing was changed.`); return 1; }
@@ -740,7 +740,7 @@ export const actions: Record<string, Action> = {
   show: { describe: "print the parts: their files, their tests, their measured time and what each waits on", usage: "<workstream>/<arc> [--part <id>] [--json]", run: show },
   check: { describe: "read the plan against the sheets: an entry no part holds, or a part whose entries changed since the plan was written, which it marks held; exits 1 on any", usage: "<workstream>/<arc>", run: checkGo },
   start: { describe: "on a DOMAINS workstream: `<workstream>` starts the approved release and prints the first wave; otherwise mark a baseline, a full run or a release as running; only a baseline or a full run lets the test-run check open the whole suite", usage: "<workstream>/<arc> <part>", run: start },
-  final: { describe: "record the developer's last review with their words as they typed them: the go enters its final phase, and its full runs, registry releases, switch-back and landings may start (RULE.DEVEX.WORKSPACE.777)", usage: "<workstream>/<arc> --words \"…\"", run: final },
+  finish: { describe: "record the developer's last review with their words as they typed them: the go enters its final phase, and its full runs, registry releases, switch-back and landings may start (RULE.DEVEX.WORKSPACE.777)", usage: "<workstream>/<arc> --words \"…\"", run: finish },
   drop: { describe: "mark a part that has not landed and is not running `dropped`, with the developer's words as they typed them: a run, a release or a proof they decided will not happen; the close reads it as accounted for, and a part that waits on it is dropped by its own command", usage: "<workstream>/<arc> <part> --words \"…\"", run: drop },
   wait: { describe: "mark a part waiting on something outside the plan (a release, a sign-in, another window's hold), with the reason in plain words; `--clear` takes the wait off, and the part reads ready when what it waits on in the plan has landed", usage: "<workstream>/<arc> <part> (--on \"…\" | --clear)", run: wait },
 };

@@ -42,9 +42,9 @@ const log = join(ws, "arcs", "N001", "log.jsonl");
 console.log("=== help lists the group");
 {
   const help = cli(root, ["help"]);
-  for (const words of ["workstream state show", "workstream state check", "workstream rows show", "workstream arc edit", "workstream row add", "workstream row state", "workstream row note", "workstream row edit", "workstream row discard",
-    "workstream report write", "workstream fact write", "workstream suggestion add", "workstream suggestion state", "workstream suggestion edit", "workstream progress write",
-    "workstream question raise", "workstream question show", "workstream question answer", "workstream question cite", "workstream question withdraw",
+  for (const words of ["workstream status", "workstream state check", "workstream rows show", "workstream arc edit", "workstream row add", "workstream row state set", "workstream row note", "workstream row edit", "workstream row drop",
+    "workstream report write", "workstream fact write", "workstream decision raise", "workstream decision state set", "workstream decision edit", "workstream progress write",
+    "workstream decision show", "workstream decision answer", "workstream decision cite", "workstream decision drop", "workstream decision add",
     "workstream sheet write", "workstream sheet edit", "workstream sheet drop", "workstream sheet show", "workstream sheet check"])
     ok(`help lists \`${words}\``, help.out.includes(words), words);
 }
@@ -54,7 +54,7 @@ console.log("\n=== commandsRef — the plugin's own commands, one line each, fro
   const { commandsRef } = await import(resolve(PLUGIN, "src", "scripts", "cli.ts"));
   const ref = await commandsRef();
   ok("it opens with a heading that says it is generated", ref.startsWith("# spn-devex commands") && ref.includes("Never edited by hand"), ref.slice(0, 200));
-  ok("a line carries the bin, the words, the usage and what it does", ref.split("\n").some((line) => line.startsWith("spn-devex workstream row discard <workstream>/<arc> <row> --note") && line.includes(" — take a row found invalid")), ref);
+  ok("a line carries the bin, the words, the usage and what it does", ref.split("\n").some((line) => line.startsWith("spn-devex workstream row drop <workstream>/<arc> <row> --words") && line.includes(" — take a row found invalid")), ref);
   ok("the retired `row write` is in neither help nor the ref", !ref.includes("row write") && !cli(root, ["help"]).out.includes("row write"));
   const edit = ref.split("\n").find((line) => line.startsWith("spn-devex workstream row edit ")) ?? "";
   ok("[MKT.SCRIPTS.209] `row edit` names `--proof` in its usage, in the ref the build writes", edit.includes("[--proof …]"), edit);
@@ -74,7 +74,7 @@ console.log("\n=== arc edit and the row commands — open an arc, change its hea
   const three = json(arcFile).rows.find((row) => row.id === "3");
   ok("with its lists read at commas, its repo and work, and its state ready by default", three.state === "ready" && three.repo === "spn-x" && three.work === "DOCS" && three.touches.join() === "marketplace:b,foundation:c" && three.blockedBy.join() === "2");
   ok("a row added never puts the page behind: no stamp is kept, so nothing is behind", !/behind/.test(added.out) && !/stamp/.test(added.out), added.out);
-  const moved = cli(root, ["workstream", "row", "state", "031/N001", "1", "running"]);
+  const moved = cli(root, ["workstream", "row", "state", "set", "031/N001", "1", "running"]);
   ok("a row's state moves, the log says from where, and no status line follows: RUNNING is worked out", moved.code === 0 && lines(log).at(-1).kind === "running" && lines(log).at(-1).note === "waiting → running" && /N001 reads RUNNING/.test(moved.out), `${moved.out}${JSON.stringify(lines(log).slice(-2))}`);
   const wrongKind = cli(root, ["workstream", "row", "add", "031/N001", "x", "--kind", "chore", "--repo", "spn-x", "--work", "CODE"]);
   ok("red: a kind outside the set is refused with the set", wrongKind.code === 2 && wrongKind.out.includes("fix · change · question"), wrongKind.out);
@@ -88,14 +88,14 @@ console.log("\n=== arc edit and the row commands — open an arc, change its hea
   ok("red: `row add` without --work is refused, and nothing is added", noWork.code === 2 && noWork.out.includes("`--work` is missing") && !json(arcFile).rows.some((row) => row.title === "no work"), noWork.out);
   const ghostEdit = cli(root, ["workstream", "row", "edit", "031/N001", "99", "--title", "x"]);
   ok("red: `row edit` on a row the arc lacks is refused, naming `row add`", ghostEdit.code === 2 && ghostEdit.out.includes("finds no row 99") && ghostEdit.out.includes("row add"), ghostEdit.out);
-  const ghostState = cli(root, ["workstream", "row", "state", "031/N001", "99", "landed"]);
+  const ghostState = cli(root, ["workstream", "row", "state", "set", "031/N001", "99", "landed"]);
   ok("red: `row state` on a row the arc lacks is refused, naming `row add`", ghostState.code === 2 && ghostState.out.includes("finds no row 99") && ghostState.out.includes("row add"), ghostState.out);
   const edited = cli(root, ["workstream", "row", "edit", "031/N001", "3", "--title", "check it twice", "--model", "Opus 5.5"]);
   ok("`row edit` changes a row's fields and logs it", edited.code === 0 && json(arcFile).rows.find((row) => row.id === "3").title === "check it twice" && lines(log).at(-1).kind === "changed", edited.out);
   const noted = cli(root, ["workstream", "row", "note", "031/N001", "3", "a line on three"]);
   ok("`row note` writes a log line on the row and changes nothing else", noted.code === 0 && lines(log).at(-1).note === "a line on three" && lines(log).at(-1).row === "3" && json(arcFile).rows.find((row) => row.id === "3").title === "check it twice", noted.out);
   const hiddenRow = cli(root, ["workstream", "row", "write", "031/N001", "3", "--state", "landed", "--note", "x"]);
-  ok("red: the retired `row write` refuses and names `row state` for a state and a note", hiddenRow.code === 2 && hiddenRow.out.includes("row state 031/N001 3 landed --note") && json(arcFile).rows.find((row) => row.id === "3").state === "ready", hiddenRow.out);
+  ok("red: the retired `row write` refuses and names `row state set` for a state and a note", hiddenRow.code === 2 && hiddenRow.out.includes("row state set 031/N001 3 landed --note") && json(arcFile).rows.find((row) => row.id === "3").state === "ready", hiddenRow.out);
   const hiddenArc = cli(root, ["workstream", "row", "write", "031/N001", "--goal", "x"]);
   ok("red: `row write` with no row names `arc edit`", hiddenArc.code === 2 && hiddenArc.out.includes("arc edit 031/N001 --goal"), hiddenArc.out);
   const hiddenAdd = cli(root, ["workstream", "row", "write", "031/N001", "77", "--title", "x", "--kind", "fix"]);
@@ -107,7 +107,7 @@ console.log("\n=== arc edit and the row commands — open an arc, change its hea
   const modelOnly = cli(root, ["workstream", "arc", "edit", "031/N001", "--model", "Opus 5.5"]);
   ok("--model with no row sets the arc's model, a field the arc and its rows share", modelOnly.code === 0 && json(arcFile).model === "Opus 5.5", modelOnly.out);
   const usageText = cli(root, ["workstream", "row"]);
-  ok("[MKT.SCRIPTS.487] the usage of the row commands prints the forms exactly, with the arc as `<arc>`", /row add <workstream>\/<arc> "<title>" --repo <repo> --work <work>/.test(usageText.out) && /row state <workstream>\/<arc> <row> <state> \[--on "<what it waits on>"\] \[--note …\] \[--run <name>\]/.test(usageText.out) && /row note <workstream>\/<arc> <row> "<text>"/.test(usageText.out) && /row edit <workstream>\/<arc> <row> \[--title …\]/.test(usageText.out) && /row discard <workstream>\/<arc> <row>/.test(usageText.out) && !usageText.out.includes("row write"), usageText.out);
+  ok("[MKT.SCRIPTS.487] the usage of the row commands prints the forms exactly, with the arc as `<arc>`", /row add <workstream>\/<arc> "<title>" --repo <repo> --work <work>/.test(usageText.out) && /row state set <workstream>\/<arc> <row> <state> \[--on "<what it waits on>"\] \[--note …\] \[--run <name>\]/.test(usageText.out) && /row note <workstream>\/<arc> <row> "<text>"/.test(usageText.out) && /row edit <workstream>\/<arc> <row> \[--title …\]/.test(usageText.out) && /row drop <workstream>\/<arc> <row>/.test(usageText.out) && !usageText.out.includes("row write"), usageText.out);
   const subjectAfter = cli(root, ["workstream", "031-probe", "row", "add", "--title", "x"]);
   ok("red: a subject placed after the group is refused, naming the right form", subjectAfter.code === 2 && subjectAfter.out.includes("spn-devex workstream row add 031-probe"), subjectAfter.out);
   const held = cli(root, ["workstream", "arc", "edit", "031/N001", "--status", "HELD"]);
@@ -122,7 +122,7 @@ console.log("\n=== arc edit and the row commands — open an arc, change its hea
 
 console.log("\n=== rows show — every row, the ready ones, the ones side by side, the tree");
 {
-  cli(root, ["workstream", "row", "state", "031/N001", "1", "landed"]);
+  cli(root, ["workstream", "row", "state", "set", "031/N001", "1", "landed"]);
   cli(root, ["workstream", "row", "add", "031/N001", "touches what 2 touches", "--kind", "fix", "--repo", "spn-x", "--work", "CODE", "--touches", "marketplace:b"]);
   const all = cli(root, ["workstream", "rows", "show", "031"]);
   ok("every row of every arc", all.code === 0 && /N001 1 +landed +write the book/.test(all.out) && /N001 4 /.test(all.out), all.out);
@@ -183,43 +183,34 @@ console.log("\n=== fact write — one fact, pinned to its source's commit");
   ok("red: a source in no checkout is refused", nowhere.code === 2 && nowhere.out.includes("finds no checkout `spn-nope`"), nowhere.out);
 }
 
-console.log("\n=== suggestion add, state and edit — raised, moved on, reworded");
+console.log("\n=== decision raise --kind SUGGESTION, state set and edit — raised, moved on, reworded");
 {
-  const raised = cli(root, ["workstream", "suggestion", "add", "031", "keep it as data"]);
+  const raised = cli(root, ["workstream", "decision", "raise", "--kind", "SUGGESTION", "031", "keep it as data"]);
   ok("a suggestion is raised with the next number", raised.code === 0 && raised.out.split("\n")[0].trim() === "S1 · raised", raised.out);
-  const shaped = cli(root, ["workstream", "suggestion", "state", "031", "s1", "shaped", "--words", "shaped on the preview"]);
+  const shaped = cli(root, ["workstream", "decision", "state", "set", "031/s1", "shaped", "--words", "shaped on the preview"]);
   ok("and moved on, with the words beside the move", shaped.code === 0 && shaped.out.trim() === "S1 · shaped", shaped.out);
-  const upperS = cli(root, ["workstream", "suggestion", "state", "031", "S1", "parked"]);
+  const upperS = cli(root, ["workstream", "decision", "state", "set", "031/S1", "parked"]);
   ok("[MKT.SCRIPTS.396] a suggestion is named in either case: S1 moves the suggestion s1 names, and it prints S1", upperS.code === 0 && upperS.out.trim() === "S1 · parked", upperS.out);
   ok("[MKT.SCRIPTS.395] the stored suggestion id stays lowercase", lines(join(ws, "suggestions.jsonl")).some((one) => one.id === "s1" && one.state === "parked"));
-  cli(root, ["workstream", "suggestion", "state", "031", "s1", "shaped"]);
-  const edited = cli(root, ["workstream", "suggestion", "edit", "031", "s1", "--title", "keep it as rows", "--preview", "notes/N001/preview.html#p1"]);
+  cli(root, ["workstream", "decision", "state", "set", "031/s1", "shaped"]);
+  const edited = cli(root, ["workstream", "decision", "edit", "031/s1", "--title", "keep it as rows", "--preview", "notes/N001/preview.html#p1"]);
   ok("its title and preview are changed", edited.code === 0 && edited.out.trim() === "S1 · shaped", edited.out);
   const record = lines(join(ws, "suggestions.jsonl"))[0];
   ok("its record holds the new title, the preview, the state and the words", record.title === "keep it as rows" && record.state === "shaped" && record.preview === "notes/N001/preview.html#p1" && record.words === "shaped on the preview");
-  const second = cli(root, ["workstream", "suggestion", "add", "031", "a second one", "--preview", "notes/N001/preview.html#p2"]);
+  const second = cli(root, ["workstream", "decision", "raise", "--kind", "SUGGESTION", "031", "a second one", "--preview", "notes/N001/preview.html#p2"]);
   ok("the next one takes the next number and may carry a preview", second.code === 0 && second.out.trim() === "S2 · raised" && lines(join(ws, "suggestions.jsonl"))[1].preview === "notes/N001/preview.html#p2", second.out);
-  const bad = cli(root, ["workstream", "suggestion", "state", "031", "s9", "decided"]);
+  const bad = cli(root, ["workstream", "decision", "state", "set", "031/s9", "decided"]);
   ok("red: a suggestion not recorded is refused", bad.code === 2 && bad.out.includes("finds no S9"), bad.out);
-  const maybe = cli(root, ["workstream", "suggestion", "state", "031", "s1", "maybe"]);
+  const maybe = cli(root, ["workstream", "decision", "state", "set", "031/s1", "maybe"]);
   ok("red: a state outside the four is refused", maybe.code === 2 && maybe.out.includes("shaped · decided · parked · dropped"), maybe.out);
-  const again = cli(root, ["workstream", "suggestion", "state", "031", "s1", "raised"]);
-  ok("red: `raised` is no move", again.code === 2 && again.out.includes("suggestion add"), again.out);
-  const addState = cli(root, ["workstream", "suggestion", "add", "031", "x", "--state", "shaped"]);
-  ok("red: add refuses --state and names state", addState.code === 2 && addState.out.includes("suggestion state"), addState.out);
-  const editState = cli(root, ["workstream", "suggestion", "edit", "031", "s1", "--state", "decided"]);
-  ok("red: edit refuses --state and names state", editState.code === 2 && editState.out.includes("does not take `--state`") && editState.out.includes("suggestion state"), editState.out);
-  const stateTitle = cli(root, ["workstream", "suggestion", "state", "031", "s1", "decided", "--title", "y"]);
-  ok("red: state refuses --title and names edit", stateTitle.code === 2 && stateTitle.out.includes("suggestion edit"), stateTitle.out);
+  const again = cli(root, ["workstream", "decision", "state", "set", "031/s1", "raised"]);
+  ok("red: `raised` is no move", again.code === 2 && again.out.includes("decision raise"), again.out);
+  const editState = cli(root, ["workstream", "decision", "edit", "031/s1", "--state", "decided"]);
+  ok("red: edit takes no --state: a state moves with `state set`", editState.code === 2 && editState.out.includes("does not take `--state`"), editState.out);
+  const stateTitle = cli(root, ["workstream", "decision", "state", "set", "031/s1", "decided", "--title", "y"]);
+  ok("red: state set takes no --title", stateTitle.code === 2 && stateTitle.out.includes("--title"), stateTitle.out);
   const stillShaped = lines(join(ws, "suggestions.jsonl"))[0];
   ok("the refusals changed nothing", stillShaped.state === "shaped" && stillShaped.title === "keep it as rows");
-  const retiredAdd = cli(root, ["workstream", "suggestion", "write", "031", "--title", "t"]);
-  ok("red: write is retired and names add", retiredAdd.code === 2 && retiredAdd.out.includes("is retired, and writes nothing") && retiredAdd.out.includes("suggestion add 031 \"t\""), retiredAdd.out);
-  const retiredState = cli(root, ["workstream", "suggestion", "write", "031", "s1", "--state", "decided", "--words", "w"]);
-  ok("red: write with a state names state", retiredState.code === 2 && retiredState.out.includes("suggestion state 031 s1 decided --words"), retiredState.out);
-  const retiredEdit = cli(root, ["workstream", "suggestion", "write", "031", "s1", "--preview", "p"]);
-  ok("red: write with a preview names edit", retiredEdit.code === 2 && retiredEdit.out.includes("suggestion edit 031 s1 --preview"), retiredEdit.out);
-  ok("write wrote nothing", lines(join(ws, "suggestions.jsonl")).length === 2);
 }
 
 console.log("\n=== progress write, and no `arc stamp` command");
@@ -239,35 +230,35 @@ console.log("\n=== question — raise, show, answer, withdraw");
   const page = join(ws, "approach.html");
   put(root, "card.json", JSON.stringify(CARD));
   put(root, "half.json", JSON.stringify({ ...CARD, views: [] }));
-  const half = cli(root, ["workstream", "question", "raise", "031/N001", "--file", "half.json"]);
+  const half = cli(root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", "half.json"]);
   ok("red: a card with a part missing is refused", half.code === 2 && half.out.includes("refuses a card with a part missing") && half.out.includes("no `views`"), half.out);
   put(root, "bare.json", JSON.stringify({ ...CARD, what: "The file holds the probe and nothing else." }));
-  const bare = cli(root, ["workstream", "question", "raise", "031/N001", "--file", "bare.json"]);
+  const bare = cli(root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", "bare.json"]);
   ok("[MKT.SCRIPTS.383] red: a What that cites no path:line and no fact id is refused, in the rule's words, one example and the plugin's reference",
-    bare.code === 2 && bare.out.includes("cites nothing it read") && bare.out.includes("`scripts/commands/workstream/question.ts:68` or `f9`") && bare.out.includes("refs/devex/workspace/docs/decision-cards.md"), bare.out);
+    bare.code === 2 && bare.out.includes("cites nothing it read") && bare.out.includes("`scripts/commands/workstream/decision.ts:68` or `f9`") && bare.out.includes("refs/devex/workspace/docs/decision-cards.md"), bare.out);
   const text = readFileSync(page, "utf8");
   put(ws, "approach.html", text.replace('<h4 id="N001-what">', '<li id="q7">an answer folded earlier</li>\n  <h4 id="N001-what">'));
-  const raised = cli(root, ["workstream", "question", "raise", "031/N001", "--file", "card.json"]);
+  const raised = cli(root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", "card.json"]);
   ok("[MKT.SCRIPTS.383] a What with a path:line is taken, and the number is past every anchor the page carries", raised.code === 0 && raised.out.startsWith("Q8 · open · approach.html Open — Q8"), raised.out);
   ok("the card stands in the approach page's Open, under its heading", /<h2>Open &mdash; Q8<\/h2>/.test(readFileSync(page, "utf8")) && readFileSync(page, "utf8").includes('<h4 id="q8">'));
-  const notPreview = cli(root, ["workstream", "question", "show", "031/q8", "--in", "notes/N001/plan.md"]);
+  const notPreview = cli(root, ["workstream", "decision", "show", "031/q8", "--in", "notes/N001/plan.md"]);
   ok("red: a card is shown only on an arc's preview", notPreview.code === 2 && notPreview.out.includes("notes/<arc>/arc.html"), notPreview.out);
-  const shown = cli(root, ["workstream", "question", "show", "031/q8", "--in", "notes/N001/preview.html"]);
+  const shown = cli(root, ["workstream", "decision", "show", "031/q8", "--in", "notes/N001/preview.html"]);
   const preview = readFileSync(join(ws, "notes", "N001", "preview.html"), "utf8");
   ok("shown on the preview, with the line back to the approach page", shown.code === 0 && preview.includes('<h4 id="q8">') && preview.includes('href="../../approach.html#s4"'), shown.out);
-  const upper = cli(root, ["workstream", "question", "show", "031/Q8", "--in", "notes/N001/preview.html"]);
+  const upper = cli(root, ["workstream", "decision", "show", "031/Q8", "--in", "notes/N001/preview.html"]);
   ok("[MKT.SCRIPTS.396] a question is named in either case: 031/Q8 reads the card 031/q8 reads", upper.code === 0 && upper.out.startsWith("Q8 · shown in"), upper.out);
   ok("[MKT.SCRIPTS.395] the log line a raise writes names the card with a capital, and the stored id stays lowercase",
     lines(join(ws, "arcs", "N001", "log.jsonl")).some((line) => line.kind === "question" && line.note.startsWith("Q8 raised")) && lines(join(ws, "questions.jsonl")).some((one) => one.id === "q8"));
-  const key = cli(root, ["workstream", "question", "answer", "031/q8", "--key", "Z", "--words", "Z"]);
+  const key = cli(root, ["workstream", "decision", "answer", "031/q8", "--key", "Z", "--words", "Z"]);
   ok("red: an answer naming no option is refused with the options", key.code === 2 && key.out.includes("one of A · B"), key.out);
-  cli(root, ["workstream", "suggestion", "add", "031", "x"]);
+  cli(root, ["workstream", "decision", "raise", "--kind", "SUGGESTION", "031", "x"]);
   put(root, "card2.json", JSON.stringify({ ...CARD, title: "a second question", what: "Today's check is f9." }));
-  ok("[MKT.SCRIPTS.383] a What with a fact id is taken", cli(root, ["workstream", "question", "raise", "031/N001", "--file", "card2.json"]).code === 0);
+  ok("[MKT.SCRIPTS.383] a What with a fact id is taken", cli(root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", "card2.json"]).code === 0);
   // A CARD RAISED IS ON THE LOOP STREAM (RULE.DEVEX.AGENT.214): its name and the arc, the window that raised it, never its words.
   put(root, ".spndevex/.debug/switches.json", '{"telemetry": true}\n');
   put(root, "card3.json", JSON.stringify({ ...CARD, title: "a third question", what: "Today's check is f9." }));
-  const loud = cli(root, ["workstream", "question", "raise", "031/N001", "--file", "card3.json"], { SPN_TELEMETRY: "", CLAUDE_CODE_SESSION_ID: "w-raiser" });
+  const loud = cli(root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", "card3.json"], { SPN_TELEMETRY: "", CLAUDE_CODE_SESSION_ID: "w-raiser" });
   const loopFile = join(root, ".spndevex", ".debug", "telemetry", "loop.jsonl");
   const loop = existsSync(loopFile) ? readFileSync(loopFile, "utf8").trim().split("\n").filter(Boolean).map((one) => JSON.parse(one)) : [];
   const raisedName = /^(Q\d+) /.exec(loud.out)?.[1];
@@ -275,15 +266,15 @@ console.log("\n=== question — raise, show, answer, withdraw");
     loud.code === 0 && loop.filter((one) => one.event === "card-raised").length === 1 && loop[0].kind === raisedName && loop[0].step === "discuss" && loop[0].work.endsWith("/N001") && loop[0].window === "w-raiser", JSON.stringify(loop));
   ok("[MKT.HOOKS.612] and the line holds none of the card's words", !JSON.stringify(loop).includes("third question"), JSON.stringify(loop));
   rmSync(join(root, ".spndevex", ".debug", "switches.json"), { force: true });
-  cli(root, ["workstream", "question", "withdraw", `031/${raisedName.toLowerCase()}`, "--words", "a probe"]);
-  const withdrawn = cli(root, ["workstream", "question", "withdraw", "031/q9", "--words", "not needed"]);
-  ok("a card is withdrawn in your words, off its one page", withdrawn.code === 0 && withdrawn.out.startsWith("Q9 · withdrawn · off 1 page · owed: its Log line"), withdrawn.out);
-  const answered = cli(root, ["workstream", "question", "answer", "031/q8", "--key", "A", "--words", "Q8 - A"]);
+  cli(root, ["workstream", "decision", "drop", `031/${raisedName.toLowerCase()}`, "--words", "a probe"]);
+  const dropped = cli(root, ["workstream", "decision", "drop", "031/q9", "--words", "not needed"]);
+  ok("a card is dropped in your words, off its one page", dropped.code === 0 && dropped.out.startsWith("Q9 · dropped · off 1 page · owed: its Log line"), dropped.out);
+  const answered = cli(root, ["workstream", "decision", "answer", "031/q8", "--key", "A", "--words", "Q8 - A"]);
   ok("a card is answered, and the line says what is owed", answered.code === 0 && answered.out.startsWith("Q8 · answered A · off 2 pages · owed: N001's construct in What, its Log line"), answered.out);
   ok("it leaves both pages, and the preview drops its Open", !readFileSync(page, "utf8").includes('<h4 id="q8">') && !readFileSync(join(ws, "notes", "N001", "preview.html"), "utf8").includes("sds-open"));
   const record = lines(join(ws, "questions.jsonl")).find((one) => one.id === "q8");
   ok("the record holds the answer in your words", record.state === "answered" && record.answer.key === "A" && record.answer.words === "Q8 - A");
-  const again = cli(root, ["workstream", "question", "answer", "031/q8", "--key", "A", "--words", "again"]);
+  const again = cli(root, ["workstream", "decision", "answer", "031/q8", "--key", "A", "--words", "again"]);
   ok("red: a card already answered is not answered again", again.code === 2 && again.out.includes("Q8 is answered"), again.out);
   ok("the arc's log carries the answer", lines(log).some((line) => line.kind === "answered" && /Q8 A · Q8 - A/.test(line.note)));
 }
@@ -296,8 +287,8 @@ console.log("\n=== arc edit and row state — a status or a row state moved refr
   put(views.ws, "notes/N001/preview.html", `${header(stale)}<div class="sds-wrap"><section id="s1"><h2>Overview</h2><p>What the preview shows.</p></section></div>\n`);
   const page = join(views.ws, "approach.html");
   const preview = join(views.ws, "notes", "N001", "preview.html");
-  cli(views.root, ["workstream", "row", "state", "031/N001", "1", "landed"]);
-  const landed = cli(views.root, ["workstream", "row", "state", "031/N001", "2", "landed"]);
+  cli(views.root, ["workstream", "row", "state", "set", "031/N001", "1", "landed"]);
+  const landed = cli(views.root, ["workstream", "row", "state", "set", "031/N001", "2", "landed"]);
   ok("red before the change: the last step landed names each view it rewrote", landed.code === 0 && /N001 2\/2 · row 2 · state · N001 reads LANDED · approach: (?:[a-z ]+, )*plan · preview badge/.test(landed.out), landed.out);
   ok("[MKT.SCRIPTS.479] `row state … landed` ends its ok line with `<arc> <row> landed`", landed.out.split("\n")[0].endsWith("N001 2 landed"), landed.out);
   const text = readFileSync(page, "utf8");
@@ -337,16 +328,16 @@ console.log("\n=== arc edit --preview — a carried arc's Plan row links where i
       && (/<tr id="N001"[^>]*>.*?<\/tr>/s.exec(readFileSync(page, "utf8")) ?? [""])[0].includes('href="notes/N001/preview.html"'), `${back.out}\n${readFileSync(page, "utf8")}`);
 }
 
-console.log("\n=== state show and state check");
+console.log("\n=== status and state check");
 {
-  const show = cli(root, ["workstream", "state", "show", "031"]);
+  const show = cli(root, ["workstream", "status", "031"]);
   ok("show: one line, the arcs, the cards and the suggestions", show.code === 0 && /^031 · N001 \d+\/\d+ · .*N002 proposed · N003 proposed · 0 open cards · 2 suggestions raised/.test(show.out.trim()), show.out);
-  const asData = JSON.parse(cli(root, ["workstream", "state", "show", "031", "--json"]).out);
+  const asData = JSON.parse(cli(root, ["workstream", "status", "031", "--json"]).out);
   ok("show --json: the same, as data", asData[0].workstream === "031-probe" && asData[0].arcs.length === 3);
   const check = cli(root, ["workstream", "state", "check", "031"]);
   ok("check: N003 has no Plan row, and the check says so", check.code === 1 && /N003 \[stamp\] N003 has no row in Plan/.test(check.out), check.out);
   const legacy = workspace("commands-legacy", { ".spndevex/workstreams/open/026-old/arcs/N001-old.md": "# N001 — old\n\nStatus: **RUNNING**\n" });
-  const old = cli(legacy, ["workstream", "state", "show"]);
+  const old = cli(legacy, ["workstream", "status"]);
   ok("show: a workstream not moved yet says so", old.out.trim() === "026 · keeps its arcs as Markdown — not moved to the data layout yet", old.out);
 }
 
@@ -356,11 +347,11 @@ console.log("\n=== row state — RUNNING and LANDED are worked out from the step
   const file = join(followed.ws, "arcs", "N001", "state.json");
   const trail = join(followed.ws, "arcs", "N001", "log.jsonl");
   const before = lines(trail).length;
-  const first = cli(followed.root, ["workstream", "row", "state", "031/N001", "1", "running"]);
+  const first = cli(followed.root, ["workstream", "row", "state", "set", "031/N001", "1", "running"]);
   ok("a step started on a decided arc reads RUNNING, and the data keeps the developer's DECIDED", first.code === 0 && json(file).status === "DECIDED" && first.out.includes("N001 reads RUNNING"), first.out);
   ok("the log gains the step's line and no status line", lines(trail).slice(before).every((line) => line.kind !== "status"), JSON.stringify(lines(trail).slice(before)));
-  cli(followed.root, ["workstream", "row", "state", "031/N001", "1", "landed"]);
-  const last = cli(followed.root, ["workstream", "row", "state", "031/N001", "2", "landed"]);
+  cli(followed.root, ["workstream", "row", "state", "set", "031/N001", "1", "landed"]);
+  const last = cli(followed.root, ["workstream", "row", "state", "set", "031/N001", "2", "landed"]);
   ok("the last step landed reads LANDED, and asks for no write", last.out.includes("N001 reads LANDED") && !last.out.includes("--status LANDED") && json(file).status === "DECIDED", last.out);
   const reopened = cli(followed.root, ["workstream", "row", "add", "031/N001", "one more thing", "--kind", "fix", "--repo", "spn-x", "--work", "CODE"]);
   ok("red: a step is never added to a landed arc: its fix goes on the review-fixes arc", reopened.code === 2 && reopened.out.includes("a landed arc is never reopened") && !json(file).rows.some((row) => row.id === "3"), reopened.out);
@@ -369,7 +360,7 @@ console.log("\n=== row state — RUNNING and LANDED are worked out from the step
 
   const ready = await dataWorkspace("commands-follows-ready");
   const readyFile = join(ready.ws, "arcs", "N001", "state.json");
-  cli(ready.root, ["workstream", "row", "state", "031/N001", "1", "ready"]);
+  cli(ready.root, ["workstream", "row", "state", "set", "031/N001", "1", "ready"]);
   ok("a step written ready leaves a decided arc reading DECIDED", json(readyFile).status === "DECIDED" && !lines(join(ready.ws, "arcs", "N001", "log.jsonl")).some((line) => line.kind === "status"));
 }
 
@@ -387,7 +378,7 @@ console.log("\n=== row add and row state — steps may be written before the go,
   ok("red: a step needs its repo", bare.code === 2 && bare.out.includes("`--repo` is missing"), bare.out);
   const design = row("add", "031/N002", "read the code", "--kind", "design", "--repo", "spn-x", "--work", "CODE");
   ok("red: the kind design no longer exists: reading is a planning job", design.code === 2 && design.out.includes("fix · change · question"), design.out);
-  const early = row("state", "031/N002", "1", "running");
+  const early = row("state", "set", "031/N002", "1", "running");
   ok("red: a step written running on a PROPOSED arc is refused, and its state stays",
     early.code === 2 && early.out.includes("a step starts only after the developer's go") && json(second).rows[0].state === "waiting", early.out);
   const noWords = write("031/N002", "--status", "DECIDED");
@@ -404,13 +395,13 @@ console.log("\n=== row add and row state — steps may be written before the go,
   ok("the go lists each line of the preview that still says proposed, by its number, and not the masthead's badge or the Proposed heading",
     go.out.includes("the preview still says proposed in 1 line(s)") && go.out.includes("notes/N002/arc.html:3  The bar, as proposed.")
       && !go.out.includes("arc.html:1 ") && !go.out.includes("arc.html:2 "), go.out);
-  const waited = row("state", "031/N002", "1", "running");
+  const waited = row("state", "set", "031/N002", "1", "running");
   ok("red: no step starts while the wait holds, and the refusal quotes it", waited.code === 2 && waited.out.includes("holds the developer's wait, \"the developer: approved, but wait\""), waited.out);
   const silentStart = write("031/N002", "--start");
   ok("red: a start needs the developer's words", silentStart.code === 2 && silentStart.out.includes("a wait and a start are the developer's words"), silentStart.out);
   const start = write("031/N002", "--start", "--note", "the developer: start N002");
   ok("a start clears the wait, with its words on one status line", start.code === 0 && !json(second).wait && lines(secondLog).at(-1).note === "DECIDED · started · the developer: start N002", `${start.out}${JSON.stringify(lines(secondLog).at(-1))}`);
-  const run = row("state", "031/N002", "1", "running");
+  const run = row("state", "set", "031/N002", "1", "running");
   ok("then the step starts, and the arc reads RUNNING", run.code === 0 && run.out.includes("N002 reads RUNNING"), run.out);
   const back = write("031/N002", "--status", "PROPOSED", "--note", "the developer: the goal moved, rethink N002");
   ok("a stored PROPOSED wins over the steps: the running step stops until the next go",
@@ -446,7 +437,7 @@ console.log("\n=== arc edit --review-fixes — one arc takes every fix to a land
   const opened = write("031/N002", "--title", "review fixes", "--subject", "review-fixes", "--goal", "every fix to a landed arc", "--review-fixes", "--note", "the developer: fix the footer's gap");
   ok("it opens DECIDED on those words, marked as the review-fixes arc", opened.code === 0 && json(file).status === "DECIDED" && json(file).reviewFixes === true, opened.out);
   cli(fixes.root, ["workstream", "row", "add", "031/N002", "N001: the footer's gap", "--kind", "fix", "--repo", "spn-x", "--work", "DOCS", "--state", "waiting"]);
-  const fixed = cli(fixes.root, ["workstream", "row", "state", "031/N002", "1", "landed"]);
+  const fixed = cli(fixes.root, ["workstream", "row", "state", "set", "031/N002", "1", "landed"]);
   ok("its steps all landed, it still reads RUNNING until the close", fixed.code === 0 && fixed.out.includes("N002 reads RUNNING"), fixed.out);
   const second = write("031/N003", "--title", "more fixes", "--subject", "more-fixes", "--goal", "more fixes", "--review-fixes", "--note", "the developer: fix it");
   ok("red: a workstream keeps one review-fixes arc", second.code === 2 && second.out.includes("keeps one review-fixes arc: N002"), second.out);
@@ -555,7 +546,7 @@ console.log("\n=== arc edit — an arc opens whole: its data, its preview, its W
   ok("and the check finds the carried preview", !/has no preview/.test(reopened.out), reopened.out);
 }
 
-console.log("\n=== row discard — a row found invalid leaves the arc, in the developer's words (RULE.DEVEX.WORKSPACE.279)");
+console.log("\n=== row drop — a row found invalid leaves the arc, in the developer's words (RULE.DEVEX.WORKSPACE.279)");
 {
   const base = { kind: "change", repo: "spn-x", work: "CODE", blockedBy: [], touches: [] };
   const gone = await dataWorkspace("commands-discard", { rows: [
@@ -569,26 +560,26 @@ console.log("\n=== row discard — a row found invalid leaves the arc, in the de
   ] });
   const file = join(gone.ws, "arcs", "N001", "state.json");
   const trail = join(gone.ws, "arcs", "N001", "log.jsonl");
-  const discard = (...words) => cli(gone.root, ["workstream", "row", "discard", "031/N001", ...words]);
+  const discard = (...words) => cli(gone.root, ["workstream", "row", "drop", "031/N001", ...words]);
 
   const bare = discard("2");
-  ok("red: a discard with no words is refused, and the row stays", bare.code === 2 && bare.out.includes("`--note` carrying the developer's words") && json(file).rows.some((row) => row.id === "2"), bare.out);
-  const done = discard("2", "--note", "the developer: not needed");
-  ok("a deferred row is discarded, and the line says so", done.code === 0 && /^ok · N001 1\/5 · row 2 discarded/.test(done.out), done.out);
+  ok("red: a drop with no words is refused, and the row stays", bare.code === 2 && bare.out.includes("`--words` carrying the developer's words") && json(file).rows.some((row) => row.id === "2"), bare.out);
+  const done = discard("2", "--words", "the developer: not needed");
+  ok("a deferred row is dropped, and the line says so", done.code === 0 && /^ok · N001 1\/5 · row 2 dropped/.test(done.out), done.out);
   ok("it is gone from the arc's data, with no state left behind", !json(file).rows.some((row) => row.id === "2"));
   const line = lines(trail).at(-1);
-  ok("its one log line carries the words and the row's What", line.kind === "discarded" && line.row === "2" && line.note === "the developer: not needed · the row read: a command nobody needs", JSON.stringify(line));
-  const landed = discard("1", "--note", "x");
+  ok("its one log line carries the words and the row's What", line.kind === "dropped" && line.row === "2" && line.note === "the developer: not needed · the row read: a command nobody needs", JSON.stringify(line));
+  const landed = discard("1", "--words", "x");
   ok("red: a landed row is kept, naming the three states that go", landed.code === 2 && landed.out.includes("it is landed") && landed.out.includes("waiting, ready or deferred"), landed.out);
-  const stopped = discard("5", "--note", "x");
+  const stopped = discard("5", "--words", "x");
   ok("red: a stopped row is kept", stopped.code === 2 && stopped.out.includes("it is stopped"), stopped.out);
-  const awaited = discard("4", "--note", "x");
+  const awaited = discard("4", "--words", "x");
   ok("red: a row another row waits on is kept, naming it", awaited.code === 2 && awaited.out.includes("rows 3 wait on it"), awaited.out);
-  const parent = discard("6", "--note", "x");
+  const parent = discard("6", "--words", "x");
   ok("red: a row with rows under it is kept, naming them", parent.code === 2 && parent.out.includes("rows 6a sit under it"), parent.out);
-  const only = discard("6a", "--note", "not needed");
+  const only = discard("6a", "--words", "not needed");
   ok("the last row under a parent goes, and the parent keeps the state it showed", only.code === 0 && json(file).rows.find((row) => row.id === "6").state === "waiting", only.out);
-  const missing = discard("9", "--note", "x");
+  const missing = discard("9", "--words", "x");
   ok("red: a row the arc lacks is refused", missing.code === 2 && missing.out.includes("finds no row 9"), missing.out);
   const check = cli(gone.root, ["workstream", "state", "check", "031"]);
   ok("the arc's data still holds to the schema", !/\[data\]/.test(check.out), check.out);
@@ -656,7 +647,7 @@ console.log("\n=== landing on a run — a sheet arc holds the agent to the sheet
   setRow("2", { commits: { "spn-x": [sha] } });
   setRow("3", { commits: { "spn-x": [sha] } });
   writeFileSync(join(hold.ws, "arcs", "N001", "sheet.json"), JSON.stringify(sheetWith([entry("E1", { unit: ["U.1", "U.2"], contract: ["C.1"] }), entry("E2", {})]), null, 2));
-  const land = (rowId, ...more) => cli(hold.root, ["workstream", "row", "state", "031/N001", rowId, "landed", ...more]);
+  const land = (rowId, ...more) => cli(hold.root, ["workstream", "row", "state", "set", "031/N001", rowId, "landed", ...more]);
   const stateOf = (rowId) => json(arcPath).rows.find((one) => one.id === rowId).state;
   const unitDir = hold.root + "/spn-x";
 
@@ -757,7 +748,7 @@ console.log("\n=== a row proved in a later arc lands only on that arc's proof ru
   const later = new Date(Date.now() + 3600e3).toISOString();
   for (const name of ["p1", "p2"]) put(w.root, `spn-x/pkg/tests/.output/unit/runs/${name}.json`,
     JSON.stringify({ run: name, tier: "unit", ranAt: later, env: "local", results: [{ id: "P.1", tier: "unit", status: "SUCCESS", title: "P.1" }] }));
-  const land = (rowId, ...more) => cli(w.root, ["workstream", "row", "state", "031/N001", rowId, "landed", ...more]);
+  const land = (rowId, ...more) => cli(w.root, ["workstream", "row", "state", "set", "031/N001", rowId, "landed", ...more]);
   const stateOf = (rowId) => json(arcPath).rows.find((one) => one.id === rowId).state;
 
   const early = land("1", "--run", "p1");
@@ -811,7 +802,7 @@ console.log("\n=== row state landed --run keeps the successor a carried row name
   const w = await dataWorkspace("carried-proof", { rows: [row("1"), row("2")] });
   const arcPath = join(w.ws, "arcs", "N001", "state.json");
   const proofOf = (id) => json(arcPath).rows.find((one) => one.id === id).proof;
-  const step = (...more) => cli(w.root, ["workstream", "row", ...more.slice(0, 1), "031/N001", ...more.slice(1)]);
+  const step = (...more) => cli(w.root, ["workstream", "row", ...more.slice(0, 1), ...(more[0] === "state" ? ["set"] : []), "031/N001", ...more.slice(1)]);
   step("state", "1", "carried", "--note", "the successor takes it");
   step("edit", "1", "--proof", "\u2192 002-a-successor");
   const carried = step("state", "1", "landed", "--run", "r1");
@@ -830,7 +821,7 @@ console.log("\n=== workstream close — an arc whose provedBy row never landed h
   const closed = join(w.root, ".spndevex", "workstreams", "closed", "031-probe");
   const refused = cli(w.root, ["workstream", "close", "031"]);
   ok("[MKT.SCRIPTS.550] red: an arc whose provedBy row never landed cannot close, and the folder stays", refused.code === 1 && refused.out.includes("N001 \u2014 RUNNING") && !existsSync(closed) && existsSync(w.ws), refused.out);
-  cli(w.root, ["workstream", "row", "state", "031/N001", "2", "carried", "--note", "the successor takes it"]);
+  cli(w.root, ["workstream", "row", "state", "set", "031/N001", "2", "carried", "--note", "the successor takes it"]);
   cli(w.root, ["workstream", "row", "edit", "031/N001", "2", "--proof", "\u2192 002-a-successor"]);
   const carried = cli(w.root, ["workstream", "close", "031"]);
   ok("[MKT.SCRIPTS.551] a provedBy row carried to a successor that exists closes as carried", carried.code === 0 && existsSync(closed) && !existsSync(w.ws), carried.out);
@@ -900,7 +891,7 @@ console.log("\n=== a proof row lands on a full run of the same tree; on a moved 
   data.rows.find((one) => one.id === "1").commits = { "spn-x": [readme] };
   data.rows.find((one) => one.id === "2").commits = { "spn-x": [moved] };
   writeFileSync(arcPath, JSON.stringify(data, null, 2));
-  const land = (rowId) => cli(full.root, ["workstream", "row", "state", "031/N001", rowId, "landed", "--run", "r2"]);
+  const land = (rowId) => cli(full.root, ["workstream", "row", "state", "set", "031/N001", rowId, "landed", "--run", "r2"]);
   const stateOf = (rowId) => json(arcPath).rows.find((one) => one.id === rowId).state;
 
   const refused = land("2");
@@ -914,10 +905,10 @@ console.log("\n=== a code row of an arc with no sheet is refused with no run");
 {
   const plain = await dataArc("nosheet", { rows: [{ id: "1", parent: "N001", title: "r", kind: "change", repo: "spn-x", work: "CODE", blockedBy: [], touches: [], state: "ready" }] });
   const stateFile = join(plain.ws, "arcs", "N001", "state.json");
-  const landed = cli(plain.root, ["workstream", "row", "state", "031/N001", "1", "landed"]);
+  const landed = cli(plain.root, ["workstream", "row", "state", "set", "031/N001", "1", "landed"]);
   ok("[MKT.SCRIPTS.231] a code row lands with no --run: refused, and the row stays", landed.code === 1 && landed.out.includes("--run") && json(stateFile).rows[0].state === "ready", landed.out);
   const docs = await dataArc("nosheet-docs", { rows: [{ id: "1", parent: "N001", title: "r", kind: "change", repo: "spn-x", work: "DOCS", blockedBy: [], touches: [], state: "ready" }] });
-  const docsLanded = cli(docs.root, ["workstream", "row", "state", "031/N001", "1", "landed"]);
+  const docsLanded = cli(docs.root, ["workstream", "row", "state", "set", "031/N001", "1", "landed"]);
   ok("[MKT.SCRIPTS.231] a docs row of the same kind of arc still lands", docsLanded.code === 0 && json(join(docs.ws, "arcs", "N001", "state.json")).rows[0].state === "landed", docsLanded.out);
 }
 
@@ -965,7 +956,7 @@ console.log("\n=== a marketplace's own run file is found");
   writeFileSync(join(market.ws, "arcs", "N001", "sheet.json"), JSON.stringify({ schemaVersion: 1, releaseChain: [], dependsOn: [], stack: { folder: "x", dmo: "none", reset: "x" }, entries: [entry] }));
   put(market.root, "spn-x/sprepo.json", JSON.stringify({ type: "GENERAL" }));
   put(market.root, "spn-x/packages/pkg/tests/.output/unit/runs/r1.json", JSON.stringify({ run: "r1", tier: "unit", ranAt: new Date(Date.now() + 3600e3).toISOString(), env: "local", results: [{ id: "U.1", tier: "unit", status: "SUCCESS", title: "U.1" }] }));
-  const landed = cli(market.root, ["workstream", "row", "state", "031/N001", "1", "landed", "--run", "r1"]);
+  const landed = cli(market.root, ["workstream", "row", "state", "set", "031/N001", "1", "landed", "--run", "r1"]);
   ok("[MKT.SCRIPTS.232] a code row lands on the run file the marketplace's runner writes", landed.code === 0 && json(stateFile).rows[0].state === "landed", landed.out);
 }
 
@@ -1052,7 +1043,7 @@ console.log("\n=== a suggestion's stage follows the arc that carries it");
 {
   const carry = await dataWorkspace("carry");
   const stage = (id) => lines(join(carry.ws, "suggestions.jsonl")).find((one) => one.id === id).state;
-  for (const title of ["first", "second"]) cli(carry.root, ["workstream", "suggestion", "add", "031", title]);
+  for (const title of ["first", "second"]) cli(carry.root, ["workstream", "decision", "raise", "--kind", "SUGGESTION", "031", title]);
   cli(carry.root, ["workstream", "arc", "edit", "031/N002", "--title", "the carrier", "--subject", "carrier", "--goal", "carries two"]);
   cli(carry.root, ["workstream", "arc", "edit", "031/N002", "--carries", "s1,s2"]);
   ok("[MKT.SCRIPTS.317] an arc that carries a suggestion moves it to shaped", stage("s1") === "shaped" && stage("s2") === "shaped");
@@ -1062,7 +1053,7 @@ console.log("\n=== a suggestion's stage follows the arc that carries it");
   ok("[MKT.SCRIPTS.317] its drop moves it to dropped", stage("s1") === "dropped" && stage("s2") === "dropped");
 }
 
-console.log("\n=== state show — cost and rework of the running arc");
+console.log("\n=== status — cost and rework of the running arc");
 {
   const row = (id, over = {}) => ({ id, parent: "N001", title: `r${id}`, kind: "change", repo: "spn-x", work: "DOCS", blockedBy: [], touches: [], state: "ready", ...over });
   const cost = await dataWorkspace("cost", { rows: [row("1", { state: "landed", cost: { tokens: 200000, minutes: 3 } }), row("2", { cost: { tokens: 212000, minutes: 4 } }),
@@ -1077,9 +1068,9 @@ console.log("\n=== state show — cost and rework of the running arc");
   writeFileSync(join(cost.ws, "questions.jsonl"), [question("q5", at(2)), question("q2", at(0))].join("\n") + "\n");
   mkdirSync(join(cost.ws, "notes", "N001", "orders"), { recursive: true });
   for (const name of ["1.md", "2.md", "1.report.md"]) writeFileSync(join(cost.ws, "notes", "N001", "orders", name), "x\n");
-  const shown = cli(cost.root, ["workstream", "state", "show", "031"]);
+  const shown = cli(cost.root, ["workstream", "status", "031"]);
   ok("the line carries orders, tokens and rework split by cause", /N001 1\/5 · 2 orders · 412k tokens · rework 3: 2 missed, 1 from your answers/.test(shown.out), shown.out);
-  const asJson = JSON.parse(cli(cost.root, ["workstream", "state", "show", "031", "--json"]).out)[0].arcs[0];
+  const asJson = JSON.parse(cli(cost.root, ["workstream", "status", "031", "--json"]).out)[0].arcs[0];
   ok("--json carries the numbers", asJson.orders === 2 && asJson.tokens === 412000 && asJson.rework.missed === 2 && asJson.rework.fromAnswers === 1, JSON.stringify(asJson));
 }
 
@@ -1090,12 +1081,12 @@ console.log("\n=== question answer — a card settled in one call; addresses rea
   const entry = (id) => ({ id, op: "edit", file: "spn-x:a.ts", what: "x", decidedBy: ["an earlier word"], facts: [], then: [], rules: [], callers: [], tiers: {}, docs: [], book: [], trace: "why", judged: false });
   put(one.root, ".spndevex/workstreams/open/031-probe/arcs/N001/sheet.json", JSON.stringify({ schemaVersion: 1, releaseChain: [], dependsOn: [], stack: null, entries: [entry("E7"), entry("E9")] }));
   put(one.root, "card.json", JSON.stringify(CARD));
-  const raised = cli(one.root, ["workstream", "question", "raise", "031/N001", "--file", "card.json"]);
+  const raised = cli(one.root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", "card.json"]);
   const id = /^([Qq]\d+)/.exec(raised.out)?.[1] ?? "Q1";
-  const missing = cli(one.root, ["workstream", "question", "answer", `031/${id}`, "--key", "A", "--words", "go", "--entries", "E7,E8,E10"]);
+  const missing = cli(one.root, ["workstream", "decision", "answer", `031/${id}`, "--key", "A", "--words", "go", "--entries", "E7,E8,E10"]);
   ok("[MKT.HOOKS.323] red: entries that do not exist are all named at once, and nothing is recorded", missing.code === 2 && missing.out.includes("E8") && missing.out.includes("E10") &&
     lines(join(one.ws, "questions.jsonl")).find((row) => row.id === id.toLowerCase()).state === "open", missing.out);
-  const done = cli(one.root, ["workstream", "question", "answer", `031/${id}`, "--key", "A", "--words", "take A, folded", "--entries", "E7,E9"]);
+  const done = cli(one.root, ["workstream", "decision", "answer", `031/${id}`, "--key", "A", "--words", "take A, folded", "--entries", "E7,E9"]);
   const record = lines(join(one.ws, "questions.jsonl")).find((row) => row.id === id.toLowerCase());
   ok("[MKT.HOOKS.323] a card is settled in one call: the record", done.code === 0 && record.state === "answered" && record.answer.words === "take A, folded", done.out);
   ok("[MKT.HOOKS.323] the answer is folded into the arc's What", /<p>[^<]*take A, folded[^<]*<\/p>/.test(readFileSync(join(one.ws, "approach.html"), "utf8").split('id="N001-what"')[1] ?? ""));
@@ -1103,13 +1094,13 @@ console.log("\n=== question answer — a card settled in one call; addresses rea
   const sheet = json(sheetFile);
   ok("[MKT.HOOKS.323] the card is cited in both entries", sheet.entries.every((one2) => one2.decidedBy.some((text) => new RegExp(`\\b${id}\\b`, "i").test(text))), JSON.stringify(sheet.entries));
   ok("[MKT.HOOKS.323] nothing is owed by the line", !/owed:/.test(done.out), done.out);
-  const bare = cli(one.root, ["workstream", "question", "show", id, "--in", "notes/N001/preview.html"]);
-  ok("[MKT.HOOKS.325] the bare id and the address both read the card", /is answered/.test(bare.out) && /is answered/.test(cli(one.root, ["workstream", "question", "show", `031/${id}`, "--in", "notes/N001/preview.html"]).out), bare.out);
+  const bare = cli(one.root, ["workstream", "decision", "show", id, "--in", "notes/N001/preview.html"]);
+  ok("[MKT.HOOKS.325] the bare id and the address both read the card", /is answered/.test(bare.out) && /is answered/.test(cli(one.root, ["workstream", "decision", "show", `031/${id}`, "--in", "notes/N001/preview.html"]).out), bare.out);
   const rows = cli(one.root, ["workstream", "rows", "031/N001"]);
   ok("[MKT.HOOKS.325] `rows 031/N001` shows the arc's rows", rows.code === 0 && /N001 1 /.test(rows.out), rows.out);
-  const second = cli(one.root, ["workstream", "question", "raise", "031/N001", "--file", "card.json"]);
+  const second = cli(one.root, ["workstream", "decision", "raise", "--kind", "QUESTION", "031/N001", "--file", "card.json"]);
   const secondId = /^(q\d+)/.exec(second.out)?.[1] ?? "q2";
-  const noFile = cli(one.root, ["workstream", "question", "answer", `031/${secondId}`, "--key", "A", "--words", "a local fix", "--entries", "none"]);
+  const noFile = cli(one.root, ["workstream", "decision", "answer", `031/${secondId}`, "--key", "A", "--words", "a local fix", "--entries", "none"]);
   const noFileRecord = lines(join(one.ws, "questions.jsonl")).find((row) => row.id === secondId);
   ok("[MKT.HOOKS.402] `--entries none` records the answer as changing no repository file, and owes nothing", noFile.code === 0 && JSON.stringify(noFileRecord.answer.entries) === "[]" &&
     noFile.out.includes("changes no repository file") && !/owed:/.test(noFile.out), noFile.out);
@@ -1122,19 +1113,19 @@ console.log("\n=== row state waiting --on — a row waits on something outside t
   const one = await dataWorkspace("waiting-on");
   const file = join(one.ws, "arcs", "N001", "state.json"), history = join(one.ws, "arcs", "N001", "log.jsonl");
   const rowOne = () => json(file).rows.find((row) => row.id === "1");
-  cli(one.root, ["workstream", "row", "state", "031/N001", "1", "ready"]);
-  const waiting = cli(one.root, ["workstream", "row", "state", "031/N001", "1", "waiting", "--on", "the partner's keys"]);
+  cli(one.root, ["workstream", "row", "state", "set", "031/N001", "1", "ready"]);
+  const waiting = cli(one.root, ["workstream", "row", "state", "set", "031/N001", "1", "waiting", "--on", "the partner's keys"]);
   ok("[MKT.HOOKS.322] `--on` with waiting writes `waitingOn` and a log line that carries it", waiting.code === 0 && rowOne().state === "waiting" && rowOne().waitingOn === "the partner's keys"
     && lines(history).at(-1).kind === "waiting" && lines(history).at(-1).row === "1" && lines(history).at(-1).note.includes("the partner's keys"), `${waiting.out}${JSON.stringify(lines(history).at(-1))}`);
   const shown = cli(one.root, ["workstream", "rows", "show", "031/N001"]);
   ok("`rows show` prints the row's wait after its blockers", /N001 1 +waiting .*· waiting on the partner's keys/.test(shown.out) && /N001 2 .*waits on 1/.test(shown.out), shown.out);
   const ready = cli(one.root, ["workstream", "rows", "show", "031/N001", "--ready"]);
   ok("`--ready` leaves the waiting row out", !/N001 1 /.test(ready.out), ready.out);
-  const stray = cli(one.root, ["workstream", "row", "state", "031/N001", "1", "ready", "--on", "something"]);
+  const stray = cli(one.root, ["workstream", "row", "state", "set", "031/N001", "1", "ready", "--on", "something"]);
   ok("`--on` with another state is refused, exit 2, and nothing is written", stray.code === 2 && stray.out.includes("--on") && rowOne().state === "waiting" && rowOne().waitingOn === "the partner's keys", stray.out);
-  const blank = cli(one.root, ["workstream", "row", "state", "031/N001", "2", "waiting", "--on", " "]);
+  const blank = cli(one.root, ["workstream", "row", "state", "set", "031/N001", "2", "waiting", "--on", " "]);
   ok("a blank `--on` is refused too, and nothing is written", blank.code === 2 && json(file).rows.find((row) => row.id === "2").waitingOn == null && json(file).rows.find((row) => row.id === "2").state === "waiting", blank.out);
-  const cleared = cli(one.root, ["workstream", "row", "state", "031/N001", "1", "ready"]);
+  const cleared = cli(one.root, ["workstream", "row", "state", "set", "031/N001", "1", "ready"]);
   ok("any other state clears `waitingOn`", cleared.code === 0 && rowOne().state === "ready" && rowOne().waitingOn == null, cleared.out);
   const back = cli(one.root, ["workstream", "rows", "show", "031/N001", "--ready"]);
   ok("set to ready, the row is listed again", /N001 1 /.test(back.out), back.out);
@@ -1365,7 +1356,7 @@ console.log("\n=== the role arcs by their addresses: ideate and follow-ups (Q33)
   ok("[MKT.SCRIPTS.486] the next free number opens", next.code === 0 && existsSync(join(role.ws, "arcs", "N002", "state.json")), next.out);
   const withKind = run("arc", "edit", "031/N002", "--kind", "ideate");
   ok("[MKT.SCRIPTS.487] red: `--kind` is an option `arc edit` does not take", withKind.code !== 0 && withKind.out.includes("does not take `--kind`"), withKind.out);
-  const into = run("suggestion", "add", "031", "a thought for later");
+  const into = run("decision", "raise", "--kind", "SUGGESTION", "031", "a thought for later");
   ok("[MKT.SCRIPTS.489] a suggestion with no arc is recorded against follow-ups where the workstream holds that folder", into.code === 0 && lines(join(role.ws, "suggestions.jsonl")).at(-1).arc === "follow-ups", into.out);
 }
 
@@ -1375,28 +1366,28 @@ console.log("\n=== a suggestion belongs to an arc (RULE.DEVEX.WORKSPACE.488, .48
   const sg = await dataWorkspace("sugg-arc", { rows: rowsOf });
   const run = (...args) => cli(sg.root, ["workstream", ...args]);
   const records = () => lines(join(sg.ws, "suggestions.jsonl"));
-  const into = run("suggestion", "add", "031/N001", "keep the footbar under Plan");
-  const loose = run("suggestion", "add", "031", "a thought for later");
+  const into = run("decision", "raise", "--kind", "SUGGESTION", "031/N001", "keep the footbar under Plan");
+  const loose = run("decision", "raise", "--kind", "SUGGESTION", "031", "a thought for later");
   ok("[MKT.SCRIPTS.403] suggestion add takes <NNN>/N<nnn> and writes the arc into the record, S<n> printed with a capital",
     into.code === 0 && into.out.trim().split("\n")[0] === "S1 · raised" && records()[0].arc === "N001" && records()[0].id === "s1", into.out);
   ok("[MKT.SCRIPTS.489] raised against a workstream with no follow-ups folder, the record's arc is null, as today", loose.code === 0 && records()[1].arc === null, loose.out);
-  const noArc = run("suggestion", "add", "031/N009", "against an arc that is not there");
+  const noArc = run("decision", "raise", "--kind", "SUGGESTION", "031/N009", "against an arc that is not there");
   ok("[MKT.SCRIPTS.403] an arc the workstream does not hold is refused", noArc.code !== 0 && records().length === 2, noArc.out);
-  const moved = run("suggestion", "state", "031", "S2", "shaped", "--arc", "N001");
+  const moved = run("decision", "state", "set", "031/S2", "shaped", "--arc", "N001");
   ok("[MKT.SCRIPTS.403] suggestion state shaped --arc N<nnn> sets the arc of a suggestion that had none", moved.code === 0 && records()[1].arc === "N001" && records()[1].state === "shaped", moved.out);
-  const parkedArc = run("suggestion", "state", "031", "S2", "parked", "--arc", "N001");
+  const parkedArc = run("decision", "state", "set", "031/S2", "parked", "--arc", "N001");
   ok("[MKT.SCRIPTS.403] --arc goes only with shaped or decided", parkedArc.code === 2 && /only with `shaped` or `decided`/.test(parkedArc.out), parkedArc.out);
   writeFileSync(join(sg.ws, "suggestions.jsonl"), `${JSON.stringify({ id: "s1", title: "an older record", state: "raised", preview: null, words: null })}\n`);
-  ok("[MKT.SCRIPTS.403] a record with no arc field is read as null, never as an error", run("suggestion", "state", "031", "S1", "parked").code === 0 && records()[0].state === "parked" && !("arc" in records()[0]));
+  ok("[MKT.SCRIPTS.403] a record with no arc field is read as null, never as an error", run("decision", "state", "set", "031/S1", "parked").code === 0 && records()[0].state === "parked" && !("arc" in records()[0]));
 
   // the last row does not land while a suggestion against the arc is open
   writeFileSync(join(sg.ws, "suggestions.jsonl"), `${JSON.stringify({ id: "s1", title: "x".repeat(80), state: "raised", preview: null, words: null, arc: "N001" })}\n${JSON.stringify({ id: "s2", title: "another", state: "shaped", preview: null, words: null, arc: "N001" })}\n${JSON.stringify({ id: "s3", title: "someone else's", state: "raised", preview: null, words: null, arc: "N002" })}\n`);
-  const refused = run("row", "state", "031/N001", "1", "landed");
+  const refused = run("row", "state", "set", "031/N001", "1", "landed");
   ok("[MKT.SCRIPTS.404] the write that lands an arc's last row refuses while a suggestion against it is raised or shaped, naming each and saying to decide, park or drop it",
     refused.code === 1 && refused.out.includes("S1") && refused.out.includes("S2") && !refused.out.includes("S3") && /decide, park or drop/i.test(refused.out) && refused.out.includes("Nothing was changed")
       && json(join(sg.ws, "arcs", "N001", "state.json")).rows[0].state === "ready", refused.out);
   writeFileSync(join(sg.ws, "suggestions.jsonl"), `${JSON.stringify({ id: "s1", title: "done", state: "decided", preview: null, words: null, arc: "N001" })}\n${JSON.stringify({ id: "s2", title: "later", state: "parked", preview: null, words: null, arc: "N001" })}\n${JSON.stringify({ id: "s3", title: "someone else's", state: "raised", preview: null, words: null, arc: "N002" })}\n`);
-  const landed = run("row", "state", "031/N001", "1", "landed");
+  const landed = run("row", "state", "set", "031/N001", "1", "landed");
   ok("[MKT.SCRIPTS.404] decided, parked or dropped suggestions, and another arc's, let it land", landed.code === 0 && json(join(sg.ws, "arcs", "N001", "state.json")).rows[0].state === "landed", landed.out);
 }
 

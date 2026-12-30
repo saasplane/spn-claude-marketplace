@@ -25,8 +25,8 @@ console.log("=== a correction is one log line, counted by what answered it");
   write(["--answered-by", "code"]);
   const none = write(["--answered-by", "none"]);
   ok("[MKT.SCRIPTS.521] a decision nothing had answered is logged and does not count", none.code === 0 && none.out.includes("does not count") && log().filter((one) => one.kind === "correction").length === 3, none.out);
-  const shown = cli(root, ["workstream", "state", "show", "031"]);
-  ok("[MKT.SCRIPTS.521] state show counts the corrections by what answered them, and not the one that answered nothing", shown.out.includes("corrections 2 (book 1, code 1)"), shown.out);
+  const shown = cli(root, ["workstream", "status", "031"]);
+  ok("[MKT.SCRIPTS.521] status counts the corrections by what answered them, and not the one that answered nothing", shown.out.includes("corrections 2 (book 1, code 1)"), shown.out);
 }
 
 console.log("\n=== a correction has an owner and a reason, and its scope says where it is written");

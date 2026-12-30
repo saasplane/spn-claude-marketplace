@@ -30,7 +30,7 @@ export type Work = string;
 /** The stored statuses that carry a reason. */
 export const REASONED: ReadonlySet<string> = new Set(["CARRIED", "DROPPED"]);
 export const SUGGESTION_STATES = ["raised", "shaped", "decided", "parked", "dropped"] as const;
-export const QUESTION_STATES = ["open", "answered", "withdrawn"] as const;
+export const QUESTION_STATES = ["open", "answered", "dropped"] as const;
 /** The outcomes a child's report may carry. */
 export const OUTCOMES = ["landed", "stopped", "needs-you"] as const;
 
@@ -415,7 +415,7 @@ export function findingFaults(line: unknown, where: string): string[] {
 /**
  * Each part a card is missing: why, what, the views' lead and the views, at least two options each
  * with what it does and costs, and a recommendation naming one of them. A card is whole from the
- * moment it is raised, so `question raise` refuses one that is not.
+ * moment it is raised, so `decision raise` refuses one that is not.
  */
 export function cardFaults(card: unknown, where = "the card"): string[] {
   if (!isObject(card)) return [`${where} is not a JSON object`];
@@ -476,9 +476,10 @@ export function raisedCardFaults(card: unknown, where = "the card"): string[] {
 /** Every fault of one question record. */
 export function questionFaults(line: unknown, where: string): string[] {
   if (!isObject(line)) return [`${where} is not a JSON object`];
-  const out = [...fieldFaults(where, line, QUESTION_FIELDS), ...cardFaults(line.card, `${where}'s card`)];
+  // A QUESTION THE DEVELOPER TOLD, recorded already answered (`decision add --answered`), holds their words and no card of options: `told` marks it.
+  const out = [...fieldFaults(where, line, QUESTION_FIELDS), ...(line.told === true ? [] : cardFaults(line.card, `${where}'s card`))];
   if (line.state === "open" && line.answer !== null && line.answer !== undefined) out.push(`${where} is open and carries an answer`);
-  if ((line.state === "answered" || line.state === "withdrawn") &&
+  if ((line.state === "answered" || line.state === "dropped") &&
       !(isObject(line.answer) && typeof line.answer.words === "string" && typeof line.answer.at === "string"))
     out.push(`${where} is ${String(line.state)} and carries no answer with your words and when`);
   if (isObject(line.answer) && line.answer.entries !== undefined &&

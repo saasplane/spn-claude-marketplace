@@ -628,7 +628,7 @@ export function producedPage(folder: string, text: string, cycles: Cycle[] = cyc
     wrote.push(PRODUCED_PARTS.table);
   }
 
-  // A PAGE WHOSE OPEN IS THE GENERATED `open` BLOCK has its heading written by the `workstream question`
+  // A PAGE WHOSE OPEN IS THE GENERATED `open` BLOCK has its heading written by the `workstream decision`
   // commands, from the records, so this leaves it alone.
   const heading = blockAt(out, "open") ? null : openHeadingAt(out);
   const wanted = openHeadingFor(out);

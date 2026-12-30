@@ -651,7 +651,7 @@ export function closing(destination: string): boolean {
 // an answer written beside it: it folds into the section that then states it, and leaves.
 //
 // THE PAGE ALONE CANNOT TELL whether a card is answered, so this reads the workstream's records beside
-// it: every question is one record in `questions.jsonl`, and `question answer` and `withdraw` settle it
+// it: every question is one record in `questions.jsonl`, and `decision answer` and `decision drop` settle it
 // (RULE.DEVEX.WORKSPACE.253).
 //
 // AND THE PAGE CAN SAY SO ITSELF, which is finding F5. A card whose own `sds-recommended` block carries
@@ -678,9 +678,9 @@ export function closing(destination: string): boolean {
 const OPEN_SECTION = /<section id="s4"[\s\S]*?<\/section>/i;
 const CARD_OPEN = /<h4[^>]*\bid="(q\d+)"[^>]*>/gi;
 const DECISION = /<b>\s*Decision:?\s*<\/b>([\s\S]{0,600})/i;
-/** Every `Q<n>` this workstream's records hold as settled: answered or withdrawn in `questions.jsonl`. */
+/** Every `Q<n>` this workstream's records hold as settled: answered or dropped in `questions.jsonl`. */
 export function answeredNumbers(folder: string): Set<string> {
-  return new Set(readQuestions(folder).filter((one) => one.state === "answered" || one.state === "withdrawn")
+  return new Set(readQuestions(folder).filter((one) => one.state === "answered" || one.state === "dropped")
     .map((one) => String(one.id).toUpperCase()));
 }
 
