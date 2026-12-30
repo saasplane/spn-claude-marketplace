@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "ea4eacff"
+    "commit": "64cd56ba"
   },
   "rules": [
     {
@@ -3528,6 +3528,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/agent/review-gates.md",
+          "heading": "The gates attach to a workstream's records"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/execute/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -6932,6 +6937,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/utils/spnutils.md",
+          "heading": "One grammar across groups"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -6953,6 +6963,11 @@
           "plugin": "spn-apps",
           "path": "skills/verify/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/utils/spnutils.md",
+          "heading": "One grammar across groups"
         }
       ]
     },
@@ -6968,6 +6983,11 @@
       "heading": "One grammar across groups",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/utils/spnutils.md",
+          "heading": "One grammar across groups"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/deliver/SKILL.md",
@@ -9047,11 +9067,6 @@
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "4 · Open"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "skills/report/SKILL.md",
-          "heading": "The header"
         }
       ]
     },
@@ -9167,18 +9182,8 @@
         },
         {
           "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "Every page opens on a masthead of three levels"
-        },
-        {
-          "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "4 · Open"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "skills/report/SKILL.md",
-          "heading": "The header"
         }
       ]
     },
@@ -9614,6 +9619,16 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "agents/spn-prose-rewriter.md",
+          "heading": "The masthead follows a stricter rule"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/voice.md",
+          "heading": "Produces to"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/blocks.md",
           "heading": "The masthead comes first, and it is three levels"
         },
@@ -9631,6 +9646,11 @@
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "4 · Open"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/report/SKILL.md",
+          "heading": "The header"
         }
       ]
     },
@@ -12462,7 +12482,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the number, the patch entries and the usage lines"
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
         }
       ]
     },
@@ -12957,8 +12977,13 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workspace.md",
+          "heading": "When work earns a workstream"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the number, the patch entries and the usage lines"
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
         },
         {
           "plugin": "spn-devex",
@@ -17775,7 +17800,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A workstream says what it is for",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A decision lives on its arc, a handover names where, and a sample follows its standard"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.624",
@@ -17788,7 +17819,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A workstream says what it is for",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A decision lives on its arc, a handover names where, and a sample follows its standard"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.625",
@@ -20902,7 +20939,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the number, the patch entries and the usage lines"
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
         },
         {
           "plugin": "spn-devex",
@@ -21244,6 +21281,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The sources of a site — content, data and artifacts"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -21430,6 +21472,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -21447,6 +21494,11 @@
       "heading": "Two shapes: one reason with its changes, and the arcs before it",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
@@ -21484,7 +21536,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The pages of a workstream",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.801",
@@ -21497,7 +21555,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The pages of a workstream",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.802",
@@ -21510,7 +21574,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "The pages of a workstream",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.803",
@@ -21675,7 +21745,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Two shapes: one reason with its changes, and the arcs before it",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.812",
@@ -32222,6 +32298,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "A dataset owns its version"
+        },
+        {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
@@ -32241,6 +32322,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "A dataset owns its version"
+        },
+        {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
@@ -32259,6 +32345,11 @@
       "heading": "A dataset owns its version",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "A dataset owns its version"
+        },
         {
           "plugin": "spn-infra",
           "path": "skills/implement/SKILL.md",
@@ -36463,6 +36554,11 @@
       "restated": [
         {
           "plugin": "spn-infra",
+          "path": "refs/support/infra/operate.md",
+          "heading": "Artifacts are an estate row"
+        },
+        {
+          "plugin": "spn-infra",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -36487,6 +36583,11 @@
         },
         {
           "plugin": "spn-infra",
+          "path": "refs/support/infra/operate.md",
+          "heading": "Artifacts are an estate row"
+        },
+        {
+          "plugin": "spn-infra",
           "path": "skills/implement/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -36508,6 +36609,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/function/deliver.md",
           "heading": "A dataset or a site ships on its own version"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "refs/support/infra/operate.md",
+          "heading": "Artifacts are an estate row"
         },
         {
           "plugin": "spn-infra",
@@ -55088,7 +55194,13 @@
       "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
       "heading": "The frames",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/standards-patterns.md",
+          "heading": "What the facts of a page settle"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.728",
@@ -55116,7 +55228,13 @@
       "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
       "heading": "The parts of a record home",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/standards-patterns.md",
+          "heading": "What the facts of a page settle"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.730",
@@ -55127,7 +55245,13 @@
       "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
       "heading": "LISTING_GROUPS: a set split by fixed kinds",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/standards-patterns.md",
+          "heading": "What the facts of a page settle"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.731",
@@ -55138,7 +55262,13 @@
       "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
       "heading": "SETUP_HOME",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/standards-patterns.md",
+          "heading": "What the facts of a page settle"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.732",
@@ -55149,7 +55279,13 @@
       "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
       "heading": "BUILDER",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/standards-patterns.md",
+          "heading": "What the facts of a page settle"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.733",
@@ -55160,7 +55296,13 @@
       "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
       "heading": "Case CONVERSATION: a thread and its composer",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/standards-patterns.md",
+          "heading": "What the facts of a page settle"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.734",
@@ -55171,7 +55313,13 @@
       "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
       "heading": "The case IMPORT",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/standards-patterns.md",
+          "heading": "What the facts of a page settle"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.735",
@@ -55207,6 +55355,11 @@
       "heading": "Defaults, not walls",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/site-patterns.md",
+          "heading": "The kinds of page, by level — 🔮"
+        },
         {
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
@@ -55267,7 +55420,13 @@
       "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
       "heading": "The record layouts",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/standards-patterns.md",
+          "heading": "What the facts of a page settle"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.740",
@@ -55278,7 +55437,13 @@
       "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
       "heading": "ANALYTICS_HOME",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/standards-patterns.md",
+          "heading": "What the facts of a page settle"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.741",
