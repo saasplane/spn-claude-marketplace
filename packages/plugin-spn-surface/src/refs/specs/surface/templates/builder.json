@@ -1,0 +1,147 @@
+{
+  "kind": "BUILDER",
+  "pageKind": "BUILDER",
+  "title": "Builder",
+  "category": "DASHBOARD",
+  "maxContentWidth": null,
+  "isSharedEdge": false,
+  "head": {
+    "maxHeight": {},
+    "role": "COMPACT"
+  },
+  "requiredParts": [
+    "head",
+    "palette",
+    "canvas",
+    "inspector"
+  ],
+  "marks": {},
+  "sections": [
+    {
+      "part": "head",
+      "container": "HEAD_PAGE",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "palette",
+      "container": "BUILDER_PALETTE",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "canvas",
+      "container": "BUILDER_CANVAS",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "inspector",
+      "container": "BUILDER_INSPECTOR",
+      "maxScreens": null,
+      "maxItems": null
+    }
+  ],
+  "text": {},
+  "gapBeforeFooter": null,
+  "maxBelowFooter": null,
+  "parts": [
+    {
+      "part": "head",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "HEAD_PAGE",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "always: the way back, the name, its state; the toolbar above holds save, test, publish, versions",
+          "container": "HEAD_PAGE",
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "part": "palette",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "PALETTE",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "what can be placed on the canvas",
+          "container": "BUILDER_PALETTE",
+          "widgets": [],
+          "status": "PLANNED",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "part": "canvas",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "FLOW",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "steps and the arrows between them: a workflow designer, a rule editor",
+          "container": "BUILDER_CANVAS",
+          "widgets": [],
+          "status": "PLANNED",
+          "isDefault": true
+        },
+        {
+          "code": "LAYOUT",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "places on a grid that hold blocks: a dashboard or a report builder",
+          "container": "BUILDER_CANVAS",
+          "widgets": [],
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "part": "inspector",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "INSPECTOR",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "the chosen node's own settings",
+          "container": "BUILDER_INSPECTOR",
+          "widgets": [
+            "VALUE_ENTERED"
+          ],
+          "status": "PLANNED",
+          "isDefault": true
+        }
+      ]
+    }
+  ],
+  "basis": [
+    {
+      "value": "sections",
+      "from": "BOOK",
+      "ref": "the kind's section of docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md: its parts and their order, and the catalogue's PAGES placement"
+    },
+    {
+      "value": "parts",
+      "from": "BOOK",
+      "ref": "RULE.SUPPORT.SURFACE.732 and RULE.SUPPORT.SURFACE.735: each option is picked by a fact of the page and names the catalogue's container and widget codes it is drawn with; a language may change a default and a page may depart with its facts line saying why (RULE.SUPPORT.SURFACE.736)"
+    },
+    {
+      "value": "head.role",
+      "from": "BOOK",
+      "ref": "the page level of the kind in docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md: the head of a page of an app is a title and a line"
+    }
+  ]
+}

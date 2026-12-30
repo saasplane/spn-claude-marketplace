@@ -491,7 +491,7 @@
               ],
               "why": "An inner page answers one part's questions in the reader's order and hands on to the next part, so it never repeats the home."
             },
-            "APP_HOME": {
+            "APP_SITE_HOME": {
               "pageKind": "MAIN_HOME",
               "reader": "VISITOR",
               "head": "FULL",
@@ -3834,7 +3834,7 @@
           "description": "An individual opens her account, sees where she was and carries on.",
           "steps": [
             {
-              "page": "HOME_APP",
+              "page": "APP_HOME",
               "line": "Ananya lands on her home and sees what she was in the middle of."
             },
             {

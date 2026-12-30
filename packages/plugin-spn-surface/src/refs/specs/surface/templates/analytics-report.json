@@ -1,0 +1,116 @@
+{
+  "kind": "ANALYTICS_REPORT",
+  "pageKind": "ANALYTICS_REPORT",
+  "title": "Analytics report",
+  "category": "DASHBOARD",
+  "maxContentWidth": null,
+  "isSharedEdge": false,
+  "head": {
+    "maxHeight": {},
+    "role": "COMPACT"
+  },
+  "requiredParts": [
+    "head",
+    "range",
+    "rows"
+  ],
+  "marks": {},
+  "sections": [
+    {
+      "part": "head",
+      "container": "HEAD_PAGE",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "range",
+      "container": "BROWSE_FILTERS",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "rows",
+      "container": "LISTING_TABLE",
+      "maxScreens": null,
+      "maxItems": null
+    }
+  ],
+  "text": {},
+  "gapBeforeFooter": null,
+  "maxBelowFooter": null,
+  "parts": [
+    {
+      "part": "head",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "HEAD_PAGE",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "always",
+          "container": "HEAD_PAGE",
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "part": "range",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "RANGE",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "the range and period of the figure the person came from",
+          "container": "BROWSE_FILTERS",
+          "widgets": [
+            "BROWSE_RANGE"
+          ],
+          "status": "BUILT",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "part": "rows",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "TABLE",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "the rows behind a measure, exported, in a panel with its head inside",
+          "container": "LISTING_TABLE",
+          "widgets": [
+            "BROWSE_FILTERS",
+            "ACTION_BULK"
+          ],
+          "status": "BUILT",
+          "isDefault": true
+        }
+      ]
+    }
+  ],
+  "basis": [
+    {
+      "value": "sections",
+      "from": "BOOK",
+      "ref": "the kind's section of docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md: its parts and their order, and the catalogue's PAGES placement"
+    },
+    {
+      "value": "parts",
+      "from": "BOOK",
+      "ref": "RULE.SUPPORT.SURFACE.740 and RULE.SUPPORT.SURFACE.735: each option is picked by a fact of the page and names the catalogue's container and widget codes it is drawn with; a language may change a default and a page may depart with its facts line saying why (RULE.SUPPORT.SURFACE.736)"
+    },
+    {
+      "value": "head.role",
+      "from": "BOOK",
+      "ref": "the page level of the kind in docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md: the head of a page of an app is a title and a line"
+    }
+  ]
+}

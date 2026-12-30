@@ -194,7 +194,7 @@ Sending an invitation is no flow of its own: it is an entry over the list of inv
 | Part | The flow states |
 | --- | --- |
 | Outcome | A new member's empty place shows them the first thing to do, and they do it |
-| Steps | The Home, `HOME_APP`: the welcome, once, and while the place holds nothing, one card that names the first step with its action, in place of a row of counts → the first step's entry, `RECORD_ENTRY`, such as *Invite members* as a sheet over the list of invitations → that list, by `RECORD_HOME`, with the first record in it and a message. Every list opened for the first time draws its empty state, with the action that makes its first record |
+| Steps | The Home, `APP_HOME`: the welcome, once, and while the place holds nothing, one card that names the first step with its action, in place of a row of counts → the first step's entry, `RECORD_ENTRY`, such as *Invite members* as a sheet over the list of invitations → that list, by `RECORD_HOME`, with the first record in it and a message. Every list opened for the first time draws its empty state, with the action that makes its first record |
 | Starts | The end of Sign up or Accept an invitation |
 | Ends | The first record made, on its list |
 | Task states | Each count of the overview loads and fails by itself, with Try again. Each list's empty state. A count the person may not see is not drawn |

@@ -1,0 +1,350 @@
+{
+ "kind": "skeleton",
+ "title": "BUILDER, case FLOW: a workflow designer",
+ "caption": "A builder is three panes attached as one surface: a palette at the start, the canvas, and the inspector of the chosen node at the end. The toolbar is the page level's actions: test, versions and publish. The canvas draws the steps and what joins them; choosing one shows its own settings in the inspector. On a phone the builder reads and editing waits for a tablet: the canvas stands alone, with a line that says so. A LAYOUT builder, for a dashboard or a report, has the same three panes, with a grid of places on its canvas and the blocks that can be placed in its palette.",
+ "layout": {
+  "type": "RAIL",
+  "body": {
+   "width": "FULL"
+  },
+  "navigation": {
+   "attached": true,
+   "nav": [
+    "Dashboard",
+    "Orders",
+    "Customers",
+    "Invoices",
+    "Catalogue",
+    "Integrations",
+    "Team",
+    "Settings"
+   ],
+   "chosen": "Settings"
+  },
+  "content": {
+   "attached": true
+  }
+ },
+ "views": [
+  {
+   "viewport": "DESKTOP",
+   "page": {
+    "item": {
+     "title": "Refund approval",
+     "meta": [
+      {
+       "control": "badge",
+       "text": "Draft"
+      }
+     ]
+    },
+    "back": true,
+    "actions": [
+     {
+      "control": "button",
+      "text": "Test"
+     },
+     {
+      "control": "button",
+      "text": "Versions"
+     },
+     {
+      "control": "button",
+      "text": "Publish",
+      "main": true
+     }
+    ]
+   },
+   "frame": {
+    "size": "XS",
+    "rows": [
+     {
+      "items": [
+       {
+        "frame": {
+         "unit": "DSPanelContainer",
+         "rows": [
+          {
+           "items": [
+            {
+             "item": {
+              "title": "Condition",
+              "meta": [
+               "Branch on a fact"
+              ]
+             },
+             "fill": true
+            }
+           ]
+          },
+          {
+           "items": [
+            {
+             "item": {
+              "title": "Approve",
+              "meta": [
+               "Ask a person"
+              ]
+             },
+             "fill": true
+            }
+           ]
+          },
+          {
+           "items": [
+            {
+             "item": {
+              "title": "Notify",
+              "meta": [
+               "Send a message"
+              ]
+             },
+             "fill": true
+            }
+           ]
+          },
+          {
+           "items": [
+            {
+             "item": {
+              "title": "Wait",
+              "meta": [
+               "For a time or an event"
+              ]
+             },
+             "fill": true
+            }
+           ]
+          }
+         ],
+         "label": "Steps",
+         "width": "1/4"
+        }
+       },
+       {
+        "frame": {
+         "unit": "DSPanelContainer",
+         "rows": [
+          {
+           "items": [
+            {
+             "frame": {
+              "look": "bordered",
+              "tag": "step",
+              "rows": [
+               {
+                "items": [
+                 {
+                  "text": "Refund asked"
+                 }
+                ]
+               }
+              ]
+             }
+            },
+            {
+             "frame": {
+              "look": "bordered",
+              "tag": "step",
+              "rows": [
+               {
+                "items": [
+                 {
+                  "text": "Amount over ₹5,000?"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "items": [
+            {
+             "frame": {
+              "look": "bordered",
+              "tag": "step",
+              "rows": [
+               {
+                "items": [
+                 {
+                  "text": "Approve"
+                 }
+                ]
+               }
+              ]
+             }
+            },
+            {
+             "frame": {
+              "look": "bordered",
+              "tag": "step",
+              "rows": [
+               {
+                "items": [
+                 {
+                  "text": "Refund at once"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           ]
+          }
+         ],
+         "label": "Refund approval"
+        }
+       },
+       {
+        "frame": {
+         "unit": "DSPanelContainer",
+         "rows": [
+          {
+           "items": [
+            {
+             "standin": "field",
+             "fill": true,
+             "label": "Who",
+             "text": "Finance lead"
+            }
+           ]
+          },
+          {
+           "items": [
+            {
+             "standin": "field",
+             "fill": true,
+             "label": "Within",
+             "text": "2 days"
+            }
+           ]
+          }
+         ],
+         "label": "Step: Approve",
+         "width": "1/4"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "MOBILE",
+   "page": {
+    "item": {
+     "title": "Refund approval",
+     "meta": [
+      {
+       "control": "badge",
+       "text": "Draft"
+      }
+     ]
+    },
+    "back": true
+   },
+   "frame": {
+    "size": "XS",
+    "rows": [
+     {
+      "items": [
+       {
+        "frame": {
+         "unit": "DSPanelContainer",
+         "rows": [
+          {
+           "items": [
+            {
+             "frame": {
+              "look": "bordered",
+              "tag": "step",
+              "rows": [
+               {
+                "items": [
+                 {
+                  "text": "Refund asked"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "items": [
+            {
+             "frame": {
+              "look": "bordered",
+              "tag": "step",
+              "rows": [
+               {
+                "items": [
+                 {
+                  "text": "Amount over ₹5,000?"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "items": [
+            {
+             "frame": {
+              "look": "bordered",
+              "tag": "step",
+              "rows": [
+               {
+                "items": [
+                 {
+                  "text": "Approve"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "items": [
+            {
+             "frame": {
+              "look": "bordered",
+              "tag": "step",
+              "rows": [
+               {
+                "items": [
+                 {
+                  "text": "Refund at once"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "items": [
+            {
+             "note": "Editing waits for a tablet"
+            }
+           ]
+          }
+         ],
+         "label": "Refund approval"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -103,7 +103,7 @@
               "INDIVIDUAL"
             ]
           },
-          "chooseWhen": "a person's own account",
+          "chooseWhen": "a person's or a thing's settings, such as the PORTAL account: SETUP_HOME in PORTAL stands in DOCK, one entry for each area (profile, notifications, purchases, privacy), and the dashboard's team settings stand in it too",
           "notWhen": [
             {
               "condition": "COMMON_NOT_FOUND or COMMON_NO_ACCESS",
@@ -288,7 +288,7 @@
     ],
     "PAGES": [
       {
-        "code": "HOME_APP",
+        "code": "APP_HOME",
         "title": "App home",
         "description": "counts, and what waits for a person, on the home page of an app",
         "guidance": {
@@ -328,7 +328,15 @@
             "part": null,
             "role": "tree",
             "props": {
-              "value": "refs/support/surface/app-patterns/home-app.dg.json"
+              "value": "refs/support/surface/app-patterns/app-home.dg.json"
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/app-home.json"
             }
           }
         ],
@@ -436,7 +444,7 @@
           "notWhen": [
             {
               "condition": "The person has just arrived, to see how much there is and what waits",
-              "instead": "HOME_APP"
+              "instead": "APP_HOME"
             },
             {
               "condition": "The container that holds the records with their search and paging",
@@ -471,7 +479,13 @@
             "RULE.SUPPORT.SURFACE.069",
             "RULE.SUPPORT.SURFACE.079",
             "RULE.SUPPORT.SURFACE.080",
-            "RULE.SUPPORT.SURFACE.055"
+            "RULE.SUPPORT.SURFACE.055",
+            "RULE.SUPPORT.SURFACE.724",
+            "RULE.SUPPORT.SURFACE.725",
+            "RULE.SUPPORT.SURFACE.726",
+            "RULE.SUPPORT.SURFACE.727",
+            "RULE.SUPPORT.SURFACE.728",
+            "RULE.SUPPORT.SURFACE.739"
           ]
         },
         "config": {
@@ -496,6 +510,14 @@
                 "refs/support/surface/app-patterns/record-home-stack.dg.json",
                 "to be drawn: refs/support/surface/app-patterns/record-home.dg.json"
               ]
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/record-home.json"
             }
           }
         ],
@@ -522,6 +544,30 @@
               "value": "a set split by a fixed list of kinds holding records is cards on this one page, up to 4 kinds of up to 6 records each; past that, the GROUPS case with LISTING_LIST",
               "values": [],
               "data": null
+            },
+            {
+              "on": "parts",
+              "value": "a RECORD_HOME is composed from parts the context picks, and its cases are named combinations of them: head, lead (none, a stats row, a summary, a trend), filters, states, records (the layout), weight (the whole list or a preview with View all), beside, more; docs/specs/surface/templates/record-home.json names each option, the fact that picks it and its blocks (RULE.SUPPORT.SURFACE.728)",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "category",
+              "value": "the first fact written down is the record category, and it sets the defaults for the set, the layout, the filters, the states and the frame (RULE.SUPPORT.SURFACE.724)",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "frames",
+              "value": "LIST_DETAIL and GROUPS stand their panes attached by default; a page that wants its panels apart says so (RULE.SUPPORT.SURFACE.727)",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "rowRoom",
+              "value": "the page's main table takes rowRoom SM; a table in a card or a widget keeps none (RULE.SUPPORT.SURFACE.727)",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -530,7 +576,7 @@
         "cases": [
           {
             "code": "WITH_STATS",
-            "when": "count tiles above the records, each a state of them: pressing one narrows the list to it",
+            "when": "the lead is a stats row: count tiles above the records, each a state of them (CARD_STAT, case AS_STATE_FILTER), one chosen at a time; pressing one narrows the list, so the tabs, where the page has any, carry no counts; about six states at most",
             "units": [
               {
                 "unit": "DSCardWidget",
@@ -663,6 +709,14 @@
                     "RECORD_RELATED"
                   ]
                 }
+              ],
+              "notes": [
+                {
+                  "on": "panes",
+                  "value": "the panes stand attached by default (isAttached); a page that wants its panels apart says so (RULE.SUPPORT.SURFACE.727)",
+                  "values": [],
+                  "data": null
+                }
               ]
             },
             "style": {},
@@ -774,6 +828,14 @@
                 "refs/support/surface/app-patterns/record-view-steps.dg.json",
                 "refs/support/surface/app-patterns/record-view-aside.dg.json"
               ]
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/record-view.json"
             }
           }
         ],
@@ -978,7 +1040,7 @@
           },
           {
             "code": "OWN",
-            "when": "one record the person or the team holds itself, reached with no list to choose it from; the plan a team or a person pays for is the example: its name, price and renewal as the header, what it uses against its limits, the plans it may move to as plan cards with the current one marked, how it is paid and its invoices, and ending the plan last behind a confirm",
+            "when": "one record the person or the team holds itself, reached with no list to choose it from: the person's own account, its areas each a panel of their own; the plan a team or a person pays for is RECORD_HOME, case WITH_SUMMARY, and OWN keeps the account record",
             "why": "the developer, 2026-11-25: 'scope is clear' (Q79 A)",
             "units": [
               {
@@ -1000,19 +1062,7 @@
                 "props": {}
               },
               {
-                "unit": "DSProgress",
-                "part": "COMPONENT",
-                "role": null,
-                "props": {}
-              },
-              {
-                "unit": "DSDataTable",
-                "part": "COMPONENT",
-                "role": null,
-                "props": {}
-              },
-              {
-                "unit": "DSConfirmDialog",
+                "unit": "DSForm",
                 "part": "COMPONENT",
                 "role": null,
                 "props": {}
@@ -1021,39 +1071,24 @@
             "placement": {
               "order": [
                 {
-                  "kind": "THE_PLAN",
+                  "kind": "HEAD_RECORD",
                   "case": null
                 },
                 {
-                  "kind": "USAGE_AGAINST_LIMITS",
+                  "kind": "SETUP_SECTION",
                   "case": null
                 },
                 {
-                  "kind": "PLANS_TO_MOVE_TO",
-                  "case": null
-                },
-                {
-                  "kind": "PAYMENT_AND_INVOICES",
-                  "case": null
-                },
-                {
-                  "kind": "END_THE_PLAN",
+                  "kind": "RECORD_DANGER",
                   "case": null
                 }
               ],
               "notes": [
                 {
-                  "on": "moving",
-                  "value": null,
+                  "on": "area",
+                  "value": "each area of the account is a panel; sign-in and security open Identity's profile in PORTAL; nothing harmful is done without an undo or a confirm",
                   "values": [],
-                  "data": {
-                    "periodSwitch": "a Monthly and Yearly switch above the plans to move to, with the saving, where the plans price both",
-                    "effectLine": "under the title, when a change takes effect, such as at the start of the next cycle",
-                    "cardActions": "the plan in force says Current plan and has no action; every other card says Switch to <plan>; a plan priced on request says Contact sales",
-                    "beforeEnding": "the confirm that ends or lowers the plan says what the person loses and when, before its button",
-                    "help": "Need help choosing? Get in touch, closing the plans",
-                    "ownPage": "the plans stay on the billing page; they take a page of their own, RECORD_ENTRY, past four plans or where they are compared row by row"
-                  }
+                  "data": null
                 }
               ]
             },
@@ -1110,6 +1145,14 @@
                 "refs/support/surface/app-patterns/record-entry-sheet.dg.json",
                 "refs/support/surface/app-patterns/record-entry-page.dg.json"
               ]
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/record-entry.json"
             }
           }
         ],
@@ -1416,6 +1459,14 @@
             "props": {
               "value": "the category layouts"
             }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/setup-compare.json"
+            }
           }
         ],
         "placement": {
@@ -1443,14 +1494,16 @@
               "INDIVIDUAL"
             ]
           },
-          "chooseWhen": "a person's own account has several areas to set up (profile, security, notifications, billing) and they need to find one",
+          "chooseWhen": "an app's setup areas are many and an admin needs to find one, and to see what each holds or still owes, before going into it; the count of areas picks the form",
           "notWhen": [
             {
               "condition": "One area to set up",
               "instead": "that area's own page"
             }
           ],
-          "rules": []
+          "rules": [
+            "RULE.SUPPORT.SURFACE.731"
+          ]
         },
         "config": {
           "mtype": "PAGES"
@@ -1475,6 +1528,14 @@
             "props": {
               "media": "ICON"
             }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/setup-home.json"
+            }
           }
         ],
         "placement": {
@@ -1495,6 +1556,18 @@
             {
               "on": "search",
               "value": "one search over every area, at the head of the page",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "areas",
+              "value": "one area is that area's own page and this one is not drawn; two to five areas stand as tabs, each area its own page kind (a Notifications area is SETUP_COMPARE); more than five stand as groups of area cards (RULE.SUPPORT.SURFACE.731)",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "portal",
+              "value": "in PORTAL the areas are the dock's entries (layout DOCK) and a person's account stands there: Profile, Notifications, Purchases, Privacy, and Security opening Identity's profile",
               "values": [],
               "data": null
             }
@@ -1536,6 +1609,14 @@
             "role": "layoutKinds",
             "props": {
               "value": "CANVAS"
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/auth-flow.json"
             }
           }
         ],
@@ -1793,6 +1874,14 @@
             "props": {
               "value": "the category layouts"
             }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/common-not-found.json"
+            }
           }
         ],
         "placement": {
@@ -1838,6 +1927,14 @@
             "role": "layoutKinds",
             "props": {
               "value": "the category layouts"
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/common-no-access.json"
             }
           }
         ],
@@ -1888,6 +1985,14 @@
             "props": {
               "value": "the category layouts"
             }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/common-server-error.json"
+            }
           }
         ],
         "placement": {
@@ -1937,6 +2042,14 @@
             "props": {
               "value": "CANVAS"
             }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/common-maintenance.json"
+            }
           }
         ],
         "placement": {
@@ -1978,6 +2091,14 @@
             "role": "layoutKinds",
             "props": {
               "value": "CANVAS"
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/common-lock-screen.json"
             }
           }
         ],
@@ -2121,7 +2242,7 @@
           }
         ],
         "placement": {
-          "standsIn": "the top of HOME_APP"
+          "standsIn": "the top of APP_HOME"
         },
         "style": {},
         "status": "BUILT"
@@ -2160,7 +2281,7 @@
           }
         ],
         "placement": {
-          "standsIn": "HOME_APP",
+          "standsIn": "APP_HOME",
           "order": [
             "the first part after the greeting"
           ],
@@ -2200,7 +2321,7 @@
           }
         ],
         "placement": {
-          "standsIn": "HOME_APP",
+          "standsIn": "APP_HOME",
           "uses": "CARD_DEFAULT AREA"
         },
         "style": {},
@@ -2240,7 +2361,7 @@
           }
         ],
         "placement": {
-          "standsIn": "HOME_APP",
+          "standsIn": "APP_HOME",
           "uses": "PROGRESS_CHECKLIST"
         },
         "style": {},
@@ -2280,7 +2401,7 @@
           }
         ],
         "placement": {
-          "standsIn": "HOME_APP, ANALYTICS_HOME or ANALYTICS_REPORT",
+          "standsIn": "APP_HOME, ANALYTICS_HOME or ANALYTICS_REPORT",
           "uses": "CARD_STAT"
         },
         "style": {},
@@ -3959,7 +4080,7 @@
         ],
         "placement": {
           "standsIn": [
-            "HOME_APP"
+            "APP_HOME"
           ],
           "also": [
             "LINKS_TO_ITS_LIST: a tile is a link: pressing it opens the list the figure counts, already filtered"
@@ -4016,7 +4137,7 @@
           },
           {
             "code": "AS_STATE_FILTER",
-            "when": "count tiles above a list that are also its state switch: one state each with its count, one chosen at a time and drawn as chosen, choosing it filters the list; about six states at most, else BROWSE_FILTERS QUICK_PILLS; where the counts are not read as figures of their own, QUICK_PILLS alone",
+            "when": "count tiles above a list that are also its state switch: one state each with its count, one chosen at a time and drawn as chosen, choosing it filters the list; about six states at most, else BROWSE_FILTERS QUICK_PILLS; where the counts are not read as figures of their own, QUICK_PILLS alone; where a stats row leads, it is the page's state switch and the tabs carry no counts (RULE.SUPPORT.SURFACE.726)",
             "why": "the developer, 2026-11-25: 'scope is clear' (Q79 A)",
             "units": [
               {
@@ -4677,6 +4798,34 @@
         "style": {},
         "status": "BUILT",
         "cases": [
+          {
+            "code": "TOOLBAR",
+            "when": "the default look of the filter bar over a table: the search, then the pinned filters, then More; the page's title and its actions stand above, not in it",
+            "why": "the developer, 2026-12-30, Q316 A",
+            "units": [
+              {
+                "unit": "DSDataFilters",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              }
+            ],
+            "placement": {
+              "standsIn": [
+                "the content of a listing, above its records"
+              ],
+              "notes": [
+                {
+                  "on": "look",
+                  "value": "TOOLBAR is the default (Q316 A); a design language may change it to ADDONS, filters as add-ons of the table",
+                  "values": [],
+                  "data": null
+                }
+              ]
+            },
+            "style": {},
+            "status": "BUILT"
+          },
           {
             "code": "QUICK_PILLS",
             "when": "one dimension of the records, about six values or fewer, each a pill with its count, All first and one chosen at a time, above the records: a kind, a category or a state",

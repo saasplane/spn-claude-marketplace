@@ -210,6 +210,6 @@ Use the `release` skill (bump `version` in `spinfrapkg.json` → `spnutils infra
 - **An organization's admission always trusts exactly two signers, its own pipeline and SaaS Plane's release signer, and both are derived, never written** (`RULE.SUPPORT.INFRA.183` · MUST · skill:spn-infra/implement)
 - **Only what deploy copies from a repository has a row** (`RULE.SUPPORT.INFRA.184` · MUST · skill:spn-infra/implement)
 - **A shared store is read only by the environments of its own workload, and no level reaches across the boundaries the levels draw** (`RULE.SUPPORT.INFRA.185` · MUST · skill:spn-infra/implement)
-- **A released version of a dataset or a site is an unchanging snapshot under `{root}/artifacts/{sites,datasets}/{code}/{version}/`, read by its exact version or through the pointer `releases/{env}/{code}`** (`RULE.SUPPORT.INFRA.187` · MUST · skill:spn-infra/implement)
+- **A released version of a dataset or a site is an unchanging snapshot under `{root}/artifacts/{sites,datasets}/{code}/{version}/`, read by its exact version or through the pointer `releases/{env}/{repo}/{code}`** (`RULE.SUPPORT.INFRA.187` · MUST · skill:spn-infra/implement)
 - **A docs site opts in to a menu of its majors with `"versions": { "keep": 2 }` on its estate row, and deploy writes `versions.json` beside the pointer** (`RULE.SUPPORT.INFRA.188` · MUST · skill:spn-infra/implement)
 - **A dataset or a site ships by a bump, a release, a deploy and, when it must, a rollback, and no step of it is a code release** (`RULE.SUPPORT.INFRA.189` · MUST · skill:spn-infra/implement)

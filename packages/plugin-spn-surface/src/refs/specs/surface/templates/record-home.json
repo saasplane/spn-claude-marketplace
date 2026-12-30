@@ -1,0 +1,596 @@
+{
+  "kind": "RECORD_HOME",
+  "pageKind": "RECORD_HOME",
+  "title": "Record home",
+  "category": "DASHBOARD",
+  "maxContentWidth": null,
+  "isSharedEdge": false,
+  "head": {
+    "maxHeight": {},
+    "role": "COMPACT"
+  },
+  "requiredParts": [
+    "head",
+    "records",
+    "weight"
+  ],
+  "marks": {},
+  "sections": [
+    {
+      "part": "head",
+      "container": "HEAD_PAGE",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "lead",
+      "container": "MEASURE_TILES",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "filters",
+      "container": "LISTING_TABLE",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "states",
+      "container": "LISTING_TABLE",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "records",
+      "container": "LISTING_TABLE",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "weight",
+      "container": "LISTING_TABLE",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "beside",
+      "container": "RECORD_FACTS",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "more",
+      "container": "RECORD_RELATED",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "frame",
+      "container": "LISTING_TABLE",
+      "maxScreens": null,
+      "maxItems": null
+    }
+  ],
+  "text": {},
+  "gapBeforeFooter": null,
+  "maxBelowFooter": null,
+  "parts": [
+    {
+      "part": "head",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "HEAD_PAGE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "always: the title, a line and the main action",
+          "container": "HEAD_PAGE",
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "part": "lead",
+      "isRequired": false,
+      "options": [
+        {
+          "code": "NONE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the set has no figures read on their own, no record of its own and no movement worth a glance",
+          "container": null,
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "STATS",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the set has states read as figures, up to six: a row of counts that is also the state switch",
+          "container": "MEASURE_TILES",
+          "widgets": [
+            "CARD_STAT.AS_STATE_FILTER"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "SUMMARY",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "the set has a record of its own: a plan and its usage, a balance",
+          "container": "SUMMARY_RECORD",
+          "widgets": [
+            "CARD_STAT",
+            "PROGRESS_METER",
+            "ACTION_CONFIRM"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "TREND",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "the set's movement over time is worth a glance: payouts",
+          "container": "MEASURE_CHART",
+          "widgets": [
+            "DATA_CHART"
+          ],
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "part": "filters",
+      "isRequired": false,
+      "options": [
+        {
+          "code": "TOOLBAR",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the domain's users narrow the set by a few fields: the default look (Q316)",
+          "container": "LISTING_TABLE",
+          "widgets": [
+            "BROWSE_FILTERS.TOOLBAR",
+            "BROWSE_SEARCH"
+          ],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "RAIL",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "the domain's users browse by five fields or more, and the set can grow large in it: a rail with counts",
+          "container": "LISTING_GRID",
+          "widgets": [
+            "BROWSE_FACETS"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "SEARCH_ONLY",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the set is fixed or nobody narrows it by a field",
+          "container": "LISTING_GROUPS",
+          "widgets": [
+            "BROWSE_SEARCH"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "NONE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the set stays small in its domain",
+          "container": null,
+          "widgets": [],
+          "status": "BUILT"
+        }
+      ]
+    },
+    {
+      "part": "states",
+      "isRequired": false,
+      "options": [
+        {
+          "code": "NONE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the records have no states that split the list",
+          "container": null,
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "TABS",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "two to six states that split the list, counts from the search's facets (Q317)",
+          "container": "LISTING_TABLE",
+          "widgets": [
+            "BROWSE_FILTERS",
+            "BROWSE_FACETS"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "TILES",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "a stats row leads: the tiles are the switch and the tabs carry no counts",
+          "container": "MEASURE_TILES",
+          "widgets": [
+            "CARD_STAT.AS_STATE_FILTER"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "PILLS",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "more than six states, or counts the search cannot give exactly",
+          "container": "LISTING_TABLE",
+          "widgets": [
+            "BROWSE_FILTERS.QUICK_PILLS"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "COLUMNS",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "the records move through the states: a board",
+          "container": "LISTING_BOARD",
+          "widgets": [
+            "CARD_RECORD"
+          ],
+          "status": "PLANNED"
+        },
+        {
+          "code": "ON_EACH",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "a fixed set where each record has its own state: Connected, Off, Error",
+          "container": "LISTING_GROUPS",
+          "widgets": [
+            "VALUE_STATE"
+          ],
+          "status": "BUILT"
+        }
+      ]
+    },
+    {
+      "part": "records",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "TABLE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "values compared across records",
+          "container": "LISTING_TABLE",
+          "widgets": [
+            "LINE_RECORD"
+          ],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "LIST",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "records read one by one, or a person's own",
+          "container": "LISTING_LIST",
+          "widgets": [
+            "LINE_RECORD"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "GRID",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "records picked by their picture",
+          "container": "LISTING_GRID",
+          "widgets": [
+            "CARD_RECORD"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "GROUPS",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "a fixed set split by kind, up to 4 kinds of up to 6 records (ALL_KINDS where every kind is a choice, SECTIONS where a kind holds many, FOLD_INACTIVE)",
+          "container": "LISTING_GROUPS",
+          "widgets": [
+            "CARD_DEFAULT",
+            "LINE_RECORD",
+            "NOTICE_EMPTY"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "BOARD",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "records that move through states: tasks, deals, tickets, applicants",
+          "container": "LISTING_BOARD",
+          "widgets": [
+            "CARD_RECORD"
+          ],
+          "status": "PLANNED"
+        },
+        {
+          "code": "CALENDAR",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "dated records: sessions, bookings, schedules",
+          "container": "LISTING_CALENDAR",
+          "widgets": [
+            "LINE_RECORD"
+          ],
+          "status": "PLANNED"
+        },
+        {
+          "code": "TREE",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "a hierarchy: organizations under their parent, folders, categories",
+          "container": "LISTING_TREE",
+          "widgets": [
+            "LINE_RECORD"
+          ],
+          "status": "PLANNED"
+        },
+        {
+          "code": "TIMELINE",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "records over spans of time: projects, campaigns (planned layout)",
+          "container": "LISTING_TIMELINE",
+          "widgets": [],
+          "status": "PLANNED"
+        },
+        {
+          "code": "MAP",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "records with a place: stores, venues (planned layout)",
+          "container": null,
+          "widgets": [],
+          "status": "PLANNED"
+        },
+        {
+          "code": "EVENTS",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "append-only events read as a log, time range first (DATED_EVENTS), or as a story by day (BY_DAY)",
+          "container": "LISTING_TABLE",
+          "widgets": [
+            "BROWSE_RANGE",
+            "LINE_RECORD.EVENT"
+          ],
+          "status": "BUILT"
+        }
+      ]
+    },
+    {
+      "part": "weight",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "WHOLE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the records are the page's point: the whole list with paging",
+          "container": "LISTING_TABLE",
+          "widgets": [
+            "ACTION_JUMP"
+          ],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "PREVIEW",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the records follow the lead: the latest few with View all",
+          "container": "RECORD_RELATED",
+          "widgets": [
+            "ACTION_JUMP"
+          ],
+          "status": "BUILT"
+        }
+      ]
+    },
+    {
+      "part": "beside",
+      "isRequired": false,
+      "options": [
+        {
+          "code": "NONE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the set has no facts of its own that are not records",
+          "container": null,
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "FACTS",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the set has small facts of its own (a payment method, where receipts go, an owner, help): the ASIDE frame",
+          "container": "RECORD_FACTS",
+          "widgets": [
+            "CARD_DEFAULT"
+          ],
+          "status": "BUILT"
+        }
+      ]
+    },
+    {
+      "part": "more",
+      "isRequired": false,
+      "options": [
+        {
+          "code": "NONE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the area holds one kind of record",
+          "container": null,
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "RELATED",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the area holds more than one kind: other lists under the records, each a preview with View all",
+          "container": "RECORD_RELATED",
+          "widgets": [
+            "LINE_RECORD",
+            "ACTION_JUMP"
+          ],
+          "status": "BUILT"
+        }
+      ]
+    },
+    {
+      "part": "frame",
+      "isRequired": false,
+      "options": [
+        {
+          "code": "STACK",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "one panel, the default",
+          "container": "LISTING_TABLE",
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "ASIDE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the set has facts beside it (beside is FACTS)",
+          "container": "RECORD_FACTS",
+          "widgets": [],
+          "status": "BUILT"
+        },
+        {
+          "code": "LIST_DETAIL",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "a person moves through many records in a row: the panes stand attached",
+          "container": "RECORD_FACTS",
+          "widgets": [
+            "LINE_RECORD"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "GROUPS",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "a set split by groups that can be added to, or many: the panes stand attached",
+          "container": "LISTING_LIST",
+          "widgets": [
+            "LINE_RECORD"
+          ],
+          "status": "BUILT"
+        }
+      ]
+    }
+  ],
+  "basis": [
+    {
+      "value": "sections",
+      "from": "BOOK",
+      "ref": "the kind's section of docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md: its parts and their order, and the catalogue's PAGES placement"
+    },
+    {
+      "value": "parts",
+      "from": "BOOK",
+      "ref": "RULE.SUPPORT.SURFACE.728 and RULE.SUPPORT.SURFACE.735: each option is picked by a fact of the page and names the catalogue's container and widget codes it is drawn with; a language may change a default and a page may depart with its facts line saying why (RULE.SUPPORT.SURFACE.736)"
+    },
+    {
+      "value": "head.role",
+      "from": "BOOK",
+      "ref": "the page level of the kind in docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md: the head of a page of an app is a title and a line"
+    },
+    {
+      "value": "parts.records",
+      "from": "DECISION",
+      "ref": "the developer, 2026-12-30: Q316 A (the TOOLBAR look), Q317 A (tabs with counts), and the record category as the first fact (RULE.SUPPORT.SURFACE.724)"
+    }
+  ]
+}

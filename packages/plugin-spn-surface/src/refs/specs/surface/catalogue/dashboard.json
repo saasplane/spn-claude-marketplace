@@ -104,7 +104,7 @@
               "TEAM"
             ]
           },
-          "chooseWhen": "a person's or a thing's settings",
+          "chooseWhen": "a person's or a thing's settings, such as the PORTAL account: SETUP_HOME in PORTAL stands in DOCK, one entry for each area (profile, notifications, purchases, privacy), and the dashboard's team settings stand in it too",
           "notWhen": [
             {
               "condition": "COMMON_NOT_FOUND or COMMON_NO_ACCESS",
@@ -289,7 +289,7 @@
     ],
     "PAGES": [
       {
-        "code": "HOME_APP",
+        "code": "APP_HOME",
         "title": "App home",
         "description": "counts, and what waits for a person, on the home page of an app",
         "guidance": {
@@ -331,7 +331,15 @@
             "part": null,
             "role": "tree",
             "props": {
-              "value": "refs/support/surface/app-patterns/home-app.dg.json"
+              "value": "refs/support/surface/app-patterns/app-home.dg.json"
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/app-home.json"
             }
           }
         ],
@@ -426,7 +434,7 @@
           "notWhen": [
             {
               "condition": "The person has just arrived, to see how much there is now and what waits",
-              "instead": "HOME_APP"
+              "instead": "APP_HOME"
             },
             {
               "condition": "One subject read in depth, with its breakdown and the rows behind it",
@@ -434,7 +442,8 @@
             }
           ],
           "rules": [
-            "RULE.SUPPORT.SURFACE.618"
+            "RULE.SUPPORT.SURFACE.618",
+            "RULE.SUPPORT.SURFACE.740"
           ],
           "research": "notes/N017/work/dashboard-kinds-vs-admin-templates.md: ten admin templates hold an analytics page; Apex's four subject dashboards",
           "why": "the developer, 2026-11-25: 'also have you considered dashboard and anlytics pages?'"
@@ -449,6 +458,14 @@
             "role": "layoutKinds",
             "props": {
               "value": "the category layouts"
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/analytics-home.json"
             }
           }
         ],
@@ -483,6 +500,12 @@
                 "MEASURE_CHART"
               ],
               "data": null
+            },
+            {
+              "on": "panels",
+              "value": "every chart and table is a panel (a CONTAINER) with its head inside the frame: its title and line, the view switch at the head's end, its filter in the head, its note in the panel's foot; blocks side by side take one box kind and their heads stand at one height; the theme's panel look frames them, so a theme that unframes panels unframes every block together; a heading outside any frame names a group of blocks across the row, never one block beside a framed one; the stat tiles stay stat cards (RULE.SUPPORT.SURFACE.740)",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -507,11 +530,12 @@
             },
             {
               "condition": "The person has just arrived, to see how much there is now and what waits",
-              "instead": "HOME_APP"
+              "instead": "APP_HOME"
             }
           ],
           "rules": [
-            "RULE.SUPPORT.SURFACE.618"
+            "RULE.SUPPORT.SURFACE.618",
+            "RULE.SUPPORT.SURFACE.740"
           ],
           "research": "notes/N017/work/dashboard-kinds-vs-admin-templates.md: ten admin templates hold an analytics page; Apex's four subject dashboards",
           "why": "the developer, 2026-11-25: 'also have you considered dashboard and anlytics pages?'"
@@ -526,6 +550,14 @@
             "role": "layoutKinds",
             "props": {
               "value": "the category layouts"
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/analytics-report.json"
             }
           }
         ],
@@ -570,6 +602,12 @@
                 "LISTING_TABLE"
               ],
               "data": null
+            },
+            {
+              "on": "panels",
+              "value": "every chart and table is a panel (a CONTAINER) with its head inside the frame: its title and line, the view switch at the head's end, its filter in the head, its note in the panel's foot; blocks side by side take one box kind and their heads stand at one height; the theme's panel look frames them, so a theme that unframes panels unframes every block together; a heading outside any frame names a group of blocks across the row, never one block beside a framed one; the stat tiles stay stat cards (RULE.SUPPORT.SURFACE.740)",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -592,7 +630,7 @@
           "notWhen": [
             {
               "condition": "The person has just arrived, to see how much there is and what waits",
-              "instead": "HOME_APP"
+              "instead": "APP_HOME"
             },
             {
               "condition": "The container that holds the records with their search and paging",
@@ -631,7 +669,13 @@
             "RULE.SUPPORT.SURFACE.069",
             "RULE.SUPPORT.SURFACE.079",
             "RULE.SUPPORT.SURFACE.080",
-            "RULE.SUPPORT.SURFACE.055"
+            "RULE.SUPPORT.SURFACE.055",
+            "RULE.SUPPORT.SURFACE.724",
+            "RULE.SUPPORT.SURFACE.725",
+            "RULE.SUPPORT.SURFACE.726",
+            "RULE.SUPPORT.SURFACE.727",
+            "RULE.SUPPORT.SURFACE.728",
+            "RULE.SUPPORT.SURFACE.739"
           ]
         },
         "config": {
@@ -658,6 +702,14 @@
                 "to be drawn: refs/support/surface/app-patterns/record-home.dg.json"
               ]
             }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/record-home.json"
+            }
           }
         ],
         "placement": {
@@ -683,6 +735,30 @@
               "value": "a set split by a fixed list of kinds holding records is cards on this one page, up to 4 kinds of up to 6 records each; past that, the GROUPS case with LISTING_LIST",
               "values": [],
               "data": null
+            },
+            {
+              "on": "parts",
+              "value": "a RECORD_HOME is composed from parts the context picks, and its cases are named combinations of them: head, lead (none, a stats row, a summary, a trend), filters, states, records (the layout), weight (the whole list or a preview with View all), beside, more; docs/specs/surface/templates/record-home.json names each option, the fact that picks it and its blocks (RULE.SUPPORT.SURFACE.728)",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "category",
+              "value": "the first fact written down is the record category, and it sets the defaults for the set, the layout, the filters, the states and the frame (RULE.SUPPORT.SURFACE.724)",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "frames",
+              "value": "LIST_DETAIL and GROUPS stand their panes attached by default; a page that wants its panels apart says so (RULE.SUPPORT.SURFACE.727)",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "rowRoom",
+              "value": "the page's main table takes rowRoom SM; a table in a card or a widget keeps none (RULE.SUPPORT.SURFACE.727)",
+              "values": [],
+              "data": null
             }
           ]
         },
@@ -691,7 +767,7 @@
         "cases": [
           {
             "code": "WITH_STATS",
-            "when": "count tiles above the records, each a state of them: pressing one narrows the list to it",
+            "when": "the lead is a stats row: count tiles above the records, each a state of them (CARD_STAT, case AS_STATE_FILTER), one chosen at a time; pressing one narrows the list, so the tabs, where the page has any, carry no counts; about six states at most",
             "units": [
               {
                 "unit": "DSCardWidget",
@@ -715,7 +791,7 @@
           },
           {
             "code": "WITH_SUMMARY",
-            "when": "a summary of what the set holds, above the records: its total and the figure that matters",
+            "when": "the lead is the summary of the set's own record (SUMMARY_RECORD): a plan and its state, price and renewal, its usage against limits, or a balance; the records follow as a preview of the latest with View all; where the summary has small facts of its own (a payment method, where receipts go) the page takes the ASIDE frame and they stand beside; the plan text of RECORD_VIEW.OWN is this case, and OWN keeps the person's own account record",
             "units": [
               {
                 "unit": "DSCardWidget",
@@ -724,7 +800,19 @@
                 "props": {}
               },
               {
-                "unit": "DSFormatNumber",
+                "unit": "DSProgress",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              },
+              {
+                "unit": "DSPageFrameAside",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              },
+              {
+                "unit": "DSItem",
                 "part": "COMPONENT",
                 "role": null,
                 "props": {}
@@ -732,10 +820,22 @@
             ],
             "placement": {
               "above": "the records",
-              "tiles": "MEASURE_TILES"
+              "lead": "SUMMARY_RECORD",
+              "records": "a preview of the latest, View all in its head",
+              "frame": "ASIDE where the summary has small facts of its own, the facts as RECORD_FACTS cards beside the records",
+              "last": "an action that can do harm, such as ending the plan, apart and behind a confirm (ACTION_CONFIRM)",
+              "notes": [
+                {
+                  "on": "plan",
+                  "value": "the plan in force says Current plan and has no action; every other plan card says Switch to <plan>; a plan priced on request says Contact sales; the confirm that ends or lowers a plan says what the person loses and when, before its button",
+                  "values": [],
+                  "data": null
+                }
+              ]
             },
             "style": {},
-            "status": "BUILT"
+            "status": "BUILT",
+            "why": "the developer, 2026-12-30, on a billing reference: \"this was not record view it was RECORD_HOME\""
           },
           {
             "code": "ASIDE",
@@ -811,6 +911,14 @@
                     "RECORD_RELATED"
                   ]
                 }
+              ],
+              "notes": [
+                {
+                  "on": "panes",
+                  "value": "the panes stand attached by default (isAttached); a page that wants its panels apart says so (RULE.SUPPORT.SURFACE.727)",
+                  "values": [],
+                  "data": null
+                }
               ]
             },
             "style": {},
@@ -851,6 +959,12 @@
                 {
                   "on": "past",
                   "value": "a set of more than 4 kinds, or more than 6 records in a kind, comes to this case with LISTING_LIST in place of cards",
+                  "values": [],
+                  "data": null
+                },
+                {
+                  "on": "panes",
+                  "value": "the panes stand attached by default (isAttached); a page that wants its panels apart says so (RULE.SUPPORT.SURFACE.727)",
                   "values": [],
                   "data": null
                 }
@@ -942,6 +1056,52 @@
             },
             "style": {},
             "status": "BUILT"
+          },
+          {
+            "code": "CHOOSE",
+            "when": "many things to tick: the choices stand in columns in one panel, a part for each group the data names, or one list with a search where it names none (LISTING_TABLE or LISTING_LIST, case CHOOSE)",
+            "units": [
+              {
+                "unit": "DSForm",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              },
+              {
+                "unit": "DSCheckbox",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              }
+            ],
+            "placement": {
+              "container": "LISTING_TABLE or LISTING_LIST, case CHOOSE"
+            },
+            "style": {},
+            "status": "BUILT"
+          },
+          {
+            "code": "EDIT_IN_PLACE",
+            "when": "many small values of one kind changed one after another: a data table whose one cell turns into a box (LISTING_TABLE, case EDIT_IN_PLACE)",
+            "units": [
+              {
+                "unit": "DSDataTable",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              },
+              {
+                "unit": "DSInput",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              }
+            ],
+            "placement": {
+              "container": "LISTING_TABLE, case EDIT_IN_PLACE"
+            },
+            "style": {},
+            "status": "BUILT"
           }
         ]
       },
@@ -1003,6 +1163,14 @@
                 "refs/support/surface/app-patterns/record-view-steps.dg.json",
                 "refs/support/surface/app-patterns/record-view-aside.dg.json"
               ]
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/record-view.json"
             }
           }
         ],
@@ -1228,7 +1396,7 @@
           },
           {
             "code": "OWN",
-            "when": "one record the person or the team holds itself, reached with no list to choose it from; the plan a team or a person pays for is the example: its name, price and renewal as the header, what it uses against its limits, the plans it may move to as plan cards with the current one marked, how it is paid and its invoices, and ending the plan last behind a confirm",
+            "when": "one record the person or the team holds itself, reached with no list to choose it from: the person's own account, its areas each a panel of their own; the plan a team or a person pays for is RECORD_HOME, case WITH_SUMMARY, and OWN keeps the account record",
             "why": "the developer, 2026-11-25: 'scope is clear' (Q79 A)",
             "units": [
               {
@@ -1250,19 +1418,7 @@
                 "props": {}
               },
               {
-                "unit": "DSProgress",
-                "part": "COMPONENT",
-                "role": null,
-                "props": {}
-              },
-              {
-                "unit": "DSDataTable",
-                "part": "COMPONENT",
-                "role": null,
-                "props": {}
-              },
-              {
-                "unit": "DSConfirmDialog",
+                "unit": "DSForm",
                 "part": "COMPONENT",
                 "role": null,
                 "props": {}
@@ -1271,39 +1427,24 @@
             "placement": {
               "order": [
                 {
-                  "kind": "THE_PLAN",
+                  "kind": "HEAD_RECORD",
                   "case": null
                 },
                 {
-                  "kind": "USAGE_AGAINST_LIMITS",
+                  "kind": "SETUP_SECTION",
                   "case": null
                 },
                 {
-                  "kind": "PLANS_TO_MOVE_TO",
-                  "case": null
-                },
-                {
-                  "kind": "PAYMENT_AND_INVOICES",
-                  "case": null
-                },
-                {
-                  "kind": "END_THE_PLAN",
+                  "kind": "RECORD_DANGER",
                   "case": null
                 }
               ],
               "notes": [
                 {
-                  "on": "moving",
-                  "value": null,
+                  "on": "area",
+                  "value": "each area of the account is a panel; sign-in and security open Identity's profile in PORTAL; nothing harmful is done without an undo or a confirm",
                   "values": [],
-                  "data": {
-                    "periodSwitch": "a Monthly and Yearly switch above the plans to move to, with the saving, where the plans price both",
-                    "effectLine": "under the title, when a change takes effect, such as at the start of the next cycle",
-                    "cardActions": "the plan in force says Current plan and has no action; every other card says Switch to <plan>; a plan priced on request says Contact sales",
-                    "beforeEnding": "the confirm that ends or lowers the plan says what the person loses and when, before its button",
-                    "help": "Need help choosing? Get in touch, closing the plans",
-                    "ownPage": "the plans stay on the billing page; they take a page of their own, RECORD_ENTRY, past four plans or where they are compared row by row"
-                  }
+                  "data": null
                 }
               ]
             },
@@ -1339,6 +1480,53 @@
                     "RECORD_FACTS",
                     "RECORD_RELATED"
                   ]
+                }
+              ]
+            },
+            "style": {},
+            "status": "BUILT"
+          },
+          {
+            "code": "CONVERSATION",
+            "when": "the record is a thread and its composer, the composer kept at the foot: a chat, a ticket, a request's comments; in RECORD_HOME.GROUPS or LIST_DETAIL attached it is the detail of the chosen row",
+            "why": "the developer, 2026-12-30: a chat, a ticket, a request's comments as the detail of a message list",
+            "units": [
+              {
+                "unit": "DSPanelContainer",
+                "part": "CONTAINER",
+                "role": null,
+                "props": {}
+              },
+              {
+                "unit": "DSChatMessage",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              },
+              {
+                "unit": "DSTextarea",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              }
+            ],
+            "placement": {
+              "order": [
+                {
+                  "kind": "HEAD_RECORD",
+                  "case": null
+                },
+                {
+                  "kind": "RECORD_THREAD",
+                  "case": null
+                }
+              ],
+              "notes": [
+                {
+                  "on": "composer",
+                  "value": "the composer stays at the foot while the thread scrolls; on a phone the thread has the screen and the composer stands above the keyboard (RULE.SUPPORT.SURFACE.733)",
+                  "values": [],
+                  "data": null
                 }
               ]
             },
@@ -1401,6 +1589,14 @@
                 "refs/support/surface/app-patterns/record-entry-page.dg.json",
                 "refs/support/surface/app-patterns/record-entry-with-preview.dg.json"
               ]
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/record-entry.json"
             }
           }
         ],
@@ -1696,6 +1892,56 @@
             },
             "style": {},
             "status": "BUILT"
+          },
+          {
+            "code": "IMPORT",
+            "when": "records brought in from a file: upload, map the columns, preview with each row's errors, run, then the result as an event; one page in STEPS",
+            "units": [
+              {
+                "unit": "DSStepper",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              },
+              {
+                "unit": "DSTable",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              },
+              {
+                "unit": "DSSelect",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              }
+            ],
+            "placement": {
+              "order": [
+                {
+                  "kind": "HEAD_PAGE",
+                  "case": null
+                },
+                {
+                  "kind": "ENTRY_STEPS",
+                  "case": null
+                },
+                {
+                  "kind": "ENTRY_MAPPING",
+                  "case": null
+                }
+              ],
+              "notes": [
+                {
+                  "on": "steps",
+                  "value": "Upload, Map columns, Preview, Run; the preview counts the rows that are ready and the rows with errors, each error on its row; the result is written as an event (RULE.SUPPORT.SURFACE.734)",
+                  "values": [],
+                  "data": null
+                }
+              ]
+            },
+            "style": {},
+            "status": "PLANNED"
           }
         ]
       },
@@ -1748,6 +1994,14 @@
             "props": {
               "value": "refs/support/surface/app-patterns/setup-compare.dg.json"
             }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/setup-compare.json"
+            }
           }
         ],
         "placement": {
@@ -1775,7 +2029,7 @@
               "TEAM"
             ]
           },
-          "chooseWhen": "an app's setup areas are many and an admin needs to find one, and to see what each holds or still owes, before going into it",
+          "chooseWhen": "an app's setup areas are many and an admin needs to find one, and to see what each holds or still owes, before going into it; the count of areas picks the form",
           "notWhen": [
             {
               "condition": "One record or one area to set up",
@@ -1783,10 +2037,12 @@
             },
             {
               "condition": "A daily work home with figures and tasks",
-              "instead": "HOME_APP"
+              "instead": "APP_HOME"
             }
           ],
-          "rules": []
+          "rules": [
+            "RULE.SUPPORT.SURFACE.731"
+          ]
         },
         "config": {
           "mtype": "PAGES"
@@ -1811,6 +2067,14 @@
             "props": {
               "media": "ICON"
             }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/setup-home.json"
+            }
           }
         ],
         "placement": {
@@ -1833,11 +2097,151 @@
               "value": "one search over every area, at the head of the page",
               "values": [],
               "data": null
+            },
+            {
+              "on": "areas",
+              "value": "one area is that area's own page and this one is not drawn; two to five areas stand as tabs, each area its own page kind (a Notifications area is SETUP_COMPARE); more than five stand as groups of area cards (RULE.SUPPORT.SURFACE.731)",
+              "values": [],
+              "data": null
+            },
+            {
+              "on": "portal",
+              "value": "in PORTAL the areas are the dock's entries (layout DOCK) and a person's account stands there: Profile, Notifications, Purchases, Privacy, and Security opening Identity's profile",
+              "values": [],
+              "data": null
             }
           ]
         },
         "style": {},
         "status": "PLANNED"
+      },
+      {
+        "code": "BUILDER",
+        "title": "Builder",
+        "description": "a canvas where a flow or a layout is drawn, with a palette and an inspector",
+        "guidance": {
+          "for": {
+            "persons": [
+              "TEAM"
+            ]
+          },
+          "chooseWhen": "a person builds a flow or a layout rather than fills a form: a workflow designer, a rule editor, a dashboard or a report builder",
+          "notWhen": [
+            {
+              "condition": "A form with a preview of its result",
+              "instead": "RECORD_ENTRY, case WITH_PREVIEW"
+            },
+            {
+              "condition": "A list of the flows or layouts made",
+              "instead": "RECORD_HOME"
+            },
+            {
+              "condition": "One flow read with its versions and runs",
+              "instead": "RECORD_VIEW"
+            }
+          ],
+          "rules": [
+            "RULE.SUPPORT.SURFACE.732"
+          ]
+        },
+        "config": {
+          "mtype": "PAGES"
+        },
+        "units": [
+          {
+            "unit": "DSPageFrameGroups",
+            "part": "COMPONENT",
+            "role": "frame",
+            "props": {}
+          },
+          {
+            "unit": "DSPanelContainer",
+            "part": "CONTAINER",
+            "role": "palette, canvas and inspector",
+            "props": {}
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/builder.json"
+            }
+          }
+        ],
+        "placement": {
+          "frame": "a palette at the start, the canvas, an inspector of the chosen node at the end, attached as one surface (isAttached), with a toolbar above: save, test, publish, versions",
+          "order": [
+            {
+              "kind": "HEAD_PAGE",
+              "case": null
+            },
+            {
+              "kind": "BUILDER_PALETTE",
+              "case": null
+            },
+            {
+              "kind": "BUILDER_CANVAS",
+              "case": null
+            },
+            {
+              "kind": "BUILDER_INSPECTOR",
+              "case": null
+            }
+          ],
+          "onPhone": "the builder reads and editing waits for a tablet",
+          "notes": [
+            {
+              "on": "cases",
+              "value": "FLOW draws steps joined by arrows (a workflow designer, a rule editor); LAYOUT draws places on a grid (a dashboard or a report builder)",
+              "values": [],
+              "data": null
+            }
+          ]
+        },
+        "style": {},
+        "status": "PLANNED",
+        "missing": "the builder's frame in the design system: the three attached panes with a canvas, and the toolbar above them",
+        "cases": [
+          {
+            "code": "FLOW",
+            "when": "a flow of steps and conditions joined by arrows: a workflow designer, a rule editor with a test",
+            "units": [
+              {
+                "unit": "DSPageFrameGroups",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              }
+            ],
+            "placement": {
+              "palette": "the kinds of step",
+              "canvas": "steps and the arrows between them",
+              "inspector": "the chosen step's own settings"
+            },
+            "style": {},
+            "status": "PLANNED"
+          },
+          {
+            "code": "LAYOUT",
+            "when": "places on a grid that hold blocks: a dashboard or a report builder",
+            "units": [
+              {
+                "unit": "DSPageFrameGroups",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              }
+            ],
+            "placement": {
+              "palette": "the blocks that can be placed",
+              "canvas": "the grid with the placed blocks",
+              "inspector": "the chosen block's own settings"
+            },
+            "style": {},
+            "status": "PLANNED"
+          }
+        ]
       },
       {
         "code": "AUTH_FLOW",
@@ -1872,6 +2276,14 @@
             "role": "layoutKinds",
             "props": {
               "value": "CANVAS"
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/auth-flow.json"
             }
           }
         ],
@@ -2129,6 +2541,14 @@
             "props": {
               "value": "the category layouts"
             }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/common-not-found.json"
+            }
           }
         ],
         "placement": {
@@ -2174,6 +2594,14 @@
             "role": "layoutKinds",
             "props": {
               "value": "the category layouts"
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/common-no-access.json"
             }
           }
         ],
@@ -2224,6 +2652,14 @@
             "props": {
               "value": "the category layouts"
             }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/common-server-error.json"
+            }
           }
         ],
         "placement": {
@@ -2273,6 +2709,14 @@
             "props": {
               "value": "CANVAS"
             }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/common-maintenance.json"
+            }
           }
         ],
         "placement": {
@@ -2314,6 +2758,14 @@
             "role": "layoutKinds",
             "props": {
               "value": "CANVAS"
+            }
+          },
+          {
+            "unit": null,
+            "part": null,
+            "role": "template",
+            "props": {
+              "value": "docs/specs/surface/templates/common-lock-screen.json"
             }
           }
         ],
@@ -2457,7 +2909,7 @@
           }
         ],
         "placement": {
-          "standsIn": "the top of HOME_APP"
+          "standsIn": "the top of APP_HOME"
         },
         "style": {},
         "status": "BUILT"
@@ -2543,7 +2995,7 @@
           }
         ],
         "placement": {
-          "standsIn": "HOME_APP",
+          "standsIn": "APP_HOME",
           "order": [
             "the first part after the greeting"
           ],
@@ -2587,7 +3039,7 @@
           }
         ],
         "placement": {
-          "standsIn": "HOME_APP",
+          "standsIn": "APP_HOME",
           "uses": "PROGRESS_CHECKLIST"
         },
         "style": {},
@@ -2627,7 +3079,7 @@
           }
         ],
         "placement": {
-          "standsIn": "HOME_APP, ANALYTICS_HOME or ANALYTICS_REPORT",
+          "standsIn": "APP_HOME, ANALYTICS_HOME or ANALYTICS_REPORT",
           "uses": "CARD_STAT"
         },
         "style": {},
@@ -2864,6 +3316,70 @@
         ],
         "placement": {
           "standsIn": "a page, above a list, or in OWN of RECORD_VIEW"
+        },
+        "style": {},
+        "status": "BUILT"
+      },
+      {
+        "code": "SUMMARY_RECORD",
+        "title": "Summary record",
+        "description": "the set's own record above its records: a plan, its usage and its renewal; a balance",
+        "guidance": {
+          "for": {
+            "persons": [
+              "TEAM"
+            ]
+          },
+          "chooseWhen": "a set that has a record of its own to read before its records: a billing plan with its state, price, renewal and usage against limits; a wallet's balance; the lead of RECORD_HOME, case WITH_SUMMARY",
+          "notWhen": [
+            {
+              "condition": "Figures read on their own, each a state of the records",
+              "instead": "MEASURE_TILES"
+            },
+            {
+              "condition": "The record is one the person reads whole, with no list under it",
+              "instead": "RECORD_VIEW"
+            }
+          ],
+          "rules": [
+            "RULE.SUPPORT.SURFACE.729"
+          ]
+        },
+        "config": {
+          "mtype": "CONTAINERS"
+        },
+        "units": [
+          {
+            "unit": "DSCardWidget",
+            "part": null,
+            "role": "unit",
+            "props": {}
+          },
+          {
+            "unit": "DSProgress",
+            "part": null,
+            "role": "usage",
+            "props": {}
+          },
+          {
+            "unit": "DSItem",
+            "part": null,
+            "role": "head",
+            "props": {}
+          }
+        ],
+        "placement": {
+          "standsIn": "the top of RECORD_HOME",
+          "job": "OPEN",
+          "form": "CELL",
+          "notes": [
+            {
+              "on": "parts",
+              "value": "its head is the record: name, state, price and renewal; then each usage as a number over its limit with a bar; the actions of the record at its end (Change plan)",
+              "values": [],
+              "data": null
+            }
+          ]
         },
         "style": {},
         "status": "BUILT"
@@ -3583,14 +4099,16 @@
             ],
             "reason": "a person who moves many records between states"
           },
-          "chooseWhen": "cards in state columns, moved from one column to the next by drag, an add at each column head",
+          "chooseWhen": "records that move through states, each a card in the column of its state, moved from one column to the next by drag: tasks, deals, tickets, applicants; the BOARD layout of the listing, offered with TABLE where both suit",
           "notWhen": [
             {
               "condition": "One record through its steps",
               "instead": "RECORD_VIEW"
             }
           ],
-          "rules": []
+          "rules": [
+            "RULE.SUPPORT.SURFACE.739"
+          ]
         },
         "config": {
           "mtype": "CONTAINERS"
@@ -3609,7 +4127,7 @@
         },
         "style": {},
         "status": "PLANNED",
-        "missing": "a board: columns of cards moved by drag; built in hiring, the design system needs the unit"
+        "missing": "the BOARD layout of DSDataTable: columns of cards moved by drag"
       },
       {
         "code": "LISTING_TIMELINE",
@@ -3677,7 +4195,7 @@
               "TEAM"
             ]
           },
-          "chooseWhen": "records whose date is what a person reads them by, such as bookings or shifts: a month grid or a week of hours, each record a short line on its day, the day opening its records",
+          "chooseWhen": "dated records read by the day they fall on: sessions, bookings, schedules, workshops; a month grid or a week of hours, each record a short line on its day, the day opening its records; the CALENDAR layout of the listing, offered with TABLE",
           "notWhen": [
             {
               "condition": "Events read as a story, newest first",
@@ -3692,7 +4210,9 @@
               "instead": "LISTING_BOARD"
             }
           ],
-          "rules": []
+          "rules": [
+            "RULE.SUPPORT.SURFACE.739"
+          ]
         },
         "config": {
           "mtype": "CONTAINERS"
@@ -3712,7 +4232,52 @@
         },
         "style": {},
         "status": "PLANNED",
-        "missing": "a calendar grid: it is planned in the design system"
+        "missing": "the CALENDAR layout of DSDataTable: a month grid or a week of hours"
+      },
+      {
+        "code": "LISTING_TREE",
+        "title": "Listing tree",
+        "description": "records placed under their parent, opened and closed",
+        "guidance": {
+          "for": {
+            "persons": [
+              "TEAM"
+            ]
+          },
+          "chooseWhen": "a hierarchy a person walks down: organizations under their parent, folders, categories; the TREE layout of the listing, offered with TABLE where the records also compare across facts",
+          "notWhen": [
+            {
+              "condition": "Records with no parent, compared across facts",
+              "instead": "LISTING_TABLE"
+            },
+            {
+              "condition": "Records moved between states",
+              "instead": "LISTING_BOARD"
+            }
+          ],
+          "rules": [
+            "RULE.SUPPORT.SURFACE.739"
+          ]
+        },
+        "config": {
+          "mtype": "CONTAINERS"
+        },
+        "units": [
+          {
+            "unit": "DSDataTablePanelContainer, in its TREE layout",
+            "part": null,
+            "role": null,
+            "props": {}
+          }
+        ],
+        "placement": {
+          "standsIn": "the content of a page",
+          "job": "OPEN",
+          "form": "INLINE"
+        },
+        "style": {},
+        "status": "PLANNED",
+        "missing": "the TREE layout of DSDataTable: rows indented under their parent, each opened and closed"
       },
       {
         "code": "RECORD_FACTS",
@@ -4306,6 +4871,129 @@
         "status": "BUILT"
       },
       {
+        "code": "BUILDER_PALETTE",
+        "title": "Builder palette",
+        "description": "what can be placed on the canvas, at the start of a builder",
+        "guidance": {
+          "for": {
+            "persons": [
+              "TEAM"
+            ]
+          },
+          "chooseWhen": "the kinds of step, or the blocks, a person drags or presses onto the canvas of a BUILDER",
+          "notWhen": [
+            {
+              "condition": "A list of records",
+              "instead": "LISTING_LIST"
+            }
+          ],
+          "rules": [
+            "RULE.SUPPORT.SURFACE.732"
+          ]
+        },
+        "config": {
+          "mtype": "CONTAINERS"
+        },
+        "units": [
+          {
+            "unit": "DSPanelContainer, DSList and DSItem",
+            "part": null,
+            "role": null,
+            "props": {}
+          }
+        ],
+        "placement": {
+          "standsIn": "BUILDER, at the start",
+          "job": "OPEN",
+          "form": "CELL"
+        },
+        "style": {},
+        "status": "PLANNED",
+        "missing": "the BUILDER frame of the design system"
+      },
+      {
+        "code": "BUILDER_CANVAS",
+        "title": "Builder canvas",
+        "description": "the surface a flow or a layout is drawn on",
+        "guidance": {
+          "for": {
+            "persons": [
+              "TEAM"
+            ]
+          },
+          "chooseWhen": "the middle of a BUILDER: steps joined by arrows for a FLOW, places on a grid for a LAYOUT, the chosen node marked",
+          "notWhen": [
+            {
+              "condition": "A chart read, not edited",
+              "instead": "MEASURE_CHART"
+            }
+          ],
+          "rules": [
+            "RULE.SUPPORT.SURFACE.732"
+          ]
+        },
+        "config": {
+          "mtype": "CONTAINERS"
+        },
+        "units": [
+          {
+            "unit": "a canvas the design system plans",
+            "part": null,
+            "role": null,
+            "props": {}
+          }
+        ],
+        "placement": {
+          "standsIn": "BUILDER, in the middle",
+          "job": "OPEN",
+          "form": "CELL"
+        },
+        "style": {},
+        "status": "PLANNED",
+        "missing": "a canvas unit in the design system"
+      },
+      {
+        "code": "BUILDER_INSPECTOR",
+        "title": "Builder inspector",
+        "description": "the settings of the node chosen on the canvas",
+        "guidance": {
+          "for": {
+            "persons": [
+              "TEAM"
+            ]
+          },
+          "chooseWhen": "the end of a BUILDER: the chosen node's own fields, in a form that saves with the canvas",
+          "notWhen": [
+            {
+              "condition": "A form that is a page of its own",
+              "instead": "ENTRY_FORM"
+            }
+          ],
+          "rules": [
+            "RULE.SUPPORT.SURFACE.732"
+          ]
+        },
+        "config": {
+          "mtype": "CONTAINERS"
+        },
+        "units": [
+          {
+            "unit": "DSPanelContainer and DSForm",
+            "part": null,
+            "role": null,
+            "props": {}
+          }
+        ],
+        "placement": {
+          "standsIn": "BUILDER, at the end",
+          "job": "EDIT",
+          "form": "CELL"
+        },
+        "style": {},
+        "status": "PLANNED",
+        "missing": "the BUILDER frame of the design system"
+      },
+      {
         "code": "ENTRY_FORM",
         "title": "Entry form",
         "description": "the form of an entry, in its panel or its dialog",
@@ -4440,6 +5128,55 @@
         },
         "style": {},
         "status": "BUILT"
+      },
+      {
+        "code": "ENTRY_MAPPING",
+        "title": "Entry mapping",
+        "description": "the step of an import where each column of the file is matched to a field",
+        "guidance": {
+          "for": {
+            "persons": [
+              "TEAM"
+            ]
+          },
+          "chooseWhen": "the Map columns step of RECORD_ENTRY, case IMPORT: each source column with a sample value, an arrow and the field it fills, chosen from a select",
+          "notWhen": [
+            {
+              "condition": "Fields typed in",
+              "instead": "ENTRY_FORM"
+            }
+          ],
+          "rules": [
+            "RULE.SUPPORT.SURFACE.734"
+          ]
+        },
+        "config": {
+          "mtype": "CONTAINERS"
+        },
+        "units": [
+          {
+            "unit": "DSTable, DSSelect",
+            "part": null,
+            "role": null,
+            "props": {}
+          }
+        ],
+        "placement": {
+          "standsIn": "RECORD_ENTRY, case IMPORT",
+          "job": "EDIT",
+          "form": "CELL",
+          "notes": [
+            {
+              "on": "rows",
+              "value": "a column the file has and no field takes is marked Skipped; a field that must be filled and has no column is marked Needs a column",
+              "values": [],
+              "data": null
+            }
+          ]
+        },
+        "style": {},
+        "status": "PLANNED",
+        "missing": "the mapping table of an import: the design system builds it from DSTable and DSSelect"
       },
       {
         "code": "ENTRY_REVEAL",
@@ -4897,7 +5634,7 @@
         ],
         "placement": {
           "standsIn": [
-            "HOME_APP"
+            "APP_HOME"
           ],
           "also": [
             "LINKS_TO_ITS_LIST: a tile is a link: pressing it opens the list the figure counts, already filtered"
@@ -4984,7 +5721,7 @@
           },
           {
             "code": "AS_STATE_FILTER",
-            "when": "count tiles above a list that are also its state switch: one state each with its count, one chosen at a time and drawn as chosen, choosing it filters the list; about six states at most, else BROWSE_FILTERS QUICK_PILLS; where the counts are not read as figures of their own, QUICK_PILLS alone",
+            "when": "count tiles above a list that are also its state switch: one state each with its count, one chosen at a time and drawn as chosen, choosing it filters the list; about six states at most, else BROWSE_FILTERS QUICK_PILLS; where the counts are not read as figures of their own, QUICK_PILLS alone; where a stats row leads, it is the page's state switch and the tabs carry no counts (RULE.SUPPORT.SURFACE.726)",
             "why": "the developer, 2026-11-25: 'scope is clear' (Q79 A)",
             "units": [
               {
@@ -5665,6 +6402,34 @@
         "status": "BUILT",
         "cases": [
           {
+            "code": "TOOLBAR",
+            "when": "the default look of the filter bar over a table: the search, then the pinned filters, then More; the page's title and its actions stand above, not in it",
+            "why": "the developer, 2026-12-30, Q316 A",
+            "units": [
+              {
+                "unit": "DSDataFilters",
+                "part": "COMPONENT",
+                "role": null,
+                "props": {}
+              }
+            ],
+            "placement": {
+              "standsIn": [
+                "the content of a listing, above its records"
+              ],
+              "notes": [
+                {
+                  "on": "look",
+                  "value": "TOOLBAR is the default (Q316 A); a design language may change it to ADDONS, filters as add-ons of the table",
+                  "values": [],
+                  "data": null
+                }
+              ]
+            },
+            "style": {},
+            "status": "BUILT"
+          },
+          {
             "code": "SAVED_VIEWS",
             "when": "a person's usual cuts of a list kept by name, their own or shared, one press away, with the person's column set kept in the view beside its filters and its sort; a person may mark one view as their default, which the list opens on",
             "why": "Q77 A, 2026-11-25 (RULE.SUPPORT.SURFACE.609)",
@@ -5765,12 +6530,15 @@
               "TEAM"
             ]
           },
-          "chooseWhen": "a set narrowed by several dimensions at once, each shown with its values and how many each holds",
+          "chooseWhen": "a set the domain's users browse by five fields or more, each shown with its values and how many each holds, as a rail beside the records; a set that stays small in its domain, or that nobody narrows, takes none (RULE.SUPPORT.SURFACE.725)",
           "notWhen": [
             {
               "condition": "A bar of fields and one toggle group",
               "instead": "BROWSE_FILTERS"
             }
+          ],
+          "rules": [
+            "RULE.SUPPORT.SURFACE.725"
           ]
         },
         "config": {

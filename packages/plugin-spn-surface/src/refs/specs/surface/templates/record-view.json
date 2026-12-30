@@ -1,0 +1,305 @@
+{
+  "kind": "RECORD_VIEW",
+  "pageKind": "RECORD_VIEW",
+  "title": "Record view",
+  "category": "DASHBOARD",
+  "maxContentWidth": null,
+  "isSharedEdge": false,
+  "head": {
+    "maxHeight": {},
+    "role": "COMPACT"
+  },
+  "requiredParts": [
+    "head",
+    "parts"
+  ],
+  "marks": {},
+  "sections": [
+    {
+      "part": "head",
+      "container": "HEAD_RECORD",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "frame",
+      "container": "RECORD_RELATED",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "parts",
+      "container": "RECORD_FACTS",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "danger",
+      "container": "RECORD_DANGER",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
+      "part": "form",
+      "container": "RECORD_FACTS",
+      "maxScreens": null,
+      "maxItems": null
+    }
+  ],
+  "text": {},
+  "gapBeforeFooter": null,
+  "maxBelowFooter": null,
+  "parts": [
+    {
+      "part": "head",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "RECORD",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "always: the record, its state and one more fact; its actions at its end",
+          "container": "HEAD_RECORD",
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "part": "frame",
+      "isRequired": false,
+      "options": [
+        {
+          "code": "STACK",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "one record with lists attached, one panel under another",
+          "container": "RECORD_RELATED",
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "ASIDE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the record has small facts of its own to keep in view",
+          "container": "RECORD_FACTS",
+          "widgets": [
+            "CARD_DEFAULT"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "TABS",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the parts of one record are read one at a time",
+          "container": "RECORD_RELATED",
+          "widgets": [
+            "LINE_RECORD"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "SUB_PAGES",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "each part is a page of its own, reached from the dock",
+          "container": "RECORD_RELATED",
+          "widgets": [],
+          "status": "BUILT"
+        },
+        {
+          "code": "LIST_DETAIL",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "the parts are a list beside the detail of the chosen one",
+          "container": "RECORD_RELATED",
+          "widgets": [],
+          "status": "BUILT"
+        }
+      ]
+    },
+    {
+      "part": "parts",
+      "isRequired": true,
+      "options": [
+        {
+          "code": "FACTS",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "facts that describe the record",
+          "container": "RECORD_FACTS",
+          "widgets": [
+            "VALUE_READ"
+          ],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "RELATED",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "a list of records attached to it",
+          "container": "RECORD_RELATED",
+          "widgets": [
+            "LINE_RECORD"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "SETUP",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "a thing set up for it",
+          "container": "SETUP_SECTION",
+          "widgets": [
+            "VALUE_ENTERED"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "STEPS",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the record moves through known steps",
+          "container": "RECORD_STEPS",
+          "widgets": [
+            "PROGRESS_STEPS"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "THREAD",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "the record is a conversation (case CONVERSATION)",
+          "container": "RECORD_THREAD",
+          "widgets": [
+            "VALUE_ACTOR"
+          ],
+          "status": "BUILT"
+        },
+        {
+          "code": "DISCUSSION",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "comments on a record, read and added",
+          "container": "RECORD_DISCUSSION",
+          "widgets": [],
+          "status": "BUILT"
+        }
+      ]
+    },
+    {
+      "part": "danger",
+      "isRequired": false,
+      "options": [
+        {
+          "code": "DANGER",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "an action can do harm: apart, last, behind a confirm",
+          "container": "RECORD_DANGER",
+          "widgets": [
+            "ACTION_CONFIRM"
+          ],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "NONE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "nothing here does harm",
+          "container": null,
+          "widgets": [],
+          "status": "BUILT"
+        }
+      ]
+    },
+    {
+      "part": "form",
+      "isRequired": false,
+      "options": [
+        {
+          "code": "PAGE",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the record has a page of its own",
+          "container": null,
+          "widgets": [],
+          "status": "BUILT",
+          "isDefault": true
+        },
+        {
+          "code": "SHEET",
+          "in": [
+            "DASHBOARD"
+          ],
+          "pickedBy": "a small record opens as a look beside or over its list",
+          "container": "RECORD_FACTS",
+          "widgets": [],
+          "status": "BUILT"
+        },
+        {
+          "code": "OWN",
+          "in": [
+            "DASHBOARD",
+            "PORTAL"
+          ],
+          "pickedBy": "the record is the person's own account",
+          "container": "SETUP_SECTION",
+          "widgets": [],
+          "status": "BUILT"
+        }
+      ]
+    }
+  ],
+  "basis": [
+    {
+      "value": "sections",
+      "from": "BOOK",
+      "ref": "the kind's section of docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md: its parts and their order, and the catalogue's PAGES placement"
+    },
+    {
+      "value": "parts",
+      "from": "BOOK",
+      "ref": "RULE.SUPPORT.SURFACE.049 and RULE.SUPPORT.SURFACE.735: each option is picked by a fact of the page and names the catalogue's container and widget codes it is drawn with; a language may change a default and a page may depart with its facts line saying why (RULE.SUPPORT.SURFACE.736)"
+    },
+    {
+      "value": "head.role",
+      "from": "BOOK",
+      "ref": "the page level of the kind in docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md: the head of a page of an app is a title and a line"
+    }
+  ]
+}

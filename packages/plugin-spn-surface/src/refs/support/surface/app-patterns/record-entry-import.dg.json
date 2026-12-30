@@ -1,0 +1,242 @@
+{
+ "kind": "skeleton",
+ "title": "RECORD_ENTRY, case IMPORT: records brought in from a file",
+ "caption": "An import is a large entry in steps, so the page is one panel with the steps shown at the top of its content: upload the file, map its columns, preview, then run. The map step lists each column of the file with a sample value and the field it goes to, chosen from a select; a column no field takes is skipped and a field that must be filled and has no column is marked. The preview counts the rows that are ready and the rows with errors, each error on its row, and the run ends with its result written as an event. On a phone each step is one group.",
+ "layout": {
+  "type": "RAIL",
+  "body": {
+   "width": "FULL"
+  },
+  "navigation": {
+   "attached": true,
+   "nav": [
+    "Dashboard",
+    "Orders",
+    "Customers",
+    "Invoices",
+    "Catalogue",
+    "Integrations",
+    "Team",
+    "Settings"
+   ],
+   "chosen": "Team"
+  },
+  "content": {
+   "attached": true
+  }
+ },
+ "views": [
+  {
+   "viewport": "DESKTOP",
+   "page": {
+    "item": {
+     "title": "Import learners"
+    },
+    "back": true
+   },
+   "frame": {
+    "size": "XS",
+    "rows": [
+     {
+      "items": [
+       {
+        "frame": {
+         "unit": "DSPanelContainer",
+         "rows": [],
+         "sections": [
+          {
+           "part": true,
+           "rows": [
+            {
+             "items": [
+              {
+               "text": "1 Upload"
+              },
+              {
+               "text": "2 Map columns"
+              },
+              {
+               "text": "3 Preview"
+              },
+              {
+               "text": "4 Run"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Map columns",
+           "part": true,
+           "rows": [
+            {
+             "items": [
+              {
+               "standin": "table",
+               "fill": true,
+               "flush": true,
+               "columns": [
+                "Column in the file",
+                "Sample",
+                "Goes to"
+               ],
+               "cells": [
+                [
+                 "Full name",
+                 "Aarav Seth",
+                 {
+                  "control": "select",
+                  "text": "Name"
+                 }
+                ],
+                [
+                 "E-mail",
+                 "aarav@mail.in",
+                 {
+                  "control": "select",
+                  "text": "Email"
+                 }
+                ],
+                [
+                 "Class",
+                 "Python 101",
+                 {
+                  "control": "select",
+                  "text": "Choose a field"
+                 }
+                ]
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "footer": [
+          {
+           "items": [
+            {
+             "control": "button",
+             "text": "Back"
+            },
+            {
+             "spacer": true
+            },
+            {
+             "control": "button",
+             "text": "Import 412",
+             "main": true
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "MOBILE",
+   "page": {
+    "item": {
+     "title": "Import learners"
+    },
+    "back": true
+   },
+   "frame": {
+    "size": "XS",
+    "rows": [
+     {
+      "items": [
+       {
+        "frame": {
+         "unit": "DSPanelContainer",
+         "rows": [],
+         "sections": [
+          {
+           "part": true,
+           "rows": [
+            {
+             "items": [
+              {
+               "text": "1 Upload"
+              },
+              {
+               "text": "2 Map columns"
+              },
+              {
+               "text": "3 Preview"
+              },
+              {
+               "text": "4 Run"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Map columns",
+           "part": true,
+           "rows": [
+            {
+             "items": [
+              {
+               "standin": "field",
+               "fill": true,
+               "label": "Full name",
+               "text": "Name"
+              }
+             ]
+            },
+            {
+             "items": [
+              {
+               "standin": "field",
+               "fill": true,
+               "label": "E-mail",
+               "text": "Email"
+              }
+             ]
+            },
+            {
+             "items": [
+              {
+               "standin": "field",
+               "fill": true,
+               "label": "Class",
+               "text": "Choose a field"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "footer": [
+          {
+           "items": [
+            {
+             "control": "button",
+             "text": "Back"
+            },
+            {
+             "spacer": true
+            },
+            {
+             "control": "button",
+             "text": "Import 412",
+             "main": true
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

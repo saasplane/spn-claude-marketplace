@@ -1,0 +1,297 @@
+{
+ "kind": "skeleton",
+ "title": "RECORD_HOME, people: the states as tabs with counts",
+ "caption": "The records are people, and their states split the list, so the states are a row of tabs at the top of the content, each with its count from the search's facets, and the one chosen narrows the list. The filter bar under it holds the search and two filters. The records are one data table: a table at a desktop, and on a phone a list with the filters behind one button. Where a row of counts leads the page instead, those tiles are the switch and the tabs carry no counts.",
+ "layout": {
+  "type": "RAIL",
+  "body": {
+   "width": "FULL"
+  },
+  "navigation": {
+   "attached": true,
+   "nav": [
+    "Dashboard",
+    "Orders",
+    "Customers",
+    "Invoices",
+    "Catalogue",
+    "Integrations",
+    "Team",
+    "Settings"
+   ],
+   "chosen": "Team"
+  },
+  "content": {
+   "attached": true
+  }
+ },
+ "views": [
+  {
+   "viewport": "DESKTOP",
+   "page": {
+    "item": {
+     "title": "Learners"
+    },
+    "actions": [
+     {
+      "control": "button",
+      "text": "Invite",
+      "main": true
+     }
+    ]
+   },
+   "frame": {
+    "size": "XS",
+    "rows": [
+     {
+      "items": [
+       {
+        "frame": {
+         "unit": "DSPanelContainer",
+         "rows": [],
+         "sections": [
+          {
+           "part": true,
+           "rows": [
+            {
+             "items": [
+              {
+               "control": "tabs",
+               "tabs": [
+                "All 1,346",
+                "Active 1,286",
+                "Invited 42",
+                "Suspended 18"
+               ],
+               "chosen": 0
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "unit": "DSDataFilters",
+           "rows": [
+            {
+             "items": [
+              {
+               "control": "field",
+               "text": "Search learners",
+               "fill": true
+              },
+              {
+               "control": "select",
+               "text": "Course"
+              },
+              {
+               "control": "select",
+               "text": "Joined"
+              },
+              {
+               "control": "button",
+               "text": "Clear"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "unit": "DSDataTable",
+           "rows": [
+            {
+             "items": [
+              {
+               "standin": "table",
+               "fill": true,
+               "flush": true,
+               "columns": [
+                "Learner",
+                "Email",
+                "Role",
+                "Last seen",
+                ""
+               ],
+               "cells": [
+                [
+                 "Aarav Seth",
+                 "aarav@mail.in",
+                 "Learner",
+                 "2 hours ago",
+                 {
+                  "icon": "more"
+                 }
+                ],
+                [
+                 "Ananya Patel",
+                 "ananya@mail.in",
+                 "Learner",
+                 "Yesterday",
+                 {
+                  "icon": "more"
+                 }
+                ],
+                [
+                 "Meera Rao",
+                 "meera@mail.in",
+                 "Learner",
+                 "3 days ago",
+                 {
+                  "icon": "more"
+                 }
+                ]
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "footer": [
+          {
+           "items": [
+            {
+             "control": "pager"
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "MOBILE",
+   "page": {
+    "item": {
+     "title": "Learners"
+    },
+    "actions": [
+     {
+      "control": "button",
+      "text": "Invite",
+      "main": true
+     }
+    ]
+   },
+   "frame": {
+    "size": "XS",
+    "rows": [
+     {
+      "items": [
+       {
+        "frame": {
+         "unit": "DSPanelContainer",
+         "rows": [],
+         "sections": [
+          {
+           "part": true,
+           "rows": [
+            {
+             "items": [
+              {
+               "control": "tabs",
+               "tabs": [
+                "All 1,346",
+                "Active 1,286",
+                "Invited 42",
+                "Suspended 18"
+               ],
+               "chosen": 0
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "unit": "DSDataFilters",
+           "rows": [
+            {
+             "items": [
+              {
+               "control": "field",
+               "text": "Search learners",
+               "fill": true
+              },
+              {
+               "control": "button",
+               "text": "Filters"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "unit": "DSDataTable",
+           "rows": [
+            {
+             "items": [
+              {
+               "item": {
+                "title": "Aarav Seth",
+                "meta": [
+                 "aarav@mail.in",
+                 "2 hours ago"
+                ],
+                "end": [
+                 {
+                  "icon": "more"
+                 }
+                ]
+               },
+               "fill": true
+              }
+             ]
+            },
+            {
+             "items": [
+              {
+               "item": {
+                "title": "Ananya Patel",
+                "meta": [
+                 "ananya@mail.in",
+                 "Yesterday"
+                ],
+                "end": [
+                 {
+                  "icon": "more"
+                 }
+                ]
+               },
+               "fill": true
+              }
+             ]
+            },
+            {
+             "items": [
+              {
+               "item": {
+                "title": "Meera Rao",
+                "meta": [
+                 "meera@mail.in",
+                 "3 days ago"
+                ],
+                "end": [
+                 {
+                  "icon": "more"
+                 }
+                ]
+               },
+               "fill": true
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
