@@ -338,30 +338,30 @@ ${inner}
 const constructPage = (inner) => page(inner);
 const MAST = `  <h1>Probe</h1>\n  <p class="sds-subtitle">You keep one place for the model.</p>\n  <p class="sds-standfirst">This page covers the probe. Read it before you change it.</p>`;
 
-one("a construct masthead with h1, Subtitle and Description", write(CONSTRUCT, page(MAST)), "silent");
-one("a construct with no Subtitle — the Subtitle is optional",
+one("a construct masthead with h1, Description and Summary", write(CONSTRUCT, page(MAST)), "silent");
+one("a construct with no Description — the Description is optional",
   write(CONSTRUCT, page(MAST.replace(/  <p class="sds-subtitle">.*\n/, ""))), "silent");
-one("a second paragraph after the Description is SOFT until every tree is retrofitted (N116 row 9)",
+one("a second paragraph after the Summary is SOFT until every tree is retrofitted (N116 row 9)",
   write(CONSTRUCT, page(MAST + "\n  <p>You also read this, and it should be in the first section.</p>")),
-  "reports", "[SOFT] the header carries 1 paragraph past the Subtitle and the Description");
+  "reports", "[SOFT] the header carries 1 paragraph past the Description and the Summary");
 // MEASURED on a domain's README construct page, 2026-10-26: its table of constructs sits in the header, and each item
 // cell holds two paragraphs of its own (RULE.DEVEX.WORKSPACE.259), which are the table's and never the header's.
 one("a table's item cells in the header are not paragraphs of the header, so only the one paragraph is counted",
   write(CONSTRUCT, page(MAST + "\n  <p>You also read this.</p>\n  <table><thead><tr><th>Construct</th></tr></thead><tbody>" +
     "<tr><td><p><strong>One</strong></p><p>The first piece of the model.</p></td></tr><tr><td><p><strong>Two</strong></p><p>The second piece.</p></td></tr></tbody></table>")),
-  "reports", "[SOFT] the header carries 1 paragraph past the Subtitle and the Description");
+  "reports", "[SOFT] the header carries 1 paragraph past the Description and the Summary");
 one("two standfirsts are a second paragraph",
-  write(CONSTRUCT, page(MAST + `\n  <p class="sds-standfirst">You read a second Description here.</p>`)),
+  write(CONSTRUCT, page(MAST + `\n  <p class="sds-standfirst">You read a second Summary here.</p>`)),
   "reports", "[SOFT] the header carries 1 paragraph");
-one("a Subtitle of two sentences is SOFT",
+one("a Description of two sentences is SOFT",
   write(CONSTRUCT, page(MAST.replace("the model.</p>", "the model. You keep it there.</p>"))),
-  "reports", "[SOFT] the Subtitle runs to 2 sentences");
-one("a construct header with no Description is SOFT",
+  "reports", "[SOFT] the Description runs to 2 sentences");
+one("a construct header with no Summary is SOFT",
   write(CONSTRUCT, page(MAST.replace(/\n  <p class="sds-standfirst">.*/, ""))),
-  "reports", "[SOFT] the header has no Description");
-one("a Subtitle under the Description is out of place",
+  "reports", "[SOFT] the header has no Summary");
+one("a Description under the Summary is out of place",
   write(CONSTRUCT, page(`  <h1>Probe</h1>\n  <p class="sds-standfirst">This page covers the probe. Read it before you change it.</p>\n  <p class="sds-subtitle">You keep one place for the model.</p>`)),
-  "reports", "[SOFT] the Subtitle is out of place");
+  "reports", "[SOFT] the Description is out of place");
 // THE PLACE OF A PAGE UNDER THE POCKET'S `docs` FOLDER NAMES ITS KIND. A page in a `constructs` folder
 // is a construct page, and every other page is an overview: beside the Concept page, or in a domain's folder.
 {
@@ -411,9 +411,9 @@ one("a Subtitle under the Description is out of place",
     one("the foundation Concept page with a Title of its own",
       write(foundationHub, mast("Ship it faster.", "The stub subtitle, read from the row.")),
       "reports", "[SOFT] the foundation Concept page's Title is not DEC.DEVEX.WORKSPACE.143's, word for word — \"A stub title for the probe.\"");
-    one("the foundation Concept page with a Subtitle of its own",
+    one("the foundation Concept page with a Description of its own",
       write(foundationHub, mast("A stub title for the probe.", "You build on one base.")),
-      "reports", "[SOFT] the foundation Concept page's Subtitle is not DEC.DEVEX.WORKSPACE.143's");
+      "reports", "[SOFT] the foundation Concept page's Description is not DEC.DEVEX.WORKSPACE.143's");
     one("a .143 row the check cannot read is said, never passed",
       write(hubIn("spn-unreadable", "| DEC.DEVEX.WORKSPACE.143 | a | no pair here | b | c |\n"), mast("x y z", "You build on one base.")),
       "reports", "could not be read from the row");
@@ -751,13 +751,13 @@ try {
   one("the eyebrow's first line is the breadcrumb: levels joined by a middle dot, each level above the page a link, draws no finding", write(guidePage, LINKED), "silent");
   one("a page under artifacts/guides/ whose name does not end -guide.html",
     write(join(guidePagesDir(PROBE_DOCS), "getting-started.html"), GUIDE), "reports", "does not end -guide.html");
-  // The index of artifacts as `docs index` writes it: no header, no Title, no Description, and its own script.
+  // The index of artifacts as `docs index` writes it: no header, no Title, no Summary, and its own script.
   const INDEX = `<!doctype html>\n<title>Probe Artifacts</title>\n${STYLES.stylesheet}\n<div class="sds-index" id="index">\n` +
     `  <aside class="sds-index-side" id="index-side"><nav class="sds-tree" id="index-tree" aria-label="Pages"></nav>\n` +
     `    <noscript><p class="sds-index-note">This index needs its script to list the pages.</p></noscript></aside>\n` +
     `  <main class="sds-index-main"><div class="sds-tabs" id="index-tabs"></div><div class="sds-panes" id="index-panes"></div></main>\n</div>\n` +
     `<script type="application/json" id="index-data">{"base": "", "groups": []}</script>\n${linesFor("1.0.0", "sds-index.js").script}\n`;
-  one("the index of artifacts, directly in the pocket, is in its place: no check of a masthead, a Subtitle or a Description reads it",
+  one("the index of artifacts, directly in the pocket, is in its place: no check of a masthead, a Description or a Summary reads it",
     write(artifactIndex(PROBE_DOCS), INDEX), "silent");
   tell("neither page is held to a suffix or to a masthead, and both are still read",
     check(guidePage, GUIDE).length === 0 && check(artifactIndex(PROBE_DOCS), INDEX).length === 0

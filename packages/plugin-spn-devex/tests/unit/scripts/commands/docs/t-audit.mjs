@@ -1278,22 +1278,22 @@ console.log("\n=== the masthead: h1, an optional p.sds-subtitle, one p.sds-stand
   const audit = (inner, file) => run(page(inner, file), ["audit", "check", `${POCKET_DOCS}/${file ?? "01-core/core-overview.html"}`]);
   const GOOD = `<h1>Know where you are.</h1>\n<p class="sds-subtitle">The core is the part every other part reads.</p>\n<p class="sds-standfirst">This page covers the core. Read it first.</p>`;
 
-  one("h1, one Subtitle and one Description draw no masthead finding", audit(GOOD), lacks("masthead"));
-  one("a Subtitle is optional", audit(GOOD.replace(/<p class="sds-subtitle">.*<\/p>\n/, "")), lacks("masthead"));
-  one("a second paragraph after the Description is SOFT until every tree is retrofitted (N116 row 9)",
-    audit(GOOD + "\n<p>A second paragraph.</p>"), (g) => g.includes("! SOFT masthead") && g.includes("paragraph past the Subtitle"));
+  one("h1, one Description and one Summary draw no masthead finding", audit(GOOD), lacks("masthead"));
+  one("a Description is optional", audit(GOOD.replace(/<p class="sds-subtitle">.*<\/p>\n/, "")), lacks("masthead"));
+  one("a second paragraph after the Summary is SOFT until every tree is retrofitted (N116 row 9)",
+    audit(GOOD + "\n<p>A second paragraph.</p>"), (g) => g.includes("! SOFT masthead") && g.includes("paragraph past the Description"));
   one("a second standfirst is a second paragraph, whatever its class says",
-    audit(GOOD + `\n<p class="sds-standfirst">Another Description.</p>`), has("carries 1 paragraph past the Subtitle"));
-  one("a tagline beside the Subtitle is a second paragraph too",
-    audit(GOOD.replace("<p class=\"sds-subtitle\">", "<p class=\"tagline\">A tagline.</p>\n<p class=\"sds-subtitle\">")), (g) => g.includes("! SOFT masthead") && g.includes("paragraph past the Subtitle"));
-  one("a Subtitle of two sentences is SOFT",
+    audit(GOOD + `\n<p class="sds-standfirst">Another Summary.</p>`), has("carries 1 paragraph past the Description"));
+  one("a tagline beside the Description is a second paragraph too",
+    audit(GOOD.replace("<p class=\"sds-subtitle\">", "<p class=\"tagline\">A tagline.</p>\n<p class=\"sds-subtitle\">")), (g) => g.includes("! SOFT masthead") && g.includes("paragraph past the Description"));
+  one("a Description of two sentences is SOFT",
     audit(GOOD.replace("reads.</p>", "reads. It is small.</p>")), has("! SOFT masthead"));
   one("and names the count", audit(GOOD.replace("reads.</p>", "reads. It is small.</p>")), has("runs to 2 sentences"));
-  one("a header with no Description is SOFT",
-    audit(GOOD.replace(/\n<p class="sds-standfirst">.*<\/p>/, "")), has("has no Description"));
-  one("a Subtitle below the Description is out of place",
+  one("a header with no Summary is SOFT",
+    audit(GOOD.replace(/\n<p class="sds-standfirst">.*<\/p>/, "")), has("has no Summary"));
+  one("a Description below the Summary is out of place",
     audit(`<h1>Know where you are.</h1>\n<p class="sds-standfirst">This page covers the core.</p>\n<p class="sds-subtitle">The core is the part every other part reads.</p>`),
-    has("the Subtitle is out of place"));
+    has("the Description is out of place"));
   // The foundation Concept page's pair is read from DEC.DEVEX.WORKSPACE.143 in the register beside the page;
   // a register without that row (every other repository) leaves the Concept page's lines to the author.
   one("a Concept page in a repository whose register has no .143 row is not held to the pair",
@@ -1316,8 +1316,8 @@ console.log("\n=== the masthead: h1, an optional p.sds-subtitle, one p.sds-stand
   one("a Concept page Title that is not the row's is SOFT, and quotes the row",
     audit("Your team's time belongs to your product.", "The probe's own subtitle, read from the row."),
     (g) => g.includes("! SOFT masthead") && g.includes("Title is not DEC.DEVEX.WORKSPACE.143's") && g.includes("Only this probe's own title."));
-  one("a Concept page Subtitle that is not the row's is SOFT",
-    audit("Only this probe's own title.", "A subtitle somebody typed."), has("Subtitle is not DEC.DEVEX.WORKSPACE.143's"));
+  one("a Concept page Description that is not the row's is SOFT",
+    audit("Only this probe's own title.", "A subtitle somebody typed."), has("Description is not DEC.DEVEX.WORKSPACE.143's"));
   one("a .143 row the check cannot read is said, never passed",
     audit("x", "y", "| DEC.DEVEX.WORKSPACE.143 | a | no pair here | b | c |\n"), has("could not be read from the row"));
 }

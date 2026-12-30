@@ -1428,10 +1428,10 @@ function renderPageBody(opts: Parameters<typeof renderPage>[0]): { html: string;
   const firstSection = lines.findIndex((_, k) => sectionAt.has(k));
   const leadLines = lines.slice(0, firstSection < 0 ? lines.length : firstSection)
     .filter((l) => !/^#\s/.test(l) && !/^`(For|Lenses):/.test(l.trim()));
-  // The first lead paragraph is the standfirst — the page's promise in one line — and the ones after it
-  // are the summary. Rendering the first with the standfirst class is what gives a construct the same
-  // masthead rhythm as an overview (the developer's rule, 2026-09-21).
-  const lead = renderBody(leadLines, findings).replace(/^(\s*)<p>/, "$1<p class=\"sds-standfirst\">");
+  // The standfirst is the page's Summary, its one opening paragraph (RULE.DEVEX.WORKSPACE.187). It is the head block's `summary` field,
+  // and a page whose body still opens on a paragraph of its own draws that paragraph in its place.
+  const opening = leadLines.some((l) => l.trim()) || typeof block.summary !== "string" ? leadLines : [block.summary];
+  const lead = renderBody(opening, findings).replace(/^(\s*)<p>/, "$1<p class=\"sds-standfirst\">");
 
   const sections: string[] = [];
   if (firstSection >= 0) {
@@ -1467,8 +1467,8 @@ function renderPageBody(opts: Parameters<typeof renderPage>[0]): { html: string;
   const statusPart = block.variant === "overview" || !block.status ? "" :
     `<span class="sds-state"><span class="sds-label">Status:</span> <span class="sds-badge sds-status sds-${String(block.status).toLowerCase()}">${STATUS_GLYPH[block.status] ?? ""} ${block.status}</span></span>`;
 
-  // The line under the title is the seat block's `description`, one plain sentence of at most 160 characters; the lead's
-  // first paragraph stays the standfirst, and the block's `summary` is a paragraph only the page draws (Q156).
+  // The line under the title is the seat block's `description`, one plain sentence of at most 160 characters, and the
+  // block's `summary` is the paragraph the standfirst draws.
   const subtitle = block.description ? `  <p class="sds-subtitle">${esc(String(block.description))}</p>\n` : "";
 
   // THE PAGE'S SHORT NAME AND ITS HEADING ARE TWO THINGS. `name` is the tab, the outline's title, the eyebrow's last segment and the index

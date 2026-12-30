@@ -182,6 +182,12 @@ const lacks = (s) => (got) => !String(got).includes(s);
     run(ws, ["page", "write", `docs/${SEAT.constructs}/01-core/thing.md`]);
     const page4 = readAt(ws, pageOf("01-core", "thing"));
     one("the first lead paragraph is the standfirst, the rest are the summary", page4, (g) => /<p class="sds-standfirst">The promise, in one line\.<\/p>\s*<p>The summary paragraph\.<\/p>/.test(g));
+    // THE STANDFIRST IS THE HEAD BLOCK'S `summary` FIELD where the body opens on its first `##` (RULE.DEVEX.WORKSPACE.187).
+    writeFileSync(join(ws, `docs/${SEAT.constructs}/01-core/thing.md`), seat("thing", "## Boundary\n\nx\n")
+      .replace(/"description": "/, '"summary": "What it is, and why you would read it.", "description": "'));
+    run(ws, ["page", "write", `docs/${SEAT.constructs}/01-core/thing.md`]);
+    one("a seat's summary is the paragraph under its description", readAt(ws, pageOf("01-core", "thing")),
+      (g) => /<p class="sds-subtitle">[^<]*<\/p>[\s\S]*<p class="sds-standfirst">What it is, and why you would read it\.<\/p>/.test(g));
 
     // A NUMBERED LIST IS A LIST. There was no case for `1.`, so it fell through to the paragraph path
     // and the reader met one run-on paragraph beginning with the characters `1.` — the order, which is

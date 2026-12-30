@@ -605,8 +605,8 @@ export function approachShape(text: string, exempt = false, closed = false): Fin
 // ---------------------------------------------------------------------------- the masthead
 
 // 05-pages.md § The masthead, and the opening (RULE.DEVEX.WORKSPACE.187, RULE.DEVEX.WORKSPACE.182).
-// The header holds the Title (`h1`), an optional Subtitle (`p.sds-subtitle`) and the Description (one
-// `p.sds-standfirst`), in that order, and nothing after the Description. Every masthead finding is SOFT
+// The header holds the Title (`h1`), an optional Description (`p.sds-subtitle`) and the Summary (one
+// `p.sds-standfirst`), in that order, and nothing after the Summary. Every masthead finding is SOFT
 // while the trees outside the foundation wait for their retrofit (the retrofit still owed); when every tree
 // audits clean, change SECOND_PARAGRAPH to RULE, because the chapter states that rule as MUST.
 const SECOND_PARAGRAPH = "SOFT";
@@ -615,7 +615,7 @@ const MASTHEAD_WHERE = "(05-pages.md § The masthead, and the opening; RULE.DEVE
 
 /**
  * The page kinds the masthead rule binds, read from a page's file name. The index of artifacts has
- * no masthead, no Subtitle and no Description, and a guide page's file name names no kind of this
+ * no masthead, no Description and no Summary, and a guide page's file name names no kind of this
  * set, so the rule reads neither.
  */
 export type MastheadKind = "concept" | "overview" | "construct" | "report" | "approach" | "preview";
@@ -630,10 +630,10 @@ export function mastheadKind(path: string): MastheadKind | null {
 const spoken = (html: string): string => flat(html).replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
 
 /**
- * The foundation Concept page's Title and Subtitle, read from `DEC.DEVEX.WORKSPACE.143` in the register that
+ * The foundation Concept page's Title and Description, read from `DEC.DEVEX.WORKSPACE.143` in the register that
  * sits beside the page. Null, and the pair is not checked, where that register carries no such row
  * (every other repository) or where no register is found at all (a partner's workspace).
- * The row writes the Title in backticks and the Subtitle in italics after *reads*; the Subtitle
+ * The row writes the Title in backticks and the Description in italics after *reads*; the Description
  * opens a sentence on the page, so its first letter is raised and a full stop closes it.
  */
 export function hubPair(path: string): { title: string; subtitle: string } | "unreadable" | null {
@@ -678,40 +678,40 @@ export function masthead(path: string, text: string, kind: MastheadKind | null =
   const subtitles = parts.filter((p) => p.role === "subtitle");
   const standfirsts = parts.filter((p) => p.role === "standfirst");
   const paragraphs = parts.filter((p) => p.role !== "h1");
-  // One Subtitle and one Description are the header's whole allowance of paragraphs; anything past
+  // One Description and one Summary are the header's whole allowance of paragraphs; anything past
   // that is a second paragraph, whatever its class says it is.
   const allowed = Math.min(subtitles.length, 1) + Math.min(standfirsts.length, 1);
   if (paragraphs.length > allowed) {
     const extra = paragraphs.length - allowed;
     out.push([SECOND_PARAGRAPH, `the header carries ${extra} paragraph${extra > 1 ? "s" : ""} past the ` +
-      "Subtitle and the Description — the Description is one paragraph, and nothing follows it in the " +
+      "Description and the Summary — the Summary is one paragraph, and nothing follows it in the " +
       `header ${MASTHEAD_WHERE} · fold the rest into the first section`]);
   }
   if (!standfirsts.length && kind !== "approach")
-    out.push([MASTHEAD, `the header has no Description — one \`p.sds-standfirst\` under the Title and the Subtitle ${MASTHEAD_WHERE}`]);
+    out.push([MASTHEAD, `the header has no Summary — one \`p.sds-standfirst\` under the Title and the Description ${MASTHEAD_WHERE}`]);
 
   const order = parts.map((p) => p.role);
   const h1At = order.indexOf("h1"), subAt = order.indexOf("subtitle"), leadAt = order.indexOf("standfirst");
   if (subAt >= 0 && (subAt < h1At || (leadAt >= 0 && subAt > leadAt)))
-    out.push([MASTHEAD, `the Subtitle is out of place — it sits directly under the \`h1\` and above the Description ${MASTHEAD_WHERE}`]);
+    out.push([MASTHEAD, `the Description is out of place — it sits directly under the \`h1\` and above the Summary ${MASTHEAD_WHERE}`]);
 
   if (subtitles.length) {
     const count = spoken(subtitles[0].html).split(/(?<=[.!?])\s+(?=\S)/).filter((s) => words(s).length).length;
     if (count > 1)
-      out.push([MASTHEAD, `the Subtitle runs to ${count} sentences — it is one sentence, in plain language ${MASTHEAD_WHERE}`]);
+      out.push([MASTHEAD, `the Description runs to ${count} sentences — it is one sentence, in plain language ${MASTHEAD_WHERE}`]);
   }
 
   if (kind === "concept") {
     const pair = hubPair(path);
     if (pair === "unreadable")
-      out.push([MASTHEAD, "DEC.DEVEX.WORKSPACE.143 is in the register and its Title or Subtitle could not be read from the row — " +
-        "the row writes the Title in backticks and the Subtitle in italics after *reads*"]);
+      out.push([MASTHEAD, "DEC.DEVEX.WORKSPACE.143 is in the register and its Title or Description could not be read from the row — " +
+        "the row writes the Title in backticks and the Description in italics after *reads*"]);
     else if (pair) {
       const h1 = parts.find((p) => p.role === "h1");
       if (!h1 || spoken(h1.html) !== pair.title)
         out.push([MASTHEAD, `the foundation Concept page's Title is not DEC.DEVEX.WORKSPACE.143's, word for word — "${pair.title}" ${MASTHEAD_WHERE}`]);
       if (!subtitles.length || spoken(subtitles[0].html) !== pair.subtitle)
-        out.push([MASTHEAD, `the foundation Concept page's Subtitle is not DEC.DEVEX.WORKSPACE.143's, word for word — "${pair.subtitle}" ${MASTHEAD_WHERE}`]);
+        out.push([MASTHEAD, `the foundation Concept page's Description is not DEC.DEVEX.WORKSPACE.143's, word for word — "${pair.subtitle}" ${MASTHEAD_WHERE}`]);
     }
   }
   return out;
