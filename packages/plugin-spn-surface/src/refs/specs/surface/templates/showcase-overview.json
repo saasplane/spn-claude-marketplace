@@ -7,8 +7,8 @@
   "isSharedEdge": true,
   "head": {
     "maxHeight": {
-      "1440": 450,
-      "390": 633
+      "1440": 840,
+      "390": 1220
     },
     "role": "MEDIUM"
   },
@@ -22,7 +22,7 @@
     {
       "part": "hero",
       "container": "INTRO_HERO.WORDS_ALONE",
-      "maxScreens": 0.75,
+      "maxScreens": 1.45,
       "maxItems": null
     },
     {
@@ -75,7 +75,7 @@
     {
       "value": "head.maxHeight",
       "from": "LANGUAGE",
-      "ref": "the base language's recipe SHOWCASE_OVERVIEW (categories.RESOURCES.PAGES.values.recipes): the hero stands at most 0.5 screen, of 900 px at 1440 and 844 at 390; measured 2026-12-29 on the fixed sites at 1440x900 and 390x844: an overview's head ends at 499 px at 1440; at 390 the head may stand 0.75 of the 844 px screen (633 px), since a phone stacks the head's words, its facts and its two actions in one column and the head still ends in the first screen; the desktop's height stays the measure (12-29 review: the Home's words-alone hero is 583 px at 390, a sample's opening 449-514 px, a package Home's head about 600 px)"
+      "ref": "MEASURED 2026-12-30: a package's Home is a marketing head in LG room with its picture beside the words, 740-836 px at 1440 and 1076-1217 at 390 across the five packages; the lists (Packages, Sample apps, Resource sites, a group's Overview) stand well inside it (the developer, 12-30: the head breathes)"
     },
     {
       "value": "text",
