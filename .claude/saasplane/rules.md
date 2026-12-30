@@ -5,7 +5,7 @@
 Version-matched inventory of this repo for agents. Standards and flows ship with the
 saasplane plugins (spn-devex, spn-product); this file pins what this repo uses.
 
-This repository declares **CLAUDE_MARKETPLACE** in `sprepo.json`, and everything
+This repository declares **CLAUDE_MARKETPLACE** in `spn.devex.repo.json`, and everything
 below is read from a SaaS Plane manifest. A stack's own files are read only where the claim
 names that stack.
 
@@ -19,7 +19,7 @@ names that stack.
 
 The `spnutils` groups this repository's world (`CLAUDE_MARKETPLACE`) uses — `repo` — read from the program itself. `<x>` is required, `[x]` is optional; `spnutils <command> --help` lists every option. Where an argument or option takes a closed set of values, the line under the command lists them.
 
-- `spnutils repo agent-sync` — Converges this repo for SaaS Plane agents and its delivery path: the marketplace registration, the plugins its sprepo.json implies, the managed CLAUDE.md block and the generated rules beside it, the checks workflow, CODEOWNERS and SECURITY.md its world gets, and any installed plugin that has drifted from the marketplace. One path, whether the repo was wired before or not
+- `spnutils repo agent-sync` — Converges this repo for SaaS Plane agents and its delivery path: the marketplace registration, the plugins its spn.devex.repo.json implies, the managed CLAUDE.md block and the generated rules beside it, the checks workflow, CODEOWNERS and SECURITY.md its world gets, and any installed plugin that has drifted from the marketplace. One path, whether the repo was wired before or not
 - `spnutils repo backmerge <branch>` — Merge the branch named into each permanent branch below it, in order, down to develop — main to uat, uat to qa, qa to develop — one pull request each, merged by a merge commit; one that already holds the fix is skipped; a conflict stops the command
 - `spnutils repo create <name>` — Create the repository in the bound SCM if absent, then converge it — branches, protections, the checks its world requires, team access
 - `spnutils repo docs concept` — Make CONCEPT.md from the six Purpose pages and the domain READMEs: the sections it owns are written again, the head and the sections after Domains stay as they are
@@ -44,4 +44,4 @@ _This repository has no Test and verify guide — none matches `content/guides/p
 - Contracts are the only cross-module surface.
 - Standards ship with the spn plugins (spn-devex, spn-product); do not restate them per repo.
 
-_Refresh this file anytime with `spnutils repo agent-sync` — a pure reference refresh from this repo's sprepo.json; it never parses code._
+_Refresh this file anytime with `spnutils repo agent-sync` — a pure reference refresh from this repo's spn.devex.repo.json; it never parses code._
