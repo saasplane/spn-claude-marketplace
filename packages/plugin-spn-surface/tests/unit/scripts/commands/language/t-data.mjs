@@ -29,7 +29,7 @@ const put = (file, value) => { mkdirSync(resolve(file, ".."), { recursive: true 
 // A catalogue in the in-memory shape the checks read, and a small language in the folder's shape.
 const catalogue = {
   outline: { categories: { MARKETPLACE: { family: "SITE", person: "SEEKER" }, PORTAL: { family: "APP", person: "INDIVIDUAL" } } },
-  categories: { MARKETPLACE: { PAGES: [{ code: "MARKET_ITEM" }, { code: "MARKET_SEARCH" }] }, PORTAL: { PAGES: [{ code: "HOME_APP" }] } },
+  categories: { MARKETPLACE: { PAGES: [{ code: "MARKET_ITEM" }, { code: "MARKET_SEARCH" }] }, PORTAL: { PAGES: [{ code: "APP_HOME" }] } },
 };
 const spec = { name: "demo", extends: "base", categories: { MARKETPLACE: {}, PORTAL: {} } };
 const types = { types: [

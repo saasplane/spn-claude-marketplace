@@ -39,9 +39,9 @@ ok("[MKT.SCRIPTS.770] an internal link resolves by the dataset's code to its fil
 ok("[MKT.SCRIPTS.770] a link whose file is not there, an old {repo}/{path} link, and a URL, resolve to no file", linkedFile("dataset:spn-foundation-surface/none/spdl.json", join(root, "ws", "repo")) === null && linkedFile("dataset:spn-foundation/data/sites/spn-foundation-surface/assets/languages/atelier/spdl.json", join(root, "ws", "repo")) === null && linkedFile(url, join(root, "ws", "repo")) === null);
 
 console.log("=== flows — each step names a page the catalogue holds");
-const catalogue = { categories: { MARKETPLACE: { PAGES: [{ code: "MARKET_ITEM" }, { code: "MARKET_SEARCH" }] }, PORTAL: { PAGES: [{ code: "HOME_APP" }] } } };
+const catalogue = { categories: { MARKETPLACE: { PAGES: [{ code: "MARKET_ITEM" }, { code: "MARKET_SEARCH" }] }, PORTAL: { PAGES: [{ code: "APP_HOME" }] } } };
 const flow = (steps, extra = {}) => ({ code: "BUY", title: "Buy", description: "A seeker buys.", steps, ...extra });
-const good = { categories: { MARKETPLACE: { flows: [flow([{ page: "MARKET_SEARCH", line: "Searches." }, { page: "MARKET_ITEM", line: "Opens one." }])] } }, flows: [flow([{ page: "MARKETPLACE.MARKET_ITEM", line: "Opens one." }, { page: "PORTAL.HOME_APP", line: "Lands home." }])] };
+const good = { categories: { MARKETPLACE: { flows: [flow([{ page: "MARKET_SEARCH", line: "Searches." }, { page: "MARKET_ITEM", line: "Opens one." }])] } }, flows: [flow([{ page: "MARKETPLACE.MARKET_ITEM", line: "Opens one." }, { page: "PORTAL.APP_HOME", line: "Lands home." }])] };
 ok("[MKT.SCRIPTS.771] a language whose flows name pages the catalogue holds has no problem", checkFlows(good, catalogue).length === 0, checkFlows(good, catalogue).join("; "));
 const unknown = { categories: { MARKETPLACE: { flows: [flow([{ page: "MARKET_NOPE", line: "x" }])] } } };
 ok("[MKT.SCRIPTS.771] a flow naming an unknown page is refused, naming the flow and the page", /categories\.MARKETPLACE\.flows\[0\] BUY step 1 names the page `MARKET_NOPE`/.test(checkFlows(unknown, catalogue).join("\n")), checkFlows(unknown, catalogue).join("; "));
@@ -49,7 +49,7 @@ const journey = { flows: [flow([{ page: "MARKET_ITEM", line: "x" }])] };
 ok("[MKT.SCRIPTS.771] a journey must name CATEGORY.PAGE", /names no category/.test(checkFlows(journey, catalogue).join("\n")));
 const bare = { categories: { PORTAL: { flows: [{ code: "X", title: "", description: "d", steps: [] }] } } };
 ok("[MKT.SCRIPTS.771] a flow with no title and no steps is refused", /has no `title`/.test(checkFlows(bare, catalogue).join("\n")) && /has no steps/.test(checkFlows(bare, catalogue).join("\n")));
-const prose = { categories: { PORTAL: { flows: [flow([{ page: "HOME_APP" }])] } } };
+const prose = { categories: { PORTAL: { flows: [flow([{ page: "APP_HOME" }])] } } };
 ok("[MKT.SCRIPTS.771] a step with no line is refused: a flow is never prose with directives", /says no `line`/.test(checkFlows(prose, catalogue).join("\n")));
 
 console.log(failed ? `\n  ${failed} of ${total} FAILED` : `\n  all ${total} passed`);
