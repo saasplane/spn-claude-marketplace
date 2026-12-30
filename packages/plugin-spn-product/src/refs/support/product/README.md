@@ -95,4 +95,4 @@ Each kind of product page has one seat in the product's lead repository, and the
 
 ## Where it stops
 
-It does not say how a page is written (the Ideate stage and the four skills of this plugin), how a payment is taken or a plan billed (a payments provider and the planned Subscriptions module), what a measure is (`../analytics/measures.md`) nor how a screen is built (the surface plugin).
+It does not say how a page is written (the Ideate stage and the skills of this plugin), how a payment is taken or a plan billed (a payments provider and the planned Subscriptions module), what a measure is (`../analytics/measures.md`) nor how a screen is built (the surface plugin).

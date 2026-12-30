@@ -48,7 +48,7 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 
 **Write each journey's demo scenario and its cast at shape, before any record.** A scenario is a happy path and one blocked or empty path, from the partner's own domain; the dataset is sized by the scenarios it plays and never by a row count (`RULE.SUPPORT.APPS.356` · MUST · skill:spn-devex/build). The cast and the scenarios are what the dataset steps below, and the Surface site's samples, are written from.
 
-**Sample data for the partner is written in the partner's own domain, as a dataset with a timeline.** Set its `referenceDate`; write each story date as a `ref` stamp (`ref-24d`, `ref+2d@10:00`) and keep real days fixed; write history with a script; give every record its `id` and `isActive`; and finish with `spnutils data dataset check`. The dataset's form and commands are the Data refs' (`refs/support/data/datasets.md`, spn-apps).
+**Sample data for the partner is written in the partner's own domain, as a dataset with a timeline.** Set its `referenceDate`; write each story date as a `ref` stamp (`ref-24d`, `ref+2d@10:00`) and keep real days fixed; write history with a script; give every record its `id` and `isActive`; and finish with `spnutils data validate`. The dataset's form and commands are the Data refs' (`refs/support/data/datasets.md`, spn-apps).
 
 ## The website and its legal pages
 

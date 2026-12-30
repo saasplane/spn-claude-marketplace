@@ -38,11 +38,11 @@ Read each page against the ref that states it, and report a finding only where a
 | journeys | one audience each; surfaces named; each step reaches a behaviour row |
 | requirements | original words beside the planned rows; acceptance stated by the product |
 | design | each new or changed screen has an approved tree |
-| goals | each is what the product aims for in a period, naming its measures by Analytics' word, which way each is better and a wrong-if; a target only where a number is held; none defines a measure |
+| goals | each fits the form the product ships in (`ships.md`): a goal its form does not start from, such as sign-ups for a library, is a finding that names the form's own set; each is what the product aims for in a period, naming its measures by Analytics' word, which way each is better and a wrong-if; a target only where a number is held; none defines a measure |
 | offer | who pays, the plans, what each includes and costs, written once; no plan, price or claim elsewhere that the offer does not hold; nothing claims a plan is billed while Subscriptions is planned |
 | readings | each figure names its source and the date it was read, one of the four marks; a missed measure raised a question |
 | documents | each business document is drawn from the offer and the readings, dated, each figure sourced; none states a figure, name or claim they do not hold |
-| repository | the starting files are there; the pages sit in the workspace repository and no code repository holds a purpose |
+| repository | the starting files are there; a product's purpose sits in its lead repository, and the workspace repository holds the organization's purpose and the map of its products (`RULE.SUPPORT.PRODUCT.002` · MUST · skill:spn-product/shape); a repository that is a part of a product holds its own Why and How and links up |
 
 **A plan sweep reads every page that speaks about money or a figure, and refuses any figure that carries no mark of its source** (`RULE.SUPPORT.PRODUCT.050` · MUST · skill:spn-product/review): a price, a plan limit, a market size, a goal's number. A document that states revenue, traction, a customer name, a forecast or a legal claim the pages and readings do not hold is Blocked (`RULE.SUPPORT.PRODUCT.053` · MUST · skill:spn-product/review).
 

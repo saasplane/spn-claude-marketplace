@@ -1,6 +1,6 @@
 ---
 name: brief
-description: Ideate stage - research a partner's industry lens by lens from named, dated sources, and write the industry brief into the purpose part of the workspace repository; refresh a part that has gone stale. Use when a partner describes its business and no brief exists yet, before the boundary of a concept is drawn, when a lens needs an industry fact the brief does not hold, when a goal needs a measure or a research source, or when a part of the brief is older than the work leaning on it.
+description: Ideate stage - research a partner's industry lens by lens from named, dated sources, and write the industry brief where it is owned: the organization's in the workspace repository, a product's own segment in its lead repository; refresh a part that has gone stale. Use when a partner describes its business and no brief exists yet, before the boundary of a concept is drawn, when a lens needs an industry fact the brief does not hold, when a goal needs a measure or a research source, or when a part of the brief is older than the work leaning on it.
 ---
 <!-- spn:plugin
 {
@@ -32,7 +32,7 @@ description: Ideate stage - research a partner's industry lens by lens from name
 
 ## What you do
 
-1. **Read what is already written.** Open the partner's purpose part in the workspace repository first. A part that exists and is current is read, never researched again.
+1. **Read what is already written.** Open the organization's purpose in the workspace repository, and the product's in its lead repository (`RULE.SUPPORT.PRODUCT.002` · MUST · skill:spn-product/shape), first. A part that exists and is current is read, never researched again.
 2. **Go lens by lens.** Each lens learns its share of the industry for its own discipline. `refs/devex/agent/lenses.md` (spn-devex) says which lens learns what, and its file says what that lens knows. Wear one lens at a time; a view that must be able to block is a fresh `spn-panel`.
 3. **Research from named sources.** Look the industry up on the internet and read a source whole before relying on it. A research source is a name, what it said and the date it was read.
 4. **Map it onto the constructs.** The domain model becomes domains and modules, a rule becomes a control, a workflow becomes a journey, a measure becomes a goal's measure, an industry word becomes a term. Say where each lands.
