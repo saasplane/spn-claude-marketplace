@@ -186,7 +186,7 @@ const pascal = (code: string): string => code.toLowerCase().split("_").map((word
  * What a language reads of its data when the folder holds a dataset in the fixed form: `dataset.json`, `definitions.json`,
  * `records/<type>/<id>.json` (or `records/<type>.json` for one file of a type), `assets.json` and `assets/`. A record type's code is upper snake
  * and its file name lowercase-dash with the plural dropped; every record carries `id` and `isActive`. The problems are what a language
- * refuses of that form before `spnutils data dataset check` reads the rest.
+ * refuses of that form before `spnutils data validate` reads the rest.
  */
 export function loadDatasetForm(folder: string): { data: LanguageData; problems: string[] } {
   const problems: string[] = [];

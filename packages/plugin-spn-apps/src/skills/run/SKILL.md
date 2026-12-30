@@ -98,7 +98,7 @@ below is what it produces today, and a kind added later needs no row of its own.
 | `release` | what publishes | **the repository's, never a node's** — `-p` is refused (`DEC.SUPPORT.APPS.034`) |
 | `dev` · `start` · `stop` | what publishes nothing | `pnpm dev --mode API` on a kind that declares modes |
 | `migrate` | what owns a schema | `pnpm migrate up` · `down` · `list` · `pending` · `status` · `generate` |
-| `codegen` | `CLIENT_API` | `pnpm codegen api-client` |
+| `gen` | `CLIENT_API` | `pnpm gen` |
 
 **As `package.json` scripts, `lint`, `prettier`, `test:<tier>`, `build:test`, `preview` and
 `release:verified` are retired spellings.** `test:<tier>` remains only as the inferred nx target
@@ -139,7 +139,7 @@ development bundle from a production one instead of guessing.
 | unit tests, everywhere | `npx nx run-many -t test:unit --all` |
 | check everything | `npx nx run-many -t check --all` |
 | the contract suite | `npx nx run <client>:test:contract` |
-| rebuild after a contract change | `pnpm --filter <client> codegen api-client` then `npx nx run-many -t build --all` |
+| rebuild after a contract change | `pnpm --filter <client> gen` then `npx nx run-many -t build --all` |
 
 ## The four things nx does not own
 
@@ -279,7 +279,7 @@ npx nx run-many -t test:unit --all --run <run>   # every unit suite, under one r
 
 **FE journeys**: `pnpm build test` → `pnpm start` → `spnutils apps test journey <run> <node>`, then `--phase serialized` and `--phase window` under the same run name where the node carries those cases — after the BE suite, on a quiesced stack (no concurrent resets/builds), with the stack seeded.
 
-Codegen freshness comes before any suite. Run `spnutils apps gen-validators <pkg>` for packages with edited `contract/states/**`. Run `spnutils apps gen-barrel <pkg>` for lib packages that gained/lost files — never apps, never the API client.
+Codegen freshness comes before any suite. Run `spnutils apps gen validators <pkg>` for packages with edited `contract/states/**`. Run `spnutils apps gen barrel <pkg>` for lib packages that gained/lost files — never apps, never the API client.
 
 Each gate runs at exactly one placement, and none is inferred from another: a passing build says nothing about structure, and a passing lint says nothing about tests. The unit, component and integration suites of the nodes a change touches run before the commit; a contract tier needs real resources, so it runs scoped, in the pull request; journeys need a quiesced running stack, so they run after the branch is deployed to its rung and never on a machine mid-work. A commit's own check stays offline.
 

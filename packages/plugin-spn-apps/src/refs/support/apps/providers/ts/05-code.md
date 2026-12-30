@@ -32,10 +32,10 @@
 | --- | --- |
 | named exports only | a symbol has one spelling |
 | one barrel, at the package root | a consumer has exactly one import path per symbol |
-| no barrel-only `index.ts` in a subfolder | a second path for one symbol, which `gen-barrel` does not maintain |
+| no barrel-only `index.ts` in a subfolder | a second path for one symbol, which `gen barrel` does not maintain |
 | never re-export another package's symbols | forwarding hides which package owns a symbol and leaks its surface through yours |
 
-**The root barrel is generated.** Run `spnutils apps gen-barrel <package>` after adding a file rather than editing it. Importing and using another package's symbols is fine; re-publishing them is not.
+**The root barrel is generated.** Run `spnutils apps gen barrel <package>` after adding a file rather than editing it. Importing and using another package's symbols is fine; re-publishing them is not.
 
 **Within one package, import relatively.** Routing through your own barrel works and risks a circular import.
 
@@ -136,13 +136,13 @@ export interface IDSListProps extends IDSBaseProps, IDSGridColumns {} // ❌ a l
 
 ### Field validation tags
 
-**Attach a constraint to a contract field with a same-line JSDoc tag** — `@min`, `@maxLength`, `@pattern`, `@minItems`. `spnutils apps gen-validators` reads them and emits the matching validator chain, so the contract source stays the one source.
+**Attach a constraint to a contract field with a same-line JSDoc tag** — `@min`, `@maxLength`, `@pattern`, `@minItems`. `spnutils apps gen validators` reads them and emits the matching validator chain, so the contract source stays the one source.
 
 ## Comments
 
 **Intent is a JSDoc block; rationale is a line comment.** That is the whole of the rendering, and it is not a style preference — the harvester reads block comments and nothing else, so a published declaration described with `//` has a description that never leaves the file.
 
-**Intent is one line, present tense, saying what the caller achieves.** Write it when the item is created, on a contract service method, an exported UI component, or a CLI command's own description. `spnutils apps gen-symbols` harvests it into the symbol index, and a surface without intent is one an agent must open files to understand.
+**Intent is one line, present tense, saying what the caller achieves.** Write it when the item is created, on a contract service method, an exported UI component, or a CLI command's own description. `spnutils apps gen symbols` harvests it into the symbol index, and a surface without intent is one an agent must open files to understand.
 
 **Rationale sits above the surprising line, in the smallest scope containing it**, and states the consequence. Worth a line: a vendor quirk worked around, a required ordering, a deliberate trade, a deviation with its reason, a non-obvious absence.
 
