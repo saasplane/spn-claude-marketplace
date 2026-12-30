@@ -16,7 +16,8 @@
 // suites run and no run file is written, because a reader is always told which run to read. A case
 // with no id in its title proves nothing to the register and is counted only here.
 
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
+import { cpus } from "node:os";
 import { readdirSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { recordRun, resultsOf, runNameOf, takeAppend } from "../../plugin-support-lib/tests/helpers/run-file.mjs";
@@ -59,24 +60,33 @@ const TIER = "UNIT";
 // skipped cases never reads as if everything ran.
 const SKIP_LINE = /^\s*SKIP (\d+)\s*(.*)$/;
 
+// SUITES RUN SIDE BY SIDE, each a process of its own with fixtures of its own: a third of the machine's cores, at most four, or the ceiling `SPN_TEST_WORKERS` gives. The
+// results are read and printed in the suites' own order, so a run reads the same whatever finished first.
+const WORKERS = Math.max(1, Number(process.env.SPN_TEST_WORKERS) || Math.min(4, Math.floor(cpus().length / 3)));
+const ran = new Array(suites.length);
+let next = 0;
+const worker = async () => {
+  while (next < suites.length) {
+    const at = next++;
+    // stderr is DISCARDED, not inherited. `stop` writes its warnings there, so a suite exercising it
+    // prints a fixture's findings into this summary as though they were this run's.
+    ran[at] = await new Promise((done) => execFile(process.execPath, [resolve(HERE, suites[at])], { encoding: "utf8", maxBuffer: 1 << 28 },
+      (error, stdout) => done({ out: String(stdout ?? ""), code: error ? (typeof error.code === "number" ? error.code : 1) : 0 })));
+  }
+};
+await Promise.all(Array.from({ length: Math.min(WORKERS, suites.length) }, worker));
+
 let failed = 0;
 let cases = 0;
 let skipped = 0;
 let skippingSuites = 0;
 const results = [];
-for (const suite of suites) {
-  let out = "";
+for (const [at, suite] of suites.entries()) {
   // THE EXIT CODE IS THE VERDICT, and the summary line only says how many cases there were. Judging
   // on the text alone read a suite that exits 1 while printing `all N passed` as green, and a suite
   // that passes in different words as red. A runner that can disagree with its own suites is a
   // runner nobody can use to prove anything.
-  let code = 0;
-  try {
-    // stderr is DISCARDED, not inherited. `stop` writes its warnings there, so a suite exercising it
-    // prints a fixture's findings into this summary as though they were this run's.
-    out = execFileSync(process.execPath, [resolve(HERE, suite)],
-      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
-  } catch (error) { out = String(error.stdout ?? ""); code = error.status ?? 1; }
+  const { out, code } = ran[at];
   const tail = out.trimEnd().split("\n").at(-1).trim() || "CRASHED";
 
   results.push(...resultsOf(out, TIER));
