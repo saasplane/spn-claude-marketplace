@@ -1,6 +1,6 @@
 ---
 name: bootstrap
-description: Open the door of an empty workspace and start a partner's new platform short - three paths (start a new platform, join an existing one, just look around); for a new platform a few questions in chat, then 001, the organization and its first product, written from the layout data, and 002, that product's first build, when the partner takes it, the ground's accounts checked when the work first needs each, and each answer recorded once; at the first build the acts that bring the organization up, make and release the estate, create the platform repo and its skeletons, name the provider keys and run the stack; for a joiner one question, then the workspace, the clones, the sign-ins, the running stack and an onboarding read. Use when the workspace holds no sprepo.json at all, when someone is starting a new organization or platform from nothing, when a new developer is joining a team's platform from a fresh workspace, or when the session orientation reports day-0 mode. Interactive by design - you ask, they answer, and no act runs on an answer nobody gave. Stack-agnostic. It also brings the local stack up again after a reset (the layers in order, a hosted vendor as a module, the destructive operations, diagnosing) and wires the workspace one level above the repo (workspace commands, the saasplane env, when work earns a workstream).
+description: Open the door of an empty workspace and start a partner's new platform short - three paths (start a new platform, join an existing one, just look around); for a new platform a few questions in chat, then 001, the organization and its first product, written from the layout data, and 002, that product's first build, when the partner takes it, the ground's accounts checked when the work first needs each, and each answer recorded once; at the first build the acts that bring the organization up, make and release the estate, create the platform repo and its skeletons, name the provider keys and run the stack; for a joiner one question, then the workspace, the clones, the sign-ins, the running stack and an onboarding read. Use when the workspace holds no spn.devex.repo.json at all, when someone is starting a new organization or platform from nothing, when a new developer is joining a team's platform from a fresh workspace, or when the session orientation reports day-0 mode. Interactive by design - you ask, they answer, and no act runs on an answer nobody gave. Stack-agnostic. It also brings the local stack up again after a reset (the layers in order, a hosted vendor as a module, the destructive operations, diagnosing) and wires the workspace one level above the repo (workspace commands, the saasplane env, when work earns a workstream).
 ---
 <!-- spn:plugin
 {
@@ -24,7 +24,7 @@ description: Open the door of an empty workspace and start a partner's new platf
 
 **Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes. **Read [`refs/devex/function/bootstrap.md`](../../refs/devex/function/bootstrap.md) too**: it restates the door, the ground, the foundation workstream and the joining path this walk carries out.
 
-Scan the workspace root, find no `sprepo.json` anywhere, and you are on day zero. You have no code to pattern-match against, and that is the condition this walk is written for. What you do have is the standards, the published packages, the shape every platform here already takes, and **the layout data**, `refs/devex/workspace/foundation-layout.json`, which holds one part for each short workstream of a new platform; a workstream reads only its own part.
+Scan the workspace root, find no `spn.devex.repo.json` anywhere, and you are on day zero. You have no code to pattern-match against, and that is the condition this walk is written for. What you do have is the standards, the published packages, the shape every platform here already takes, and **the layout data**, `refs/devex/workspace/foundation-layout.json`, which holds one part for each short workstream of a new platform; a workstream reads only its own part.
 
 **The person types the install, `spnutils workspace init <code> --name "<Name>"`, and nothing else.** They installed the toolchain and `spnutils`, signed in to GitHub and the registry, ran `workspace init` in an empty folder and opened VS Code with Claude Code there. From here every skill and every `spnutils` command is yours to run (`RULE.DEVEX.FUNCTION.105` · MUST · skill:spn-devex/bootstrap). Never ask them to type one.
 
@@ -99,9 +99,9 @@ Write these in order, before the founder is asked anything more (`RULE.DEVEX.FUN
    spn-devex workstream layout write {NNN} --part organization --known "1.1=<who it is for, in their words>" --known "1.2=<the product sentence>"
    ```
 
-   Every other section is written `PENDING` with its Needed and its Waits on. The layout is kept beside the workstream's record, and the command prints one `spn-devex workstream page add {NNN} --title … --summary …` line for each part of the layout.
-3. **The pages**, by the lines it printed, each run as printed. Each part of a page is added after by `workstream part add <page-id> --kind <kind> --title <text>`. A partner's older arc-shaped workstream, which `open` still reads, prints `arc edit` lines instead, and those are run the old way.
-4. **The decisions**, one `spn-devex workstream decision add {NNN} --kind QUESTION --answered --words <text> --binds <part-id>` for each part, saying the layout opened it, which is the ideate proposal (`RULE.DEVEX.WORKSPACE.539` · MUST · skill:spn-devex/bootstrap). None of them is empty, because every section names what it waits on.
+   Every other section is written `PENDING` with its Needed and its Waits on. The layout is kept beside the workstream's record, and the command prints one `spn-devex workstream page add {NNN} --domain CUSTOM --title … --summary …` line for each part of the layout: a custom page, until its text moves into a domain's page.
+3. **The pages**, by the lines it printed, each run as printed. A domain's page is added with `workstream page add {NNN} --domain <DOMAIN> --title <text>`, and each thing it delivers after by `workstream deliverable add <page-id> --kind <kind> --title <text>`. A partner's older arc-shaped workstream, which `open` still reads, prints `arc edit` lines instead, and those are run the old way.
+4. **The decisions**, one `spn-devex workstream decision add {NNN} --kind QUESTION --answered --words <text> --binds <page-id>` for each page, saying the layout opened it, which is the ideate proposal (`RULE.DEVEX.WORKSPACE.539` · MUST · skill:spn-devex/bootstrap). None of them is empty, because every section names what it waits on.
 5. **The previews.** The ideate preview holds the Ground table and the flow round by round, each section with Known, Needed and Waits on; each arc's preview holds its tree of where it lands, each leaf `— not yet decided`. Start each with `spn-devex docs page add arc <path>` and take out every slot it does not fill.
 6. **The Plan rows**: `spn-devex docs cycles write {NNN}`. No stamp is kept on a Plan row, and `spn-devex workstream state check {NNN}` then reads no finding.
 
@@ -149,7 +149,7 @@ Name every section the answer fills, across rounds and arcs, so it is cited wher
 
 **The foundation leaves each module's inside to when that module is built.** A module's states, contract, schema and journeys are decided then, and the follow-ups arc names the workstreams that take them.
 
-**The brand is asked in the organization's workstream**, section 2.2: colour, greys, typefaces, references and media kinds, and every answer may be *not yet*. The first product's read-back then names each app's colours, or *the design system's own look until you have one*. Each web app's surface categories, `MARKETING`, `RESOURCES`, `MARKETPLACE`, `DASHBOARD` or `PORTAL`, are read from the person the app is for (no new question is asked); the scaffold writes its `spsurface.json` naming the partner's language, and its `src/spn.surface.json` with a theme for each category, the app's own and never written from the language.
+**The brand is asked in the organization's workstream**, section 2.2: colour, greys, typefaces, references and media kinds, and every answer may be *not yet*. The first product's read-back then names each app's colours, or *the design system's own look until you have one*. Each web app's surface categories, `MARKETING`, `RESOURCES`, `MARKETPLACE`, `DASHBOARD` or `PORTAL`, are read from the person the app is for (no new question is asked); the scaffold writes its `spn.surface.json` naming the partner's language, and its `src/spn.surface.app.json` with a theme for each category, the app's own and never written from the language.
 
 ## The estate and product questions, asked in their own workstreams
 
@@ -265,11 +265,11 @@ The organization's workstream, 001, ends on its read-back, which covers the firs
 The acts run in the first build workstream, after 001's go. The repositories come from the answers, not always two. The usual shape, one team and no infra material of its own, makes two, and the estate one comes first. It carries a package for the organization and one for the platform.
 
 ```
-{org}-infra/                        sprepo.json  { type: INFRA }
-  packages/infra-organization/        spinfrapkg.json
-  packages/infra-platform-{spc}/      spinfrapkg.json
+{org}-infra/                        spn.devex.repo.json  { type: INFRA }
+  packages/infra-organization/        spn.infra.package.json
+  packages/infra-platform-{spc}/      spn.infra.package.json
 
-{org}-{platform}-ts/                sprepo.json  { type: APPS, stack: TS,
+{org}-{platform}-ts/                spn.devex.repo.json  { type: APPS, stack: TS,
                                         infra: { organization: pkg@ver,
                                                  platform:     pkg@ver } }
 ```
@@ -291,13 +291,13 @@ The acts run in the first build workstream, after 001's go. The repositories com
 **The scaffold writes both files in the three-level form, and a person adds rows only for a need** (`RULE.SUPPORT.INFRA.176` · MUST · skill:spn-infra/implement). Each level declares `resources`, `apps`, `modules` and `artifacts` in one grammar; the template writes each level's static pair, and every list starts empty. Nothing that is not declared is created, so a fresh estate costs only its static pairs.
 
 ```jsonc
-// packages/infra-organization/src/spestate.json — the organization level
+// packages/infra-organization/src/spn.infra.estate.json — the organization level
 "resources": { "organization": { "static": { "public": { "lifecycle": [] }, "private": { "lifecycle": [] } } } },
 "apps":      { "organization": [] },
 "modules":   { "organization": [] },
 "artifacts": { "organization": { "sites": [], "datasets": [] } }
 
-// packages/infra-platform-{spc}/src/spestate.json — the shared level (once for each workload) and each environment
+// packages/infra-platform-{spc}/src/spn.infra.estate.json — the shared level (once for each workload) and each environment
 "resources": { "shared":      { "static": { "public": { "lifecycle": [] }, "private": { "lifecycle": [] } } },
                "environment": { "database": {…}, "cache": {…}, "queue": {…}, "storage": {…},
                                 "static": { "public": { "lifecycle": [] }, "private": { "lifecycle": [] } },
@@ -383,11 +383,11 @@ Day zero is not a switch. It is the first rung of a ladder, and you work out whi
 
 | Rung | What the ground shows | What you offer next |
 | --- | --- | --- |
-| 0 · empty | No `sprepo.json` anywhere, no open organization workstream | The door |
+| 0 · empty | No `spn.devex.repo.json` anywhere, no open organization workstream | The door |
 | 0b · organization open | An `open/{NNN}-organization` folder with sections still Pending | The next Pending section, from `layout show`; never question one again |
 | 1 · estate only | One `INFRA` repo. Packages present, nothing released | Finish the organization package, then the platform one, then release and stage the pins |
 | 2 · repos, no concept | An `APPS` repo exists. No `CONCEPT.md` at its root | `ideate` — boundary, domains, surfaces, one agreed block at a time |
-| 3 · concept, few projects | `CONCEPT.md` present. Very few `spkind.json` below it | `new` — the projects the concept implies, each kind from the closed set |
+| 3 · concept, few projects | `CONCEPT.md` present. Very few `spn.apps.kind.json` below it | `new` — the projects the concept implies, each kind from the closed set |
 | 4 · building | Apps and modules present, suites running | The contract-first loop, and the review gate each contract change opens |
 | 5 · never run locally | Code present. No local estate state, nothing pinned | the local stack, below — the layers in order, and what each one owns |
 | 6 · running, not deployed | Local green. No cloud environment answers | The cloud walk, phase by phase — which is where a finished foundation leaves them |
@@ -453,7 +453,7 @@ A workstream is `.spndevex/workstreams/{state}/{NNN}-{subject}/`, and its state 
 | **organization** | once per machine | the machine's trust bootstrap — the local certificate authority, its one trust prompt, the local resolver, the shared ingress |
 | **platform** | once per platform | the platform's container group — the shared data and messaging engines the declaration names, and each installed module's local rendering |
 | **environment** | — | **cloud only.** The machine is one environment, so no local form exists and targeting it locally is refused by name |
-| **app** | per service or web app | schemas, per-schema roles, a local certificate, an ingress vhost — read from the app's `spkind.json` and env against the pinned platform |
+| **app** | per service or web app | schemas, per-schema roles, a local certificate, an ingress vhost — read from the app's `spn.apps.kind.json` and env against the pinned platform |
 
 The layers are nouns — each has `plan`, `up`, `down`, and `status`; the app has `up` and `down`. Bring them up in order; a lower layer that is missing is the usual reason a higher one will not start — locally `up` converges the prerequisites below it in place. The app layer registers an app against the platform stack — it runs no containers of its own.
 

@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/workstream-template.md",
         "section": null,
-        "seen": "43127ebe"
+        "seen": "f8fd8c08"
       }
     ]
   },
@@ -23,7 +23,7 @@
         "heading": "Why",
         "required": true,
         "source": "WRITTEN",
-        "note": "The problem in plain words: who sees it, what it costs, with the number or the words it comes from.",
+        "note": "The problem in plain words: who sees it and what it costs; never how it is built.",
         "blocks": [
           "PARAGRAPH",
           "LIST",
@@ -39,7 +39,7 @@
         "heading": "What",
         "required": true,
         "source": "WRITTEN",
-        "note": "The outcome as one picture and the words that explain it, told once across every domain.",
+        "note": "The outcome as one picture and its words, told once across every domain.",
         "blocks": [
           "PARAGRAPH",
           "LIST",
@@ -52,52 +52,25 @@
         }
       },
       {
-        "heading": "How it lands",
+        "heading": "How",
         "required": true,
         "source": "WRITTEN",
-        "note": "The order the work lands in: which domain first, what each waits on; one line for each domain the workstream uses.",
+        "note": "How it works: the pieces and how they fit; never the order the work lands in.",
         "blocks": [
           "PARAGRAPH",
           "LIST",
-          "TABLE"
+          "TABLE",
+          "DIAGRAM"
         ],
         "depth": {
           "lines": 3
-        }
-      },
-      {
-        "heading": "Done when",
-        "required": true,
-        "source": "WRITTEN",
-        "note": "The measure that says the work is done, as the Workstream record's `doneWhen` says it, in more words.",
-        "blocks": [
-          "PARAGRAPH",
-          "LIST"
-        ],
-        "depth": {
-          "lines": 2
-        }
-      },
-      {
-        "heading": "What we decided and why",
-        "required": true,
-        "source": "WRITTEN",
-        "note": "Only the decisions that set the shape of the work, each in a line with its reason; every other decision is listed on its part.",
-        "blocks": [
-          "PARAGRAPH",
-          "LIST",
-          "QUOTE",
-          "CALLOUT"
-        ],
-        "depth": {
-          "lines": 6
         }
       },
       {
         "heading": "Risks",
         "required": true,
         "source": "WRITTEN",
-        "note": "What could go wrong and what is done about it.",
+        "note": "What could go wrong, and what is done about it.",
         "blocks": [
           "PARAGRAPH",
           "LIST",
@@ -108,51 +81,40 @@
         }
       },
       {
-        "heading": "Value",
+        "heading": "Goals",
         "required": true,
         "source": "DRAWN",
-        "note": "The goal, the done-when and each KPI the work expects to move, with its reading now and, after a release ships, since that release.",
+        "note": "The goal, what done looks like, and each measure with its reading and its goal; a workstream that moves no measure says so.",
         "blocks": [
-          "WORKSTREAM_VALUE"
+          "WORKSTREAM_GOALS"
         ]
       },
       {
-        "heading": "Needs you",
+        "heading": "Open questions",
         "required": false,
         "source": "DRAWN",
-        "note": "At most three cards in full whose decider is the workstream's owner, oldest first, then the rest as lines that lead to where each lives, then the releases waiting for approval. Left out when nothing waits.",
+        "note": "Three full cards for the decider, then \"and N more\", then the decisions that belong to the whole workstream. Left out when none is open.",
         "blocks": [
-          "WORKSTREAM_NEEDS_YOU"
+          "WORKSTREAM_QUESTIONS"
         ]
       },
       {
-        "heading": "Decisions",
+        "heading": "Deferred",
         "required": false,
         "source": "DRAWN",
-        "note": "The decisions that name no part: scope, the reason, the done-when. Left out when there are none.",
+        "note": "The parked suggestions. Left out when there are none.",
         "blocks": [
-          "WORKSTREAM_DECISIONS"
-        ]
-      },
-      {
-        "heading": "Where the work is",
-        "required": true,
-        "source": "DRAWN",
-        "note": "The domains in use in the book's order, each with its pages as lines.",
-        "blocks": [
-          "WORKSTREAM_DOMAIN_MAP"
+          "WORKSTREAM_DEFERRED"
         ]
       }
     ],
     "floatingBar": "WORKSTREAM_STRIP",
-    "exemplars": [
-      "records/workstreams-workstream/<id>/overview.md of atelier-workstreams"
-    ]
+    "exemplars": []
   },
   "page": {
     "id": "template-workstreams-workstream",
     "title": "Overview page",
-    "description": "The outline a DOMAINS workstream's Overview is written to: six written sections, then what the records draw.",
+    "description": "The outline of a workstream's Overview: four written sections, then what the records draw.",
     "status": "DONE"
   }
 }
@@ -162,60 +124,46 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- SECTIONS ARE WRITTEN OR DRAWN. A WRITTEN section is Markdown in the file the page reads (overview.md, body.md, a part's today.md or proposed.md, a release's note.md), and only the blocks its row lists. A DRAWN section is never written: the site build draws it from the records, each as an EXTENSION block whose data the build counts and stores nowhere else. `workstream part write`, `workstream overview write` and `data validate` read the written sections against this file. -->
-<!-- AN OVERVIEW: a DOMAINS workstream's home, at `<id>/overview.md` of its Workstream record, a WORKSTREAM page, written for the person who reads it to understand, decide and approve. The head, the floating status bar and everything under the written sections are drawn from the records and never written. The written Markdown holds exactly the six headings below, in this order. Placeholders: {{NAME}} the workstream's name · {{GOAL}} what changes when it is done, in one sentence. -->
+<!-- SECTIONS ARE WRITTEN OR DRAWN. A WRITTEN section is Markdown in the record's body.md (an Overview's, a page's, a release's note.md), and only the blocks its row lists. A DRAWN section is never written: the site build draws it from the records, each as an EXTENSION block whose data the build counts and stores nowhere else. `workstream overview write`, `workstream page write` and `data validate` read the written sections against this file. -->
+<!-- AN OVERVIEW: a workstream's home, the Overview record's `body.md`, written for the person who reads it to understand, decide and approve. The head, the floating bar and every section after Risks are drawn from the records and never written. The written Markdown holds exactly the four headings below, in this order. Placeholders: {{NAME}} the workstream's name · {{DESCRIPTION}} one sentence of what changes when it is done. -->
 # Overview page
 
 ## Head
 
-<!-- The head is drawn: the number and status as the eyebrow, the title ({{NAME}}), the goal as the description, the workstream's primary facts on one line (Status · Lead · Progress, changes shipped of all · Opened · Updated · Done on once closed) with its products as tags on a row under the line, the summary (the record's `summary`, one or two sentences), then one facts grid of the others (Products, Domains in use, Functions). The floating bar draws the strip: changes shipped of all with running, landed and shipped, and anchors to Delivery and Needs you. Never write a status, a count or a fact. -->
+<!-- The head is drawn: Workstream and its number as the eyebrow, the title ({{NAME}}), the description ({{DESCRIPTION}}), the facts line (Status · Lead · Progress, changes shipped of all · Opened · Updated · Done on once closed), the summary (one or two sentences), then one facts grid: Stage, Domains, Products, Keywords. The floating bar shows changes shipped of all with Running, Landed and Shipped, and Needs you with its count. Never write a status, a count or a fact. -->
 
 | Field | Holds |
 | --- | --- |
 | `name` | {{NAME}} |
-| `goal` | {{GOAL}} |
+| `description` | {{DESCRIPTION}} |
 | `summary` | one or two sentences after the description |
 
 ## Body
 
 ## Why
 
-<!-- WRITTEN · PARAGRAPH, LIST, TABLE, QUOTE, CALLOUT. The problem in plain words: who sees it, what it costs, with the number or the words it comes from. -->
+<!-- WRITTEN · PARAGRAPH, LIST, TABLE, QUOTE, CALLOUT. The problem in plain words: who sees it, what it costs; never how it is built. About 3 lines. -->
 
 ## What
 
-<!-- WRITTEN · PARAGRAPH, LIST, TABLE, DIAGRAM, SURFACE_TREE. The outcome as one picture and the words that explain it, told once across every domain. -->
+<!-- WRITTEN · PARAGRAPH, LIST, TABLE, DIAGRAM, SURFACE_TREE. The outcome as one picture and its words, across every domain. About 4 lines. -->
 
-## How it lands
+## How
 
-<!-- WRITTEN · PARAGRAPH, LIST, TABLE. The order the work lands in: which domain first, what each waits on; one line for each domain the workstream uses. -->
-
-## Done when
-
-<!-- WRITTEN · PARAGRAPH, LIST. The measure that says the work is done, as the Workstream record's `doneWhen` says it, in more words. -->
-
-## What we decided and why
-
-<!-- WRITTEN · PARAGRAPH, LIST, QUOTE, CALLOUT. Only the decisions that set the shape of the work, each in a line with its reason; every other decision is listed on its part. -->
+<!-- WRITTEN · PARAGRAPH, LIST, TABLE, DIAGRAM. How it works: the pieces and how they fit; never the order the work lands in. About 3 lines. -->
 
 ## Risks
 
-<!-- WRITTEN · PARAGRAPH, LIST, TABLE. What could go wrong and what is done about it. -->
+<!-- WRITTEN · PARAGRAPH, LIST, TABLE. What could go wrong, and what is done about it. About 3 lines. -->
 
-## Value
+## Goals
 
-<!-- DRAWN · WORKSTREAM_VALUE. The goal, the done-when and each KPI the work expects to move, with its reading now and, after a release ships, since that release. -->
+<!-- DRAWN · WORKSTREAM_GOALS. The goal, what done looks like, and each measure with its reading and its goal. -->
 
-## Needs you
+## Open questions
 
-<!-- DRAWN · WORKSTREAM_NEEDS_YOU. At most three cards in full whose decider is the workstream's owner, oldest first, then the rest as lines that lead to where each lives, then the releases waiting for approval. Left out when nothing waits. -->
+<!-- DRAWN · WORKSTREAM_QUESTIONS. Three full cards for the decider, "and N more", then the decisions that belong to the whole workstream. Left out when none is open. -->
 
-## Decisions
+## Deferred
 
-<!-- DRAWN · WORKSTREAM_DECISIONS. The decisions that name no part: scope, the reason, the done-when. Left out when there are none. -->
-
-## Where the work is
-
-<!-- DRAWN · WORKSTREAM_DOMAIN_MAP. The domains in use in the book's order, each with its pages as lines. -->
-
-
+<!-- DRAWN · WORKSTREAM_DEFERRED. The parked suggestions. Left out when there are none. -->

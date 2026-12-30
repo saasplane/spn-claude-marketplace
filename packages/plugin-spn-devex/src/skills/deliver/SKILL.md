@@ -132,3 +132,4 @@ Report: which gates ran with their actual output, what version was produced, wha
 - **A release is cut from `<repo>-release`, the set's own release checkout** (`RULE.DEVEX.WORKSPACE.780` · MUST · skill:spn-devex/deliver)
 - **The plugin plans and approves a release, and `ship` only calls `spnutils` in chain order** (`RULE.DEVEX.WORKSPACE.794` · MUST · skill:spn-devex/deliver)
 - **The renames land in one plugin release with the book, the runbooks and the hooks, and no alias answers** (`RULE.DEVEX.WORKSPACE.796` · MUST · skill:spn-devex/deliver)
+- **Your `.claude/settings.json` is never staged, committed or edited, and a worktree is made only by its command** (`RULE.DEVEX.WORKSPACE.804` · MUST · skill:spn-devex/deliver)

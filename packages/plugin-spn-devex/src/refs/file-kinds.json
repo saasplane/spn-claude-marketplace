@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "71922fef"
+    "commit": "6741f1de"
   },
   "kinds": [
     {
@@ -531,12 +531,12 @@
       "title": "Estate manifest",
       "work": "estate",
       "paths": [
-        "**/spinfrapkg.json"
+        "**/spn.infra.package.json"
       ],
       "lives": "An estate node's package manifest in an infra repository. The agent writes the declaration only; applying it is the pipeline's, and the cloud is what the declaration resolves to, never a place the agent writes.",
       "name": {
-        "pattern": "spinfrapkg.json",
-        "text": "fixed name `spinfrapkg.json`."
+        "pattern": "spn.infra.package.json",
+        "text": "fixed name `spn.infra.package.json`."
       },
       "header": "JSON declaration: one choice for each line of the diff; a plan names what it creates and never holds a secret.",
       "template": "",
@@ -636,16 +636,16 @@
       "title": "Repository manifests",
       "work": "",
       "paths": [
-        "**/sprepo.json",
-        "**/spkind.json",
-        "**/spsurface.json"
+        "**/spn.devex.repo.json",
+        "**/spn.apps.kind.json",
+        "**/spn.surface.json"
       ],
-      "lives": "`sprepo.json` at a repository's root declares its world; `spkind.json` at a node's root declares its kind; `spsurface.json` declares a surface node. One reader reads each manifest.",
+      "lives": "`spn.devex.repo.json` at a repository's root declares its world; `spn.apps.kind.json` at a node's root declares its kind; `spn.surface.json` declares a surface node. One reader reads each manifest.",
       "name": {
-        "pattern": "sprepo.json",
-        "text": "fixed names `sprepo.json`, `spkind.json` and `spsurface.json`."
+        "pattern": "spn.devex.repo.json",
+        "text": "fixed names `spn.devex.repo.json`, `spn.apps.kind.json` and `spn.surface.json`."
       },
-      "header": "JSON. A repository declares its world as a value, one of FOUNDATION, WORKSPACE, DEVEX, APPS, INFRA, CLAUDE_MARKETPLACE or GENERAL; a world with nothing to claim writes its config empty. A node's `spkind.json` is `{ \"kind\": …, \"config\": … }`: a module kind carries its mnemonic, an app kind its app code, and every kind that adds nothing has `config` null, never an empty object. It declares nothing derivable: not the runtime, the folder, the publish shape or the stack. Name and folder are checked against it, never used to infer it. A package reference uses one grammar.",
+      "header": "JSON. A repository declares its world as a value, one of FOUNDATION, WORKSPACE, DEVEX, APPS, INFRA, CLAUDE_MARKETPLACE or GENERAL; a world with nothing to claim writes its config empty. A node's `spn.apps.kind.json` is `{ \"kind\": …, \"config\": … }`: a module kind carries its mnemonic, an app kind its app code, and every kind that adds nothing has `config` null, never an empty object. It declares nothing derivable: not the runtime, the folder, the publish shape or the stack. Name and folder are checked against it, never used to infer it. A package reference uses one grammar.",
       "template": "",
       "rules": [
         "RULE.DEVEX.WORKSPACE.464",
@@ -667,7 +667,7 @@
       "paths": [
         "**/package.json"
       ],
-      "lives": "A project's package declaration, at its root; a `spkind.json` beside it declares its kind.",
+      "lives": "A project's package declaration, at its root; a `spn.apps.kind.json` beside it declares its kind.",
       "name": {
         "pattern": "package.json",
         "text": "fixed name `package.json`."
@@ -878,7 +878,7 @@
         "pattern": "infra-module-<code>",
         "text": "the package is `infra-module-<code>`; the book states no pattern for its source files."
       },
-      "header": "The package manifest `src/spestate.json` is the identity envelope: `mtype` and a readable `name`, and nothing more. Its use (the code its outputs nest by, the layer and step it attaches to, its hosting pin and its variable values) lives on the row that references it. A module consumes only outputs published at the step it named, runs under its own identity with every guardrail above it still in force, and a blueprint pins none. It writes no secret into a plan.",
+      "header": "The package manifest `src/spn.infra.estate.json` is the identity envelope: `mtype` and a readable `name`, and nothing more. Its use (the code its outputs nest by, the layer and step it attaches to, its hosting pin and its variable values) lives on the row that references it. A module consumes only outputs published at the step it named, runs under its own identity with every guardrail above it still in force, and a blueprint pins none. It writes no secret into a plan.",
       "template": "",
       "rules": [
         "RULE.SUPPORT.INFRA.099",

@@ -337,3 +337,4 @@ Fix each one, run that tier again, and then write the report. Anything the run c
 - **`repo prove` is the one proving command of every world, and it conducts what exists and keeps no result of its own** (`RULE.DEVEX.UTILS.542` · MUST · skill:spn-devex/test)
 - **For tests, the contract, the stack's toolchain, spnutils and the plugins each have one job, and none does another's** (`RULE.DEVEX.UTILS.543` · MUST · skill:spn-devex/test)
 - **While a re-check or a sweep runs against a served API, nothing that API imports is edited** (`RULE.DEVEX.WORKSPACE.447` · MUST · skill:spn-devex/test)
+- **Heavy runs go one at a time on a machine, each holding the machine's lock** (`RULE.DEVEX.WORKSPACE.805` · MUST · skill:spn-devex/test)

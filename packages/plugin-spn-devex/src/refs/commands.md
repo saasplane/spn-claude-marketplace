@@ -191,11 +191,11 @@ spn-devex workstream arc edit <workstream>/<arc> [--proposes <arc>,…] [--title
 
 spn-devex workstream arc delete <workstream>/<arc> --note "…" — delete an arc never decided, on the developer's words
 
-spn-devex workstream change open <workstream> --words <text> --decision <id>[,<id>] [--part <id>,…] [--kpis <code>,…] — open a change from DECIDED decisions
+spn-devex workstream change open <workstream> --words <text> --impact ADDITIVE|BREAKING --decision <id>[,<id>] [--deliverable <id>,…] [--kpis <code>,…] — open a change from ANSWERED decisions, additive or breaking
 
 spn-devex workstream change batch <workstream> <file> [--dry-run] — open one change for each line of a file, in one write
 
-spn-devex workstream change fix <workstream> --part <id> --words <text> [--found-in <release-id>] [--repo <repo>] — write a fix change for a part that does not meet its page, with its order
+spn-devex workstream change fix <workstream> --deliverable <id> --words <text> --impact ADDITIVE|BREAKING [--found-in <release-id>] [--repo <repo>] — write a fix change for a deliverable that does not meet its page, with its order
 
 spn-devex workstream close <workstream> — close a workstream: run the close gate, stamp the approach page DONE, and move the folder into closed/
 
@@ -203,7 +203,7 @@ spn-devex workstream correction write <workstream>/<arc> --said "…" --answered
 
 spn-devex workstream correction add <workstream> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--decision <id> --owner <path> --reason "…" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners>] — a correction on a DOMAINS workstream, one line of its corrections log
 
-spn-devex workstream decision raise <workstream>/<arc> --kind QUESTION|SUGGESTION --file card.json | --template   (a suggestion: "<title>" [--preview …] [--about CODE|FLOW|OTHER]; a workstream of records: <workstream> --words "…" [--part <id>] [--decider <login>]) — raise a card of kind QUESTION or SUGGESTION: the next number, the record, the card in the approach page's Open; --template prints a complete card
+spn-devex workstream decision raise <workstream>/<arc> --kind QUESTION|SUGGESTION --file card.json | --template   (a suggestion: "<title>" [--preview …] [--about CODE|FLOW|OTHER]; a workstream of records: <workstream> --kind QUESTION|SUGGESTION|DIRECTION --title "…" --words "…" [--deliverable <id>,…] [--decider <login>] [--raised-by agent]) — raise a card of kind QUESTION or SUGGESTION: the next number, the record, the card in the approach page's Open; --template prints a complete card
 
 spn-devex workstream decision add <workstream>[/<arc>] --kind QUESTION --answered --words "…" --binds Q<n> | --file <file> (lines `quote | binds`) — record what you told as a question already answered, the words quoted and what they bind
 
@@ -227,9 +227,15 @@ spn-devex workstream decision list [<workstream>] [--kind QUESTION|SUGGESTION] [
 
 spn-devex workstream decision write <workstream>/<arc> --said "…" --because rule|book|code|purpose --ref <file[:line]> --reverse "…" — log an engineering call the agent decided, with what settles it and the one line that reverses it
 
+spn-devex workstream deliverable add <page-id> --kind <kind> --title <text> [--new] [--nearest <text>] [--link <url>] — add a deliverable to a page, of its domain's list
+
+spn-devex workstream deliverable write <deliverable-id> [--title <text>] [--nearest <text>] [--link <url>] — write a deliverable's title, nearest construct or link
+
+spn-devex workstream deliverable show <page-id> — list a page's deliverables
+
 spn-devex workstream fact write <workstream>/<arc> --source <repository>/<path>[:<line>] --fact "…" [--used-by …] — write one fact, the source's current commit pinned
 
-spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact "…" [--used-by <decision-id,…>] [--part <id>] — add one fact to a DOMAINS workstream's records, the source's current commit pinned
+spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact "…" [--used-by <decision-id,…>] [--deliverable <id>] — add one fact to a DOMAINS workstream's records, the source's current commit pinned
 
 spn-devex workstream finding write <workstream>/<arc> --file findings.json — save a review's findings from a file as open records
 
@@ -275,8 +281,6 @@ spn-devex workstream layout check <workstream> — refuse the go while a section
 
 spn-devex workstream layout show <workstream> [--json] — print each section's state, Known or Needed, and the decisions
 
-spn-devex workstream migrate <workstream> [--plan] — move an arc-shaped workstream into the records of the workstreams dataset (--plan prints every move first; one the dataset already holds prints no change; needs the devex dataset)
-
 spn-devex workstream open --file <block.json> --note "<the developer's words>" (--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "<why none>") [--backlog "<the blocker>"] [--done-when "<how we know>"] [--domains PRODUCT,APPS,…] [--shape ARCS] — open a workstream from the six-things block: the next number, its folder, its approach page, its ideate arc and its follow-up arc
 
 spn-devex workstream order claim <order-id> — claim an order for three days
@@ -297,27 +301,21 @@ spn-devex workstream order report write <order-id> <report.md> — fold a helper
 
 spn-devex workstream order usage — append this machine's finished days to the signed-in login's part of the usage log
 
-spn-devex workstream overview write <workstream> --file <overview.md> — write the Overview under its six headings (the owner's)
+spn-devex workstream overview write <workstream> [--goal <text>] [--done-when <text>] [--file <body.md>] [--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "…"] — write the Overview (the owner's): its goal, done when, the KPIs it moves as Measures or why none, and its body under Why, What, How and Risks
 
-spn-devex workstream page add <workstream> --title <text> [--domain PRODUCT|APPS|INFRA|SURFACE|ANALYTICS] [--summary <text>] — add a page of one domain (or a custom page) to a workstream
+spn-devex workstream page add <workstream> --domain PRODUCT|SURFACE|APPS|INFRA|ANALYTICS|CUSTOM --title <text> [--description <text>] [--summary <text>] [--file <body.md>] — add a page of one domain, or a custom page, to a workstream
+
+spn-devex workstream page write <page-id> [--title <text>] [--description <text>] [--summary <text>] [--file <body.md>] — write a page's body, or its title, description or summary
 
 spn-devex workstream page show <workstream> — list a workstream's pages
-
-spn-devex workstream part add <page-id> --kind <kind> --title <text> [--group --place --nearest --summary --new] — add a part to a page
-
-spn-devex workstream part write <part-id> [--today-file <file>] [--proposed-file <file>] — write a part's Today and Proposed Markdown from files
-
-spn-devex workstream part finding <part-id> --lens <lens> --result <text> — record what one lens found on a part
-
-spn-devex workstream part state set <part-id> READY|DECIDED|LANDED — move a part one step: READY, DECIDED (needs its lenses' findings) or LANDED
 
 spn-devex workstream progress write <workstream> — regenerate the progress block in the approach page's Plan
 
 spn-devex workstream release plan <workstream> --change <id>[,<id>] — plan a release of changes
 
-spn-devex workstream release approve <release-id> — approve a planned release (the workstream's owner)
+spn-devex workstream release approve <release-id> --proof <change-id>=<passed>/<total>… [--pr <repo>=<url>…] — approve a planned release (the workstream's owner), with each change's proof and the release's pull requests
 
-spn-devex workstream release ship <release-id> --version <repo>=<version>… [--package <package>=<version>…] [--deploy <code>[,<code>]] [--pr <repo>=<url>] [--dry-run] — ship an approved release whose changes have landed: run spnutils in chain order for each version, package and deploy, then record it SHIPPED
+spn-devex workstream release ship <release-id> --version <repo>=<version>… [--package <package>=<version>…] [--deploy <code>[,<code>]] [--pr <repo>=<url>] [--proof <change-id>=<passed>/<total>] [--dry-run] — ship an approved release whose changes have landed: run spnutils in chain order for each version, package and deploy, then record it SHIPPED
 
 spn-devex workstream report write [<workstream>] <report.md> | <workstream>/<arc> <part-id> [--run <name>] — fold a child's report into its row: state, proof, commits, follow-ups; with an arc and a part id and no report file it writes the report itself from the plan, the commits since the part started and the named run
 
@@ -360,8 +358,6 @@ spn-devex workstream state check [<workstream>] [--facts] [--json] — whether e
 spn-devex workstream status [<workstream>] [--json] | --me [--since <yyyy-mm-dd>] — where everything stands: each workstream's arcs, what needs you, what is in flight and what was decided since
 
 spn-devex workstream usage roll <workstream> — roll this machine's usage into the workstream's day rows for the Git user, leaving every other person's rows
-
-spn-devex workstream value set <workstream> (--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "…") --why "…" [--words "…"] — write the workstream's KPIs (or why none) and one line of why
 
 spn-devex workstream work write — rename altitude and pass to work in every open workstream, one log line for each arc
 

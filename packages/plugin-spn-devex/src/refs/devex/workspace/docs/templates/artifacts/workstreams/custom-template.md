@@ -8,13 +8,13 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/custom-template.md",
         "section": null,
-        "seen": "2d6eb177"
+        "seen": "373096f4"
       }
     ]
   },
   "template": {
     "pages": [
-      "WORKSTREAMS_PAGE"
+      "CUSTOM_CUSTOM"
     ],
     "head": "CUSTOM",
     "rail": true,
@@ -23,7 +23,7 @@
         "heading": "Body",
         "required": true,
         "source": "WRITTEN",
-        "note": "Whatever the idea needs, under the reader's own headings: open ideation whose shape is not clear yet, a study, options compared, a reference read, a review round's summary. Named by its story, owned by one person. It never holds a part's content (behaviours, a contract diff, a screen, a module, a manifest): that belongs in its domain, and the check refuses it. A custom page may graduate: when the idea firms up, move what it says into parts of the right domains and link them here, or retire the page with the link.",
+        "note": "The writer's own headings, whatever the idea needs: open ideation whose shape is not clear yet, a study, options compared, a reference read, a review round's summary. Named by its story, owned by one person. It never holds a deliverable's content (behaviours, a contract diff, a screen, a module, a manifest): that belongs on its domain's page, and the check refuses it. When the idea firms up, its words move into deliverables of the right domains and this page links them, or is retired with the link.",
         "blocks": [
           "PARAGRAPH",
           "LIST",
@@ -38,13 +38,12 @@
         ]
       }
     ],
-    "floatingBar": "WORKSTREAM_STRIP",
     "isOpen": true
   },
   "page": {
     "id": "template-workstreams-custom",
     "title": "Custom page",
-    "description": "The outline of a custom page of a DOMAINS workstream: free content blocks, drawn after the domains and before Delivery.",
+    "description": "The outline of a custom page of a workstream: the writer's own headings, any content block, drawn after the domains and before Delivery.",
     "status": "DONE"
   }
 }
@@ -54,18 +53,14 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- SECTIONS ARE WRITTEN OR DRAWN. A WRITTEN section is Markdown in the file the page reads (overview.md, body.md, a part's today.md or proposed.md, a release's note.md), and only the blocks its row lists. A DRAWN section is never written: the site build draws it from the records, each as an EXTENSION block whose data the build counts and stores nowhere else. `workstream part write`, `workstream overview write` and `data validate` read the written sections against this file. -->
-<!-- A CUSTOM PAGE: a page record with `domain: null` and `kind: CUSTOM`, its text `<id>/body.md`, built with the CUSTOM page type every site has, from the reader's content blocks alone (RULE.DEVEX.WORKSPACE.723). The sidebar draws a Custom group after the domains and before Delivery, only when the workstream holds one. -->
+<!-- SECTIONS ARE WRITTEN OR DRAWN. A WRITTEN section is Markdown in the record's body.md (an Overview's, a page's, a release's note.md), and only the blocks its row lists. A DRAWN section is never written: the site build draws it from the records, each as an EXTENSION block whose data the build counts and stores nowhere else. `workstream overview write`, `workstream page write` and `data validate` read the written sections against this file. -->
+<!-- A CUSTOM PAGE: a Page record whose `domain` is CUSTOM, its text the record's `body.md`, built with the CUSTOM page type every site has, from the reader's content blocks alone. The sidebar draws a Custom group after the domains and before Delivery, only when the workstream holds one. The page has no floating bar. -->
 # Custom page
 
 ## Head
 
-<!-- The head is drawn: the page's story as the title. The floating bar draws the workstream's strip: changes shipped of all with running, landed and shipped, and anchors to Delivery and Needs you. -->
+<!-- The head is drawn: Custom as the eyebrow, the page's story as the title, the description, the facts line (Status · Lead, the page's owner · Opened · Updated) and the summary. Never write a status or a fact. -->
 
 ## Body
 
-## Body
-
-<!-- WRITTEN · PARAGRAPH, LIST, TABLE, DIAGRAM, QUOTE, CALLOUT, CODE, TREE, DIFF, SURFACE_TREE. Whatever the idea needs, under the reader's own headings: open ideation whose shape is not clear yet, a study, options compared, a reference read, a review round's summary. Named by its story, owned by one person. It never holds a part's content (behaviours, a contract diff, a screen, a module, a manifest): that belongs in its domain, and the check refuses it. A custom page may graduate: when the idea firms up, move what it says into parts of the right domains and link them here, or retire the page with the link. -->
-
-
+<!-- WRITTEN · PARAGRAPH, LIST, TABLE, DIAGRAM, QUOTE, CALLOUT, CODE, TREE, DIFF, SURFACE_TREE. The writer's own headings, whatever the idea needs. It never holds a deliverable's content: that belongs on its domain's page. -->
