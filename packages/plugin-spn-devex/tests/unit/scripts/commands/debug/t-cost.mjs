@@ -76,7 +76,7 @@ try {
     ok("[MKT.SCRIPTS.325] a row without v 1 as a TURN, of the old shape, of version 2 or of another kind, is skipped", by["031-compliance"].replies === 6 && by["031-compliance"].input !== undefined
       && all.rows.every((one) => one.key !== "(no workstream)"), JSON.stringify(by["031-compliance"]));
     ok("the earliest time is the first line of the rotated log", all.earliest === "2026-10-01T08:00:00Z", String(all.earliest));
-    ok("the output says money is an estimate and dates the prices", all.estimate === true && all.pricesAsOf === "2026-10-06");
+    ok("the output says money is an estimate and dates the prices", all.estimate === true && all.pricesAsOf === "2026-12-31");
     ok("a line carries the four counts, the model time and the model", by["032-other"].input === 1000 && by["032-other"].cacheRead === 2000
       && by["032-other"].cacheWrite === 3000 && by["032-other"].output === 400 && by["032-other"].modelMs === 60000
       && by["032-other"].models.join() === OPUS, JSON.stringify(by["032-other"]));
