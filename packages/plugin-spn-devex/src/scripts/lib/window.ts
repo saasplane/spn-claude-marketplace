@@ -12,6 +12,8 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "nod
 import { sessionDir } from "../../../../plugin-support-lib/src/lib/debug-store.ts";
 import { ARCS, DEVEX, legacyWorkstreamsDir, workstreamDirOf, workstreamsDir } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { eventWorkspace, isDir } from "./payload.ts";
+import { roomPath } from "./machine-home.ts";
+import { endsDetached, serverWordsOf } from "./server-words.ts";
 import { LOG_FILE, NOTES, findWorkstream, readQuestions, workstreamAround, workstreamsOf } from "./workstream.ts";
 import { ARC_ID } from "./workstream-schema.ts";
 
@@ -68,6 +70,8 @@ export type PatchLedger = {
   reviews: number;
   /** When the last change review was started: commits before it are covered by it. */
   reviewAt?: number;
+  /** When the last whole eight-part review pass ran: the next batch begins after it. */
+  passAt?: number;
   /** The change reviews that reported, by when and by which helper (written by SubagentStop). */
   reviewed?: Array<{ at: number; agent: string }>;
   read?: string[];
@@ -85,8 +89,8 @@ export type PatchLedger = {
 
 /** The seven acts the ledger holds — a push, a pull request opened, a merge, a release, a serve started, a serve stopped and an install — and what a claim of each is held to. */
 export type ActKind = "push" | "pr-open" | "merge" | "release" | "serve-start" | "serve-stop" | "install";
-/** One act that succeeded: when, which kind, in which project, and the reference its output named (a branch, a pull request address, a tag). */
-export type ActRun = { at: number; kind: ActKind; project: string; ref?: string };
+/** One act that succeeded: when, which kind, in which project, the reference its output named (a branch, a pull request address, a tag), and for a server its process id. */
+export type ActRun = { at: number; kind: ActKind; project: string; ref?: string; pid?: number };
 
 const empty = (): WindowNote => ({ workstreams: {}, wrote: {}, told: {}, repos: {}, goes: {} });
 
@@ -555,6 +559,11 @@ export function noteReviewed(root: string, session: string | undefined, agent: s
   amend(root, session, (ledger) => { ledger.reviewed = [...(ledger.reviewed ?? []), { at: Date.now(), agent }].slice(-KEEP.reviewed); });
 }
 
+/** Record that a whole review pass ran: the commits so far are its batch, and the next one begins after it. */
+export function notePass(root: string, session: string | undefined): void {
+  amend(root, session, (ledger) => { ledger.passAt = Date.now(); });
+}
+
 /** The file a proposal is kept in: a Markdown file named for it in a workstream's notes; a workstream of records keeps it as its Overview or a page. */
 export const PROPOSAL_FILE = /proposal[^/]*\.md$/i;
 export const PROPOSAL_COMMAND = /\bspn-devex\s+workstream\s+(?:overview|page)\s+(?:write|add)\b/;
@@ -611,8 +620,8 @@ export function commandWordsOf(command: string): string | null {
 }
 
 /** Record an act that succeeded, from a command's own success output. */
-export function noteAct(root: string, session: string | undefined, kind: ActKind, project: string, ref?: string): void {
-  amend(root, session, (ledger) => { ledger.acts = [...(ledger.acts ?? []), { at: Date.now(), kind, project, ...(ref ? { ref } : {}) }].slice(-KEEP.acts); });
+export function noteAct(root: string, session: string | undefined, kind: ActKind, project: string, ref?: string, pid?: number): void {
+  amend(root, session, (ledger) => { ledger.acts = [...(ledger.acts ?? []), { at: Date.now(), kind, project, ...(ref ? { ref } : {}), ...(pid ? { pid } : {}) }].slice(-KEEP.acts); });
 }
 
 /**
@@ -621,7 +630,7 @@ export function noteAct(root: string, session: string | undefined, kind: ActKind
  * `spnutils repo pr open` prints, a merge says it merged (gh's line, or the ledger line of `spnutils repo pr merge`, `promote` and `backmerge`),
  * a release says it published or shows the release address. A dry run, a preview and a failed call (which never reach PostToolUse) are no act.
  */
-export function actOf(command: string, output: string): { kind: ActKind; ref?: string } | null {
+export function actOf(command: string, output: string): { kind: ActKind; ref?: string; pid?: number } | null {
   if (/--dry-run|\s--preview\b|\s-n\s/.test(command)) return null;
   if (/(?:^|[\s;&|(])git(?:\s+-C\s+\S+)?\s+push\b/.test(command)) {
     if (/\b(?:rejected|error:|fatal:)\b/.test(output)) return null;
@@ -651,6 +660,11 @@ export function actOf(command: string, output: string): { kind: ActKind; ref?: s
     return /\b(?:published|released)\b/i.test(output) && !/\b(?:nothing to|would publish|would release|no changes|failed)\b/i.test(output) ? { kind: "release" } : null;
   // A SERVE STARTED OR STOPPED, AND AN INSTALL (RULE.DEVEX.AGENT.218): a handover lists what runs from these. A call that printed an error is no act.
   const broken = /\b(?:error|failed|fatal|EADDRINUSE)\b/i.test(output);
+  // A SERVER STARTED DETACHED IS KEPT ONLY WHERE THE COMMAND PRINTED ITS PROCESS ID (`… & disown; echo "pid $!"`): without it nothing can say it stopped.
+  if (endsDetached(command) && command.includes("$!")) {
+    const pid = Number(/^(?:pid[ :=]*)?(\d{2,7})\s*$/im.exec(output)?.[1] ?? 0);
+    if (pid && !broken) return { kind: "serve-start", ref: serverWordsOf(command), pid };
+  }
   const app = /\bspnutils\s+apps\s+(?:dev|start|serve|stop|down)\s+(?:--?\S+\s+)*([\w@/.-]+)/.exec(command)?.[1];
   if (/\bspnutils\s+apps\s+(?:dev|start|serve)\b/.test(command)) return broken ? null : { kind: "serve-start", ...(app ? { ref: app } : {}) };
   if (/\bspnutils\s+apps\s+(?:stop|down)\b/.test(command)) return broken ? null : { kind: "serve-stop", ...(app ? { ref: app } : {}) };
@@ -659,15 +673,83 @@ export function actOf(command: string, output: string): { kind: ActKind; ref?: s
   return null;
 }
 
-/** What the ledger says still runs: each serve started and not stopped since, by the app it names (or the project, where it names none). */
-export function runningNow(acts: ReadonlyArray<{ kind: string; project: string; ref?: string }> | undefined): string[] {
-  const live = new Map<string, string>();
-  for (const act of acts ?? []) {
-    const key = act.ref ?? act.project;
-    if (act.kind === "serve-start") live.set(key, act.ref ?? act.project);
-    else if (act.kind === "serve-stop") { if (act.ref) live.delete(key); else live.clear(); }
+/** A server's record as `spnutils apps dev` and `start` write it, one file for each server in the machine home's `run/` folder. */
+export type ServerRecord = { pid: number; started: string; checkout?: string; code?: string; port?: number | null };
+
+/** How far apart a serve on the ledger and a server record may be and still be the same start: the record is written a few seconds either side of the call. */
+const SERVE_MATCH_MS = 180_000;
+
+/** Every server record the machine holds; an unreadable one is left out, and a missing folder is no record. */
+export function serverRecords(folder: string = roomPath("run")): ServerRecord[] {
+  try {
+    return readdirSync(folder).filter((name) => name.endsWith(".json")).flatMap((name) => {
+      try {
+        const held = JSON.parse(readFileSync(join(folder, name), "utf8")) as ServerRecord;
+        return Number.isInteger(held.pid) && held.pid > 0 && typeof held.started === "string" ? [held] : [];
+      } catch { return []; }
+    });
+  } catch { return []; }
+}
+
+/** Whether a process still runs: signal 0 reaches it, or is refused only because it is another user's. */
+export function processAlive(pid: number): boolean {
+  try { process.kill(pid, 0); return true; } catch (failure) { return (failure as NodeJS.ErrnoException).code === "EPERM"; }
+}
+
+/** Give each serve on the ledger that has no process id the one its record holds: the record nearest in time, from the same checkout where one is, and never one another serve holds. */
+export function pidsFor<T extends { at?: number; kind: string; project: string; pid?: number }>(acts: ReadonlyArray<T>, records: ReadonlyArray<ServerRecord>): T[] {
+  const taken = new Set(acts.flatMap((act) => (act.pid ? [act.pid] : [])));
+  return acts.map((act) => {
+    if (act.kind !== "serve-start" || act.pid || act.at === undefined) return act;
+    const near = records.filter((one) => !taken.has(one.pid) && Math.abs(Date.parse(one.started) - act.at!) <= SERVE_MATCH_MS);
+    const own = near.filter((one) => basename(one.checkout ?? "") === act.project);
+    const best = (own.length ? own : near).sort((a, b) => Math.abs(Date.parse(a.started) - act.at!) - Math.abs(Date.parse(b.started) - act.at!))[0];
+    if (!best) return act;
+    taken.add(best.pid);
+    return { ...act, pid: best.pid };
+  });
+}
+
+/** Write the process ids found for the window's serves back to its ledger, while their records are still there to read. */
+export function pinServes(root: string, session: string | undefined): void {
+  const waiting = (patchOf(root, session).acts ?? []).some((act) => act.kind === "serve-start" && !act.pid && Date.now() - act.at < SERVE_MATCH_MS * 2);
+  if (!waiting) return;
+  const records = serverRecords();
+  if (records.length) amend(root, session, (ledger) => { ledger.acts = pidsFor(ledger.acts ?? [], records); });
+}
+
+/** One server the window started: its name, its process id where one is known, and whether it still runs. */
+export type Serve = { name: string; pid?: number; running: boolean };
+
+/**
+ * Each server the window started and did not stop by a command, with whether it runs now. A known process id is read from the process
+ * table, so a server that was killed, crashed or stopped by another window is not listed as running; one with no id runs until a stop names it.
+ */
+export function servesOf(acts: ReadonlyArray<{ at?: number; kind: string; project: string; ref?: string; pid?: number }> | undefined,
+  records: ReadonlyArray<ServerRecord> = serverRecords(), alive: (pid: number) => boolean = processAlive): Serve[] {
+  const held = new Map<string, { name: string; pid?: number }>();
+  for (const act of pidsFor(acts ?? [], records)) {
+    const name = act.ref ?? act.project;
+    if (act.kind === "serve-start") held.set(name, { name, ...(act.pid ? { pid: act.pid } : {}) });
+    else if (act.kind === "serve-stop") {
+      if (act.pid) { for (const [key, one] of held) if (one.pid === act.pid) held.delete(key); }
+      else if (act.ref) held.delete(name);
+      else held.clear();
+    }
   }
-  return [...live.values()];
+  return [...held.values()].map((one) => ({ ...one, running: one.pid ? alive(one.pid) : true }));
+}
+
+/** What still runs, one label each: the server's name, with its process id where it is known. */
+export function runningNow(acts: Parameters<typeof servesOf>[0], records?: ReadonlyArray<ServerRecord>, alive?: (pid: number) => boolean): string[] {
+  return servesOf(acts, records, alive).filter((one) => one.running).map((one) => (one.pid ? `${one.name} (pid ${one.pid})` : one.name));
+}
+
+/** The process ids a `kill` names that this window's ledger holds as servers it started. */
+export function killedServes(command: string, acts: ReadonlyArray<{ kind: string; pid?: number }> | undefined): number[] {
+  const named = [...command.matchAll(/(?:^|[;&|(\n])\s*kill\s+((?:-\w+\s+)*(?:-?\d+\s*)+)/g)].flatMap((found) => found[1].split(/\s+/).map((word) => Math.abs(Number(word))));
+  const started = new Set((acts ?? []).flatMap((act) => (act.kind === "serve-start" && act.pid ? [act.pid] : [])));
+  return [...new Set(named.filter((pid) => started.has(pid)))];
 }
 
 /** Set the work context: what the work is for and what it rests on. A context from an order, a go or a card is not replaced by the last request. */

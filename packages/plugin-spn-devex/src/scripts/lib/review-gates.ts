@@ -84,6 +84,25 @@ export function proposalMarkStats(reply: string): { marked: number; cited: numbe
  * A handover whose `live now:` line says nothing runs while the ledger holds a serve started and not stopped (RULE.DEVEX.AGENT.218): the next
  * window is told what is up. A reply with no `live now:` line, or one that names what runs, is not read.
  */
+/** A claim that everything is stopped, and a claim in the window's own voice that a server it started runs. */
+const ALL_STOPPED = /\b(?:I(?:'ve|\s+have)?\s+(?:now\s+)?stopped\s+(?:all|every|everything|them all)|(?:all|every)\s+(?:of\s+)?(?:the\s+|my\s+)?(?:servers?|services?)\s+(?:is|are|were|was)\s+(?:now\s+)?stopped|nothing\s+is\s+(?:still\s+)?running)\b/i;
+const LEFT_RUNNING = /\bI(?:'ve|\s+have)?\s+(?:left\s+[^.\n]{0,60}\b(?:running|up|live)\b|started\s+[^.\n]{0,40}\b(?:server|service|app|demo)\b)/i;
+
+/**
+ * A claim of running or stopped, held to the process ids of the servers this window started (RULE.DEVEX.AGENT.218).
+ * Only a server with a known process id is judged, and only the window's own, so a server somebody else runs holds nobody.
+ */
+export function checkServeClaims(reply: string, serves: ReadonlyArray<{ name: string; pid?: number; running: boolean }>): Warning[] {
+  const counted = serves.filter((one) => one.pid);
+  const up = counted.filter((one) => one.running);
+  const say = (message: string): Warning[] => [{ check: "serve-claim", message: `${message} (RULE.DEVEX.AGENT.218).` }];
+  if (up.length && ALL_STOPPED.test(reply))
+    return say(`The reply says every server is stopped, and ${up.map((one) => `${one.name} (pid ${one.pid})`).join(", ")}, which this window started, still runs. Stop it by its process id, or say it runs`);
+  if (counted.length && !up.length && LEFT_RUNNING.test(reply))
+    return say(`The reply says a server this window started runs, and none of its process ids does: ${counted.map((one) => `${one.name} (pid ${one.pid})`).join(", ")}. Start it again, or say it stopped`);
+  return [];
+}
+
 export function checkLiveNow(reply: string, running: readonly string[]): Warning[] {
   if (!running.length) return [];
   const line = /^\s*live now\s*:\s*(.*)$/im.exec(reply);
@@ -151,7 +170,7 @@ export const patchCommits = (ledger: Ledger): Commit[] => owedCommits(ledger).fi
 /** The proof kinds that answer for code, for a book page, and for data. */
 const PROOF_FOR = { code: ["tsc", "vitest", "apps-test", "plugin-suites", "storybook-build"], docs: ["book-check", "artifacts-check"], data: ["dataset-check", "artifacts-check"], estate: ["infra-validate", "infra-test"] } as const;
 /** The repositories that hold an estate. */
-const ESTATE_PROJECT = /^spn-(?:support-)?infra$/;
+export const ESTATE_PROJECT = /^spn-(?:support-)?infra$/;
 const CODE_PATH = /\.(?:ts|tsx|mjs|js)$/;
 const DATA_PATH = /(?:^|\/)data\//;
 const DOCS_PATH = /(?:^|\/)docs\/.*\.md$/;
@@ -240,7 +259,7 @@ export function checkTemplateReviewed(reply: string, ledger: Ledger, on: boolean
 }
 
 /** A file a surface change is made in: a site's data, a design-system unit, a web app's source, or a page's styles. */
-const SURFACE_PATH = /(?:^|\/)data\/sites\/|(?:^|\/)packages\/support-web-ds[\w-]*\/src\/|(?:^|\/)apps\/web-[\w-]+\/src\/|\.(?:tsx|css)$/;
+export const SURFACE_PATH = /(?:^|\/)data\/sites\/|(?:^|\/)packages\/support-web-ds[\w-]*\/src\/|(?:^|\/)apps\/web-[\w-]+\/src\/|\.(?:tsx|css)$/;
 
 /** A run file as the gate reads it: its verdict and the pages it read; null where it cannot be read. */
 export type SurfaceRun = { verdict: string; pages: string[] };
