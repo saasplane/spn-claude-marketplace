@@ -229,7 +229,7 @@ function recordEntry(w: W, c: string): Drawn {
 /** The page of an app a kind draws, by its case. */
 export function appPage(code: string, c: string, w: W): Drawn {
   switch (code) {
-    case "HOME_APP": return c === "FIRST_USE" ? { layout: null, children: [col([lineItem("Overview", "Welcome to Lumen Labs, Dana", "PAGE"), checklist(1)], "LG")] } : drawing("HOME_APP", c, w);
+    case "APP_HOME": return c === "FIRST_USE" ? { layout: null, children: [col([lineItem("Overview", "Welcome to Lumen Labs, Dana", "PAGE"), checklist(1)], "LG")] } : drawing("APP_HOME", c, w);
     case "RECORD_HOME": return recordHome(w, c);
     case "RECORD_VIEW": return recordView(w, c);
     case "RECORD_ENTRY": return recordEntry(w, c);
