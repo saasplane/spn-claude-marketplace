@@ -55,7 +55,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/new-module-or-app.md",
         "section": null,
-        "seen": "ad3a1176"
+        "seen": "fb1a42c9"
       }
     ]
   }
@@ -78,7 +78,7 @@ A requirement needs a node that does not exist: a module, an app or a package.
 2. Run `spnutils apps scaffold <selector> [value]`.
 3. Run `spnutils apps validate` on the new node.
 4. Run `spnutils apps lint <package>`.
-5. Record the node in the workstream part that names it.
+5. Record the node in the workstream deliverable that names it.
 
 ## Done when
 

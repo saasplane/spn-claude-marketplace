@@ -203,7 +203,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **A file that carries a rule it does not own is a restatement, and the command that reads it is `restates`** (`RULE.DEVEX.WORKSPACE.118` · MUST · skill:spn-devex/build)
 - **The place is read from the repository itself** (`RULE.DEVEX.WORKSPACE.178` · MUST · skill:spn-devex/build)
 - **A telemetry row holds ids, times, counts and the names of things, never what was typed, and a field off its pattern is written as null** (`RULE.DEVEX.WORKSPACE.185` · MUST · skill:spn-devex/build)
-- **In the old shape the `workstreams` node holds only what the folder tree cannot show; the new shape has no such node** (`RULE.DEVEX.WORKSPACE.190` · MUST · skill:spn-devex/build)
+- **`.spndevex/state.json` holds no `workstreams` node, because the dataset on origin holds every number** (`RULE.DEVEX.WORKSPACE.190` · MUST · skill:spn-devex/build)
 - **Every level that has a box is outlined and carries its name, and holds its own header. The navigation's chosen entry is the page's own.** (`RULE.DEVEX.WORKSPACE.268` · MUST · skill:spn-devex/build)
 - **The default frame of a container is one dotted extent with an unframed header, and one thin rounded box round its content and its footer** (`RULE.DEVEX.WORKSPACE.269` · MUST · skill:spn-devex/build)
 - **A skeleton draws a rail shut to its icons on every device, desktop included, so the content gets the room** (`RULE.DEVEX.WORKSPACE.270` · MUST · skill:spn-devex/build)

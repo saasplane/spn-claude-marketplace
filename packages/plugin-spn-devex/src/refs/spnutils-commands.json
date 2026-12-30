@@ -10,16 +10,8 @@
       "signature": "spnutils apps build [options] <package> [flavour]"
     },
     {
-      "command": "apps check",
-      "signature": "spnutils apps check [options] <package>"
-    },
-    {
       "command": "apps clean",
       "signature": "spnutils apps clean [options] <package>"
-    },
-    {
-      "command": "apps codegen",
-      "signature": "spnutils apps codegen [options] <target> <package>"
     },
     {
       "command": "apps dev",
@@ -30,24 +22,32 @@
       "signature": "spnutils apps format [options] <package>"
     },
     {
-      "command": "apps gen-barrel",
-      "signature": "spnutils apps gen-barrel [options] <package>"
+      "command": "apps gen barrel",
+      "signature": "spnutils apps gen barrel [options] <package>"
     },
     {
-      "command": "apps gen-labels",
-      "signature": "spnutils apps gen-labels [options] <package>"
+      "command": "apps gen client",
+      "signature": "spnutils apps gen client [options] <package>"
     },
     {
-      "command": "apps gen-symbols",
-      "signature": "spnutils apps gen-symbols [options] [package]"
+      "command": "apps gen labels",
+      "signature": "spnutils apps gen labels [options] <package>"
     },
     {
-      "command": "apps gen-validators",
-      "signature": "spnutils apps gen-validators [options] <package>"
+      "command": "apps gen symbols",
+      "signature": "spnutils apps gen symbols [options] [package]"
+    },
+    {
+      "command": "apps gen validators",
+      "signature": "spnutils apps gen validators [options] <package>"
     },
     {
       "command": "apps installed",
       "signature": "spnutils apps installed [options] [action] [name]"
+    },
+    {
+      "command": "apps lint",
+      "signature": "spnutils apps lint [options] <package>"
     },
     {
       "command": "apps migrate",
@@ -102,6 +102,10 @@
       "signature": "spnutils apps validate [options] [selector] [value]"
     },
     {
+      "command": "apps version bump",
+      "signature": "spnutils apps version bump [options] <bump>"
+    },
+    {
       "command": "data asset activate",
       "signature": "spnutils data asset activate [options] <dataset> <id>"
     },
@@ -126,20 +130,12 @@
       "signature": "spnutils data asset update [options] <dataset> <id>"
     },
     {
-      "command": "data check",
-      "signature": "spnutils data check [options] [code]"
-    },
-    {
       "command": "data dataset activate",
       "signature": "spnutils data dataset activate [options] <dataset>"
     },
     {
       "command": "data dataset add",
       "signature": "spnutils data dataset add [options] <dataset>"
-    },
-    {
-      "command": "data dataset check",
-      "signature": "spnutils data dataset check [options] [dataset]"
     },
     {
       "command": "data dataset deactivate",
@@ -262,12 +258,12 @@
       "signature": "spnutils data record update [options] <dataset> <definition> <id>"
     },
     {
-      "command": "data site add",
-      "signature": "spnutils data site add [options] <code>"
+      "command": "data release",
+      "signature": "spnutils data release [options] <code>"
     },
     {
-      "command": "data site check",
-      "signature": "spnutils data site check [options] [code]"
+      "command": "data site add",
+      "signature": "spnutils data site add [options] <code>"
     },
     {
       "command": "data site list",
@@ -280,6 +276,14 @@
     {
       "command": "data site refresh",
       "signature": "spnutils data site refresh [options] [code]"
+    },
+    {
+      "command": "data validate",
+      "signature": "spnutils data validate [options] [code]"
+    },
+    {
+      "command": "data version bump",
+      "signature": "spnutils data version bump [options] <code> <bump>"
     },
     {
       "command": "infra app down",
@@ -298,8 +302,8 @@
       "signature": "spnutils infra artifacts rollback [options] [spc] [env]"
     },
     {
-      "command": "infra bases publish",
-      "signature": "spnutils infra bases publish [options] <version>"
+      "command": "infra bases release",
+      "signature": "spnutils infra bases release [options] <version>"
     },
     {
       "command": "infra config check",
@@ -346,6 +350,10 @@
       "signature": "spnutils infra console up [options] <console> [spc] [env]"
     },
     {
+      "command": "infra deployments rollback",
+      "signature": "spnutils infra deployments rollback [options] <spc>"
+    },
+    {
       "command": "infra deployments status",
       "signature": "spnutils infra deployments status [options] <spc>"
     },
@@ -358,16 +366,16 @@
       "signature": "spnutils infra domain check-zone [options] <code> <file>"
     },
     {
+      "command": "infra domain down",
+      "signature": "spnutils infra domain down [options] [domain]"
+    },
+    {
       "command": "infra domain read-zone",
       "signature": "spnutils infra domain read-zone [options] <code> <file>"
     },
     {
-      "command": "infra domain register",
-      "signature": "spnutils infra domain register [options] <spc> <domains...>"
-    },
-    {
-      "command": "infra domain unregister",
-      "signature": "spnutils infra domain unregister [options] [domain]"
+      "command": "infra domain up",
+      "signature": "spnutils infra domain up [options] <spc> <domains...>"
     },
     {
       "command": "infra environment down",
@@ -390,8 +398,8 @@
       "signature": "spnutils infra image push [options] <image>"
     },
     {
-      "command": "infra logs",
-      "signature": "spnutils infra logs [options] <spc> [service]"
+      "command": "infra logs tail",
+      "signature": "spnutils infra logs tail [options] <spc> [service]"
     },
     {
       "command": "infra organization down",
@@ -452,6 +460,10 @@
     {
       "command": "infra validate",
       "signature": "spnutils infra validate [options] [target]"
+    },
+    {
+      "command": "infra version bump",
+      "signature": "spnutils infra version bump [options] <package> <bump>"
     },
     {
       "command": "infra web configure",
@@ -542,12 +554,12 @@
       "signature": "spnutils workspace agent-sync [options]"
     },
     {
-      "command": "workspace clock",
-      "signature": "spnutils workspace clock [options] [command]"
-    },
-    {
       "command": "workspace clock set",
       "signature": "spnutils workspace clock set [options]"
+    },
+    {
+      "command": "workspace clock show",
+      "signature": "spnutils workspace clock show [options]"
     },
     {
       "command": "workspace env check",

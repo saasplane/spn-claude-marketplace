@@ -153,6 +153,7 @@ A seed or template migration edit only lands on a clean re-migrate. A warm datab
 
 - **The checks read the typed specs, and the generators know both JSON types** (`RULE.DEVEX.UTILS.539` · MUST · skill:spn-apps/verify)
 - **The command manifest is generated from the assembled program at build and checked by `apps validate repo`** (`RULE.DEVEX.UTILS.571` · MUST · skill:spn-apps/verify)
+- **After any package build, the symbol index is written again, and a page is up only when it drew with no error** (`RULE.DEVEX.WORKSPACE.807` · MUST · skill:spn-apps/verify)
 - **An event is made after the transaction commits, folds one record's changes in that transaction into one event, and carries an event id so that a repeat is dropped** (`RULE.SUPPORT.ANALYTICS.011` · MUST · skill:spn-apps/verify)
 - **The framework collects every runtime module's hooks at boot, refuses a source whose code is outside its module's prefix or already registered, answers an unknown code by name, and mounts the routes only where something was collected** (`RULE.SUPPORT.ANALYTICS.015` · MUST · skill:spn-apps/verify)
 - **The toolchain refuses a shipped page that names a code its source's catalogue does not hold, owns a filter code at two levels of the chain, follows a code no filter above names, puts a box inside a WIDGET, a CONTAINER inside a CONTAINER, or a TABS block inside a tab** (`RULE.SUPPORT.ANALYTICS.025` · MUST · skill:spn-apps/verify)
