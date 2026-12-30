@@ -3,7 +3,7 @@
 //
 // The loop event stream: `.spndevex/.debug/telemetry/loop.jsonl`, one line for each event of the four steps, read, discuss, write and prove.
 //
-//   { ts, window, work, step, event, kind?, path?, outcome?, ms?, tokens? }
+//   { ts, window, work, step, event, kind?, path?, outcome?, ms?, thing? }
 //
 // THE EVENTS BY STEP. read: kind-card, cited, reread, shown-file-uncited. discuss: marked, card-raised, panel-verdict, reply, file-change-table, decided-without-anchor, uncited-claim.
 // write: note, commit, review, fixed. prove: command-timing (a command's p50 and p95, lib/command-timing.ts), proof, ready-claimed, ready-refused, act-refused, push, pr-open, merge, release, serve-start, serve-stop, install.
@@ -30,8 +30,8 @@ export type LoopEvent = {
   path?: string;
   outcome?: string;
   ms?: number;
-  /** The tokens the step cost, where the writer knows them (a counted number, never content). */
-  tokens?: number;
+  /** On a correction: which of the twelve things the agent manages the corrected act was on (lib/loop-things.ts). */
+  thing?: string;
   /** A `command-timing` line: how many runs, and the 50th and 95th percentile of their ms. */
   count?: number;
   p50?: number;
