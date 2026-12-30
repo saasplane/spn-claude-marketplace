@@ -24,7 +24,7 @@ console.log("=== edits it refuses");
 {
   const verdict = checkEstateCardFirst(edit(bare, "infra-organization/src/spn.infra.estate.json"));
   ok("[MKT.HOOKS.389] an estate declaration with no card is refused", kind(verdict) === "deny", JSON.stringify(verdict));
-  ok("[MKT.HOOKS.389] the refusal names the corrected form", /workstream question raise/.test(verdict?.deny ?? "") && /infra-organization/.test(verdict?.deny ?? ""), verdict?.deny);
+  ok("[MKT.HOOKS.389] the refusal names the corrected form", /workstream decision raise/.test(verdict?.deny ?? "") && /infra-organization/.test(verdict?.deny ?? ""), verdict?.deny);
   ok("[MKT.HOOKS.389] a card still open does not count", kind(checkEstateCardFirst(edit(open, "infra-organization/src/spn.infra.estate.json"))) === "deny");
   ok("[MKT.HOOKS.389] a card about another package does not count", kind(checkEstateCardFirst(edit(answered, "infra-module-idp/src/spn.infra.estate.json"))) === "deny");
   ok("[MKT.HOOKS.389] a Write to spn.infra.package.json is read the same", kind(checkEstateCardFirst({ ...edit(bare, "infra-organization/spn.infra.package.json"), tool_name: "Write" })) === "deny");

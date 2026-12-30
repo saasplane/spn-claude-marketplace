@@ -84,7 +84,7 @@ const by = (id) => shippedKinds.find((one) => one.id === id);
 ok("every kind is in one of the four families", shippedKinds.every((one) => ["hand-written", "command-written", "built", "never"].includes(one.family)));
 ok("the families are all present", ["hand-written", "command-written", "built", "never"].every((f) => shippedKinds.some((one) => one.family === f)));
 ok("a command-written kind names its command", shippedKinds.filter((one) => one.family === "command-written").every((one) => one.command.length > 0));
-ok("a hand edit of a command-written file is refused, naming the command", refusalOf(by("generated-validators"), "/r/p/src/contract/validators/a.ts")?.includes("spnutils apps gen-validators"));
+ok("a hand edit of a command-written file is refused, naming the command", refusalOf(by("generated-validators"), "/r/p/src/contract/validators/a.ts")?.includes("spnutils apps gen validators"));
 ok("a built file is told as never edited or committed, and is not refused", noteOf(by("built-dist"), "/r/p/dist/a.mjs")?.includes("never edited or committed") && refusalOf(by("built-dist"), "/r/p/dist/a.mjs") === null);
 ok("a signing file is told the agent never touches it, and is not refused", noteOf(by("secrets"), "/r/allowed-signers")?.includes("never touches") && refusalOf(by("secrets"), "/r/allowed-signers") === null);
 ok("a hand-written kind is neither refused nor noted", refusalOf(by("contract-state"), "/r/p/src/contract/states/a.ts") === null && noteOf(by("contract-state"), "/r/p/src/contract/states/a.ts") === null);

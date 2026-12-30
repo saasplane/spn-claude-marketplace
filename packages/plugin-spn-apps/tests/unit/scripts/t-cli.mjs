@@ -67,7 +67,7 @@ console.log("\n=== cli — unknown names, refused by name");
 {
   const { out, code } = run("coverage");
   ok("a group with no further word prints its usage and exits 0", code === 0, out);
-  ok("and names what the group holds", out.includes("`coverage` holds: check"), out);
+  ok("and names what the group holds", out.startsWith("spn-apps coverage") && out.includes("coverage check"), out);
 }
 
 console.log("\n=== cli — a real dispatch reaches the command");

@@ -1,4 +1,4 @@
-// The spn-surface PreToolUse hook's telemetry lines: the one shape every plugin writes, as v 1 CHECK rows, with the part tag of the call (RULE.DEVEX.WORKSPACE.185).
+// The spn-surface PreToolUse hook's telemetry lines: the one shape every plugin writes, as v 1 CHECK rows, with the deliverable tag of the call (RULE.DEVEX.WORKSPACE.185).
 //
 // A temporary workspace with `.spndevex/.debug/switches.json` is pointed at the recorder, in a child
 // with `SPN_TELEMETRY` removed; nothing is written into a real workspace.
@@ -9,7 +9,7 @@ import { join, resolve } from "node:path";
 import { PLUGIN } from "../../../helpers/harness.mjs";
 
 const EVENT = resolve(PLUGIN, "src", "scripts", "events", "pretooluse.ts");
-const KEYS = ["v", "mtype", "id", "at", "ms", "event", "session", "agent", "workstream", "arcType", "arc", "part", "skill", "stage", "work", "retryOf",
+const KEYS = ["v", "mtype", "id", "at", "ms", "event", "session", "agent", "workstream", "arcType", "arc", "deliverable", "skill", "stage", "work", "retryOf",
   "check", "verdict", "out", "pluginVersion"];
 
 let total = 0, failed = 0;
@@ -45,7 +45,7 @@ console.log("=== spn-surface — every line carries its plugin and the call's wo
   const lines = readFileSync(join(root, ".spndevex", ".debug", "telemetry", "hooks.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
   same("every line is a v 1 CHECK row with the book's keys, in order", lines.every((l) => JSON.stringify(Object.keys(l)) === JSON.stringify(KEYS) && l.v === 1 && l.mtype === "CHECK" && l.event === "PRE_TOOL_USE"), true);
   same("every line has a check name and a PASS verdict", lines.every((l) => typeof l.check === "string" && l.check && l.verdict === "PASS"), true);
-  same("every line carries the work tags", lines.every((l) => l.workstream === 33 && l.arcType === "BUILD" && l.arc === 1 && l.part === "02-plugin-move" && l.agent === "lane-02" && l.session === "sess-surface"), true);
+  same("every line carries the work tags", lines.every((l) => l.workstream === "33" && l.arcType === "BUILD" && l.arc === 1 && l.deliverable === "02-plugin-move" && l.agent === "lane-02" && l.session === "sess-surface"), true);
   same("the connector check is a figma connector span", lines.some((l) => l.check === "connector"), true);
   same("no whole-run row is written: every row is one check's", lines.some((l) => l.check === "pretooluse" || l.check === "events"), false);
   same("a hook check's at ends in Z and its ms is a number", lines.every((l) => /Z$/.test(l.at) && typeof l.ms === "number"), true);

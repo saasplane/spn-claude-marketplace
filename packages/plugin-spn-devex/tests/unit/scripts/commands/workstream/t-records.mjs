@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { workspace } from "../../../../helpers/fixture.mjs";
 import { STAND_IN_BIN, cli, writeCatalogue } from "../../../../helpers/workstream-fixture.mjs";
-import { deciderFault, parseTold, nextId, appendLog, supportAtLeast, writeWords, folderOf, isDigitId, SUPPORT_PIN } from "../../../../../src/scripts/lib/workstream-records.ts";
+import { DELIVERABLE_KINDS, deciderFault, parseTold, nextId, appendLog, supportAtLeast, writeWords, folderOf, isDigitId, SUPPORT_PIN } from "../../../../../src/scripts/lib/workstream-records.ts";
 import { overviewFaults } from "../../../../../src/scripts/commands/workstream/overview.ts";
 import { pageFaults } from "../../../../../src/scripts/commands/workstream/page.ts";
 import { proofsOf } from "../../../../../src/scripts/commands/workstream/release.ts";
@@ -27,6 +27,14 @@ ok("[MKT.SCRIPTS.760] green: an Overview reads Why, What, How and Risks", overvi
 ok("[MKT.SCRIPTS.760] red: an Overview out of order, or with a heading empty, is refused", overviewFaults("## What\nx\n## Why\nx\n## How\nx\n## Risks\nx\n").length > 0 && overviewFaults(body.replace("Pieces.", "")).length > 0);
 ok("[MKT.SCRIPTS.760] green: a domain page reads Today, Proposed and Where it lands; a custom page needs a heading of its own",
   pageFaults("APPS", "## Today\nx\n## Proposed\n### Orders\nx\n## Where it lands\nx\n").length === 0 && pageFaults("CUSTOM", "## A study\nx\n").length === 0 && pageFaults("APPS", "## A study\nx\n").length > 0);
+ok("[RULE.DEVEX.WORKSPACE.800] red: an Overview or a domain page not written under its template's headings is refused", overviewFaults("## Why\nx\n").length > 0 && pageFaults("SURFACE", "## Today\nx\n").length > 0);
+{
+  // The one domain template's table is what a `###` may be, so the kinds a deliverable takes are read against it, domain by domain.
+  const template = readFileSync(new URL("../../../../../src/refs/devex/workspace/docs/templates/artifacts/workstreams/domain-template.md", import.meta.url), "utf8");
+  const table = Object.fromEntries([...template.matchAll(/^\| (Product|Surface|Apps|Infra|Analytics) \| ([^|]+) \|/gm)].map((row) => [row[1].toUpperCase(), row[2].split("·").map((one) => one.trim().toUpperCase())]));
+  const { CUSTOM, ...kinds } = DELIVERABLE_KINDS;
+  ok("[RULE.DEVEX.WORKSPACE.801] green: a deliverable's kinds are the domain template's table, and a custom page's are none", CUSTOM.length === 0 && JSON.stringify(table) === JSON.stringify(kinds), JSON.stringify(table));
+}
 ok("[MKT.SCRIPTS.763] green: a proof is passed of total", proofsOf(["4=3/5"]).get("4")?.passed === 3);
 ok("[MKT.SCRIPTS.763] red: more passed than total is refused", (() => { try { proofsOf(["4=6/5"]); return false; } catch { return true; } })());
 
