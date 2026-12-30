@@ -97,7 +97,7 @@ console.log("=== unit show — a unit with a table, from the fixture");
   ok("its first line is the unit, its group and its line, with no closing stop",
     lines[0] === "DSSheet · Overlays · a dialog pinned to one edge of the screen", lines[0]);
   ok("its second line names the book's release and the copy the plugin carries",
-    lines[1] === "the book: spn-foundation@0000abcd, 01-components.md#overlays, the copy this release of spn-surface carries", lines[1]);
+    lines[1] === "the book: spn-foundation@0000abcd, 13-components-overlays.md#overlays, the copy this release of spn-surface carries", lines[1]);
   ok("a choice prop gives its default, the library's word and its values", /placement\s+RIGHT\s+not drawn\s+LEFT RIGHT/.test(out), out);
   ok("a flag reads as a flag, drawn once", /modal\s+true\s+once\s+a flag/.test(out), out);
   ok("content the page gives stands on one line, not drawn", out.includes("not drawn, content the page gives: ariaTitle"), out);
