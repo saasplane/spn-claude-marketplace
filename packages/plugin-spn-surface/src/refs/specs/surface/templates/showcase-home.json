@@ -7,8 +7,8 @@
   "isSharedEdge": true,
   "head": {
     "maxHeight": {
-      "1440": 540,
-      "390": 633
+      "1440": 680,
+      "390": 1150
     },
     "role": "MEDIUM"
   },
@@ -18,6 +18,7 @@
     "features",
     "doors",
     "showcase",
+    "closing",
     "footer"
   ],
   "marks": {},
@@ -25,7 +26,7 @@
     {
       "part": "hero",
       "container": "INTRO_HERO",
-      "maxScreens": 0.75,
+      "maxScreens": 1.4,
       "maxItems": null
     },
     {
@@ -65,6 +66,12 @@
       "maxItems": 3
     },
     {
+      "part": "closing",
+      "container": "ACTION_CLOSING",
+      "maxScreens": null,
+      "maxItems": null
+    },
+    {
       "part": "footer",
       "container": "COMMON_FOOTER",
       "maxScreens": null,
@@ -102,7 +109,7 @@
     {
       "value": "head.maxHeight",
       "from": "LANGUAGE",
-      "ref": "the base language's recipe SHOWCASE_HOME (categories.RESOURCES.PAGES.values.recipes): the site's Home, the page the showcase opens on; its hero stands at most 0.6 screen, of 900 px at 1440 and 844 at 390, so the problem it ends starts in the first screen (the lead, 12-29: the site Home takes SHOWCASE_HOME and its 540 px); at 390 the head may stand 0.75 of the 844 px screen (633 px), since a phone stacks the head's words, its facts and its two actions in one column and the head still ends in the first screen; the desktop's height stays the measure (12-29 review: the Home's words-alone hero is 583 px at 390, a sample's opening 449-514 px, a package Home's head about 600 px)"
+      "ref": "MEASURED 2026-12-30: a home whose hero carries media takes a landing page's LG room with the words beside the drawing, so the head is the room and the drawing, not only the words: 653 px at 1440 and 1134 at 390, the drawing under the words on a phone (the developer, 12-30: the drawing stays, and the budget holds the words, not the breathing room)"
     },
     {
       "value": "text",
