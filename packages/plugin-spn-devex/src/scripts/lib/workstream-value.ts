@@ -1,5 +1,5 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § A workstream says what it is for
-//           RULE.DEVEX.WORKSPACE.623, each workstream carries a value file, written only by `workstream value set`, naming the KPIs it expects to move (or why it moves none) and one line of why
+//           RULE.DEVEX.WORKSPACE.623, a workstream names the KPIs it expects to move, or why it moves none, and only a command writes them; the old shape's are this file, written by `workstream open` and `arc edit --kpis`
 //           RULE.DEVEX.WORKSPACE.624, the close gate refuses a workstream with no KPI and no `noKpi`, a KPI the catalogue no longer has, an arc KPI the workstream does not hold, and a KPI change after DECIDED with no words
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
@@ -133,13 +133,13 @@ export function valueFindings(ws: string): string[] {
   // A workstream with no arc yet has nowhere to log the value: `workstream open` makes its two arcs first.
   if (!arcIdsOf(ws).length) return [];
   const text = valueText(ws);
-  if (text === null) return ["has no `value.json`: `spn-devex workstream value set <workstream> --kpis <CODE>,… --why \"…\"` or `--no-kpi \"…\"` in place of `--kpis`, writes it (RULE.DEVEX.WORKSPACE.623)"];
+  if (text === null) return ["has no `value.json`, which `workstream open` writes with a workstream of the old shape (RULE.DEVEX.WORKSPACE.623)"];
   let read: unknown;
-  try { read = JSON.parse(text); } catch { return ["has a `value.json` that does not read as JSON: `workstream value set` writes it (RULE.DEVEX.WORKSPACE.623)"]; }
+  try { read = JSON.parse(text); } catch { return ["has a `value.json` that does not read as JSON; only `workstream open` and `workstream arc edit --kpis` write it (RULE.DEVEX.WORKSPACE.623)"]; }
   const faults = valueFaults(read);
   if (faults.length) return faults.map((fault) => `has a \`value.json\` that ${fault} (RULE.DEVEX.WORKSPACE.623)`);
   if (!writtenHashes(ws).has(hashOf(text)))
-    return ["has a `value.json` that no `workstream value set` wrote: it was edited by hand, and the command writes it again (RULE.DEVEX.WORKSPACE.623)"];
+    return ["has a `value.json` that no command wrote: it was edited by hand, and only `workstream open` and `workstream arc edit --kpis` write it (RULE.DEVEX.WORKSPACE.623)"];
   return [];
 }
 
@@ -186,7 +186,7 @@ export function setArcKpis(ws: string, arc: string, kpis: string[], add: boolean
   const data = readArc(ws, arc);
   if (!data) throw new Error(`finds no arc ${arc}`);
   const value = readValue(ws);
-  if (!value) throw new Error("finds no `value.json` to name KPIs against: `workstream value set` writes the workstream's KPIs first");
+  if (!value) throw new Error("finds no `value.json` to name KPIs against: `workstream open` writes it with the workstream");
   assertKpis(rootOfWs(ws), kpis);
   const held = Array.isArray(value.kpis) ? value.kpis : [];
   const heldCodes = codesOf(held);

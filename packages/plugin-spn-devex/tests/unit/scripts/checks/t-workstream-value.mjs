@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { cli, dataWorkspace, writeCatalogue } from "../../../helpers/workstream-fixture.mjs";
 
 const { checkWorkstream, closeValueRefusals } = await import("../../../../src/scripts/checks/workstream-state.ts");
+const { writeValue } = await import("../../../../src/scripts/lib/workstream-value.ts");
 
 let total = 0, failed = 0;
 const ok = (label, condition, detail = "") => {
@@ -15,14 +16,16 @@ const ok = (label, condition, detail = "") => {
 };
 const valueOf = (ws) => checkWorkstream(ws).filter((one) => one.check === "value");
 const said = (list) => list.map((one) => (typeof one === "string" ? one : one.message)).join(" | ");
-const SET = ["workstream", "value", "set", "031"];
+// `workstream open` reads the KPI words and refuses before it writes anything, so each case may run on the same workspace.
+const BLOCK = { subject: "probe-two", goal: "g", whyNow: "w", reaches: "r", seeFirst: "s", limits: "l" };
+const opening = (root) => { const file = join(root, "block.json"); writeFileSync(file, JSON.stringify(BLOCK)); return ["workstream", "open", "--file", file, "--note", "go"]; };
+const line = (kpi, over = {}) => ({ kpi, how: `A reader sees ${kpi} so it moves`, ...over });
 const HOW = (code, extra = []) => ["--how", `${code}=A reader sees ${code} so it moves`, ...extra];
-const BOTH = [...HOW("KPI.ACTIVATION"), ...HOW("KPI.CHURN")];
 const catalogue = (root, kpis) => writeCatalogue(root, kpis);
 // One KPI on each record type (a field, a product measure) and one retired.
 const METRICS = [{ code: "KPI.ACTIVATION" }, { code: "KPI.CHURN", product: true }, { code: "KPI.OLD", retired: true }];
 
-console.log("=== RULE.DEVEX.WORKSPACE.623 — a workstream carries a value file, written only by the command");
+console.log("=== RULE.DEVEX.WORKSPACE.623 — a workstream carries a value file, written only by a command");
 {
   const { root, ws } = await dataWorkspace("value-623");
   catalogue(root, METRICS);
@@ -36,29 +39,27 @@ console.log("=== RULE.DEVEX.WORKSPACE.623 — a workstream carries a value file,
   writeFileSync(file, kept.replace('"why": "the probe"', '"why": ""'));
   ok("[RULE.DEVEX.WORKSPACE.623] refused: a value file with no one line of why", /no one line of `why`/.test(said(valueOf(ws))), said(valueOf(ws)));
   writeFileSync(file, kept.replace('"why": "the probe"', '"why": "changed by hand"'));
-  ok("[RULE.DEVEX.WORKSPACE.623] refused: a value file edited by hand instead of by `workstream value set`", /edited by hand/.test(said(valueOf(ws))), said(valueOf(ws)));
-  const set = cli(root, [...SET, "--kpis", "KPI.ACTIVATION,KPI.CHURN", ...BOTH, "--expected", "KPI.CHURN=-2", "--basis", "KPI.CHURN=last quarter's churn", "--why", "lets a partner read activation", "--words", "yes, those two"]);
-  ok("[RULE.DEVEX.WORKSPACE.623] passed: `workstream value set` writes the file again, and the check reads it as the command's", set.code === 0 && valueOf(ws).length === 0, `${set.out} ${said(valueOf(ws))}`);
-  const written = JSON.parse(readFileSync(file, "utf8"));
-  ok("the file holds the KPIs and why the command was given, and no stream, products or bets", written.kpis.map((line) => line.kpi).join() === "KPI.ACTIVATION,KPI.CHURN" && /^A reader sees KPI.ACTIVATION/.test(written.kpis[0].how) && written.kpis[1].expected === -2 && written.kpis[1].basis === "last quarter's churn" && !("expected" in written.kpis[0]) && written.noKpi === null && written.why === "lets a partner read activation" && !("stream" in written) && !("products" in written) && !("bets" in written), JSON.stringify(written));
-  const noHow = cli(root, [...SET, "--kpis", "KPI.CHURN", "--why", "x"]);
+  ok("[RULE.DEVEX.WORKSPACE.623] refused: a value file edited by hand instead of by a command", /edited by hand/.test(said(valueOf(ws))), said(valueOf(ws)));
+  writeValue(ws, { kpis: [line("KPI.ACTIVATION"), line("KPI.CHURN", { expected: -2, basis: "last quarter's churn" })], noKpi: null, why: "lets a partner read activation", arcs: {} }, "yes, those two");
+  ok("[RULE.DEVEX.WORKSPACE.623] passed: a command's write is read as the command's", valueOf(ws).length === 0, said(valueOf(ws)));
+  const SET = opening(root);
+  const noHow = cli(root, [...SET, "--kpis", "KPI.CHURN"]);
   ok("refused: a KPI with no how", noHow.code !== 0 && /no `how`/.test(noHow.out), noHow.out);
-  const noBasis = cli(root, [...SET, "--kpis", "KPI.CHURN", ...HOW("KPI.CHURN", ["--expected", "KPI.CHURN=3"]), "--why", "x"]);
+  const noBasis = cli(root, [...SET, "--kpis", "KPI.CHURN", ...HOW("KPI.CHURN", ["--expected", "KPI.CHURN=3"])]);
   ok("refused: an estimate with no basis", noBasis.code !== 0 && /no `basis`/.test(noBasis.out), noBasis.out);
-  const textBasis = cli(root, [...SET, "--kpis", "KPI.CHURN", ...HOW("KPI.CHURN", ["--expected-text", "KPI.CHURN=a little lower", "--basis", "KPI.CHURN=the research brief"]), "--why", "x", "--words", "yes"]);
-  const textWritten = JSON.parse(readFileSync(join(ws, "value.json"), "utf8"));
-  ok("passed: expectedText with a basis is written", textBasis.code === 0 && textWritten.kpis[0].expectedText === "a little lower" && textWritten.kpis[0].basis === "the research brief", `${textBasis.out} ${JSON.stringify(textWritten)}`);
-  const strayHow = cli(root, [...SET, "--kpis", "KPI.CHURN", ...HOW("KPI.CHURN"), ...HOW("KPI.ACTIVATION"), "--why", "x"]);
+  writeValue(ws, { kpis: [line("KPI.CHURN", { expectedText: "a little lower", basis: "the research brief" })], noKpi: null, why: "x", arcs: {} }, "yes");
+  ok("passed: expectedText with a basis stands", valueOf(ws).length === 0, said(valueOf(ws)));
+  const strayHow = cli(root, [...SET, "--kpis", "KPI.CHURN", ...HOW("KPI.CHURN"), ...HOW("KPI.ACTIVATION")]);
   ok("refused: a how for a KPI not in --kpis", strayHow.code !== 0 && /not named in `--kpis`/.test(strayHow.out), strayHow.out);
-  const typo = cli(root, [...SET, "--kpis", "KPI.CHRN", ...HOW("KPI.CHRN"), "--why", "x"]);
+  const typo = cli(root, [...SET, "--kpis", "KPI.CHRN", ...HOW("KPI.CHRN")]);
   ok("[RULE.DEVEX.WORKSPACE.623] refused: an unknown code, by name, with the nearest code", typo.code !== 0 && typo.out.includes("KPI.CHRN") && typo.out.includes("nearest is `KPI.CHURN`"), typo.out);
-  const old = cli(root, [...SET, "--kpis", "KPI.OLD", ...HOW("KPI.OLD"), "--why", "x"]);
+  const old = cli(root, [...SET, "--kpis", "KPI.OLD", ...HOW("KPI.OLD")]);
   ok("[RULE.DEVEX.WORKSPACE.623] refused: a retired code, by name", old.code !== 0 && old.out.includes("KPI.OLD") && old.out.includes("retired"), old.out);
-  const bare = cli(root, [...SET, "--why", "x"]);
+  const bare = cli(root, [...SET]);
   ok("[RULE.DEVEX.WORKSPACE.623] refused: neither `--kpis` nor `--no-kpi`", bare.code !== 0 && /--kpis/.test(bare.out), bare.out);
-  const both = cli(root, [...SET, "--kpis", "KPI.CHURN", ...HOW("KPI.CHURN"), "--no-kpi", "none to move", "--why", "x"]);
-  ok("[RULE.DEVEX.WORKSPACE.623] refused: both `--kpis` and `--no-kpi`", both.code !== 0 && /not both/.test(both.out), both.out);
-  const stream = cli(root, [...SET, "--stream", "RUN", "--kpis", "KPI.CHURN", ...HOW("KPI.CHURN"), "--why", "x"]);
+  const both = cli(root, [...SET, "--kpis", "KPI.CHURN", ...HOW("KPI.CHURN"), "--no-kpi", "none to move"]);
+  ok("[RULE.DEVEX.WORKSPACE.623] refused: both `--kpis` and `--no-kpi`", both.code !== 0 && /given together/.test(both.out), both.out);
+  const stream = cli(root, [...SET, "--stream", "RUN", "--kpis", "KPI.CHURN", ...HOW("KPI.CHURN")]);
   ok("`--stream` is gone from the command", stream.code !== 0 && /does not take `--stream`/.test(stream.out), stream.out);
 }
 
@@ -71,7 +72,7 @@ console.log("\n=== RULE.DEVEX.WORKSPACE.624 — the close gate and the arc's KPI
   const kept = readFileSync(file, "utf8");
   writeFileSync(file, kept.replace('"noKpi": "the probe"', '"noKpi": null'));
   ok("[RULE.DEVEX.WORKSPACE.624] refused: no KPI and no noKpi", /names no KPI and has no `noKpi`/.test(said(closeValueRefusals(ws))), said(closeValueRefusals(ws)));
-  cli(root, [...SET, "--kpis", "KPI.ACTIVATION,KPI.CHURN", ...BOTH, "--why", "the probe", "--words", "yes, those two"]);
+  writeValue(ws, { kpis: [line("KPI.ACTIVATION"), line("KPI.CHURN")], noKpi: null, why: "the probe", arcs: {} }, "yes, those two");
   ok("[RULE.DEVEX.WORKSPACE.624] passed: a workstream with catalogue KPIs", closeValueRefusals(ws).length === 0, said(closeValueRefusals(ws)));
   catalogue(root, [{ code: "KPI.ACTIVATION" }]);
   ok("[RULE.DEVEX.WORKSPACE.624] refused: a code the catalogue no longer has", /KPI\.CHURN/.test(said(closeValueRefusals(ws))) && /not in the catalogue/.test(said(closeValueRefusals(ws))), said(closeValueRefusals(ws)));
