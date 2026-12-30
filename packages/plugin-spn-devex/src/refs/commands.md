@@ -41,7 +41,7 @@ spn-devex debug cost review <workstream>/N<nnn> [--json] — an arc's cells agai
 
 spn-devex debug hooks show [--json] — every hook check's, then every event's, runs, time, bytes and the size they carried
 
-spn-devex debug loop show [--work <workstream/arc>] [--since <date>] [--json] — per step of the loop: fired, acted on, escaped, and the escape rate
+spn-devex debug loop show [--work <workstream/arc>] [--since <date>] [--json] — per step of the loop: fired, acted on, escaped, the escape rate and the cost; and the slip rate of each thing
 
 spn-devex debug store show [--json] — each container of the store: files, size, lifetime
 
@@ -203,7 +203,7 @@ spn-devex workstream change fix <workstream> --deliverable <id> --words <text> -
 
 spn-devex workstream close <workstream> — close a workstream: run the close gate, stamp the approach page DONE, and move the folder into closed/
 
-spn-devex workstream correction write <workstream>/<arc> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--owner <path> --reason "…" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners> --reply-kind <kind>] — log a correction you made on something already answered, and print the map row or reference to amend
+spn-devex workstream correction write <workstream>/<arc> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--step read|discuss|write|prove --thing <thing> --owner <path> --reason "…" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners> --reply-kind <kind>] — log a correction you made on something already answered, and print the map row or reference to amend
 
 spn-devex workstream correction add <workstream> --said "…" --answered-by book|code|review|none --ref <file[:line]> --work <kind> [--decision <id> --owner <path> --reason "…" --scope NONE|PRODUCT|STACK|BOOK --strength RULE|GUIDANCE --breaks <owners>] — a correction on a DOMAINS workstream, one line of its corrections log
 
@@ -334,6 +334,8 @@ spn-devex workstream review open <workstream> --surface <where> — open a desk 
 spn-devex workstream review close <workstream> — close this window's desk review: the list becomes the steps of the work (draft)
 
 spn-devex workstream review show — say whether this window has a desk review open
+
+spn-devex workstream review pass [--agreed "…"] [--walked "…"] [--corrections "…"] — the eight-part review pass of this window's batch: what is done, what is open, and what each kind of work adds
 
 spn-devex workstream row add <workstream>/<arc> "<title>" --repo <repo> --work <work> [--kind change] [--state ready] [--blocked-by …] [--touches …] [--entries E1,E2] [--position …] [--model …] [--proved-by N<nnn>] [--note …] — add a row to an arc, taking the arc's next number and printing it
 
