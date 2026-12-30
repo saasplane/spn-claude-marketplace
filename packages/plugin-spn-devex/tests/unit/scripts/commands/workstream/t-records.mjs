@@ -99,6 +99,35 @@ console.log("\n=== the commands write the dataset");
     && JSON.parse(readFileSync(join(records, "workstream-order", "51-O1.json"), "utf8")).steps.map((s) => s.kind).join() === "WRITE,REVIEW,TEST,LAND", fixed.out);
 
   const fixId = idOf(fixed.out, "fix change");
+
+  // The orders of a change that is not a fix, and an approved line as a step of one (RULE.DEVEX.WORKSPACE.811).
+  const second = ana("order", "add", changeId, "--repo", "spn-y", "--title", "The index", "--after", "51-O1");
+  const o2 = () => rec("workstream-order", "51-O2");
+  ok("[MKT.SCRIPTS.757] green: order add makes an order of an open change, for one repository, with the committing steps", second.code === 0 && o2().changeId === changeId && o2().repo === "spn-y"
+    && o2().dependsOn.join() === "51-O1" && o2().steps.map((s) => s.kind).join() === "WRITE,REVIEW,TEST,LAND", second.out);
+  ok("[MKT.SCRIPTS.757] red: an order names its repository, a change the dataset holds and orders of its workstream", [ana("order", "add", changeId), ana("order", "add", "99", "--repo", "spn-y"), ana("order", "add", changeId, "--repo", "spn-y", "--after", "51-O9")].every((one) => one.code !== 0)
+    && !existsSync(join(records, "workstream-order", "51-O3.json")));
+  const lined = ana("order", "step", "add", "51-O2", "--words", "one index for each record type", "--decision", decId);
+  ok("[RULE.DEVEX.WORKSPACE.811] green: an approved line is a step of the order, with its words and its decision, before the review", lined.code === 0 && o2().steps[1].text === `one index for each record type · decision ${decId}`
+    && o2().steps[1].kind === "WRITE" && o2().steps[1].status === "TODO" && o2().steps[2].kind === "REVIEW", lined.out);
+  ok("[RULE.DEVEX.WORKSPACE.811] red: the same line twice, a line of an OPEN decision, and a line with no decision are refused", [[decId, "one index for each record type"], [open, "x"], ["", "x"]]
+    .every(([id, said]) => ana("order", "step", "add", "51-O2", "--words", said, "--decision", id).code !== 0) && o2().steps.length === 5);
+  ok("[RULE.DEVEX.WORKSPACE.811] red: a REVIEW step is no approved line", ana("order", "step", "add", "51-O2", "--words", "x", "--decision", decId, "--kind", "REVIEW").code !== 0);
+  ana("order", "claim", "51-O2");
+  ok("[RULE.DEVEX.WORKSPACE.811] red: a held order takes a line from its claimant only", bo("order", "step", "add", "51-O2", "--words", "y", "--decision", decId).code !== 0);
+  for (const n of [1, 2]) ana("order", "step", "done", "51-O2", String(n), "--proof", "p");
+  ana("order", "step", "done", "51-O2", "3", "--proof", "p", "--lens", "qa", "--result", "nothing found");
+  const late = ana("order", "step", "add", "51-O2", "--words", "late", "--decision", decId);
+  ok("[RULE.DEVEX.WORKSPACE.811] red: a reviewed order takes no new line, since its review did not read it", late.code !== 0 && /reviewed/.test(late.out), late.out);
+
+  const sampled = ana("sample", "add", delId, "--group", "screens", "--title", "Search results", "--site-type", "surface", "--page-type", "screen", "--decision", decId, "--file", file("sample.md", "The page.\n"));
+  const sampleId = idOf(sampled.out, "sample");
+  ok("[MKT.SCRIPTS.760] green: sample add writes a DRAFT sample under its deliverable, its body by reference", sampled.code === 0 && rec("workstream-sample", sampleId).deliverableId === delId && rec("workstream-sample", sampleId).status === "DRAFT"
+    && rec("workstream-sample", sampleId).body === "file:body.md" && rec("workstream-sample", sampleId).order === 1, sampled.out);
+  ok("[MKT.SCRIPTS.760] red: a sample names its set, its title and the page it is drawn as", ana("sample", "add", delId, "--group", "screens", "--title", "x").code !== 0 && ana("sample", "add", "99", "--group", "g", "--title", "x", "--site-type", "SURFACE", "--page-type", "SCREEN").code !== 0);
+  ok("[MKT.SCRIPTS.760] red: a sample is DECIDED only on ANSWERED decisions, and LANDED only with where", ana("sample", "write", sampleId, "--status", "DECIDED", "--decision", open).code !== 0 && ana("sample", "write", sampleId, "--status", "LANDED").code !== 0);
+  ok("[MKT.SCRIPTS.760] green: a sample lands where the real thing stands, and show lists it", ana("sample", "write", sampleId, "--status", "LANDED", "--landed-in", "spn-x:src/search.tsx").code === 0
+    && /Search results · SURFACE SCREEN · LANDED · spn-x:src\/search.tsx/.test(ana("sample", "show", delId).out));
   ok("[MKT.SCRIPTS.762] red: a change, a fix and a release name a workstream the dataset holds, never an old-shape folder",
     [ana("change", "open", "042-old", "--words", "w", "--impact", "ADDITIVE", "--decision", decId), ana("change", "fix", "042-old", "--deliverable", delId, "--words", "w", "--impact", "ADDITIVE"), ana("release", "plan", "042-old", "--change", changeId)]
       .every((one) => one.code !== 0 && /old shape/.test(one.out)));

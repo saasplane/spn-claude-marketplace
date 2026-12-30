@@ -1,15 +1,18 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An order's `patch/` holds entries (RULE.DEVEX.WORKSPACE.326)
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
+//   spn-devex workstream order add <change-id> --repo <repo> [--title "…"] [--after <order-id>,…]
 //   spn-devex workstream order claim|take|hold|stop <order-id> …
 //   spn-devex workstream order entry add <order-id> --kind PLANNED|WRITTEN|TRANSFORM|GENERATE --form-reason "…" …
+//   spn-devex workstream order step add <order-id> --words "…" --decision <id> [--kind WRITE|GENERATE|TEST|PROVE]
 //   spn-devex workstream order step done|drop <order-id> <n> --proof "…"
 //   spn-devex workstream order brief <order-id> --model <model> --limits "…"
 //   spn-devex workstream order report write <order-id> <report.md>
 //   spn-devex workstream order usage
 //
-// The only writer of an order's claim, steps, patch entries and review, and of the login's part of the usage log. Records are the files of
-// the `spn-workstreams` dataset in the devex repository; each write appends a line of `by` and `at` to the order's `events.jsonl`. An order's change follows it:
+// The only writer of an order, its claim, steps, patch entries and review, and of the login's part of the usage log. Records are the files of
+// the `spn-workstreams` dataset in the devex repository; each write appends a line of `by` and `at` to the order's `events.jsonl`. Each approved line of a decision is a step
+// of the order that carries it out, with its words and its decision (RULE.DEVEX.WORKSPACE.811). An order's change follows it:
 // RUNNING from the first claim, and LANDED once every order of it has landed, which an open step or a missing review refuses.
 
 import { recordCommandTimings } from "../../lib/command-timing.ts";
@@ -23,9 +26,10 @@ import { readFileSync } from "node:fs";
 import { workspaceOf, writeWhole } from "../../lib/workstream.ts";
 import { shareWhenDone } from "../../lib/record-share.ts";
 import { moveChange } from "../../lib/record-lifecycle.ts";
+import { listFrom, read } from "../../lib/workstream-records.ts";
 import { frontMatter } from "../../lib/front-matter.ts";
 import {
-  type Entry, type Order, addEntry, briefFault, briefText, foldReport, appendUsage, claim, claimantFault, ensureUnion, logEvent, orderDir, readOrder, recordsOf, stepDone, stepDrop, take, usageLines, usageStage, writeOrder,
+  type Entry, type Order, addEntry, briefFault, briefText, foldReport, appendUsage, claim, claimantFault, ensureUnion, logEvent, orderDir, readOrder, recordsOf, stepDone, stepDrop, take, usageLines, usageStage, writeOrder, newOrder, ordersOf, stepAdd,
 } from "../../lib/order-records.ts";
 
 const readJsonSafe = (path: string): any => { try { return JSON.parse(readFileSync(path, "utf8")); } catch { return null; } };
@@ -67,6 +71,44 @@ const must = <T extends object>(result: T | { fault: string }): T => {
   if ("fault" in result) throw new UsageFault(result.fault);
   return result;
 };
+
+/** `order add`: one more order of a change that has not landed, for one repository, with the steps every order carries; its approved lines are added after by `order step add`. */
+function addRun(args: string[]): number {
+  const words = readWords(args, { repo: VALUE, title: VALUE, after: VALUE });
+  const { records, login } = where();
+  const change = words.paths[0] ? read<any>(records, "change", words.paths[0]) : null;
+  if (!change || change.isActive === false) throw new UsageFault("needs the id of a change of the dataset (`change open` makes one).");
+  if (change.status === "LANDED" || change.status === "SHIPPED") throw new UsageFault(`change ${change.id} is ${change.status}; a landed change is never reopened, so the work is a new change.`);
+  const repo = words.value("repo")?.trim();
+  if (!repo) throw new UsageFault("needs `--repo`: the one repository the order writes in.");
+  const held = ordersOf(records, change.workstreamId), after = listFrom(words.value("after"));
+  const outside = after.filter((id) => !held.includes(id));
+  if (outside.length) throw new UsageFault(`\`--after\` names ${outside.join(", ")}, no order of ${change.workstreamId}.`);
+  const top = held.reduce((most, id) => Math.max(most, Number(/-O(\d+)$/.exec(id)?.[1] ?? 0)), 0);
+  const order = newOrder(change.workstreamId, change.id, top + 1, { title: words.value("title")?.trim() || change.words, repo, dependsOn: after });
+  writeOrder(records, order);
+  logEvent(records, order.id, login, new Date().toISOString(), "created", { change: change.id });
+  console.log(`ok · order ${order.id} · change ${change.id} · ${repo} · ${order.steps.length} steps`);
+  return 0;
+}
+
+/** `order step add`: the decision is ANSWERED, of the order's workstream and one its change rests on (a fix change rests on none, so any answered one). An order nobody holds takes its lines from anyone. */
+function stepAddRun(args: string[]): number {
+  const words = readWords(args, { words: VALUE, decision: VALUE, kind: VALUE });
+  const { records, login } = where();
+  const order = orderNamed(records, words.paths[1]);
+  if (order.runner !== null) claimedBy(order, login);
+  const id = words.value("decision")?.trim() ?? "";
+  const change = read<any>(records, "change", order.changeId), decision = id ? read<any>(records, "decision", id) : null;
+  if (!decision || decision.workstreamId !== change?.workstreamId) throw new UsageFault(`needs \`--decision\`: the decision of the workstream the line comes from${id ? `; it finds no \`${id}\`` : ""}.`);
+  if (decision.status !== "ANSWERED") throw new UsageFault(`${id} is ${decision.status}; a step carries a line of an ANSWERED decision.`);
+  if (!change.isFix && !change.decisionIds.includes(id)) throw new UsageFault(`change ${change.id} does not rest on decision ${id}; the line goes on an order of a change opened from it.`);
+  const { order: next, n } = must(stepAdd(order, words.value("words") ?? "", id, (words.value("kind") ?? "WRITE").toUpperCase()));
+  writeOrder(records, next);
+  logEvent(records, order.id, login, new Date().toISOString(), "step add", { step: n, decision: id });
+  console.log(`ok · ${order.id} step ${n} added · decision ${id}`);
+  return 0;
+}
 
 function claimRun(args: string[]): number {
   const words = readWords(args);
@@ -123,9 +165,10 @@ function entryRun(args: string[]): number {
 }
 
 function stepRun(args: string[]): number {
+  if (args[0] === "add") return stepAddRun(args);
   const words = readWords(args, { proof: VALUE, reason: VALUE, lens: VALUE, result: VALUE, branch: VALUE, base: VALUE, head: VALUE, merge: VALUE, commit: VALUE });
   const [verb, id, number] = words.paths;
-  if (verb !== "done" && verb !== "drop") throw new UsageFault("takes `done <order-id> <n>` or `drop <order-id> <n>`.");
+  if (verb !== "done" && verb !== "drop") throw new UsageFault("takes `add <order-id>`, `done <order-id> <n>` or `drop <order-id> <n>`.");
   const n = Number(number);
   if (!Number.isInteger(n) || n < 1) throw new UsageFault("needs the step's number, counted from 1.");
   const { root, records, login } = where();
@@ -214,12 +257,13 @@ function reportRun(args: string[]): number {
 }
 
 export const actions: Record<string, Action> = {
+  add: { describe: "add an order to a change that has not landed, for one repository, with the steps every order carries", usage: "<change-id> --repo <repo> [--title <text>] [--after <order-id>,…]", run: addRun },
   claim: { describe: "claim an order for three days", usage: "<order-id>", run: claimRun },
   take: { describe: "take an order another holds, with the reason", usage: "<order-id> --reason <why>", run: takeRun },
   hold: { describe: "hold an order while an ask changes what it builds", usage: "<order-id> --reason <why>", run: stop("HELD") },
   stop: { describe: "stop an order cut short", usage: "<order-id> --reason <why>", run: stop("STOPPED") },
   entry: { describe: "add a patch entry (PLANNED, WRITTEN, TRANSFORM or GENERATE) with the line on why it took that form", usage: "add <order-id> --kind <kind> --form-reason <why> [--repo --path --operation --reason --deliverable --branch --base --head --script --input --scope --dry-run-report --command]", run: entryRun },
-  step: { describe: "mark a step done with its proof (REVIEW records the review, LAND the merge commit), or drop it with its reason", usage: "done|drop <order-id> <n> --proof <text> | --reason <text> [--lens --result --branch --base --head --merge --commit <repo>=<sha>]", run: stepRun },
+  step: { describe: "add an approved line of a decision as a step, before the review; mark a step done with its proof (REVIEW records the review, LAND the merge commit), or drop it with its reason", usage: "add <order-id> --words <text> --decision <id> [--kind WRITE|GENERATE|TEST|PROVE] | done|drop <order-id> <n> --proof <text> | --reason <text> [--lens --result --branch --base --head --merge --commit <repo>=<sha>]", run: stepRun },
   brief: { describe: "write a helper's brief from the order's steps and patch entries, with its model and limits", usage: "<order-id> --model <model> --limits <text>", run: briefRun },
   report: { describe: "fold a helper's report into the order (the order must have sent a brief)", usage: "write <order-id> <report.md>", run: reportRun },
   usage: { describe: "append this machine's finished days to the signed-in login's part of the usage log", usage: "", run: () => usageRun() },
