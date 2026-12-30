@@ -55,7 +55,7 @@ import { releaseGoOf, runbookFor, runbookLine } from "../lib/runbooks.ts";
 import { ARC_AFTER, ARC_PART, opensWithWorkstream, workstreamFolder, workstreamOfNumber, workstreamsOfLine } from "../lib/handover-continue.ts";
 import { isBuilderWorkspace } from "../lib/builder.ts";
 import { askLineOf } from "../lib/reply-kinds.ts";
-import { alreadyTold, bindNamed, bindVisited, deskReviewOf, heartbeatDue, noteStay, patchOf, readWindow, setWork, windowSet } from "../lib/window.ts";
+import { alreadyTold, bindNamed, bindVisited, deskReviewOf, heartbeatDue, noteStay, patchOf, readWindow, setWork, windowSet, noteTurn } from "../lib/window.ts";
 import { clockLine, deliveredPrompt, nextState, presenceWords, readNode, stampMessage, staysInWindow, writeState } from "../lib/presence.ts";
 /** An arc as a handover text writes it: `N011`, `ideate` or `follow-ups`, not inside a longer word or a folder name. */
 const ARC_NAME = new RegExp(`(?<![\\w-])(?:${ARC_PART})(?![\\w-])`);
@@ -312,6 +312,7 @@ export function answerFor(payload: Payload, start: string): string {
   // THE WORK CONTEXT (RULE.DEVEX.AGENT.213): an order or a go sets it, and a window that has none takes the last request as its purpose. One line names it.
   let workLine = "";
   try {
+    noteTurn(root, session);
     setWork(root, session, { purpose: prompt.replace(/\s+/g, " ").trim().slice(0, 160), anchors: [], scope: [], source: "request" });
     const work = patchOf(root, session).work;
     // ONE LINE, ONLY WHEN AN ORDER OR A GO SET IT AND THE WINDOW HAS NOT BEEN TOLD: no standing bytes, and the last request is kept silently.

@@ -89,7 +89,7 @@ console.log("\n=== the Stop hook: no stamp is kept on a Plan row, so a row in an
   data.rows.push({ id: "3", parent: "N001", title: "a row in a repository the page has not taken in", kind: "fix", repo: "spn-y", work: "CODE", state: "waiting" });
   writeFileSync(join(arcs, "N001", "state.json"), JSON.stringify(data));
   const said = checkWorkstreamState(root, new Set(["031-probe"]));
-  ok("a row added in another repository is not said to leave the page behind, and the turn may end", said.length === 0, JSON.stringify(said));
+  ok("[RULE.DEVEX.WORKSPACE.698] a row added in another repository is not said to leave the page behind, and the turn may end", said.length === 0, JSON.stringify(said));
   ok("another window's workstream is not this window's to hear", checkWorkstreamState(root, new Set(["099-other"])).length === 0);
   ok("no row running, so work does not run in this window", workRuns(root, new Set(["031-probe"])) === false);
   cli(root, ["workstream", "arc", "edit", "031/N001", "--status", "RUNNING"]);

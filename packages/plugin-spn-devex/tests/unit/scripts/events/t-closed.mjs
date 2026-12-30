@@ -240,7 +240,7 @@ one("a loose file moved into closed/ is not a scope finishing",
     console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok ? "" : `\n        got ${JSON.stringify(got)} · want ${JSON.stringify(want)}`}`);
   };
   same("[MKT.HOOKS.633] commandWordsOf reads the words after a plugin's program, at most four", commandWordsOf("spn-devex workstream review show 042-restructure now"), "workstream review show");
-  same("[MKT.HOOKS.633] and after a prefix of `cd … &&`", commandWordsOf("cd /repo && spnutils apps check --all"), "apps check");
+  same("[MKT.HOOKS.633] and after a prefix of `cd … &&`", commandWordsOf("cd /repo && spnutils apps lint --all"), "apps lint");
   same("[MKT.HOOKS.633] any other command has none", commandWordsOf("git status --short"), null);
   same("[MKT.HOOKS.633] a program with no word after it has none", commandWordsOf("spn-devex"), null);
 

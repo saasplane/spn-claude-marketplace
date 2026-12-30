@@ -34,7 +34,7 @@ console.log("\n=== S7 — the stamp on each arc's Plan row: its goal, title and 
   ok("green: a row added inside the arc's repositories never puts the page behind", !has(checkWorkstream(ws), "stamp", /behind/), said(checkWorkstream(ws)));
   data.goal = "another outcome";
   writeFileSync(file, JSON.stringify(data, null, 2));
-  ok("green: a changed goal never puts the page behind, since no stamp is kept (RULE.DEVEX.WORKSPACE.698)", !has(checkWorkstream(ws), "stamp", /behind/), said(checkWorkstream(ws)));
+  ok("[RULE.DEVEX.WORKSPACE.698] green: a changed goal never puts the page behind, since no stamp is kept", !has(checkWorkstream(ws), "stamp", /behind/), said(checkWorkstream(ws)));
   data.rows[0].state = "landed";
   writeFileSync(file, JSON.stringify(data, null, 2));
   ok("green: a row's state moving leaves the stamp current", !has(checkWorkstream(ws), "stamp", /behind/));

@@ -81,7 +81,7 @@
 
 import { cardsShown, checkCardBatch, checkCardRepeat, checkShortCard, checkLinksBlock, checkReplyTitle, checkRenderable, checkSpacing, checkCardStar, checkJoinedLines, checkProseInFence, checkReplySkeleton, checkWaitingEnd, replyKindOf, replyKindsOf } from "../lib/reply-kinds.ts";
 import { checkProposalCode } from "../lib/proposal-checks.ts";
-import { checkActClaims, checkChangeReviewed, checkShownFile, checkFileChangeTable, checkLiveNow, checkProposalMarks, checkSurfaceReviewed, checkTemplateReviewed, claimsDone, gatesOn, proposalMarkStats } from "../lib/review-gates.ts";
+import { checkActClaims, checkChangeReviewed, checkShownFile, checkFileChangeTable, checkLiveNow, checkProposalMarks, checkSurfaceReviewed, checkTemplateReviewed, claimsDone, gatesOn, proposalMarkStats, checkAuditLine, checkSymbolsAfterBuild, checkShownStep } from "../lib/review-gates.ts";
 import { loopEvent, workName } from "../lib/loop-log.ts";
 import { readFileSync, readdirSync, rmSync, statSync, mkdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -2442,6 +2442,15 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     ...span({ group: "stop", action: "changed-command" }, () => {
       if (event.agent_id || !gatesOn(root)) return [];
       try { return checkChangedCommand(reply, patchOf(root, session), true); } catch { return []; }
+    }),
+    // THE WHOLE WORK IS DONE AFTER ITS AUDIT (RULE.DEVEX.WORKSPACE.808), A SHOWCASE IS READY AFTER ITS SYMBOL INDEX (.807), AND A SHOWN PROPOSAL IS IN ITS FILE (RULE.DEVEX.AGENT.248): a main window only, each sent back once.
+    ...span({ group: "stop", action: "audit-line" }, () => {
+      if (event.agent_id || !gatesOn(root)) return [];
+      try {
+        const ledger = patchOf(root, session);
+        const found = [...checkAuditLine(reply), ...checkSymbolsAfterBuild(reply, ledger), ...(deskOpen ? [] : checkShownStep(blocksOf(withoutFences(reply)).proposal !== null, ledger))];
+        return found.filter((one) => !alreadyTold(root, session, `once|${one.check}`, String(ledger.turnAt ?? 0)));
+      } catch { return []; }
     }),
     // AFTER AN APPROVAL THE DETAILED PATCHES ARE WRITTEN BEFORE THE WORK STARTS, as rows or sheet entries; a main window only.
     ...span({ group: "stop", action: "approval-patches" }, () => (event.agent_id ? [] : checkApprovalPatches(reply, root, mine))),

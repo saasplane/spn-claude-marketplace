@@ -87,12 +87,12 @@ console.log("=== a matched command, paired before and after");
 console.log("\n=== a failed call, read from PostToolUseFailure");
 {
   const root = workspace("2p-fail", ON);
-  const before = call(root, "toolu_fail", "cd /tmp && spnutils apps check service-platform-ts");
+  const before = call(root, "toolu_fail", "cd /tmp && spnutils apps lint service-platform-ts");
   hook("pretooluse", { ...before, hook_event_name: "PreToolUse" });
   hook("closed", { ...before, hook_event_name: "PostToolUseFailure", error: "Exit code 3\nnx failed" });
   const line = commands(root)[0] ?? {};
   same("the exit is the failure's code", line.exit, 3);
-  same("a failed call is a COMMAND row with the failure's exit and no arguments", [line.mtype, line.call], ["COMMAND", { program: "spnutils", group: "apps", action: "check" }]);
+  same("a failed call is a COMMAND row with the failure's exit and no arguments", [line.mtype, line.call], ["COMMAND", { program: "spnutils", group: "apps", action: "lint" }]);
   const other = call(root, "toolu_fail2", "git push");
   hook("pretooluse", { ...other, hook_event_name: "PreToolUse" });
   hook("closed", { ...other, hook_event_name: "PostToolUseFailure", error: "interrupted" });
@@ -151,18 +151,18 @@ console.log("\n=== a secret, a background call, and a compound command");
   same("a background call writes its line at PostToolUse with exit null", commands(root).at(-1)?.exit, null);
 
   const before = commands(root).length;
-  const compound = call(root, "toolu_many", `git add x && git commit -m 'a b\n\n${TRAILER}' -- x && spnutils apps check x`);
+  const compound = call(root, "toolu_many", `git add x && git commit -m 'a b\n\n${TRAILER}' -- x && spnutils apps lint x`);
   hook("pretooluse", { ...compound, hook_event_name: "PreToolUse" });
   hook("closed", { ...compound, hook_event_name: "PostToolUse", tool_response: {} });
   const written = commands(root).slice(before);
   same("[MKT.HOOKS.41] a call that ran three programs writes one row, named for the first the filter matches",
     written.map((one) => `${one.call.program} ${one.call.action}`), ["git add"]);
   same("so the call's time is summed once", written.reduce((sum, one) => sum + one.ms, 0), written[0]?.ms);
-  const mixed = call(root, "toolu_mixed", "ls -la && spnutils apps check x; git status");
+  const mixed = call(root, "toolu_mixed", "ls -la && spnutils apps lint x; git status");
   hook("pretooluse", { ...mixed, hook_event_name: "PreToolUse" });
   hook("closed", { ...mixed, hook_event_name: "PostToolUse", tool_response: {} });
   same("a program the filter does not name is neither the line's name nor counted",
-    commands(root).slice(before + 1).map((one) => [one.call.program, one.call.action]), [["spnutils", "check"]]);
+    commands(root).slice(before + 1).map((one) => [one.call.program, one.call.action]), [["spnutils", "lint"]]);
 
   // A refused call leaves its start file behind: the hook wrote it, and no hook runs after a refusal.
   // Only the 14-day sweep of the window's folder removes it; writing the next start file prunes nothing.
@@ -382,7 +382,7 @@ console.log("\n=== every command class, read without a hook");
   const { stageOfCommand } = await import("../../../../src/scripts/lib/stage-of-work.ts");
   for (const [command, want] of [["npx playwright test", "TEST"], ["spnutils infra test unit", "TEST"], ["spnutils apps test --tier unit", "TEST"], ["node tests/run.mjs", "TEST"],
     ["npx vitest run", "TEST"], ["spnutils infra release", "DELIVER"], ["git commit -m x && git push", "DELIVER"], ["spnutils apps release && npx vitest run a", "TEST"],
-    ["spnutils data site refresh docs", null], ["spnutils apps gen-barrel", "BUILD"], ["git status", null]])
+    ["spnutils data site refresh docs", null], ["spnutils apps gen barrel", "BUILD"], ["git status", null]])
     same(`[MKT.HOOKS.41] ${command} is ${want}`, stageOfCommand(command, tmpdir()), want);
 }
 

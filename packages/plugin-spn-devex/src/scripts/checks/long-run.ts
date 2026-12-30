@@ -5,7 +5,7 @@
 // typed in the foreground costs the window more than the same command started in the background and read when it ends.
 //
 // WHAT IT CATCHES. `pnpm test`, `pnpm run build`, `pnpm run build:plugins`, `spnutils workspace
-// agent-sync`, `spnutils apps check`, `spnutils apps test` and `spnutils apps release` each run long
+// agent-sync`, `spnutils apps lint`, `spnutils apps test` and `spnutils apps release` each run long
 // enough that a foreground wait blocks every other call in the window until it ends. None of them
 // needs to be watched live, so the fix is the same for all seven: run it in a background shell and
 // carry on — the result arrives, through `PostToolUse`, when it ends.
@@ -33,7 +33,7 @@ export const LONG_COMMANDS = [
   "pnpm run build",
   "pnpm run build:plugins",
   "spnutils workspace agent-sync",
-  "spnutils apps check",
+  "spnutils apps lint",
   "spnutils apps test",
   "spnutils apps release",
 ];

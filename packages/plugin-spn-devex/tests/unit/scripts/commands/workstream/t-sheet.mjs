@@ -69,7 +69,7 @@ console.log("\n=== write: a whole sheet in one call");
 {
   const fact = cli(root, ["workstream", "fact", "write", "N001", "--source", "spn-x/a.ts", "--fact", "a is 1", "--used-by", "1"]);
   ok("a fact f1 is pinned", fact.code === 0 && fact.out.includes("f1"), fact.out);
-  const file = put("sheet-in.json", sheetOf([entry("E1"), entry("E2", { facts: ["f1"], tiers: { unit: ["T.2.01", "T.2.02"], contract: ["T.2.03"] }, callers: ["a.ts", "b.ts"], then: ["spnutils apps gen-barrel mod"] })]));
+  const file = put("sheet-in.json", sheetOf([entry("E1"), entry("E2", { facts: ["f1"], tiers: { unit: ["T.2.01", "T.2.02"], contract: ["T.2.03"] }, callers: ["a.ts", "b.ts"], then: ["spnutils apps gen barrel mod"] })]));
   const wrote = sheet("write", "N001", "--file", file);
   ok("writes and says how many entries", wrote.code === 0 && wrote.out.includes("2 entries"), wrote.out);
   ok("sheet.json holds both entries, whole", existsSync(sheetFile) && json(sheetFile).entries.length === 2 && json(sheetFile).entries[1].tiers.contract[0] === "T.2.03");
@@ -142,7 +142,7 @@ console.log("\n=== show");
   const all = sheet("show", "N001");
   ok("the head line names the arc, the count, the stack's folder and the reset", all.code === 0 && /^N001 · 2 entries · stack: the spn-x checkout at the branch tip · reset from empty/.test(all.out), all.out);
   ok("a line for each entry", /\nE1 edit /.test(all.out) && /\nE2 edit /.test(all.out), all.out);
-  ok("E2's line carries its then, callers and tier counts", /E2 edit .*then gen-barrel.*callers 2.*unit 2.*contract 1/.test(all.out), all.out);
+  ok("E2's line carries its then, callers and tier counts", /E2 edit .*then gen barrel.*callers 2.*unit 2.*contract 1/.test(all.out), all.out);
   ok("it ends on the --json hint", all.out.trim().endsWith("--json for every field"), all.out);
   const row = sheet("show", "N001", "--row", "2");
   ok("`--row` prints only that row's entries", row.code === 0 && row.out.includes("row 2 · 1 entries") && row.out.includes("E2 edit") && !row.out.includes("E1 edit"), row.out);
@@ -404,12 +404,12 @@ console.log("\n=== carried suggestions, precedent, steps from the sheet");
 console.log("\n=== needsRelease: the release a repository's first part waits on (E66, MKT.HOOKS.322)");
 {
   const sheetPath = join(ws, "arcs", "N007", "sheet.json");
-  const need = { repo: "spn-support-ts", release: "0.9.0", command: "spnutils apps gen-barrel" };
+  const need = { repo: "spn-support-ts", release: "0.9.0", command: "spnutils apps gen barrel" };
   const withNeed = sheetOf([entry("E1")], { releaseChain: ["spn-x releases"], needsRelease: [need] });
   const wrote = sheet("write", "N007", "--file", put("n9-need.json", withNeed));
   ok("[MKT.HOOKS.322] E66 write keeps a whole needsRelease row", wrote.code === 0 && JSON.stringify(json(sheetPath).needsRelease) === JSON.stringify([need]), wrote.out);
   const shown = sheet("show", "N007");
-  ok("[MKT.HOOKS.322] E66 show prints the row: repo, release and command", shown.code === 0 && /needs release/.test(shown.out) && shown.out.includes("spn-support-ts") && shown.out.includes("0.9.0") && shown.out.includes("spnutils apps gen-barrel"), shown.out);
+  ok("[MKT.HOOKS.322] E66 show prints the row: repo, release and command", shown.code === 0 && /needs release/.test(shown.out) && shown.out.includes("spn-support-ts") && shown.out.includes("0.9.0") && shown.out.includes("spnutils apps gen barrel"), shown.out);
   const before = readFileSync(sheetPath, "utf8");
   const bad = sheet("write", "N007", "--file", put("n9-bad.json", sheetOf([entry("E1", { what: "" })], { releaseChain: ["spn-x releases"], needsRelease: [{ repo: "spn-support-ts", release: "0.9.0" }, "spn-x"] })));
   ok("[MKT.HOOKS.322] E66 a malformed row is refused in the one refusal, with the other faults, and nothing is written",
@@ -753,20 +753,20 @@ console.log("\n=== kinds: a change or a step (MKT.SCRIPTS.531, .533)");
   }
   const bareStep = check([entry("E1", { file: server, kind: "step" })]);
   ok("[MKT.SCRIPTS.531] a step with no command and no proof is a finding", bareStep.out.includes("E1 is a step and has no command or no proof"), bareStep.out);
-  const noProof = check([entry("E1", { file: server, kind: "step", command: "spnutils apps codegen" })]);
+  const noProof = check([entry("E1", { file: server, kind: "step", command: "spnutils apps gen client" })]);
   ok("[MKT.SCRIPTS.531] a step with a command and no proof is a finding", noProof.out.includes("E1 is a step and has no command or no proof"), noProof.out);
-  const wholeStep = check([entry("E1", { file: server, kind: "step", command: "spnutils apps codegen", proof: "the client file now matches" })]);
+  const wholeStep = check([entry("E1", { file: server, kind: "step", command: "spnutils apps gen client", proof: "the client file now matches" })]);
   ok("[MKT.SCRIPTS.531] a step with a command and a proof is whole", !wholeStep.out.includes("E1 is a step"), wholeStep.out);
   const generated = "spn-x:packages/mod/src/generated/client.ts";
   const asChange = check([entry("E1", { file: generated, kind: "change" })]);
   ok("[MKT.SCRIPTS.533] a generated file as a change is a finding that says to run its generator as a step", asChange.out.includes("E1 is a generated file") && asChange.out.includes("step"), asChange.out);
-  const asStep = check([entry("E1", { file: generated, kind: "step", command: "spnutils apps codegen", proof: "the client file now matches" })]);
+  const asStep = check([entry("E1", { file: generated, kind: "step", command: "spnutils apps gen client", proof: "the client file now matches" })]);
   ok("[MKT.SCRIPTS.533] a generated file as a step needs no patch", !asStep.out.includes("E1 is a"), asStep.out);
   const judgedOnly = check([entry("E1", { file: server, kind: "change", judged: true })]);
   ok("[MKT.SCRIPTS.562] a judged change with no patch is a finding, named once", judgedOnly.out.split("\n").filter((line) => line.startsWith("E1 is ") && line.includes("no patch")).length === 1, judgedOnly.out);
-  const edited = cli(w.root, ["workstream", "sheet", "edit", "N001", "E1", "--kind", "step", "--command", "spnutils apps codegen", "--proof", "the client matches"]);
+  const edited = cli(w.root, ["workstream", "sheet", "edit", "N001", "E1", "--kind", "step", "--command", "spnutils apps gen client", "--proof", "the client matches"]);
   const back = JSON.parse(readFileSync(sheetPath, "utf8")).entries[0];
-  ok("[MKT.SCRIPTS.531] edit records the kind, the command and the proof", edited.code === 0 && back.kind === "step" && back.command === "spnutils apps codegen" && back.proof === "the client matches", edited.out);
+  ok("[MKT.SCRIPTS.531] edit records the kind, the command and the proof", edited.code === 0 && back.kind === "step" && back.command === "spnutils apps gen client" && back.proof === "the client matches", edited.out);
   const badKind = cli(w.root, ["workstream", "sheet", "edit", "N001", "E1", "--kind", "idea"]);
   ok("[MKT.SCRIPTS.531] a kind other than change or step is refused", badKind.code !== 0 && badKind.out.includes("idea"), badKind.out);
 }

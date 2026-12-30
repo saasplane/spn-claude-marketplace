@@ -21,7 +21,7 @@
 // left out quietly — a check whose coverage a reader has to infer is one they will over-trust.
 //
 //   1  a history word                      RULE   here
-//   2  a published declaration with no     RULE   NOT here — `gen-symbols` already collects it per
+//   2  a published declaration with no     RULE   NOT here — `gen symbols` already collects it per
 //      intent comment                             declaration and `apps validate` carries it. A
 //                                                 fragment does not know what its package publishes
 //   3  an intent comment naming something  RULE   NOT here — a snake_case proxy was built and

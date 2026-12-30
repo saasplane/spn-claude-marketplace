@@ -187,7 +187,7 @@ console.log("\n=== report refresh — write appends a report run for each family
   const root = w.roots["spn-sample-ts"];
   const commit = GIT(root, "rev-parse", "HEAD");
   const ran = w.agent("write");
-  ok("[MKT.SCRIPTS.81] `write` exits 0 and wrote the batches and printed the commands", ran.code === 0 && /^wrote the batches of \d+ new record\(s\) for the dataset sample-insights/m.test(ran.out) && /run, in this order, from the workspace:/.test(ran.out) && /then: spnutils data dataset check sample-insights/.test(ran.out), ran.out);
+  ok("[MKT.SCRIPTS.81] `write` exits 0 and wrote the batches and printed the commands", ran.code === 0 && /^wrote the batches of \d+ new record\(s\) for the dataset sample-insights/m.test(ran.out) && /run, in this order, from the workspace:/.test(ran.out) && /then: spnutils data validate sample-insights/.test(ran.out), ran.out);
   ok("[MKT.SCRIPTS.81] one printed `spnutils data record append` for each record type with something new, to the insights dataset, report runs first",
     JSON.stringify(calls(w).map((one) => one.type)) === JSON.stringify(["INSIGHTS_REPORT_RUN", "INSIGHTS_REFRESH"])
       && calls(w).every((one) => one.dataset === "sample-insights" && one.count > 0), JSON.stringify(calls(w)));

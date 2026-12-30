@@ -14,7 +14,7 @@
 // LOG record type's part file, appended and never updated, so its refusal names `spnutils data record append`.
 //
 // WHAT IT LETS THROUGH. A record's Markdown body (`records/<type>/<id>/body.md`) stays hand-written and is checked by
-// `spnutils data dataset check`; `dataset.json`, `definitions.json` and `assets.json` are not records.
+// `spnutils data validate`; `dataset.json`, `definitions.json` and `assets.json` are not records.
 //
 // A REFUSAL WITH NO FILE READ. Its fast path is two regular expressions over the path, one for a dataset or a site in git
 // and one for a built bundle, so every other write pays two tests and stops.

@@ -226,7 +226,7 @@
   <ol>
     <li>A mechanical step, such as a pin move, a rename or a prop swap the brief can list, is done by the agent itself, with no child, brief or report.</li>
     <li>A brief names the files to change, the one rule they follow and the acceptance, and nothing else to read first.</li>
-    <li>A child runs <code>apps check</code> on each node it touched and the specs it changed or added, narrowed. A fail-once proof is only for new behaviour.</li>
+    <li>A child runs <code>apps lint</code> on each node it touched and the specs it changed or added, narrowed. A fail-once proof is only for new behaviour.</li>
     <li>Whole test tiers, browser walks and the look run once, at the arc&rsquo;s final re-check, and you see the look as soon as a batch lands.</li>
     <li>Commits are fewer and bigger: each touched tier runs whole once per batch.</li>
     <li>A report is at most 15 lines, and a hand-back at most 8.</li>

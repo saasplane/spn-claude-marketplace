@@ -86,6 +86,10 @@ console.log("\n=== the commands write the dataset");
   ok("[MKT.SCRIPTS.761] green: a question is raised OPEN with its title, its words and its deliverables", dec.code === 0 && rec("workstream-decision", decId).status === "OPEN" && rec("workstream-decision", decId).deliverableIds[0] === delId, dec.out);
   const stranger = bo("decision", "answer", decId, "--words", "yes");
   ok("[MKT.SCRIPTS.761] red: a login that is not the owner cannot decide", stranger.code !== 0 && /ana's to decide/.test(stranger.out), stranger.out);
+  const unread = ana("decision", "answer", decId, "--words", "OpenSearch");
+  ok("[RULE.DEVEX.AGENT.242] red: a decision about a deliverable waits for its lenses' findings", unread.code !== 0 && /ARCHITECT, SERVER_DEV, WEB_DEV/.test(unread.out), unread.out);
+  ok("[RULE.DEVEX.AGENT.242] green: each lens's finding is recorded on the decision, and an unknown lens is refused", ["architect", "server-dev", "web-dev"].every((lens) => ana("finding", "add", decId, "--lens", lens, "--words", "nothing found").code === 0)
+    && ana("finding", "add", decId, "--lens", "poet", "--words", "x").code !== 0);
   ok("[MKT.SCRIPTS.761] green: the owner answers, in the decider's words", ana("decision", "answer", decId, "--words", "OpenSearch").code === 0 && rec("workstream-decision", decId).status === "ANSWERED" && rec("workstream-decision", decId).answer === "OpenSearch");
   const open = /Q(\d+)/.exec(ana("decision", "raise", "51", "--kind", "QUESTION", "--title", "t", "--words", "something").out)?.[1];
   ok("[MKT.SCRIPTS.762] red: a change from an OPEN decision is refused", /only from an ANSWERED/.test(ana("change", "open", "51", "--words", "w", "--impact", "ADDITIVE", "--decision", open).out));

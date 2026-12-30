@@ -5,7 +5,7 @@
 //            and a shell script whose name or body runs them (`full-run.sh`, `rerun-nodes.sh`)
 //   DELIVER  `git push`, `spnutils repo pr open|merge`, `spnutils repo promote|backmerge`, `spnutils apps|infra release`, and a raw
 //            `gh pr create|merge`, which the runbook-form check refuses
-//   BUILD    `git commit`, a build (`nx run … build`, `nx build`, `spnutils apps build`), `gen-*`, `codegen`
+//   BUILD    `git commit`, a build (`nx run … build`, `nx build`, `spnutils apps build`), `gen`
 //   none     any other command: the row keeps the window's stage.
 // A command that is several of these takes the first of TEST, DELIVER, BUILD: a test run is proving work even in a release (rule 125).
 //
@@ -84,9 +84,9 @@ function buildsOf(found: Reading): boolean {
   if (script === "nx") return action === "build" || (action === "run" && /(?:^|[\s:])build(?:\s|$|:|=)/.test(args ?? "")) || (action === "run-many" && /(?:-t|--targets?)[= ]\S*\bbuild\b/.test(args ?? ""));
   if (script === "spnutils") {
     if (spnutilsIn(SPNUTILS_BUILDS, group, action)) return true;
-    return /^(?:gen-|codegen)/.test(action ?? "") || /^(?:gen-|codegen)/.test(group ?? "");
+    return action === "gen" || group === "gen";
   }
-  return script === "codegen" || /^gen-/.test(script);
+  return script === "gen";
 }
 
 /** The stage a command's readings give: TEST, else DELIVER, else BUILD, else null (the window's stage stands). */

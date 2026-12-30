@@ -31,7 +31,8 @@ import { BECAUSE, DECIDED_KIND, type LogLine } from "../../lib/workstream-schema
 import { windowWorkstreams } from "../../lib/window.ts";
 import { recordsOf } from "../../lib/order-records.ts";
 import { arcNamed } from "./_shared.ts";
-import { DECISION_KINDS, all, deciderFault, listFrom, must, nextId, oneOf, parseTold, read, save, workstreamOf, writer, datasetFault, outsideFault } from "../../lib/workstream-records.ts";
+import { DECISION_KINDS, all, deciderFault, listFrom, must, nextId, oneOf, parseTold, read, save, workstreamOf, writer, datasetFault, outsideFault, lensesOwed } from "../../lib/workstream-records.ts";
+import { contextFrom } from "../../lib/window.ts";
 import { LIST_STATES, addAnswered, brief as briefQuestion, cite as citeQuestion, land as landQuestion, questionLines, raise as raiseQuestion, settle, show as showQuestion } from "./_question.ts";
 import { edit as editSuggestion, land as landSuggestion, raiseSuggestion, stateSet as stateSetSuggestion, suggestionLines } from "./_suggestion.ts";
 import { ARC_ID, SUGGESTION_STATES } from "../../lib/workstream-schema.ts";
@@ -167,12 +168,17 @@ function decisionNamed(ref: string | undefined): { records: string; login: strin
 function moveRecord(to: "ANSWERED" | "PARKED" | "DROPPED", ref: string | undefined, said: string | null, by: string | null = null): number {
   if (!said?.trim()) throw new UsageFault(`needs \`--words "…"\`: ${to === "ANSWERED" ? "the answer, in the decider's words" : "the reason, in your words"}.`);
   const { records, login, one } = decisionNamed(ref);
+  // A DECISION ABOUT A DELIVERABLE IS ANSWERED ONLY WITH ITS LENSES' FINDINGS RECORDED (RULE.DEVEX.AGENT.242).
+  const owed = to === "ANSWERED" ? lensesOwed(records, one.id) : [];
+  if (owed.length) throw new UsageFault(`answers ${one.id} only once its lenses have read it; still owed: ${owed.join(", ")}. Record each with \`workstream finding add ${one.id} --lens <lens> --words "…"\`.`);
   // A decision that replaces this one must exist before anything is written.
   const next = by ? read<any>(records, "decision", by) : null;
   if (by && !next) throw new UsageFault(`finds no decision \`${by}\` for \`--by\`: it names the decision that replaces this one, of the dataset.`);
   // A decision that another replaces is taken out of use; which one replaced it is on both event lines, since the contract holds no member for it.
   save(records, "decision", { ...one, status: to, answer: said.trim(), decidedAt: new Date().toISOString(), ...(by ? { isActive: false } : {}) }, login, by ? "superseded" : to.toLowerCase(), by ? { by } : {});
   if (next) save(records, "decision", next, login, "supersedes", { old: one.id });
+  // THE WORK CONTEXT IS THE ANSWER (RULE.DEVEX.AGENT.213): what the window does next rests on the card it answered.
+  if (to === "ANSWERED") contextFrom({ purpose: String(one.title || one.words).slice(0, 200), anchors: [`decision ${one.id}`, said.trim().slice(0, 160)], scope: [], source: "card" });
   console.log(`ok · ${one.id} is ${to}${by ? ` · superseded by ${by}` : ""}`);
   return 0;
 }

@@ -1,5 +1,5 @@
 // The page templates of the book, `docs/specs/surface/templates/`, read for the one table `docs face` draws from them
-// (RULE.SUPPORT.SURFACE.719). The CLI reads each file against its contract state (`spnutils data check`); this reader takes
+// (RULE.SUPPORT.SURFACE.719). The CLI reads each file against its contract state (`spnutils data validate`); this reader takes
 // only the members the table shows, and names a file it cannot read, so the table and the files never drift apart.
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
