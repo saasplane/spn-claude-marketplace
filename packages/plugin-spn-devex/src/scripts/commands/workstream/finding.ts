@@ -17,6 +17,8 @@ import { findingsFileOf, logEvent, readJsonl, readQuestions, readSheet, writeJso
 import { FINDING_ID, cardId, cardName, findingFaults, versioned, type Finding } from "../../lib/workstream-schema.ts";
 import { arcNamed, listOf } from "./_shared.ts";
 
+import { LENSES, lensOf } from "../../lib/order-records.ts";
+import { addLensFinding, lensesOwed, read, writer } from "../../lib/workstream-records.ts";
 export const describe = "a saved review's findings as records: written open, then carried into entries, decided on a card or dropped with a reason";
 
 const load = (file: string): Finding[] => readJsonl(file).filter((one): one is Finding => !!one && typeof one === "object");
@@ -96,7 +98,24 @@ function show(args: string[]): number {
   return 0;
 }
 
+/** `finding add <decision-id>`: one lens's finding on a decision of the dataset, a line of the decision's `findings.jsonl`, which its answer waits for (RULE.DEVEX.AGENT.242). */
+function add(args: string[]): number {
+  const words = readWords(args, { lens: VALUE, words: VALUE });
+  const { records, login } = writer();
+  const [id, ...more] = words.paths;
+  if (!id || more.length || !read(records, "decision", id)) throw new UsageFault("needs the id of a decision of the dataset.");
+  const lens = lensOf(words.value("lens") ?? "");
+  if (!(LENSES as readonly string[]).includes(lens)) throw new UsageFault(`needs \`--lens\`, one of ${LENSES.join(", ")}.`);
+  const said = words.value("words")?.trim();
+  if (!said) throw new UsageFault("needs `--words`: what the lens found, or that it found nothing.");
+  addLensFinding(records, id, { at: new Date().toISOString(), by: login, lens, words: said });
+  const left = lensesOwed(records, id);
+  console.log(`ok · ${lens} on decision ${id}${left.length ? ` · still owed: ${left.join(", ")}` : " · every lens has read it"}`);
+  return 0;
+}
+
 export const actions: Record<string, Action> = {
+  add: { describe: "record one lens's finding on a decision of the dataset, which its answer waits for", usage: "<decision-id> --lens <lens> --words \"…\"", run: add },
   write: { describe: "save a review's findings from a file as open records", usage: "<workstream>/<arc> --file findings.json", run: write },
   decide: { describe: "answer a finding: carried into entries that exist, decided on a card that exists, or dropped with a reason", usage: "<workstream>/<arc> F<n> --carried E1,E2 | --decided Q<n> | --dropped \"<reason>\"", run: decide },
   show: { describe: "print an arc's findings, with --open only those not answered", usage: "<workstream>/<arc> [--open] [--json]", run: show },

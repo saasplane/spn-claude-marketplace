@@ -363,3 +363,69 @@ export function checkFileChangeTable(reply: string): Warning[] {
     `This reply lists ${listed.length} files with what happens to each in a table. Show file changes as a tree of real paths from the repository root down, ` +
     "each line marked `+` new, `~` changed or `\u2212` removed with one short note of what changes, and an unchanged folder only where it places a changed file (RULE.DEVEX.AGENT.224)." }];
 }
+
+/** A reply that calls a whole piece of work done or ready, not one file or one step: the workstream, the arc, or everything asked. */
+const WHOLE = /\b(?:the\s+)?(?:workstream|arc|\d{2,3}(?:-[a-z][\w-]*)?|everything|all\s+(?:of\s+(?:it|this)|the\s+(?:work|orders|rows|gaps|items)))\s+(?:is|are)\s+(?:now\s+|all\s+)?(?:done|ready|complete|finished|landed)\b/i;
+/** The audit's one line: how many decided items landed, and how many did not, each counted once. */
+const AUDIT_LINE = /\baudit\b[^\n]*\b\d+\s+landed\b[^\n]*\b\d+\s+(?:partial|not landed|superseded|moved|dropped)\b/i;
+
+/**
+ * WORK IS CALLED DONE AFTER ONE AUDIT (RULE.DEVEX.WORKSPACE.808): a reply that calls a workstream, an arc or everything done or ready carries the audit's line, each
+ * decided item counted once as landed, partial, not landed or superseded. Returns the finding, or none.
+ */
+export function checkAuditLine(reply: string): { check: string; message: string }[] {
+  const text = reply.replace(/```[\s\S]*?```/g, "");
+  if (!WHOLE.test(text) || /\b(?:not|isn't|aren't|until|once|when|before)\b[^.\n]{0,40}\b(?:done|ready|complete|finished|landed)\b/i.test(WHOLE.exec(text)![0]) || AUDIT_LINE.test(text)) return [];
+  return [{ check: "audit-line", message: "This reply calls the whole work done or ready and shows no audit. Read every decided item against the workstream's branches and mark each once, then say it in one line: `Audit: <n> landed · <n> partial · <n> not landed · <n> superseded`, naming each that is not landed (RULE.DEVEX.WORKSPACE.808)." }];
+}
+
+/** A reply that calls a showcase or a site ready to look at. */
+const SHOWCASE_READY = /\b(?:showcase|surface site|storybook)\b[^.\n]{0,80}\b(?:ready|up|updated|live)\b/i;
+
+/**
+ * THE SYMBOL INDEX IS WRITTEN AGAIN AFTER A PACKAGE BUILD (RULE.DEVEX.WORKSPACE.807): a build empties it, so a showcase called ready after a build with no
+ * `spnutils apps gen symbols` since draws its index pages empty. Read from the commands the window ran. Returns the finding, or none.
+ */
+export function checkSymbolsAfterBuild(reply: string, ledger: Pick<Ledger, "commandRuns">): { check: string; message: string }[] {
+  if (!SHOWCASE_READY.test(reply)) return [];
+  const last = (pattern: RegExp): number => Math.max(0, ...(ledger.commandRuns ?? []).filter((one) => pattern.test(one.words)).map((one) => one.at));
+  const built = last(/^apps\s+build\b/);
+  if (!built || last(/^apps\s+gen\s+symbols\b/) > built) return [];
+  return [{ check: "symbols-after-build", message: "This reply calls the showcase ready, and a package was built after the symbol index was last written, which empties it. Run `spnutils apps gen symbols <package>` for the package built, open a page that reads the index, then say it (RULE.DEVEX.WORKSPACE.807)." }];
+}
+
+/**
+ * EACH STEP A PROPOSAL SHOWS IS IN ITS ONE FILE THE SAME TURN (RULE.DEVEX.AGENT.248), since the go builds only from the file's lines: a reply that holds a Proposal block in a
+ * turn that wrote no proposal file is sent back. `shows` says whether the reply holds the block. Returns the finding, or none.
+ */
+export function checkShownStep(shows: boolean, ledger: { turnAt?: number; proposalAt?: number }): { check: string; message: string }[] {
+  if (!shows || ledger.turnAt === undefined || (ledger.proposalAt ?? 0) >= ledger.turnAt) return [];
+  return [{ check: "shown-step", message: "This reply shows a proposal, and its file was not written in this turn. Write each line shown into the workstream's one proposal file, `notes/<arc>/work/<subject>-proposal.md`, or the page of a workstream of records, marked with the decision, the quoted words, today or open; the go builds only from those lines (RULE.DEVEX.AGENT.248)." }];
+}
+
+/** A file no reviewer reads: generated, built or locked. */
+const UNREAD = /(?:^|\/)(?:dist|generated|node_modules|validators)\/|(?:pnpm-lock\.yaml|package-lock\.json|yarn\.lock|openapi\.json|\.gen\.ts|\.snap)$/;
+const DOCS_ONLY = /\.(?:md|mdx|txt)$/;
+/** The most a reviewer reads in one patch, in tokens. */
+export const REVIEW_TOKENS = 60_000;
+
+/**
+ * THE CHANGE REVIEW A COMMIT OWES (RULE.DEVEX.AGENT.205), as the line the agent is told right after it: the files to read with the generated and lock files left out, split
+ * where they pass 60,000 tokens, and the smaller model for a patch that is docs alone. Null under the floor, with nothing to read, or while a review runs, whose
+ * patch the commit then joins.
+ */
+export function reviewOwed(commits: ReadonlyArray<Commit>, running: boolean, sizeOf: (path: string) => number): string | null {
+  if (running || !commits.length || !pastFloor(commits)) return null;
+  const files = [...new Set(commits.flatMap((one) => one.paths))].filter((path) => !UNREAD.test(path));
+  if (!files.length) return null;
+  const parts: string[][] = [[]];
+  let tokens = 0;
+  for (const file of files) {
+    const cost = Math.ceil(sizeOf(file) / 4);
+    if (tokens && tokens + cost > REVIEW_TOKENS) { parts.push([]); tokens = 0; }
+    parts[parts.length - 1].push(file); tokens += cost;
+  }
+  const model = files.every((file) => DOCS_ONLY.test(file)) ? "haiku" : "sonnet";
+  return `This patch owes its change review: launch \`spn-devex:spn-change-reviewer\` in the background on \`${model}\`, one at a time, with the work's purpose and ${parts.length > 1 ? `these files in ${parts.length} parts` : "these files"}: ` +
+    `${parts.map((part) => part.slice(0, 12).join(", ") + (part.length > 12 ? ` and ${part.length - 12} more` : "")).join(" | ")}. Its hand-back is at most 300 words (RULE.DEVEX.AGENT.205).`;
+}

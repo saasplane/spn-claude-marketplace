@@ -32,7 +32,7 @@ import { emit, eventWorkspace, readPayload, type Payload, type Verdict } from ".
 import { arcIdsOf, logEvent, readArc, readSheet, writeWhole } from "../lib/workstream.ts";
 import { changedEntries, goFileOf, readGo, type ScopeSheet } from "../lib/go-plan.ts";
 import { runbookNote } from "../lib/runbooks.ts";
-import { alreadyTold, commandWrites, fromWorkspace, addSteps, noteRead, noteReview, noteTemplateReview, patchOf, recordGoes, recordWrites, setWork, workOfOrder } from "../lib/window.ts";
+import { alreadyTold, commandWrites, fromWorkspace, addSteps, noteRead, noteReview, noteTemplateReview, patchOf, recordGoes, recordWrites, setWork, workOfOrder, noteProposal, PROPOSAL_FILE, PROPOSAL_COMMAND } from "../lib/window.ts";
 import { checkSaasplaneEnv } from "../checks/saasplane-env.ts";
 import { checkDoc, bashWrites } from "../checks/doc-check.ts";
 import { gateDocumentsFirst, gateClose, moves } from "../checks/split-plan.ts";
@@ -96,6 +96,10 @@ import { applies as envKeysApplies, checkEnvKeys } from "../checks/env-keys.ts";
 import { applies as estateCardFirstApplies, checkEstateCardFirst } from "../checks/estate-card-first.ts";
 import { applies as recordWriteApplies, checkRecordWrite } from "../checks/record-write.ts";
 import { applies as seatPrintApplies, checkSeatPrint } from "../checks/seat-print.ts";
+import { applies as serviceOutlivesApplies, checkServiceOutlives } from "../checks/service-outlives.ts";
+import { applies as alterMigrationApplies, checkAlterMigration } from "../checks/alter-migration.ts";
+import { applies as heavyRunApplies, checkHeavyRun } from "../checks/heavy-run.ts";
+import { checkHelperCost } from "../checks/helper-cost.ts";
 
 type Check = {
   /** The check file, and the check inside it: `split-plan` › `close`. A file with one check names it twice. */
@@ -148,6 +152,12 @@ const CHECKS: Check[] = [
   // naming the form that works. A call that names none of their words pays those tests and stops.
   { name: { group: "process-list", action: "process-list" }, run: checkProcessList, needs: ["command"],
     applies: (path, command) => processListApplies(path, command) },
+  { name: { group: "service-outlives", action: "service-outlives" }, run: checkServiceOutlives, needs: ["command"],
+    applies: (path, command) => serviceOutlivesApplies(path, command) },
+  { name: { group: "alter-migration", action: "alter-migration" }, run: checkAlterMigration, needs: ["file_path"], applies: (path) => alterMigrationApplies(path) },
+  // One regular expression over the command, then one read of the machine's processes for a command that is a heavy run.
+  { name: { group: "heavy-run", action: "heavy-run" }, run: (payload) => checkHeavyRun(payload), needs: ["command"],
+    applies: (path, command) => heavyRunApplies(path, command) },
   { name: { group: "worktree-add", action: "worktree-add" }, run: checkWorktreeAdd, needs: ["command"],
     applies: (path, command) => worktreeAddApplies(path, command) },
   { name: { group: "seat-print", action: "seat-print" }, run: checkSeatPrint, needs: ["command"],
@@ -245,8 +255,8 @@ const CHECKS: Check[] = [
 
 const REGEN_HINT =
   "This file is generated — hand edits are lost on the next generator run. Edit the source instead " +
-  "and regenerate: contract validators come from contract/states/** via 'spnutils apps gen-validators " +
-  "<package>'; package barrels via 'spnutils apps gen-barrel <package>'; client SDKs regenerate from the " +
+  "and regenerate: contract validators come from contract/states/** via 'spnutils apps gen validators " +
+  "<package>'; package barrels via 'spnutils apps gen barrel <package>'; client SDKs regenerate from the " +
   "document 'spnutils apps openapi emit' writes. Never hand-edit generated output.";
 
 /**
@@ -260,15 +270,15 @@ const REGEN_HINT =
 export function generatedRefusal(path: string): string | null {
   if (!path) return null;
   if (path.includes("/src/contract/validators/") && path.endsWith(".ts"))
-    return `Denied: ${path} is a generated Zod validator (spnutils apps gen-validators). ${REGEN_HINT}`;
+    return `Denied: ${path} is a generated Zod validator (spnutils apps gen validators). ${REGEN_HINT}`;
   if (path.includes("/dist/generated/"))
     return `Denied: ${path} is generated build output. ${REGEN_HINT}`;
   // THE ROUTE LOCK IS WRITTEN FROM THE ROUTERS, like a barrel from its exports. A hand edit here is
   // the one that matters most: the lock exists so a deleted route cannot delete its own obligation,
   // and typing a row by hand is exactly how somebody makes a missing screen look accounted for.
   if (path.endsWith("/tests/.routes.lock.json"))
-    return `Denied: ${path} is the generated route lock (spnutils apps gen-routes). ` +
-      `Run the command and read the diff — every removed line is a screen that stopped existing. ${REGEN_HINT}`;
+    return `Denied: ${path} is the generated route lock, written from the routers. ` +
+      `Regenerate it and read the diff — every removed line is a screen that stopped existing. ${REGEN_HINT}`;
   try {
     const head = readFileSync(path, "utf8").split("\n", 3).join("\n");
     if (head.includes("Generated by spnutils"))
@@ -640,6 +650,15 @@ export function dispatch(payload: Payload): Verdict {
     if (refused) return refusedBy("agent-model", refused);
     try { refused = span({ group: "launch", action: "launch" }, () => checkLaunch(payload)); } catch { refused = null; }
     if (refused) return refusedBy("launch", refused);
+    // A FAN-OUT SAYS ITS COST FIRST: from the third helper of a turn, once for each turn.
+    try {
+      const root = eventWorkspace(payload.cwd ?? process.cwd());
+      if (root && payload.session_id) {
+        const turn = String(patchOf(root, payload.session_id).turnAt ?? 0);
+        refused = span({ group: "helper-cost", action: "helper-cost" }, () => checkHelperCost(payload, (key) => alreadyTold(root, payload.session_id, key, turn)));
+      }
+    } catch { refused = null; }
+    if (refused) return refusedBy("helper-cost", refused);
     try { return refusedBy("order-entries", span({ group: "order-entries", action: "order-entries" }, () => checkOrderEntries(payload))); } catch { return null; }
   }
 
@@ -695,6 +714,8 @@ export function dispatch(payload: Payload): Verdict {
         } catch { /* a count that cannot be made is a count missing */ }
         noteRead(root, payload.session_id, supplied.file_path);
       }
+      // THE PROPOSAL FILE'S LAST WRITE, so a reply that shows a step of the proposal is held to the file (RULE.DEVEX.AGENT.248).
+      if (writtenPaths(payload).some((one) => PROPOSAL_FILE.test(one)) || (supplied.command && PROPOSAL_COMMAND.test(supplied.command))) noteProposal(root, payload.session_id);
       // A WINDOW THAT WRITES A FILE GAINS WRITE AND PROVE FROM THAT WRITE ON (never backdated); its own debug folder is no work.
       if (supplied.file_path && FILE_WRITERS.has(payload.tool_name ?? "") && !/\/\.spndevex\/\.debug\//.test(supplied.file_path)) addSteps(root, payload.session_id, ["write", "prove"]);
       if (supplied.file_path && /\/notes\/[^/]+\/orders\/[^/]+\.md$/.test(supplied.file_path) && !/\.report\.md$/.test(supplied.file_path)) {

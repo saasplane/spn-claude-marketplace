@@ -1,7 +1,7 @@
 // RESTATES: spn-foundation RULE.DEVEX.WORKSPACE.712 and RULE.DEVEX.UTILS.542 — while work is under way the agent runs the files of what it touched, and `spnutils repo prove` is the command that runs them.
 //
 // The write loop. After the agent writes a source file, three questions are asked in the background and answered in one line on a
-// later call: is the file formatted (Prettier), does its package typecheck and lint (`spnutils apps check`), and do the tests whose
+// later call: is the file formatted (Prettier), does its package typecheck and lint (`spnutils apps lint`), and do the tests whose
 // key reaches the file pass (`spnutils repo prove`).
 //
 // **IT NEVER BLOCKS A WRITE.** The call that writes returns at once: it starts a detached worker and says nothing.
@@ -115,8 +115,8 @@ function firstWord(said: string, status: number | null): string {
 }
 
 /**
- * The worker: asks Prettier about the written file, `spnutils apps check` about its package and `spnutils repo prove` about the tests its
- * key reaches, each from the repository's top, and leaves one line. A `spnutils` with no `repo prove` or no `apps check` is not a failure of the
+ * The worker: asks Prettier about the written file, `spnutils apps lint` about its package and `spnutils repo prove` about the tests its
+ * key reaches, each from the repository's top, and leaves one line. A `spnutils` with no `repo prove` or no `apps lint` is not a failure of the
  * code: the line says the step could not run.
  *
  * @param rest  `<node folder> <package name> <suite|node> <test files…>`
@@ -132,9 +132,9 @@ export function work(outcome: string, top: string, written: string, rest: string
     if (found.error) { format = "format not run"; }
     else if (found.status !== 0) { format = "format"; failures.push(`format (run \`pnpm exec prettier --write ${written}\`)`); }
   } else { format = "format not run"; }
-  // 2. TYPECHECK AND LINT: `apps check` on the package.
+  // 2. TYPECHECK AND LINT: `apps lint` on the package.
   let check = "check ok";
-  const checked = spawnSync("spnutils", ["apps", "check", basename(folder === "." ? top : folder)], { cwd: top, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: 180_000 });
+  const checked = spawnSync("spnutils", ["apps", "lint", basename(folder === "." ? top : folder)], { cwd: top, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: 180_000 });
   const checkSaid = `${checked.stdout ?? ""}\n${checked.stderr ?? ""}`;
   if ((checked.error as NodeJS.ErrnoException | undefined)?.code === "ENOENT" || (checked.status !== 0 && /unknown command/i.test(checkSaid))) { check = "check not run"; }
   else if (checked.error) { check = "check not run (out of time)"; }

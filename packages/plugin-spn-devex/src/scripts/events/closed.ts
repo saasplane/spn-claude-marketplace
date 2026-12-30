@@ -33,7 +33,9 @@
 // A failed call runs no check, so it writes no hook row and no whole-run line. A move that failed
 // closed nothing, so nothing is said.
 
-import { basename, resolve } from "node:path";
+import { statSync } from "node:fs";
+import { basename, join, resolve } from "node:path";
+import { gatesOn, reviewOwed } from "../lib/review-gates.ts";
 import { eventWorkspace, isDir, readPayload, runAlone, workspaceRoot, type Payload } from "../lib/payload.ts";
 import { envSetNote } from "../checks/env-keys.ts";
 import { ARCS, SESSIONS, WORKSTREAM_STATES, WORKSTREAMS } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
@@ -162,6 +164,18 @@ export function recordLedger(payload: Payload, failed: boolean): void {
   }
 }
 
+/** The line a commit's change review is asked for with, in a builders' main window, or null. */
+function reviewNote(payload: Payload): string | null {
+  const command = payload.tool_input?.command ?? "";
+  const root = eventWorkspace(payload.cwd ?? process.cwd());
+  if (!root || !payload.session_id || (payload as { agent_id?: string }).agent_id || !gatesOn(root)) return null;
+  if (!/(?:^|[\s;&|(])git(?:\s+-C\s+\S+)?\s+commit\b/.test(command) || !/^\[[^\]\n]+ [0-9a-f]{7,40}\]/m.test(outputOf(payload))) return null;
+  const ledger = patchOf(root, payload.session_id);
+  const running = (ledger.reviewAt ?? 0) > (ledger.reviewed?.at(-1)?.at ?? 0);
+  const cwd = payload.cwd ?? process.cwd();
+  return reviewOwed(ledger.commits.filter((one) => one.at > (ledger.reviewAt ?? 0)), running, (path) => { try { return statSync(join(cwd, path)).size; } catch { return 0; } });
+}
+
 if (runAlone("closed.ts")) {
   const payload = readPayload();
   const failed = payload.hook_event_name === "PostToolUseFailure";
@@ -186,6 +200,8 @@ if (runAlone("closed.ts")) {
   // After an `env set` or `env rename`, the agent is told to name the keys still unset in one Needs you line (RULE.DEVEX.UTILS.548).
   let context: string | null = null;
   if (!failed) { try { context = envSetNote(payload); } catch { context = null; } }
+  // A COMMIT OWES ITS CHANGE REVIEW (RULE.DEVEX.AGENT.205): the agent is told right after it, with the files to read.
+  if (!failed && !context) { try { context = reviewNote(payload); } catch { context = null; } }
   if (message || context) console.log(JSON.stringify({ ...(message ? { systemMessage: message } : {}),
     ...(context ? { hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } } : {}) }));
   process.exit(0);

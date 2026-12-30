@@ -246,20 +246,14 @@ export function cardOf(kind: FileKind): string {
 export const lineOf = (kind: FileKind): string => `File kind ${kind.id}: name ${kind.name.text || kind.name.pattern}${kind.template ? `; template ${kind.template}` : ""}.`;
 
 /**
- * The refusal for a hand edit of a command-written file, naming its command, or null. It is the only refusal of the families: a built or a
- * never-touched path is told by `noteOf`, so this release breaks no existing flow.
+ * The refusal for a hand edit of a file the agent does not write, or null: a command-written one names its command, built output its source, and a path the agent never
+ * touches the developer.
  */
 export function refusalOf(kind: FileKind, path: string): string | null {
   const base = path.slice(path.lastIndexOf("/") + 1);
   if (kind.family === "command-written") return `Denied: ${base} is written by \`${kind.command}\` (${kind.title}), never by hand. Run the command and read its diff; a hand edit is lost at the next run.`;
-  return null;
-}
-
-/** The note for a path of a family the agent should not edit: built output (rebuild) or a path it never touches. Null for the other families. */
-export function noteOf(kind: FileKind, path: string): string | null {
-  const base = path.slice(path.lastIndexOf("/") + 1);
-  if (kind.family === "built") return `${base} is built output (${kind.title}): it is never edited or committed. Rebuild it from its source.`;
-  if (kind.family === "never") return `${base} is ${kind.title}: the agent never touches it. Stop and ask the developer.`;
+  if (kind.family === "built") return `Denied: ${base} is built output (${kind.title}), never edited by hand. Rebuild it from its source.`;
+  if (kind.family === "never") return `Denied: ${base} is ${kind.title}, which the agent never touches. Stop and ask the developer.`;
   return null;
 }
 

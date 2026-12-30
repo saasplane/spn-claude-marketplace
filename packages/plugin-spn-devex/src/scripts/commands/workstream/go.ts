@@ -34,6 +34,7 @@ import { layoutFindings, readLayout, readLayoutOf } from "./layout.ts";
 import { all, ownerFault, save as saveRecord, writer } from "../../lib/workstream-records.ts";
 import { isRecordWorkstream, moveOrders, planLines, releasePlan, startFault, writeBriefs } from "../../lib/record-lifecycle.ts";
 import { recordsOf } from "../../lib/order-records.ts";
+import { contextFrom } from "../../lib/window.ts";
 import { sizedStop } from "../../checks/child-size.ts";
 import { panelOnRecord, panelsVisible } from "../../checks/split-plan.ts";
 import { patchOwed, renameFirstRead, sheetFindings, stepIsWhole } from "./sheet.ts";
@@ -349,6 +350,7 @@ function startRecords(workstream: string): number {
   const plan = releasePlan(records, workstream);
   if ("fault" in plan) { console.log(`Refused: ${plan.fault}`); return 1; }
   saveRecord(records, "workstream", all<any>(records, "workstream").find((one) => one.id === workstream), login, "go start", { orders: plan.waves.flatMap((wave) => wave.orders.map((one) => one.id)) });
+  contextFrom({ purpose: `the go of workstream ${workstream}`, anchors: plan.waves.flatMap((wave) => wave.orders.map((one) => one.id)).slice(0, 4), scope: [...new Set(plan.waves.flatMap((wave) => wave.orders.map((one) => one.repo)))].filter(Boolean).slice(0, 4), source: "go" });
   console.log(`ok · ${workstream} starts: claim each order of the first wave with \`workstream order claim\``);
   for (const line of planLines(plan.waves.slice(0, 1))) console.log(line);
   return 0;

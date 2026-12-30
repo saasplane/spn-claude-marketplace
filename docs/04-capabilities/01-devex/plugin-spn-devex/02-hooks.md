@@ -113,7 +113,7 @@ The plugin also realizes the parts every other hook in the marketplace reuses �
 ### A written source file is formatted, checked and tested in the background
 
 **Why** — *while work is under way the agent runs the files of what it touched* (the book's RULE.DEVEX.WORKSPACE.712, RULE.DEVEX.UTILS.542), and the write loop is the cheapest place to do it: a file proven on save is a verdict the push gate and the release then read, not a run they repeat.
-**What** — after a `Write`, `Edit` or `MultiEdit` of a source file under a node, in a repository that claims the `TS` stack, the hook asks three questions in the background: is the file formatted (the repository's own Prettier, `--check` on that file, 60 seconds), does its package typecheck and lint (`spnutils apps check <package>`, 180 seconds), and do the tests whose key reaches the file pass. The tests are selected by `spnutils repo prove`, never by the hook: a test file written is its own suite (`--suite <file>`), and any other source file asks `--node <package> --tier unit,component`, which runs the owed files whose key has no verdict, and a written file changes the key of every file that reaches it (300 seconds). The outcome is one line on the next write: passed with what ran and was reused, failed with each step that failed and the command to run again, or a step not run (no Prettier installed, a `spnutils` with no `apps check` or no `repo prove` yet, or out of time). A document and a file outside every node ask nothing, and the call that writes always returns at once.
+**What** — after a `Write`, `Edit` or `MultiEdit` of a source file under a node, in a repository that claims the `TS` stack, the hook asks three questions in the background: is the file formatted (the repository's own Prettier, `--check` on that file, 60 seconds), does its package typecheck and lint (`spnutils apps lint <package>`, 180 seconds), and do the tests whose key reaches the file pass. The tests are selected by `spnutils repo prove`, never by the hook: a test file written is its own suite (`--suite <file>`), and any other source file asks `--node <package> --tier unit,component`, which runs the owed files whose key has no verdict, and a written file changes the key of every file that reaches it (300 seconds). The outcome is one line on the next write: passed with what ran and was reused, failed with each step that failed and the command to run again, or a step not run (no Prettier installed, a `spnutils` with no `apps lint` or no `repo prove` yet, or out of time). A document and a file outside every node ask nothing, and the call that writes always returns at once.
 **How** — the hook starts a detached copy of its own script (`--work`), which runs the three steps and leaves one line under the session's folder in the machine's temporary directory; the next call of the same session takes the line and removes it, so it is said once. `packages/plugin-spn-devex/src/scripts/checks/write-loop.ts` and `packages/plugin-spn-devex/src/scripts/events/written.ts`, proven in `packages/plugin-spn-devex/tests/unit/scripts/checks/t-write-loop.mjs`.
 
 ### A commit on a permanent branch is refused
@@ -336,6 +336,42 @@ The plugin also realizes the parts every other hook in the marketplace reuses �
 **Why** — *nobody else has this machine's store, so a `-local` version or a store path that reaches a branch others build on breaks every build but this one* (RULE.DEVEX.FUNCTION.143 · MUST).
 **What** — a `git push`, `spnutils repo pr open`, `spnutils repo pr merge`, `spnutils repo promote`, `spnutils repo backmerge`, a raw `gh pr create` or `gh pr merge`, or any command with `--cloud` is refused while the manifests `HEAD` holds (every `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`) name a `<x.y.z>-local.<n>` version or a path under `.saasplane/state/store/`. It reads the committed tree with `git grep`, never the working tree, so an uncommitted local switch passes and a committed one is refused. The refusal names each file and the switch-back, `spnutils apps pins switch --to registry`. A test fixture's manifest, a repository with no manifest, a dry run and a folder git cannot read pass.
 **How** — `packages/plugin-spn-devex/src/scripts/checks/local-pin.ts`.
+
+### A server outlives the window that starts it
+
+**Why** — *a review link that dies when the window closes sends the developer to an empty page (RULE.DEVEX.WORKSPACE.806 · MUST)*.
+**What** — a server started as a background task of the agent, or with a plain `&`, is refused. `spnutils apps start`, `nohup … & disown` and `setsid` pass, since their parent chain reaches the system's first process.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/service-outlives.ts`.
+
+### A migration never changes a table's columns in alpha
+
+**Why** — *a table created in one migration and altered in another is said in two places, and its data is reset anyway (RULE.DEVEX.FUNCTION.129 · MUST)*.
+**What** — a write of a migration that adds, drops, renames or alters a column is refused, naming the `CREATE TABLE` to edit. A constraint, an index, a policy and a comment pass.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/alter-migration.ts`.
+
+### One heavy run at a time on a machine
+
+**Why** — *two proofs side by side starve each other, and two against one repository read each other's result files (RULE.DEVEX.FUNCTION.082 · MUST)*.
+**What** — a whole proof, a release, a test run or a showcase build is refused while another runs, in whatever repository, naming its process. It reads the machine's processes, so nothing is left to clean up. A run narrowed to a suite, a node or what changed, a plan, a dry run and a command that waits for the machine's lock pass, and so does a machine whose processes cannot be read.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/heavy-run.ts`.
+
+### A fan-out says its cost first
+
+**Why** — *three helpers cost as much as an hour of the window, and a script often does the same work*.
+**What** — the third helper launched in a turn is refused once, until the turn says how many run and about what they cost.
+**How** — `packages/plugin-spn-devex/src/scripts/checks/helper-cost.ts`.
+
+### The whole work is done after its audit
+
+**Why** — *a workstream was called done with decided items nobody had looked for (RULE.DEVEX.WORKSPACE.808 · MUST)*.
+**What** — a reply that calls a workstream, an arc or everything done is sent back once with no `Audit: <n> landed · <n> partial · <n> not landed · <n> superseded` line; so is a showcase called ready after a package build with no `spnutils apps gen symbols` since (RULE.DEVEX.WORKSPACE.807 · MUST), and a proposal shown in a turn that wrote no proposal file (RULE.DEVEX.AGENT.248 · MUST). On in a builders' workspace.
+**How** — `checkAuditLine`, `checkSymbolsAfterBuild` and `checkShownStep` in `packages/plugin-spn-devex/src/scripts/lib/review-gates.ts`.
+
+### A commit is told the review it owes
+
+**Why** — *a reviewer the agent has to remember is a reviewer that is not launched (RULE.DEVEX.AGENT.205 · MUST)*.
+**What** — after a commit that takes the patch past the floor, the agent is told to launch the change reviewer in the background, one at a time, with the files to read: generated and lock files left out, split past 60,000 tokens, and on the smaller model where every file is prose.
+**How** — `reviewOwed` in `packages/plugin-spn-devex/src/scripts/lib/review-gates.ts`, said by `events/closed.ts`.
 
 ### A required key is provisioned in the change that adds it
 

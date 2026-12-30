@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync,
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { sessionDir } from "../../../../plugin-support-lib/src/lib/debug-store.ts";
 import { ARCS, DEVEX, legacyWorkstreamsDir, workstreamDirOf, workstreamsDir } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
-import { isDir } from "./payload.ts";
+import { eventWorkspace, isDir } from "./payload.ts";
 import { LOG_FILE, NOTES, findWorkstream, readQuestions, workstreamAround, workstreamsOf } from "./workstream.ts";
 import { ARC_ID } from "./workstream-schema.ts";
 
@@ -62,6 +62,8 @@ export type ProofRun = { at: number; kind: string; project: string; ok: boolean 
  * sha and project), the reviews started and finished, the paths read, the proof runs, and the work context. Each list is capped.
  */
 export type PatchLedger = {
+  /** When the last prompt began its turn, and when the proposal's file was last written. */
+  turnAt?: number; proposalAt?: number;
   commits: Array<{ at: number; paths: string[]; sha?: string; project?: string; lines?: number }>;
   reviews: number;
   /** When the last change review was started: commits before it are covered by it. */
@@ -553,6 +555,20 @@ export function noteReviewed(root: string, session: string | undefined, agent: s
   amend(root, session, (ledger) => { ledger.reviewed = [...(ledger.reviewed ?? []), { at: Date.now(), agent }].slice(-KEEP.reviewed); });
 }
 
+/** The file a proposal is kept in: a Markdown file named for it in a workstream's notes; a workstream of records keeps it as its Overview or a page. */
+export const PROPOSAL_FILE = /proposal[^/]*\.md$/i;
+export const PROPOSAL_COMMAND = /\bspn-devex\s+workstream\s+(?:overview|page)\s+(?:write|add)\b/;
+
+/** Record that the proposal's file was written now. */
+export function noteProposal(root: string, session: string | undefined): void {
+  amend(root, session, (ledger) => { ledger.proposalAt = Date.now(); });
+}
+
+/** Record that a prompt began a turn now. */
+export function noteTurn(root: string, session: string | undefined): void {
+  amend(root, session, (ledger) => { ledger.turnAt = Date.now(); });
+}
+
 /** Record a path the window read: a cheap append, kept to the last 200, so a reviewer can spot a claim about a file nobody opened. */
 export function noteRead(root: string, session: string | undefined, path: string): void {
   amend(root, session, (ledger) => {
@@ -672,6 +688,14 @@ export function setWork(root: string, session: string | undefined, work: WorkCon
   });
 }
 
+/** The work context a command sets for the window that ran it: an answered card or a go. Outside a window it sets nothing, and it never fails the command. */
+export function contextFrom(work: WorkContext): void {
+  try {
+    const session = (process.env.CLAUDE_CODE_SESSION_ID ?? "").trim(), root = eventWorkspace(process.cwd());
+    if (session && root) setWork(root, session, work);
+  } catch { /* a context that cannot be kept is a window that hears less */ }
+}
+
 /**
  * An ask can move up a step, a question turning into "so fix it": the work context gains the step, and its check starts there, never backdated.
  * A window that writes a file gains Write and Prove from that write on.
@@ -695,8 +719,8 @@ export function patchOf(root: string, session: string | undefined): PatchLedger 
 
 /** The proof commands a ledger records, by name: the pattern over a command, and the kind it is recorded as. */
 export const PROOFS: ReadonlyArray<[RegExp, string]> = [
-  [/\btsc\b(?!\w)/, "tsc"], [/\bvitest\b/, "vitest"], [/\bspnutils\s+apps\s+(?:test|check|verify)\b/, "apps-test"],
-  [/\bstorybook\s+build\b/, "storybook-build"], [/\bspnutils\s+data\s+dataset\s+check\b/, "dataset-check"],
+  [/\btsc\b(?!\w)/, "tsc"], [/\bvitest\b/, "vitest"], [/\bspnutils\s+apps\s+(?:test|lint|verify)\b/, "apps-test"],
+  [/\bstorybook\s+build\b/, "storybook-build"], [/\bspnutils\s+data\s+validate\b/, "dataset-check"],
   [/\bspnutils\s+artifacts\s+check\b/, "artifacts-check"], [/\bdocs\s+book\s+check\b/, "book-check"],
   [/\bnode\s+\S*run\.mjs\b/, "plugin-suites"],
   [/\binfra\s+validate\b/, "infra-validate"], [/\binfra\s+test\b/, "infra-test"],

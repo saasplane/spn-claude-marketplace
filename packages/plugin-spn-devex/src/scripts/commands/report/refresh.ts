@@ -19,7 +19,7 @@
 // (the OS temp folder, never a repository), then PRINTS the commands that append them, in order:
 // `spnutils data record append <dataset> <RECORD_TYPE> --file <batch>`. The command never starts `spnutils`, and writes no
 // file of the dataset, no `content/reports/` and no JSONL line there; the agent runs each printed command (the report skill's step), then
-// `spnutils data dataset check <dataset>`. The record types:
+// `spnutils data validate <dataset>`. The record types:
 //   INSIGHTS_REPORT_RUN       one for each repo and family;
 //   INSIGHTS_REFRESH          one for the run;
 //   INSIGHTS_WORK_READING     one person's finished day on a workstream, a deliverable and a stage (`DVX.WORK`), where the workspace holds no worklog;
@@ -803,7 +803,7 @@ function run(args: string[], write: boolean): number {
   if (total > 0) {
     console.log(folder === null ? "run, in this order, after a write:" : `batches written to ${folder}; run, in this order, from the workspace:`);
     for (const command of commands) console.log(`  ${command}`);
-    console.log(`then: spnutils data dataset check ${insights.code}${pending[WORKLOG_ENTRY].length > 0 && worklog !== null ? ` and spnutils data dataset check ${worklog.code}` : ""}`);
+    console.log(`then: spnutils data validate ${insights.code}${pending[WORKLOG_ENTRY].length > 0 && worklog !== null ? ` and spnutils data validate ${worklog.code}` : ""}`);
   }
   return 0;
 }

@@ -71,7 +71,7 @@ console.log("\n=== a generated block is written only by its command");
 
 console.log("\n=== no stamp is kept on a Plan row (RULE.DEVEX.WORKSPACE.698)");
 {
-  ok("green: a write to the Plan row's text is not judged", pageRefusal({ tool_name: "Edit", cwd: root, tool_input: { file_path: page, old_string: "<p>what it decides</p>", new_string: "<p>what it decides, now</p>" } }) === null);
+  ok("[RULE.DEVEX.WORKSPACE.698] green: a write to the Plan row's text is not judged", pageRefusal({ tool_name: "Edit", cwd: root, tool_input: { file_path: page, old_string: "<p>what it decides</p>", new_string: "<p>what it decides, now</p>" } }) === null);
 }
 
 console.log("\n=== a card is raised, never typed");

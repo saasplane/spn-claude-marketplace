@@ -3,7 +3,7 @@
 import { join } from "node:path";
 import { LIB } from "../../../helpers/harness.mjs";
 
-const { checkActClaims, actsClaimed, proposalMarkStats, checkLiveNow, checkSurfaceReviewed, checkTemplateReviewed, checkShownFile, checkFileChangeTable, checkProposalMarks, checkChangeReviewed, pastFloor, claimsDone, proposes, gatesOn, proofsMissing, patchCommits } = await import(join(LIB, "review-gates.ts"));
+const { checkAuditLine, checkSymbolsAfterBuild, checkShownStep, reviewOwed, checkActClaims, actsClaimed, proposalMarkStats, checkLiveNow, checkSurfaceReviewed, checkTemplateReviewed, checkShownFile, checkFileChangeTable, checkProposalMarks, checkChangeReviewed, pastFloor, claimsDone, proposes, gatesOn, proofsMissing, patchCommits } = await import(join(LIB, "review-gates.ts"));
 
 let total = 0, failed = 0;
 const ok = (label, condition, detail = "") => {
@@ -225,6 +225,23 @@ console.log("=== the loop stream");
 const L = await import(join(LIB, "loop-log.ts"));
 ok("a work's name is read from an order's path", L.workName("/w/.spndevex/workstreams/open/042-restructure/notes/N031/orders/review-gates-158.md") === "042-restructure/N031#review-gates-158");
 ok("a path that is no order has no work name", L.workName("/x/y.md") === "");
+
+console.log("\n=== the whole work is done after its audit, a showcase after its symbol index, a proposal in its file");
+ok("[RULE.DEVEX.WORKSPACE.808] refused: a workstream called done with no audit line", checkAuditLine("The workstream is done and every site is up.").length === 1 && checkAuditLine("Everything is ready.").length === 1);
+ok("[RULE.DEVEX.WORKSPACE.808] passed: the audit's line stands beside the claim", checkAuditLine("The workstream is done.\n\nAudit: 41 landed · 0 partial · 0 not landed · 3 superseded").length === 0);
+ok("[RULE.DEVEX.WORKSPACE.808] passed: one file or one step called done owes no audit", checkAuditLine("The hook is done and its suite is green.").length === 0);
+const ran = (...words) => ({ commandRuns: words.map((one, at) => ({ at: at + 1, words: one })) });
+ok("[RULE.DEVEX.WORKSPACE.807] refused: a showcase ready after a build with no symbols step since", checkSymbolsAfterBuild("The showcase is ready on :9449.", ran("apps gen symbols a", "apps build a")).length === 1);
+ok("[RULE.DEVEX.WORKSPACE.807] passed: the symbols were written after the build, or nothing was built", checkSymbolsAfterBuild("The showcase is ready.", ran("apps build a", "apps gen symbols a")).length === 0 && checkSymbolsAfterBuild("The showcase is ready.", ran()).length === 0);
+ok("[RULE.DEVEX.AGENT.248] refused: a proposal shown in a turn that wrote no proposal file", checkShownStep(true, { turnAt: 10, proposalAt: 5 }).length === 1 && checkShownStep(true, { turnAt: 10 }).length === 1);
+ok("[RULE.DEVEX.AGENT.248] passed: its file was written in the turn, or the reply shows none", checkShownStep(true, { turnAt: 10, proposalAt: 11 }).length === 0 && checkShownStep(false, { turnAt: 10 }).length === 0);
+
+console.log("\n=== the review a commit owes");
+const patch = (paths) => [{ at: 1, paths, lines: 400 }];
+ok("[RULE.DEVEX.AGENT.205] the agent is told to launch the reviewer on sonnet, the generated and lock files left out", /`sonnet`/.test(reviewOwed(patch(["src/a.ts", "pnpm-lock.yaml", "src/dist/a.mjs"]), false, () => 100)) && !/pnpm-lock|dist/.test(reviewOwed(patch(["src/a.ts", "pnpm-lock.yaml", "src/dist/a.mjs"]), false, () => 100)));
+ok("[RULE.DEVEX.AGENT.205] a patch of docs alone takes the smaller model", /`haiku`/.test(reviewOwed(patch(["docs/a.md", "docs/b.md"]), false, () => 100)));
+ok("[RULE.DEVEX.AGENT.205] a patch past 60,000 tokens is split", /2 parts/.test(reviewOwed(patch(["src/a.ts", "src/b.ts"]), false, () => 200_000)));
+ok("[RULE.DEVEX.AGENT.205] none is owed while one runs, under the floor, or for generated files alone", reviewOwed(patch(["src/a.ts"]), true, () => 1) === null && reviewOwed([{ at: 1, paths: ["src/a.ts"], lines: 3 }], false, () => 1) === null && reviewOwed(patch(["pnpm-lock.yaml"]), false, () => 1) === null);
 
 console.log(`\n${total - failed}/${total} passed`);
 process.exit(failed ? 1 : 0);

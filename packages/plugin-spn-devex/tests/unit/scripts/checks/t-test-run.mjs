@@ -108,7 +108,7 @@ console.log("\n=== which commands are a test run, and which repository each is f
     ["`nx run-many -t lint,test`", reading("nx", null, "run-many", "-t lint,test"), true],
     ["`nx run-many -t lint`", reading("nx", null, "run-many", "-t lint"), false],
     ["`nx build`", reading("nx", null, "build", "api"), false],
-    ["`spnutils apps check`", reading("spnutils", "apps", "check", "api"), false],
+    ["`spnutils apps lint`", reading("spnutils", "apps", "lint", "api"), false],
     ["`spnutils repo agent-sync`", reading("spnutils", "repo", "agent-sync", null), false],
     ["`git status`", reading("git", null, "status", null), false],
     ["`spnutils repo prove`", reading("spnutils", "repo", "prove", null), true],

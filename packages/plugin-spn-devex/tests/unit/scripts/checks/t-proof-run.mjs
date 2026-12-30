@@ -34,7 +34,7 @@ console.log("=== a test run whose result is hidden");
   ok("[MKT.HOOKS.124] a test run piped into tail is refused, naming the lost exit status", verdictOf(piped) === "deny" && piped.deny.includes("exit status"), piped?.deny);
   ok("[MKT.HOOKS.124] a test run piped into head is refused", verdictOf(checkProofRun(bash(building, "node packages/p/tests/run.mjs | head -5"))) === "deny");
   ok("[MKT.HOOKS.124] a test run piped into grep is refused", verdictOf(checkProofRun(bash(building, "nx run-many -t test | grep FAIL"))) === "deny");
-  const silenced = checkProofRun(bash(building, "spnutils apps check 2>/dev/null"));
+  const silenced = checkProofRun(bash(building, "spnutils apps lint 2>/dev/null"));
   ok("[MKT.HOOKS.124] a check run with its errors sent to /dev/null is refused", verdictOf(silenced) === "deny" && silenced.deny.includes("/dev/null"), silenced?.deny);
 }
 

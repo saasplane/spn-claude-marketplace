@@ -30,9 +30,9 @@
 
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { emit, eventWorkspace, readPayload, runAlone, type Payload, type Verdict } from "../lib/payload.ts";
-import { alreadyTold, patchOf } from "../lib/window.ts";
+import { alreadyTold, patchOf, takeTold } from "../lib/window.ts";
 import { loopEvent, workName } from "../lib/loop-log.ts";
-import { cardOf, kindOf, loadKinds, loadPlaceholders, misplacedKinds, nameFollows, noteOf, placeOf, refusalOf, subjectOf, type FileKind } from "../lib/file-kinds.ts";
+import { cardOf, kindOf, loadKinds, loadPlaceholders, misplacedKinds, nameFollows, placeOf, refusalOf, subjectOf, type FileKind } from "../lib/file-kinds.ts";
 import { resolvePlace } from "../lib/workspace-places.ts";
 import { span } from "../../../../plugin-support-lib/src/lib/timing.ts";
 
@@ -145,16 +145,15 @@ export function checkFileKind(payload: Payload): Verdict {
     loopEvent(root, payload.session_id, workName(root && payload.session_id ? patchOf(root, payload.session_id).work?.anchors[0] : undefined), { step: "write", event: "note", kind: "wrong-place", ms: Date.now() - startedAt });
     return { note };
   }
-  // A HAND EDIT OF A COMMAND-WRITTEN FILE IS REFUSED, naming its command; a built or never-touched path is a note, so this release breaks no flow.
-  const refused = refusalOf(kind, path);
-  if (refused) return { deny: refused };
+  // A HAND EDIT OF A COMMAND-WRITTEN, A BUILT OR A NEVER-TOUCHED FILE IS REFUSED, naming the command, the source or the developer; the loop stream counts the last two.
   const root = eventWorkspace(payload.cwd ?? process.cwd());
-  const kept = noteOf(kind, path);
-  if (kept) {
-    // THE MEASURE FOR A FUTURE REFUSAL (the file-kind chapter): how often a built or never-touched path is written to, counted from the loop stream.
-    const workKept = root && payload.session_id ? workName(patchOf(root, payload.session_id).work?.anchors[0]) : "";
-    loopEvent(root, payload.session_id, workKept, { step: "write", event: "note", kind: kind.family === "built" ? "built-path" : "never-path", path: kind.id });
-    return { note: kept };
+  const refused = refusalOf(kind, path);
+  if (refused) {
+    if (kind.family !== "command-written") {
+      const workKept = root && payload.session_id ? workName(patchOf(root, payload.session_id).work?.anchors[0]) : "";
+      loopEvent(root, payload.session_id, workKept, { step: "write", event: "note", kind: kind.family === "built" ? "built-path" : "never-path", path: kind.id, outcome: "refused", ms: Date.now() - startedAt });
+    }
+    return { deny: refused };
   }
   // Told once for a window: the first write of a kind gets the card. A later write of it says nothing, unless a check found something.
   const first = !(root && payload.session_id && alreadyTold(root, payload.session_id, `kind|${kind.id}`, "card"));
@@ -170,6 +169,11 @@ export function checkFileKind(payload: Payload): Verdict {
     const found = span({ group: "file-kind", action: "findings" }, () => findings(kind, path, written));
     if (Date.now() - began < SOFT_MS) {
       lines.push(...found.map((one) => `  - ${one}.`));
+      // A NOTE THE NEXT WRITE OF THE FILE NO LONGER EARNS WAS FIXED (RULE.DEVEX.AGENT.214): counted once on the loop stream.
+      if (root && payload.session_id) {
+        if (found.length) alreadyTold(root, payload.session_id, `kind-noted|${path}`, "1");
+        else if (takeTold(root, payload.session_id, `kind-noted|${path}`)) loopEvent(root, payload.session_id, workId, { step: "write", event: "fixed", kind: "note", path: kind.id });
+      }
       for (const one of found) loopEvent(root, payload.session_id, workId, { step: "write", event: "note", kind: one.startsWith("Rename") ? "name" : one.startsWith("Add a one-line") ? "doc-comment" : "stale-comment", path: kind.id, ms: Date.now() - startedAt });
     }
   }

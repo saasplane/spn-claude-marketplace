@@ -522,10 +522,10 @@ function shortFile(file: string): string {
   return parts.length > 3 ? `…/${parts.slice(-3).join("/")}${tail}` : path;
 }
 
-/** A generator command as its verb: `spnutils apps gen-barrel mod` reads `gen-barrel`. */
+/** A generator command as its verb: `spnutils apps gen barrel mod` reads `gen barrel`. */
 const verbOf = (command: string): string => {
   const parts = command.trim().split(/\s+/);
-  return /^(?:spnutils|spn-devex)$/.test(parts[0]) && parts.length > 2 ? parts[2] : command;
+  return /^(?:spnutils|spn-devex)$/.test(parts[0]) && parts.length > 2 ? (parts[2] === "gen" && parts[3] ? `gen ${parts[3]}` : parts[2]) : command;
 };
 
 function entryLine(entry: SheetEntry): { head: string; tail: string } {

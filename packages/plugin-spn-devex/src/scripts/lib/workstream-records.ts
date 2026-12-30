@@ -185,6 +185,28 @@ export function deciderFault(decision: { decider: string | null; status: string;
   return null;
 }
 
+/** The lenses that read a decision about a deliverable of each domain before it is answered (RULE.DEVEX.AGENT.242); on a marketing page MARKETING reads beside them. */
+export const DOMAIN_LENSES: Record<string, readonly string[]> = {
+  PRODUCT: ["PRODUCT", "VOICE"], SURFACE: ["UX", "UI", "VOICE"], APPS: ["ARCHITECT", "SERVER_DEV", "WEB_DEV"], INFRA: ["INFRA", "TRUST"], ANALYTICS: ["DATA", "PRODUCT"],
+};
+type LensFinding = { at: string; by: string; lens: string; words: string };
+const findingsOf = (records: string, decision: string): string => join(records, folderOf("decision"), decision, "findings.jsonl");
+
+/** Appends a lens's finding on a decision; the file is merged by union, as an event log is. */
+export function addLensFinding(records: string, decision: string, finding: LensFinding): void {
+  mkdirSync(dirname(findingsOf(records, decision)), { recursive: true });
+  appendFileSync(findingsOf(records, decision), `${JSON.stringify(finding)}\n`);
+}
+
+/** The lenses whose finding a decision still owes: those of the domains its deliverables stand in, less the ones recorded. [] for a decision about no deliverable. */
+export function lensesOwed(records: string, decision: string): string[] {
+  const domains = (read<any>(records, "decision", decision)?.deliverableIds ?? []).map((id: string) => read<any>(records, "page", read<any>(records, "deliverable", id)?.pageId ?? "")?.domain);
+  const owed = [...new Set(domains.flatMap((domain: string) => DOMAIN_LENSES[domain] ?? []))] as string[];
+  let held: string[] = [];
+  try { held = readFileSync(findingsOf(records, decision), "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line).lens); } catch { /* none yet */ }
+  return owed.filter((lens) => !held.includes(lens));
+}
+
 /** `decision add --file` lines: `quote | binds` — the developer's quoted words, then what they bind (optional). Blank and `#` lines are skipped. */
 export function parseTold(textOf: string): { words: string; binds: string | null }[] | { fault: string } {
   const out: { words: string; binds: string | null }[] = [];
