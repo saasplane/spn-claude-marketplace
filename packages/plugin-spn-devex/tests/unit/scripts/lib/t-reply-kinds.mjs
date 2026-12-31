@@ -62,6 +62,9 @@ console.log("=== the prompt names the ask and the kind of reply");
 for (const [ask, prompt, kind] of [["an approval", "all approved", "a closing"], ["a go", "lets go", "a go"], ["a review point", "1. the menu is too wide", "a review point"], ["a request to explain", "explain how the slots work", "an explanation"], ["a discussion", "share a proposal for the data units", "a proposal"], ["a question", "does the dataset support search?", "an answer"], ["a change", "fix the label on the card", "a closing"], ["a direction", "I want the data folder shown like docs, one site for each repository", "a direction"]])
   ok(`${ask}: the line names it and its reply kind`, askLineOf(prompt).includes(`is ${ask}`) && askLineOf(prompt).includes(kind), askLineOf(prompt));
 ok("an ask it cannot tell has no line", askLineOf("ok then") === "");
+for (const prompt of ["share a proposal for the data units", "make a plan for the chat blocks", "i think planning should be better, should we verify thinking"])
+  ok(`[RULE.DEVEX.FUNCTION.149] "${prompt}" names the six questions`, askLineOf(prompt).includes("understood, read enough, alternatives, reach, holes, unknown"), askLineOf(prompt));
+ok("[RULE.DEVEX.FUNCTION.149] a plain question names none", !askLineOf("does the dataset support search?").includes("holes"));
 for (const [prompt, ask] of [["okay u can delete and what does remote folder holds in module", "an approval and a question"], ["yes remote was the separate dist entry correct?", "an approval and a question"],
   ["is tree or checklist is right format", "a question"], ["also are u doing things at max speed?", "a question"], ["okay u can delete", "an approval"], ["yes", "an approval"]])
   ok(`[RULE.DEVEX.AGENT.225] "${prompt}" is ${ask}`, askLineOf(prompt).includes(`is ${ask}:`), askLineOf(prompt));

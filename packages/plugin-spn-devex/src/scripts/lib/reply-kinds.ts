@@ -18,6 +18,8 @@ export const ICONS = ["🚀", "🚢", "🏁", "✈️", "🛬", "✅", "🎯", "
 /** The icons that celebrate: only on work that has landed and is green. */
 const CELEBRATE = ["🚀", "🚢", "🏁", "✅", "🎯"];
 export type ReplyKind = "welcome" | "answer" | "explain" | "direction" | "go" | "review-point" | "status" | "proposal" | "question" | "suggestion" | "helper-report" | "correction" | "ready" | "closing" | "handover";
+import { QUESTIONS } from "./challenge.ts";
+
 type Warning = { check: string; message: string };
 
 /** The parts each kind's skeleton holds, as the words that tell each part is there. */
@@ -130,7 +132,7 @@ export function askLineOf(prompt: string): string {
   if (/\b(?:let['\u2019]?s go|the go|go on|keep going|execute)\b/i.test(text)) return pick("a go", "read, discuss, write and prove", "a go: what runs, in what order, and what stops for you");
   if (/^\s*(?:\d+[.)]|point \d+)|\b(?:review points?|feedback|i reviewed)\b/i.test(text)) return pick("a review point", "read, write and prove", "a review point: noted, being fixed or why not, and where it will show");
   if (/\b(?:explain|why (?:is|are|does|do|did)|what is|what are)\b/i.test(text)) return pick("a request to explain", "read", "an explanation: the plain version first, then one real example");
-  if (/\b(?:propos(?:al|e)|share .{0,30}(?:options|shape)|think|should we|what do you think|options)\b/i.test(text)) return pick("a discussion", "read and discuss", "a proposal");
+  if (/\b(?:propos(?:al|e)|share .{0,30}(?:options|shape|plan)|think|should we|what do you think|options|(?:make|write|draft|give) .{0,20}plan)\b/i.test(text)) return `${pick("a discussion", "read and discuss", "a proposal")} Check the thinking before you show it: ${QUESTIONS.join(", ")}.`;
   if (/\?\s*$/.test(text) || /^\s*(?:what|how|why|when|where|which|who|can|could|is|are|does|do|did|will|would)\b/i.test(text)) return pick("a question", "read", "an answer");
   if (/^\s*(?:fix|add|change|make|update|write|remove|delete|rename|move|build|create|show|share)\b/i.test(text)) return pick("a change", "read, write and prove", "a closing");
   if (text.length > 40) return pick("a direction", "read, and write or prove where it changes the work", "a direction: what is being done now, and where it is noted, in at most 4 lines");
