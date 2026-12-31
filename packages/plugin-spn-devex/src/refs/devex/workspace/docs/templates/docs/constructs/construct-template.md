@@ -98,8 +98,8 @@
       "{{id}}"
     ],
     "description": "{{One plain sentence of at most 160 characters: the promise, what is true for you once this thing exists.}}",
-    "personaCodes": [
-      "{{PERSONA_CODE}}"
+    "personaIds": [
+      "{{PERSONA_ID}}"
     ],
     "summary": "{{One optional paragraph the head draws under the head facts: what it is, why you would read this page, how the page runs; leave the key out for none.}}"
   }
@@ -110,7 +110,7 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- THE ONLY FILE AN AGENT AUTHORS for a construct. The file is the head block and then its sections: it opens on `## Overview`, with no `# Title`, no lead paragraph and no `For:` or `Status:` line (the For fact is `personaCodes`, the Status chip the `status` key). `docs page write` produces the HTML page from it — one block per
+<!-- THE ONLY FILE AN AGENT AUTHORS for a construct. The file is the head block and then its sections: it opens on `## Overview`, with no `# Title`, no lead paragraph and no `For:` or `Status:` line (the For fact is `personaIds`, the Status chip the `status` key). `docs page write` produces the HTML page from it — one block per
      `##`, no block is forced and none is numbered. The block keeps eight keys: `id`, `variant`, `title`, `lenses`,
      `status`, `dependsOn`, `description`, `summary`. `description` is the construct's one-sentence promise and `summary` the optional paragraph under the
      head facts; both come from this block and never from the body, and both are plain language. `dependsOn` is the reading order and the only record of what this construct

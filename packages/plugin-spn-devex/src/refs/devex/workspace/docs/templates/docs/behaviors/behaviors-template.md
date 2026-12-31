@@ -59,8 +59,8 @@
     "status": "PLANNING",
     "description": "{{One sentence: the promises this topic makes.}}",
     "summary": "{{One optional paragraph: who the promises are for and what the table holds.}}",
-    "personaCodes": [
-      "{{PERSONA_CODE}}"
+    "personaIds": [
+      "{{PERSONA_ID}}"
     ],
     "keywords": []
   }

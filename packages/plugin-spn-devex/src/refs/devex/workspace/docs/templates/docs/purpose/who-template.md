@@ -52,8 +52,8 @@
     "status": "{{status}}",
     "description": "{{One sentence under the title: who it serves and who builds it.}}",
     "summary": "{{One optional paragraph: what the page says, why read on, how it runs.}}",
-    "personaCodes": [
-      "{{PERSONA_CODE}}"
+    "personaIds": [
+      "{{PERSONA_ID}}"
     ],
     "keywords": []
   }

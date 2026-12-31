@@ -68,8 +68,8 @@
     "description": "{{One sentence under the title: what the area is for.}}",
     "summary": "{{One optional paragraph under the head facts: what it holds, why read on, how it is laid out.}}",
     "status": "{{status}}",
-    "personaCodes": [
-      "{{PERSONA_CODE}}"
+    "personaIds": [
+      "{{PERSONA_ID}}"
     ]
   }
 }

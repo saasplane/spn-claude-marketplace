@@ -72,7 +72,7 @@
 | --- | --- |
 | `title` | Support |
 | `description` | {{POINT}} |
-| `personaCodes` | who the page is for: the product's end-user roles that ask for help |
+| `personaIds` | who the page is for: the product's end-user roles that ask for help |
 
 ## Collect
 
