@@ -63,7 +63,7 @@ import { isBuilderWorkspace } from "../lib/builder.ts";
 import { arcIdsOf, notesDirOf, readJsonl, workstreamsOf } from "../lib/workstream.ts";
 import { behindOrders } from "../lib/order-versions.ts";
 import { recordsOf } from "../lib/order-records.ts";
-import { standingLines } from "../lib/record-lifecycle.ts";
+import { standingLines, recordGos } from "../lib/record-lifecycle.ts";
 import { all, decisionName } from "../lib/workstream-records.ts";
 import { todoStartLines } from "../lib/todo-list.ts";
 import { installedVersion } from "../lib/plugin-version.ts";
@@ -908,13 +908,24 @@ export const GOS_NAMED = 3;
 export function goLines(root: string, named: number = GOS_NAMED, only: Set<string> | null = null): string[] {
   let gos: ReturnType<typeof goStandings> = [];
   try { gos = goStandings(root, only); } catch { return []; }
-  if (!gos.length) return [];
+  const recorded = recordGoLines(root);
+  if (!gos.length) return recorded.length ? [...recorded, ""] : [];
   const listed = (label: string, ids: string[]) => (ids.length ? `${label} ${ids.slice(0, 4).join(", ")}${ids.length > 4 ? ` and ${ids.length - 4} more` : ""}` : "");
   const lines = gos.slice(0, named).map((go) => `Go ${go.workstream}/${go.lead}: ` +
     ([listed("running", go.running), listed("held", go.held), listed("ready", go.ready)].filter(Boolean).join(" · ") || "nothing ready yet") +
     `. Next: ${go.next}`);
   if (gos.length > named) lines.push(`And ${gos.length - named} more running, each shown by \`spn-devex workstream go show\`.`);
-  return [...lines, ""];
+  return [...lines, ...recorded, ""];
+}
+
+/** The go of each workstream of records under way, one line each (RULE.DEVEX.WORKSPACE.813): its orders running, held and ready, and the command that plans it. */
+export function recordGoLines(root: string): string[] {
+  try {
+    const records = recordsOf(root);
+    const listed = (label: string, ids: string[]) => (ids.length ? `${label} ${ids.slice(0, 4).join(", ")}${ids.length > 4 ? ` and ${ids.length - 4} more` : ""}` : "");
+    return (records ? recordGos(records) : []).slice(0, GOS_NAMED).map((go) => `Go ${go.workstream}: ` +
+      `${[listed("running", go.running), listed("held", go.held), listed("ready", go.ready)].filter(Boolean).join(" · ")}. Plan: \`spn-devex workstream go plan ${go.workstream}\``);
+  } catch { return []; }
 }
 
 /**

@@ -12,7 +12,7 @@ import { join, resolve } from "node:path";
 import { PLUGIN } from "../../../helpers/harness.mjs";
 import { workspace } from "../../../helpers/fixture.mjs";
 import { ARCS, DEVEX, WORKSTREAMS } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
-import { alsoOpenOf, domainReminder, domainsOf, bindingsOf, citedOf, deskReviewReminder, heartbeatReminder, nameToGive, readRecord, recordFile, sessionName } from "../../../../src/scripts/events/prompt.ts";
+import { alsoOpenOf, domainReminder, domainsOf, bindingsOf, citedOf, deskReviewReminder, heartbeatReminder, handbackReminder, midRunReminder, nameToGive, readRecord, recordFile, sessionName } from "../../../../src/scripts/events/prompt.ts";
 import { bindNamed, closeDeskReview, deskReviewOf, openDeskReview, windowSet } from "../../../../src/scripts/lib/window.ts";
 
 const SCRIPT = resolve(PLUGIN, "src", "scripts", "events", "prompt.ts");
@@ -429,6 +429,26 @@ console.log("\n=== prompt — while a go runs, a heartbeat comes once in every 2
   const none = windowSet(idle, "beat-2");
   heartbeatReminder(idle, "beat-2", none, T0);
   same("[MKT.HOOKS.600] [RULE.DEVEX.WORKSPACE.499] no heartbeat while no part of a go runs", heartbeatReminder(idle, "beat-2", none, T0 + 30 * MIN), "");
+}
+
+console.log("\n=== prompt — a go of records is heard, and a hand-back asks who is free (RULE.DEVEX.WORKSPACE.499)");
+{
+  const later = new Date(Date.now() + 86_400_000).toISOString();
+  const order = (status) => JSON.stringify({ id: "1-O1", isActive: true, changeId: "1", dependsOn: [], status, claimedUntil: later, steps: [] });
+  const made = (name, status) => workspace(`prompt-${name}`, {
+    "devex/spn.devex.repo.json": JSON.stringify({ mtype: "DEVEX" }),
+    "devex/data/datasets/spn-workstreams/records/workstreams-workstream/1.json": JSON.stringify({ id: "1", status: "OPEN", isActive: true }),
+    "devex/data/datasets/spn-workstreams/records/workstreams-order/1-O1.json": order(status),
+  });
+  const running = made("records-go", "RUNNING");
+  const said = midRunReminder(running, new Set());
+  same("[MKT.HOOKS.600] [RULE.DEVEX.WORKSPACE.499] a go of a workstream of records is heard: its orders, and that a question stops nothing", /A go is running: 1 \(1 running/.test(said) && /question, an idea or a later want stops nothing/.test(said) && /order hold/.test(said), true);
+  same("[MKT.HOOKS.600] no go where no order runs", midRunReminder(made("records-idle", "PLANNED"), new Set()), "");
+  same("[MKT.HOOKS.600] [RULE.DEVEX.WORKSPACE.499] a helper's hand-back while a go runs asks who is free and what holds the next step", /who is free now, what holds the next step/.test(handbackReminder(running, new Set(), "<task-notification>\n<task-id>x</task-id>")), true);
+  same("[MKT.HOOKS.600] the developer's own message brings no hand-back line", handbackReminder(running, new Set(), "go on"), "");
+  const T0 = Date.parse("2026-12-27T10:00:00Z");
+  heartbeatReminder(running, "beat-r", new Set(), T0);
+  same("[MKT.HOOKS.600] [RULE.DEVEX.WORKSPACE.499] the heartbeat asks who is free and keeps every check", /who is free/.test(heartbeatReminder(running, "beat-r", new Set(), T0 + 21 * 60000)) , true);
 }
 
 console.log("\n=== prompt — while a desk review is open every message is a review item (RULE.DEVEX.AGENT.238)");

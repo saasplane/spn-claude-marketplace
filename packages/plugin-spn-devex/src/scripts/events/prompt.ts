@@ -60,6 +60,8 @@ import { clockLine, deliveredPrompt, nextState, presenceWords, readNode, stampMe
 /** An arc as a handover text writes it: `N011`, `ideate` or `follow-ups`, not inside a longer word or a folder name. */
 const ARC_NAME = new RegExp(`(?<![\\w-])(?:${ARC_PART})(?![\\w-])`);
 import { goStandings } from "./orientation.ts";
+import { recordGos, type RecordGo } from "../lib/record-lifecycle.ts";
+import { recordsOf } from "../lib/order-records.ts";
 import { domainsFile, type DomainViews } from "../lib/domains.ts";
 
 /** What a session is called, and which of the two forms the name has. */
@@ -322,7 +324,7 @@ export function answerFor(payload: Payload, start: string): string {
   const desk = deskReviewOf(root, session);
   const reminder = (desk
     ? [back, deskReviewReminder(desk), releaseGoReminder(prompt), workLine]
-    : [back, midRunReminder(root, windowSet(root, session)), heartbeatReminder(root, session, windowSet(root, session)), domainReminder(domains), releaseGoReminder(prompt), workLine, isBuilderWorkspace(root) ? askLineOf(prompt) : ""]
+    : [back, midRunReminder(root, windowSet(root, session)), heartbeatReminder(root, session, windowSet(root, session)), handbackReminder(root, windowSet(root, session), prompt), domainReminder(domains), releaseGoReminder(prompt), workLine, isBuilderWorkspace(root) ? askLineOf(prompt) : ""]
   ).filter(Boolean).join("\n\n");
   const file = recordFile(root, session);
   let give = file ? nameToGive(sessionName(prompt, root), readRecord(file)) : null;
@@ -370,14 +372,29 @@ export function domainReminder(domains: DomainViews[]): string {
  * message is read for what it changes before anything else. Empty while no go runs.
  */
 export function midRunReminder(root: string, mine: Set<string>): string {
-  if (!mine.size) return "";
   let gos: ReturnType<typeof goStandings> = [];
-  try { gos = goStandings(root, mine).filter((go) => go.running.length || go.ready.length); } catch { return ""; }
-  if (!gos.length) return "";
+  let recorded: RecordGo[] = [];
+  try { const records = recordsOf(root); recorded = records ? recordGos(records) : []; } catch { recorded = []; }
+  try { if (mine.size) gos = goStandings(root, mine).filter((go) => go.running.length || go.ready.length); } catch { gos = []; }
+  if (!gos.length) return recorded.length ? recordMidRun(recorded) : "";
   return `A go is running: ${gos.map((go) => `${go.workstream}/${go.lead} (${go.running.length} running, ${go.ready.length} ready)`).join(" · ")}. ` +
     "Read this message for what it changes before you go on. An idea or a later want is a suggestion, and nothing that runs changes. " +
     "A change to what is being built follows the steps of a change mid-run: what is running finishes, the parts it touches are held, " +
     "the entries and the preview take the change, the plan is derived again with `workstream go write`, and the full run comes after.";
+}
+
+/** The mid-run reminder for workstreams of records, whose go is its orders. */
+function recordMidRun(gos: RecordGo[]): string {
+  return `A go is running: ${gos.map((go) => `${go.workstream} (${go.running.length} running, ${go.held.length} held, ${go.ready.length} ready)`).join(" · ")}. ` +
+    "Read this message for what it changes before you go on. A question, an idea or a later want stops nothing. " +
+    "A changed decision holds only the orders whose change rests on it and those that wait on them (`workstream order hold <order-id> --reason`): record the decision, " +
+    "change their steps and entries, read the plan again (`workstream go plan <workstream>`), then take them up.";
+}
+
+/** A helper's hand-back while a go runs: the three things to ask (RULE.DEVEX.WORKSPACE.499). */
+export function handbackReminder(root: string, mine: Set<string>, prompt: string): string {
+  if (!prompt.trimStart().startsWith("<task-notification>") || !midRunReminder(root, mine)) return "";
+  return "A run handed back: ask who is free now, what holds the next step, and what part of it can move to the free one or be prepared now (RULE.DEVEX.WORKSPACE.499).";
 }
 
 /** What the agent is told while a desk review is open: the message is a review item, and what waits until the review closes. */
@@ -401,6 +418,7 @@ export function heartbeatReminder(root: string, session: string | undefined, min
     "never end a turn on a helper's run while an independent step is open (unlocked work is the repository's docs, another repository, the notes and the next run's preparation); " +
     "if nothing is unlocked, open the reply with `Nothing unlocked is left:` and the reason; one heavy run at a time; name a step that needs the developer while the rest finishes; stop a journey run at the tenth failed case. " +
     "Read the go's phase (`go show`, RULE.DEVEX.WORKSPACE.777): before the final phase, run only the touched specs and the local releases and never start a full run; in the final phase, walk the affected full runs, the registry releases and the switch-back in chain order. " +
+    "Ask who is free, what holds the next step and what part of it can move to the free one or be prepared now: the most hands go to the longest chain (`go plan` names it), and speed takes out no reading, check, review or gate. " +
     "Then give one short line on what landed.";
 }
 
