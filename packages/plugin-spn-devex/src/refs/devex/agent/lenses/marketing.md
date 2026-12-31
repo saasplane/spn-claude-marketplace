@@ -26,7 +26,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/04-site-container-kinds.md",
         "section": "What holds across",
-        "seen": "6f512d9e"
+        "seen": "4ced40b9"
       },
       {
         "path": "spn-foundation/docs/01-purpose/04-what.md",
@@ -104,7 +104,7 @@
   - **Its sections run in the order its reader asks their questions, and are never counted**; a page skips a question its reader does not ask. A site home, `MAIN_HOME`, asks what is it, and who is it for → who trusts it → what does today's way cost me → where does each part live → what do I get, and is it real → what do others say → how far has it come → what does it cost → what will I ask → how do I start → where is everything else (`RULE.SUPPORT.SURFACE.340` · MUST · skill:spn-surface/design).
   - **This lens calls which one or two sections take the page's emphasis.** Those sections take size `LG`, a hero `XL`, and a product picture in them is raised `LG` (site container kinds § What holds across).
   - **The fill follows the reading, never the turn.** A section is `BASE`, and takes `DEFAULT` only where the kind of reading changes from its neighbours: a statement read whole, code read closely, offers compared. `PRIMARY` is the closing call's alone, and a hero takes no fill (`RULE.SUPPORT.SURFACE.341` · GUIDE).
-  - **The highlight sits on the claim that leads.** This lens names the one claim the page leans on, and the Highlight test puts the raised frame there, once besides the closing call, never on the hero and never two in a row; the gradient is the hero's and the closing call's alone (`RULE.SUPPORT.SURFACE.438` · GUIDE).
+  - **The highlight sits on the claim that leads.** A highlight is the page's proof, read in place with no doors and no link onward, or its one branded call to act; a set of doors or links, an explanation ending in an onward button and the closing call are never one. This lens names the claim the page leans on, and the raised frame goes there, once besides the closing call, never on the hero and never two in a row; it may stand inside the closing call's band as that band's first feature. The gradient is the hero's and the closing call's alone, except the light brand tint a highlight takes inside the closing call's band (`RULE.SUPPORT.SURFACE.438` · GUIDE).
   - **Each audience has its own design language.** Engineers get product, code and a calm dense look; a hiring team gets warmer frames, photos and more room. A site that serves two audiences with one look is a finding (`RULE.SUPPORT.SURFACE.440` · GUIDE).
   - **The pictures and the titles make one argument.** A picture that shows another claim than its section's title, or a diagram whose units say more than the page leads to, is a finding. Each section's case line gives the answers, so the lens corrects an answer and the section follows (`RULE.SUPPORT.SURFACE.439` · GUIDE).
 - **The purpose part** — a claim on the site is a claim the book's purpose part already makes.
