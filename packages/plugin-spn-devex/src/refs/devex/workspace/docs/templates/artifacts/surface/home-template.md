@@ -8,44 +8,20 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/home-template.md",
         "section": null,
-        "seen": "54ab2c96"
+        "seen": "d596f914"
       }
     ]
   },
-  "template": {
-    "pages": [
-      "SURFACE_HOME"
-    ],
-    "head": "HOME",
-    "rail": false,
-    "sections": [
-      {
-        "heading": null,
-        "required": true,
-        "blocks": [
-          "FEATURE"
-        ],
-        "note": "Only a hero: the home opens on one."
-      },
-      {
-        "heading": "What it holds",
-        "required": true,
-        "blocks": [
-          "ITEMS"
-        ],
-        "note": "Only doors: what the site holds is told on the pages behind them."
-      },
-      {
-        "heading": "Where the records come from",
-        "required": true
-      }
-    ]
-  },
+  "agentInstructions": "Before writing. Read the design language the site shows, what it extends and what it is for, and the list of modules and apps on the site. Read where the records on the screens come from.\n\nWho reads it. A builder, on the team or at a partner: a designer who judges the look, an engineer who builds on it, a product person who wants to see what exists. They did not make these screens. They have just arrived. They want to know which product's look this is and where to go next, and they leave the page within a minute. Write you, and use the names people see on the screen, not the names in the code, except where the reader needs the code's name to use the thing.\n\nThe opening. No heading. What the language is for, whose product it dresses, and what it is built on, in one or two sentences. Then what the site shows besides it. Too thin: this is the design language. Right: this is the look of Atelier's studio, where teachers run their workshops; it takes the shared base language and sets its own colours, type and pictures.\n\nWhat it holds. One line for each part of the site, with a link to its first page: the design language, the modules, the apps. Leave out a part the site does not have. No link for each single page: the menu holds those.\n\nWhere the records come from. The people, names and figures on the screens are made up. Say so, and link the set of records they come from, so nobody takes one for real.\n\nBefore saving. Follow every link. Leave no placeholder.",
   "page": {
     "id": "template-surface-home",
-    "title": "Surface home page",
-    "description": "The outline a surface home page is written to: a hero, then one door for each group of its sidebar.",
-    "status": "DONE"
+    "title": "Home of a Surface site",
+    "description": "Use it for the first page of a site that shows a design language and what is built in it.",
+    "keywords": [
+      "surface",
+      "home",
+      "design language"
+    ]
   }
 }
 -->
@@ -54,26 +30,13 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A SURFACE HOME PAGE: what the site shows: its design language, its modules and its apps. A written page of a SURFACE
-     site. It lives in the repository that owns the site; `data validate` refuses a broken link.
-     Placeholders: {{LANGUAGE}} the design language's name · {{CAPTION}} one of the three captions. -->
-<!-- BEFORE YOU WRITE. Nothing in this comment is written into the page.
-     THE RECORD holds the fields, and the site draws them: the site's `SITE_PAGE` record of the page type HOME, added by `spnutils data site page add <site> --kind HOME`. This file is its body, and holds no head.
-     - title: {{LANGUAGE}} design language.
-     - description: who the language is written for, in one sentence.
-     READ FIRST. The home says nothing the language does not:
-     - the site's settings: the language the site names.
-     - the language's `spdl.json`: what it extends and the categories it states.
-     - the site's page records: the first page of each caption.
-     - the linked datasets' `index.json`: the line that says where the records come from. -->
-<!-- The body's blocks, in order. The site's pages are its navigation, so the home links each caption's first page and says nothing a page says. -->
 
-<!-- OPENING, with no heading. Blocks: a hero, a feature with a picture, the design language's name as its title, one sentence on who the language is written for and one on what it extends. Reader gets: what this is. -->
+{What the language is for, whose product it dresses, and what it is built on}
 
 ## What it holds
 
-<!-- Blocks: doors, `:::items{view=grid}`, one door for each group of the site's sidebar: Design language, Modules and Apps on a repository's site (a group the repository has nothing for is left out), Design language and the five categories on the base language's site; no door for a single page, a module, an app or a flow; each door is a link with its line. Reader gets: the doors. -->
+- [{Part of the site}]({its first page}): {what is there, in one line}
 
 ## Where the records come from
 
-<!-- Blocks: a paragraph naming each dataset by its `dataset:` link. Reader gets: where the made-up records live. -->
+{That the records are made up, and a link to the set they come from}

@@ -8,59 +8,22 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/purpose/vision-template.md",
         "section": null,
-        "seen": "292ee893"
+        "seen": "2ffaa2f2"
       }
     ]
   },
-  "template": {
-    "pages": [
-      "DOCS_SEAT_PURPOSE"
-    ],
-    "file": "02-vision.md",
-    "head": "TOPIC",
-    "rail": false,
-    "sections": [
-      {
-        "heading": "Overview",
-        "required": true,
-        "note": "What is true once the problem is solved, in a short paragraph. Block: prose."
-      },
-      {
-        "heading": "Statement",
-        "required": true,
-        "note": "The vision in one sentence, then what is true for each person it serves. Block: prose (never a figure)."
-      },
-      {
-        "heading": "Promises",
-        "required": false,
-        "note": "What is kept at every stage; each ends with Kept by, a link into How. Block: prose, a ### for each, or a list of one line each."
-      },
-      {
-        "heading": "Horizons",
-        "required": false,
-        "note": "What becomes possible next, in order. Something new a customer can now do is a horizon, never a release or a date. Block: organization: a three-line table; product: figure (chain) of the growth stages, then a ### for each with a three-line table."
-      },
-      {
-        "heading": "Scale",
-        "required": false,
-        "note": "How far each step stretches without a rebuild. More of what is already possible is scale. Block: table of axis and how it grows, or prose."
-      }
-    ]
-  },
+  "agentInstructions": "Before writing. Read the Why page, because the vision is what is true once its problem is gone, the short version of the vision in the concept page, and the same page one level up. Read which promises are already kept, and where.\n\nWho reads it. A builder of any kind, on the team or at a partner: an engineer, a product manager, a designer, somebody in operations or security. They were not there when it was decided. They are deciding whether to build on what this makes, or have just joined. They read the six purpose pages in one order: why, vision, who, what, how, goals. On this page they ask what they would be part of, and what they can count on. They read Overview and Statement, then the promise that touches them. Write you, in plain words, and explain a word of our own where it first appears. Never write a rule's number in a sentence.\n\nThe level. An organization and a product write this page. A repository writes none and links up.\n\nChoosing a block. Ask what the reader needs to do at that place. To follow a reason, write sentences. To see how something moves or connects, draw a diagram. To pick out several of one kind, write a list. To compare things on the same points, use a table. When unsure, write sentences.\n\nA section marked as optional below is written once it is real. An empty or invented section is worse than none.\n\nOverview. One short paragraph: what is different for the people it serves once the problem is solved.\n\nStatement. The vision in one sentence that could be read out. Then what is true for each person it serves, one or two sentences each, in their terms. Sentences, never a drawing. Too thin: the leading platform for workshops. Right: any good teacher can run a school. A lead spends the week on teachers and learners; a teacher knows what they will be paid and when; a learner books once and never has to ask whom to write to.\n\nPromises. Optional. What is kept at every stage, whatever else changes. One to five. For each, what the reader can count on, what is given up to keep it, and a link to where it is kept. A promise nobody has to give anything up for is not one.\n\nHorizons. Optional. What somebody will be able to do next that they cannot now, in the order it becomes possible, and what each step rests on. Never a release and never a date. An organization tells it as its products in order; a product as its stages of growth, with how you would see that each was reached. A drawing of the steps helps when one rests on the other.\n\nScale. Optional. How far what exists stretches without being rebuilt: more customers, more regions, more teams. More of what is already possible belongs here, and something new belongs in Horizons.\n\nThe page's head. The page opens with a head of its own above the first heading. The title is Vision, the one word. The description is one plain sentence of at most 160 characters that says what is true for the reader, with no figure and no slogan. The summary is one paragraph: what the page is, why somebody would read it, and how it runs. Do not repeat any of them under the first heading.\n\nBefore saving. Check that nothing here is told as done when it is planned. Leave no placeholder.",
   "page": {
-    "id": "story-vision",
-    "type": "PURPOSE_VISION",
-    "title": "Vision",
-    "lenses": [
-      "{{LENS}}"
-    ],
-    "status": "{{status}}",
-    "description": "{{One sentence under the title: what is true once the problem is solved.}}",
-    "summary": "{{One optional paragraph: what the page says, why read on, how it runs.}}",
-    "personaIds": [
-      "{{PERSONA_ID}}"
-    ],
-    "keywords": []
+    "id": "template-purpose-vision",
+    "title": "Vision page of the purpose",
+    "description": "Use it for the page that says what is true once an organization or a product has done its work.",
+    "keywords": [
+      "purpose",
+      "vision",
+      "promises",
+      "horizons",
+      "scale"
+    ]
   }
 }
 -->
@@ -69,40 +32,29 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A PURPOSE PAGE: the Vision page of docs/01-purpose/, written at the level named in the table below as a story for a reader deciding whether to build on what it makes. It opens on `## Overview`: no `# Title`, no lead paragraph, no For or Status line. The title is the one word and never carries the repository's name. Written at: Organization and Product; a repository does not write it and links up. The chapter's rules on headings and on saying each thing once apply. -->
-<!-- COVERAGE: what each section holds at each level. Core sections are always written; optional ones are written once they are real, never invented. A dash means that level does not write the section. The agent checks coverage, never headings. Sub-sections are free inside any section.
-     | Section | Core or optional | Block | Organization | Product | Repository |
-     | --- | --- | --- | --- | --- | --- |
-     | Overview | core | prose | the company's vision, briefly | the product's vision, briefly | — |
-     | Statement | core | prose (never a figure) | the company's vision in one sentence, then what is true for its customers and team | the product's vision in one sentence, then what is true for each person it serves | — |
-     | Promises | optional | prose, a ### for each, or a list of one line each | what the company keeps across every product; each ends with Kept by | what the product keeps at every stage; Kept by | — |
-     | Horizons | optional | organization: a three-line table; product: figure (chain) of the growth stages, then a ### for each with a three-line table | the products, in order: what each makes possible and what it rests on | the growth stages: what is now possible, what it rests on, and what shows it, a goal and never a number | — |
-     | Scale | optional | table of axis and how it grows, or prose | markets, regions and teams | customers, organizations and regions, each a change of configuration and never a rebuild | — |
--->
-<!-- COLLECT: read these before writing.
-     | Read | Gives |
-     | --- | --- |
-     | docs/01-purpose/README.md | the order and the questions |
-     | CONCEPT.md, the Vision lead | the lead to expand, never to contradict |
-     | the Why page's Problem and Bet | what the page draws on |
--->
 
 ## Overview
 
-{{What the page answers, in a short paragraph.}}
+{What is different for the people it serves once the problem is solved}
 
 ## Statement
 
-{{The vision in one sentence, then what is true for each person it serves.}}
+{The vision in one sentence}
+
+{What is true for each person it serves}
 
 ## Promises
 
-{{What is kept at every stage; each ends with Kept by, a link into How.}}
+### {Promise}
+
+{What the reader can count on, what is given up to keep it, and where it is kept}
 
 ## Horizons
 
-{{What becomes possible next, in order. Something new a customer can now do is a horizon, never a release or a date.}}
+### {What becomes possible next}
+
+{Who can do what, and what it rests on}
 
 ## Scale
 
-{{How far each step stretches without a rebuild. More of what is already possible is scale.}}
+{How far each part stretches without a rebuild}

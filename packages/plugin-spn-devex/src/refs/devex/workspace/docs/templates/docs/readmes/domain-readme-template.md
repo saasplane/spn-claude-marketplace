@@ -8,77 +8,20 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/readmes/domain-readme-template.md",
         "section": null,
-        "seen": "ff092ddd"
+        "seen": "60864b62"
       }
     ]
   },
-  "template": {
-    "pages": [
-      "DOCS_CATEGORY"
-    ],
-    "type": "DOMAIN",
-    "head": null,
-    "rail": false,
-    "sections": [
-      {
-        "heading": "Overview",
-        "required": true,
-        "note": "The intro and the promise: what the domain is for, in the reader's words, and what the reader can do once the path is read. Nothing stands before it.",
-        "depth": {
-          "lines": 3
-        }
-      },
-      {
-        "heading": "Map",
-        "required": false,
-        "note": "A map or chain figure of the chapters in reading order.",
-        "depth": {
-          "lines": 3,
-          "figure": true
-        }
-      },
-      {
-        "repeat": {
-          "min": 1,
-          "max": null
-        },
-        "heading": {
-          "pattern": null,
-          "from": "chapter, or a reading path holding chapters: its name alone, at most three words"
-        },
-        "note": "A lead sentence, one paragraph on what the chapter decides and why, one figure where the chapter has a model or a flow, then a Helps you decide line and the link.",
-        "divide": {
-          "one": "one chapter, or a reading path holding chapters",
-          "split": "when it holds two things a reader looks up separately",
-          "merge": "a part of one sentence joins its neighbour",
-          "order": "the order the reader works"
-        },
-        "depth": {
-          "lines": 2
-        }
-      },
-      {
-        "heading": "Shared rules",
-        "required": false,
-        "note": "A table of the rules each chapter decides and others rely on, with where each is decided and relied on.",
-        "depth": {
-          "items": 1,
-          "block": "table"
-        }
-      }
-    ],
-    "exemplars": [
-      "docs/02-constructs/01-devex/05-workspace/README.md"
-    ]
-  },
+  "agentInstructions": "Before writing. Read every page under it, in order, and note for each what it settles and why that matters. Read the overview as it stands, and keep each sentence that is still true and still good. Read the page one level up, so the two do not tell the same thing.\n\nWho reads it. A builder of any kind, on the team or at a partner: an engineer, a product manager, a designer, somebody in operations or security. They were not there when it was decided. They want to understand one domain without reading all of it. They read Overview, then the sections in order, and open a chapter when it decides something for them. Write you, in plain words, and explain a word of our own where it first appears. Never write a rule's number in a sentence.\n\nOverview. What the domain is for and what you can do once you have read the path. One or two paragraphs.\n\nMap. A drawing of the chapters in reading order, with what leads from one to the next. Leave it out for one or two chapters.\n\nOne section for each chapter, under its own name of at most three words, in reading order. First a sentence that says what the chapter settles. Then a paragraph: what was decided, why, and what follows for somebody who builds here. Add a small drawing only where the chapter itself turns on one, such as states or steps. Then a line that says what it helps you decide, and the link. Too thin: this chapter explains the invitation. Right: an invitation is an offer that ends on its own after seven days; that is why nobody has to clean up old ones, and why a waiting one holds a place in the plan and an expired one gives it back.\n\nA chapter that changes moves its section here in the same change, so the two never disagree.\n\nShared rules. Leave it out when no part rests on a rule another part decides. Otherwise a table, one row each: the rule in plain words, where it is decided, and who relies on it.\n\nThe page's head. The page opens with a head of its own above the first heading. The title is the name of the domain. The description is one plain sentence of at most 160 characters that says what is true for the reader, with no figure and no slogan. The summary is one paragraph: what the page is, why somebody would read it, and how it runs. A domain at the top level also names an icon and a colour, chosen by what the domain is about and different from its neighbours'; keep red, orange and gold for warnings, and do not change one already chosen. Do not repeat any of them under the first heading.\n\nBefore saving. Cover the links and read the page: do you know the domain in outline? Leave no placeholder.",
   "page": {
-    "id": "readme-{{domain}}",
-    "title": "{{Name}}",
-    "description": "{{One sentence under the title: what the domain is for.}}",
-    "summary": "{{One optional paragraph under the head facts: what it holds, why read on, how it is laid out.}}",
-    "status": "{{status}}",
-    "personaIds": [
-      "{{PERSONA_ID}}"
+    "id": "template-domain-readme",
+    "title": "Overview of a domain",
+    "description": "Use it for the overview of a domain: every chapter of it, in reading order, with what each one settles.",
+    "keywords": [
+      "readme",
+      "overview",
+      "domain",
+      "chapters"
     ]
   }
 }
@@ -88,40 +31,25 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A DOMAIN README is the domain's overview: one hand-written section for each chapter, moved in the same change as the chapter. It lives at docs/<seat>/<NN-domain>/README.md. The head block above carries the title, description, summary and facts; the file opens on its first ##. -->
-<!-- A TOP DOMAIN names its mark in the head block, `icon` and `hue`. Pick both by what the domain is about, give sibling domains different ones, keep red, orange and gold for warnings, and never change a mark already picked (RULE.DEVEX.WORKSPACE.817). -->
-<!-- COLLECT: read these before writing.
-     | Read | Gives |
-     | --- | --- |
-     | the folder's chapters, each in order | what each decides and why, for its section |
-     | the folder's README as it stands | the promise and the sections already written; move a sentence worth keeping, never delete it |
-     | CONCEPT.md, the section for this level | the benefit line and how to read it |
--->
 
 ## Overview
 
-{{The intro and the promise: what the domain is for, and what you can do once you have read the path.}}
+{What the domain is for, and what you can do once you have read the path}
 
 ## Map
 
-```chain
-{{the chapters in reading order}}
-```
+{A drawing of the chapters in reading order}
 
-## {{Chapter}}
+## {Chapter}
 
-{{A lead sentence.}}
+{What the chapter settles, in one sentence}
 
-{{One paragraph on what the chapter decides and why.}}
+{What was decided, why, and what follows for somebody who builds here}
 
-```chain
-{{one figure, where the chapter has a model or a flow}}
-```
-
-**Helps you decide:** {{what you settle there}}. [{{Chapter}}]({{link}})
+**Helps you decide:** {what you settle there}. [{Chapter}]({link})
 
 ## Shared rules
 
 | Rule | Decided in | Relied on in |
 | --- | --- | --- |
-| {{rule}} | {{chapter}} | {{chapter}} |
+| {rule} | {part} | {part} |

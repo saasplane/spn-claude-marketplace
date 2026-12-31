@@ -8,55 +8,21 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/registers/register-template.md",
         "section": null,
-        "seen": "afe9d93a"
+        "seen": "d9a075b9"
       }
     ]
   },
-  "template": {
-    "pages": [
-      "DOCS_SEAT_RULES",
-      "DOCS_SEAT_DECISIONS"
-    ],
-    "head": "TOPIC",
-    "rail": false,
-    "sections": [
-      {
-        "heading": "Overview",
-        "required": true,
-        "note": "One paragraph: which node this register governs and what lands in it.",
-        "depth": {
-          "lines": 2
-        }
-      },
-      {
-        "repeat": {
-          "min": 0,
-          "max": null
-        },
-        "heading": {
-          "pattern": null,
-          "from": "place: open cards, then one section for each place in the construct tree, then parked items"
-        },
-        "note": "A table of rows (Decision, Why, Date) for a place; a card holds its context, options and recommendation.",
-        "divide": {
-          "one": "one place: open cards, then one section for each place in the construct tree, then parked items",
-          "split": "when it holds two things a reader looks up separately",
-          "merge": "a part of one sentence joins its neighbour",
-          "order": "the order the reader works"
-        }
-      }
-    ]
-  },
+  "agentInstructions": "Before writing. Read the register from top to bottom, so you change the row that already covers the subject and do not add a second. Read the page the decision touches: if the page itself can say it, it belongs there and not here. What stays is a choice weighed against another, one that was turned round, and a place where the documents and the code disagree.\n\nWho reads it. An architect or a developer who has found something surprising and asks whether it was meant. They search for the subject, read one row and leave. Later readers know nothing of the discussion. A row must say what is true now, with no story.\n\nOverview. What this register governs, and what is put in it. One paragraph.\n\nOpen questions first. Each in a section of its own, headed with the number it will keep: what the question is and why it matters, the real options with what each costs, and the one proposed with its reason. When it is decided it becomes a row, and the discussion goes.\n\nThe rows. One ## for each place, in the order the places have in the documents, and none for a place with no rows. Decision: the ruling alone, in bold, one to a row, in the present. Why: the reason it was needed, in a sentence. Date: the month. Too thin: use seven days for invitations. Right: an invitation ends seven days after it was sent, and no school can change that; why, a link that lives for ever is a door left open, and a setting would leave support to explain a different answer to each school.\n\nWhen a decision changes, change its row. When one is no longer needed, take the row out. A number is never given to anything else.\n\nParked last. Something decided against for now, with what would open it again.\n\nThe page's head. The page opens with a head of its own above the first heading. The title is the register and what it governs. The description is one plain sentence of at most 160 characters that says what is true for the reader, with no figure and no slogan. The summary is one paragraph: what the page is, why somebody would read it, and how it runs. Do not repeat any of them under the first heading.\n\nBefore saving. Read each row without the others. Is it clear what one may and may not do? Leave no placeholder.",
   "page": {
-    "id": "decisions",
-    "title": "Decision Register — {{NODE}}",
-    "type": "DOMAIN_CAPABILITY",
-    "lenses": [
-      "ARCHITECT"
-    ],
-    "description": "{{One sentence: what this register holds for the node.}}",
-    "summary": "{{One optional paragraph: which node it governs and what lands in it.}}",
-    "keywords": []
+    "id": "template-register",
+    "title": "Register",
+    "description": "Use it for the list of decisions that bind a repository and cannot be read from any other page.",
+    "keywords": [
+      "register",
+      "decisions",
+      "ruling",
+      "why"
+    ]
   }
 }
 -->
@@ -65,29 +31,13 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- ONE WRITTEN REGISTER: a decisions register is `DOCS_SEAT_DECISIONS` and a register of rules is `DOCS_SEAT_RULES`; neither names a For or Status fact.
-     ONE DECISIONS REGISTER: `docs/registers/decisions.md` on a governing node. It keeps only what a chapter cannot hold: a
-     choice weighed against another, a reversal, and a conflict between the book and the code. A person decides a row; the
-     agent drafts it. Naming and conformance registers are not covered here.
-     Placeholders: {{NODE}} the node the register governs · {{DOMAIN}} and {{SUBDOMAIN}} the place, in capitals and without
-     numbers (in a repository that is not the foundation, the domain it declares and the group) · {{NNN}} the zero-padded number
-     from `spn-devex docs id take` · {{YYYY-MM}} the month it was decided. -->
 
 ## Overview
 
-{{One paragraph: which node this register governs and what lands in it.}}
+{What this register governs, and what is put in it}
 
-<!-- Open cards come first, each in a section of its own, each headed with the id its row will take, carrying context, the
-     real options and a recommendation. The chapter names no heading for that section, so none is written here. A card
-     compresses to a row the moment it is decided. -->
+## {PLACE}
 
-## {{DOMAIN}}.{{SUBDOMAIN}}
-<!-- One section per place, in the order of the construct tree, rows in number order. A place with no rows has no section.
-     The id is the row's first cell. The decision is the ruling and nothing else, one ruling to a row. Why is the reason it
-     was needed. A row states present truth and names no surface. -->
 | # | Decision | Why | Date |
 | --- | --- | --- | --- |
-| DEC.{{DOMAIN}}.{{SUBDOMAIN}}.{{NNN}} | {{the ruling, in bold: what is now true}} | {{the reason it was needed}} | {{YYYY-MM}} |
-
-<!-- Parked items come last, in a section of their own, each holding a position and the trigger that reopens it. The
-     chapter names no heading for that section, so none is written here. -->
+| {number} | **{The ruling: what is now true}** | {the reason it was needed} | {year and month} |

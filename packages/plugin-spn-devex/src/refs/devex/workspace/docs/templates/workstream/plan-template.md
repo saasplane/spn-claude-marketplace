@@ -8,38 +8,22 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/workstream/plan-template.md",
         "section": null,
-        "seen": "29b6feeb"
+        "seen": "aa8a2d0b"
       }
     ]
   },
-  "template": {
-    "pages": [
-      "WORKSTREAM_PLAN"
-    ],
-    "head": null,
-    "rail": false,
-    "sections": [
-      {
-        "heading": "Traps — read before any row",
-        "required": true,
-        "note": "One line for each kind of work, naming its precedent, then each trap with what to do instead.",
-        "depth": {
-          "items": 1,
-          "block": "list"
-        }
-      },
-      {
-        "heading": "Commands, and what green looks like",
-        "required": false,
-        "note": "Only where a row's acceptance needs more than its own line: one row for each check.",
-        "depth": {
-          "items": 1,
-          "block": "table"
-        }
-      }
+  "agentInstructions": "Before writing. Ask whether it is needed. A plan holds only the traps and the commands. The work is in the arc's rows, a question is asked where questions are kept, and a workstream kept as records has no plan at all. With no trap and no command to hold, write none.\n\nWho reads it. The agent that does the rows, just before it starts. It reads Traps whole and comes back to Commands when it checks its work.\n\nTraps. First what to read for each kind of work. Then one trap each: what it is, what happens to somebody who walks into it, and what to do instead. Only what somebody here has met or can show. Too thin: be careful with the cache. Right: the page keeps showing the old list after a build, because the running server holds it; start the server again before you judge what you see.\n\nCommands. Only where the work needs more than its own line says to know it is right. The command as it is typed, from which folder, and what you see when it passed, with a count and not only the word passed.\n\nBefore saving. Run every command once from the folder you name. Leave no placeholder.",
+  "page": {
+    "id": "template-plan",
+    "title": "Plan of an arc",
+    "description": "Use it for the traps and the commands of an arc, in a workstream of the older shape that needs them written down.",
+    "keywords": [
+      "plan",
+      "arc",
+      "traps",
+      "commands"
     ]
-  },
-  "page": null
+  }
 }
 -->
 
@@ -48,30 +32,17 @@
      This file carries rules it does not own. The chapters above are the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- THE OLD SHAPE. A plan file belongs to a workstream of the old shape, an arc with its rows, and goes when the last one closes.
-     A workstream kept as records writes none: its orders in their turn are the plan, `workstream go show` prints it, and a
-     trap or a command goes in the brief of the order that meets it. -->
-<!-- A PLAN IS OPTIONAL, AND WRITTEN AT THE GO. It keeps the traps and the commands only: the specification, the sets and
-     moves, and what a change reaches live in the arc's change sheet, which `workstream sheet show` prints. An arc keeps a plan
-     only when it has traps or commands to hold, and never while it is PROPOSED; the rows are the work,
-     so no row writes a plan and nothing waits on one. Keep only the sections this arc needs and delete the rest. It
-     holds no question: a question is a card on the approach page. It holds no status: the arc's rows do. It holds no
-     fact: each fact is pinned in the arc's facts.jsonl by `workstream fact write`. -->
-# {{arc}} — plan
+
+# {arc} — plan
 
 ## Traps — read before any row
 
-**Read first:** {{one line for each kind of work the arc's rows do: `<kind>` — the references `spn-devex precedent find "<subject>" --work <kind>` prints for it}}
+**Read first:** {one line for each kind of work the arc's rows do: `<kind>` — the references `spn-devex precedent find "<subject>" --work <kind>` prints for it}
 
-- **{{the trap}}.** {{What happens if you walk into it, and what to do instead.}}
+- **{the trap}.** {What happens if you walk into it, and what to do instead.}
 
 ## Commands, and what green looks like
 
-<!-- Only where a row's acceptance needs more than its own line. Green is the exit code AND the count, never the runner's
-     summary line alone. A test command is selective: its selection after `--`, written from the rows' files, and its green
-     the named behaviour ids read as SUCCESS from the run's file. The whole tiers, the walks and the look are the arc's
-     PROOF row's, once; no other row runs them. -->
-
 | Check | Command (run from) | Green after |
 | --- | --- | --- |
-| {{name}} | `{{command}}` ({{folder}}) | {{exit 0 · exact count}} |
+| {name} | `{command}` ({folder}) | {exit 0 · exact count} |

@@ -617,8 +617,8 @@ console.log("\n=== the page rules read the saved file at Stop — 451, 518, 238,
 
   written(whole().replace("The page check", "What the agent misses most, by kind"));
   const long = checkWorkstream(ws);
-  ok("[MKT.HOOKS.512] red: a heading past five words with a comma, in a page a shell wrote, is named at Stop with its rule",
-    has(long, "pages", /notes\/N001\/preview\.html: heading "What the agent misses most, by kind" is past 5 words or holds a comma \(RULE\.DEVEX\.WORKSPACE\.451\)/), said(long));
+  ok("[MKT.HOOKS.512] red: a heading past four words with a comma, in a page a shell wrote, is named at Stop with its rule",
+    has(long, "pages", /notes\/N001\/preview\.html: heading "What the agent misses most, by kind" is past 4 words or holds a comma \(RULE\.DEVEX\.WORKSPACE\.451\)/), said(long));
   written(whole());
   ok("[MKT.HOOKS.512] green: the heading cut to a topic name passes", !checkWorkstream(ws).some((one) => one.check === "pages"));
 

@@ -8,98 +8,24 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/changelog/release-template.md",
         "section": null,
-        "seen": "a2d14885"
+        "seen": "ad09abb5"
       }
     ]
   },
-  "template": {
-    "pages": [
-      "CHANGELOG_RELEASE"
-    ],
-    "head": "RELEASE",
-    "rail": true,
-    "sections": [
-      {
-        "heading": null,
-        "required": false,
-        "usual": [
-          "PARAGRAPH",
-          "ITEMS"
-        ],
-        "note": "The opening: a paragraph before the first heading, saying who the release reaches and whether anything breaks; a records block of the release's details may follow it."
-      },
-      {
-        "heading": "Breaking",
-        "required": false,
-        "usual": [
-          "LIST"
-        ]
-      },
-      {
-        "heading": "Added",
-        "required": false,
-        "usual": [
-          "LIST",
-          "IMAGE"
-        ]
-      },
-      {
-        "heading": "Changed",
-        "required": false,
-        "usual": [
-          "LIST"
-        ]
-      },
-      {
-        "heading": "Deprecated",
-        "required": false,
-        "usual": [
-          "LIST"
-        ]
-      },
-      {
-        "heading": "Removed",
-        "required": false,
-        "usual": [
-          "LIST"
-        ]
-      },
-      {
-        "heading": "Fixed",
-        "required": false,
-        "usual": [
-          "LIST"
-        ]
-      },
-      {
-        "heading": "Security",
-        "required": false,
-        "usual": [
-          "LIST"
-        ]
-      },
-      {
-        "heading": "For developers",
-        "required": false
-      },
-      {
-        "heading": null,
-        "required": false,
-        "blocks": [
-          "CALLOUT"
-        ],
-        "note": "The Upgrading callout; leave it out when nothing breaks."
-      }
-    ],
-    "exemplars": [
-      "artifacts/changelog/release-sample.md"
-    ]
-  },
+  "agentInstructions": "Before writing. Read every change that went into the release, what a person can now do that they could not, and what changed in the contract others build on. List the changes. Drop the ones no reader can notice. Commit messages are evidence that something changed and never the words to use.\n\nWho reads it. Two people. One uses the product and wants to see in a few seconds whether something is new for them. The other builds on it, on the team or at a partner, and wants to know whether updating will break their work and what to do. Both scan and do not read. The first stops after the opening or at Added. The second looks for Breaking and For developers. Write you, one change a line, from their side.\n\nChoosing a block. A change is one line in a list. Show a picture under a line where a screen says it faster, a code block where the reader has to change code, and a small table where several old names have new ones. The warning about updating is a callout, because it must not be missed.\n\nThe opening. No heading. One or two sentences: whom the release reaches, the one change most readers care about, and whether anything breaks. Too thin: this release contains several improvements. Right: school leads can now invite up to twenty teachers at once. Nothing breaks for people who use the studio; if your own code sends invitations, read Breaking first.\n\nThe headings. Use only these, spelled like this, in this order, and only those that hold something: Breaking, Added, Changed, Deprecated, Removed, Fixed, Security, For developers.\n\nBreaking. What stops working, first, each line with what takes its place. Added. What the reader can now do, said as something they do. Changed. What works differently, with how it was. Deprecated. What still works and will go, with what replaces it. Removed. What is gone. Fixed. A fault somebody could have met, told by what they saw and not by its cause. Security. What was closed, who was exposed, and what to do. For each, too thin: improved invitations. Right: an invitation on its last day now says Ends today, where it used to say 0 days left.\n\nFor developers. What to change in code that builds on this: the new shape, or the lines before and after. Keep it to what a reader must type, and link the guide for a longer move.\n\nUpdating. Only when something breaks. A callout at the end, with no heading: what breaks and the one thing to do first, with the link to the full move.\n\nBefore saving. Read only the first word of every line: can a reader find their change? Check that each line is true of this version and not of the next. Leave no placeholder.",
   "page": {
     "id": "template-changelog-release",
     "title": "Changelog release",
-    "description": "The outline a changelog release is written to: its sections, in order, and the blocks each holds.",
-    "status": "DONE"
+    "description": "Use it for the page of one released version: what changed, for whom, and what to do about it.",
+    "keywords": [
+      "changelog",
+      "release",
+      "version",
+      "breaking",
+      "added",
+      "changed",
+      "fixed"
+    ]
   }
 }
 -->
@@ -108,65 +34,12 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A RELEASE: one version, what changed, for whom, and what to do. The viewer draws it from its record
-     and the feed lists it, newest first.
-     Read one finished page first: release-sample.md, beside this file. Its words are never copied. Any block of the blocks reference may be used, picked by its purpose; the
-     lists named below are what most often fits.
-     Placeholders: {{PRODUCT}} the product or repository · {{VERSION}} the version released ·
-     {{HEADLINE}} the change a reader most cares about, in one sentence. -->
-<!-- BEFORE YOU WRITE. Nothing in this comment is written into the page.
-     THE RECORD holds the fields, and the site draws them: a `CHANGELOG_RELEASE` record of the changelog items dataset, set by `spnutils data record add <dataset> changelog-release` and `data record update`. This file is its body, and holds no head.
-     - title: {{PRODUCT}} {{VERSION}}.
-     - description: {{HEADLINE}}; the feed shows it.
-     - published: the release date, as YYYY-MM-DD.
-     READ FIRST. Start from what changed for the reader; the commits are evidence, never the words:
-     - the release's pull request, its description and its merged changes: every change, and who it reaches.
-     - the `docs/03-behaviors/` rows the release flipped: what a person can now do.
-     - the contract's changes, where a consumer builds on it: what a developer must change.
-     - the release record `apps release` wrote: the version and the date. -->
-<!-- The body's blocks, in order, as Keep a Changelog orders them: an opening, then Breaking, Added, Changed, Deprecated, Removed, Fixed and Security, then For developers and Upgrading. Every part is optional; leave out a part with nothing in it, and never reorder the ones that stand. The change parts are usually lists because a reader scans changes a line at a time; an image, a short table or a code block may stand under one where a line cannot show the change, and Upgrading is a callout because it must not be skimmed; For developers is free. Each part but the opening is a level-2 heading of its name and its blocks. -->
 
-<!-- OPENING, with no heading. From: the release's pull request. Blocks: a paragraph before the first heading, who the release reaches and whether anything breaks; the `For:` line may stand with it, and a records block (`:::items`) of the release's details after it. Leave it out when the head's description says it. -->
+{Whom the release reaches, the change most readers care about, and whether anything breaks}
 
-## Breaking
+## {Breaking, Added, Changed, Deprecated, Removed, Fixed, Security or For developers}
 
-<!-- From: a breaking change and its move. Blocks: a list, one change a line. Reader gets: what stops working, first. -->
+- {One change, as the reader meets it}
 
-## Added
-
-<!-- From: new behaviours. Blocks: a list, one change a line, said as what the reader
-     can now do; an image where a screen shows it. Reader gets: what is new for them. -->
-
-## Changed
-
-<!-- From: changed behaviours. Blocks: a list, one line each. Reader gets: what works
-     differently now. -->
-
-## Deprecated
-
-<!-- From: behaviours that still work and will go. Blocks: a list, each saying what replaces it. -->
-
-## Removed
-
-<!-- From: behaviours that are gone. Blocks: a list, one line each. -->
-
-## Fixed
-
-<!-- From: fixes a person would notice. Blocks: a list. Leave out fixes no reader can
-     see. -->
-
-## Security
-
-<!-- From: a vulnerability closed. Blocks: a list, saying who was exposed and what to do. -->
-
-## For developers
-
-<!-- From: contract changes. Blocks: a code block of the new shape, or a `diff` fence of the lines that change:
-     ```diff lang=ts
-     -{the line before}
-     +{the line after}
-     ```
-     Reader gets: what to change in their own code. -->
-
-<!-- UPGRADING, with no heading. From: a breaking change and its move. Blocks: a callout titled "Upgrading" (`> [!IMPORTANT] Upgrading`), what
-     breaks and the one thing to do. Leave it out when nothing breaks. -->
+> [!IMPORTANT] Upgrading
+> {What breaks, and the first thing to do}

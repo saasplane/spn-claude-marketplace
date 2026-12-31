@@ -18,6 +18,7 @@ import { join, resolve } from "node:path";
 import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { all, datasetFault, listFrom, nextId, outsideFault, ownerFault, read, save, writer, decisionName } from "../../lib/workstream-records.ts";
 import { decisionOfStep, ordersOf, readOrder } from "../../lib/order-records.ts";
+import { WORKSTREAM_TEMPLATES, keptNote } from "../../lib/page-template.ts";
 
 export const describe = "a release of a workstream's landed changes: planned, approved by the owner and shipped, written to the workstreams dataset";
 
@@ -90,6 +91,11 @@ function move(args: string[]): number {
 const noteFault = (changes: any[], hasNote: boolean): string | null =>
   !hasNote && changes.some((one) => one.impact === "BREAKING") ? "it breaks, and has no note: `release write <release-id> --note <file.md>` says the move its consumers make" : null;
 
+/** The notes a release's written note earns, which refuse nothing: a breaking release whose note has no `## The move`, which its card draws as the migration path, and what was kept of the template. */
+export const noteNotes = (changes: any[], text: string): string =>
+  `${changes.some((one) => one.impact === "BREAKING") && !/^## The move\s*$/m.test(text) ? "\nnote · it breaks, and its note has no `## The move`: put the steps under that heading, so the release's card shows them as its migration path" : ""}${keptNote(WORKSTREAM_TEMPLATES.DELIVERY, text)}`;
+const readNote = (words: ReturnType<typeof readWords>): string => (words.value("note") ? readFileSync(words.value("note")!, "utf8") : "");
+
 /** The note file given, as the dataset command takes it, or none. */
 const noteOf = (words: ReturnType<typeof readWords>): Record<string, string> => {
   const file = words.value("note");
@@ -139,7 +145,7 @@ function plan(args: string[]): number {
     shippedAt: null };
   save(records, "release", release, login, "plan", { workstream }, noteOf(words));
   for (const one of changes) save(records, "change", { ...one, releaseId: release.id }, login, "rides", { release: release.id });
-  console.log(`ok · release ${release.id} · number ${number} · PLANNED · ${ids.length} change(s)`);
+  console.log(`ok · release ${release.id} · number ${number} · PLANNED · ${ids.length} change(s)${words.value("note") ? noteNotes(changes, readNote(words)) : ""}`);
   return 0;
 }
 
@@ -179,7 +185,7 @@ function write(args: string[]): number {
   if (!one) throw new UsageFault("needs the id of a release.");
   if (!words.value("note")) throw new UsageFault("needs `--note <file.md>`.");
   save(records, "release", one, login, "write", {}, noteOf(words));
-  console.log(`ok · release ${one.id} has its note`);
+  console.log(`ok · release ${one.id} has its note${noteNotes(changesOf(records, one.id), readNote(words))}`);
   return 0;
 }
 

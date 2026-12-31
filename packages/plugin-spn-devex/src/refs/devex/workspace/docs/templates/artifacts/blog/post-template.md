@@ -8,47 +8,21 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/blog/post-template.md",
         "section": null,
-        "seen": "66ea9ab5"
+        "seen": "293e81ff"
       }
     ]
   },
-  "template": {
-    "pages": [
-      "BLOG_POST"
-    ],
-    "head": "POST",
-    "rail": true,
-    "sections": [
-      {
-        "heading": null,
-        "required": true
-      },
-      {
-        "heading": null,
-        "required": true
-      },
-      {
-        "heading": null,
-        "required": true
-      },
-      {
-        "free": true,
-        "min": 0,
-        "note": "Any further sections the body needs, each a level-2 heading with its blocks; the three parts above may stand under such headings instead of in the opening.",
-        "divide": {
-          "one": "one idea the reader needs, under one heading",
-          "split": "when a section holds two ideas or runs past about six blocks",
-          "merge": "a section of one sentence joins its neighbour",
-          "order": "the order the reader needs the ideas"
-        }
-      }
-    ]
-  },
+  "agentInstructions": "Before writing. Read what was shipped and when, why it was made, and the point the post was asked to make, in the words it was asked in. Find one real case: a person, what they were trying to do and what happened. Check every figure and every quote at its source. Leave out what is not shipped.\n\nWho reads it. Anyone: a customer, somebody thinking of becoming one, somebody who builds similar things. They know nothing of the work and owe the post nothing. They decide in two sentences whether to go on. They read from the top, may stop after any section, and should have got something true and useful by then. Write you, in everyday words. Never tell how the work was organised.\n\nChoosing a block. A post is mostly sentences. Use a quote where a person said it better than you can, with their name and what they do. Use a picture or a short video where seeing it says more, with one line under it. Use a chart or a table only for figures that carry the point. Use a list rarely.\n\nThe problem. Open with it, with no heading: a person, what they were trying to do and what got in the way. Too thin: managing a team can be hard. Right: a school of eleven teachers took a week to set up. Its lead typed one address at a time and kept a note on paper of who had answered.\n\nWhat changed. What is different for that person now, and the one or two choices behind it that a reader would find interesting, with why the obvious other way was not taken. Show it. Say plainly what it does not do yet.\n\nTry it. The one thing to do next, where to do it and what happens then. One callout. Leave it out when there is nothing to try.\n\nHeadings. A short post has none. A longer one takes headings that each carry an idea, so that somebody who reads only the headings gets the story. One section, one idea. Split a section that holds two, and join one that holds a single sentence.\n\nBefore saving. Read the first two sentences alone: would a stranger go on? Then take out every sentence that praises and does not tell. Leave no placeholder.",
   "page": {
     "id": "template-blog-post",
     "title": "Blog post",
-    "description": "The outline a blog post is written to: its sections, in order, and the blocks each holds.",
-    "status": "DONE"
+    "description": "Use it for a post that tells anyone what was shipped or learned, and why it matters to them.",
+    "keywords": [
+      "blog",
+      "post",
+      "story",
+      "announcement"
+    ]
   }
 }
 -->
@@ -57,32 +31,12 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A BLOG POST: what the organization shipped or learned, and why, for anyone. It lives in the repository that owns
-     the blog, and the viewer draws it from its record.
-     Placeholders: {{TITLE}} what the post is about, in the reader's words · {{SUBTITLE}} its point in one
-     sentence. -->
-<!-- BEFORE YOU WRITE. Nothing in this comment is written into the page.
-     THE RECORD holds the fields, and the site draws them: a `BLOG_POST` record of the blog items dataset, set by `spnutils data record add <dataset> blog-post` and `data record update`. This file is its body, and holds no head.
-     - title: {{TITLE}}.
-     - summary: {{SUBTITLE}}.
-     - description: why a reader should care, in one sentence; the feed shows it.
-     - categoryId, authorIds, tagIds: ids of records of the same dataset.
-     - published: the day it goes out, as YYYY-MM-DD.
-     READ FIRST. A post starts from what changed for the reader, then why; it never narrates the work:
-     - the changelog's release records it draws on: what shipped, and when.
-     - the workstream's Overview, its Why and its decisions: why it was done that way.
-     - the brief the developer gave, word for word: the point the post makes. -->
-<!-- The body's parts, in order. A short post reads as one piece with no heading at all: the problem, what changed, then where to start. A longer one may put any of them, or further sections, under level-2 headings; a heading splits the body into sections, and each section is one idea the reader needs. The three parts stand in the opening, before the first heading, and each `##` heading after it starts one free section. -->
 
-<!-- THE PROBLEM, with no heading. From: the workstream's Why. Blocks: the cover is the record's `image`,
-     never a block; a paragraph, what was wrong for the people it serves; a
-     quote (`> text`) where a person said it best. Reader gets: why they should
-     care. -->
+{A person, what they were trying to do, and what got in the way}
 
-<!-- WHAT WE CHANGED, with no heading. From: the release and the decisions. Blocks: a paragraph; an image, or a `:::gallery{type=grid}`,
-     `::video[Title]{src=…}` or `::audio[Title]{src=…}` line where seeing or hearing it says more. Reader gets: what is different now. -->
+{What is different for them now, and the choice behind it}
 
-<!-- TRY IT, with no heading. From: the release note. Blocks: a callout titled "Try it" (`> [!TIP] Try it`), the one thing to do next.
-     Reader gets: where to start. -->
+{A picture, a quote or a short video, where it says more}
 
-<!-- FURTHER SECTIONS. Heading: free, level 2. From: the workstream's decisions and the release. Blocks: any content block. Divide: one section is one idea the reader needs; split a section of two ideas or of more than about six blocks; join a one-sentence section to its neighbour; run them in the order the reader needs them. Leave out when the three parts say it all. -->
+> [!TIP] Try it
+> {The one thing to do next, and where}

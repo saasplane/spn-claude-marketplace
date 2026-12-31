@@ -8,86 +8,20 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/readmes/subdomain-readme-template.md",
         "section": null,
-        "seen": "29b6c33e"
+        "seen": "280b4062"
       }
     ]
   },
-  "template": {
-    "pages": [
-      "DOCS_CATEGORY"
-    ],
-    "type": "SUBDOMAIN",
-    "head": null,
-    "rail": false,
-    "sections": [
-      {
-        "heading": "Overview",
-        "required": true,
-        "note": "The intro and the promise: what the part of a domain is for, in the reader's words, and what the reader can do once the path is read. Nothing stands before it.",
-        "depth": {
-          "lines": 3
-        }
-      },
-      {
-        "repeat": {
-          "min": 1,
-          "max": null
-        },
-        "heading": {
-          "pattern": null,
-          "from": "one reading path of the part"
-        },
-        "note": "A reading path, each chapter beneath it a ### section.",
-        "divide": {
-          "one": "one reading path",
-          "split": "when it holds two things a reader looks up separately",
-          "merge": "a part of one sentence joins its neighbour",
-          "order": "the order the reader works"
-        },
-        "subsections": [
-          {
-            "repeat": {
-              "min": 1,
-              "max": null
-            },
-            "heading": {
-              "pattern": null,
-              "from": "one chapter of the path: its name alone, at most three words"
-            },
-            "divide": {
-              "one": "one chapter of the path",
-              "split": "when it holds two things a reader looks up separately",
-              "merge": "a chapter of one sentence joins its neighbour",
-              "order": "the order the reader works"
-            },
-            "depth": {
-              "lines": 2
-            }
-          }
-        ]
-      },
-      {
-        "heading": "Shared rules",
-        "required": false,
-        "note": "A table of the rules each chapter decides and others rely on, with where each is decided and relied on.",
-        "depth": {
-          "items": 1,
-          "block": "table"
-        }
-      }
-    ],
-    "exemplars": [
-      "docs/02-constructs/01-devex/README.md"
-    ]
-  },
+  "agentInstructions": "Before writing. Read every page under it, in order, and note for each what it settles and why that matters. Read the overview as it stands, and keep each sentence that is still true and still good. Read the page one level up, so the two do not tell the same thing.\n\nWho reads it. A builder of any kind, on the team or at a partner: an engineer, a product manager, a designer, somebody in operations or security. They were not there when it was decided. They have a job to do in this part. They pick the path that matches the job and read its chapters in order, not the others. Write you, in plain words, and explain a word of our own where it first appears. Never write a rule's number in a sentence.\n\nOverview. What the part holds, how its paths differ, and which one is for whom. One or two paragraphs.\n\nOne section for each path, named by what the reader sets out to do or understand. One sentence says for whom it is and what they have at the end. Under it, one ### for each chapter in the order it is read.\n\nEach chapter. A sentence that says what it settles, then a short paragraph: what was decided, why, and what follows for somebody who builds here. Then what it helps you decide, and the link. Too thin: how invitations end. Right: an invitation ends in one of three ways, and only one of them needs a person; the chapter says who is told each time, so a screen never shows a waiting invitation that is already over.\n\nShared rules. Leave it out when no part rests on a rule another part decides. Otherwise a table, one row each: the rule in plain words, where it is decided, and who relies on it.\n\nThe page's head. The page opens with a head of its own above the first heading. The title is the name of the part. The description is one plain sentence of at most 160 characters that says what is true for the reader, with no figure and no slogan. The summary is one paragraph: what the page is, why somebody would read it, and how it runs. Do not repeat any of them under the first heading.\n\nBefore saving. Pick one kind of reader and walk their path: does each chapter need the one before it, and nothing from another path? Leave no placeholder.",
   "page": {
-    "id": "readme-{{subdomain}}",
-    "title": "{{Name}}",
-    "description": "{{One sentence under the title: what the part of a domain is for.}}",
-    "summary": "{{One optional paragraph under the head facts: what it holds, why read on, how it is laid out.}}",
-    "status": "{{status}}",
-    "personaIds": [
-      "{{PERSONA_ID}}"
+    "id": "template-subdomain-readme",
+    "title": "Overview of a part of a domain",
+    "description": "Use it for the overview of one part of a domain whose chapters fall into reading paths.",
+    "keywords": [
+      "readme",
+      "overview",
+      "subdomain",
+      "reading path"
     ]
   }
 }
@@ -97,29 +31,23 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A SUBDOMAIN README is the overview of one part of a domain: its chapters fall into reading paths, each a ## heading with its chapters beneath as ###. It lives at docs/<seat>/<NN-domain>/<NN-part>/README.md. The file opens on its first ##. -->
-<!-- COLLECT: read these before writing.
-     | Read | Gives |
-     | --- | --- |
-     | the folder's chapters, each in order | what each decides and why, for its section |
-     | the folder's README as it stands | the promise and the sections already written; move a sentence worth keeping, never delete it |
-     | CONCEPT.md, the section for this level | the benefit line and how to read it |
--->
 
 ## Overview
 
-{{What this part holds, and what you can do once you have read it.}}
+{What the part holds, how its paths differ, and which one is for whom}
 
-## {{Reading path}}
+## {Reading path}
 
-### {{Chapter}}
+{For whom it is, and what they have at the end}
 
-{{A lead sentence, then a paragraph on what the chapter decides and why.}}
+### {Chapter}
 
-**Helps you decide:** {{what you settle there}}. [{{Chapter}}]({{link}})
+{What it settles, what was decided and why, and what follows for somebody who builds here}
+
+**Helps you decide:** {what you settle there}. [{Chapter}]({link})
 
 ## Shared rules
 
 | Rule | Decided in | Relied on in |
 | --- | --- | --- |
-| {{rule}} | {{chapter}} | {{chapter}} |
+| {rule} | {part} | {part} |
