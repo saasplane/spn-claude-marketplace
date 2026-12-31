@@ -5,12 +5,12 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
-        "seen": "926ffbfa"
+        "seen": "d1904319"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
         "section": "Enablement",
-        "seen": "d3155d05"
+        "seen": "4b1fdfdb"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/06-service.md",

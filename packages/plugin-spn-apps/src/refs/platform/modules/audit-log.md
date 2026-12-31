@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/07-audit-log.md",
-        "seen": "3c47931e"
+        "seen": "4258917e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/07-audit-log/",
@@ -26,9 +26,9 @@
 
 **The actor's name is captured at the moment of the event and kept.** Looking it up later would show who that person is *now*, which is a different claim from who did this thing then.
 
-## Writing is reached only through the queue seam
+## A record is written with the work it records
 
-**Never by a direct call.** A trail that can be written synchronously is a trail whose absence can be caused by the caller failing, and it is a trail whose write can be skipped under load.
+**Call `recordAuditLog`, or `requestAuditLog` with no session, inside the service's transaction.** The record is written before that transaction commits, and a write that fails rolls the work back, so no work commits without its record. Never write the trail's table yourself, and there is no public route that writes one. A producer outside a service's transaction, such as a migration's seed, sends on `QUEUE_AUDIT_LOG_REQUESTS`, delivered at least once and appended once.
 
 ## Three outcomes that look alike and are not
 
