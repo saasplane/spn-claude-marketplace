@@ -442,15 +442,15 @@ function sweepLeft(root: string, name: string, builds: readonly StoreBuild[]): v
 
 /** `close` on a DOMAINS workstream: its owner's; the gate reads the records, and where it holds, the record is stamped CLOSED with the day and shared. */
 /**
- * The retrospective of a workstream of records: its telemetry rows beside the earlier workstreams' `retro.json`, which each keeps beside its own record, and one OPEN
- * suggestion for each pattern that stands out, once.
+ * The retrospective of a workstream of records: its telemetry rows beside the earlier workstreams' retrospectives, and one OPEN suggestion for each pattern that stands out,
+ * once. Each is kept under `.spndevex/.debug/retro/`, never inside the dataset, which refuses a file no record names.
  */
 function recordRetrospective(records: string, root: string, workstream: string, login: string): string[] {
-  const folder = join(records, "workstreams-workstream");
-  const earlier = (existsSync(folder) ? readdirSync(folder) : []).filter((name) => name !== workstream && /^\d+$/.test(name))
-    .map((name) => readJson(join(folder, name, "retro.json")) as Retro | null).filter((one): one is Retro => one !== null && one.v === 1);
+  const folder = join(root, ".spndevex", ".debug", "retro");
+  const earlier = (existsSync(folder) ? readdirSync(folder) : []).filter((name) => name !== `${workstream}.json` && /^\d+\.json$/.test(name))
+    .map((name) => readJson(join(folder, name)) as Retro | null).filter((one): one is Retro => one !== null && one.v === 1);
   const now = retroOf(workstream, root);
-  writeWhole(join(folder, workstream, "retro.json"), `${JSON.stringify(now, null, 2)}\n`);
+  writeWhole(join(folder, `${workstream}.json`), `${JSON.stringify(now, null, 2)}\n`);
   const held = new Set(all<any>(records, "decision").filter((one) => one.workstreamId === workstream).map((one) => one.title));
   return findingsOf(now, earlier).map((finding) => `${RETRO_PREFIX}${finding}`).filter((title) => !held.has(title)).map((title) => {
     const one = decisionRecord(records, login, workstream, { kind: "SUGGESTION", title, words: title, raisedBy: "agent" });
