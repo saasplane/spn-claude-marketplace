@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "spn-claude-marketplace-capabilities",
-  "title": "Capabilities — spn-claude-marketplace",
+  "title": "spn-claude-marketplace Capabilities",
   "lenses": ["ARCHITECT", "SERVER_DEV"],
   "status": "PLANNING",
   "governs": "plugins",
@@ -10,7 +10,7 @@
 }
 -->
 
-# Capabilities — spn-claude-marketplace
+# spn-claude-marketplace Capabilities
 
 `For: Architect · Backend developer` · `Status: 🔮 PLANNING`
 

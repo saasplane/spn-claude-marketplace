@@ -1,5 +1,5 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § The four seats · § The two pockets · § A seat may carry `templates/`
-//           docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § What the pocket holds · § The approach document — a workstream's, never a repository's
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § The four seats · § The two pockets · § `templates/` folder
+//           docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § What the pocket holds · § Approach document
 // The chapters are the source of truth; a rule change is edited there first, then here.
 //
 // The docs layout, stated once: every plugin script builds and recognizes a docs path through this
@@ -127,7 +127,7 @@ export const VISIBILITY_OF: Record<string, Visibility> = { docs: "public", guide
 /** The folder of a domain that holds its construct pages, beside the domain's overviews. */
 export const CONSTRUCT_PAGES = "constructs";
 
-/** The one folder a seat may hold that is not documents (03-tree.md § A seat may carry `templates/`). */
+/** The one folder a seat may hold that is not documents (03-tree.md § `templates/` folder). */
 export const TEMPLATES = "templates";
 
 /** A folder's face, the file every seat, level and node carries. */
@@ -280,7 +280,7 @@ export function isSeatFile(path: string): boolean {
 /**
  * A page the Docs site builds: the tree's own `README.md`, or a `.md` in the purpose, constructs or behaviours seat. Such a page opens
  * on its first `##`: its title, description, readers and status are its head block, so its body holds no `# Title` and no `For:` or
- * `Status:` line (05-pages.md § The masthead, and the opening). The capabilities seat and the pockets keep the `#` title and the tag
+ * `Status:` line (05-pages.md § Masthead and opening). The capabilities seat and the pockets keep the `#` title and the tag
  * line, because the Docs site never builds them.
  */
 export function isDocsSitePage(path: string): boolean {

@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "spn-claude-marketplace-decisions",
-  "title": "Decisions — Marketplace-Scoped",
+  "title": "Marketplace-Scoped Decisions",
   "type": "REGISTER_DECISIONS",
   "lenses": ["ARCHITECT", "VOICE"],
   "status": "DONE",
@@ -11,7 +11,7 @@
 }
 -->
 
-# Decisions — Marketplace-Scoped
+# Marketplace-Scoped Decisions
 
 `For: Architect · Editor` · `Status: ✅ DONE`
 
