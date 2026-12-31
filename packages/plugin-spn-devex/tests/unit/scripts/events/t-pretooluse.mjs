@@ -94,7 +94,7 @@ one("doc-check's finding survives the chain",
     content: "# A chapter\n\nYou will find five decisions here. You read each one and you move on.\n" } },
   "note", { says: "cardinality-in-prose" });
 
-one("the generated-file guard, folded in from the shell script",
+one("a write to a generated validator is refused",
   { tool_name: "Write", tool_input: { file_path: join(PROBE_REPO, "src", "contract", "validators", "thing.ts"), content: "x" } },
   "deny", { says: "generated Zod validator" });
 
@@ -179,7 +179,7 @@ function onceForAFile(shown) {
     ...arcAt("001-a-subject", "PROPOSED", false),
     "probe-repo/src/existing.ts": "export const x = 1;\n",
   });
-  one("[MKT.HOOKS.100] F9: confirmed's refusal now reaches the turn",
+  one("[MKT.HOOKS.100] F9: confirmed's refusal reaches the turn",
     { tool_name: "Write", cwd: root, session_id: "d1", tool_input: { file_path: "probe-repo/src/probe.ts", content: "x" } },
     "deny", { says: "no open workstream records a go", cwd: root });
 }
