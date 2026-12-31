@@ -28,7 +28,7 @@ writeFileSync(join(icons, "zap.mjs"), `const __iconData = {\n  name: "zap",\n  n
 
 const svg = (body) => `<svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">\n${body}\n</svg>\n`;
 const section = (props, ...children) => ({ unit: "DSSectionContainer", props: { size: "LG", color: "BASE", ...props }, children });
-const hero = (props) => ({ unit: "DSFeature", props: { pageLevel: "PAGE", type: "SPLIT_END", title: "One foundation", media: { mtype: "CUSTOM", node: { media: "plane.svg" } }, ...props } });
+const hero = (props) => ({ unit: "DSFeature", props: { pageLevel: "PAGE", mediaPlacement: "END", title: "One foundation", media: { mtype: "CUSTOM", node: { media: "plane.svg" } }, ...props } });
 
 let n = 0;
 /** Runs the command on a spec and its drawings, and gives what it printed and its exit code. */
@@ -63,8 +63,8 @@ refused("[MKT.SCRIPTS.600] a drawing offered as an icon with other paths is refu
 
 console.log("\n=== check page — a hero form its media does not call for");
 refused("[MKT.SCRIPTS.601] a scene in a split hero is refused", check(section({}, hero({ media: { mtype: "CUSTOM", node: { media: "plane.svg", kind: "scene" } } }), ), undefined),
-  "REFUSED hero-form /sections[0]/children[0] DSFeature: a scene calls for type BACKDROP, the hero says SPLIT_END");
-passes("[MKT.SCRIPTS.601] a scene in a backdrop hero passes", check(section({}, hero({ type: "BACKDROP", media: { mtype: "CUSTOM", node: { media: "plane.svg", kind: "scene" } } }))));
+  "REFUSED hero-form /sections[0]/children[0] DSFeature: a scene calls for mediaPlacement BACKDROP, the hero says END");
+passes("[MKT.SCRIPTS.601] a scene in a backdrop hero passes", check(section({}, hero({ mediaPlacement: "BACKDROP", media: { mtype: "CUSTOM", node: { media: "plane.svg", kind: "scene" } } }))));
 
 console.log("\n=== check page — two emphases in one section");
 refused("[MKT.SCRIPTS.602] a primary band and a highlight in one section are refused", check(section({ color: "PRIMARY" }, { unit: "DSFeature", props: { pageLevel: "SECTION", highlight: true } })),
