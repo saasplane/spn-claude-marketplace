@@ -16,6 +16,8 @@
 
 **Source of truth:** the artifacts chapter (`04-capabilities/01-devex/05-workspace/04-docs/05-pages.md`), RULE.DEVEX.WORKSPACE.560. This file restates it as one runbook and adds no rule. **The book governs.** Read it when you are about to write a page, any page the developer will open: it says which template, which command, and what makes the page done.
 
+**What a page says, to whom, and what it helps them decide is agreed before it is written** (`RULE.DEVEX.WORKSPACE.835` · MUST · skill:spn-devex/build). State the three in a few lines and let the developer agree or correct them. An ask that already says all three needs no second agreement, and neither does a fix to a page that exists.
+
 **Every page starts from the Markdown template of its kind, never from an empty file** (`RULE.DEVEX.WORKSPACE.554` · MUST · check:doc-check). A template holds only the page's shape: its sections in order, the slots an author fills and a machine-readable header; every rule for filling it is stated once in the book and restated in the refs, and none is repeated in a template. A kind with no template of its own is a custom page of content blocks alone. A data page, such as an Insights report or dashboard, has neither template nor page to write: the agent appends records. The page kinds and their templates are listed in `refs/devex/workspace/artifacts.md`.
 
 **A page that reaches the developer holds no placeholder and no empty section.** A `{{…}}` left from a template, a heading with nothing under it and a section whose only content is a placeholder are each a finding, and a reply that links such a page is refused.

@@ -228,6 +228,10 @@ A release candidate is a build of the version that is not yet released, publishe
 
 **The two suffixes are not yet settled as one rule.** The agreed form is `-rc.N` from the `qa` and `uat` rounds and `-dev.N` from `develop`. In practice the one candidate of a release has so far been published from `develop` as `-dev.N` and released from it, with no `qa` or `uat` round, so a release candidate in the strict sense has not been cut yet. Until a decision names one form, both suffixes are valid and both mean a candidate; neither is released to production.
 
+## A release is proved where it is used
+
+**A release is proved when it is installed where it will be used and tried there, and what was tried is written on the release step of its order** (`RULE.DEVEX.FUNCTION.150` · MUST · skill:spn-devex/deliver). A published version shows only that the release exists. The step's proof names where it was installed, what was run there and what came back.
+
 ## Local releases, and the switch-back before anything leaves the machine
 
 **While a workstream iterates, its releases are local, and every local pin goes back to a registry release before anything leaves the machine** (`RULE.DEVEX.FUNCTION.143` · MUST · check:local-pin). While iterating, each producer runs `spnutils apps release --local` and each consumer `spnutils apps pins switch --to local`; a local switch is never committed, and the feature branch's own commits are still pushed for safety around it. Before a push of a branch others build on, a pull request or a merge into `develop` or `main`, a promotion, a deploy or any `--cloud` command, release each producer to the registry in chain order, run `spnutils apps pins switch --to registry` in each consumer, and commit the pins by path. `local-pin` reads the commits that are leaving, `HEAD`'s manifests and lockfile, never the working tree, and refuses a `-local` version or a machine-store path, naming the files and the switch-back. The steps are the `local-release-loop` runbook.
