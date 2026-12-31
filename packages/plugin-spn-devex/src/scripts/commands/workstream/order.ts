@@ -6,14 +6,14 @@
 //   spn-devex workstream order after <order-id> --on <order-id>,…|none --words "…"
 //   spn-devex workstream order entry add <order-id> --kind PLANNED|WRITTEN|TRANSFORM|GENERATE --form-reason "…" …
 //   spn-devex workstream order step add <order-id> --words "…" --decision <id> [--kind WRITE|GENERATE|TEST|PROVE]
-//   spn-devex workstream order step done|drop <order-id> <n> --proof "…"
+//   spn-devex workstream order step done|drop <order-id> <n> --proof "…"   (a REVIEW step also takes --review <file>, the answers for each file)
 //   spn-devex workstream order brief <order-id> --model <model> --limits "…"
 //   spn-devex workstream order report write <order-id> <report.md>
 //   spn-devex workstream order usage
 //
 // The only writer of an order, its claim, steps, patch entries and review, and of the login's part of the usage log. Records are the files of
 // the `spn-workstreams` dataset in the devex repository; each write appends a line of `by` and `at` to the order's `events.jsonl`. Each approved line of a decision is a step
-// of the order that carries it out, with its words and its decision (RULE.DEVEX.WORKSPACE.811). An order's change follows it:
+// of the order that carries it out, with its words and its decision (RULE.DEVEX.WORKSPACE.811). An entry that names a file is matched to the file's row (RULE.DEVEX.AGENT.254). An order's change follows it:
 // RUNNING from the first claim, and LANDED once every order of it has landed, which an open step or a missing review refuses.
 
 import { recordCommandTimings } from "../../lib/command-timing.ts";
@@ -33,6 +33,9 @@ import { appendLog, listFrom, read, workstreamOf } from "../../lib/workstream-re
 import { topOnBranches } from "../../lib/workstream-number.ts";
 import { setOf } from "../../lib/worktree-owner.ts";
 import { frontMatter } from "../../lib/front-matter.ts";
+import { kindOf, kindsIn } from "../../lib/file-kinds.ts";
+import { entryLines, filesOf } from "../../lib/order-kinds.ts";
+import { eventWorkspace } from "../../lib/payload.ts";
 import {
   type Entry, type Order, addEntry, briefFault, foldReport, claim, claimantFault, ensureUnion, orderDir, readOrder, readUsage, usageFile, freshUsage, recordsOf, stepDone, stepDrop, take, usageLines, usageStage, writeOrder, newOrder, ordersOf, stepAdd,
 } from "../../lib/order-records.ts";
@@ -200,14 +203,18 @@ function entryRun(args: string[]): number {
     if (missing.length) throw new UsageFault(`the TRANSFORM entry's ${missing.join(" and ")} must exist in the order's \`patch/\` folder (${join(orderDir(records, order.id), "patch")}).`);
   }
   const next = must(addEntry(order, entry)).order;
-  saved(records, next, login, "entry add", { kind: entry.kind, path: entry.path ?? entry.script ?? entry.command ?? null });
+  const file = filesOf([entry])[0];
+  const kinds = file ? kindsIn(eventWorkspace(process.cwd())) : undefined;
+  const fileKind = file ? kindOf(`/${file.replace(":", "/")}`, kinds)?.id ?? null : null;
+  saved(records, next, login, "entry add", { kind: entry.kind, path: entry.path ?? entry.script ?? entry.command ?? null, ...(file ? { fileKind } : {}) });
   console.log(`ok · ${order.id} patch entry ${(next.patch ?? []).length} · ${entry.kind}`);
+  if (file) console.log(entryLines(file, filesOf(next.patch ?? []), kinds).join("\n"));
   return 0;
 }
 
 function stepRun(args: string[]): number {
   if (args[0] === "add") return stepAddRun(args);
-  const words = readWords(args, { proof: VALUE, reason: VALUE, lens: VALUE, by: VALUE, result: VALUE, branch: VALUE, base: VALUE, head: VALUE, merge: VALUE, commit: VALUE });
+  const words = readWords(args, { proof: VALUE, reason: VALUE, lens: VALUE, by: VALUE, result: VALUE, branch: VALUE, base: VALUE, head: VALUE, merge: VALUE, commit: VALUE, review: VALUE });
   const [verb, id, number] = words.paths;
   if (verb !== "done" && verb !== "drop") throw new UsageFault("takes `add <order-id>`, `done <order-id> <n>` or `drop <order-id> <n>`.");
   const n = Number(number);
@@ -221,6 +228,9 @@ function stepRun(args: string[]): number {
   if (!/^[A-Za-z0-9][A-Za-z0-9-]*$/.test(reader)) throw new UsageFault("`--by` is a GitHub handle, or the name of the agent that read it.");
   if (!reviewing || order.runner === null) claimedBy(order, login);
   const at = new Date().toISOString();
+  const answers = words.value("review");
+  if (answers !== null && !reviewing) throw new UsageFault("`--review` holds a REVIEW step's answers; no other step takes it.");
+  if (answers !== null && !existsSync(answers)) throw new UsageFault(`\`--review\` names no file: ${answers}.`);
   let message: string | undefined;
   if (verb === "done" && words.value("merge")) {
     const workstream = id.replace(/-O\d+$/, ""), set = setOf(root, workstream, workstreamOf(records, workstream)?.subject ?? null);
@@ -231,7 +241,7 @@ function stepRun(args: string[]): number {
   }
   const result = verb === "drop"
     ? stepDrop(order, n, words.value("reason") ?? "", login, at)
-    : stepDone(order, n, { message, proof: words.value("proof") ?? "", by: reader, at, lens: words.value("lens") ?? undefined, result: words.value("result") ?? undefined,
+    : stepDone(order, n, { answers: answers === null ? undefined : readFileSync(answers, "utf8"), message, proof: words.value("proof") ?? "", by: reader, at, lens: words.value("lens") ?? undefined, result: words.value("result") ?? undefined,
         branch: words.value("branch") ?? undefined, base: words.value("base") ?? undefined, head: words.value("head") ?? undefined, merge: words.value("merge") ?? undefined,
         commits: words.values("commit").map((one) => { const [repo, commit] = one.split("="); return { repo, commit }; }) });
   const next = must(result).order;
@@ -310,7 +320,7 @@ export const actions: Record<string, Action> = {
   hold: { describe: "hold an order while an ask changes what it builds", usage: "<order-id> --reason <why>", run: stop("HELD") },
   stop: { describe: "stop an order cut short", usage: "<order-id> --reason <why>", run: stop("STOPPED") },
   entry: { describe: "add a patch entry (PLANNED, WRITTEN, TRANSFORM or GENERATE) with the line on why it took that form", usage: "add <order-id> --kind <kind> --form-reason <why> [--repo --path --operation --reason --deliverable --branch --base --head --script --input --scope --dry-run-report --command]", run: entryRun },
-  step: { describe: "add an approved line of a decision as a step, before the review; mark a step done with its proof (REVIEW records the review of a reader who did not do the work, LAND the merge commit), or drop it with its reason", usage: "add <order-id> --words <text> --decision <id> [--kind WRITE|GENERATE|TEST|PROVE] | done|drop <order-id> <n> --proof <text> | --reason <text> [--lens --by <reader> --result --branch --base --head --merge --commit <repo>=<sha>]", run: stepRun },
+  step: { describe: "add an approved line of a decision as a step, before the review; mark a step done with its proof (REVIEW records the review of a reader who did not do the work, LAND the merge commit), or drop it with its reason", usage: "add <order-id> --words <text> --decision <id> [--kind WRITE|GENERATE|TEST|PROVE] | done|drop <order-id> <n> --proof <text> | --reason <text> [--lens --by <reader> --result --review <file> --branch --base --head --merge --commit <repo>=<sha>]", run: stepRun },
   brief: { describe: "write a helper's brief from the order's steps and patch entries, with its model and limits", usage: "<order-id> --model <model> --limits <text>", run: briefRun },
   report: { describe: "fold a helper's report into the order (the order must have sent a brief)", usage: "write <order-id> <report.md>", run: reportRun },
   usage: { describe: "append this machine's finished days to the signed-in login's part of the usage log", usage: "", run: () => usageRun() },

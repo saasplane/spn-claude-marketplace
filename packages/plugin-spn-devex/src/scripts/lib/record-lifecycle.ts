@@ -9,6 +9,9 @@ import { type Order, briefFault, briefText, ordersOf, readOrder, writeOrder } fr
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { kindsIn } from "./file-kinds.ts";
+import { briefRows, filesOf } from "./order-kinds.ts";
+import { eventWorkspace } from "./payload.ts";
 
 export type Wave = { tier: string; orders: Order[] };
 
@@ -118,7 +121,7 @@ export function startFault(records: string, workstream: string): string | null {
 export function writeBrief(records: string, order: Order, opts: { model: string; limits: string }, by: string, detail: Record<string, unknown> = {}): void {
   const folder = mkdtempSync(join(tmpdir(), "spn-brief-"));
   try {
-    writeFileSync(join(folder, "brief.md"), briefText(order, opts));
+    writeFileSync(join(folder, "brief.md"), briefText(order, { ...opts, rows: briefRows(filesOf(order.patch ?? []), kindsIn(eventWorkspace(process.cwd()))) }));
     writeOrder(records, order, by, "brief", { model: opts.model, ...detail }, { brief: join(folder, "brief.md") });
   } finally { rmSync(folder, { recursive: true, force: true }); }
 }

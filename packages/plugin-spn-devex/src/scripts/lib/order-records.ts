@@ -12,6 +12,7 @@ import { save } from "./workstream-records.ts";
 import { devexRepoOf } from "./kpis.ts";
 import { priceOf } from "./model-prices.ts";
 import type { Line } from "./cost.ts";
+import { briefRows, filesOf, reviewAnswers, reviewForm } from "./order-kinds.ts";
 
 const DATASETS = join("data", "datasets");
 
@@ -201,7 +202,7 @@ export function take(order: Order, login: string, now: Date, reason: string): { 
   return { order: { ...order, runner: login, claimedUntil: until(now), status: order.status === "PLANNED" || order.status === "HELD" ? "RUNNING" : order.status } };
 }
 
-export type Done = { message?: string; proof: string; by: string; at: string; lens?: string; result?: string; branch?: string; base?: string; head?: string; merge?: string; commits?: { repo: string; commit: string }[] };
+export type Done = { /** The text of the `--review` file: each file's answers. */ answers?: string; message?: string; proof: string; by: string; at: string; lens?: string; result?: string; branch?: string; base?: string; head?: string; merge?: string; commits?: { repo: string; commit: string }[] };
 
 /**
  * `order step done <id> <n>`: the step is DONE with its proof. Three steps carry what they must:
@@ -227,10 +228,19 @@ export function stepDone(order: Order, n: number, done: Done): { order: Order } 
     if (!present(done.lens) || !(LENSES as readonly string[]).includes(lensOf(done.lens))) return { fault: `needs \`--lens\`, one of ${LENSES.join(", ")}.` };
     if (done.by === order.runner) return { fault: `refuses the review: ${done.by} holds ${order.id}, and a review is read by someone who did not do the work (rule 812). Name its reader with \`--by\`: a teammate's GitHub handle, or the agent that read it, such as \`spn-change-reviewer\`.` };
     if (!present(done.result)) return { fault: "needs `--result`: what the review found." };
+    // Each file the entries name is answered, and no finding is left without what was done about it (RULE.DEVEX.AGENT.254).
+    const files = filesOf(order.patch ?? []);
+    let result = done.result as string;
+    if (files.length) {
+      if (!present(done.answers)) return { fault: `needs \`--review <file>\`, the answers for each file of the order:\n\n${reviewForm(files)}\n` };
+      const { faults, findings } = reviewAnswers(files, done.answers as string);
+      if (faults.length) return { fault: `refuses the review: ${faults.join("; ")}. Answer a finding as \`<finding> → <what was done>\`.` };
+      result = [result, `${files.length} file(s) answered`, ...findings].join(" · ");
+    }
     const branch = done.branch ?? order.branch, base = done.base ?? order.baseCommit, head = done.head ?? order.headCommit;
     if ((order.patch ?? []).some((entry) => entry.kind === "WRITTEN") && (!present(branch) || !present(base) || !present(head)))
       return { fault: "the order holds WRITTEN entries, so the review needs `--branch`, `--base` and `--head`." };
-    next = { ...next, review: { lens: lensOf(done.lens), by: done.by, at: done.at, result: done.result }, branch: branch ?? null, baseCommit: base ?? null, headCommit: head ?? null };
+    next = { ...next, review: { lens: lensOf(done.lens), by: done.by, at: done.at, result }, branch: branch ?? null, baseCommit: base ?? null, headCommit: head ?? null };
   } else if (step.kind === "LAND") {
     const open = order.steps.flatMap((one, i) => (one.kind === "REVIEW" && one.status === "TODO" ? [i + 1] : []));
     if (open.length) return { fault: `cannot land with the REVIEW step ${open.join(", ")} undone (F4.16).` };
@@ -281,7 +291,7 @@ const entryLine = (entry: Entry, at: number): string => {
  * took its form, the limits and the model, and how the report comes back. A helper has no other context, so the brief names everything it must do and not do.
  * A TODO step is the work; a done one is what stands behind it.
  */
-export function briefText(order: Order, opts: { model: string; limits: string }): string {
+export function briefText(order: Order, opts: { model: string; limits: string; rows?: readonly string[] }): string {
   const steps = order.steps.map((one, i) => `${i + 1}. ${one.kind} · ${one.text} · ${one.status}${one.proof ? ` · ${one.proof}` : ""}`);
   const entries = (order.patch ?? []).map(entryLine);
   return [
@@ -296,6 +306,7 @@ export function briefText(order: Order, opts: { model: string; limits: string })
     "## Patch entries",
     ...(entries.length ? entries : ["None are named yet: write the entries you make with `spn-devex workstream order entry add`, each with its kind and why it took that form."]),
     "",
+    ...(opts.rows ?? briefRows(filesOf(order.patch ?? []))),
     "## Limits",
     opts.limits,
     "",
