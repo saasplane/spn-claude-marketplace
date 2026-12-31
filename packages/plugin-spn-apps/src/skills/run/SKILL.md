@@ -9,7 +9,7 @@ description: Start a SaaS Plane TS platform locally or run its test suites. Use 
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "d6afc946"
+        "seen": "2f05ff25"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
@@ -131,7 +131,8 @@ development bundle from a production one instead of guessing.
 | see what a project can do | `npx nx show project <p> --json` |
 | start the service | `spnutils apps dev <service>` |
 | migrate a fresh schema | `pnpm --filter <service> migrate up` |
-| start one web app | `spnutils apps dev <web>` |
+| start one web app | `spnutils apps dev <web>`; open pages stay as they are when a file is saved |
+| show what was saved on the open pages | `spnutils apps reload <web>`, once the change is whole; `apps dev --live` refreshes on every save |
 | **prepare a browser run** | `npx nx run-many -t build -p 'web-*'` then `pnpm --filter <web> build test` for the one under test |
 | **serve it** | `spnutils apps start <web>` for each web app |
 | stop what dev or start left running | `spnutils apps stop <package>` |
