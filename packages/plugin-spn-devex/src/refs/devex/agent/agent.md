@@ -298,7 +298,7 @@ follow it. Where none does, you stop: in a proposal you name the gap, in a helpe
 name and carry on.
 
 **A gap you find becomes a suggestion, never a quiet fill** (`RULE.DEVEX.AGENT.168` · MUST · check:questions). In the builder's
-workspace, a thing the book or a construct does not define becomes a suggestion that improves the book, raised against the arc that
+workspace, a thing the book or a construct does not define becomes a suggestion that improves the book, raised against the workstream that
 met it, and a card whose nearest construct is `none` links that suggestion. In a partner's workspace you cannot change the book: the gap
 becomes an issue drafted for the public marketplace repository in the book's own terms, which a person reads and files. It never
 carries the partner's code, product names or words, and you never file it on your own.
@@ -351,9 +351,9 @@ developer only for the three reasons of `RULE.DEVEX.WORKSPACE.193`: a boundary s
 cannot be read, or the choice is people's.
 
 **Where a rule gives a result its own purpose would not, say the rule is wrong and propose its change
-in the arc in hand, before you follow the rule any further** (`RULE.DEVEX.AGENT.151` · MUST · short). A rule is written for a purpose, and a
+in the workstream in hand, before you follow the rule any further** (`RULE.DEVEX.AGENT.151` · MUST · short). A rule is written for a purpose, and a
 rule followed past it does harm with the book's authority. Saying so is how the book improves, and
-the arc in hand is where the change is cheapest.
+the workstream in hand is where the change is cheapest.
 
 | The decision sets | Such as |
 | --- | --- |
@@ -373,7 +373,7 @@ nothing.
 **An approval arrives as a prompt of its own**, so it is read the same way. **A question whose
 answer shows a flaw is still a question.** The answer says where a fix would go, and the developer
 decides whether it goes there. An agent that treats a question as an instruction edits files the
-developer only wanted explained. Managing the arcs inside a workstream is the agent's work, and
+developer only wanted explained. Managing the changes and the orders inside a workstream is the agent's work, and
 creating a workstream is always the developer's decision.
 
 ### A proposal shows its choice as a preview, and the first one follows eight rules
@@ -534,10 +534,10 @@ groups a child's rows into orders, at most five children at once, each with its 
 | Figma work, scoped to what one child can finish alone | one child per Figma scope — a file, or a group of pages — run together only where the scopes do not overlap, and never writing the same file at once | a file sees only what another child has already published |
 | a decision, a card, an arc record, a review of a child's work, a small edit | the main window | it is your conversation |
 
-**Before an arc's rows are written, the architect's view sets their order from the kind of work**
+**Before a change's orders are written, the architect's view sets their order from the kind of work**
 (`RULE.DEVEX.WORKSPACE.241` · MUST · skill:spn-devex/ideate). Decisions come before building, a release comes once, and each
 piece goes to the cheapest mechanism that can do it properly. The table above places one piece of
-work. This rule orders all the pieces of an arc against each other.
+work. This rule orders all the pieces of a change against each other.
 
 **A long-running child is replaced by a fresh one with a short order, and never resumed — MUST.** A
 resume re-sends the child's whole context, so each further call on the same child costs more than the
