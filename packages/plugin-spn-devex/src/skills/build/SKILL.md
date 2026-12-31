@@ -22,7 +22,7 @@ description: The contract-first build loop and the repository standard it is bui
 
 # build — contract first, every time
 
-**Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
+**Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does while work runs, and how a reply closes.
 
 **When the work writes or refreshes a docs site's pages, read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md).** It holds the site types and the page types each takes, `data site add`, `data site page add`, `data site refresh` for a Docs or Surface site and `data validate`, and how a page that restates a doc is kept current. A page of any kind starts from its template: the Pick table of [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md) names it.
 
@@ -212,7 +212,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **The default frame of a container is one dotted extent with an unframed header, and one thin rounded box round its content and its footer** (`RULE.DEVEX.WORKSPACE.269` · MUST · skill:spn-devex/build)
 - **A skeleton draws a rail shut to its icons on every device, desktop included, so the content gets the room** (`RULE.DEVEX.WORKSPACE.270` · MUST · skill:spn-devex/build)
 - **Tabs that stand at the page level, in the content or in the page head's actions, are drawn as pills, and tabs inside a container, a card or a widget as the line** (`RULE.DEVEX.WORKSPACE.271` · MUST · skill:spn-devex/build)
-- **A row found invalid or not needed is dropped, never deferred** (`RULE.DEVEX.WORKSPACE.279` · MUST · skill:spn-devex/build)
+- **A step found invalid or not needed is dropped, never deferred** (`RULE.DEVEX.WORKSPACE.279` · MUST · skill:spn-devex/build)
 - **A feature's head is drawn as a head item, in `DSFeature`'s own names, and it leads the items under it** (`RULE.DEVEX.WORKSPACE.284` · MUST · skill:spn-devex/build)
 - **A section of a page is drawn with its fill and its room, in `DSSectionContainer`'s own names** (`RULE.DEVEX.WORKSPACE.285` · MUST · skill:spn-devex/build)
 - **A feature's frames are drawn where the design system takes them, in `DSFeature`'s own names** (`RULE.DEVEX.WORKSPACE.286` · MUST · skill:spn-devex/build)
@@ -255,7 +255,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **A new workstream numbers its cards from `Q1`, or from the first free number across its arcs** (`RULE.DEVEX.WORKSPACE.445` · MUST · skill:spn-devex/build)
 - **Every workspace command takes one address form, and a card is settled by one command** (`RULE.DEVEX.WORKSPACE.474` · MUST · skill:spn-devex/build)
 - **Every write of a `workstream` command commits what it wrote in `.spndevex`, and `report write` lands the row** (`RULE.DEVEX.WORKSPACE.475` · MUST · skill:spn-devex/build)
-- **A refusal to land, to write a sheet or to write the plan names every fault it finds, and a run lands a row when its tree is the commit's tree** (`RULE.DEVEX.WORKSPACE.476` · MUST · skill:spn-devex/build)
+- **A refusal names every fault it finds, and a run proves a change when its tree is the commit's tree** (`RULE.DEVEX.WORKSPACE.476` · MUST · skill:spn-devex/build)
 - **The managing ratio is printed at each landing and at the close** (`RULE.DEVEX.WORKSPACE.477` · MUST · skill:spn-devex/build)
 - **The plugins keep a copy of the contract's telemetry values beside the writer, in the contract's structure, and `toolchain-ts` holds it to the contract enum for enum** (`RULE.DEVEX.WORKSPACE.482` · MUST · skill:spn-devex/build)
 - **`spndesk/` at the workspace root is that place, with one folder for each app that takes a file, and the first command that writes into it makes it** (`RULE.DEVEX.WORKSPACE.506` · MUST · skill:spn-devex/build)
@@ -272,7 +272,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **A domain's Behaviors page groups its promises by topic and then by person, and each person's promises are one table** (`RULE.DEVEX.WORKSPACE.604` · MUST · skill:spn-devex/build)
 - **Each repository kind holds the sites below and no others** (`RULE.DEVEX.WORKSPACE.605` · MUST · skill:spn-devex/build)
 - **A release is a record, never a docs folder** (`RULE.DEVEX.WORKSPACE.606` · MUST · skill:spn-devex/build)
-- **A workstream's page, its approach and its arc pages, has the same reader as a repository's `docs/`, and it follows the same four rules whole** (`RULE.DEVEX.WORKSPACE.607` · MUST · skill:spn-devex/build)
+- **A workstream's page, of every kind, has the same reader as a repository's `docs/`, and it follows the same four rules whole** (`RULE.DEVEX.WORKSPACE.607` · MUST · skill:spn-devex/build)
 - **A figure is its `dg` block, and the drawing is an asset a site places** (`RULE.DEVEX.WORKSPACE.625` · MUST · skill:spn-devex/build)
 - **The build writes the footer from the records, and a footer typed in the site's `SITE_MENU` replaces it whole** (`RULE.DEVEX.WORKSPACE.647` · MUST · skill:spn-devex/build)
 - **An app's construct page says what the app is, and its capability chapter holds the code of its addresses** (`RULE.DEVEX.WORKSPACE.650` · MUST · skill:spn-devex/build)

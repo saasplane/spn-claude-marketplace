@@ -53,7 +53,7 @@ description: Write one of the four reports on a repository — progress (how far
 
 **A report is written on request and never on initiative.** If nobody asked, do not write one and do not refresh one.
 
-**The report fixes nothing.** It says what was found. You then open an arc for the records you may close, marking the flagged ones, and raise a `Q<n>` card for each record only the developer can decide. Running the measurement again is how the next report shows what closed.
+**The report fixes nothing.** It says what was found. You then open a change for the records you may close, marking the flagged ones, and raise a question with `workstream decision raise` for each record only the developer can decide. Running the measurement again is how the next report shows what closed.
 
 **Every number is measured, never estimated — MUST.** A number nobody measured is written as *not measured*. The page names the command behind each number, so anybody can run it again and get the same answer.
 
@@ -196,7 +196,7 @@ The first two groups are a table of **# · Recommendation · Closes · Done when
 
 **No Decided by column and no Effort column**: the group heading says who decides, and Closes says what an action is worth.
 
-**Needs you is short cards**, headed with its count (*Needs you — 4 records, in 4 decisions*). Each card has a heading naming the decision as a question, then *Why it needs you*, *What* and the *Options*, in that order, and a closing line with the option you would take. A report's card reads Why first, as a card on the page does, because a card has one order. **You copy each card unchanged to a `Q<n>` card on the arc's page**, so write it as a card from the start (`refs/devex/workspace/docs/decision-cards.md`). A card on the page also carries a *Views* part, which is added when the card is copied. It sits after the card's Why and What and before its options: one line on who spoke and why, then each view's reason in one or two plain sentences, as a colleague would say it out loud, such as *"**Product:** A person never sees the request key, so a version kept there tells them nothing."*
+**Needs you is short cards**, headed with its count (*Needs you — 4 records, in 4 decisions*). Each card has a heading naming the decision as a question, then *Why it needs you*, *What* and the *Options*, in that order, and a closing line with the option you would take. A report's card reads Why first, as a card on the page does, because a card has one order. **You copy each card unchanged to a question (`Q<n>`)**, so write it as a card from the start (`refs/devex/workspace/docs/decision-cards.md`). A card on the page also carries a *Views* part, which is added when the card is copied. It sits after the card's Why and What and before its options: one line on who spoke and why, then each view's reason in one or two plain sentences, as a colleague would say it out loud, such as *"**Product:** A person never sees the request key, so a version kept there tells them nothing."*
 
 ## Who decides — MUST
 
@@ -319,7 +319,7 @@ You never write this page. The site draws it for any run from the run's own file
 4. **Append the records** to the workspace's insights dataset: the findings, the records and the measured rows the five sections below draw, in that order, from what you measured, and the optional note. Write no page.
 5. **Set Decided by on every record**, by § Who decides, and write the Needs you cards.
 6. **Check and look at the site**: run `spnutils data validate`, look at the page on the site, and make sure every number on it traces to a Measured row.
-7. **Hand it over as the full path.** Say the verdict in one line. Then open an arc for the records you may close, and raise the Needs you cards as `Q<n>` cards on its page. Publish nothing unless the developer asks.
+7. **Hand it over as the full path.** Say the verdict in one line. Then open a change for the records you may close, and raise the Needs you cards as questions with `workstream decision raise`. Publish nothing unless the developer asks.
 
 ## What a report's "current" is, the dashboard, and the repair loop
 
@@ -345,7 +345,7 @@ You never write this page. The site draws it for any run from the run's own file
 - **Never write a report page, and never a number into a page or a note.** The agent writes records in the workspace's insights dataset. A finding that belongs in a standard is a decision entry someone else makes.
 - **Never generate on a schedule or a hunch.** On request only.
 - **Never leave two live copies of one type.** The report is replaced in place.
-- **Never fix what it finds.** The arc and the cards do that, after the report.
+- **Never fix what it finds.** The change and the questions do that, after the report.
 - **Never soften a result.** A repository that fails its own standards is reported as failing, with the specific records.
 - **Never publish unless asked.**
 

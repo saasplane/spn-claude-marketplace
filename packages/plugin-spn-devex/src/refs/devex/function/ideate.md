@@ -221,9 +221,9 @@ Each section carries its status beside its heading, and the person reviewing it 
 
 **A concept is never deleted once realized.** Throw it away after the docs are written and the node loses the only page that says what it is — the next person asking "should this belong here?" has nowhere to look.
 
-## A new shape is drawn whole before a build arc opens
+## A new shape is drawn whole before a change opens
 
-**Before a build arc opens on a new shape, draw the model whole** (`RULE.DEVEX.FUNCTION.128` · MUST · skill:spn-devex/ideate): its constructs, its boundaries, its domains, what each owns and how they compose, and **walk every reader through it on paper**, such as a partner's first days with a dataset, a site and a build. A shape built piece by piece is judged piece by piece, and the seam between two pieces is where it breaks; the whole model, with each reader walked through it, shows a missing owner or a construct that two chapters both claim before any contract or code is written. A model of many layers is shown as a figure.
+**Before a change opens on a new shape, the agent draws the model whole** (`RULE.DEVEX.FUNCTION.128` · MUST · skill:spn-devex/ideate): its constructs, its boundaries, its domains, what each owns and how they compose, and **walk every reader through it on paper**, such as a partner's first days with a dataset, a site and a build. A shape built piece by piece is judged piece by piece, and the seam between two pieces is where it breaks; the whole model, with each reader walked through it, shows a missing owner or a construct that two chapters both claim before any contract or code is written. A model of many layers is shown as a figure.
 
 ## Harvesting: same gate, different source
 
