@@ -9,6 +9,7 @@
 
 import { basename } from "node:path";
 import { GUIDE_TEMPLATES, RECORD_TEMPLATES, WORKSTREAM_TEMPLATES } from "./page-template.ts";
+import { CONSTRUCT_PAGES, POCKET, SEAT, TEMPLATES } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 
 /** Who puts the words on a page: a writer, a writer and the records together, or the records alone. */
 export type PageWords = "WRITTEN" | "WRITTEN_AND_DRAWN" | "DRAWN";
@@ -29,12 +30,12 @@ export const PAGE_KINDS: PageKind[] = [
   ...lists("DOCS", "HOME", "CATEGORY_INDEX"),
   { site: "DOCS", page: "CONCEPT", words: "WRITTEN", held: "`CONCEPT.md`", templates: ["docs/concept/concept-template.md"] },
   { site: "DOCS", page: "CATEGORY", words: "WRITTEN", held: "the folder's `README.md`", templates: ["docs/readmes/section-readme-template.md", "docs/readmes/area-readme-template.md", "docs/readmes/domain-readme-template.md", "docs/readmes/subdomain-readme-template.md"] },
-  seat("PURPOSE", "`docs/01-purpose/*.md`", ["why", "vision", "who", "what", "how", "goals"].map((one) => `docs/purpose/${one}-template.md`)),
-  seat("CONSTRUCT", "`docs/02-constructs/**/*.md`", ["docs/constructs/construct-template.md"]),
-  seat("COMPASS", "`docs/02-constructs/compass.md`, and one for each product", ["docs/compass/compass-organization-template.md", "docs/compass/compass-product-template.md"]),
-  seat("BEHAVIORS", "`docs/03-behaviors/**/*.md`", ["docs/behaviors/behaviors-template.md"]),
-  seat("RULES", "`docs/registers/rules.md`", ["docs/registers/register-template.md"]),
-  seat("DECISIONS", "`docs/registers/decisions.md`", ["docs/registers/register-template.md"]),
+  seat("PURPOSE", `\`docs/${SEAT.purpose}/*.md\``, ["why", "vision", "who", "what", "how", "goals"].map((one) => `docs/purpose/${one}-template.md`)),
+  seat("CONSTRUCT", `\`docs/${SEAT.constructs}/**/*.md\``, [`docs/${CONSTRUCT_PAGES}/construct-template.md`]),
+  seat("COMPASS", `\`docs/${SEAT.constructs}/compass.md\`, and one for each product`, ["docs/compass/compass-organization-template.md", "docs/compass/compass-product-template.md"]),
+  seat("BEHAVIORS", `\`docs/${SEAT.behaviors}/**/*.md\``, ["docs/behaviors/behaviors-template.md"]),
+  seat("RULES", `\`docs/${POCKET.registers}/rules.md\``, [`docs/${POCKET.registers}/register-template.md`]),
+  seat("DECISIONS", `\`docs/${POCKET.registers}/decisions.md\``, [`docs/${POCKET.registers}/register-template.md`]),
   { site: "DOCS", page: "SEAT", type: "GLOSSARY", words: "DRAWN", held: "the Terms tables of the constructs", templates: [] },
   ...viewer("DOCS"), custom("DOCS"),
 
@@ -54,9 +55,9 @@ export const PAGE_KINDS: PageKind[] = [
   { site: "BLOG", page: "POST", words: "WRITTEN", held: "the `BLOG_POST` record, `body.md`", templates: RECORD_TEMPLATES["blog-post"] },
   ...viewer("BLOG"), custom("BLOG"),
 
-  { site: "SURFACE", page: "HOME", words: "WRITTEN_AND_DRAWN", held: SITE_PAGE, templates: ["artifacts/surface/home-template.md"] },
+  { site: "SURFACE", page: "HOME", words: "WRITTEN_AND_DRAWN", held: SITE_PAGE, templates: [`${POCKET.artifacts}/surface/home-template.md`] },
   ...drawn("SURFACE", "the design language's `spdl.json`", "LANGUAGE"),
-  { site: "SURFACE", page: "TOPIC", words: "WRITTEN", held: SITE_PAGE, templates: ["artifacts/surface/module-template.md", "artifacts/surface/app-template.md", "artifacts/surface/flow-template.md"] },
+  { site: "SURFACE", page: "TOPIC", words: "WRITTEN", held: SITE_PAGE, templates: [`${POCKET.artifacts}/surface/module-template.md`, `${POCKET.artifacts}/surface/app-template.md`, `${POCKET.artifacts}/surface/flow-template.md`] },
   ...drawn("SURFACE", "the code's own units and screens", "UNIT", "SCREEN"),
   ...viewer("SURFACE"), custom("SURFACE"),
 
@@ -75,7 +76,7 @@ export const PAGE_KINDS: PageKind[] = [
 
   { site: "CUSTOM", page: "HOME", words: "WRITTEN", held: SITE_PAGE, templates: [WORKSTREAM_TEMPLATES.CUSTOM] },
   custom("CUSTOM"),
-  { site: "CUSTOM", page: "SUPPORT", words: "WRITTEN_AND_DRAWN", held: SITE_PAGE, templates: ["artifacts/common/support-template.md"] },
+  { site: "CUSTOM", page: "SUPPORT", words: "WRITTEN_AND_DRAWN", held: SITE_PAGE, templates: [`${POCKET.artifacts}/common/support-template.md`] },
   ...drawn("CUSTOM", "the viewer", "NOT_FOUND"),
 ];
 
@@ -89,7 +90,7 @@ const REFS = "refs/devex/workspace/docs";
 /** Every kind of Markdown file, the narrow ones first. */
 export const FILE_KINDS: FileKind[] = [
   // What a command or a build makes.
-  { kind: "a template's copy, and the two indexes", lives: `the book's \`templates/\` and the plugin's \`${REFS}/templates/\``, path: /(?:^|\/)(?:docs|repo\/artifacts)\/templates\//, how: "MADE", from: "a template is written in the book; `spn-devex restates files write` makes the copies and the indexes" },
+  { kind: "a template's copy, and the two indexes", lives: `the book's \`${TEMPLATES}/\` and the plugin's \`${REFS}/${TEMPLATES}/\``, path: new RegExp(`(?:^|/)(?:docs|repo/${POCKET.artifacts})/${TEMPLATES}/`), how: "MADE", from: "a template is written in the book; `spn-devex restates files write` makes the copies and the indexes" },
   { kind: "a fixture of a test", lives: "`tests/**/fixtures/`, or beside the spec that reads it", path: /(?:^|\/)tests\/(?:(?:.*\/)?fixtures\/|(?:.*\/)?(?!README\.md$)[^/]+\.md$)/, how: "NONE", from: "it holds what its test needs and no more" },
   { kind: "`CLAUDE.md`, and the rules beside it", lives: "a repository's root and `.claude/saasplane/`", path: /(?:^|\/)(?:CLAUDE\.md|\.claude\/saasplane\/rules\.md)$/, how: "MADE", from: "`spnutils repo agent-sync`" },
   { kind: "`SECURITY.md`", lives: "a repository's root", path: /^SECURITY\.md$/, how: "MADE", from: "`spnutils repo agent-sync`" },
@@ -103,14 +104,14 @@ export const FILE_KINDS: FileKind[] = [
   // The docs tree.
   { kind: "a runbook", lives: "a `runbooks/` folder of the docs tree or of a plugin", path: /(?:^|\/)(?:runbooks?\/.+|[^/]*runbook[^/]*)\.md$/, how: "WRITTEN", templates: ["runbook/runbook-template.md"] },
   { kind: "the concept", lives: "`CONCEPT.md`", path: /(?:^|\/)CONCEPT\.md$/, how: "WRITTEN", templates: ["docs/concept/concept-template.md"], from: "then `spnutils repo docs concept` makes the parts it draws from the Purpose pages" },
-  { kind: "the Purpose pages", lives: "`docs/01-purpose/`", path: /(?:^|\/)docs\/01-[^/]+\/(?!README)[^/]+\.md$/, how: "WRITTEN", templates: ["why", "vision", "who", "what", "how", "goals"].map((one) => `docs/purpose/${one}-template.md`) },
-  { kind: "the Purpose README", lives: "`docs/01-purpose/README.md`", path: /(?:^|\/)docs\/01-[^/]+\/README\.md$/, how: "WRITTEN", templates: ["docs/purpose/readme-template.md", "docs/purpose/starter-template.md"] },
+  { kind: "the Purpose pages", lives: `\`docs/${SEAT.purpose}/\``, path: /(?:^|\/)docs\/01-[^/]+\/(?!README)[^/]+\.md$/, how: "WRITTEN", templates: ["why", "vision", "who", "what", "how", "goals"].map((one) => `docs/purpose/${one}-template.md`) },
+  { kind: "the Purpose README", lives: `\`docs/${SEAT.purpose}/README.md\``, path: /(?:^|\/)docs\/01-[^/]+\/README\.md$/, how: "WRITTEN", templates: ["docs/purpose/readme-template.md", "docs/purpose/starter-template.md"] },
   { kind: "a folder's README in the docs tree", lives: "`docs/<seat>/**/README.md`", path: /(?:^|\/)docs\/0[2-5]-[^/]+\/(?:.*\/)?README\.md$/, how: "WRITTEN", templates: ["docs/readmes/section-readme-template.md", "docs/readmes/area-readme-template.md", "docs/readmes/domain-readme-template.md", "docs/readmes/subdomain-readme-template.md"], from: "by the folder's depth" },
-  { kind: "a Compass", lives: "`docs/02-constructs/compass.md`, and one for each product", path: /(?:^|\/)docs\/02-[^/]+\/(?:.*\/)?compass\.md$/, how: "WRITTEN", templates: ["docs/compass/compass-organization-template.md", "docs/compass/compass-product-template.md"] },
-  { kind: "a construct", lives: "`docs/02-constructs/`", path: /(?:^|\/)docs\/02-[^/]+\/.+\.md$/, how: "WRITTEN", templates: ["docs/constructs/construct-template.md", "docs/constructs/design-language-construct-template.md", "docs/constructs/design-language-reference-template.md"], from: "the last two for a design language's own pages" },
-  { kind: "a behaviours file", lives: "`docs/03-behaviors/`", path: /(?:^|\/)docs\/03-[^/]+\/.+\.md$/, how: "WRITTEN", templates: ["docs/behaviors/behaviors-template.md"] },
-  { kind: "a capability chapter", lives: "`docs/04-capabilities/`", path: /(?:^|\/)docs\/04-[^/]+\/.+\.md$/, how: "WRITTEN", templates: ["docs/capabilities/capability-template.md", "docs/capabilities/standard-template.md", "docs/capabilities/design-language-capability-template.md"], from: "the second for a chapter of rules, the third for a design language's" },
-  { kind: "a register", lives: "`docs/registers/`", path: /(?:^|\/)docs\/registers\/.+\.md$/, how: "WRITTEN", templates: ["docs/registers/register-template.md"] },
+  { kind: "a Compass", lives: `\`docs/${SEAT.constructs}/compass.md\`, and one for each product`, path: /(?:^|\/)docs\/02-[^/]+\/(?:.*\/)?compass\.md$/, how: "WRITTEN", templates: ["docs/compass/compass-organization-template.md", "docs/compass/compass-product-template.md"] },
+  { kind: "a construct", lives: `\`docs/${SEAT.constructs}/\``, path: /(?:^|\/)docs\/02-[^/]+\/.+\.md$/, how: "WRITTEN", templates: [`docs/${CONSTRUCT_PAGES}/construct-template.md`, `docs/${CONSTRUCT_PAGES}/design-language-construct-template.md`, `docs/${CONSTRUCT_PAGES}/design-language-reference-template.md`], from: "the last two for a design language's own pages" },
+  { kind: "a behaviours file", lives: `\`docs/${SEAT.behaviors}/\``, path: /(?:^|\/)docs\/03-[^/]+\/.+\.md$/, how: "WRITTEN", templates: ["docs/behaviors/behaviors-template.md"] },
+  { kind: "a capability chapter", lives: `\`docs/${SEAT.capabilities}/\``, path: /(?:^|\/)docs\/04-[^/]+\/.+\.md$/, how: "WRITTEN", templates: ["docs/capabilities/capability-template.md", "docs/capabilities/standard-template.md", "docs/capabilities/design-language-capability-template.md"], from: "the second for a chapter of rules, the third for a design language's" },
+  { kind: "a register", lives: `\`docs/${POCKET.registers}/\``, path: new RegExp(`(?:^|/)docs/${POCKET.registers}/.+\\.md$`), how: "WRITTEN", templates: [`docs/${POCKET.registers}/register-template.md`] },
   { kind: "the docs map", lives: "`docs/README.md`", path: /(?:^|\/)docs\/README\.md$/, how: "NONE", from: "one table: each folder of the tree and the question it answers" },
   // The plugins.
   { kind: "a skill", lives: "`skills/<name>/SKILL.md`", path: /(?:^|\/)skills\/[^/]+\/SKILL\.md$/, how: "WRITTEN", templates: ["plugin/skill-template.md"] },
@@ -190,8 +191,8 @@ export function renderKinds(files: string[]): string[] {
     "",
     "| You write | Sample |",
     "| --- | --- |",
-    "| the records of one type | `artifacts/data/records-sample.md` |",
-    "| the showcase cases of one unit | `artifacts/surface/cases-sample.md` |",
+    `| the records of one type | \`${POCKET.artifacts}/data/records-sample.md\` |`,
+    `| the showcase cases of one unit | \`${POCKET.artifacts}/surface/cases-sample.md\` |`,
     "",
   ];
 }

@@ -8,8 +8,8 @@ import { PLUGIN } from "../../../helpers/harness.mjs";
 const require = createRequire(join(PLUGIN, "package.json"));
 const { SPContentBlockType } = require("@saasplane/support-contract-ts");
 const { prepareIds, readMarkdownBlocks } = require("@saasplane/support-ts");
-let failed = 0;
-const ok = (label, condition, detail = "") => { if (!condition) failed += 1; console.log(`  ${condition ? "PASS" : "FAIL"}  ${label}${condition || !detail ? "" : `\n        ${detail}`}`); };
+let failed = 0, total = 0;
+const ok = (label, condition, detail = "") => { total += 1; if (!condition) failed += 1; console.log(`  ${condition ? "PASS" : "FAIL"}  ${label}${condition || !detail ? "" : `\n        ${detail}`}`); };
 
 console.log("=== the blocks reference");
 const text = readFileSync(join(PLUGIN, "src", "refs", "devex", "workspace", "docs", "blocks.md"), "utf8");
@@ -57,5 +57,5 @@ if (existsSync(book)) {
   });
   ok("an entry says when, what for, its limit and its options in the book's words", drift.length === 0, drift.join(", "));
 }
-console.log(failed ? `${failed} failed` : "all passed");
+console.log(failed ? `${failed} of ${total} FAILED` : `all ${total} passed`);
 process.exit(failed ? 1 : 0);
