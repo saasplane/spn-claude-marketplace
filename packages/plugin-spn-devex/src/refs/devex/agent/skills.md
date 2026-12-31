@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/02-skills/01-skills.md",
-        "seen": "3a230602"
+        "seen": "dccbb18e"
       }
     ]
   }
@@ -34,7 +34,7 @@
 
 ## The execute skill fires when the developer gives the go
 
-**The moment the developer gives the go, the `execute` skill carries it out, so the plan is never left to memory** (`RULE.DEVEX.AGENT.158` · MUST · skill:spn-devex/execute). Its description names the job: it derives the plan from the change sheets, briefs every helper from it, runs the full suites once per repository, and releases in chain order. It walks eight steps in this order: the scope (every arc decided, its sheet read whole); drift (`workstream state check --facts`, then `sheet edit` for each entry whose fact moved); the plan (`workstream go write`, then `go show`); baselines (`go start` for each repository's baseline); the parts (each brief launched one pass at a time and folded with `report write`; a mid-run change lets what runs finish, then `go check` holds the parts it touches, and `go write` runs again before they do); the full runs (`go start` for each repository's full run); the generated files and then the release chain in the order the sheets set, with `go start` for each release part so its time has a start; and the close (`go check` prints nothing and every row of the scope is landed). The skill states no rule of its own: the rules it follows stay in the chapters that own them.
+**The moment the developer gives the go, the `execute` skill carries it out, so the plan is never left to memory** (`RULE.DEVEX.AGENT.158` · MUST · skill:spn-devex/execute). Its description names the job: it plans from the orders, briefs every helper from its order, runs the full suites once per repository after the last review, and releases in chain order. It walks eight steps in this order: the scope (every decision answered, its change open, its orders made, each approved line a step of one; what is missing is said and no order starts); the plan (`workstream go plan`, any fault put right first); the briefs (`workstream go write`; a helper claims its order before it works); the orders (`workstream go start`, which approves no release; orders that wait on nothing run side by side, one at a time within a repository, each report folded with `workstream order report write`; a decision that changes mid-run holds only the orders it reaches, with `go hold --decision` and then `go resume --decision`); the review rounds (each round's changes built, released locally and switched to where used, only the touched tests run); the full runs (after the developer's last review, recorded in their words, the affected suites once per repository); the release (`workstream release approve` by the owner, then `release ship` in chain order); and the close (`workstream close` passes once every piece of the work is accounted for). A workstream of the old shape is walked by its change sheets until it closes. The skill states no rule of its own: the rules it follows stay in the chapters that own them.
 
 ## A value spells its owner, and a folder never does
 

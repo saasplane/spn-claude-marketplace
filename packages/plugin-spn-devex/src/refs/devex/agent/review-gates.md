@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
-        "seen": "50f7e2e6"
+        "seen": "4c8fcafd"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds/README.md",
@@ -43,7 +43,7 @@ Read every ask for how far it reaches before the work starts (`RULE.DEVEX.AGENT.
 | **Write** | each file has its kind's place, name and shape, and the patch was read whole | the kind's card and notes at the write, one reader for each patch | `PreToolUse` on a write, `PostToolUse` on a commit |
 | **Prove** | reviewed and run before ready | a review and a passing proof on the ledger | `PostToolUse` on a proof run, `Stop` on a claim |
 
-In **ideation** (a workstream's Product page) read and discuss dominate (facts pinned, a marked preview, a fresh panel view for each sign). In **discussion** a reply that sets out a shape carries marks and sources. In **a go** write and prove dominate, and a helper's report lists what it read, the files it touched and its proof.
+In **ideation** (a workstream's Product page) read and discuss dominate (facts recorded on the workstream, a page whose parts are marked, a fresh panel view for each sign). In **discussion** a reply that sets out a shape carries marks and sources. In **a go** write and prove dominate, and a helper's report lists what it read, the files it touched and its proof.
 
 ## Twelve things, each with a card, a gate and a proof
 
@@ -95,7 +95,7 @@ A proposal that adds, changes or removes files shows them as a **tree**, never a
 
 The first write of a kind in a window gets the kind's card (place, name, header and comments, template, up to five rule ids) and the work's purpose; a later write says nothing unless a note fires. The index is `refs/file-kinds.json`, written from the book's file-kinds chapter, and each kind names the work-map row it belongs to. `spn-devex rules show --path <file>` prints the whole entry. A new file in a folder no row names gets one line for the folder. The three notes: a file name that departs from its pattern or from the export that names it, an exported declaration with no doc comment (contract states and web module pages), and a comment that names a symbol your edit removed. A fourth, for a NEW file whose name only one kind can have (`JOBFooService.ts`) and whose path no kind names: the right place, from `rules place`. A built or never-touched path gets one line, and the loop stream counts it. None refuses; the one refusal of the families is a hand edit of a command-written file.
 
-After a commit, start `spn-devex:spn-change-reviewer` in the background with the patch's files and the work context, and go on. It reports to the order's work folder, which the order's REVIEW step reads, and hands back at most 300 words. It runs on `sonnet` for every patch; after twenty reviews compare cost (`debug cost show`) with escapes (`debug loop show`), and move docs-only patches to a smaller model only if their escape rate holds. One runs at a time; a commit made meanwhile joins the next patch.
+After a commit, start `spn-devex:spn-change-reviewer` in the background with the patch's files and the work context (for a page, sample data or showcase cases, also the writer's list of what was known), and go on. It reports to the order's work folder, which the order's REVIEW step reads, and hands back at most 300 words. It runs on `sonnet` for every patch; after twenty reviews compare cost (`debug cost show`) with escapes (`debug loop show`), and move docs-only patches to a smaller model only if their escape rate holds. One runs at a time; a commit made meanwhile joins the next patch.
 
 ## Prove: a review and a proof before ready
 
@@ -115,7 +115,7 @@ After a batch a pass runs in eight parts: check each result against the agreed i
 | Data | the dataset check; every site and screen that reads it drawn and looked at |
 | Infra | `spnutils infra validate` and `infra test`; the plan read back before any apply |
 
-Only a row whose check passed closes.
+Only an order whose check passed closes.
 
 **Run `spn-devex workstream review pass` at the end of a batch.** It says which of the eight parts are done, not owed and open from the window's record, and what each kind of work adds. State the three no record shows with `--agreed`, `--walked` and `--corrections`. It exits 1 while a part is open.
 
