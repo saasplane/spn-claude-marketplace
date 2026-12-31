@@ -147,7 +147,7 @@ Name every section the answer fills, across rounds, so it is cited where it land
 6. **Each new term is defined once,** where it first appears, and used the same way after.
 7. **The preview follows their spine,** the order in which they told the idea, and not the order of the book's chapters.
 
-**The foundation leaves each module's inside to when that module is built.** A module's states, contract, schema and journeys are decided then, and the follow-ups arc names the workstreams that take them.
+**The foundation leaves each module's inside to when that module is built.** A module's states, contract, schema and journeys are decided then, and a page of the workstream names the workstreams that take them.
 
 **The brand is asked in the organization's workstream**, section 2.2: colour, greys, typefaces, references and media kinds, and every answer may be *not yet*. The first product's read-back then names each app's colours, or *the design system's own look until you have one*. Each web app's surface categories, `MARKETING`, `RESOURCES`, `MARKETPLACE`, `DASHBOARD` or `PORTAL`, are read from the person the app is for (no new question is asked); the scaffold writes its `spn.surface.json` naming the partner's language, and its `src/spn.surface.app.json` with a theme for each category, the app's own and never written from the language.
 
@@ -281,7 +281,7 @@ The acts run in the first build workstream, after 001's go. The repositories com
 | 7 | The two estate packages, organization first, then the estate repository created and pushed | `spnutils infra scaffold`, then `implement` to fill `providers.scm.org` and the rest, then `spnutils repo create <org>-infra` from inside the folder, `git remote add origin`, `git push origin <branch>` | The platform package names the organization it belongs to. `repo create` reads the GitHub organization from the organization node that reaches the folder, refuses before the node exists or while `providers.scm.org` is empty, and refuses when that GitHub organization does not exist. It opens no checkout, so the folder is the repository and `origin` is added by hand |
 | 8 | Release them and stage the pins | `spnutils infra release --local` | The platform repo pins a version, and it cannot pin a working tree |
 | 9 | The platform repository | a new folder and `git init`, then `repo create <org>-<spc>-<stack> --from <organization package>@<version>`, then `apps scaffold repo` | The scaffold takes both pins as arguments, so act 8 has to have happened. The pin it writes does not exist yet when `repo create` runs, so the command takes `--from`, the estate node answering which organization's SCM (`package@version` or a path) |
-| 10 | Its concept, then its skeletons | `CONCEPT.md` from the domains 001 decided, then `apps scaffold <kind>` once for each module and app the arcs decided | The concept decides which kinds exist. Scaffolding first is deciding by accident. A module is scaffolded one at a time with the existing scaffold |
+| 10 | Its concept, then its skeletons | `CONCEPT.md` from the domains 001 decided, then `apps scaffold <kind>` once for each module and app the workstream decided | The concept decides which kinds exist. Scaffolding first is deciding by accident. A module is scaffolded one at a time with the existing scaffold |
 | 11 | The provider keys | — you name them, they fill `~/.spnenv` | The provider registry fails fast at boot when a type or key is missing. A walk that ends in a running stack cannot defer this |
 | 12 | Bring the platform up | `spnutils infra platform up <spc>` | The platform layer reads what the organization layer wrote at act 5 |
 | 13 | Run the stack, and say what they should see | the domain plugin's run skill | This is the acceptance. The go ends on a platform that answers, not on a filled page |
@@ -363,7 +363,7 @@ Then say, in plain words, what they are looking at:
 
 ## Closing the first build
 
-**It closes when the platform runs and they have seen it answer**, and the follow-ups arc names what the partner plans next: one workstream per module, the design language rounds on the running apps, the cloud walk with the ground's `CLOUD` items, and, as an offer and never a default, the dataset service at the level that needs it. Each of the three short workstreams closes through the workspace chapter's close gate. Say in one line what landed: the two repository names, the two package versions, the surfaces that came up, and where the decisions now live. **The decisions outlive the workstream inside `CONCEPT.md` and the constructs**, which the go writes, so closing loses nothing.
+**It closes when the platform runs and they have seen it answer**, and the reply names what the partner plans next: one workstream per module, the design language rounds on the running apps, the cloud walk with the ground's `CLOUD` items, and, as an offer and never a default, the dataset service at the level that needs it. Each of the three short workstreams closes through the workspace chapter's close gate. Say in one line what landed: the two repository names, the two package versions, the surfaces that came up, and where the decisions now live. **The decisions outlive the workstream inside `CONCEPT.md` and the constructs**, which the go writes, so closing loses nothing.
 
 ## The joining path
 
@@ -500,8 +500,8 @@ Wear `refs/devex/agent/lenses/infra.md` throughout — a resource that is not de
 - **Never mark a ground item Done on their word, and never read a cloud account before their yes at that step.**
 - **Never print a provider key back, and never read the saasplane env onto the screen.** Confirm that a key is set; never confirm what it is.
 - **Never run an act whose input nobody supplied, and never start the go while `layout check` refuses.** A default you chose quietly is the hardest kind of decision to find later.
-- **Never hand-write a manifest, a settings file, a scaffolded folder or a file under `arcs/`.** The command that owns it writes it, and a hand-made copy drifts from the standard on the day it is created.
-- **Never add, drop or reorder a round, section or arc of the layout.** Strike a part by the founder's words; change the shape only through the book and the plugins.
+- **Never hand-write a manifest, a settings file, a scaffolded folder or a record of the workstreams dataset.** The command that owns it writes it, and a hand-made copy drifts from the standard on the day it is created.
+- **Never add, drop or reorder a round, section or page of the layout.** Strike a part by the founder's words; change the shape only through the book and the plugins.
 - **Never ask a question before the workstream exists**, beyond the door's chat questions. An answer given to a session with nowhere to put it is an answer the next window cannot read.
 
 ## The rules this step holds
