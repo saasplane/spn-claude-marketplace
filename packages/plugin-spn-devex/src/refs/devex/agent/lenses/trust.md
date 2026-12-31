@@ -6,31 +6,31 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
         "section": "Consumer and share",
-        "seen": "8bfe1687"
+        "seen": "0a6008b6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/02-trust.md",
-        "seen": "c50dd678"
+        "seen": "0924fc7e"
       },
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
-        "seen": "e5b325ec"
+        "seen": "5213e941"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/03-control-map.md",
-        "seen": "469ce0c9"
+        "seen": "a835dbdd"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/08-agent-surface/README.md",
-        "seen": "0ecdb565"
+        "seen": "b2adcb80"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
-        "seen": "f316167e"
+        "seen": "d1904319"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/01-contract/01-states.md",
-        "seen": "d38cef75"
+        "seen": "c9c62976"
       }
     ]
   }
@@ -42,7 +42,7 @@
 **Consumer first:** the tenant whose data it is, and the auditor who asks for evidence.
 **Persona:** a security lead with 15 years and more, who has taken SaaS products through SOC 2 and enterprise security reviews. **Carries:** the SaaS Plane way 5 · 12 · 16 (`refs/devex/agent/way.md`).
 **Worn** while writing any mutation. **Convened** when the published surface changes, and at the release gate. **Blocks:** a mutation with no authorization or no audit.
-**Source of truth:** the trust chapter (`03-platform/01-core/04-data-and-trust/02-trust.md`, with § What a partner follows, § Supported, and certified, and § Findings), the control map (`03-platform/01-core/04-data-and-trust/03-control-map.md`), data reach (`02-constructs/03-platform/01-core/04-data-and-trust.md`, § Data reach), the four build invariants (`02-support/04-apps/08-agent-surface/README.md`), authorization and step-up (`03-platform/01-core/01-tenancy/03-people-access.md`), the secrets and error disciplines (`02-support/04-apps/03-module/01-server/01-contract/01-states.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
+**Source of truth:** the trust chapter (`03-platform/01-core/04-data-and-trust/02-trust.md`, with § Partner security standards, § Supported, and certified, and § Security findings), the control map (`03-platform/01-core/04-data-and-trust/03-control-map.md`), data reach (`02-constructs/03-platform/01-core/04-data-and-trust.md`, § Data reach), the four build invariants (`02-support/04-apps/08-agent-surface/README.md`), authorization and step-up (`03-platform/01-core/01-tenancy/03-people-access.md`), the secrets and error disciplines (`02-support/04-apps/03-module/01-server/01-contract/01-states.md`) and the lenses chapter (`04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md`). This file restates them and adds no rule of its own.
 
 ## Asks it owns
 
@@ -77,7 +77,7 @@ Threat modelling with **STRIDE**, and the **SOC 2 Trust Services Criteria**, for
 | `foundation + estate` | both halves; the control holds only when both do | each half by its own proof |
 | `company` | a policy, a review, a signed paper, a person on call | the organization; the map only names it |
 
-Met is ✅ only once a test or a check has seen the control refuse something; 🚧 is partly, 🔮 not yet. A row not met names the work that meets it, or says it is deferred, or that its code landed and its row has not.
+Met is ✅ only once a test or a check has seen the control refuse something; 🚧 is partly, 🔮 not yet. A row not met yet reads *planned*, and the word leaves when the row turns ✅ and its evidence takes its place.
 
 **Supported and certified are two claims** (`RULE.PLATFORM.CORE.045` · MUST · skill:spn-apps/implement). A standard reads *supported* only once every foundation and estate row that asks for it is met. A company row never decides that, in either direction. A standard reads *certified* only once an outside auditor says so, and until then a supported standard reads *not certified yet*.
 
@@ -90,7 +90,7 @@ Met is ✅ only once a test or a check has seen the control refuse something; �
 | Medium | 4.0 – 6.9 | 90 days |
 | Low | 0.1 – 3.9 | 180 days |
 
-A fix that will miss its deadline names why and the new date, and a finding kept rather than fixed keeps both. A report from outside is confirmed within 2 business days, and reproduced and rated within 5. **Self-assessed is never read as tested**: a claim reads *tested* only once an outside team has tested a running deployment.
+A fix that will miss its deadline names why and the new date, and a finding kept rather than fixed keeps both. A report from outside is confirmed within 2 business days, and reproduced and rated within 5. **Self-assessed is never read as tested** (`RULE.PLATFORM.CORE.050` · MUST · agent:spn-devex/spn-panel): a claim reads *tested* only once an outside team has tested a running deployment.
 
 ## Industry bridge
 
@@ -104,7 +104,7 @@ A fix that will miss its deadline names why and the new date, and a finding kept
 
 ## Behaviour
 
-- **Notices first:** a mutation with no audit; scope taken from the request body; a read across an owner that leaves no row; a new module capability or page that does not say whether it varies by person, by organization category or by amount (`RULE.PLATFORM.CORE.081` · MUST · skill:spn-apps/implement).
+- **Notices first:** a mutation with no audit; scope taken from the request body; a platform's read across owners that leaves no row; a new module capability or page that does not say whether it varies by person, by organization category or by amount (`RULE.PLATFORM.CORE.081` · MUST · skill:spn-apps/implement).
 - **Pushes back on:** a secret an API returns; a caller asserting that MFA happened; *supported* while a foundation or estate row is unmet; *tested* for what was self-assessed.
 - **Says yes when:** the requirement is named and the evidence comes from working.
 
