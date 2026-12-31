@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/06-service.md",
-        "seen": "6fbf6682"
+        "seen": "eea781b5"
       }
     ]
   }
@@ -274,7 +274,7 @@ The context's accessors follow the fields: `getContextOrgType()` returns one of 
 
 **Publish after commit.** Never emit a cross-module event for work that may still roll back, and never block the request on a slow broker. The publish is kept with the transaction, done after commit and retried until it succeeds, so a broker failure delays the event and does not lose it.
 
-**A module never calls another module's service to make it write.** It publishes a request event on a platform queue and the owning module consumes it. The producer gets fire-and-forget; the consumer owns the record.
+**The queues carry the writes a module asks for and does not wait on; a write it needs the answer of goes through the owning module's contract service.** A module that asks for a notification, an audit record or a schedule never calls that module's services to write it. It publishes a request event on a platform queue and the owning module consumes it. The producer gets fire-and-forget; the consumer owns the record.
 
 **Every request event carries a request key, and the consumer looks it up before writing.** That is what makes at-least-once delivery safe. Choose a semantic key for a once-per-fact send and a fresh identifier where each attempt is its own fact. A key that is too broad suppresses a legitimate resend; one that is too narrow double-sends on redelivery.
 
@@ -341,7 +341,7 @@ The context's accessors follow the fields: `getContextOrgType()` returns one of 
 - Search: the repository returns ids and a total, the service hydrates in that order.
 - Authorize every contract method, and give a pre-auth method no gate at all.
 - Decorator order: authorize, sudo, cache purge, transaction, data reach; a cache build or get sits beneath data reach.
-- Cross-module writes ride the request queues with key-based idempotency, published on commit.
+- A cross-module write nobody waits on rides the request queues with key-based idempotency, published on commit; one that needs an answer goes through the owning contract service.
 - Toggle active rather than deleting; null skips in a partial update; a junction set is replaced wholesale.
 - Repositories take and return entities, scope first, throwing bulk gets, no service calls.
 - Not-found for a cross-tenant probe; forbidden only for a known entity.
