@@ -10,11 +10,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
-        "seen": "926ffbfa"
+        "seen": "d1904319"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/01-data.md",
-        "seen": "7e0e7628"
+        "seen": "42399470"
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/05-measures.md",

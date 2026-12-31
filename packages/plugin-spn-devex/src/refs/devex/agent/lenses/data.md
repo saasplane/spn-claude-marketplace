@@ -10,7 +10,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/01-data.md",
-        "seen": "7e0e7628"
+        "seen": "42399470"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/07-operate.md",
@@ -71,7 +71,7 @@
 
 - **Data, lineage and observability** — held by the classification on each field and by this lens worn.
   - **Every piece of data has one owner** on the organization tree, and every flow is traceable end to end.
-  - **Each field carries its sensitivity class**, and an analytics event carries no field above its class. A class names the obligation of the data and nothing else: personal data (`pii`, including India's DPDP Act), health data (`phi`) and payment data (`pci`, including RBI storage in India) tighten handling. A child's consent is a fact on the person's record, kept by IAM, and a Significant Data Fiduciary is an organization compliance setting, so neither is a class.
+  - **Each field carries its sensitivity class**, and an analytics event carries no field above its class. A class names the obligation of the data and nothing else: personal data (`pii`, including India's DPDP Act), health data (`phi`) and payment data (`pci`, including RBI storage in India) tighten handling, and a field's class also names `PII_SPECIAL`, the special categories of personal data (GDPR Article 9). A child's consent is a fact on the person's record, kept by IAM, and a Significant Data Fiduciary is an organization compliance setting, so neither is a class.
   - **An event is declared once and derived everywhere else** (principle 4).
 
 ## Gates
