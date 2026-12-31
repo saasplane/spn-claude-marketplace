@@ -9,17 +9,17 @@ description: Write one of the four reports on a repository — progress (how far
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Masthead and opening",
-        "seen": "787679c7"
+        "seen": "016a0f07"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Reports and templates",
-        "seen": "63b3fb75"
+        "seen": "c611f718"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -29,12 +29,12 @@ description: Write one of the four reports on a repository — progress (how far
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Publishing on request",
-        "seen": "cb8bdf54"
+        "seen": "edfc4f39"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Two writing passes",
-        "seen": "e966f0cc"
+        "seen": "e8e06567"
       }
     ]
   }
@@ -75,7 +75,7 @@ The block names the type with one `SPDevExDocReportType` value: `PROGRESS` · `S
 
 ## Where it lands, and how it is handed over
 
-**A report is written in the workspace, never in the repository it is about.** Its records go into the workspace's insights dataset, and the workspace's Insights site draws them as data pages: a PRODUCT, TEAM, FUNCTION and REPO dashboard (the repository dashboard at `/repos/<repo>/`, one tile for each report), the Measures page, and the REPORT pages `progress`, `setup`, `code` and `docs` of each repository. The Insights page kinds are `INSIGHTS_HOME`, `INSIGHTS_DASHBOARD`, `INSIGHTS_REPORT`, `INSIGHTS_RUN` and `INSIGHTS_SEARCH`, and all are data pages whose fill-in templates do not exist (`RULE.DEVEX.WORKSPACE.720` · MUST · skill:spn-devex/build). **A page never holds a number, a unit or a band.** A data section names a source (`DVX.*`, or a product module's code) and a query, and the build fills the number from the records. A custom page of an Insights site stays Markdown. No repository keeps its own Insights site. A report kept because the moment mattered is a new page of its own and is never overwritten. A report may link into `public/`, and no public page links into a report (RULE.DEVEX.WORKSPACE.555, .556).
+**A report is written in the workspace, never in the repository it is about.** Its records go into the workspace's insights dataset, and the workspace's Insights site draws them as data pages: a PRODUCT, TEAM, FUNCTION and REPO dashboard (the repository dashboard at `/repos/<repo>/`, one tile for each report), the Measures page, and the REPORT pages `progress`, `setup`, `code` and `docs` of each repository. The Insights page kinds are `INSIGHTS_HOME`, `INSIGHTS_DASHBOARD`, `INSIGHTS_REPORT` and `INSIGHTS_SEARCH` (a test run is a REPORT page of type `TEST_RUN`), and all are data pages whose fill-in templates do not exist (`RULE.DEVEX.WORKSPACE.720` · MUST · skill:spn-devex/build). **A page never holds a number, a unit or a band.** A data section names a source (`DVX.*`, or a product module's code) and a query, and the build fills the number from the records. A custom page of an Insights site stays Markdown. No repository keeps its own Insights site. A report kept because the moment mattered is a new page of its own and is never overwritten. A report may link into `public/`, and no public page links into a report (RULE.DEVEX.WORKSPACE.555, .556).
 
 **Write it as an analytics page** (`RULE.DEVEX.WORKSPACE.641` · MUST · skill:spn-devex/report). Before you write a report or a dashboard page, read the rule in `05-pages.md` § Report look, and the stat's fields in the components chapter. Each figure stands in a widget on an arrange, four across on a desktop, two on a tablet and one on a phone. A stat names its total as `targetMetricCode` and draws it as `SHARE`, *3 / 40* and a bar, never as a gap, shows `changeDisplay` against `PREVIOUS_PERIOD` and the runs as a sparkline. A ranking of packages is an inline `STATS` list, worst first, a split by state is one stacked bar, and a figure not measured yet says so in words through its `emptyText` (*Not measured yet*). The Progress report's source code is `DVX.PROGRESS`.
 
@@ -83,7 +83,7 @@ The block names the type with one `SPDevExDocReportType` value: `PROGRESS` · `S
 
 **Refresh first, in three steps.** Before you write or change a report page, so the readings its blocks draw are current: (1) run `spn-devex report refresh write [--repo <repo>]` from the workspace; it measures, writes one batch of readings for each record type to a scratch folder and prints the commands, and with nothing new it writes nothing and says so; (2) run each printed `spnutils data record append <dataset> <RECORD_TYPE> --file <batch>` command, in the order printed, from the workspace; (3) run `spnutils data validate <dataset>`. The refresh never runs `spnutils` itself, so the commands are yours. The readings are data, append-only and private; the developer's commit puts them in the workspace repo. After the refresh you write or update the page's notes, words only, never typed numbers, and then run the dataset and site checks of the steps below. A scheduled refresh by the cloud's nightly job is later work, so the refresh runs on request only.
 
-**Never publish a report unless the developer asks** (`RULE.DEVEX.WORKSPACE.117` · MUST · check:publish). Hand it over as the **full path** to the drawn page on the site, which the developer opens in a browser. A publishing tool's own default to publish without being asked does not apply. When the developer does ask, the records stay the source, and you hand the URL back with the full path beside it.
+**Never publish a report unless the developer asks** (`RULE.DEVEX.WORKSPACE.117` · MUST · check:publish). Hand it over as the **address** of the drawn page on the local site, which the developer opens in a browser. A publishing tool's own default to publish without being asked does not apply. When the developer does ask, the records stay the source, and you hand the URL back with the local address beside it, saying what the published copy costs.
 
 - **The Insights site is the workspace's.** The viewer draws it from the Insights site, `data/sites/<code>/`, and the insights and workspace datasets it names, and nothing is built; a repository writes no report and keeps no Insights site of its own. A repository that has never had a report has no records yet, and its first report appends them.
 - **A report is not an approach document.** An approach page argues a design and lives in its workstream folder; the `ideate` skill writes it. If what you are writing weighs options and chooses one, it is not a report.
@@ -319,7 +319,7 @@ You never write this page. The site draws it for any run from the run's own file
 4. **Append the records** to the workspace's insights dataset: the findings, the records and the measured rows the five sections below draw, in that order, from what you measured, and the optional note. Write no page.
 5. **Set Decided by on every record**, by § Who decides, and write the Needs you cards.
 6. **Check and look at the site**: run `spnutils data validate`, look at the page on the site, and make sure every number on it traces to a Measured row.
-7. **Hand it over as the full path.** Say the verdict in one line. Then open a change for the records you may close, and raise the Needs you cards as questions with `workstream decision raise`. Publish nothing unless the developer asks.
+7. **Hand it over as its address on the local site.** Say the verdict in one line. Then open a change for the records you may close, and raise the Needs you cards as questions with `workstream decision raise`. Publish nothing unless the developer asks.
 
 ## What a report's "current" is, the dashboard, and the repair loop
 
