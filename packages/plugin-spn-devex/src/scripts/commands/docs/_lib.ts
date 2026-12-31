@@ -3639,7 +3639,7 @@ function typesDeclaredIn(repo: string): Set<string> {
 }
 
 /**
- * A CAPABILITY PAGE DECLARES NO TYPE THE CODE HAS. A type written out again on the page is a second copy, and it goes stale
+ * A CAPABILITY PAGE DECLARES NO TYPE THE CODE HAS (RULE.DEVEX.WORKSPACE.816). A type written out again on the page is a second copy, and it goes stale
  * with nothing to say so. The page names the type and what it is for, and keeps only the advice the code does not give.
  * Only capability pages are read: a standard's example teaches a shape, and no code of its repository declares it.
  */
