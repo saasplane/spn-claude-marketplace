@@ -9,11 +9,11 @@ description: What proves a behaviour, at which tier, and what a passing suite do
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-        "seen": "d344775d"
+        "seen": "6aa4be54"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
@@ -58,7 +58,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Order rules",
-        "seen": "fab56e23"
+        "seen": "d3f3c749"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
@@ -113,7 +113,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
 
 Format, lint, and generated-file protection run **pre-commit**. Codegen freshness, structure, and type checking run pre-commit where fast and otherwise on the **pull request**. The unit, component and integration suites of the nodes a change touches run **before the push**, read from a run of exactly the tree at the pushed commit, and the check at the push runs nothing and stays offline. The tiers that need a running stack run in the **pull request into `develop`**, in the job that stands the local stack. Journeys run there against the local stack until a rung is hosted, and on that rung after its deploy once it is, and release gates run **inside the release**, before anything is versioned.
 
-Two rules: a gate runs at **exactly one placement**, and a pre-commit gate **never reaches the network or a resource** — a commit must work offline.
+Two rules: a gate's answer is **made once and read wherever it is asked**, and a pre-commit gate **never reaches the network or a resource** — a commit must work offline.
 
 **Credentials for a journey come from the environment** — never hardcoded, never defaulted. A suite missing one fails loudly rather than signing in as the wrong actor.
 
@@ -196,7 +196,7 @@ A **double** stands in for a collaborator and belongs to the unit tier only; a *
 
 **The plugin runs the loop on every write.** After the agent writes a source file, the post-write hook runs `spnutils repo prove --suite <that file's tests>` in the background and says the outcome in one line, on the next write. A file with no tests is skipped without a word, and the hook never blocks a write. The verdict a green file leaves is the same verdict the push gate and the release read, so a file proven here is not run again there.
 
-**An order's gate is `spnutils apps lint` on each node it touched, and a part runs no test** (rule RULE.DEVEX.WORKSPACE.207 · MUST · check:doc-check). Documents come first, and then source. Then the agent type-checks each node it touched and stops. It runs no spec, no whole tier, no browser walk and no probe, because a tier run between passes repeats minutes of work for each defect it shows; every tier runs once, in the repository's full run, and a new case is shown red as the workstream chapter's Red-first tests section says. The arc's `PROOF` row keeps its place as the final re-check.
+**An order's gate is `spnutils apps lint` on each node it touched, and it runs no test tier** (rule RULE.DEVEX.WORKSPACE.207 · MUST · check:doc-check). Documents come first, and then source. Then the agent type-checks each node it touched and stops. It runs no spec, no whole tier, no browser walk and no probe, because a tier run between passes repeats minutes of work for each defect it shows; every tier runs once, in the repository's full run, and a new case is shown red as the workstream chapter's Red-first tests section says. The PROVE step keeps its place as the final re-check (the `PROOF` row in an old-shape arc).
 
 **Five things an order never does, and every brief says so** (rule RULE.DEVEX.WORKSPACE.515 · MUST · skill:spn-devex/execute). An agent never rewrites a file with `sed -i`; it changes a file with the edit tool. It never runs `git stash`, because a stash takes the shared checkout's work from whoever is writing in it, and only the coordinator names one (`RULE.DEVEX.WORKSPACE.481` · MUST · skill:spn-devex/ideate). It never commits: the coordinator commits by explicit path, so one agent's commit never carries another agent's file. It never formats a generated file, since a generated file is changed only by running the command that writes it. It starts a demo app only from the main checkout, through `spnutils apps dev` (`RULE.SUPPORT.APPS.264` · MUST · skill:spn-apps/run), never from a worktree.
 
@@ -241,11 +241,11 @@ A path given to the runner is allowed here, because the node's own configuration
 
 **Stamp from the freshly named run, and never with `--reach repository`.** The stamp writes the rows that run names whose status changed, and leaves every other row as it is: a row the run only confirms keeps its `Updated at` (`RULE.DEVEX.WORKSPACE.306` · MUST · skill:spn-devex/execute). `--reach repository` says the run was the whole of its tiers, and it sets every row the run did not name back to `PLANNED`. So a `SUCCESS` row says that its own case passed when that case last ran, and `Updated at` says when it reached that status.
 
-**State acceptance as named behaviour ids, read as `SUCCESS` from the run file** (rule RULE.DEVEX.WORKSPACE.368 · MUST · skill:spn-devex/execute). The order names the ids its change must prove. A part runs no test, so the ids are read as `SUCCESS` from the repository's full run, and the part's own proof is the type-check its pass names. It is never an exit code: the runner exits clean when a selection matches no case, so a mistyped selection passes. It is never a count of a whole tier, which only a whole run can meet. **Report an id the full run does not name as *nothing proves this*.**
+**State acceptance as named behaviour ids, read as `SUCCESS` from the run file** (rule RULE.DEVEX.WORKSPACE.368 · MUST · skill:spn-devex/execute). The order names the ids its change must prove. The ids are read as `SUCCESS` from the repository's full run, and the order's own proof on the way is the type-check its pass names. It is never an exit code: the runner exits clean when a selection matches no case, so a mistyped selection passes. It is never a count of a whole tier, which only a whole run can meet. **Report an id the full run does not name as *nothing proves this*.**
 
 ## When a whole tier runs
 
-**A whole tier is a state, and no run is made to reach it** (`RULE.DEVEX.WORKSPACE.245` · MUST · skill:spn-devex/execute). A tier is whole when every file it owes has a verdict for its exact key. The command runs the files that lack one and reuses the others, so a whole tier costs what changed. The state is asked for at a push, at a pull request, at the final re-check of an arc, at the dry run and at the release, and each asks the same question of the same store. **A tier cannot be made whole by narrowing:** a run narrowed by id, by files or by case names proves only the files it ran, and it never counts as proof of a tier or of a release.
+**A whole tier is a state, and no run is made to reach it** (`RULE.DEVEX.WORKSPACE.245` · MUST · skill:spn-devex/execute). A tier is whole when every file it owes has a verdict for its exact key. The command runs the files that lack one and reuses the others, so a whole tier costs what changed. The state is asked for at a push, at a pull request, at the final re-check of a change, at the dry run and at the release, and each asks the same question of the same store. **A tier cannot be made whole by narrowing:** a run narrowed by id, by files or by case names proves only the files it ran, and it never counts as proof of a tier or of a release.
 
 **The five cases that used to force a whole run are the key's work.** A changed test configuration, a global setup or a runner file, a renamed, moved or deleted file, a new version of a dependency and a changed export of a package other nodes import each change the key of every file they reach, so those files lose their verdict and run, and no list of cases has to name them. Two cases remain outside any key: a cold run, and the developer's word.
 
@@ -255,7 +255,7 @@ A path given to the runner is allowed here, because the node's own configuration
 - **A flake stays a finding until it is proven environmental.** A wider run is never the way to set one aside.
 - **For a partner, a whole tier means a whole tier of their own nodes.** A failure that points into a published package is a report to the platform, and not a wider run. A version move of the platform or of the toolchain changes every key and so reruns the files of every node, under one run name.
 
-**An arc's `PROOF` row is the one place inside an arc where the whole tiers are asked for** (`RULE.DEVEX.WORKSPACE.714` · MUST · skill:spn-devex/execute). It asks, on clean trees, that every tier of each node the arc touched is whole, so it runs only the files the arc's commits left without a verdict, and it lands on the full run of the go's final phase. The browser walks and the look run there too, once for the arc. An order runs none of them.
+**The PROVE step is the one place inside a piece of work where the whole tiers are asked for** (`RULE.DEVEX.WORKSPACE.714` · MUST · skill:spn-devex/execute; the `PROOF` row in an old-shape arc). It asks, on clean trees, that every tier of each node the change touched is whole, so it runs only the files the commits left without a verdict, and it lands on the full run of the go's final phase. The browser walks and the look are asked for there too, once, and the look of a batch is shown to the developer as soon as the batch lands. An order runs none of the whole tiers.
 
 **Before a push, each node the commits touch must have a verdict for every offline file it owes, at the tree being pushed.** The offline tiers are unit, component and integration without its live cases, and for an infra node its offline contract tier too. A source change touches every owed tier of its node, a case file touches its own tier, and a document touches none. A check refuses an agent's push when an owed file has no verdict for its key at `HEAD` (`RULE.DEVEX.WORKSPACE.281` · MUST · check:push-tiers): it asks `spnutils repo prove --plan` against the base, and the push passes only when the plan has nothing to run. On a refusal it names the packages and tiers whose files would run, and the command to prove them, `spnutils repo prove --base <base>`. A repository whose world has no `repo prove` yet, an estate node among them, keeps the older check, a whole, green run stamped on the tree at `HEAD`, and the refusal says so. The commit itself runs no test check of the agent's.
 
