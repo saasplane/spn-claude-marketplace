@@ -5,16 +5,16 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/04-utils/01-spnutils.md",
-        "seen": "eb372785"
+        "seen": "cff42e7b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "0e1fd6f6"
+        "seen": "ad1f50c2"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
         "section": "`infra` commands",
-        "seen": "3dda85fb"
+        "seen": "91e33e73"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -24,7 +24,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "State file nodes",
-        "seen": "b0d9e176"
+        "seen": "39dafd68"
       }
     ],
     "decisions": [
@@ -111,13 +111,13 @@ you whether to read the message or go hunting for a bug.
 | `lint` | typechecks then lints code, which is a code check and not a standard | `apps lint` |
 | `check` | reads live state against what is declared | `infra config check`, `workspace env check` |
 | `version bump` | writes the next version into the version file only | `apps version bump`, `infra version bump <package>`, `data version bump <code>` |
-| `release` | checks, proves what is owed and makes a version immutable and available | `apps release`, `infra release <package>`, `infra bases release`, `data release <code>` |
+| `release` | checks, proves what is owed and makes a version immutable and available | `apps release`, `infra release <package>`, `infra bases release`, `data release <code>` (git), `data publish <dataset>` (dataset service) |
 | `deploy` and `rollback` | land a released version at a level, and go back | `infra deployments up` and `rollback`, `infra artifacts deploy` and `rollback` |
 | `up` and `down` | start and stop a thing, or register and remove it | `infra app`, `infra domain`, each layer |
 | `gen <what>` | writes a generated file, one group | `apps gen validators`, `barrel`, `labels`, `symbols`, `client` |
 | `show`, `tail` | read one thing, or follow a stream | `workspace clock show`, `infra logs tail` |
 
-`data dataset snapshot` and `restore` are a working backup, and `data release` is a published version: two acts, two names. **The command manifest is generated from the assembled program at build and checked by `apps validate repo`** (`RULE.DEVEX.UTILS.571` · MUST · skill:spn-apps/verify). **A rename lands in one Support major with its move guide, and no old spelling answers** (`RULE.DEVEX.UTILS.572` · MUST · skill:spn-devex/deliver). A command the grammar names that `--help` does not list is planned.
+`data dataset snapshot` and `restore` are a working backup, and `data release` or `data publish` makes a published version: two acts, two names. **The command manifest is generated from the assembled program at build and checked by `apps validate repo`** (`RULE.DEVEX.UTILS.571` · MUST · skill:spn-apps/verify). **A rename lands in one Support major with its move guide, and no old spelling answers** (`RULE.DEVEX.UTILS.572` · MUST · skill:spn-devex/deliver). A command the grammar names that `--help` does not list is planned.
 
 ## `scaffold` and `validate` read one profile, and cannot disagree
 
@@ -157,8 +157,8 @@ refused, naming both values. A partner runs it before opening a window, so they 
 **Each telemetry row names the work it was spent on, and the workspace construct states its line.** The
 plugin, not `spnutils`, writes the rows: the recording switch, the row's shape, its tags and how they carry
 forward are `RULE.DEVEX.WORKSPACE.185`, in the workspace construct. `spn-devex debug hooks show` prints the
-time per check and per event, and `spn-devex debug cost show` prints the tokens spent per workstream, per
-arc and per part from the usage rows, which count each reply once, keyed by the message id. A window's cost
+time per check and per event, and `spn-devex debug cost show` prints the tokens spent for each workstream
+and each part of the one you name, from the usage rows, which count each reply once, keyed by the message id. A window's cost
 is read from this telemetry and never from a transcript (`RULE.DEVEX.AGENT.082` · MUST · skill:spn-devex/build).
 
 **Workspace plumbing is the agent's own to resolve, and never a card** (`RULE.DEVEX.WORKSPACE.481` · MUST ·
@@ -170,9 +170,9 @@ command or on a group of commands, and a plugin declares the tiers of its own co
 traversal that publishes `help` serves the tiers, so the commands an agent is offered and the commands a
 tier classifies cannot disagree.
 
-**There is no `spnutils` command for opening a scope of work.** A workstream lives in the organization's
-devex repository and the DevEx plugin's `spn-devex workstream` commands open and close it; `status` lists
-what is open and only reads.
+**There is no `spnutils` command for opening a workstream.** A workstream is records of the organization's
+workstreams dataset, in its devex repository, and the DevEx plugin's `spn-devex workstream` commands open and
+close it; `status` lists what is open and only reads.
 
 **A site is never built, so no command group builds one** (`RULE.DEVEX.UTILS.546` · MUST · skill:spn-devex/build). A site is the viewer and its datasets: `data site add`, `data site page add`, `data site refresh` and `data validate` write and check a site's records in the `data` group, `infra artifacts deploy` and `rollback` move them to a level in `infra`, and the `repo` group holds repository-level change only. Locally the ingress serves each site and dataset from its checked folder, so nothing is served from a build. A derived site whose sources changed since its refresh is refused by `data validate`, naming `data site refresh <code>`.
 
@@ -189,7 +189,7 @@ is broken rather than fussy.
 
 ## `data` — datasets and sites, refreshed and checked
 
-**Authoring a dataset or a site is the `data` group's, never `repo`'s** (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build). The `repo` group means repository-level change and never the content of code, tests or documents. `data dataset list|show|where|add|update|set --owner|activate|deactivate|export|import --into|remove --from|expose|snapshot|restore`, each taking `--in git|storage|service`, `data definition add|update|activate|deactivate`, `data field add|update|activate|deactivate`, `data record search|get|add|append|apply|move|fold|update|activate|deactivate` (`append <dataset> <record-type> --file <json|jsonl>` adds records to a LOG record type and refuses an id already held, writing nothing) and `data asset list|add|update|remove|activate|deactivate` keep a repository's datasets in `data/datasets/` (`create` is named `add`). A dataset's `update` changes its name, description or reference date; `definition add --from-state <State>` writes the fields once from a contract State; a field's type never changes; an asset's id never changes; a command writes real values and needs the id, and a date relative to the reference date is written by `data record update` in the `ref` form, which keeps it as written and writes the stamps. A hand edit of a record's JSON is refused in every place, by the `record-write` hook and by the check. `data dataset add <code> --known <contract>` makes a dataset of exactly the record types of a known contract. Nothing is deleted. `data validate [code]` checks every dataset and site, or the one named: it reports everything the seam refuses, hand edits included, and writes a clean dataset's files back in their fixed form. A site is a dataset of the site contract: `data site add <code> --kind <site type> --main <dataset>` makes one in `data/sites/<code>/`, its settings in the new shape with `datasets.org` filled from the workspace, `data site page add <site> --kind <page type> --id <id> --title <title>` adds one page record, `data site list` names the sites, and `data validate` reads what a site's type needs; `data site add` refuses a site type the repository's kind does not take.
+**Authoring a dataset or a site is the `data` group's, never `repo`'s** (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build). The `repo` group means repository-level change and never the content of code, tests or documents. `data dataset list|show|where|add|update|set --owner|activate|deactivate|export|import --into|remove --from|expose|snapshot|restore`, each taking `--in git|storage|service`, `data definition add|update|activate|deactivate`, `data field add|update|activate|deactivate`, `data record search|get|add|append|apply|move|fold|update|activate|deactivate` (`append <dataset> <record-type> --file <json|jsonl>` adds records to a LOG record type and refuses an id already held, writing nothing) and `data asset list|add|update|remove|activate|deactivate` keep a repository's datasets in `data/datasets/` (`create` is named `add`). In the dataset service, `data definition edit <dataset> <definition> --remove-field <field> --map <level:grade>` takes fields out of a record type and `data definition upgrade <dataset>` stores older records at the current shape; `data publish <dataset>` releases a dataset the service holds. A dataset's `update` changes its name, description or reference date; `definition add --from-state <State>` writes the fields once from a contract State; a field's type never changes; an asset's id never changes; a command writes real values and needs the id, and a date relative to the reference date is written by `data record update` in the `ref` form, which keeps it as written and writes the stamps. A hand edit of a record's JSON is refused in every place, by the `record-write` hook and by the check. `data dataset add <code> --known <contract>` makes a dataset of exactly the record types of a known contract. A record is never deleted (`asset remove` takes out only an asset no record names; the service takes it out of use). `data validate [code]` checks every dataset and site, or the one named: it reports everything the seam refuses, hand edits included, and writes a clean dataset's files back in their fixed form. A site is a dataset of the site contract: `data site add <code> --kind <site type> --main <dataset>` makes one in `data/sites/<code>/`, its settings in the new shape with `datasets.org` filled from the workspace, `data site page add <site> --kind <page type> --id <id> --title <title>` adds one page record, `data site list` names the sites, and `data validate` reads what a site's type needs; `data site add` refuses a site type the repository's kind does not take.
 
 **Every `data` command works on a dataset in any of its three places, and `--in git|storage|service` names the place outright** (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build). Without `--in`, the command finds the dataset as a reader does, from the workspace's env lines, and `git` is this checkout's `data/`. A storage write uses the level's writer role, and a service write uses the dataset service's private API; `data dataset export`, `import --into git|storage|service` and `remove --from git|storage|service` move a dataset between places, and `expose <code> PUBLIC|PRIVATE` publishes its reads.
 
@@ -225,14 +225,15 @@ Verdicts live in three places behind one interface: the machine's cache, the tea
 
 The `gen <what>` chain is never hand-edited: validators are what the API enforces, symbols and labels are
 what the agents read. `apps release` publishes every releasable project at one version, lockstep,
-routed by each package's own scope. A dry run runs every tier and lists every failure. A tier whose exact
+routed by each package's own scope; with `--local` the set goes to this machine's store and a consumer points its pins at it with `apps pins switch [<repo>[@version]] --to local|registry`, and `--candidate` publishes a release candidate. A dry run runs every tier and lists every failure. A tier whose exact
 inputs a past green verdict covers is not run again unless `--run-gates` is given, and the tag names the run
 behind each tier (`RULE.SUPPORT.APPS.228` · MUST · skill:spn-apps/implement). `infra release` answers the same way.
 
 `apps surface <operation> [package]` finds where a design library and a stack's design system differ,
 with no model reading either one. It is one command with an operation, as `migrate` is, so the tool
-adds no group. The operations are `construct`, `snapshot`, `library`, `gaps`, `accepted`, `figma` and `status`,
-and the options are `--level`, `--unit`, `--file`, `--book` and `--out`. `construct` writes the CONSTRUCT
+adds no group. The operations are `construct`, `snapshot`, `library`, `gaps`, `accepted`, `figma`, `status`
+and `review` (`review [urls...] [--site <code>]` reads running pages against their page kind and design language, and exits non-zero on a fail; run it before a page is given for review),
+and the options of the others are `--level`, `--unit`, `--file`, `--book` and `--out`. `construct` writes the CONSTRUCT
 snapshot, what the library must draw, from the book, and `figma` writes the Figma library plugin into `spndesk/figma/plugin/`. For `construct`, `--book` names the book's folder, and `--out` writes
 the same snapshot to a second file as well, such as the copy a plugin carries. `snapshot <package>` writes a
 stack's snapshot from its code. `library` takes in the inventory of one library file that the agent prepared elsewhere, and writes
@@ -241,8 +242,8 @@ snapshots and writes the gaps, with `rulesApplied` and `accepted`, and a view of
 `accepted <package>` takes in the differences that have been looked at and accepted, and the next `gaps`
 leaves them out and counts them. `status` says what is on the machine and what is missing, and writes
 nothing. `library` and `accepted` check the file they take in and copy it into place, and refuse by name
-a file that fails the check, writing nothing. Five of the six operations read and write the machine's
-folder alone and need no stack. The tool never writes into a repository by itself. The one file it writes
+a file that fails the check, writing nothing. Only `snapshot` is realized by the stack's adapter;
+the others never read a stack's code, so they need no stack. The tool never writes into a repository by itself. The one file it writes
 outside its folder is the CONSTRUCT snapshot's second copy, at the path `construct --out` names: that
 snapshot is written from the book alone and holds nothing of the machine, so it is the one a repository may
 carry, and it differs on every run because it holds when the book was read. In Figma it does one thing: it
@@ -263,14 +264,14 @@ name is a label, and nothing checks a row against its run file after the stamp.
 
 ## `infra` — the estate
 
-Layer nouns are the vocabulary: `organization` · `platform` · `environment` · `app`, and in the cloud alone
+Layer nouns are the vocabulary: `ground` (cloud only) · `organization` · `platform` · `environment` · `app`, and in the cloud alone
 `deployments`, which a person may plan and read and only the pipeline's identity applies, by image digest. **There is no
 whole-estate command**, because *all layers* of an unstated subject is a context nothing can resolve.
 
 **A command names its platform as an argument, always and first — never through the environment**
 (`RULE.DEVEX.UTILS.072` · MUST · skill:spn-devex/build). Every platform-scoped command takes `<spc>` straight after its verb:
 `infra platform <verb> <spc>`, `infra environment <verb> <spc> <env>`, and the same for `config`,
-`show`, `logs tail`, `web` and `domain up|down`. `infra platform up|down|status` also takes `--space <code>` or `--module <code>` to act on that one group alone; `down` names the apps that would lose it and refuses a module an app still uses unless `--force`. The organization layer takes none, because a repository
+`show`, `logs tail`, `web` and `domain up|down`. Locally, `infra platform up|down` also takes `--space <code>` or `--module <code>` to act on that one group alone (🔮 planned for `status`); `down` names the apps that would lose it and refuses a module an app still uses unless `--force`. The organization layer takes none, because a repository
 has at most one organization. In an apps repository the `<spc>` is checked against the
 `spn.devex.repo.json` pin, and one that differs is refused. No environment entry selects a platform.
 
@@ -280,7 +281,7 @@ command that plans when you forget a flag is a command doing another command's j
 reaches no account; a cloud apply also takes `--approve` and refuses by name when it cannot reach the
 account the estate **declared** — nothing in the driver names a vendor.
 
-**A machine console is started when asked and stopped when told:** `infra console up|down <console> [spc] [env]`. `queue` is the
+**A machine console is started when asked and stopped when told:** `infra console up|down|refresh <console> [spc] [env]`. `queue` is the
 one Kafka UI, `spnutils-queue-console`, showing every running world's broker as a cluster at its `{world}-queue-console` host;
 `storage` says where the storage console answers.
 
