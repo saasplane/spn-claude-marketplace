@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/00-bootstrap.md",
-        "seen": "3850b115"
+        "seen": "cd455650"
       },
       {
         "path": "spn-foundation/docs/02-constructs/04-launchpad/01-control-plane.md",
@@ -14,11 +14,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
-        "seen": "20c24417"
+        "seen": "89940a31"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "0e1fd6f6"
+        "seen": "ad1f50c2"
       }
     ]
   }
@@ -38,11 +38,12 @@ Follow this walk from an empty folder to one sample platform answering on the la
 - **The door has three paths, and only two create anything** (`RULE.DEVEX.FUNCTION.105` · MUST · skill:spn-devex/bootstrap). *Start a new platform* writes the organization workstream; *join an existing platform* takes the joining path; *just look around* creates nothing.
 - **The ground is checked, never decided** (`RULE.DEVEX.FUNCTION.106` · MUST · skill:spn-devex/bootstrap). The accounts and sign-ins no tool can create — the toolchain, the GitHub organization and sign-in, the registry sign-in, the domain and its zone, the mail records, the cloud account with Organizations, the quota case and the identity seat, and the provider keys — are the ground, each with its already-done check and what it blocks (the first build, or the cloud walk), checked when the work first needs each one. The organization and a product's shape need Node and `spnutils` only; Docker, keys and the local stack are checked at the first build. An item is Done only when its check passes, and a cloud read runs only on the developer's approval at that step. The steps M1 to M5 of the manual minimum are its cloud items.
 - **The cloud is the partner's own, and Launchpad hosts none of it.** Launchpad never vends or manages a partner's AWS account; the estate lives only in the partner's own AWS account, through a role they grant, with approval for each apply. There is no vended or managed-account mode. Before AWS is connected, work runs with no cloud: the bootstrap pages and the runner's local estate.
-- **A new platform starts short, and the partner plans the rest** (`RULE.DEVEX.FUNCTION.108` · MUST · skill:spn-devex/bootstrap) and (`RULE.DEVEX.AGENT.193` · MUST · skill:spn-devex/bootstrap). After a few chat questions (the path, the workspace's name, who it is for, the product in one sentence) the first workstream, 001, the organization and its first product, is written from bootstrap's layout data, and the second, 002, that product's first build, is written from the same data when the partner takes it. The agent suggests each next workstream and never lays the whole foundation out ahead of the answers.
-  - **001, the organization and its first product, is always made.** It holds the industry brief, the organization's purpose, people, functions, teams and measures, the map of products with each one's lead repository and owning team, the first product's purpose, people, journeys, goals and domains, the organization's estate, and the design language. It is a conversation and needs no Docker. It leaves the workspace repository's docs, the infra repository declaring the organization layer without standing it up, and the Workspace docs site opening on its Concept page.
-  - **002 is that product's first build.** It creates the repositories from the product map and writes each concept from the domains 001 decided, then builds the contract and the units, the platform and its first module, the first environment and the first screens; Docker and the keys are checked there, the dataset is swapped for the service behind the same client, and release 0.1 feeds the Changelog, the Guides and the Reports.
+- **A new platform starts short, and the partner plans the rest** (`RULE.DEVEX.FUNCTION.108` · MUST · skill:spn-devex/bootstrap) and (`RULE.DEVEX.AGENT.193` · MUST · skill:spn-devex/bootstrap). After a few chat questions (the path, who it is for, the product in one sentence) the first workstream, 001, the organization and its first product, is written from bootstrap's layout data, and the second, 002, that product's first build, is written from the same data when the partner takes it. The agent suggests each next workstream and never lays the whole foundation out ahead of the answers.
+  - **001, the organization and its first product, is always made.** It holds the industry brief, the organization's purpose, people, functions, teams and measures, the map of products with each one's lead repository and owning team, the first product's purpose, people, journeys, goals and domains, the organization's estate, and the design language. It is a conversation and needs no Docker, no key and no cloud account. Its last act, after the read-back and the founder's yes, makes the first product's repository with its concept and its docs and no code yet. It leaves that repository, the workspace repository's docs, the infra repository declaring the organization layer without standing it up, and the Workspace docs site opening on its Concept page.
+  - **002 is that product's first build.** It reads the product's repository first, asks nothing it answers and names each gap once, then scaffolds and builds the contract and the units, the platform and its first module, the first environment and the first screens; Docker and the keys are checked there, the dataset is swapped for the service behind the same client, and release 0.1 feeds the Changelog, the Guides and the Reports.
   - **The service waits on the gate** (`RULE.DEVEX.FUNCTION.147` · MUST · skill:spn-devex/bootstrap). The first build writes the contract, then the pages in real units on a dataset checked against it; a person finishes each journey in those units, and only then is the service built behind the same client.
-  - **Each is a record.** Bootstrap makes the workstreams dataset `<org>-workstreams` in the devex repository before it opens the first workstream, and each part of the layout data is a page of it.
+  - **Each is a record.** `workspace init` makes the workstreams dataset `<org>-workstreams` in the devex repository, empty, and opening 001 writes its first record. Each part of the layout data is a page of the workstream, under the domain it belongs to.
+  - **Three codes, each asked by its own name.** The organization's, three to eight lower-case letters, at `workspace init`; the platform's, exactly three letters, with the map of products; a partner's module's, exactly four, with the domains.
   - **Each workstream takes its own part of the layout data**, which is `refs/devex/workspace/foundation-layout.json`; `spn-devex workstream layout` writes and keeps it (`refs/devex/workspace/workstream.md` § Written from a layout). A module's states, contract, schema and journeys are decided when that module's product is shaped.
   - **Sites are declared as they are meant to be.** The agent writes each site's estate row with the exposure it will keep, public for a customer-facing site and private for the team's, and nothing is reachable until the cloud apply pushes it (`RULE.DEVEX.WORKSPACE.781` · MUST · skill:spn-devex/build). A site appears when its facts exist. At beta the agent proposes opening the customer-facing sites, with sign-up closed until the partner decides otherwise, and they open on the partner's yes.
   - **The brand is asked in the organization's workstream**, and every answer may be *not yet*.
@@ -61,8 +62,8 @@ which wires the agent to the versions actually installed, so whatever is on the 
 arrives is what the agent gets. **`tofu -v` reporting OpenTofu, `jq --version` answering and
 `spnutils --version` answering are the whole test**, and if all three do, the machine is ready.
 
-**Before step 1, the accounts and tokens.** A **GitHub organization** the repositories are created
-under, which must exist before `repo create` runs and which the organization node's `providers.scm.org` names, and **your own GitHub sign-in**, `gh auth login` with two-factor on. `repo create`, `repo promote` and `repo backmerge` use that sign-in; `spnutils` keeps no GitHub token, and the old `SPN_DEVEX_AGENT_GITHUB_TOKEN` is read by nothing. **Read access to the `@saasplane` packages' registry** is granted, not public: ask SaaS Plane for it. A Figma token is
+**Before step 1, the accounts and tokens.** A **GitHub organization** is needed only to share: the repositories stay on
+the machine without one. It must exist before `repo create` runs, and the organization node's `providers.scm.org` names it. With it goes **your own GitHub sign-in**, `gh auth login` with two-factor on. `repo create`, `repo promote` and `repo backmerge` use that sign-in; `spnutils` keeps no GitHub token, and the old `SPN_DEVEX_AGENT_GITHUB_TOKEN` is read by nothing. **Read access to the `@saasplane` packages' registry** is granted, not public: ask SaaS Plane for it. A Figma token is
 needed only to work on the design library.
 
 **The version is not written here**, because a number in prose goes out of date the first time
@@ -86,36 +87,36 @@ install nothing for that.
 
 The orientation ends with a telemetry line, printed only while the `debug` node's `telemetry` is `true`, and `status` writes nothing to the file. The plugin, not `spnutils`, writes the telemetry rows: `spn-devex debug hooks show` prints the time per check and per event, and `spn-devex debug cost show` prints the tokens spent per workstream, per arc and per part.
 
-**Part 2 · Your estate** (the infra repository)
+**Part 2 · 001, your organization and first product** (a conversation)
 
 | # | Step | Where | Runs | Status |
 | --- | --- | --- | --- | --- |
-| 5 | Settle the coordinates, one question at a time, and read them back for a yes, with the repository names, categories and apps they imply | Claude in VS Code | the `bootstrap` skill | 🚧 |
-| 6 | Bring the organization up — the machine's trust bootstrap, before any repository | Terminal | `spnutils infra organization up --apply` | ✅ |
-| 7 | Make the estate folder `<org>-infra`, start git in it, mint it as the estate and wire it; nothing is created in GitHub yet, because `repo create` reads the organization node | Terminal | `mkdir <org>-infra` · `git init` · `spnutils infra scaffold repo` · `spnutils workspace agent-sync` | ✅ |
-| 8 | Scaffold the organization node, then the platform node | Claude in VS Code (writes) · Terminal (runs) | `spnutils infra scaffold organization <org>` · `spnutils infra scaffold platform <spc> --ports <first>` | ✅ |
-| 9 | Fill what only the developer knows, the GitHub organization in `providers.scm.org` first, then validate | Claude in VS Code · Terminal | `spnutils infra validate` | ✅ |
-| 10 | Create the estate repository from inside the folder — branches, protections, team access — then add it as `origin` and push; it opens no checkout and refuses when the GitHub organization does not exist | Terminal, led by the agent | `spnutils repo create <org>-infra` · `git remote add origin <url>` · `git push origin <branch>` | ✅ |
-| 11 | Release both into the machine store, organization first | Terminal | `spnutils infra release <package> --local` | ✅ |
+| 5 | Open 001 and write its pages from the layout data, then answer them one question at a time | Claude in VS Code | the `bootstrap` skill | 🚧 |
+| 6 | Read every answer back, with the product's repository name and what stays open, and say yes | Claude in VS Code | `spn-devex workstream layout check 1` | ✅ |
+| 7 | Make the first product's repository on this machine, with no package and no app | Terminal, led by the agent | `mkdir <org>-<product>-ts` · `git init -b develop` · `spnutils apps scaffold repo --stack <stack> --organization <path to the organization node> --name "<Product>"` | ✅ |
+| 8 | Write its purpose pages, a page for each domain, the planned behaviours and the concept's last three sections, then make the rest of the concept from them and wire the repository | Claude in VS Code | `spnutils repo docs concept` · `spnutils repo agent-sync` | ✅ |
 
-**Part 3 · Your platform** (the apps repository)
+**Part 3 · 002, the first build** (the product's repository, and the infra repository)
 
 | # | Step | Where | Runs | Status |
 | --- | --- | --- | --- | --- |
-| 12 | Create the platform repository from a new folder beside the estate; no pin exists yet, so the command takes `--from`, the estate node answering which organization's SCM (`package@version` or a path), then add `origin` and push | Terminal, led by the agent | `spnutils repo create <org>-<spc>-<stack> --from <organization package>@<version>` | ✅ |
-| 13 | Scaffold it against both pins, then wire | Claude in VS Code (asks) · Terminal (runs) | the `new` skill → `spnutils apps scaffold repo --stack <stack> --organization <ref> --platform <ref>` | 🚧 |
-| 14 | Decide what the platform is — `CONCEPT.md`: boundary, domains, surfaces, one agreed block at a time | Claude in VS Code | the `ideate` skill | 🚧 |
-| 15 | Scaffold the projects the concept implies: an app for each category that signs in, identity, a public site if asked, a module for each service domain, and the platform's product module | Claude in VS Code (asks) · Terminal (runs) | the `new` skill → `spnutils apps scaffold kind <kind>` | 🚧 |
-| 16 | Provision the provider keys, since the first run fails fast when a provider's type or key is missing (storage, email and SMS are required, and they seed the provider rows once): the agent writes each key with `spnutils workspace env set <key>`, empty for a secret, and names the keys still unset in one Needs you line; the developer types only the values (`RULE.DEVEX.UTILS.548` · MUST · check:env-keys); confirm by name with `spnutils workspace env check`, never by value | Claude in VS Code · Terminal | `spnutils workspace status` | 🚧 |
-| 17 | Bring the platform up locally | Terminal | `spnutils infra platform up <spc> --apply` | ✅ |
-| 18 | Register each app | Terminal, led by the agent | `spnutils infra app up <package>` | ✅ |
-| 19 | Run it, and say what should be seen — each app on `https://{label}.{local domain}` (label: the app row's `subdomains` entry; domain: `providers.local.domains.platform.domain`, `lc-spndemo.app` for the sample `dmo`), served on 443 with nothing added to `/etc/hosts`; the first sign-in at `https://identity.{local domain}/login`, landing on the identity dashboard; an empty console | Claude in VS Code | the `run` skill | 🚧 |
+| 9 | Read the product's repository, ask nothing it answers, and name each gap once | Claude in VS Code | the `bootstrap` skill | 🚧 |
+| 10 | Declare the platform in the infra repository, and name it in the product's `spn.devex.repo.json` as `infra.platform` | Terminal, led by the agent | `spnutils infra scaffold platform <spc> --name "<Platform>" --ports <first>` | 🚧 |
+| 11 | Scaffold the first module with its contract, its web module, then each web app the concept names, on a dataset checked against the contract | Claude in VS Code (asks) · Terminal (runs) | the `new` skill → `spnutils apps scaffold kind <kind>` · `spnutils data dataset add <code>` | 🚧 |
+| 12 | Finish each journey in the running pages, which is the gate, then scaffold the service that mounts the module | Claude in VS Code | `spnutils apps scaffold kind app-server` | 🚧 |
+| 13 | Fill what the estate needs, the legal name and country, the cloud and its home region, the platform's domain and its owner, then validate | Claude in VS Code · Terminal | `spnutils infra validate` | ✅ |
+| 14 | Provision the provider keys, since the first run fails fast when a provider's type or key is missing (storage, email and SMS are required, and they seed the provider rows once): the agent writes each key with `spnutils workspace env set <key>`, empty for a secret, and names the keys still unset in one Needs you line; the developer types only the values (`RULE.DEVEX.UTILS.548` · MUST · check:env-keys); confirm by name with `spnutils workspace env check`, never by value | Claude in VS Code · Terminal | `spnutils workspace status` | 🚧 |
+| 15 | Bring the organization up, the machine's trust bootstrap, then the platform | Terminal | `spnutils infra organization up --apply` · `spnutils infra platform up <spc> --apply` | ✅ |
+| 16 | Register each app | Terminal, led by the agent | `spnutils infra app up <package>` | ✅ |
+| 17 | Run it, and say what should be seen — each app on `https://{label}.{local domain}` (label: the app row's `subdomains` entry; domain: `providers.local.domains.platform.domain`, `lc-spndemo.app` for the sample `dmo`), served on 443 with nothing added to `/etc/hosts`; the first sign-in at `https://identity.{local domain}/login`, landing on the identity dashboard; an empty console | Claude in VS Code | the `run` skill | 🚧 |
+
+**When you share it.** Create the GitHub organization, name it in the organization node's `providers.scm.org`, then `spnutils repo create <name>` from inside each repository's folder, add `origin` and push. Before that, release the two estate packages with `spnutils infra release <package>`, organization first, and pin them by version: a path or a local version is never pushed.
 
 **Part 4 · Your first feature**
 
 | # | Step | Where | Runs | Status |
 | --- | --- | --- | --- | --- |
-| 20 | First feature — design, build, prove | Claude in VS Code | the `ideate` skill → the `implement` skill → the `verify` skill | 🚧 |
+| 18 | First feature — design, build, prove | Claude in VS Code | the `ideate` skill → the `implement` skill → the `verify` skill | 🚧 |
 
 **Then**
 
