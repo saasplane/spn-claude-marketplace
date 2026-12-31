@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "f3ec59f1"
+        "seen": "4f1d39c3"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -31,7 +31,7 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
-        "seen": "20ffa8da"
+        "seen": "66eaa9b0"
       },
       {
         "path": "spn-foundation/CONCEPT.md",
@@ -238,7 +238,7 @@ A repository's reports are the workspace's Insights pages, so `reports` is no si
 | `records/<record-type>/<id>/body.md` of a site or an items dataset | a page's or an item's text, Markdown with no head | the viewer, and `data site refresh` |
 | `data/datasets/<code>/` | one dataset: `dataset.json`, `definitions.json`, `records/` with a layout for each record type and the texts its fields reference, `assets/` and `assets.json`; a site's items and a language's sample records are examples | a site that links it as `dataset:{code}/{record-type}/{id}`, the code leading with its level's codes |
 | `docs/specs/surface/languages/<name>/spdl.json` | a design language, the spec alone | a Surface site that names it, the showcase |
-| the workspace's `data/datasets/<org>/` and `data/datasets/<org>-workspace/` | the organization's records, the first public (the legal entity, the policies, the contact, the locale and each product's brand) and the second private (the organization model) | every site in every repository |
+| the workspace's `data/<org>/` and `data/<org>-workspace/` | the organization's records, the first public (the legal entity, the policies, the contact, the locale and each product's brand) and the second private (the organization model) | every site in every repository |
 
 **A SURFACE site is an authored site naming one design language, and a Surface page is one of four kinds** (`RULE.DEVEX.WORKSPACE.652` · MUST · skill:spn-devex/build) and (`RULE.DEVEX.WORKSPACE.688` · MUST · skill:spn-surface/design). The agent writes and keeps its pages true and no generator builds them: HOME, LANGUAGE, TOPIC or CUSTOM. A LANGUAGE page draws a part, BRAND, DRAWING, MOTION or a CATEGORY, from the language file and is never typed. A TOPIC page holds words and Surface blocks, `::surface-unit` for a built unit, `::surface-screen` for a routed screen and `::surface-tree` for a design not built yet (`RULE.DEVEX.WORKSPACE.690` · MUST · skill:spn-surface/design), each taking its data only from the dataset (`RULE.DEVEX.WORKSPACE.692` · MUST · skill:spn-surface/design). Its sidebar is three captions, Design language, Modules and Apps, owner first, with an app's screens in its menu's order and an empty layer not listed (`RULE.DEVEX.WORKSPACE.653` · MUST · skill:spn-surface/design), and its source is the site `data/sites/surface/`, whose pages are `SITE_PAGE` records with a `body.md` each, a page's slug being its path (`home`, `language/…`, `modules/<code>/…`, `apps/<package>/…`), and whose assets sit in `assets/` (`RULE.DEVEX.WORKSPACE.687` · MUST · skill:spn-surface/design).
 
