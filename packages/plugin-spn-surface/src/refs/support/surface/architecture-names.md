@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/05-names/",
-        "seen": "ba28db14"
+        "seen": "2acba6ee"
       }
     ]
   }
@@ -243,7 +243,7 @@ A design and its code agree on a prop only when they agree on what it takes. Wit
 | `DSFormatTime` · `DSFormatDateTime` | `timeFormat` | `SPTimeFormatType` | `HH_MM` · `HH_MM_SS` · `HH_MM_DAY_FORMAT` · `HH_MM_SS_DAY_FORMAT` |
 | `DSFormatNumber` | `numberFormat` | `SPNumberFormatType` | `US_STANDARD` · `EUROPEAN_STANDARD` · `FRENCH_STANDARD` · `NO_SEPARATOR` · `INTEGER_COMMA` · `INTEGER_PLAIN` |
 | `DSFormatCurrency` | `currencyCode` | `SPCurrencyCodeType` | `USD` · `EUR` · `GBP` · `INR` · `JPY` · `CAD` · `AUD` · `CHF` · `CNY` · `BRL` · `MXN` · `SEK` · `AED` · `SGD` |
-| `DSAddressForm` | `format` | `SPAddressFormatType` | `DEFAULT` · `US` · `IN` · `UK`, or a partial address configuration in their place |
+| `DSAddressForm` | `format` | `SPDataAddressFormatType` | `DEFAULT` · `US` · `IN` · `UK`, or a partial address configuration in their place |
 
 A format prop that is not set takes the person's preference from the app context. A time takes the app's time format, which the app context always holds, and a block falls back to none of its own. `DSAddressForm` derives its format from the selected country.
 
