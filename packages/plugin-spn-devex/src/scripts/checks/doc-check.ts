@@ -5,7 +5,7 @@
 // and the Plan section after How, RULE.DEVEX.WORKSPACE.487), 01-workstream.md § A step row says where, what work, and how
 // (RULE.DEVEX.WORKSPACE.183), 08-stylesheet.md § One stylesheet, served in versions (RULE.DEVEX.WORKSPACE.214),
 // § The header (a short name of at most three words, RULE.DEVEX.WORKSPACE.517) and § What an overview and the Concept page hold
-// (a rail entry of at most three words, RULE.DEVEX.WORKSPACE.518), § Prose and lists have limits (a figure comes from a
+// (a rail entry of at most four words and no dash, RULE.DEVEX.WORKSPACE.518), § Prose and lists have limits (a figure comes from a
 // spec and never by hand, RULE.DEVEX.WORKSPACE.523)
 // and 09-registers.md § Writing a row. The chapters are the source of truth: a rule change is edited
 // there first, then here, in the same change. This script checks only what a script CAN check; the
@@ -1682,8 +1682,10 @@ export function sidebarRule(text: string): Finding[] {
 }
 
 /** The words a list shows: tags dropped, entities read, and the part before a heading's dash. */
-const shown = (html: string): string => html.replace(/<span class="sds-number">[\s\S]*?<\/span>/g, "").replace(/<[^>]+>/g, "").replace(/&mdash;/g, "—").replace(/&amp;/g, "&")
-  .replace(/&[a-z]+;|&#\d+;/g, " ").split(" — ")[0].trim();
+const whole = (html: string): string => html.replace(/<span class="sds-number">[\s\S]*?<\/span>/g, "").replace(/<[^>]+>/g, "").replace(/&mdash;/g, "—").replace(/&amp;/g, "&")
+  .replace(/&[a-z]+;|&#\d+;/g, " ").trim();
+/** The words of a heading before its dash. */
+const shown = (html: string): string => whole(html).split(" — ")[0].trim();
 /** A word is a run that holds a letter or a digit; a dot, a dash or a `·` alone is not one. */
 const counted = (name: string): number => name.split(/\s+/).filter((one) => /[\p{L}\p{N}]/u.test(one)).length;
 const NAME_LIMIT = 3;
@@ -1691,7 +1693,7 @@ const NAME_LIMIT = 3;
 /**
  * 05-pages.md § The header and § What an overview and the Concept page hold: a page's short name, the block's `title`, is
  * at most three words and never a sentence (RULE.DEVEX.WORKSPACE.517), and each heading the page's rail shows, a
- * section's `h2` and every `h3` with an id, reads as a name of at most three words before its dash
+ * section's `h2` and every `h3` with an id, reads as a name of at most four words with no dash
  * (RULE.DEVEX.WORKSPACE.518). Both are read in a list, where a sentence cannot be told from its neighbours.
  */
 export function nameRule(text: string): Finding[] {
@@ -1714,11 +1716,15 @@ export function nameRule(text: string): Finding[] {
       "name is at most three words, a fourth only for one fixed term that breaks if cut, and the `<h1>` carries the promise · name the page in the words it uses for its subject"]);
   // The rail reads a section's first h2, wherever it sits inside it, and every h3 with an id (docs-page.js).
   const heads = [...text.matchAll(/<section id="[^"]+"[^>]*>(?:(?!<section\b|<\/section>)[\s\S])*?<h2[^>]*>([\s\S]*?)<\/h2>/g), ...text.matchAll(/<h3 id="[^"]+"[^>]*>([\s\S]*?)<\/h3>/g)]
-    .map((found) => shown(found[1])).filter((name) => name && !/\{\{/.test(name));
-  const long = heads.filter((name) => counted(name) > NAME_LIMIT);
+    .map((found) => whole(found[1])).filter((name) => name && !/\{\{/.test(name));
+  // A heading holds at most four words and no dash: what followed a dash is the text under it. A dash is a note here, since a page written before the rule still carries one.
+  const long = heads.map((name) => name.split(" — ")[0].trim()).filter((name) => counted(name) > NAME_LIMIT + 1), dashed = heads.filter((name) => /\s[—–-]\s/.test(name));
+  const named = (list: readonly string[]): string => `${list.slice(0, 3).map((name) => `"${name}"`).join(", ")}${list.length > 3 ? ", …" : ""}`;
   if (long.length)
-    out.push([long.some((name) => counted(name) > NAME_LIMIT + 1) ? "RULE" : "SOFT", `${long.length} rail entr${long.length === 1 ? "y reads" : "ies read"} past three words (${long.slice(0, 3).map((name) => `"${name}"`).join(", ")}${long.length > 3 ? ", …" : ""}) — ` +
-      "RULE.DEVEX.WORKSPACE.518: a heading the rail shows is a name of at most three words before its dash, a fourth only for one fixed term · write `Name — <the heading's words>` at its source"]);
+    out.push(["RULE", `${long.length} rail entr${long.length === 1 ? "y reads" : "ies read"} past four words (${named(long)}) — ` +
+      "RULE.DEVEX.WORKSPACE.518: a heading is a short name of at most four words and never a sentence · shorten it, and put the rest in the text under it"]);
+  if (dashed.length)
+    out.push(["SOFT", `${dashed.length} heading(s) carry a dash (${named(dashed)}) — RULE.DEVEX.WORKSPACE.518: a heading has no dash · move the words after it into the text under the heading`]);
   return out;
 }
 
@@ -1726,7 +1732,7 @@ export function nameRule(text: string): Finding[] {
  * THE PAGE RULES READ FROM DISK. The Write and Edit hook reads what is typed; a page written any other way was never read.
  * This takes the saved file of an open or backlog workstream's preview or approach page and returns the findings of the
  * rules a heading and a section carry: 451 (a heading of at most five words, no comma), 497 (a section opens with its
- * overview, then a figure), 518 (a rail heading of at most three words), 487 (the Plan row's links) and, on a preview, 238
+ * overview, then a figure), 518 (a rail heading of at most four words and no dash), 487 (the Plan row's links) and, on a preview, 238
  * and 233 (`where-tree.ts`). A page in a closed workstream, and any other file, return none.
  */
 export function pageRulesOnDisk(path: string): string[] {

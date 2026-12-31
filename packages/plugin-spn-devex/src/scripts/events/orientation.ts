@@ -62,6 +62,8 @@ import { ARCS, DEVEX, SESSIONS, WORKSTREAM_STATES, isApproachPage, isWorkspaceDe
 import { isBuilderWorkspace } from "../lib/builder.ts";
 import { arcIdsOf, notesDirOf, workstreamsOf } from "../lib/workstream.ts";
 import { behindOrders } from "../lib/order-versions.ts";
+import { recordsOf } from "../lib/order-records.ts";
+import { todoStartLines } from "../lib/todo-list.ts";
 import { installedVersion } from "../lib/plugin-version.ts";
 import { loadRunbooks } from "../lib/runbooks.ts";
 import { readGo, readyParts } from "../lib/go-plan.ts";
@@ -927,6 +929,14 @@ export function ordersBehindLine(root: string): string[] {
   return count ? [`${count} open order${count === 1 ? " is" : "s are"} behind the installed plugins: \`spn-devex workstream go check <workstream>/<arc>\` names each, to bring up to date before its next step (RULE.DEVEX.WORKSPACE.779).`, ""] : [];
 }
 
+/** The todo list of each OPEN workstream of the dataset, short, on every start and so after every compaction (RULE.DEVEX.WORKSPACE.813); none where no dataset stands beside the workspace. */
+export function todoLinesOf(root: string): string[] {
+  try {
+    const records = recordsOf(root);
+    return records ? todoStartLines(records) : [];
+  } catch { return []; }
+}
+
 /** How many standing directions the session start quotes, and how long each line may run, so the start stays inside its ceiling. */
 export const STANDING_NAMED = 8;
 const STANDING_WIDTH = 180;
@@ -1114,6 +1124,7 @@ export function orient(root: string, cwd: string, whole = true, now: number = Da
       "it keeps the copy it started with, so take a fresh window before trusting a skill, a brief or a rule file", "");
   if (resolve(cwd) !== root) lines.push(`Rooted in \`${relative(root, resolve(cwd))}\`.`, "");
   lines.push(...migrationLines(root));
+  lines.push(...todoLinesOf(root));
   lines.push(...goLines(root, whole ? GOS_NAMED : 1));
   lines.push(...ordersBehindLine(root));
   lines.push(...standingDirectionLines(root, whole ? STANDING_NAMED : 3));

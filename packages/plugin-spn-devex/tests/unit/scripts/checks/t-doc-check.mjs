@@ -1003,7 +1003,7 @@ console.log("\n=== doc-check — a long What on an open approach page holds a fi
     `<section id="s1"><div class="sds-section-head"><h2>${h2}</h2></div>\n<h3 id="a">${h3}</h3></section>`;
   const grades = (text) => nameRule(text).map(([grade, message]) => `${grade}:${message.includes(".517") ? 517 : 518}`);
   say("[MKT.HOOKS.510] green: a short name and short rail entries draw nothing",
-    nameRule(page("Enablement", "Model", "Offered kinds — What a category of organization is offered")).length === 0);
+    nameRule(page("Enablement", "Model", "Offered kinds")).length === 0);
   say("[MKT.HOOKS.510] red: a page named by a sentence is refused",
     grades(page("Enablement — What a Category of Organization Is Offered", "Model", "Offers")).join() === "RULE:517", JSON.stringify(nameRule(page("Enablement — What a Category of Organization Is Offered", "Model", "Offers"))));
   say("[MKT.HOOKS.510] a name of four words, kept for one fixed term, is a warning",
@@ -1021,8 +1021,9 @@ console.log("\n=== doc-check — a long What on an open approach page holds a fi
   const long = `${linesFor("1.0.0").stylesheet}\n` + page("Hiring", "Where a branch deploys and why", "Offers");
   say("[MKT.HOOKS.511] an open workstream's preview is held to the rail rule, and a closed one is not",
     check(open, long).some(([, message]) => message.includes("WORKSPACE.518")) && !check(closed, long).some(([, message]) => message.includes("WORKSPACE.518")));
-  say("[MKT.HOOKS.511] a rail entry of four words is a warning, of five a refusal",
-    grades(page("Hiring", "Model", "What a repository declares")).join() === "SOFT:518"
+  say("[MKT.HOOKS.511] a rail entry of four words passes, of five is refused, and a dash is a warning",
+    grades(page("Hiring", "Model", "What a repository declares")).join() === ""
+      && grades(page("Hiring", "Model", "Declaration — what a repository says")).join() === "SOFT:518"
       && grades(page("Hiring", "Model", "What a repository declares to us")).join() === "RULE:518");
 }
 

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "dec39cc4"
+    "commit": "6b1e7e6f"
   },
   "rules": [
     {
@@ -16352,7 +16352,13 @@
       "chapter": "02-constructs/01-devex/05-workspace/06-docs-look.md",
       "heading": "Drawing",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/figures.md",
+          "heading": "Which figure, for what you need to show"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.544",
@@ -21769,6 +21775,44 @@
           "plugin": "spn-devex",
           "path": "skills/execute/SKILL.md",
           "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.813",
+      "level": "MUST",
+      "params": {
+        "check": "workstream-state"
+      },
+      "class": "checked",
+      "sentence": "A workstream has one todo list, read from its records, and an order starts only in its turn",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "The todo list of a workstream",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.814",
+      "level": "MUST",
+      "params": {
+        "check": "workstream-state"
+      },
+      "class": "checked",
+      "sentence": "What a turn decides stands in the list before the reply ends",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "The todo list of a workstream",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
         }
       ]
     },

@@ -631,7 +631,7 @@ console.log("\n=== the page rules read the saved file at Stop — 451, 518, 238,
   written(whole());
   ok("[MKT.HOOKS.513] green: a block of Proposed with no For, Layer or Reads line has no finding (233)", !has(checkWorkstream(ws), "pages", /For and Layer|Reads/), said(checkWorkstream(ws)));
   written(whole().replace("Overview</h2>", "An overview of everything this preview shows and why it was written</h2>"));
-  ok("[MKT.HOOKS.515] red: a rail heading past three words is named (518)", has(checkWorkstream(ws), "pages", /rail entr(?:y reads|ies read) past three words/), said(checkWorkstream(ws)));
+  ok("[MKT.HOOKS.515] red: a rail heading past four words is named (518)", has(checkWorkstream(ws), "pages", /rail entr(?:y reads|ies read) past four words/), said(checkWorkstream(ws)));
   written(whole());
 
   const samples = join(ws, "notes", "N001", "samples");

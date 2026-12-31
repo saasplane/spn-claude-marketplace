@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/02-data/04-datasets.md",
-        "seen": "cd6ece04"
+        "seen": "5f59e5db"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/02-data/04-datasets/",
@@ -60,6 +60,8 @@ A definition's **schema is always its fields and it names nothing outside its da
 ## A dataset owns its version
 
 **A dataset carries its own `version` in `dataset.json`, as a package does in `package.json`, and a released version never changes** (`RULE.SUPPORT.APPS.372` · MUST · skill:spn-devex/build). It is semver, `1.0.0` on day 0, and is bumped and released on its own, so a fix to a docs site's words ships with no code release; a site is a dataset and holds its version the same way. `spnutils data version bump <code> patch|minor|major` writes the next version, and `spnutils data release <code>` checks the dataset and tags it `<code>@x.y.z`, refusing a version already released. A dataset in the service keeps the field on its row, and its release writes that version's static copy.
+
+Each place has its own release command. In git, `spnutils data version bump` raises the version and `spnutils data release` releases it. In the dataset service, `spnutils data publish <dataset>` does both, by a patch unless `--minor` or `--major` is given. A field is taken out of a record type with `spnutils data definition edit <dataset> <definition> --remove-field <field> --map <from:to>`, and `spnutils data definition upgrade <dataset>` stores the older records again at the current shape; a LOG entry stays as written.
 
 **A record type carries a shape `version`, a record names the one it was written at, and a rename or a removal carries a mapping** (`RULE.SUPPORT.APPS.373` · MUST · skill:spn-devex/build). The service stamps it as `definitionVersion`; a change with no mapping, such as `level → audience`, is refused. Git needs none: the files' history is the shape's history, and a breaking change there is a Support major with its move guide. Platform's REC reports `null`.
 

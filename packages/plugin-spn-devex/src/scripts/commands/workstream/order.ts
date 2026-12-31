@@ -3,6 +3,7 @@
 //
 //   spn-devex workstream order add <change-id> --repo <repo> [--title "…"] [--summary "…"] [--after <order-id>,…]
 //   spn-devex workstream order claim|take|hold|stop <order-id> …
+//   spn-devex workstream order after <order-id> --on <order-id>,…|none --words "…"
 //   spn-devex workstream order entry add <order-id> --kind PLANNED|WRITTEN|TRANSFORM|GENERATE --form-reason "…" …
 //   spn-devex workstream order step add <order-id> --words "…" --decision <id> [--kind WRITE|GENERATE|TEST|PROVE]
 //   spn-devex workstream order step done|drop <order-id> <n> --proof "…"
@@ -25,7 +26,8 @@ import { currentPerson } from "../../lib/person.ts";
 import { readFileSync } from "node:fs";
 import { workspaceOf } from "../../lib/workstream.ts";
 import { shareWhenDone } from "../../lib/record-share.ts";
-import { moveChange, writeBrief } from "../../lib/record-lifecycle.ts";
+import { moveChange, releasePlan, writeBrief } from "../../lib/record-lifecycle.ts";
+import { waitFault } from "../../lib/todo-list.ts";
 import { appendLog, listFrom, read, workstreamOf } from "../../lib/workstream-records.ts";
 import { topOnBranches } from "../../lib/workstream-number.ts";
 import { setOf } from "../../lib/worktree-owner.ts";
@@ -114,10 +116,40 @@ function stepAddRun(args: string[]): number {
   return 0;
 }
 
+/** Refuses the start of an order whose turn has not come (RULE.DEVEX.WORKSPACE.813). One already running keeps its claim. */
+const inTurn = (records: string, order: Order): Order => {
+  const fault = order.status === "PLANNED" || order.status === "HELD" ? waitFault(records, order) : null;
+  if (fault) throw new UsageFault(fault);
+  return order;
+};
+
+/** `order after`: what an order waits on, changed on the person's words, which the order's log keeps. An order that has landed or stopped keeps its history. */
+function afterRun(args: string[]): number {
+  const words = readWords(args, { on: VALUE, words: VALUE });
+  const { records, login } = where();
+  const order = orderNamed(records, words.paths[0]);
+  if (order.status === "LANDED" || order.status === "STOPPED") throw new UsageFault(`${order.id} is ${order.status}.`);
+  if (order.runner !== null) claimedBy(order, login);
+  const said = words.value("words")?.trim(), typed = words.value("on")?.trim();
+  if (!typed) throw new UsageFault("needs `--on`: the orders it waits on, or `none`.");
+  if (!said) throw new UsageFault("needs `--words`: what the person said that moves it.");
+  const on = typed === "none" ? [] : listFrom(typed), workstream = order.id.replace(/-O\d+$/, ""), held = ordersOf(records, workstream);
+  const outside = on.filter((id) => !held.includes(id) || id === order.id);
+  if (outside.length) throw new UsageFault(`\`--on\` names ${outside.join(", ")}, no other order of ${workstream}.`);
+  writeOrder(records, { ...order, dependsOn: on }, login, "after", { from: order.dependsOn, to: on, words: said });
+  const plan = releasePlan(records, workstream);
+  if ("fault" in plan) {
+    writeOrder(records, order, login, "after undone", { fault: plan.fault });
+    throw new UsageFault(`would leave no order to run: ${plan.fault}`);
+  }
+  console.log(`ok · ${order.id} waits on ${on.length ? on.join(", ") : "nothing"}`);
+  return 0;
+}
+
 function claimRun(args: string[]): number {
   const words = readWords(args);
   const { records, login } = where();
-  const order = must(claim(orderNamed(records, words.paths[0]), login, new Date())).order;
+  const order = must(claim(inTurn(records, orderNamed(records, words.paths[0])), login, new Date())).order;
   saved(records, order, login, "claim");
   console.log(`ok · ${order.id} is ${login}'s until ${order.claimedUntil}`);
   return 0;
@@ -126,7 +158,7 @@ function claimRun(args: string[]): number {
 function takeRun(args: string[]): number {
   const words = readWords(args, { reason: VALUE });
   const { records, login } = where();
-  const before = orderNamed(records, words.paths[0]);
+  const before = inTurn(records, orderNamed(records, words.paths[0]));
   const order = must(take(before, login, new Date(), words.value("reason") ?? "")).order;
   saved(records, order, login, "take", { from: before.runner, reason: words.value("reason") });
   console.log(`ok · ${order.id} moved from ${before.runner ?? "no one"} to ${login} until ${order.claimedUntil}`);
@@ -267,7 +299,8 @@ function reportRun(args: string[]): number {
 
 export const actions: Record<string, Action> = {
   add: { describe: "add an order to a change that has not landed, for one repository, with the steps every order carries", usage: "<change-id> --repo <repo> [--title <text>] [--summary <text>] [--after <order-id>,…]", run: addRun },
-  claim: { describe: "claim an order for three days", usage: "<order-id>", run: claimRun },
+  after: { describe: "change what an order waits on, with the person's words that move it", usage: "<order-id> --on <order-id>,…|none --words <text>", run: afterRun },
+  claim: { describe: "claim an order for three days; refused while an order it waits on has not landed", usage: "<order-id>", run: claimRun },
   take: { describe: "take an order another holds, with the reason", usage: "<order-id> --reason <why>", run: takeRun },
   hold: { describe: "hold an order while an ask changes what it builds", usage: "<order-id> --reason <why>", run: stop("HELD") },
   stop: { describe: "stop an order cut short", usage: "<order-id> --reason <why>", run: stop("STOPPED") },

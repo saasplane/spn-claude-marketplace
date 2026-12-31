@@ -291,7 +291,9 @@ spn-devex workstream open --file <block.json> --note "<the developer's words>" (
 
 spn-devex workstream order add <change-id> --repo <repo> [--title <text>] [--summary <text>] [--after <order-id>,…] — add an order to a change that has not landed, for one repository, with the steps every order carries
 
-spn-devex workstream order claim <order-id> — claim an order for three days
+spn-devex workstream order after <order-id> --on <order-id>,…|none --words <text> — change what an order waits on, with the person's words that move it
+
+spn-devex workstream order claim <order-id> — claim an order for three days; refused while an order it waits on has not landed
 
 spn-devex workstream order take <order-id> --reason <why> — take an order another holds, with the reason
 
@@ -376,6 +378,8 @@ spn-devex workstream state set <workstream> OPEN|PAUSED|BACKLOG --words "…" �
 spn-devex workstream state check [<workstream>] [--facts] [--json] — whether each open and backlog workstream is whole: its data, previews, samples, notes folders, stamps, cards and step files
 
 spn-devex workstream status [<workstream>] [--json] | --me [--since <yyyy-mm-dd>] — where everything stands: each workstream's arcs, what needs you, what is in flight and what was decided since
+
+spn-devex workstream todo <workstream> — the one todo list of a workstream: its orders and steps in the order they run, what waits, and what was decided and no step carries
 
 spn-devex workstream usage roll <workstream> — roll this machine's usage into the workstream's day rows for the Git user, leaving every other person's rows
 
