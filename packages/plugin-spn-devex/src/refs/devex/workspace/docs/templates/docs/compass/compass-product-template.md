@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/compass/compass-product-template.md",
         "section": null,
-        "seen": "007cbe3d"
+        "seen": "3436955f"
       }
     ]
   },
@@ -85,7 +85,9 @@
 :::
 ::::
 
-<!-- THE SWITCH. One tabs block, its look a switch, one tab for each environment the estate declares for the product (Local, Dev, Live …). Every section below sits inside a tab. -->
+<!-- THE SWITCH. One tabs block, its look a switch, one tab for each environment the estate declares for the product (Local, Dev, Live …). Every section below sits inside a tab.
+     A tab named for a setup of the estate (Dev, Live) becomes that environment's tab, `Live · IN`: the build opens it on its facts and
+     makes a tab for each declared environment the file writes none for. Never type a region, a size or a hosting. -->
 
 ::::::tabs{look=switch group=compass}
 :::::tab[Local]
