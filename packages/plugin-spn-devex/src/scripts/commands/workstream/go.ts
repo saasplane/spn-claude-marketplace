@@ -31,8 +31,9 @@ import { installedVersion } from "../../lib/plugin-version.ts";
 import { DONE_STATES, GO_PART_SETTLED, PHASE_WORDS, phaseOfGo, phaseOfPart, renameDataToWork, type ArcData, type GoPart, type GoPlan, type SheetEntry } from "../../lib/workstream-schema.ts";
 import { arcNamed, listOf, workstreamNamed } from "./_shared.ts";
 import { layoutFindings, readLayout, readLayoutOf } from "./layout.ts";
-import { all, ownerFault, save as saveRecord, writer } from "../../lib/workstream-records.ts";
+import { all, decisionId, nameOfDecision, ownerFault, read as readRecord, save as saveRecord, writer } from "../../lib/workstream-records.ts";
 import { findingLines, planFindings } from "../../lib/plan-check.ts";
+import { heldFor, heldOrders, holdFor, reachOf, resumeFaults, resumeFor } from "../../lib/decision-reach.ts";
 import { isRecordWorkstream, moveOrders, planLines, releasePlan, startFault, writeBriefs } from "../../lib/record-lifecycle.ts";
 import { recordsOf } from "../../lib/order-records.ts";
 import { contextFrom } from "../../lib/window.ts";
@@ -361,18 +362,60 @@ function startRecords(workstream: string): number {
   return 0;
 }
 
-/** `go hold|resume <workstream>` on a DOMAINS workstream: the owner moves every running order to HELD, or every held order back to RUNNING, in one write. */
+/** The orders of a workstream held for a decision, each with the decisions' shown names. */
+const heldOnDecisions = (records: string, workstream: string): Map<string, string[]> =>
+  new Map(all<any>(records, "order").filter((one) => one.id.startsWith(`${workstream}-O`)).flatMap((one) => { const on = heldFor(records, one); return on.length ? [[one.id, on.map((each) => nameOfDecision(records, each))] as [string, string[]]] : []; }));
+
+/** `go hold <workstream> --decision <id>`: the orders the decision reaches are held for it, and no others (RULE.DEVEX.WORKSPACE.459). */
+function holdDecision(records: string, workstream: string, id: string, login: string, reason: string | null): number {
+  const name = nameOfDecision(records, id), { held, elsewhere } = holdFor(records, workstream, id, login, reason);
+  if (held.length) console.log(`ok · held for ${name}; the others go on`);
+  for (const one of held) console.log(`  ${one.id} · was ${one.status}${one.status === "RUNNING" ? `: ${one.runner ?? "its runner"} ends it at the next commit` : ""}`);
+  if (elsewhere.length) console.log(`not held: ${elsewhere.join(", ")}, of another workstream; its owner holds ${elsewhere.length === 1 ? "it" : "them"} with \`go hold <workstream> --decision ${name}\``);
+  for (const { order } of reachOf(records, id)) if (order.status === "LANDED") console.log(`  ${order.id} · LANDED, not reopened: its part of the change needs a new order (\`order add\`)`);
+  if (held.length) console.log(`next: update the steps, entries and pages, then \`go resume ${workstream} --decision ${name}\``);
+  else if (!elsewhere.length) console.log(`nothing to hold for ${name}`);
+  return 0;
+}
+
+/** `go resume <workstream> --decision <id>`: the plan is derived, checked and printed, and the orders held for the decision run again only where the check finds no fault. */
+function resumeDecision(records: string, workstream: string, id: string, login: string): number {
+  const name = nameOfDecision(records, id), held = heldOrders(records, workstream, id);
+  if (!held.length) { console.log(`nothing to resume for ${name}`); return 0; }
+  const layout = readLayoutOf(workstream), plan = releasePlan(records, workstream);
+  const faults = [...(layout ? layoutFindings(layout) : []), ...resumeFaults(records, workstream, held)];
+  if ("waves" in plan) for (const line of planLines(plan.waves)) console.log(line);
+  if (faults.length) {
+    console.log(`Refused: the plan's check finds ${faults.length} fault${faults.length === 1 ? "" : "s"}, so ${held.map(({ order }) => order.id).join(", ")} stay${held.length === 1 ? "s" : ""} held:`);
+    for (const line of faults) console.log(`  ${line}`);
+    return 1;
+  }
+  for (const line of planFindings(records, workstream).warnings) console.log(`warning · ${line}`);
+  console.log(`ok · resumed for ${name}`);
+  for (const one of resumeFor(records, held, login)) console.log(`  ${one.id} · ${one.status}${one.still.length ? `, still held for ${one.still.map((each) => nameOfDecision(records, each)).join(", ")}` : ""}`);
+  return 0;
+}
+
+/** `go hold|resume <workstream>` on a DOMAINS workstream: the owner moves every running order to HELD, or every held order back to RUNNING; with `--decision`, only the orders it reaches. */
 const moveRecords = (to: "HELD" | "RUNNING") => (args: string[]): number => {
-  const words = readWords(args, { reason: VALUE });
+  const words = readWords(args, { reason: VALUE, decision: VALUE });
   const [workstream] = words.paths;
   if (!workstream) throw new UsageFault("needs a workstream, as its dataset id.");
-  if (to === "HELD" && !words.value("reason")) throw new UsageFault("needs a `--reason`.");
+  if (to === "HELD" && !words.value("reason") && !words.given("decision")) throw new UsageFault("needs a `--reason`, or `--decision <id>` to hold only the orders that decision reaches.");
   const { records, login } = writer();
   if (!isRecordWorkstream(records, workstream)) throw new UsageFault(`${workstream} is no DOMAINS workstream; an arc's parts are held with \`go wait\`.`);
   const fault = ownerFault(records, workstream, login, to === "HELD" ? "a hold" : "a resume");
   if (fault) throw new UsageFault(fault);
-  const moved = moveOrders(records, workstream, to === "HELD" ? "RUNNING" : "HELD", to, login, words.value("reason"));
+  if (words.given("decision")) {
+    const id = decisionId(words.value("decision") ?? "");
+    if (!readRecord<any>(records, "decision", id)) throw new UsageFault("needs `--decision`: the id of a decision of the dataset.");
+    return to === "HELD" ? holdDecision(records, workstream, id, login, words.value("reason")) : resumeDecision(records, workstream, id, login);
+  }
+  // An order held for a decision waits for that decision's own resume, which reads the plan's check first.
+  const forDecision = heldOnDecisions(records, workstream);
+  const moved = moveOrders(records, workstream, to === "HELD" ? "RUNNING" : "HELD", to, login, words.value("reason"), (order) => !forDecision.has(order.id));
   console.log(moved.length ? `ok · ${moved.join(", ")} ${to === "HELD" ? "held" : "running again"}` : `nothing to ${to === "HELD" ? "hold" : "resume"}`);
+  if (to === "RUNNING") for (const [id, names] of forDecision) console.log(`  ${id} stays held for ${names.join(", ")}: \`go resume ${workstream} --decision ${names[0]}\``);
   return 0;
 };
 
@@ -739,8 +782,8 @@ function planRecords(args: string[]): number {
 }
 
 export const actions: Record<string, Action> = {
-  hold: { describe: "on a DOMAINS workstream (the owner): hold every running order mid-run, with the reason", usage: "<workstream> --reason <why>", run: moveRecords("HELD") },
-  resume: { describe: "on a DOMAINS workstream (the owner): run the held orders again", usage: "<workstream>", run: moveRecords("RUNNING") },
+  hold: { describe: "on a DOMAINS workstream (the owner): hold every running order mid-run, with the reason; with --decision, hold only the orders that decision reaches, running or not started, and the others go on (`decision reach` lists them)", usage: "<workstream> --reason <why> | --decision <decision-id> [--reason <why>]", run: moveRecords("HELD") },
+  resume: { describe: "on a DOMAINS workstream (the owner): run the held orders again, but for those held for a decision; with --decision, print the plan, check it, and run the orders held for that decision, refused while the check finds a fault or an open step carries a replaced decision", usage: "<workstream> [--decision <decision-id>]", run: moveRecords("RUNNING") },
   plan: { describe: "on a DOMAINS workstream: print the release plan from its orders in dependency order (Product, Apps, Infra, Surface, Analytics), writing nothing", usage: "<workstream>", run: planRecords },
   write: { describe: "after the go (a DOMAINS workstream: `<workstream> [--model --limits]` writes each waiting order its brief): derive the plan from the scope's sheets and the telemetry, and write every part's brief; run again it keeps landed and running parts; an arc is N<nnn>, ideate or follow-ups, and --scope takes a mixed list; --after-close makes the lead carry an after-close batch itself, as one part", usage: "<workstream>/<arc> --scope <arc>,… [--after-close]", run: write },
   propose: { describe: "before the go: print each proposed scope, the decided arcs that share a repository grouped in chain order, with the full runs and releases the grouping saves", usage: "<workstream>", run: propose },
