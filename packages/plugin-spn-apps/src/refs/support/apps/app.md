@@ -13,7 +13,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/02-web/03-entry/01-pages.md",
-        "section": "The address of a screen",
+        "section": "Screen addresses",
         "seen": "104c7818"
       }
     ]

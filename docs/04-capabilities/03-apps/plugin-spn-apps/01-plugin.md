@@ -48,37 +48,49 @@
 
 ## Special handling
 
-### The folder moved to packages/, and this plugin's shared copies are gone
+### Move to packages
+
+The folder moved to `packages/`, and this plugin's shared copies are gone.
 
 **Why** — *the foundation's `04-plugins/02-shape.md` states a shared folder as the way two plugins hold one copy of a helper instead of two that can quietly drift*, and this plugin's own copies were exactly that drift waiting to happen: `kinds.ts`, `register.ts` and `runs.ts` were byte-identical to `spn-devex`'s, and `payload.ts` and `timing.ts` were byte-identical to `spn-infra`'s.
 **What** — this plugin's source now sits at `packages/plugin-spn-apps/src/`, moved from `packages/plugin-spn-apps/src/`. All five of those files were deleted from this plugin's own `scripts/lib/`; this plugin now imports the one copy of each from `packages/plugin-support-lib/src/lib/`, which carries no `package.json` and no name of its own.
 **How** — by relative path, the way this plugin imports any other file in the checkout: `packages/plugin-spn-apps/src/`, `packages/plugin-support-lib/src/lib/`.
 
-### A committed build sits beneath the source, reached through one command entry
+### Committed build
+
+A committed build sits beneath the source, reached through one command entry.
 
 **Why** — the foundation's `04-plugins/02-shape.md` states the target every plugin here realizes.
 **What** — `src/scripts/` carries one entry, `cli.ts`, dispatching `<group> [<subject>] <action>` to the files under `commands/<group>/` — `coverage` and `library` are this plugin's two groups — and `hooks.json` runs a committed `dist/` instead of the `.ts` sources, with a test that refuses a bundle older than what it was built from.
 **How** — read the standard chapter before reading anything built against it here.
 
-### The description is long deliberately, because it is matched rather than read
+### Long description
+
+The description is long deliberately, because it is matched rather than read.
 
 **Why** — *a session reaches a plugin's material by matching this text against the work at hand*. A short description reads better and matches less, and material nothing matches is material nothing reaches.
 **What** — the description states what this plugin carries: the contract model a module publishes, the rules a contract state follows, and the worksheet a partner fills in to decide which shipped modules they adopt.
 **How** — it names those things in the words somebody would use for the work, rather than in the words the folder structure uses. `packages/plugin-spn-apps/src/.claude-plugin/plugin.json`.
 
-### The version is shared, and the marketplace's own rule is why
+### Shared version
+
+The version is shared, and the marketplace's own rule is why.
 
 **Why** — *a reader cannot tell four numbers apart*. The plugins install as one set by one command, so differing numbers cannot be told from one release that half-landed — which is exactly what it looked like on 2026-09-22, when one plugin was declared at a new version and the workspace was running the previous one for all three.
 **What** — every plugin here carries the same number, and a plugin with no change in it is released anyway at the new number. The cost is releasing something that did not change, which costs nothing.
 **How** — the number is written into each manifest rather than stamped at publish, because that is what a Claude marketplace reads. The marketplace's own `CLAUDE.md` § Versioning states the rule.
 
-### The count moves after the release
+### Version bump timing
+
+The count moves after the release.
 
 **Why** — *a cache directory is keyed by version*, so a plugin edited without an increment installs over its own published bytes and nothing tells a reader which of the two is running.
 **What** — the release happens at the number the manifests already carry, and the first edit after it moves the number. The field names what is published.
 **How** — this is the whole of what makes a stale cache findable, and it is why an edit in this checkout is never yet a change in behaviour.
 
-### This plugin ships no agents, and the absence is deliberate
+### No agents
+
+This plugin ships no agents, and the absence is deliberate.
 
 **Why** — *a persona and a reviewing viewpoint answer to no stack*. Duplicating them per domain would put the same brief in four folders able to disagree.
 **What** — the agent briefs and the lenses they are handed live once, in the core plugin.

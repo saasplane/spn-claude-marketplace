@@ -51,43 +51,43 @@ Each folder under this plugin's `skills/` is named for a command of the `apps` g
 
 ## Special handling
 
-### One skill sequences steps, and the order is the rule
+### Step order
 
 **Why** — *the contract comes first, and everything downstream is generated from it or written against it*. A service written before its state is a service that will be rewritten.
 **What** — `implement` is the only skill here that sequences steps. The order is fixed, and each step is read before that layer's code is written rather than after.
 **How** — the skill first classifies the requirement as back end only, front end only, or full stack, and that classification decides which steps apply. `packages/plugin-spn-apps/src/skills/implement/SKILL.md`.
 
-### The skill names the step and never the stack
+### Stackless skill
 
 **Why** — *a step file is written in a language*, so a skill that linked to one would have decided which stack it serves.
 **What** — the skill states the step names, their order and what each settles, and composes the path `providers/{stack}/skills/implement/steps/{step}.md` from the nearest manifest.
 **How** — the steps are a table rather than a list of links, and a step the declared stack does not ship is a step that stack does not walk. `packages/plugin-spn-apps/src/skills/implement/SKILL.md`.
 
-### A mode is an argument, not a second skill
+### Modes
 
 **Why** — *two skills with almost the same description compete for the same match*, and the matching gets worse as the pair grows.
 **What** — `review` takes `code` or `contract`. `verify` takes `package`, `app` or `reset`. `run` takes `local` or `tests`. One folder each.
 **How** — each description names its modes and says which asks belong to a neighbouring skill instead, so a claim about what the code does goes to the core plugin's `check` rather than to `verify`. `packages/plugin-spn-apps/src/skills/verify/SKILL.md`.
 
-### A destructive mode says so in the description
+### Destructive mode
 
 **Why** — *a reset rebuilds from a clean state and throws away what was there*. Discovering that after the fact is the expensive way to learn it.
 **What** — `verify` marks its reset mode as destructive in the sentence a session matches against, not only in the body it loads afterwards.
 **How** — the same discipline applies to `run`, whose description states that it starts and does not verify. `packages/plugin-spn-apps/src/skills/run/SKILL.md`.
 
-### Every skill carries a stamp, because prose drifts silently
+### Skill stamp
 
 **Why** — *nothing compared a skill against the book*, so a ruling could reach the book, the register and the code and never reach the skill that routes on it. One skill routed to a skill that had been deleted for two weeks.
 **What** — each `SKILL.md` opens with a block naming the chapters it restates and the hash last read from each: the skills chapter, plus the chapter of the one stage it serves.
 **How** — a drift run then reads a skill exactly as it reads a ref. `packages/plugin-spn-apps/src/skills/implement/SKILL.md`.
 
-### The closing gate belongs to the skill, not to the reviewer
+### Closing gate
 
 **Why** — *a contract change reviewed at the end of a session is reviewed by the context that wrote it*.
 **What** — `implement` closes with the suites and then hands the change to `review` in its contract mode, rather than leaving the gate to whoever remembers it.
 **How** — the hand-off is named in the description, so the match happens even when the developer does not ask for it. `packages/plugin-spn-apps/src/skills/implement/SKILL.md`.
 
-### A step opens with the rules its skill holds
+### Step rule blocks
 
 **Why** — *a skill that names a rule only where its author remembered to leaves the rest to memory*, and a step is the moment a rule matters.
 **What** — each step that does a skill's work opens with a generated block of the rules that skill holds, each with the level the book gives it. A reader sees how strongly a rule binds without opening the book.

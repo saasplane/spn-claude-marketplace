@@ -115,7 +115,7 @@
 
 `Runbook: deliver · spn-apps · v1`
 
-While a workstream iterates with the developer, a change reaches the next repository by a local release, and nothing waits on a registry. Before anything leaves the machine, every local pin goes back to a registry release, because nobody else has this machine's store. The stack supplies the commands; this page orders the steps. [Deliver](../05-deliver.md#local-releases--a-build-handed-to-the-next-repository) states the rules, and [the go's three phases](../../05-workspace/02-workstream/01-workstream.md#the-gos-three-phases) say when each half runs.
+While a workstream iterates with the developer, a change reaches the next repository by a local release, and nothing waits on a registry. Before anything leaves the machine, every local pin goes back to a registry release, because nobody else has this machine's store. The stack supplies the commands; this page orders the steps. [Deliver](../05-deliver.md#local-releases) states the rules, and [the go's three phases](../../05-workspace/02-workstream/01-workstream.md#the-gos-three-phases) say when each half runs.
 
 ## Trigger
 

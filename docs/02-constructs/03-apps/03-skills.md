@@ -66,35 +66,41 @@ The ask is matched to a skill, the skill is narrowed by a mode, and the longest 
 
 ## Parts
 
-### Steps — One skill divides into steps, and the order is the rule
+### Steps
 
 The contract comes first, and everything downstream is generated from it or written against it. A service written before its state is a service that will be rewritten. So the build skill is the only folder here that sequences steps at all, the order is fixed, and each step is read before that layer's code is written rather than after.
 
-### Provider steps — The skill names the step; the provider holds it
+### Provider steps
 
 A step file is written in a language, so it cannot live in a skill that serves every stack this domain may grow. The skill states the step names, their order and what each one settles, and composes the path `providers/{stack}/skills/implement/steps/{step}.md` from the nearest `spn.devex.repo.json`. A step file the declared stack does not ship is a step that stack does not walk, and nothing here stubs one.
 
-### Router — The router classifies before it sequences
+### Router
 
 The build skill first decides whether the ask touches the back end alone, the front end alone, or both, and that classification decides which steps apply. Sequencing every step for every ask would make the smallest change cost the largest walk.
 
-### Modes — A mode is an argument, not a second folder
+### Modes
 
 Two folders with almost the same description compete for the same match, and the matching gets worse as the pair grows. So a skill answering several close asks takes a mode, names its modes in the sentence a session matches against, and says which neighbouring skill an adjacent ask belongs to instead. A destructive mode says it is destructive in that same sentence rather than in the body it loads afterwards.
 
-### Stage — Each skill declares the one stage it serves
+### Stage
+
+Each skill declares the one stage it serves.
 
 A skill and a stage are separate closed sets mapped many to one, and the mapping is what makes *which standards apply to this request* derivable from the skill that was invoked. Scaffolding answers to the repository stage, proving answers to the test stage, and the build loop's skills answer to the develop stage. Flattening them derives nothing.
 
-### Skill stamp — A skill carries a stamp, so a chapter it fell behind can say so
+### Skill stamp
+
+A skill carries a stamp, so a chapter it fell behind can say so.
 
 A skill is prose the agent loads, and prose drifts from the book silently because nothing compares it. Every skill here opens with a block naming the chapters it restates and the hash last read from each, so a drift run reads a skill exactly as it reads a ref.
 
-### Closing gate — The closing gate belongs to the skill
+### Closing gate
+
+The closing gate belongs to the skill.
 
 A contract change reviewed at the end of a session is reviewed by the context that wrote it. So the build skill closes with the suites and then hands the change to the review skill in its contract mode, and the hand-off is named in the description, so it happens even when nobody asks for it.
 
-### Absent skills — The absent skills, and where their material lives
+### Absent skills
 
 Designing a page, a flow or a mock is the Surface domain's, and its skill ships in `spn-surface`: it states a page as a tree of named blocks. This plugin carries the build, and the build skill names the Surface refs, in `spn-surface`, for the rules of a page.
 
@@ -119,7 +125,7 @@ This page answers which skills this domain ships and how they are shaped. It doe
 | `RULE.DEVEX.AGENT.017` | each skill declares the one stage it serves, so the standards that apply are derivable from the skill | MUST |
 | `RULE.DEVEX.FUNCTION.062` | planning folds into a stack-agnostic skill, which is why this domain ships none | MUST |
 | `RULE.DEVEX.WORKSPACE.118` | a skill that carries a rule it does not own is a restatement, and says so under a stamp | MUST |
-| the foundation's `02-delivery.md` § When an edit becomes behaviour | a skill edit is loadable only after an install and a fresh window | MUST |
+| the foundation's `02-delivery.md` § When edits apply | a skill edit is loadable only after an install and a fresh window | MUST |
 
 Try it:
 

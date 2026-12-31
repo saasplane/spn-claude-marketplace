@@ -48,31 +48,37 @@ The wiring of this plugin is one file declaring one entry. It claims the moment 
 
 ## Special handling
 
-### One entry, because the start-ups were nine parts in ten of the cost
+### One entry
+
+There is one entry because the start-ups were nine parts in ten of the cost.
 
 **Why** — *separate entries are separate interpreter start-ups on every write*. Measured on 19 September 2026, one ordinary edit cost 1,123 ms across eight entries, of which 1,040 ms was starting programs. The checking itself was about 83 ms.
 **What** — the wiring declares one entry, and one process runs the whole chain. Porting the scripts to another language alone would not have collected the saving, because eight entries are still eight start-ups.
 **How** — the dispatcher asks each subject that applies and returns one answer. `packages/plugin-spn-apps/src/scripts/events/pretooluse.ts`.
 
-### A hook runs a committed bundle, not its source
+### Committed bundle
 
-**Why** — *a fresh process pays for start-up on every call, and type-stripping a TypeScript source is the largest piece of it* — the foundation's `04-plugins/02-shape.md` § *Why a hook runs a bundle* states the general case and the measurements it rests on.
+**Why** — *a fresh process pays for start-up on every call, and type-stripping a TypeScript source is the largest piece of it* — the foundation's `04-plugins/02-shape.md` § *Why hooks bundle* states the general case and the measurements it rests on.
 **What** — `hooks.json` names `dist/events/*.mjs`, never `scripts/events/*.ts`. Measured on this machine, 2026-09-28: `PreToolUse` fell from 50 ms to 23 ms.
 **How** — `pnpm build:plugins` at the marketplace root rebuilds every plugin once; `pnpm build:plugins:watch` rebuilds on every source change while editing a hook; `spn-devex plugin build` runs the same script from inside any plugin checkout. An edit to a hook's source is not live until the next rebuild — `tests/unit/t-dist-current.mjs` refuses a bundle older than its sources, so an unrebuilt edit fails the suite by name rather than running silently stale. `packages/plugin-spn-apps/src/hooks/hooks.json`.
 
-### The narrowest wiring this plugin could have
+### Narrowest wiring
+
+This is the narrowest wiring this plugin could have.
 
 **Why** — *a moment claimed for symmetry is a start-up paid on every call in a session*, for an answer nobody asked for.
 **What** — one moment, narrowed to `Write` and `Edit`. Everything else a session does never reaches this plugin at all.
 **How** — the harness applies the matcher before any process of this plugin's starts, so the filter is free. `packages/plugin-spn-apps/src/hooks/hooks.json`.
 
-### The budget is declared in the wiring, not trusted to the scripts
+### Declared budget
+
+The budget is declared in the wiring, not trusted to the scripts.
 
 **Why** — *a gate that can hang is a gate somebody removes*.
 **What** — the entry states how long the whole chain may take.
 **How** — the `timeout` field carries it, beside the command it applies to. Same file.
 
-### What runs is resolved per write, never listed
+### Per-write resolution
 
 **Why** — *a plugin that listed its rules would need editing for a second stack*, which is the edit the provider shape exists to remove.
 **What** — the dispatcher asks a gate that reads the stack from the nearest manifest and imports the provider's own half by a path composed from that declaration.
