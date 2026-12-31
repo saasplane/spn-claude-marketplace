@@ -10,7 +10,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/06-modules/02-config.md",
         "section": "The published vocabulary",
-        "seen": "0f36b3d2"
+        "seen": "d2ea8813"
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/06-modules.md",
