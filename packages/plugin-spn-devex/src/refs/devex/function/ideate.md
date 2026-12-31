@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "e88b8dd5"
+        "seen": "8aacea50"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "a12ff49d"
+        "seen": "02825256"
       }
     ]
   }
@@ -41,9 +41,9 @@ What the `IDEATE` stage decides, where the decision lives, how a partner platfor
 
 ## What the concept holds, and how it is agreed
 
-**A concept opens with a head and a boundary.** The head is the punchline, the statement and the description a site draws as the masthead. The boundary comes first and shortest, and lands in the `What` section: what the node owns and what it deliberately does not, with a refusal as specific as the inclusion ("not payments", never "we will keep it focused"). The outline is the nine shared sections (Overview, Why, Vision, Who, What, How, Goals, Domains, Start here), each a glance that links its pocket, and what varies sits in Domains and the shipping sections. The concept is one file and a repository's, so its own outline follows the repository's world (a foundation repository names what it standardizes and refuses; an apps repository its domains, surfaces and why each project is separate; an infra repository the estate it declares and the packages it publishes; a general repository what its own work is, naming no nodes), while the sections about a node inside it follow that node's kind (a support package, a domain module, an application). A toolchain and a generated client have nothing to ideate, and saying so is the answer. The shape is drawn in the same diagram grammar the approach documents use, and open questions are written out with real options and a recommendation; a concept with open questions is normal, one that hides them is not.
+**A concept opens with a head and a boundary.** The head is the punchline, the statement and the description a site draws as the masthead. The boundary comes first and shortest, and lands in the `What` section: what the node owns and what it deliberately does not, with a refusal as specific as the inclusion ("not payments", never "we will keep it focused"). The outline is the nine shared sections (Overview, Why, Vision, Who, What, How, Goals, Domains, Start here), each a glance that links its pocket, and what varies sits in Domains and the shipping sections. The concept is one file and a repository's, so its own outline follows the repository's world (a foundation repository names what it standardizes and refuses; an apps repository its domains, surfaces and why each project is separate; an infra repository the estate it declares and the packages it publishes; a general repository what its own work is, naming no nodes), while the sections about a node inside it follow that node's kind (a support package, a domain module, an application). A toolchain and a generated client have nothing to ideate, and saying so is the answer. The shape is drawn in the same diagram grammar a workstream's pages use, and open questions are written out with real options and a recommendation; a concept with open questions is normal, one that hides them is not.
 
-**A concept is agreed in four steps, each a gate.** Boundary (until the refusal is as specific as the inclusion), then outline (until the set of sections is agreed, so nobody writes one that should not exist), then one section at a time as a glance, previewed and written (until the reviewer says so), then the open questions (each answered, deferred with a trigger, or escalated to an approach document).
+**A concept is agreed in four steps, each a gate.** Boundary (until the refusal is as specific as the inclusion), then outline (until the set of sections is agreed, so nobody writes one that should not exist), then one section at a time as a glance, previewed and written (until the reviewer says so), then the open questions (each answered, deferred with a trigger, or taken to a page of the workstream).
 
 ## A partner platform starts from its industry
 
@@ -144,7 +144,7 @@ A first proposal starts where the book already stands, so the developer reads a 
 - **A proposal is explained in what the developer will see, before the code's own terms.** It leads with the printed output, the rows or the page the developer will read, and the code's terms follow (`RULE.DEVEX.FUNCTION.094` · MUST · skill:spn-devex/ideate).
 - **A proposal's panel is convened before the proposal is called final.** The reader who did not write the proposal reads it first, and a block from that reader is answered in the proposal and not after it (`RULE.DEVEX.FUNCTION.095` · MUST · skill:spn-devex/ideate). The panel reads a first proposal once, with the cut test, and later replies offer no more views.
 - **Every part a proposal adds is listed beside the developer's words it serves, and cut if it serves none.** A part that serves nothing is cut to one *later, not now* line. A rule that must hold, a check or a refusal names the failure it prevents and who meets it, and is guidance unless that failure is real. A proposal that sets a shape says how others solve it, marked verified or not verified. The cut test asks which part could go with nothing failing (`RULE.DEVEX.FUNCTION.096` · MUST · skill:spn-devex/ideate). It follows `RULE.DEVEX.WORKSPACE.194`, by which the agent proposes the constructs the ask needs and stops.
-- **A proposal is placed where it is read.** The chat holds what the developer asked to see, whole; the approach page holds one line for each part in the *What*; the preview holds what the developer judges, at the depth the preview rules already give: a sized unit whole at its smallest and largest size, a page as a skeleton at each screen size, a flow as its pages in order. Code shown anywhere uses today's names and real values, never placeholders (`RULE.DEVEX.FUNCTION.097` · MUST · skill:spn-devex/ideate). It follows `RULE.DEVEX.WORKSPACE.210`, that a preview holds what the developer judges.
+- **A proposal is placed where it is read.** The chat holds what the developer asked to see, whole; the workstream's Overview holds one line for each part in the *What*; its other pages hold what the developer judges, at the depth the preview rules already give: a sized unit whole at its smallest and largest size, a page as a skeleton at each screen size, a flow as its pages in order. Code shown anywhere uses today's names and real values, never placeholders (`RULE.DEVEX.FUNCTION.097` · MUST · skill:spn-devex/ideate). It follows `RULE.DEVEX.WORKSPACE.210`, that a preview holds what the developer judges.
 - **A preview reads the map row of every kind of work it draws.** The row (`refs/devex/agent/work-map.md`) names the skill, the references to read first and where in the repositories to look; a part carries no Reads line, and a fact one would have held goes into its description. A public page's proposal states the site's hierarchy and the use case before its address, as the first section of the web app seat's public-pages chapter says. The full text of the first-proposal rules is kept here once, and the ideate skill holds one line for each.
 - **The premise is checked before the options are written.** The first question is whether the thing is needed at all (`RULE.DEVEX.FUNCTION.099` · MUST · skill:spn-devex/ideate). Options written over an unchecked premise only compare ways to build what may not be wanted. In one review, two rounds of two lenses tightened the credential list into pairs and never asked whether the list was needed.
 - **A new participant is followed to the side that changes.** The proposal asks which side changes when a new participant joins: the one that holds the fact, or every one that reads it (`RULE.DEVEX.FUNCTION.100` · MUST · skill:spn-devex/ideate). Where every reader changes, the cost grows with each participant added, and the question is what keeps it from growing. Without it the proposal prices only the first participant.
@@ -170,7 +170,7 @@ A partner's or developer's idea is unfolded in the order their own words lead (`
 6. **Each new term is defined once,** where it first appears, and used the same way after.
 7. **The preview follows their spine,** the order in which they told the idea, and not the order of the book's chapters.
 
-It comes from a study of one day-zero workstream's windows, where the pages that read well followed this order and the ones the developer sent back did not. The approach page's What decides its figure as it is written (`RULE.DEVEX.WORKSPACE.497` · MUST · check:doc-check).
+It comes from a study of one day-zero workstream's windows, where the pages that read well followed this order and the ones the developer sent back did not. Each section of the workstream's Overview decides its figure as it is written (`RULE.DEVEX.WORKSPACE.497` · MUST · check:doc-check).
 
 ## What the design lands as
 
@@ -239,7 +239,7 @@ Each section carries its status beside its heading, and the person reviewing it 
 
 | Were options weighed and one chosen? | The expansion | Where it lives |
 | --- | --- | --- |
-| yes — a design was argued and a cost accepted | an approach document | the workstream that argues it, under `.spndevex/workstreams/` |
+| yes — a design was argued and a cost accepted | a page of the workstream | the workstream that argues it, as a record beside its decisions |
 | no — a section was expanded so it can be read | an overview | the node's own artifacts pocket |
 
 A page with no options, no recommendation and no accepted cost is an overview whichever folder holds it. Either way the section names the file and the file names the section back. **An expansion is offered and never started unasked**, and one is never written to make a concept look finished — a concept whose sections have none is the ordinary case.
@@ -248,9 +248,26 @@ An argument closes by being consumed: the half that outlives it is a register ro
 
 ## The challenge round
 
+**The thinking is checked by six questions before the change, as the change is checked after it, and the check is recorded** (`RULE.DEVEX.FUNCTION.149` · MUST · skill:spn-devex/ideate). The six are *Understood* (the ask in your words, and what it means in general), *Read enough* (opened, not remembered), *Alternatives* (what else there is and why it lost), *Reach* (each reader and user followed through), *Holes* (what could prove it wrong) and *Unknown* (what is open, and who answers it).
+
+A small fix has none. The agent asks itself for a normal change. A new shape, a contract or what is hard to undo goes to a fresh reader who tries to reject it before you see it. The round is enough when it finds no new hole, and after two rounds what is still open comes to you as a question. The first order of a change that is no fix opens with the check as a step, and the order is not claimed while it is open. In a chat proposal one line says what was challenged and what it changed.
+
+**What exists is listed by a command, never recalled, and what is asked depends on what is being built.**
+
+| Subject | Listed by | Asked before the shape |
+| --- | --- | --- |
+| a module | `spn-devex precedent find --modules` | is it needed, what it owns and does not, who does, its name and code |
+| a page | `spn-surface unit find` | who reads it, the task, the design language, the page kind |
+| a contract | `spn-devex precedent find <name> --code` | who reads it, what already has that name, what is hard to change later |
+| a dataset | `spnutils data dataset list` | its records, ids, what grows and what is private |
+| an infrastructure change | `spnutils infra show <code>`, and `infra <layer> up --plan`; no command lists what depends on a part | which environments, what depends on it, how to go back |
+| a product's shape | `spn-devex workstream todo` | the trade, the actors, the modules and the flow |
+
+**A new module, walked.** The ask is invoices. `precedent find --modules` shows that none holds what an account owes. The module owns invoices, lines, numbering and due dates; taking money is not its work, `DOC` keeps the printed file and `NTF` sends it. In a partner's platform it is Invoices, `INVC`. Nothing is written until the boundary is agreed.
+
 **A proposal with one sign of complexity or more goes to one fresh panel before you see it** (`RULE.DEVEX.FUNCTION.115` · MUST · skill:spn-devex/ideate). The panel is given the problem and the nearest constructs and answers first. It then reads the draft and tries to reject it with the cut test in the brief: *which layer could go with nothing failing?* The challenger is never told the agent's goal. A second round runs only if the first changed the shape.
 
-**Before any card is raised, at any number of signs, the agent asks whether what you have already said in the exchange answers it** (`RULE.DEVEX.FUNCTION.116` · MUST · skill:spn-devex/ideate). Where it does, the agent records the answer with your words quoted and raises no card, and the stop check that asks for a whole card accepts that record. The structure of the idea is the agent's to propose, so ideation also states which chapter's shape it followed (the agent chapter, § *The agent loads what the work needs*).
+**Before any question is raised, at any number of signs, the agent asks whether what you have already said in the exchange answers it** (`RULE.DEVEX.FUNCTION.116` · MUST · skill:spn-devex/ideate). Where it does, the agent records the answer with your words quoted and raises no question, and the stop check that asks for a whole question accepts that record. The structure of the idea is the agent's to propose, so ideation also states which chapter's shape it followed (the agent chapter, § *The agent loads what the work needs*).
 
 **A docs finding in a file the turn wrote is sent back and fixed before the reply** (`RULE.DEVEX.FUNCTION.117` · MUST · skill:spn-devex/ideate). A finding in a file the turn did not touch stays a warning. Code, the estate and the Surface need no send-back of their own, because their hooks check a file as it is written and their validate commands run at commit.
 
@@ -265,10 +282,10 @@ For a product, this stage is the Product function's work and holds the whole sha
 | The platform's shape | the category tree and the apps: which app serves which audience, its code and its deployments (no Product chapter models it yet) |
 | Surfaces | for each app, its sites and consoles, the flows each audience walks, the page kinds |
 | Domains and their data | the modules, what each owns, its records and its seams |
-| Design | the design language, the samples, the Figma library |
+| Design | the design language, and the pages in real units |
 | Review | the pages approved, which is the hand-off |
 
-A page nobody approved is a draft, and nothing downstream reads a draft. A miss that measure raises comes back here as a card and is decided like any other.
+A page nobody approved is a draft, and nothing downstream reads a draft. A miss that measure raises comes back here as a question and is decided like any other.
 
 ## Who is in the room, and who can still block
 
@@ -299,7 +316,7 @@ A statement about another platform that carries no mark reads as a fact, and nob
 
 ## What this phase hands on, and what it never does
 
-`FRAME` reads the agreed sections and writes the seats: why becomes the purpose seat, who becomes the personas, and the outcomes become behaviour rows with ids. Those sections then flip to `REALIZED`. The designed rows land in the owning node's behaviours and capabilities seats, and the arcs minted here carry them into build, test and deliver.
+`FRAME` reads the agreed sections and writes the seats: why becomes the purpose seat, who becomes the personas, and the outcomes become behaviour rows with ids. Those sections then flip to `REALIZED`. The designed rows land in the owning node's behaviours and capabilities seats, and the workstream's changes carry them into build, test and deliver.
 
 - **Deciding the shape never designs.** A field list, a table, or a method signature belongs to the design work inside this phase, or to build. A concept that specifies has become a spec nobody agreed to.
 - **It never closes its own questions.** You draft options and a recommendation; a person decides.
