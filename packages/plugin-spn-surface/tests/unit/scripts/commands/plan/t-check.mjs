@@ -24,7 +24,7 @@ process.on("exit", () => rmSync(BASE, { recursive: true, force: true }));
 const templates = join(BASE, "templates");
 mkdirSync(templates, { recursive: true });
 writeFileSync(join(templates, "marketing-home.json"), JSON.stringify({
-  kind: "MARKETING_HOME", requiredParts: ["hero", "faq", "footer"],
+  kind: "MARKETING_HOME", text: { summary: { maxChars: 160 } }, requiredParts: ["hero", "faq", "footer"],
   head: { role: "FULL", maxHeight: { "1440": 900, "390": 844 } },
   sections: [
     { part: "hero", maxScreens: 1, maxItems: null }, { part: "claim", maxScreens: 1.2, maxItems: 4 },
@@ -49,7 +49,7 @@ const R = "[MKT.SCRIPTS.799] [RULE.SUPPORT.SURFACE.721]";
 const good = { kind: "MARKETING_HOME", head: { "1440": 720, "390": 800 }, sections: [
   { part: "hero", unit: "DSFeature", items: 0, screens: 0.9 }, { part: "claim", unit: "DSClaim", items: 3, screens: 1 },
   { part: "faq", unit: "DSFaqList", items: 6, screens: 1.1 }, { part: "footer", unit: "DSFooter" },
-] };
+].map((section) => ({ reads: [], slots: {}, ...section })) };
 
 console.log("\n=== plan check — a plan read against its kind's template");
 {
@@ -75,6 +75,16 @@ console.log("\n=== plan check — a plan read against its kind's template");
   const json = check(good, "--json");
   let parsed = null; try { parsed = JSON.parse(json.out); } catch { /* not JSON */ }
   ok(`${R} --json prints the findings as data`, json.code === 0 && Array.isArray(parsed?.findings) && parsed.findings.length === 0, json.out);
+}
+
+console.log("\n=== plan check — the data and the words of a section");
+{
+  const withFirst = (first) => ({ ...good, sections: [{ ...good.sections[0], ...first }, ...good.sections.slice(1)] });
+  const absent = check(withFirst({ reads: undefined, slots: undefined }));
+  ok(`${R} a section that names no reads and no slots is named twice`, absent.code === 1 && absent.out.includes("section 1 (`hero`) names no `reads`") && absent.out.includes("section 1 (`hero`) names no `slots`"), absent.out);
+  const wrong = check(withFirst({ reads: ["the courses"], slots: { title: "  ", summary: "x".repeat(161) } }));
+  ok(`${R} a read that is no name, a slot without words and a slot over its template budget are each named`,
+    wrong.out.includes("reads `the courses`, which is no lower camel case name") && wrong.out.includes("leaves the slot `title` without words") && wrong.out.includes("writes 161 characters in `summary`, and it holds at most 160"), wrong.out);
 }
 
 console.log("\n=== plan check — the refusals");

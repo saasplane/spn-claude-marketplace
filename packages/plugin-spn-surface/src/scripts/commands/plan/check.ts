@@ -6,12 +6,17 @@
 //     spn-surface plan check <plan.json> [--templates <folder>] [--json]
 //
 // A plan is the page as product and UX decide it: its kind, then its sections in order, each with the part it is, the unit that draws
-// it (an existing one it reuses, or a new one with the reason no existing one fits), how many items it holds and how many screens it is
-// predicted to stand at 1440 px, and the head's predicted height at 1440 and 390 px:
+// it (an existing one it reuses, or a new one with the reason no existing one fits), how many items it holds, how many screens it is
+// predicted to stand at 1440 px, the data it reads and the words of its content slots, and the head's predicted height at 1440 and 390 px:
 //
 //     { "kind": "MARKETING_HOME", "head": { "1440": 720, "390": 780 },
-//       "sections": [ { "part": "hero", "unit": "DSFeature", "items": 0, "screens": 1 },
-//                     { "part": "faq", "unit": "DSFaqList", "items": 6, "screens": 1.1 } ] }
+//       "sections": [ { "part": "hero", "unit": "DSFeature", "items": 0, "screens": 1,
+//                       "reads": [], "slots": { "title": "Sell your courses" } },
+//                     { "part": "faq", "unit": "DSFaqList", "items": 6, "screens": 1.1, "reads": ["questions"], "slots": {} } ] }
+//
+// `reads` names each thing the section reads, in lower camel case, and is `[]` where it reads nothing. `slots` holds each content
+// slot's words, and is `{}` where the section holds none; a slot the template budgets under `text` stays within its `maxChars`.
+// `plan write` generates the page from a plan that holds.
 //
 // The template is the kind's file of `refs/specs/surface/templates/`, the book's `docs/specs/surface/templates/` copied at every build;
 // `--templates` names another folder. A finding is one line; the command exits 1 on any and says `plan holds` on none. It reads only.
@@ -20,15 +25,16 @@ import { join, resolve } from "node:path";
 import { FLAG, UsageFault, VALUE, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { specsRoot } from "../catalogue/show.ts";
 
-export const describe = "Read a page plan against its page kind's template: the required parts, the order, the items and screens of each section, the head's height";
+export const describe = "Read a page plan against its page kind's template: the required parts, the order, the items, screens, data and words of each section, the head's height";
 export const usage = "<plan.json> [--templates <folder>] [--json]";
 
 /** One section of a template, as `docs/specs/surface/templates/` writes it. */
 type TemplateSection = { part: string; container?: string; maxScreens: number | null; maxItems: number | null };
 /** A page kind's template, the fields a plan is read against. */
-export type Template = { kind: string; requiredParts: string[]; sections: TemplateSection[]; head?: { role?: string; maxHeight?: Record<string, number> } };
+export type Template = { kind: string; requiredParts: string[]; sections: TemplateSection[]; head?: { role?: string; maxHeight?: Record<string, number> };
+  text?: Record<string, { maxChars?: number | null }> };
 /** One section of a plan. */
-type PlanSection = { part?: unknown; unit?: unknown; isNew?: unknown; why?: unknown; items?: unknown; screens?: unknown };
+export type PlanSection = { part?: unknown; unit?: unknown; isNew?: unknown; why?: unknown; items?: unknown; screens?: unknown; reads?: unknown; slots?: unknown };
 /** A page plan. */
 export type Plan = { kind?: unknown; head?: Record<string, unknown>; sections?: PlanSection[] };
 
@@ -46,6 +52,26 @@ export function readTemplates(folder: string): Map<string, Template> {
 }
 
 const isNumber = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
+
+/** A name a section's `reads` or `slots` gives: lower camel case, since the generated page uses it as written. */
+const NAME = /^[a-z][A-Za-z0-9]*$/;
+
+/** The findings of one section's data and words. */
+function contentFindings(section: PlanSection, where: string, text: Template["text"]): string[] {
+  const out: string[] = [];
+  if (!Array.isArray(section.reads)) out.push(`${where} names no \`reads\`: the data it reads, or [] for none`);
+  else for (const read of section.reads)
+    if (typeof read !== "string" || !NAME.test(read)) out.push(`${where} reads \`${String(read)}\`, which is no lower camel case name`);
+  if (typeof section.slots !== "object" || section.slots === null || Array.isArray(section.slots))
+    return [...out, `${where} names no \`slots\`: the words it holds, by slot, or {} for none`];
+  for (const [slot, words] of Object.entries(section.slots)) {
+    const max = text?.[slot]?.maxChars;
+    if (!NAME.test(slot)) out.push(`${where} has the slot \`${slot}\`, which is no lower camel case name`);
+    else if (typeof words !== "string" || !words.trim()) out.push(`${where} leaves the slot \`${slot}\` without words`);
+    else if (isNumber(max) && words.length > max) out.push(`${where} writes ${words.length} characters in \`${slot}\`, and it holds at most ${max}`);
+  }
+  return out;
+}
 
 /** The findings of a plan against its template, one line each, in the plan's order. Empty when the plan holds. */
 export function planFindings(plan: Plan, templates: Map<string, Template>): string[] {
@@ -79,6 +105,7 @@ export function planFindings(plan: Plan, templates: Map<string, Template>): stri
       out.push(`${where} is predicted at ${section.screens} screens, and its budget is ${budget.maxScreens}`);
     if (isNumber(budget.maxScreens) && !isNumber(section.screens))
       out.push(`${where} predicts no \`screens\`: its budget is ${budget.maxScreens}, read from the units' size models`);
+    out.push(...contentFindings(section, where, template.text));
   });
   for (const [width, max] of Object.entries(template.head?.maxHeight ?? {})) {
     const predicted = plan.head?.[width];
