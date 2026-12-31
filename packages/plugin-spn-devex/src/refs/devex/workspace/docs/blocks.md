@@ -6,12 +6,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Masthead and opening",
-        "seen": "4c902a0f"
+        "seen": "7e989125"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Blocks over prose",
-        "seen": "48977e53"
+        "seen": "98b3c804"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -21,12 +21,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Each block, once",
-        "seen": "9b4d216d"
+        "seen": "643288f1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Block and fence choice",
-        "seen": "8b07479c"
+        "seen": "9f1afe3f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -46,7 +46,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Dataset in pages",
-        "seen": "3e3aba3c"
+        "seen": "53986ef9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -56,7 +56,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Domain README",
-        "seen": "76be98d9"
+        "seen": "994b7aed"
       }
     ]
   }
@@ -134,6 +134,7 @@ second an explaining page's.
 | `CODE` | a literal | a fence tagged with its language | declarations only for a public shape; two code names in a sentence | `doc-check` (530) |
 | `file=` fence | code that is one file, or part of one | path as title, language as badge | the path from the repository's root | the page writer (532) |
 | `UNIT` | a unit of the design system shown as it draws, on a surface sample page only | a fence tagged `unit`, one tree | one tree; no raw element, no finding left; never on a docs page (`RULE.DEVEX.WORKSPACE.571` · GUIDE) | the page writer (538) |
+| **Skeleton of a built unit** | a unit made of parts a reader places, on a docs page | a `dg` skeleton, each part in its design-system name, and a line naming its showcase page | composites, widgets, containers, layouts and a page only; a single component has none | the page writer (571) |
 | `TREE` | a hierarchy easier read than drawn | a fence tagged `tree`, one path a line, a folder ending in `/`, its note after two spaces | paths and short notes, never sentences | `doc-check` (233, 238) |
 | `COMMAND` | something the reader runs, in a terminal or asks of the agent | a fence tagged `sh` (or `bash`), one command a line, `run=claude` after the tag for a step asked of the agent; in a guide, a step's command. Drawn in a frame: where it runs with a copy button, a quiet `$` never selected or copied, the step's What you see below | one command a line, never a script (a script stays `CODE`); its result is a line, not pasted output | the page script and `doc-check` |
 | `diff` fence | what a file says today and will say | a `diff` fence, with `file=<path>` | an approach page or a preview only | the page writer (532) |
@@ -224,7 +225,7 @@ A page's own sections come from its `##` headings, and a site's one marketing se
 - **Grid or rows:** a grid for a fixed set a reader scans, when every item fits a tile (a name of up to four words, a line of about fifteen words, at most three short facts); rows for anything longer. A set too long for one list takes a panel each.
 - **Two to four things make a table of records; five or more, or seven facts or more, stay a plain table.**
 - **A record needs a name for each item, once.** A table whose first column repeats a name, or has none, stays a table. A column of numbers, owners, states or one-word values stays a table.
-- **Facts are sub-bullets, `  - Key: value`, and records name where they stand** (`RULE.DEVEX.WORKSPACE.563` · GUIDE): `facts=end` for up to three short facts as columns at the row's end under a header row (`name=` heads the main column); the default is under the description, one `Key: value` line or a cell for each key. A longer value or a fourth column under `end` stops the write. `facts=` is for rows only.
+- **Facts are sub-bullets, `  - Key: value`, and records name where they stand** (`RULE.DEVEX.WORKSPACE.563` · GUIDE): `facts=end` for up to three short facts as columns at the row's end under a header row (`name=` heads the main column); the default is under the description, one `Key: value` line or a cell for each key. A longer value or a fourth column under `end` stops the write. In a list `facts=` is for rows only: in a grid, a tile with two or more facts places them at its foot, in columns across its width, `facts=after` keeps them under the description, and a tile with one fact keeps it there.
 - **Codes from a closed set are tags** (`RULE.DEVEX.WORKSPACE.564` · GUIDE): `Owes: [UNIT] [COMPONENT]`, one badge each; a line of tags with no key, `  - [UNIT] [COMPONENT]`, is bare badges, an item's one fact.
 - **Which part of an item?** A short value compared down the list is a fact with `facts=end`. Words that describe the item are its line. What the item prints is a `> ` line under it. A phrase that holds only under a condition is a `~ Label: phrase` line. A sentence-long fact, or more than three facts, goes under the description. A few codes with no name are a line of tags.
 - **The writer holds a list to what it can draw** (`RULE.DEVEX.WORKSPACE.576` · GUIDE): four or more fact keys in rows stop the write, and so does `facts=end` over items that name more than three; `facts=end` with no fact is a finding.
@@ -294,7 +295,7 @@ A word the reader does not know stops the build and is named in the error. A vie
 
 ## A dataset in a page
 
-**A `::dataset` block draws a dataset's records as the table, items or facts block, has no body, and is filled from the seam** (`RULE.DEVEX.WORKSPACE.733` · MUST · check:doc-check). A page that shows records of a dataset needs no copy of them: `::dataset{source="dataset:<dataset>/<TYPE>" view=table columns=name,stage sort=name limit=10}`. The keys are `source` (the dataset link to a record type), `view` (`table`, `rows`, `grid` or `facts`), `columns` (the field codes shown, in order), and `sort`, `limit` and `filter`. A static site's build fills the rows through the seam and refuses a private dataset in a public site, a field the record type does not hold and a link whose target is gone; an app reads the published bundle live. `:::items` draws a list a writer types by hand, and `::dataset` draws records somebody else keeps.
+**A `::dataset` block draws a dataset's records as the table, items or facts block, has no body, and is filled from the seam** (`RULE.DEVEX.WORKSPACE.733` · MUST · check:doc-check). A page that shows records of a dataset needs no copy of them: `::dataset{source="dataset:<dataset>/<TYPE>" view=table columns=name,stage sort=name limit=10}`. The keys are `source` (the dataset link to a record type), `view` (`table`, `rows`, `grid` or `facts`), `columns` (the field codes shown, in order), and `sort`, `limit`, `filter` and `latest`. `latest=CODE:DATE_CODE` keeps one record for each value of the field `CODE`, the newest by `DATE_CODE`, applied after `filter` and before `sort` and `limit`, and leaves out a record with no value for either. A static site's build fills the rows through the seam and refuses a private dataset in a public site, a field the record type does not hold and a link whose target is gone; an app reads the published bundle live. `:::items` draws a list a writer types by hand, and `::dataset` draws records somebody else keeps.
 
 ## Figures, and when a section earns one
 
