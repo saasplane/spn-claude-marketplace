@@ -111,6 +111,9 @@ The `ui` step follows this section for every page a change adds or rearranges. *
 - **Hold each small thing to its rule of content**, and each closed prop to its unit's choice table, through the entry ref's route 3. A state is a badge on the line of facts or at the end of the line, and the normal state shows none. The end of a line holds its actions, a badge, or both. A line that leads to a page shows the arrow where its end holds no action. A field a person enters is `DSForm.Field`, and a field a person reads is `DSDataUnit`.
 - **Style the page with the app's own styles rule** (`refs/support/apps/providers/ts/03-structure.md`, "An app's own styles"). A repeated pattern is a component of the app's own, values come from the design system's tokens, and no selector reaches the design system's insides.
 
+- **Write a module page that several apps show so its words suit every one of them, and let an app that needs other words give its own** (`RULE.SUPPORT.SURFACE.742` · MUST · skill:spn-surface/design). The module's own words name no one app's person, product or trade.
+- **A fix made on one site or page of a type is made on every site and page of that type, samples included** (`RULE.SUPPORT.SURFACE.745` · MUST · skill:spn-surface/review). Fix it in the template, the unit or the data they share, then read every other site of the type before you call it done. A page the developer has approved is reported on, and changed only on their decision.
+
 **Where a unit does not do a thing yet, report the gap, and never build a private copy.** The entry ref's route 3 names what a page writes for each unit on its stack, and what a unit does not do yet.
 
 - **Build the page with what the unit does today.** Where a line of the tree waits for the unit, leave it as the unit draws it.
