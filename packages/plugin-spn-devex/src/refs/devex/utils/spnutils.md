@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/04-utils/01-spnutils.md",
-        "seen": "cff42e7b"
+        "seen": "347da182"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "ad1f50c2"
+        "seen": "84d07bb6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -79,7 +79,7 @@ work around by hand.
 **`spnutils` is a declared contract.** The foundation states the signatures; the Support repository
 realizes them. A realization may extend the contract and may never narrow it.
 
-## Seven groups, one per subject, each with its own door
+## Six groups, one per subject, each with its own door
 
 | Group | Changes | Door — which repos it runs in |
 | --- | --- | --- |
