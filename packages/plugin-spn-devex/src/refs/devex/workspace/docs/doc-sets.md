@@ -5,16 +5,16 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/README.md",
-        "seen": "485040b7"
+        "seen": "5cb191dc"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "4f1d39c3"
+        "seen": "5c9a61c1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Masthead and opening",
-        "seen": "4c902a0f"
+        "seen": "7e989125"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
@@ -23,19 +23,19 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-        "seen": "5ff08648"
+        "seen": "54de6165"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-        "seen": "69344599"
+        "seen": "6830bf00"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
-        "seen": "c0a875c1"
+        "seen": "99898183"
       },
       {
         "path": "spn-foundation/CONCEPT.md",
-        "seen": "ca9d8dd5"
+        "seen": "14fc6cfd"
       }
     ],
     "decisions": [
@@ -51,7 +51,7 @@
 
 # Doc sets — the shape a repository carries
 
-**Source of truth:** the corpus standard (`04-capabilities/01-devex/05-workspace/04-docs/`), with The Docs Tree construct (`02-constructs/01-devex/05-workspace/04-docs.md`) as the standing one-page view. The repository's `CONCEPT.md` sits above both as an outline: it names the domains and areas a tree divides by, and states no rule of its own. Read this file as a restatement of those chapters, adding none of its own. **The book governs**, so where the three disagree the standard wins and this file is regenerated.
+**Source of truth:** the corpus standard (`04-capabilities/01-devex/05-workspace/04-docs/`), with The Docs Tree construct (`02-constructs/01-devex/05-workspace/04-docs.md`) as the standing one-page view. The repository's `CONCEPT.md` sits above both as an outline: it names the domains and subdomains a tree divides by, and states no rule of its own. Read this file as a restatement of those chapters, adding none of its own. **The book governs**, so where the three disagree the standard wins and this file is regenerated.
 
 **A repository has ONE docs tree, and it sits at the repository root.** Its seats divide by the
 domains the repository's own concept names, never by the packages it ships (decision DEC.DEVEX.WORKSPACE.070). A
@@ -130,12 +130,12 @@ The templates in `templates/docs/` carry the same head, so a page copied from on
 
 ## Seats by repository kind
 
-**The seats are the same in every repository, and what a kind of repository puts in them differs.** The numbers, the names and the order never change. Behaviours divide by area and domain exactly as constructs do, with the same numbers.
+**The seats are the same in every repository, and what a kind of repository puts in them differs.** The numbers, the names and the order never change. Behaviours divide by domain and subdomain exactly as constructs do, with the same numbers.
 
 | Repository | `01-purpose/` | `personas.md` | Its docs site |
 | --- | --- | --- | --- |
 | WORKSPACE, an organization's | the organization: why it exists, where it is going, who it serves, what it builds and how it works; one Products domain in `02-constructs/`, with a construct page for each product | the organization's people: the one list for the organization | the organization's site |
-| FOUNDATION, the book | the Foundation product's purpose in six pages, which tell SaaS Plane's whole argument | the people the book serves | the Purpose group and the areas |
+| FOUNDATION, the book | the Foundation product's purpose in six pages, which tell SaaS Plane's whole argument | the people the book serves | the Purpose group and the domains |
 | APPS: platform, launchpad, support | the product's purpose in six pages, in its lead repository; a repository that realizes only part of a product holds one This repository page instead | names only people from the workspace's list | Home opens with that account and links to the product's page in the workspace |
 | INFRA | the same | the same | the same |
 
@@ -143,7 +143,7 @@ A Who cell is always a person. A built repository's behaviour row names the prom
 
 ### Products as constructs
 
-**An organization keeps one workspace repository, and each of its products is a construct in the workspace's one Products domain, never a domain and never an area.** The workspace holds the organization and the map of its products. A product's own purpose, goals, measures, domains and promises live in the product's lead repository, the repository that realizes most of it. A product is never a domain: a domain is a part of one product, such as Orders, and a product has several. So the workspace has one domain, Products, and a page for each product in it, as the book has one page for each construct in a domain.
+**An organization keeps one workspace repository, and each of its products is a construct in the workspace's one Products domain, never a domain and never a subdomain.** The workspace holds the organization and the map of its products. A product's own purpose, goals, measures, domains and promises live in the product's lead repository, the repository that realizes most of it. A product is never a domain: a domain is a part of one product, such as Orders, and a product has several. So the workspace has one domain, Products, and a page for each product in it, as the book has one page for each construct in a domain.
 
 ```text
 docs/01-purpose/README.md · 01-why.md … 06-goals.md        the organization, in six pages
@@ -194,13 +194,13 @@ A docs tree has one pocket, `registers/`, and no artifacts seat. **A release is 
 | `01-purpose/*.md` | the Purpose pages (the book and a workspace repository only) | Purpose |
 | `03-behaviors/personas.md` | *Who it's for*: each person is an item, and each person has a page listing every promise made to them, by domain | Purpose › Who it's for |
 | `03-behaviors/README.md` | *Behaviors*: how a promise reads, the reader's parts only | Purpose |
-| `02-constructs/<area>/README.md` | the area overview | Area |
-| `02-constructs/<area>/<domain>/README.md` | the domain overview, with no counted line for the promises: the Behaviors entry in its menu carries the link | Area › Domain |
-| `02-constructs/…/NN-x.md` | the construct page, with no Behaviors section: the domain's Behaviors entry in the menu holds its promises | Area › Domain › x |
-| `03-behaviors/<area>/<domain>/` | one *Behaviors* page for each domain, last in its menu: a section for each construct, and each promise drawn as an item | Area › Domain |
+| `02-constructs/<area>/README.md` | the domain overview of this book | Domain |
+| `02-constructs/<area>/<domain>/README.md` | the domain overview, with no counted line for the promises: the Behaviors entry in its menu carries the link | Domain › Subdomain |
+| `02-constructs/…/NN-x.md` | the construct page, with no Behaviors section: the domain's Behaviors entry in the menu holds its promises | Domain › Subdomain › x |
+| `03-behaviors/<area>/<domain>/` | one *Behaviors* page for each domain, last in its menu: a section for each construct, and each promise drawn as an item | Domain › Subdomain |
 | a `CHANGELOG_RELEASE` record | one changelog page, drawn from its record by the viewer | Changelog site |
 | a move guide | on the guide site, in its Moves group | Guide site |
-| `04-capabilities/`, `registers/` | capability pages are on no docs site, they are for building; the Rules and Decisions pages are drawn from them, under Reference, by `data site refresh`: the Rules page lists every rule id the book states with its weight and one line, grouped by area and domain, and the Decisions page lists every resolved row of `registers/decisions.md` | Reference › Rules, Decisions |
+| `04-capabilities/`, `registers/` | capability pages are on no docs site, they are for building; the Rules and Decisions pages are drawn from them, under Reference, by `data site refresh`: the Rules page lists every rule id the book states with its weight and one line, grouped by domain and subdomain, and the Decisions page lists every resolved row of `registers/decisions.md` | Reference › Rules, Decisions |
 
 **A promise is drawn as an item, and the item carries only what a reader needs.** The person is the item's eyebrow, the outcome is its title, and what the person sees is its description. A badge appears only when the promise is proved or refused. The promise's id is an anchor and never shows as text.
 
@@ -251,11 +251,12 @@ A repository's reports are the workspace's Insights pages, so `reports` is no si
 
 ## Before the shape — `CONCEPT.md`
 
-**A concept belongs to a repo root, never to a node** (`RULE.DEVEX.WORKSPACE.080` · MUST · check:doc-check) — nodes carry `README.md` alone. The repo's `CONCEPT.md` sits at the repository root and states what the repo *is* — a head (the punchline, the statement and the description, which a site draws as the page's masthead), then the outline Overview, Problem, Vision, The Way, Approach (the boundary as list items), People, Goals, Domains and Start here, the shipping sections where the repo owes them, and a closing section. **Each section is a glance**: a lead sentence, at most one list, small table or figure, and one link to the pocket that holds its depth (`RULE.DEVEX.WORKSPACE.145` · MUST · skill:spn-devex/ideate).
+**A concept belongs to a repo root, never to a node** (`RULE.DEVEX.WORKSPACE.080` · MUST · check:doc-check) — nodes carry `README.md` alone. The repo's `CONCEPT.md` sits at the repository root and states what the repo *is* — a head (the punchline, the statement and the description, which a site draws as the page's masthead), then the outline Overview, Why, Vision, Who, What, How, Goals, Domains and Start here (the boundary lands in `What`), the shipping sections where the repo owes them, and a closing section. **Each section is a glance**: a lead sentence, at most one list, small table or figure, and one link to the pocket that holds its depth (`RULE.DEVEX.WORKSPACE.145` · MUST · skill:spn-devex/ideate).
 
 - **A root marker, not a corpus document.** No metadata block, no tag line — found by its fixed name, walked by no validator.
 - **It links to its pockets and to the outside world, and to nothing below a pocket.** The pockets are the Purpose pages, each domain's overview, the guides and the approach documents that argue it. A concept sits above what realizes it, so it never links to a seat, a chapter, or a node `README`. Cite a decision by id, never by link.
 - **Sections carry status inline** — `DRAFT` · `AGREED` · `REALIZED`. **`FRAME` reads only `AGREED` sections**, which is the gate that stops undecided scope reaching the seats.
+- **The sections from `Overview` to `Start here` are generated** from the Purpose pages and the domain READMEs by `spnutils repo docs concept` (`RULE.DEVEX.WORKSPACE.742` · MUST · skill:spn-devex/build): change what one says on its page and run the command again. The head is kept by hand.
 - It is produced by the **`ideate` skill** and never deleted once realized: the concept stays the standing one-page view, and the seats hold the depth. Ideating a node lands as sections of its repo's concept, never as a file at the node.
 - **Scaffolding a node never creates a concept.** Ask whether the repo's concept needs a section or an edited boundary when a package, app or module is added — never offer the node a concept of its own. This is the most likely wrong turn on a growing repo, because the node feels like the thing being decided.
 
@@ -286,7 +287,7 @@ invents the vocabulary it needs, which is how one noun ends up meaning two thing
 - **Open every folder with `README.md`** — never `INDEX.md`. A seat's README is its **face**: the
   complete distilled answer plus the map of what sits below it, never a bare table of contents.
 - **A seat holding nothing but its face is the compact state, not a defect.**
-- **Number what is ordered; never number what is named.** The seats, the area and domain levels, and
+- **Number what is ordered; never number what is named.** The seats, the domain and subdomain levels, and
   every construct file with the behaviour and capability files carrying its number, are numbered.
   `README.md`, `data-model.md`, `surface-map.md`, `route-map.md`, `schema.sql`, `personas.md`, `registers/`,
   `templates/` and **every package folder in the capabilities seat** are not — a package folder's
@@ -294,7 +295,7 @@ invents the vocabulary it needs, which is how one noun ends up meaning two thing
 - **One level holds numbered folders or numbered files, never both.** A file browser sorts every
   folder above every file, so a mixed level hides the reading order at the one place a reader lands.
 - **Below a domain there are only files.** A construct sits at most three levels under its seat — the
-  area, the domain where an area has domains, then the file. The capabilities seat in a built
+  domain, the subdomain where this book has one, then the file. The capabilities seat in a built
   repository is the one place a fourth level is right, and that level is the package.
 
 ## A seat is never absent
@@ -444,7 +445,7 @@ rather than removing it.
 
 **The spec treatment reaches chapters only.** A seat face is a **map** of what the repository contains — *where does what live*, not *what must this code do*. So is the `04-capabilities/README.md` face, which routes, and so is `data-model.md`, which is a glossary. The seat's job differs by what is being documented: a chapter of a construct yields a spec, an index or an orientation yields a map. **Seat tables are in scope for modality; record tables are not** — glossaries, behavior-row tables, data models, registries and proof-gap tables keep their form. Modality comes from the page, never from a sweeper.
 
-**`group` is the source axis; `area` is the top division of a seat.** A group is a published top-level source folder, and it is now the **symbol index's** vocabulary alone — the capabilities seat stopped sharing it the moment a chapter became named for a construct, and what carries the source-folder axis is the generated index on a node's own `README.md` (`RULE.DEVEX.WORKSPACE.138` · GUIDE). An **area** is a folder, and the same areas divide all three *What* seats alike, so one number names the model, the rows and the standard of one thing. **The foundation has four — `01-devex` · `02-support` · `03-platform` · `04-launchpad` — and it is the only repository that divides this way** (`RULE.DEVEX.WORKSPACE.131` · GUIDE); every other repository divides by domain with no area above it. Three rules bound the level: the concept names the areas, every seat that divides by domain divides the same way or none does, and **an area with no sub-areas holds its topic files directly** rather than a single child folder. **An area is a folder**, and `RULE.DEVEX.WORKSPACE.084` states it as one.
+**`group` is the source axis; a domain is the top division of a seat.** A group is a published top-level source folder, and it is now the **symbol index's** vocabulary alone — the capabilities seat stopped sharing it the moment a chapter became named for a construct, and what carries the source-folder axis is the generated index on a node's own `README.md` (`RULE.DEVEX.WORKSPACE.138` · GUIDE). A **domain** is a folder, and the same domains divide all three *What* seats alike, so one number names the model, the rows and the standard of one thing. **This book has four — `01-devex` · `02-support` · `03-platform` · `04-launchpad` — and it is the only repository that divides its domains into subdomains** (`RULE.DEVEX.WORKSPACE.131` · GUIDE); every other repository divides by domain alone. Three rules bound this: the concept names the domains, every seat that divides by domain divides the same way or none does, and **a domain with no subdomains holds its topic files directly** rather than a single child folder. **A domain of this book is a folder**, and `RULE.DEVEX.WORKSPACE.084` states it as one.
 
 ## The artifacts pocket — concept, overview, construct page
 
@@ -531,7 +532,7 @@ paragraph stands between the head and `## Overview`.
 | **Concept page** (`concept-overview.html`) | the benefit line | the what line | what the plane is · why read this page first · how it is laid out |
 | **concept** (`CONCEPT.md`) | the head's bold punchline | the head's statement, the paragraph after it | the head's description, the paragraph after that. All three leave the body |
 | **repository overview** | the repository's benefit line | the repository's what line | what this repository holds · why read on · how it is laid out |
-| **concept overview** (one reading path, `<name>-overview.html`) | the area's benefit line | the area's what line | what this area covers · why read on · what the pages below cover |
+| **concept overview** (one reading path, `<name>-overview.html`) | the domain's benefit line | the domain's what line | what this domain covers · why read on · what the pages below cover |
 | **construct** | the construct's name | its one-line promise | what it is · why read this page · how the page runs |
 | **report** | its name, such as *Progress report* | the question it answers, naming the repository by its folder name | what was counted, with no number · when to read it |
 | **approach** | the page's name | the decision it plans | what changes · why read it · how the page runs |
@@ -590,9 +591,9 @@ kind: a good example beside a poor one shows the difference faster than the rule
 | Page kind | Title | Description | Summary |
 | --- | --- | --- | --- |
 | **construct** — the workstream | *The Workstream* | *Your work stays together in one folder, even after you close the window you started it in.* | *A workstream is a folder that holds one piece of work, from the first idea until you close it. Read this before you start a change that will take more than one working session. The page explains how the folder is named, how it moves between waiting, open and closed, and what is checked before you can close it.* |
-| **Concept page** — the foundation's | *Launch and scale SaaS products on one foundation, with AI agents.* | *The AI-native, DevEx-first foundation for building and launching secure, scalable, compliance-ready SaaS products.* | *Every stage from the first idea to production comes ready, so your team spends its time on what your customers will love. Read this page first to see how the parts fit together before you open any of them. Each area below links to the page that explains it in full.* |
+| **Concept page** — the foundation's | *Launch and scale SaaS products on one foundation, with AI agents.* | *The AI-native, DevEx-first foundation for building and launching secure, scalable, compliance-ready SaaS products.* | *Every stage from the first idea to production comes ready, so your team spends its time on what your customers will love. Read this page first to see how the parts fit together before you open any of them. Each domain below links to the page that explains it in full.* |
 | **concept overview** — `devex-agent-overview.html` | *The agent is a member of the team, not a tool beside it.* | *The SaaS Plane DevEx Agent: what it is, what you can ask it to do, and how it works in your folder.* | *This page explains the coding agent that works with you in this workspace. Read it before you install the agent or ask it for anything. The pages below cover how a session opens, the skills it runs, and the roles it looks through.* |
-| **repository overview** — `spn-support-ts` | *Every app starts from the same shape.* | *The TypeScript backbone every SaaS Plane app is built on.* | *This repository holds the TypeScript libraries and the command-line tool that every SaaS Plane application is built from. Read this page to find the part you need before you open its code. Each area below links to its own page.* |
+| **repository overview** — `spn-support-ts` | *Every app starts from the same shape.* | *The TypeScript backbone every SaaS Plane app is built on.* | *This repository holds the TypeScript libraries and the command-line tool that every SaaS Plane application is built from. Read this page to find the part you need before you open its code. Each domain below links to its own page.* |
 | **approach** — `plain-language-approach.html` | *Plain Language* | *Decides how every page in the book opens, and how the agent talks to you.* | *This page plans a change to how the book's pages open and to what the agent says when you open a new window. Read it before you review the work it lists. Why comes first, then what changes, then how the work runs.* |
 | **report** — the Progress report of `spn-support-ts` | *Progress report* | *How far has spn-support-ts got: how much is written, built and proved?* | *This report shows how many of the things this repository promises to do are written down, built and proved by a test that passed, and which are not yet. Read it before a release, or when you want to know what is still unproven.* |
 
@@ -605,7 +606,7 @@ kind: a good example beside a poor one shows the difference faster than the rule
 | construct | Summary | *Arcs, orders and samples sit together here until the close gate passes.* | it opens with a book word (arc) that nothing explains, and it never says why you would read on |
 | Concept page | Title | *Ship at warp speed.* | a slogan and a figure of speech, and it names no gain a reader can check |
 | Concept page | Description | *One plane, zero plumbing, infinite scale.* | figures of speech, and it never says what the thing is |
-| Concept page | Summary | *Four areas and twelve domains, each a node with its own seats.* | it opens with a count, and two book words (node, seat) that nothing explains |
+| Concept page | Summary | *Four domains and twelve subdomains, each a node with its own seats.* | it opens with a count, and two book words (node, seat) that nothing explains |
 | overview | Title | *Agents, reimagined.* | a slogan, and it names no gain a reader can check |
 | overview | Description | *The agent wears the lens, and the workspace wears the window.* | a figure of speech, and a book word (lens) that nothing explains |
 | overview | Summary | *Seven nodes share one window, and every seat has the same shape.* | it opens with a count, and two book words (node, seat) that nothing explains |
@@ -725,6 +726,8 @@ reading. It says at the start who it is for and what the reader can do after rea
 each word on first use in words the reader already has, and tells a first-time reader what to
 unlearn.
 
+**A domain's icon and hue are picked by what the domain is about** (`RULE.DEVEX.WORKSPACE.817` · MUST · skill:spn-devex/build). The icon shows the domain's subject, sibling domains take different hues and icons, red, orange and gold mark only a subject of risk or failure, and a mark once picked stays: adding, removing or reordering a domain never changes another's.
+
 **A domain overview runs in one order**:
 
 1. **Overview** — the reading path in a paragraph, and what you can decide after reading it.
@@ -745,14 +748,14 @@ A domain overview and a construct page carry no *What people can do* or *Next* s
 
 **The Concept page is the concept at reading depth.** Its Overview takes each promise the Summary makes, one
 subsection each. The concept's narrative sections follow as they are, each with its figure. Then one
-section per area, then Glossary, then Where to go next.
+section per domain, then Glossary, then Where to go next.
 
-- **An area section explains the area before it hands out any tile** — what the area is, why it
+- **A domain section explains the domain before it hands out any tile** — what the domain is, why it
   divides as it does and who reads it — with a figure where seeing is faster. Tiles alone are not a
   section.
-- **Each sub-area carries a *How to read it* line for a first-time reader**: the one thing to know or
+- **Each subdomain carries a *How to read it* line for a first-time reader**: the one thing to know or
   unlearn before choosing, then for each reading path what it covers, when you read it and what you
-  can decide after it. A sub-area with one reading path ends in one door under its text; one with
+  can decide after it. A subdomain with one reading path ends in one door under its text; one with
   several ends in one tile per path.
 - **A Concept page's Glossary is written by hand, one item cell per term: the term in bold, then what it
   means.** The term links to the page that defines it. There is no *Contract term* fact; the site's one generated
@@ -1104,15 +1107,15 @@ So a document routinely exists **before** the thing it describes, carrying 🔮 
 
 A rule lives in its chapter, with its id on it. A **governing node** carries `registers/` and keeps there only what a chapter cannot hold: a choice weighed against another, a reversal, and a conflict between the book and the code. The register **self-shrinks** — an open item is a card with a recommendation, and the moment it is decided the card compresses to a row.
 
-**Every id names its kind, the place it lives and its number**: `RULE.<AREA>.<DOMAIN>.<NNN>` for a rule the book states, `DEC.<AREA>.<DOMAIN>.<NNN>` for a register row, and `RULE.<DOMAIN>.<GROUP>.<NNN>` for a repository's own rule. `RULE` and `DEC` share one number line for each place. In any other repository the domain is the name the repository declares in `spn.devex.repo.json`, in capitals with its spaces as underscores, never its folder or its stack, and the group is a folder of its own `docs/02-constructs/` tree, written in capitals and without its number — a register never invents a classification of its own.
+**Every id names its kind, the place it lives and its number**: `RULE.<DOMAIN>.<SUBDOMAIN>.<NNN>` for a rule the book states, `DEC.<DOMAIN>.<SUBDOMAIN>.<NNN>` for a register row, and `RULE.<DOMAIN>.<GROUP>.<NNN>` for a repository's own rule. `RULE` and `DEC` share one number line for each place. In any other repository the domain is the name the repository declares in `spn.devex.repo.json`, in capitals with its spaces as underscores, never its folder or its stack, and the group is a folder of its own `docs/02-constructs/` tree, written in capitals and without its number — a register never invents a classification of its own.
 
 | Repository | The place | Its ids | For example |
 | --- | --- | --- | --- |
-| The foundation | an area, a domain, then its number | `RULE` or `DEC`, area, domain, number | `RULE.DEVEX.AGENT.049`, `DEC.SUPPORT.APPS.034` |
+| The foundation | a domain, a subdomain, then its number | `RULE` or `DEC`, domain, subdomain, number | `RULE.DEVEX.AGENT.049`, `DEC.SUPPORT.APPS.034` |
 | Every other repository | the domain it declares, then a group | `RULE`, domain, group, number | `RULE.PLATFORM.IAM.004`, `RULE.SUPPORT.SERVER.009` |
 
 - **The place stops at the domain or the group, never the construct or the chapter.** A rule's id is written once, at the end of its sentence in its chapter, as `(rule RULE.<…>)`; everything else cites it bare, never as a link.
-- **The number is per place**, so places grow without colliding, and `spn-devex docs id take <AREA.DOMAIN>` prints the next one. A place belongs to the repository whose chapters state its rules, and the command answers from that repository and refuses the place in any other. **An id is never reused**, and gaps in a sequence are expected; a row holding none of the three cases is removed, and its number is never reissued.
+- **The number is per place**, so places grow without colliding, and `spn-devex docs id take <DOMAIN.SUBDOMAIN>` prints the next one. A place belongs to the repository whose chapters state its rules, and the command answers from that repository and refuses the place in any other. **An id is never reused**, and gaps in a sequence are expected; a row holding none of the three cases is removed, and its number is never reissued.
 - **A row states present truth, and never names what it replaced.** No supersession clause, no amendment notice, and no pointer to the row that used to answer.
 - **Update the row in place, at its own address.** A row is never annotated or struck through — it is rewritten so it states what is true now, and the old wording lives in git history. A standing row that says something no longer true is worse than no row.
 
