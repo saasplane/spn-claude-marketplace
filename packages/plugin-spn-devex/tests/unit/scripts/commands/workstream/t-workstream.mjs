@@ -852,13 +852,19 @@ console.log("\n=== workstream close — a worktree of the workstream that still 
   const refusedDirty = cli(w.root, ["workstream", "close", "031"]);
   ok("[MKT.SCRIPTS.754] red: a worktree with uncommitted work holds the close", refusedDirty.code === 1 && /has uncommitted changes/.test(refusedDirty.out), refusedDirty.out);
   rmSync(join(tree, "b.txt"));
-  const refusedClean = cli(w.root, ["workstream", "close", "031"]);
-  ok("[MKT.SCRIPTS.754] red: a merged and clean worktree still holds the close and names `spnutils workspace worktree remove 031`",
-    refusedClean.code === 1 && /is merged and clean/.test(refusedClean.out) && refusedClean.out.includes("spnutils workspace worktree remove 031"), refusedClean.out);
-  rmSync(tree, { recursive: true });
+  at(tree, "checkout", "-q", "-b", "feat/031-probe");
+  writeFileSync(join(tree, "c.txt"), "c\n");
+  at(tree, "add", "c.txt");
+  at(tree, ...identity, "commit", "-q", "-m", "c");
+  at(tree, "push", "-q", "origin", "HEAD:feat/031-probe");
+  const refusedUnmerged = cli(w.root, ["workstream", "close", "031"]);
+  ok("[MKT.SCRIPTS.754] red: a pushed worktree no permanent branch holds keeps the close, and names `spnutils workspace worktree remove 031`",
+    refusedUnmerged.code === 1 && /holds commits no permanent branch has/.test(refusedUnmerged.out) && refusedUnmerged.out.includes("spnutils workspace worktree remove 031") && existsSync(tree), refusedUnmerged.out);
+  at(tree, "push", "-q", "origin", "HEAD:develop");
   const passed = cli(w.root, ["workstream", "close", "031"]);
   // The fixture's arc is not terminal, so the gate may still hold the close; what is asserted is that the worktree no longer does.
-  ok("[MKT.SCRIPTS.754] green: with the set removed the close no longer names a worktree", !/worktree/.test(passed.out), passed.out);
+  ok("[MKT.SCRIPTS.754] green: a clean and merged set no longer holds the close", !/worktree of this workstream/.test(passed.out), passed.out);
+  ok("[MKT.SCRIPTS.754] green: a close that is refused elsewhere removes no worktree", passed.code === 0 || existsSync(tree), passed.out);
 }
 
 console.log("\n=== a proof row lands on a full run of the same tree; on a moved tree the refusal names only the entries whose files changed");

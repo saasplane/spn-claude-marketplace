@@ -3,12 +3,18 @@
 // lays it out (`records/<code in lowercase with dashes>/<id>.json`, a member set as JSON or else as text, a text member's `@<file>` copied to `<id>/<member>.md`
 // and held as `file:<member>.md`), refuses an add of an id its folder holds and an update of one it does not, and records each call in `spnutils-calls.jsonl`
 // beside the records so a case can read what was asked. It checks no contract: `t-records-dataset.mjs` runs the same commands against the real one.
-import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
 const [group, noun, verb, dataset, code, ...rest] = process.argv.slice(2);
 // `workstream close` asks the machine store for the workstream's local builds: the stand-in's store holds none.
 if (group === "store" && noun === "show") { console.log(JSON.stringify({ builds: [] })); process.exit(0); }
+// The close removes a clean, merged set through `workspace worktree remove <number>`: the stand-in removes the fixture's.
+if (group === "workspace" && noun === "worktree" && verb === "remove") {
+  const sets = join(process.cwd(), ".worktrees");
+  for (const name of readdirSync(sets)) if (name.startsWith(`${dataset}-`)) rmSync(join(sets, name), { recursive: true, force: true });
+  process.exit(0);
+}
 if (group !== "data" || noun !== "record" || !["add", "update", "append"].includes(verb)) { console.error(`the stand-in runs only data record add|update|append, not ${process.argv.slice(2).join(" ")}`); process.exit(2); }
 if (verb === "append") {
   // The lines go to the part their record type is partitioned by (a login's for usage, else a workstream's), listed in `files.jsonl`; a held id is refused.
