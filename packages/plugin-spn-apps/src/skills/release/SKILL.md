@@ -9,11 +9,11 @@ description: Publish this repository's releasable projects, in lockstep, through
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "2f05ff25"
+        "seen": "24100fd8"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "2b7f3c19"
+        "seen": "55314b43"
       }
     ]
   }
