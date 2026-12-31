@@ -133,5 +133,17 @@ console.log("\n=== the rules block writes a rule only when it has words, and fol
   ok("[MKT.SCRIPTS.525] a step's block still sits under its title", under.indexOf("## The rules this step holds") < under.indexOf("The first step."));
 }
 
+{
+  const ws = join(BASE, "doubled");
+  const put = (path, body) => { mkdirSync(dirname(join(ws, path)), { recursive: true }); writeFileSync(join(ws, path), body); };
+  const mark = (id, sentence, level = " · MUST · short") => `**${sentence}** (rule RULE.DEVEX.AGENT.${id}${level}).\n\n`;
+  put("book/docs/04-capabilities/a.md", mark(901, "A service keeps one pool") + mark(902, "One rule, said twice") + mark(903, "Stated in the capability"));
+  put("book/docs/04-capabilities/b.md", mark(901, "The path is set on the role") + mark(902, "One rule, said twice") + "A line that cites it (rule RULE.DEVEX.AGENT.901).\n\nAnd one with its level and no statement (rule RULE.DEVEX.AGENT.901 · MUST · short).\n");
+  put("book/docs/02-constructs/c.md", mark(903, "The construct says it in its own words"));
+  const found = restates.doubledRules(ws);
+  ok("[RULE.DEVEX.AGENT.90118] one id given to a second rule is reported with both places", found.length === 1 && found[0].includes("RULE.DEVEX.AGENT.901") && found[0].includes("04-capabilities/a.md:1") && found[0].includes("04-capabilities/b.md:1"), found.join("\n"));
+  ok("[RULE.DEVEX.AGENT.90118] a citation, the same sentence again and a construct's own wording are not a second rule", !found.join(" ").includes("AGENT.902") && !found.join(" ").includes("AGENT.903"), found.join("\n"));
+}
+
 console.log(failed ? `\n  ${failed} of ${total} FAILED — restates` : `\n  all ${total} passed — restates`);
 process.exit(failed ? 1 : 0);
