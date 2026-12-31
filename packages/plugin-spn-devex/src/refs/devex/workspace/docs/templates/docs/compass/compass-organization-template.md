@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/compass/compass-organization-template.md",
         "section": null,
-        "seen": "609b7a14"
+        "seen": "2cb6cf86"
       }
     ]
   },
@@ -22,7 +22,7 @@
       {
         "heading": "Accounts and tools",
         "required": true,
-        "note": "Above the environment switch. Doors, `:::items{view=grid}`: one door for each account and tool the organization uses, with its full address."
+        "note": "Above the environment switch. Doors, `:::items{view=grid}`: one door for each tool the organization uses, with its full address. The build adds the estate providers' doors before them: cloud sign-in, source control, email and domains."
       },
       {
         "heading": "Repositories",
@@ -72,10 +72,11 @@
 <!-- THE ORGANIZATION'S COMPASS: the file `docs/02-constructs/compass.md`, a root entry beside Concept. -->
 
 ## Accounts and tools
-<!-- ABOVE THE SWITCH. What does not change by environment stands here, before the tabs. DOORS: the main places. -->
+<!-- ABOVE THE SWITCH. What does not change by environment stands here, before the tabs. DOORS: the main places.
+     Write the tools only. The build adds the doors of the estate's providers (cloud sign-in, source control, email, domains). -->
 
 :::items{view=grid}
-- [**{{Account or tool}}**]({{full URL}}) — {{One line: what the organization uses it for.}}
+- [**{{Tool}}**]({{full URL}}) — {{One line: what the organization uses it for.}}
 :::
 
 ## Repositories
@@ -97,7 +98,9 @@
 :::
 ::::
 
-<!-- THE SWITCH. One tabs block, its look a switch, one tab for each environment (Local, Live …). Every section below sits inside a tab. -->
+<!-- THE SWITCH. One tabs block, its look a switch, one tab for each environment (Local, Live …). Every section below sits inside a tab.
+     A tab named for a setup of the estate (Dev, Live) becomes that environment's tab, `Live · IN`: the build opens it on its facts and
+     makes a tab for each declared environment the file writes none for. Never type a region, a size or a hosting. -->
 
 ::::::tabs{look=switch group=compass}
 :::::tab[Local]
