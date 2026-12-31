@@ -91,8 +91,8 @@ A change is done and you are about to commit it, or a branch is about to go to o
 
 ## Done when
 
-`push-tiers` refuses a `git push` with no whole green run at the tree, and `commit-by-path`, `commit-staged` and `permanent-branch` read the commit. They read the call text only, so a push inside a script is not seen; no check reads Prettier on Markdown yet.
+`push-tiers` refuses a `git push` with no whole green run at the tree, and `commit-by-path`, `commit-staged` and `permanent-branch` read the commit. They read the call text only, so `shell-refusals` refuses a push or a commit inside a script, and Prettier on a Markdown file.
 
 ## Why
 
-On 12-21 pushes ran from inside `ship-*.sh` scripts, where no hook reads them, and Prettier was run on Markdown because the push gate asks every changed file of a TypeScript node to be formatted. Both slipped through the one gate that reads only the typed call.
+On 12-21 pushes ran from inside `ship-*.sh` scripts, where no hook reads them, and Prettier was run on Markdown because the push gate asks every changed file of a TypeScript node to be formatted. Both slipped through the one gate that reads only the typed call, so both are now refused where they are called.
