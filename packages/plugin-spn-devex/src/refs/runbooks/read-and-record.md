@@ -2,7 +2,7 @@
 {
   "id": "read-and-record",
   "type": "RUNBOOK",
-  "title": "Read once and record what was read",
+  "title": "Read and Record",
   "stage": "build",
   "owner": "spn-devex",
   "version": 6,
@@ -51,14 +51,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/read-and-record.md",
         "section": null,
-        "seen": "c91fb7ac"
+        "seen": "129df7af"
       }
     ]
   }
 }
 -->
 
-# Read once and record what was read
+# Read and Record
 
 `Runbook: build · spn-devex · v6`
 

@@ -2,7 +2,7 @@
 {
   "id": "door",
   "type": "RUNBOOK",
-  "title": "Open the door of an empty workspace",
+  "title": "Empty Workspace Door",
   "stage": "ideate",
   "owner": "spn-devex",
   "version": 1,
@@ -56,14 +56,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/door.md",
         "section": null,
-        "seen": "bb3cf327"
+        "seen": "27b24b6c"
       }
     ]
   }
 }
 -->
 
-# Open the door of an empty workspace
+# Empty Workspace Door
 
 `Runbook: bootstrap · spn-devex · v1`
 

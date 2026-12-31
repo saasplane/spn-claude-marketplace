@@ -2,7 +2,7 @@
 {
   "id": "site-refresh-deploy",
   "type": "RUNBOOK",
-  "title": "Refresh and deploy a site",
+  "title": "Site Refresh Deploy",
   "stage": "deliver",
   "owner": "spn-devex",
   "version": 2,
@@ -49,14 +49,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/site-refresh-deploy.md",
         "section": null,
-        "seen": "5470239d"
+        "seen": "d023298e"
       }
     ]
   }
 }
 -->
 
-# Refresh and deploy a site
+# Site Refresh Deploy
 
 `Runbook: deliver · spn-devex · v2`
 

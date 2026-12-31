@@ -2,7 +2,7 @@
 {
   "id": "helper-rules",
   "type": "RUNBOOK",
-  "title": "Hold a helper to its rules",
+  "title": "Helper Rules",
   "stage": "build",
   "owner": "spn-devex",
   "version": 2,
@@ -61,14 +61,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/helper-rules.md",
         "section": null,
-        "seen": "06ccef03"
+        "seen": "fa504fb6"
       }
     ]
   }
 }
 -->
 
-# Hold a helper to its rules
+# Helper Rules
 
 `Runbook: build · spn-devex · v2`
 

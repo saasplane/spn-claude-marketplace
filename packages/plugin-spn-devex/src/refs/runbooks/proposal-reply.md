@@ -2,7 +2,7 @@
 {
   "id": "proposal-reply",
   "type": "RUNBOOK",
-  "title": "Reply to a shape in chat",
+  "title": "Chat Shape Reply",
   "stage": "ideate",
   "owner": "spn-devex",
   "version": 2,
@@ -55,14 +55,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/proposal-reply.md",
         "section": null,
-        "seen": "17507bd3"
+        "seen": "c8464df0"
       }
     ]
   }
 }
 -->
 
-# Reply to a shape in chat
+# Chat Shape Reply
 
 `Runbook: ideate · spn-devex · v2`
 
