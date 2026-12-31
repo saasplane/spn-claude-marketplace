@@ -495,7 +495,7 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **The layer of a unit decides its frame, and a block refuses an attribute its layer does not take** (`RULE.DEVEX.WORKSPACE.691` · MUST · skill:spn-surface/design)
 - **A Surface block takes its data only from the dataset, and an ask the dataset cannot answer adds a row to it** (`RULE.DEVEX.WORKSPACE.692` · MUST · skill:spn-surface/design)
 - **A Surface block of one repository never names another repository's units, and a design may stand anywhere** (`RULE.DEVEX.WORKSPACE.693` · MUST · skill:spn-surface/design)
-- **A reports page runs Goals, then Work, then its evidence, each its own `##`, and fills the whole width** (`RULE.DEVEX.WORKSPACE.701` · MUST · skill:spn-surface/design)
+- **A reports page runs Goals, Work, then its evidence sections, each its own `##`, at full width with no side column** (`RULE.DEVEX.WORKSPACE.701` · MUST · skill:spn-surface/design)
 - **A goal is a container whose item header holds the code as the eyebrow, the title, the facts and the description, and whose body is its KPI cards and then its work strip** (`RULE.DEVEX.WORKSPACE.703` · MUST · skill:spn-surface/design)
 - **On every site kind a name with a tooltip renders as plain text, and an ⓘ goes only on a fact key or a column heading** (`RULE.DEVEX.WORKSPACE.706` · MUST · skill:spn-surface/design)
 - **On every site kind the FOR line is a facts grid under the description, its readers drawn as tags; on the Workstreams, Insights and Surface sites every set-valued name in a facts grid is a tag too** (`RULE.DEVEX.WORKSPACE.707` · MUST · skill:spn-surface/design)
@@ -827,3 +827,4 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **A page plan is read against its page kind's template before any code is written** (`RULE.SUPPORT.SURFACE.721` · MUST · skill:spn-surface/design)
 - **An example names sample records by id** (`RULE.SUPPORT.SURFACE.722` · MUST · skill:spn-surface/design)
 - **A case's name is two or three words** (`RULE.SUPPORT.SURFACE.741` · MUST · skill:spn-surface/design)
+- **A module page that several apps show is written so its words suit every one of them, and an app that needs other words gives its own** (`RULE.SUPPORT.SURFACE.742` · MUST · skill:spn-surface/design)

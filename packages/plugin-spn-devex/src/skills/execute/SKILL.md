@@ -72,6 +72,7 @@ A helper told to write a page writes it by [`refs/devex/workspace/docs/writing-a
 - **A decision about a deliverable is answered only with its lenses' findings recorded** (`RULE.DEVEX.AGENT.242` · MUST · skill:spn-devex/execute)
 - **Each direction, answer or correction becomes a decision in the same reply, and the stop hook checks it** (`RULE.DEVEX.AGENT.243` · MUST · skill:spn-devex/execute)
 - **Each step a proposal shows is written into its one proposal file in the same turn, every line marked, and the go builds only from those lines** (`RULE.DEVEX.AGENT.248` · MUST · skill:spn-devex/execute)
+- **An order reads each file's row, and its REVIEW step is not done while a finding has no answer** (`RULE.DEVEX.AGENT.254` · MUST · skill:spn-devex/execute)
 - **Ideating owes nothing, and once it stops, any edit runs against a row that already exists** (`RULE.DEVEX.WORKSPACE.065` · MUST · skill:spn-devex/execute)
 - **Every order states three things, in its own words** (`RULE.DEVEX.WORKSPACE.226` · MUST · skill:spn-devex/execute)
 - **A whole tier is a state, and no run is made to reach it** (`RULE.DEVEX.WORKSPACE.245` · MUST · skill:spn-devex/execute)
