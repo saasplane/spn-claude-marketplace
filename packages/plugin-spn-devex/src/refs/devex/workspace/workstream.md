@@ -116,7 +116,7 @@ Every stage of the work runs read, discuss, write and prove: the one table of th
 | Order | `PLANNED`, `RUNNING`, `HELD`, `LANDED`, `STOPPED` |
 | Release | `PLANNED`, `APPROVED`, `SHIPPED` |
 
-**Only the records move a status, never a word on a page** (`RULE.DEVEX.WORKSPACE.058` · MUST · check:arc-status) (`RULE.DEVEX.WORKSPACE.307` · MUST · check:arc-status). A change runs because an order of it was claimed, and it lands because its orders did.
+**Only the records move a status, never a word on a page** (`RULE.DEVEX.WORKSPACE.058` · MUST · check:arc-status). A change runs because an order of it was claimed, and it lands because its orders did.
 
 **Two rules run through every step.** Nothing is held only in the conversation. And the agent never
 waits inside a step it can finish: it stops for a question only the developer can answer, or for a
@@ -129,6 +129,7 @@ session boundary.
 1. **Find the workstream.** The first message, or the handover's `continue:` line, names it. Several may be open: work on the one that was named, and ask nothing about the others.
 2. **Read the list, the open decisions and the standing directions** before a status, a "ready" or a next step. Compare the model you run on with the one a handover names, and say so in one line where they differ.
 3. **Say where the work stands**: the workstream, its status, what is open, and what you do next.
+   A suggestion parked with the mark that it changes how you work is shown once at the start, until it is decided or dropped (`RULE.DEVEX.WORKSPACE.503` · MUST · check:orientation). (🚧 the mark is read from the old shape's file today: in a workstream of records, read the parked suggestions yourself.)
 4. **Take up the first order in its turn** that is not landed. Nothing that landed is done again.
 
 **A standard that was corrected is not live yet.** A chapter reaches a session only once it is
@@ -280,6 +281,8 @@ You do not need the changes, the orders or the sizes: shaping finds those. At th
 
 **A workstream's page has the same reader as a repository's `docs/`, and it follows the same four rules whole.** That reader is a builder of any lens, so the page says *you*, never *the developer* (`docs/doc-sets.md`, § *One reader*). It shows no rule id in running text. It explains each house word where it first appears. And it names its reader, with a partner as the default. **What an order, a step, a brief or a log holds is written for you and stands on no page.**
 
+**Each subject has one page, written from its template when its first deliverable is written** (`RULE.DEVEX.WORKSPACE.254` · MUST · check:workstream-owner), and no preview stands beside it. **While the shape is discussed, a find stays on the page it belongs to, and no change opens until the decision it rests on is answered** (`RULE.DEVEX.WORKSPACE.519` · MUST · skill:spn-devex/ideate): a handover written then names the finds and what they wait on, and never tells the next window to open a change for each.
+
 **A page is written for the developer, who reads it to understand, decide and approve** (`RULE.DEVEX.WORKSPACE.697` · MUST · skill:spn-devex/build) (`RULE.DEVEX.WORKSPACE.225` · MUST · check:doc-check). It holds the problem, the decision, the options weighed and what each costs, in plain words.
 
 **What each file holds is decided by its reader** (`RULE.DEVEX.WORKSPACE.240` · GUIDE). A page holds enough for the developer to decide from, and no more: every decision that sets a shape has its part there before any code. A sample or a brief holds what removes the agent's second question. **The developer never sees a decision that reaches code before it reaches the page.** A page that holds the plan is too thick, and a brief that leaves you asking is too thin.
@@ -309,6 +312,8 @@ You do not need the changes, the orders or the sizes: shaping finds those. At th
 **A sample is the thing itself, never a page about it** (`RULE.DEVEX.WORKSPACE.200` · MUST · check:workstream-state). It is a real file of the kind the work produces, in its own format, and it follows the current standard for its kind: an edit to one checks that first, and a standard that lands under it adds a step to cut it again (`RULE.DEVEX.WORKSPACE.546` · MUST · skill:spn-devex/ideate). An edit to a surface page's sample first asks whether the page is rendered from its tree or copied from the running page, and makes it that way (`RULE.DEVEX.WORKSPACE.547` · MUST · skill:spn-surface/review).
 
 **A change to how something looks is made in the sample or on the Surface site first, as often as the developer likes, with no test** (`RULE.DEVEX.WORKSPACE.274` · MUST · check:workstream-state). It reaches code once they said go on it, and is built once, with its tests once.
+
+**A sample is saved with the deliverable it belongs to** (`RULE.DEVEX.WORKSPACE.200` · MUST · check:workstream-state) (`RULE.DEVEX.WORKSPACE.224` · MUST · short), because one kept only in chat is gone when the window closes. **Work that changes several pages of a surface, or gathers finds shared as screenshots, keeps each page as a sample of its own under its deliverable** (`RULE.DEVEX.WORKSPACE.520` · GUIDE): writing, naming and retiring them is yours, and a sample draws the changes already decided, never today's code as it stands.
 
 **You pick the form in which a thing is shown, and the developer's word overrides it — MUST** (`RULE.DEVEX.WORKSPACE.201` · MUST · skill:spn-devex/ideate): lines that change, a layout, a diagram, a whole file, or what a command prints. In chat where they say *show it here* or where a few lines do; a page or a sample where it must be seen to be judged.
 
@@ -473,6 +478,8 @@ them this way:
 of work against each other.** `refs/devex/agent/lenses.md` states both, and
 `refs/devex/agent/agent.md` says where one piece of work runs, by its cost.
 
+**No plan file is kept beside an order** (`RULE.DEVEX.WORKSPACE.227` · MUST · check:workstream-state): its steps are the plan, and a trap, a set or a move table stands in its brief or its patch.
+
 ### An order carries what its steps act on
 
 **An order is a brief, not a summary.** You are reading it without having been in the room when it was argued, so everything you need has to be in front of you, and the same is true of whoever picks it up after you.
@@ -585,6 +592,8 @@ bring the developer only results and real decisions.
 ### An order is one delegated execution, and every order follows the same rules
 
 **An order's folder holds its brief, its report and its `patch/`.** `go write <workstream>` writes the brief of each waiting order, and `order brief <order>` writes one, from its steps, its entries and the decisions they carry. **A helper is briefed only from its order** (`RULE.DEVEX.WORKSPACE.457` · MUST · check:pretooluse): work it lacks is added to the order as a step first, never typed into a brief. `workstream report write <order>` folds the report held there. What a helper needs only while it works stays in the session's scratch folder, outside every repository, and is never committed; what must outlive the work goes into the report or the patch.
+
+**A page's text is the one `body.md` of its record, an order's brief and report stand beside the order, and nothing else is kept in a workstream's folders** (`RULE.DEVEX.WORKSPACE.262` · MUST · check:workstream-owner).
 
 **The rules an agent follows while it carries out an order are stated once, here — MUST** (`RULE.DEVEX.WORKSPACE.186` · GUIDE). An order cites this section by its name, and it names decisions, rules and facts by id, never copying a ruling or the developer's words.
 
@@ -741,11 +750,15 @@ replies. Choosing costs the work built on the choice.
 
 A claim does not start a held order: it leaves it `HELD`. An order cut short for good is stopped, `order stop --reason`, and never runs again. A step you began and put down is not marked done: say on the hold what already reached its files, what did not, and what nobody may touch.
 
+**A turn that ends with a step ready or a report waiting to be folded, and no open question, is told the next step** (`RULE.DEVEX.WORKSPACE.462` · MUST · check:stop). The note is for you, before the developer sees the reply, and it blocks nothing: take the step.
+
 **While the developer is away**, a turn that ends on a question or a hold is sent back when approved work can still start (`RULE.DEVEX.AGENT.179` · MUST · check:stop). Hold what waits, and go on with the rest.
 
 ## Prove it before you say ready
 
 **A done step says how it was checked and what was found** (`RULE.DEVEX.WORKSPACE.822` · MUST · check:workstream-state). `order step done <order> <n> --proof "…" --found "…"`, a line or two of each. You choose how to check: a command, a test or your own reading. An empty answer or a bare "done" is refused, and a run or commit the proof names is looked up. A step not needed is dropped with a reason, and your "ready" reply names it with that reason. The code review and the landing are never dropped.
+
+**An order lands once every one of its steps is done or dropped with a reason, and its `LAND` step rests on a named run** (`RULE.DEVEX.WORKSPACE.461` · MUST · skill:spn-devex/execute). **That run is taken after the order's last commit, and a `PROVE` step needs a whole run of each tier it owes** (`RULE.DEVEX.WORKSPACE.328` · MUST · check:workstream-state): every test the order's entries name reads `SUCCESS` at its tier, and a run that does not exist is refused.
 
 **Run what you touched, and no whole tier, while the work is under way** (`RULE.DEVEX.WORKSPACE.712` · MUST · skill:spn-devex/execute): `spnutils repo prove --node <package> --tier <tier>`. An order's own gate is `spnutils apps lint` on each node it touched (`RULE.DEVEX.WORKSPACE.207` · MUST · check:doc-check). **An order states its acceptance as named behaviour ids, and never as a count of a whole tier — MUST.** An exit code is not acceptance, because the runner exits clean when a selection matches no case. Report an id the full run does not name in these words: *nothing proves this*.
 
@@ -795,6 +808,8 @@ long walk on it is slow, and what it serves is not what ships.
 **One release runs at a time, and the owner approves it once.** The orders start on the go, and the approval comes after the work: `go start <workstream>` checks the plan and prints the first orders to claim, `release plan` names the release's changes, `release write` its note, `release approve <release>` records the owner's approval with each change's proof and pull request, and `release ship` ships it once every change has landed. The approval is refused while a decision it covers is not built, parked or dropped. A fix may ship alone.
 
 **The records say who a change is for, what was dropped or replaced, and what a release shipped** (`RULE.DEVEX.WORKSPACE.826` · MUST · check:workstream-state). A change holds its `reach` and its release, or `DROPPED` with the reason (`change drop`, `change pr`). A release holds a version for each repository and package and no list of changes (`release move` while it is planned). A decision holds the option chosen (`--choice`) and the ones it replaces (`--replaces`). A day is the developer's local day, a moment is UTC, and money carries its currency.
+
+**An approval is a record, and only its command writes it** (`RULE.DEVEX.WORKSPACE.613` · MUST · check:workstream-state): a decision by its named decider, a release by the workstream's owner, each with who, when and the words. A change to a decision asks its decider again; a change of wording does not.
 
 ### The go's three phases
 
@@ -1083,6 +1098,8 @@ There is no override. Work the developer drops is dropped with their words, and 
 **The next workstream number is the highest number in the `<org>-workstreams` dataset on origin plus one, and no counter lives on the machine** (`RULE.DEVEX.WORKSPACE.356` · MUST · skill:spn-devex/build). `workstream open` fetches, reads the highest number (the folders of workstreams opened before 43 count too), writes the record and pushes at once; a push that collides is refused, and the command renumbers, says so and pushes again. `.spndevex/` keeps scratch, sessions, telemetry and presence, and no number. `state.json` has no `workstreams` node.
 
 **Usage is one line for each day, person and stage, kept in the dataset, and raw telemetry stays on the machine.** Each order folder holds a `usage.jsonl`; ideation, before any order exists, is recorded in the workstream record's own `usage.jsonl` with the stage Ideate. A line (`WORKSTREAMS_USAGE`, a log with a part for each login) holds the day, the login, the stage, the workstream's id and, as `deliverable`, the id of the deliverable it served, null where it served none, agent hours, tokens in and out, cost as money in US dollars and helper runs. The totals show on the Insights site only, cut by workstream, deliverable and stage. The file is append-only and merged by union. The order and workstream commands append the claimant's lines as they run; work outside any workstream is added by each person's own `report refresh`, keyed by their login. The records keep no branch of their own: they live on `feat/<nnn>-<subject>`, the branch every repository uses for the workstream, and a fix change on `fix/<nnn>-<subject>`, all lowercase.
+
+**The developer reads the pages, and you run the rest as data** (`RULE.DEVEX.WORKSPACE.249` · GUIDE). **The records commit and push themselves, on the workstream's branch with each command, and `.spndevex/` is committed by path and never pushed** (`RULE.DEVEX.WORKSPACE.213` · GUIDE).
 
 **The `workstream` commands are the only writers of a record.** Every `show` takes `--json`, a name ends in an action (`RULE.DEVEX.WORKSPACE.790` · MUST · skill:spn-devex/build), and `--help` at any level prints what it holds. A workstream is named by its number, an order `<n>-O<k>`, a question `Q<n>` and a suggestion `S<n>`, with a capital letter wherever a person reads it (`RULE.DEVEX.WORKSPACE.486` · MUST · check:stop). **There is one `decision` command with two kinds**, `QUESTION` and `SUGGESTION` (`RULE.DEVEX.WORKSPACE.791` · MUST · skill:spn-devex/ideate), and one refusal names every missing part of a card (`RULE.DEVEX.WORKSPACE.792` · MUST · skill:spn-devex/ideate). Each command writes its own event, so nobody writes a log by hand (`RULE.DEVEX.WORKSPACE.275` · MUST · check:confirmed). Every question is one record (`RULE.DEVEX.WORKSPACE.253` · MUST · check:split-plan), and what a page shows of the records is drawn from them and never typed (`RULE.DEVEX.WORKSPACE.698` · MUST · check:doc-check).
 
