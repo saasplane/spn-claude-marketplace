@@ -146,7 +146,7 @@ export function closeFaults(records: string, workstream: string, catalogue: Cata
   // WHAT THE WORK WAS FOR (RULE.DEVEX.WORKSPACE.624): a change moves only what a Measure of its workstream holds, and every Measure is a code the catalogue still has.
   const measured = new Set(measures.map((one) => one.kpiId));
   for (const one of all<any>(records, "change").filter((c) => c.workstreamId === workstream && c.isActive !== false && c.status !== "DROPPED"))
-    for (const kpi of (one.kpis ?? []).filter((code: string) => !measured.has(code))) faults.push(`change ${one.id}'s KPI ${kpi} is no Measure of this workstream: \`overview write --kpis\``);
+    for (const kpi of (one.kpiIds ?? []).filter((code: string) => !measured.has(code))) faults.push(`change ${one.id}'s KPI ${kpi} is no Measure of this workstream: \`overview write --kpis\``);
   if (catalogue) faults.push(...codeFaults([...measured], catalogue));
   return faults;
 }
