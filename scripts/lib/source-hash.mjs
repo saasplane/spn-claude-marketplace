@@ -5,7 +5,7 @@
 // opinion about it.
 //
 // `N101` step 2, `spn-foundation` docs/04-capabilities/01-devex/03-agent/04-plugins/02-shape.md
-// § The build a session commits: "Each bundle's banner carries a hash of the sources it was built
+// § Committed build: "Each bundle's banner carries a hash of the sources it was built
 // from." That hash is one per PLUGIN, not one per entry — every bundle of a plugin (`cli.mjs` and
 // every `events/*.mjs`) carries the same value, because a source edit anywhere under that plugin's
 // own `scripts/` makes every one of its bundles stale, not only the bundle that happened to import

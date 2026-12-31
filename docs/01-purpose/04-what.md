@@ -26,7 +26,9 @@ What do you get from the marketplace? Five plugins that your agent loads, and th
 
 The repository divides by plugin, and each plugin has its constructs in the [constructs](../02-constructs/README.md) seat.
 
-### Plugins — five
+### Plugins
+
+This plugin table holds five plugins.
 
 | Plugin | Carries | Loaded by |
 | --- | --- | --- |
@@ -38,7 +40,9 @@ The repository divides by plugin, and each plugin has its constructs in the [con
 
 Which plugins a repository loads follows from what it declares in `spn.devex.repo.json`, so nobody picks by hand. The `spnutils` command line reads the marketplace, installs the plugins and keeps the installed copies matching the source.
 
-### Instruments — five kinds
+### Instruments
+
+Instruments come in five kinds.
 
 A plugin carries any mix of a hook, a skill, a reference, a lens and an agent brief.
 
