@@ -13,7 +13,8 @@ import { devexRepoOf } from "./kpis.ts";
 import { priceOf } from "./model-prices.ts";
 import type { Line } from "./cost.ts";
 import { briefRows, filesOf, reviewAnswers, reviewForm } from "./order-kinds.ts";
-import { PASS_MARK } from "./area-table.ts";
+import { PASS_MARK, docsProofFault, isDocsPass } from "./domain-table.ts";
+import { challengeFault, isChallenge } from "./challenge.ts";
 
 const DATASETS = join("data", "datasets");
 
@@ -156,15 +157,19 @@ export function withPasses(order: Order, texts: readonly string[]): { order: Ord
   const lensIn = (text: string): string | null => lensesNamed(text)[0] ?? null;
   const added = texts.filter((text) => !order.steps.some((one) => one.text === text));
   if (!added.length) return { order, added };
-  const land = order.steps.findIndex((one) => one.kind === "LAND");
-  const at = land < 0 ? order.steps.length : land;
-  return { order: { ...order, steps: [...order.steps.slice(0, at), ...added.map((text) => seeded(lensIn(text) ? "REVIEW" : "PROVE", text, lensIn(text))), ...order.steps.slice(at)] }, added };
+  const make = (text: string): Step => seeded(lensIn(text) ? "REVIEW" : "PROVE", text, lensIn(text));
+  const before = (steps: readonly Step[], at: number, more: readonly Step[]): Step[] => (at < 0 ? [...steps, ...more] : [...steps.slice(0, at), ...more, ...steps.slice(at)]);
+  let steps = before(order.steps, order.steps.findIndex((one) => one.kind === "LAND"), added.filter((text) => !isDocsPass({ text })).map(make));
+  // The docs step stands before the code review, so whoever reads the code reads the docs with it; after a review already done, before the landing.
+  const review = steps.findIndex((one) => isCodeReview(one) && one.status === "TODO");
+  steps = before(steps, review >= 0 ? review : steps.findIndex((one) => one.kind === "LAND"), added.filter((text) => isDocsPass({ text })).map(make));
+  return { order: { ...order, steps }, added };
 }
 
 /** The decision a step carries a line of, by its id, or null for a step every order carries. */
 export const decisionOfStep = (step: Pick<Step, "decisionId">): string | null => step.decisionId ?? null;
 
-/** The review every order carries, of the code: the REVIEW step that is no area's pass. */
+/** The review every order carries, of the code: the REVIEW step that is no row's pass. */
 export const isCodeReview = (step: Pick<Step, "kind" | "text">): boolean => step.kind === "REVIEW" && !step.text.startsWith(PASS_MARK);
 export const codeReviewed = (order: Pick<Order, "steps">): boolean => order.steps.some((one) => isCodeReview(one) && one.status === "DONE");
 /** What the code review's finding says where the order changes no file of its repository, so its landing has no merge commit to read. */
@@ -214,6 +219,8 @@ export function claim(order: Order, login: string, now: Date): { order: Order } 
   if (order.status === "LANDED" || order.status === "STOPPED") return { fault: `${order.id} is ${order.status}.` };
   if (claimHolds(order, now) && order.runner !== login)
     return { fault: `${order.id} is held by ${order.runner} until ${order.claimedUntil}; take it with \`order take ${order.id} --reason "…"\`.` };
+  const unchecked = challengeFault(order);
+  if (unchecked) return { fault: unchecked };
   return { order: { ...order, runner: login, claimedUntil: until(now), status: order.status === "PLANNED" ? "RUNNING" : order.status } };
 }
 
@@ -221,6 +228,8 @@ export function claim(order: Order, login: string, now: Date): { order: Order } 
 export function take(order: Order, login: string, now: Date, reason: string): { order: Order } | { fault: string } {
   if (!present(reason)) return { fault: "taking an order needs a `--reason`." };
   if (order.status === "LANDED" || order.status === "STOPPED") return { fault: `${order.id} is ${order.status}.` };
+  const unchecked = challengeFault(order);
+  if (unchecked) return { fault: unchecked };
   return { order: { ...order, runner: login, claimedUntil: until(now), status: order.status === "PLANNED" || order.status === "HELD" ? "RUNNING" : order.status } };
 }
 
@@ -230,7 +239,7 @@ export type Done = { /** The text of the `--review` file: each file's answers. *
  * `order step done <id> <n>`: the step is DONE with how it was checked (`proof`) and what was found (`found`). Three kinds carry what they must:
  * - the code review (RULE.DEVEX.WORKSPACE.326, .773) refuses an order whose entries do not all name their kind and a form reason, any entry still PLANNED (the code is not
  *   on its branch), and a reader who holds the order (RULE.DEVEX.WORKSPACE.812); it keeps its lens on its own step and the branch with its base and head commits on the order.
- * - a pass an area owes that is a lens's review keeps its lens on its step (RULE.DEVEX.AGENT.258).
+ * - a pass a file's row owes that is a lens's review keeps its lens on its step (RULE.DEVEX.AGENT.258).
  * - LAND refuses while the code review or a pass is open (F4.16), and records the merge commit.
  * - the order is LANDED once every step is done or dropped, and never while one is open or with no code review done (RULE.DEVEX.WORKSPACE.811, .812).
  * - any other step refuses a step number out of range, a step already done, and an empty proof.
@@ -241,10 +250,16 @@ export function stepDone(order: Order, n: number, done: Done): { order: Order } 
   if (!step) return { fault: `${order.id} has no step ${n}; it has ${order.steps.length}.` };
   if (step.status !== "TODO") return { fault: `step ${n} of ${order.id} is already ${step.status}.` };
   if (!present(done.proof)) return { fault: "needs a `--proof`: how the step was checked." };
-  if (order.status !== "RUNNING") return { fault: `${order.id} is ${order.status}; claim it first with \`order claim\`${order.status === "HELD" ? " (a held order resumes on a take)" : ""}.` };
+  // The check of the thinking is recorded before anyone holds the order, since a claim is refused while it is open.
+  if (order.status !== "RUNNING" && !(isChallenge(step) && order.status === "PLANNED")) return { fault: `${order.id} is ${order.status}; claim it first with \`order claim\`${order.status === "HELD" ? " (a held order resumes on a take)" : ""}.` };
+  if (isDocsPass(step)) {
+    const unsaid = docsProofFault(done.proof as string, order.repo);
+    if (unsaid) return { fault: `the docs step ${unsaid}` };
+  }
   let next: Order = { ...order };
   let found = done.found ?? null;
   let lens: string | null = step.lens ?? null;
+  if (isChallenge(step) && !present(found)) return { fault: "needs `--found`: what the check of the thinking changed, or that it changed nothing." };
   if (step.kind === "REVIEW") {
     const typed = present(done.lens) ? lensOf(done.lens) : lens;
     if (typed === null || !(LENSES as readonly string[]).includes(typed)) return { fault: `needs \`--lens\`, one of ${LENSES.join(", ")}.` };
@@ -303,7 +318,7 @@ export function stepDrop(order: Order, n: number, reason: string, by: string, at
   const step = order.steps[n - 1];
   if (!step) return { fault: `${order.id} has no step ${n}.` };
   if (step.status !== "TODO") return { fault: `step ${n} of ${order.id} is already ${step.status}.` };
-  if (isCodeReview(step) || step.kind === "LAND") return { fault: `a ${step.kind} step is never dropped.` };
+  if (isCodeReview(step) || step.kind === "LAND" || isChallenge(step)) return { fault: `a ${isChallenge(step) ? "challenge" : step.kind} step is never dropped.` };
   if (!present(reason)) return { fault: "needs a `--reason`; a dropped step carries it as its proof." };
   const steps = order.steps.map((one, i) => (i === n - 1 ? { ...one, status: "DROPPED", by, at, proof: reason, found: null } : one));
   return landedWhenDone({ ...order, steps });

@@ -123,7 +123,7 @@ console.log("\n=== the commands write the dataset");
   const second = ana("order", "add", changeId, "--repo", "spn-y", "--title", "The index", "--after", "51-O1");
   const o2 = () => rec("workstreams-order", "51-O2");
   ok("[MKT.SCRIPTS.757] green: order add makes an order of an open change, for one repository, with the committing steps", second.code === 0 && o2().changeId === changeId && o2().repo === "spn-y"
-    && o2().dependsOn.join() === "51-O1" && o2().steps.map((s) => s.kind).join() === "WRITE,REVIEW,TEST,LAND", second.out);
+    && o2().dependsOn.join() === "51-O1" && o2().steps.map((s) => s.kind).join() === "PROVE,WRITE,REVIEW,TEST,LAND", second.out);
   ok("[MKT.SCRIPTS.757] red: an order names its repository, a change the dataset holds and orders of its workstream", [ana("order", "add", changeId), ana("order", "add", "99", "--repo", "spn-y"), ana("order", "add", changeId, "--repo", "spn-y", "--after", "51-O9")].every((one) => one.code !== 0)
     && !existsSync(join(records, "workstreams-order", "51-O3.json")));
   const picked = /Q(\d+)/.exec(ana("decision", "raise", "51", "--kind", "QUESTION", "--title", "Index store", "--words", "Where does the index live?").out)?.[1];
@@ -134,17 +134,21 @@ console.log("\n=== the commands write the dataset");
   ok("[MKT.SCRIPTS.762] green: a change says who it is for, and a dropped one is DROPPED with its reason", droppedChange.code === 0 && rec("workstreams-change", unwanted).reach === "EVERYONE"
     && rec("workstreams-change", unwanted).status === "DROPPED" && rec("workstreams-change", unwanted).reason === "the index builds on each write", droppedChange.out);
   const lined = ana("order", "step", "add", "51-O2", "--words", "one index for each record type", "--decision", decId);
-  ok("[RULE.DEVEX.WORKSPACE.811] green: an approved line is a step of the order, with its words and its decision, before the review", lined.code === 0 && o2().steps[1].text === "one index for each record type" && o2().steps[1].decisionId === decId
-    && o2().steps[1].kind === "WRITE" && o2().steps[1].status === "TODO" && o2().steps[2].kind === "REVIEW", lined.out);
+  ok("[RULE.DEVEX.WORKSPACE.811] green: an approved line is a step of the order, with its words and its decision, before the review", lined.code === 0 && o2().steps[2].text === "one index for each record type" && o2().steps[2].decisionId === decId
+    && o2().steps[1].kind === "WRITE" && o2().steps[1].status === "TODO" && o2().steps[3].kind === "REVIEW", lined.out);
   ok("[RULE.DEVEX.WORKSPACE.811] red: the same line twice, a line of an OPEN decision, and a line with no decision are refused", [[decId, "one index for each record type"], [open, "x"], ["", "x"]]
-    .every(([id, said]) => ana("order", "step", "add", "51-O2", "--words", said, "--decision", id).code !== 0) && o2().steps.length === 5);
+    .every(([id, said]) => ana("order", "step", "add", "51-O2", "--words", said, "--decision", id).code !== 0) && o2().steps.length === 6);
   ok("[RULE.DEVEX.WORKSPACE.811] red: a REVIEW step is no approved line", ana("order", "step", "add", "51-O2", "--words", "x", "--decision", decId, "--kind", "REVIEW").code !== 0);
   const early = ana("order", "claim", "51-O2");
   ok("[RULE.DEVEX.WORKSPACE.814] red: an order is not claimed before the one it comes after has landed", early.code !== 0 && /51-O1/.test(early.out) && o2().runner === null, early.out);
-  ok("[RULE.DEVEX.WORKSPACE.814] green: an order freed from the one before it is claimed", ana("order", "after", "51-O2", "--on", "none", "--words", "the index does not wait").code === 0 && ana("order", "claim", "51-O2").code === 0);
+  const freed = ana("order", "after", "51-O2", "--on", "none", "--words", "the index does not wait");
+  const unchecked = ana("order", "claim", "51-O2");
+  ok("[RULE.DEVEX.FUNCTION.149] red: the change's first order is not claimed while its thinking is unchecked", unchecked.code !== 0 && /thinking is unchecked/.test(unchecked.out) && o2().runner === null, unchecked.out);
+  const checked = ana("order", "step", "done", "51-O2", "1", "--proof", "six questions, by ana", "--found", "nothing changed the plan");
+  ok("[RULE.DEVEX.WORKSPACE.814] green: an order freed from the one before it, its thinking checked, is claimed", freed.code === 0 && checked.code === 0 && ana("order", "claim", "51-O2").code === 0, checked.out);
   ok("[RULE.DEVEX.WORKSPACE.811] red: a held order takes a line from its claimant only", bo("order", "step", "add", "51-O2", "--words", "y", "--decision", decId).code !== 0);
-  for (const n of [1, 2]) ana("order", "step", "done", "51-O2", String(n), "--proof", "wrote and read it", "--found", "nothing wrong");
-  bo("order", "step", "done", "51-O2", "3", "--proof", "read the branch", "--found", "nothing found", "--lens", "qa", "--no-files");
+  for (const n of [2, 3]) ana("order", "step", "done", "51-O2", String(n), "--proof", "wrote and read it", "--found", "nothing wrong");
+  bo("order", "step", "done", "51-O2", "4", "--proof", "read the branch", "--found", "nothing found", "--lens", "qa", "--no-files");
   const late = ana("order", "step", "add", "51-O2", "--words", "late", "--decision", decId);
   ok("[RULE.DEVEX.WORKSPACE.811] red: a reviewed order takes no new line, since its review did not read it", late.code !== 0 && /reviewed/.test(late.out), late.out);
 

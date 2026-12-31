@@ -12,7 +12,7 @@ import { join, resolve } from "node:path";
 import { PLUGIN } from "../../../helpers/harness.mjs";
 import { workspace } from "../../../helpers/fixture.mjs";
 import { ARCS, DEVEX, WORKSTREAMS } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
-import { alsoOpenOf, areaReminder, areasOf, bindingsOf, citedOf, deskReviewReminder, heartbeatReminder, nameToGive, readRecord, recordFile, sessionName } from "../../../../src/scripts/events/prompt.ts";
+import { alsoOpenOf, domainReminder, domainsOf, bindingsOf, citedOf, deskReviewReminder, heartbeatReminder, nameToGive, readRecord, recordFile, sessionName } from "../../../../src/scripts/events/prompt.ts";
 import { bindNamed, closeDeskReview, deskReviewOf, openDeskReview, windowSet } from "../../../../src/scripts/lib/window.ts";
 
 const SCRIPT = resolve(PLUGIN, "src", "scripts", "events", "prompt.ts");
@@ -391,16 +391,16 @@ console.log("\n=== prompt — the mid-run reminder, while a go of the window has
     reminderOf(hook(event(running, "sess-305-unbound", "What time is it?"), running)), null);
 }
 
-// S48: the area a prompt touches brings its views and its skill (RULE.DEVEX.AGENT.177).
+// S48: the domain a prompt touches brings its views and its skill (RULE.DEVEX.AGENT.177).
 {
-  const site = areasOf("make the topic page's band read better");
+  const site = domainsOf("make the topic page's band read better");
   same("[MKT.HOOKS.507] a prompt touching a site page names UX, UI, VOICE, MARKETING and spn-surface:design",
-    site.find((one) => one.area === "a site page"), { area: "a site page", views: ["UX", "UI", "VOICE", "MARKETING"], skill: "spn-surface:design" });
+    site.find((one) => one.domain === "Support · Surface (a site page)"), { domain: "Support · Surface (a site page)", views: ["UX", "UI", "VOICE", "MARKETING"], skill: "spn-surface:design" });
   same("[MKT.HOOKS.507] one touching docs names VOICE and the prose rewriter",
-    areasOf("tidy the guide's wording").find((one) => one.area === "docs"), { area: "docs", views: ["VOICE"], skill: "spn-devex:spn-prose-rewriter or spn-devex:spn-block-rewriter" });
-  same("[MKT.HOOKS.507] a prompt that touches no area names none", areasOf("What time is it?"), []);
+    domainsOf("tidy the guide's wording").find((one) => one.domain === "DevEx (docs)"), { domain: "DevEx (docs)", views: ["VOICE"], skill: "spn-devex:spn-prose-rewriter or spn-devex:spn-block-rewriter" });
+  same("[MKT.HOOKS.507] a prompt that touches no domain names none", domainsOf("What time is it?"), []);
   same("[MKT.HOOKS.507] the reminder names each view, the skill and the rule",
-    /UX, UI, VOICE, MARKETING and spn-surface:design/.test(areaReminder(site)) && /RULE\.DEVEX\.AGENT\.177/.test(areaReminder(site)), true);
+    /UX, UI, VOICE, MARKETING and spn-surface:design/.test(domainReminder(site)) && /RULE\.DEVEX\.AGENT\.177/.test(domainReminder(site)), true);
 }
 
 console.log("\n=== prompt — while a go runs, a heartbeat comes once in every 20 minutes (RULE.DEVEX.WORKSPACE.499)");

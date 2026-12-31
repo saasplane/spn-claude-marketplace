@@ -1,8 +1,8 @@
-// The gates of a workstream of records: the passes an area owes are steps, a done step says how and what, a reply is checked against the open steps.
+// The gates of a workstream of records: the passes a file's row owes are steps, a done step says how and what, a reply is checked against the open steps.
 import { join } from "node:path";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { workspace } from "../../../helpers/fixture.mjs";
-import { areaTable, areasOfFiles, passTexts } from "../../../../src/scripts/lib/area-table.ts";
+import { domainTable, rowsOfFiles, passTexts } from "../../../../src/scripts/lib/domain-table.ts";
 import { newOrder, stepDone, stepDrop, withPasses, briefText } from "../../../../src/scripts/lib/order-records.ts";
 import { foundFault, proofFault } from "../../../../src/scripts/lib/step-proof.ts";
 import { checkOpenDecisionsPut, checkOrdersLeftReady, checkReadyNamesSteps } from "../../../../src/scripts/lib/record-reply.ts";
@@ -19,26 +19,27 @@ const root = workspace("gates", {});
 const records = join(root, "records");
 const put = (type, id, body) => { mkdirSync(join(records, `workstreams-${type}`), { recursive: true }); writeFileSync(join(records, `workstreams-${type}`, `${id}.json`), JSON.stringify({ id, isActive: true, ...body })); };
 
-console.log("\n=== the passes an area owes are steps");
-const rows = areaTable();
-ok("[RULE.DEVEX.AGENT.258] green: the table is read from the ref, each area with its passes", rows.length === 9 && rows.every((row) => row.passes.length), JSON.stringify(rows.map((one) => [one.area, one.passes.length])));
-const areas = areasOfFiles(["spn-x:apps/web-www-ts/src/modules/home/entry/ui/pages/Home.tsx"]);
-ok("[RULE.DEVEX.AGENT.257] green: a website's page is the website area, not a general app screen", areas.map((one) => one.area).join() === "Website or marketing page", JSON.stringify(areas.map((one) => one.area)));
+console.log("\n=== the passes a file's row owes are steps");
+const rows = domainTable();
+ok("[RULE.DEVEX.AGENT.258] green: the table is read from the ref, each row with its passes", rows.length === 9 && rows.every((row) => row.passes.length), JSON.stringify(rows.map((one) => [one.kind, one.passes.length])));
+const areas = rowsOfFiles(["spn-x:apps/web-www-ts/src/modules/home/entry/ui/pages/Home.tsx"]);
+ok("[RULE.DEVEX.AGENT.257] green: a website's page is the website row, not a general app screen", areas.map((one) => one.kind).join() === "website page", JSON.stringify(areas.map((one) => one.kind)));
 const base = { ...newOrder("1", "1", 1, { title: "t", repo: "spn-x" }), status: "RUNNING", runner: "ana" };
 const passed = withPasses(base, passTexts(areas));
-const owed = passed.order.steps.filter((one) => passed.added.includes(one.text));
+const owed = passed.order.steps.filter((one) => passed.added.includes(one.text) && !one.text.includes("the docs that describe"));
 ok("[RULE.DEVEX.AGENT.258] green: each pass is a step before the landing, a lens's pass a review of that lens", owed.length === 3 && passed.order.steps.at(-1).kind === "LAND" && owed[0].kind === "REVIEW" && owed[0].lens === "MARKETING" && owed[2].kind === "PROVE" && owed[2].lens === null, JSON.stringify(owed));
 ok("[RULE.DEVEX.AGENT.258] green: a pass of two views names both in its step and in its brief, and keeps one lens", /`MARKETING` and `VOICE`/.test(owed[0].text) && /REVIEW MARKETING and VOICE · pass/.test(briefText(passed.order, { model: "haiku", limits: "none" })) && owed[0].lens === "MARKETING");
 ok("[RULE.DEVEX.AGENT.258] green: a pass is added once", withPasses(passed.order, passTexts(areas)).added.length === 0);
 const said = { proof: "read the page", found: "nothing wrong", by: "ana", at: "2026-12-31T00:00:00Z" };
 let order = stepDone(passed.order, 1, said).order;
-order = stepDone(order, 2, { ...said, by: "bo", lens: "qa", branch: "feat/001-x", base: "abcdef1", head: "abcdef2" }).order;
-order = stepDone(order, 3, said).order;
+order = stepDone(order, 2, { ...said, proof: "none: the fixture changes no page" }).order;
+order = stepDone(order, 3, { ...said, by: "bo", lens: "qa", branch: "feat/001-x", base: "abcdef1", head: "abcdef2" }).order;
+order = stepDone(order, 4, said).order;
 const land = order.steps.findIndex((one) => one.kind === "LAND") + 1;
 const refused = stepDone(order, land, { ...said, merge: "abcdef1", message: "Change: 1\nOrder: 1-O1\n" });
 ok("[RULE.DEVEX.AGENT.258] red: an order does not land with a pass open", /pass still owed/.test(refused.fault ?? ""), refused.fault);
-ok("[RULE.DEVEX.AGENT.258] red: a pass is dropped only with a reason", /reason/.test(stepDrop(order, 4, "", "ana", said.at).fault ?? ""));
-ok("[RULE.DEVEX.AGENT.258] green: the agent reads a pass itself", !("fault" in stepDone(order, 4, said)));
+ok("[RULE.DEVEX.AGENT.258] red: a pass is dropped only with a reason", /reason/.test(stepDrop(order, 5, "", "ana", said.at).fault ?? ""));
+ok("[RULE.DEVEX.AGENT.258] green: the agent reads a pass itself", !("fault" in stepDone(order, 5, said)));
 
 console.log("\n=== a done step says how it was checked and what was found");
 ok("[RULE.DEVEX.WORKSPACE.822] red: a bare `done` is refused, as proof and as finding", proofFault("done", [root], "r") !== null && foundFault("done") !== null && foundFault("") !== null);
