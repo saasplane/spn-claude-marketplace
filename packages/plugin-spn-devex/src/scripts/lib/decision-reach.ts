@@ -43,14 +43,27 @@ export function reachOf(records: string, id: string): Reached[] {
   return [...found.values()];
 }
 
+/**
+ * The orders a decision may touch, one line each: their change rests on it, or on one it replaces, and no step names it, so the records cannot say. Each is for the agent to read;
+ * none is held. A step dropped with its reason does name it, and a STOPPED order runs no more, so neither is listed.
+ */
+export function mayTouchLines(records: string, id: string): string[] {
+  const decisions = withReplaced(records, id), reached = new Set(reachOf(records, id).map(({ order }) => order.id));
+  return orders(records).flatMap((order) => {
+    if (reached.has(order.id) || order.status === "STOPPED" || order.steps.some((step) => decisions.has(decisionOfStep(step) ?? ""))) return [];
+    const on = ((read<any>(records, "change", order.changeId)?.decisionIds ?? []) as string[]).filter((one) => decisions.has(one));
+    return on.length ? [`  ${order.id} · ${order.status} · may be touched: its change rests on ${on.map((one) => nameOfDecision(records, one)).join(", ")}, no step says how; read it`] : [];
+  });
+}
+
 const NOTE: Record<string, string> = { LANDED: "landed, so it is not reopened: its part of the change needs a new order (`order add`)", STOPPED: "stopped, so there is nothing to hold" };
 
 /** The set as it is printed, with the command that holds it. It holds nothing by itself. */
 export function reachLines(records: string, id: string): string[] {
-  const name = nameOfDecision(records, id), found = reachOf(records, id);
-  if (!found.length) return [`${name} reaches no order: no step carries it`];
+  const name = nameOfDecision(records, id), found = reachOf(records, id), may = mayTouchLines(records, id);
+  if (!found.length) return [`${name} reaches no order: no step carries it`, ...may];
   const lines = [`${name} reaches ${found.length} order${found.length === 1 ? "" : "s"}; the others go on:`,
-    ...found.map(({ order, why }) => `  ${order.id} · ${order.status} · ${why}${NOTE[order.status] ? ` · ${NOTE[order.status]}` : ""}`)];
+    ...found.map(({ order, why }) => `  ${order.id} · ${order.status} · ${why}${NOTE[order.status] ? ` · ${NOTE[order.status]}` : ""}`), ...may];
   const holdable = new Set(found.filter(({ order }) => order.status === "RUNNING" || order.status === "PLANNED").map(({ order }) => workstreamOfOrder(order.id)));
   for (const workstream of holdable) lines.push(`hold them: \`spn-devex workstream go hold ${workstream} --decision ${name}\``);
   return lines;

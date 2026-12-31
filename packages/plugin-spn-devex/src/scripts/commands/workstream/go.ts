@@ -33,7 +33,7 @@ import { arcNamed, listOf, workstreamNamed } from "./_shared.ts";
 import { layoutFindings, readLayout, readLayoutOf } from "./layout.ts";
 import { all, decisionId, nameOfDecision, ownerFault, read as readRecord, save as saveRecord, writer } from "../../lib/workstream-records.ts";
 import { findingLines, planFindings } from "../../lib/plan-check.ts";
-import { heldFor, heldOrders, holdFor, reachOf, resumeFaults, resumeFor } from "../../lib/decision-reach.ts";
+import { heldFor, heldOrders, holdFor, mayTouchLines, reachOf, resumeFaults, resumeFor } from "../../lib/decision-reach.ts";
 import { isRecordWorkstream, moveOrders, planLines, releasePlan, startFault, writeBriefs } from "../../lib/record-lifecycle.ts";
 import { recordsOf } from "../../lib/order-records.ts";
 import { contextFrom } from "../../lib/window.ts";
@@ -373,6 +373,8 @@ function holdDecision(records: string, workstream: string, id: string, login: st
   for (const one of held) console.log(`  ${one.id} · was ${one.status}${one.status === "RUNNING" ? `: ${one.runner ?? "its runner"} ends it at the next commit` : ""}`);
   if (elsewhere.length) console.log(`not held: ${elsewhere.join(", ")}, of another workstream; its owner holds ${elsewhere.length === 1 ? "it" : "them"} with \`go hold <workstream> --decision ${name}\``);
   for (const { order } of reachOf(records, id)) if (order.status === "LANDED") console.log(`  ${order.id} · LANDED, not reopened: its part of the change needs a new order (\`order add\`)`);
+  const may = mayTouchLines(records, id);
+  if (may.length) console.log(["not held, yours to read:", ...may].join("\n"));
   if (held.length) console.log(`next: update the steps, entries and pages, then \`go resume ${workstream} --decision ${name}\``);
   else if (!elsewhere.length) console.log(`nothing to hold for ${name}`);
   return 0;
