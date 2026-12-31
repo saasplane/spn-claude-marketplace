@@ -189,13 +189,25 @@ export function everyWorkstream(records: string, login: string): string {
   if (at === null || at.inSet) return records;
   const branches = branchesOf(at.root);
   const TYPE = "workstreams-workstream";
-  const ids = new Set<string>(existsSync(join(records, TYPE)) ? readdirSync(join(records, TYPE)).flatMap((name) => /^(\d+)\.json$/.exec(name)?.[1] ?? []) : []);
-  for (const one of branches) for (const line of (attempt(at.root, ["ls-tree", "--name-only", one.ref, `${at.under}/${TYPE}/`]) ?? "").split("\n")) { const made = /\/(\d+)\.json$/.exec(line); if (made) ids.add(made[1]); }
-  const merged = (ref: string, id: string): { name: string; ref: string } | undefined => branches.find((one) => one.name === DEVELOP
-    && attempt(at.root, ["cat-file", "-e", `${one.ref}:${at.under}/${TYPE}/${id}.json`]) !== null && attempt(at.root, ["merge-base", "--is-ancestor", ref, one.ref]) !== null);
+  const here = new Set<string>(existsSync(join(records, TYPE)) ? readdirSync(join(records, TYPE)).flatMap((name) => /^(\d+)\.json$/.exec(name)?.[1] ?? []) : []);
+  const ids = new Set<string>(here);
+  const landed: { name: string; ref: string; holds: Set<string> }[] = [];
+  for (const one of branches) {
+    const holds = new Set((attempt(at.root, ["ls-tree", "--name-only", one.ref, `${at.under}/${TYPE}/`]) ?? "").split("\n").flatMap((line) => /\/(\d+)\.json$/.exec(line)?.[1] ?? []));
+    for (const id of holds) ids.add(id);
+    if (one.name === DEVELOP) landed.push({ ...one, holds });
+  }
+  const merged = (ref: string, id: string): { name: string; ref: string } | undefined => landed.find((one) => one.holds.has(id) && attempt(at.root, ["merge-base", "--is-ancestor", ref, one.ref]) !== null);
+  // A workstream with no branch of its own left is `develop`'s, told without asking git once more, so a long list of closed ones costs a session start nothing.
+  const branched = new Set(branches.flatMap((one) => /^(?:feat|fix)\/0*(\d+)-/.exec(one.name)?.[1] ?? []));
   // The ref each workstream is read by; an empty one is the checkout's own files.
   const from = new Map<string, string>();
   for (const id of ids) {
+    if (!branched.has(id) && (here.has(id) || landed.some((one) => one.holds.has(id)))) {
+      const held = at.current === DEVELOP ? undefined : landed.find((one) => one.holds.has(id));
+      from.set(id, held?.ref ?? "");
+      continue;
+    }
     const place = placeOf(records, { folder: TYPE, id }, login);
     const held = place.stay ? undefined : branches.find((one) => one.name === place.branch);
     const chosen = held && (merged(held.ref, id) ?? held);
