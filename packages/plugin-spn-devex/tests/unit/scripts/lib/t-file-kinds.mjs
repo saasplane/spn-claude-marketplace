@@ -100,6 +100,8 @@ ok("two kinds that claim one path are found", overlaps([{ ...shippedKinds[0], id
 console.log("=== a real file and a look-alike for each row");
 // Each line: the row, a path its row holds, and a path that looks like it and is another row's, or no row's.
 const ROWS = `
+surface-tree            r/data/sites/x-docs/assets/trees/language/a.tree.json           r/data/sites/x-docs/assets/a.json
+workstream-leftover     w/.spndevex/workstreams/open/1-x/notes/N001/calls/a.json           w/notes/N001/calls/a.json
 docs-seat-page          r/docs/01-purpose/01-why.md                                   r/notes/01-why.md
 workstream-order        r/data/datasets/spn-workstreams/records/workstreams-order/1-O1/brief.md   r/orders/1-O1/brief.md
 site-page               r/data/sites/x-docs/records/site-page/home/body.md            r/data/sites/x-docs/records/site-menu.json
@@ -200,6 +202,7 @@ for (const [id, real, alike] of ROWS) {
   ok(`${id}: holds ${real.split("/").pop()} and not its look-alike`, got === id && other !== id, `real -> ${got}, look-alike -> ${other}`);
 }
 
+const { partnerRows, nameFault, layoutTree, PARTNER_FILE } = await import(join(LIB, "file-kinds.ts"));
 console.log("=== which row wins, a deeper folder, a folder no row names, a partner's row");
 const idOf = (path, kinds) => kindOf(path, kinds)?.id ?? null;
 ok("[RULE.DEVEX.AGENT.250] a folder no hand writes beats a deeper row", idOf("/r/src/contract/validators/states/a.ts") === "generated-validators" && idOf("/r/dist/src/app/services/XYService.js") === "built-dist");
@@ -208,8 +211,16 @@ ok("[RULE.DEVEX.AGENT.250] a named file beats a folder", idOf("/r/src/modules/x/
 ok("[RULE.DEVEX.AGENT.250] the nearest folder a row names wins", idOf("/r/apps/utility-ts/src/app/services/a.ts") === "server-service" && idOf("/r/apps/utility-ts/src/helpers/a.ts") === "package-source");
 ok("a file with a hand region is not command-written", idOf("/r/CLAUDE.md") === "readme" && refusalOf(kindOf("/r/CLAUDE.md"), "/r/CLAUDE.md") === null);
 ok("a folder deeper than a row names has that row", idOf("/r/src/contract/states/core/deep/er/order.ts") === "contract-state");
+const WS = "/w/.spndevex/workstreams/open/054-x", DS = "/r/data/datasets/spn-workstreams/records";
+const MOVED = [`${WS}/approach.html`, `${WS}/suggestions.jsonl`, `${WS}/arcs/N001/sheet.json`, `${WS}/arcs/N001/go.json`, `${WS}/arcs/N001/patches/E1.diff`,
+  `${WS}/notes/N001/orders/O1.md`, `${WS}/notes/follow-ups/orders/O1.md`, `${WS}/notes/ideate/work/a.txt`, `${WS}/notes/N001/plan.md`, `${DS}/workstreams-order/54-x-O1.json`,
+  `${DS}/workstreams-order/54-x-O1/brief.md`, `${DS}/workstreams-order/54-x-O1/report.md`, `${DS}/workstreams-order/54-x-O1/events.jsonl`, `${DS}/workstreams-order/54-x-O1/patch/a.mjs`,
+  `${DS}/workstreams-change/54-x-C1.json`];
+ok("every record and order file of a new workstream has a row", MOVED.every((path) => idOf(path) !== null), MOVED.filter((path) => idOf(path) === null).join(" "));
+ok("an order's brief in a workstream's notes is an order, and takes any name", idOf(`${WS}/notes/N001/orders/B2d-brief.md`) === "workstream-order" && nameFault(kindOf(`${WS}/notes/N001/orders/B2d-brief.md`), `${WS}/notes/N001/orders/B2d-brief.md`) === null);
+ok("a tree is written by hand or by a build, and is never refused", refusalOf(kindOf("/r/data/sites/x/assets/trees/a.tree.json"), "/r/data/sites/x/assets/trees/a.tree.json") === null);
+ok("code under a module's entry that is no controller or listener is not held to their names", idOf("/r/packages/support-server-service-ts/src/entry/api/SPAPIManager.ts") === "package-source");
 ok("a folder no row names has none", idOf("/r/odd/place/thing.xyz") === null);
-const { partnerRows, nameFault, layoutTree, PARTNER_FILE } = await import(join(LIB, "file-kinds.ts"));
 const { mkdtempSync, writeFileSync, rmSync } = await import("node:fs");
 const { tmpdir } = await import("node:os");
 const PARTNER = mkdtempSync(join(tmpdir(), "spn-partner-"));
