@@ -85,7 +85,7 @@ Name the register it belongs in: the workspace's own `docs/registers/decisions.m
 
 A page that the requirement holds → the `design` skill of the surface plugin, after the contract and before `implement` (`RULE.DEVEX.AGENT.194` · MUST · skill:spn-devex/ideate). It draws the real units that will ship, keeps no tree file beside them, and names in the page's header the person, the step of the journey and the facts of the data; Figma is an optional sync from those units. A section of figures that are already records is a data section that draws a known dataset's typed records, never figures typed into the page (`RULE.SUPPORT.SURFACE.711` · MUST · skill:spn-surface/language). The contract it follows is a translation of the construct's *Contract term* column (`RULE.DEVEX.AGENT.195` · MUST · skill:spn-devex/ideate), so every term the construct defines has its contract term and the contract holds nothing the construct did not decide.
 
-**Every ask is read for who it is for before it is shaped** (`RULE.DEVEX.AGENT.223`). It is about one product, or about how everyone should work. Where that is unclear, take the narrower reading, say which you took, and offer the wider one. A workstream's change records it as its `reach`, `PRODUCT` or `EVERYONE`.
+**Every ask is read for who it is for before it is shaped** (`RULE.DEVEX.AGENT.223` · MUST · skill:spn-devex/build). It is about one product, or about how everyone should work. Where that is unclear, take the narrower reading, say which you took, and offer the wider one. A workstream's change records it as its `reach`, `PRODUCT` or `EVERYONE`.
 
 ## Two directions, and the source decides which
 
@@ -291,7 +291,7 @@ Read `refs/devex/workspace/workstream.md` for where the page lives and how the a
 - **Managing the samples is your job, never the developer's.** Write, name, group and retire the pages: the index groups them by what each is for (drawn on an app, read from a reference, how the agent works), and a page a decision has overtaken leaves it. A page is drawn with every change already decided on the arcs, never as today's code stands. Where a problem has options that each need a whole page, each option is a page; where they compare best side by side, one page holds them all.
 - **Group the finds by what you would review and release together, then ask once.** When the grouping is clear, propose the arcs on the ideate preview with `--proposes`. A handover written before then names the finds and the arcs they might become, and never tells the next window to open an arc for each find.
 
-- **A decision the developer gives becomes a row, a sheet entry or a preview section on the arc it moves, in the reply that agrees it** (`RULE.DEVEX.WORKSPACE.544` · MUST · skill:spn-devex/ideate). And **an edit to a sample first checks it against the current standard for its kind, and a standard that lands under it puts a row on the arc to re-cut it** (`RULE.DEVEX.WORKSPACE.546` · MUST · skill:spn-devex/ideate).
+- **A decision the developer gives becomes a row, a sheet entry or a preview section on the arc it moves, in the reply that agrees it** (`RULE.DEVEX.WORKSPACE.544` · MUST · check:stop). And **an edit to a sample first checks it against the current standard for its kind, and a standard that lands under it puts a row on the arc to re-cut it** (`RULE.DEVEX.WORKSPACE.546` · MUST · skill:spn-devex/ideate).
 
 ## A new shape is drawn whole before a build arc opens
 
