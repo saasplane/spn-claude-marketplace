@@ -9,7 +9,7 @@ description: Prove or disprove a claim about what a SaaS Plane codebase actually
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "2f05ff25"
+        "seen": "24100fd8"
       }
     ]
   }
