@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
-        "seen": "687cb959"
+        "seen": "9634fcb7"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds/README.md",
@@ -31,6 +31,8 @@ Read every ask for how far it reaches before the work starts (`RULE.DEVEX.AGENT.
 ## A review is owed by what an act changes
 
 **1 · Read only** (a file, an external website, a doc, a status, `infra show`, `git log`): no review and no ledger check; a claim drawn from a read names its source (file, URL or command). **2 · A change in the workspace**: the thing's own review, from its card. **3 · A change beyond the workspace** (infra local or cloud, a registry release, a GitHub push or merge, anything another person receives): its review and the developer's approval before; for infra, the declaration diff as one line for each choice, then `spnutils infra validate`, `spnutils infra test <run>`, the plan read back against the spn-infra review skill, approval, then the pipeline (cloud) or the layer's own up or down command (local). The loop stream counts only acts that change something, and the read ledger feeds source checks alone.
+
+**One loop at every stage.** Idea, pages, patches, plan, change and release each run read, discuss, write and prove on their own material. The chapter's § One loop at every stage is the one table, with the rule that holds each cell. A small fix runs it once.
 
 ## The loop, the checks and the hook events
 

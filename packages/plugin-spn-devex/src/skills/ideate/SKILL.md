@@ -18,7 +18,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
         "section": "The challenge round",
-        "seen": "c7e927f8"
+        "seen": "ed86b1ce"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -192,6 +192,15 @@ Every unanswered question is a card with **real options and a recommendation**. 
 - **A view does not replace the review.** Once a draft exists, the convened lens still reads it.
 
 ### The challenge round
+
+**Check the thinking by six questions, in this order, before you show a shape or write the change** (`RULE.DEVEX.FUNCTION.149` · MUST · skill:spn-devex/ideate): *understood* (the ask in the developer's words, and what it means in general), *read enough* (what exists, opened and not remembered), *alternatives* (what else, and why it lost), *reach* (each reader and user followed through), *holes* (what could prove it wrong), *unknown* (what is open, and whether the code or the developer answers it).
+
+1. Read what exists with the command for the subject: the chapter's § The challenge round names it for a module, a page, a contract, a dataset, an infrastructure change and a product's shape.
+2. Answer the six. A small fix needs none; a new shape, a contract or what is hard to undo goes to a fresh reader who tries to reject it.
+3. Stop when a round finds no new hole; after two rounds, ask what is still open.
+4. Record it: `order step done <order> 1 --proof "<which questions, by whom>" --found "<what it changed>"`, or in a chat proposal one line saying what was challenged and what it changed.
+
+The one loop at every stage, read, discuss, write, prove, is one table: `spn-foundation` docs, DevEx › Agent › Review gates, § One loop at every stage.
 
 **A proposal with one sign of complexity or more goes to one fresh `spn-panel` before the developer sees it.** Convene it in its challenge mode: hand it the problem and the nearest constructs, and nothing else. It answers first, then you send the draft, and it tries to reject the draft, starting from the cut test: *which layer could go with nothing failing?* Never tell it your goal, because a reviewer who knows the goal reads the draft to confirm it. Run a second round only if the first round changed the shape.
 
