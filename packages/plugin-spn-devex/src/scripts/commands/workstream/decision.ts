@@ -33,10 +33,10 @@ import { arcIdsOf, findWorkstream, logEvent, logLinesOf, workspaceOf, workstream
 import { linesFault } from "../../checks/workstream-shape.ts";
 import { BECAUSE, DECIDED_KIND, type LogLine } from "../../lib/workstream-schema.ts";
 import { windowWorkstreams } from "../../lib/window.ts";
-import { recordsOf } from "../../lib/order-records.ts";
+import { isBranchFault } from "../../lib/record-branch.ts";
 import { arcNamed } from "./_shared.ts";
 import { runningWorkFault } from "../../checks/questions.ts";
-import { DECISION_KINDS, all, deciderFault, listFrom, must, nextId, oneOf, parseTold, read, save, workstreamOf, writer, datasetFault, outsideFault, lensesOwed, decisionId, decisionIdsFrom, decisionName } from "../../lib/workstream-records.ts";
+import { DECISION_KINDS, all, deciderFault, listFrom, must, nextId, oneOf, parseTold, read, save, workstreamOf, writer, datasetFault, recordsHere, outsideFault, lensesOwed, decisionId, decisionIdsFrom, decisionName } from "../../lib/workstream-records.ts";
 import { type DecisionCard, RECORD_CARD_TEMPLATE, cardLines, choiceFault, readsAsChoice, recordCardFrom } from "../../lib/decision-card.ts";
 import { contextFrom } from "../../lib/window.ts";
 import { reachLines, replacedLines } from "../../lib/decision-reach.ts";
@@ -85,11 +85,12 @@ function addressKind(ref: string | undefined): "Q" | "S" | "D" {
   const id = (ref ?? "").slice((ref ?? "").lastIndexOf("/") + 1);
   const kind = /^[Qq]\d+$/.test(id) ? "Q" : /^[Ss]\d+$/.test(id) ? "S" : "D";
   if (kind === "D" || id !== ref) return kind;
-  return datasetHolds(ref) && !arcCardNamed(ref, kind) ? "D" : kind;
+  return !arcCardNamed(ref, kind) && datasetHolds(ref) ? "D" : kind;
 }
 
 function datasetHolds(ref: string): boolean {
-  try { return !!read<any>(writer().records, "decision", decisionId(ref)); } catch { return false; }
+  // A refusal to change branch is said, never read as a decision nobody holds.
+  try { return !!read<any>(writer().records, "decision", decisionId(ref)); } catch (thrown) { if (isBranchFault(thrown)) throw thrown; return false; }
 }
 
 function arcCardNamed(ref: string, kind: "Q" | "S"): boolean {
@@ -281,7 +282,7 @@ function landRecord(ref: string | undefined, pages: string | null): number {
 /** `decision list` for a workstream of records: its decisions, one line each. */
 function recordLines(workstream: string, kind: string | null, state: string): string[] {
   const dir = workspaceOf();
-  const records = dir ? recordsOf(dir) : null;
+  const records = dir ? recordsHere(dir) : null;
   if (!records) return [];
   const status: Record<string, string> = { open: "OPEN", answered: "ANSWERED", decided: "ANSWERED", parked: "PARKED", dropped: "DROPPED" };
   const found = all<any>(records, "decision").filter((one) => one.workstreamId === workstream && (!kind || one.kind === kind) && (state === "all" || one.status === status[state]));

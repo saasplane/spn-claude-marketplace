@@ -228,8 +228,16 @@ import { currentPerson } from "./person.ts";
 import { workspaceOf } from "./workstream.ts";
 import { recordsOf } from "./order-records.ts";
 import { shareWhenDone } from "./record-share.ts";
+import { standOnBranch } from "./record-branch.ts";
 
-/** The workspace, the dataset's records and the signed-in person (the GitHub handle) a writing command needs, or a usage fault saying which is missing. */
+/** The dataset's records beside a workspace, or null; the checkout stands on the branch of the workstream the running command names, so a record is looked for where it is. */
+export function recordsHere(root: string): string | null {
+  const records = recordsOf(root);
+  if (records !== null) standOnBranch(records, currentPerson(root) ?? "");
+  return records;
+}
+
+/** The workspace, the dataset's records and the signed-in person (the GitHub handle) a writing command needs, or a usage fault saying which is missing; the checkout stands on the branch of the workstream the command names. */
 export function writer(): { root: string; records: string; login: string } {
   const root = workspaceOf();
   if (!root) throw new UsageFault("runs inside a workspace.");
@@ -237,6 +245,7 @@ export function writer(): { root: string; records: string; login: string } {
   if (!records) throw new UsageFault("finds no `spn-workstreams` dataset in the devex repository beside the workspace.");
   const login = currentPerson(root);
   if (!login) throw new UsageFault("needs a person: sign the GitHub CLI in (`gh auth login`), or set `git config user.email`, and the workspace's `usage.recordPerson`.");
+  standOnBranch(records, login);
   shareWhenDone(records, login);
   return { root, records, login };
 }
