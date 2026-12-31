@@ -32,6 +32,7 @@ import { DONE_STATES, GO_PART_SETTLED, PHASE_WORDS, phaseOfGo, phaseOfPart, rena
 import { arcNamed, listOf, workstreamNamed } from "./_shared.ts";
 import { layoutFindings, readLayout, readLayoutOf } from "./layout.ts";
 import { all, ownerFault, save as saveRecord, writer } from "../../lib/workstream-records.ts";
+import { findingLines, planFindings } from "../../lib/plan-check.ts";
 import { isRecordWorkstream, moveOrders, planLines, releasePlan, startFault, writeBriefs } from "../../lib/record-lifecycle.ts";
 import { recordsOf } from "../../lib/order-records.ts";
 import { contextFrom } from "../../lib/window.ts";
@@ -338,6 +339,7 @@ function writeRecords(workstream: string, args: string[]): number {
   const { records, login } = writer();
   const made = writeBriefs(records, workstream, { model: words.value("model") ?? "", limits: words.value("limits") ?? "" }, login);
   if ("fault" in made) { console.log(`Refused: ${made.fault} Nothing was written.`); return 1; }
+  for (const line of findingLines(planFindings(records, workstream))) console.log(line);
   console.log(made.written.length ? `ok · briefs written for ${made.written.join(", ")}` : "nothing to write: every waiting order has its brief");
   return 0;
 }
@@ -349,6 +351,9 @@ function startRecords(workstream: string): number {
   if (fault) { console.log(`Refused: ${fault} Nothing was changed.`); return 1; }
   const plan = releasePlan(records, workstream);
   if ("fault" in plan) { console.log(`Refused: ${plan.fault}`); return 1; }
+  const check = planFindings(records, workstream);
+  for (const line of findingLines(check)) console.log(line);
+  if (check.faults.length) { console.log("Refused: the plan has faults. Nothing was changed."); return 1; }
   saveRecord(records, "workstream", all<any>(records, "workstream").find((one) => one.id === workstream), login, "go start", { orders: plan.waves.flatMap((wave) => wave.orders.map((one) => one.id)) });
   contextFrom({ purpose: `the go of workstream ${workstream}`, anchors: plan.waves.flatMap((wave) => wave.orders.map((one) => one.id)).slice(0, 4), scope: [...new Set(plan.waves.flatMap((wave) => wave.orders.map((one) => one.repo)))].filter(Boolean).slice(0, 4), source: "go" });
   console.log(`ok · ${workstream} starts: claim each order of the first wave with \`workstream order claim\``);
@@ -729,6 +734,7 @@ function planRecords(args: string[]): number {
   if (!plan.waves.length) { console.log("nothing to plan: no order is waiting"); return 0; }
   if (open.length) console.log(`note · ${open[0].id} is ${open[0].status}: one release is open at a time (a release of fixes alone may ship beside it)`);
   for (const line of planLines(plan.waves)) console.log(line);
+  for (const line of findingLines(planFindings(records, workstream))) console.log(line);
   return 0;
 }
 
