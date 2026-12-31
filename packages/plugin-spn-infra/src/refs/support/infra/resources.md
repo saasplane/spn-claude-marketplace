@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/04-resources.md",
-        "seen": "ac4ca68d"
+        "seen": "1a9758d9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/04-resources/",
@@ -74,7 +74,7 @@ A resource is a backing service that holds state: a database, a cache, a queue, 
 
 **An environment also stands a key for stored secrets, and nobody declares that either** (`RULE.SUPPORT.INFRA.109` · MUST · skill:spn-infra/implement). A product stores some secrets it must read back, such as a provider key an organization brings, and its service encrypts each one before it saves the row. That needs a master key held where the data is not, so the environment's blueprint creates one in each environment, at apply. **It is a key of its own** — not the key that encrypts the engines' data, so reading the data and opening a stored secret are two separate rights. **It carries a policy of its own**: only the role of an application whose row lists the `SEAL` grant may use it; the role that provisions the account may not, and no database role can. **It is one for each environment** — the platform and its spaces share it, so an application in a space that lists the grant seals with the same key. **The declaration gains nothing for it** — no row to write and no engine family to name. **The key service renews it every year.** The key is built and released in the blueprints. It has not been stood on a real cloud account yet.
 
-**An application selects no engine and names no share — MUST NOT.** Every scheduled deployment receives a derived share scoped to its own coordinates: its role set from the factory, topics named for their owner, storage reached through the one document system, its own configuration prefix. Nothing nameable crosses the seam in either direction, in either direction — that is what keeps the estate from ever reading a code repository. A new application is one reviewed row; a new version is no estate change at all.
+**An application selects no engine and names no share — MUST NOT.** Every scheduled deployment receives a derived share scoped to its own coordinates: its role set from the factory, topics named for their owner, storage reached through its area under a root of the default store, its own configuration prefix. Nothing nameable crosses the seam in either direction, in either direction — that is what keeps the estate from ever reading a code repository. A new application is one reviewed row; a new version is no estate change at all.
 
 ## The grant purposes
 
@@ -161,7 +161,7 @@ A module's resources are its own engine instances, in its own world, under the m
 | Family | Default (`app`) | Named entries | `isDedicated` gives | `need`, a closed set | Created by code |
 | --- | --- | --- | --- | --- | --- |
 | database | the baseline schemas | `schemas` | its own role group | none | tables |
-| storage | the bucket `{code}-storage` | `stores` | its own access pair | `PUBLIC` · `OBJECT_LOCK` · `REGION` | folders |
+| storage | the bucket `{code}-s3-app` | `stores` | its own access pair | `PUBLIC` · `OBJECT_LOCK` · `REGION` | folders |
 | cache | the world's cache | `caches` | its own user | `PERSISTENT` · `ISOLATED` | keys |
 | queue | the world's broker | `brokers` | its own user | `ISOLATED` · `REGION` | topics |
 
@@ -259,7 +259,7 @@ Not everything a platform runs is something SaaS Plane wrote, and third parties 
 | a caller naming a vendor's own API directly | the seam was bypassed and lock-in is now structural |
 | a module writing outside its tagged space | the identity scoping failed, and detachment can no longer be checked |
 
-Try it: `spnutils infra config render dmo in-dev api` — it composes one application's environment and masks every secret.
+Try it: `spnutils infra config render dmo in-dev PLATS` — it composes one application's environment and masks every secret.
 
 ## The static pair stands at each level, and the template writes it
 
@@ -280,7 +280,7 @@ Inside a static bucket a folder says what an object is, and every key leads with
 
 Storage follows ownership and cost, never exposure: the organization's buckets are not counted under a platform's cost, a platform's own sites stay in its pair, and no network fronts another estate's bucket. The infra stands both pairs by default, and the public bucket is read only through its CDN's origin identity, never anonymously. Every bucket call names the owning account: the blueprints set the expected bucket owner on each bucket resource and the storage provider passes `ExpectedBucketOwner` on every read and write (`RULE.SUPPORT.INFRA.169` · MUST · skill:spn-infra/implement). Locally the pair is the machine's own MinIO, one for the organization (`spn-minio`) and one for each platform (`spn-dmo-minio`), answering at `static.lc-{company domain}` and `{spc}-static.lc-{domain}` with `.internal.` twins; a laptop stands one shared level beside its one environment, on the platform's MinIO. A workspace's files are answered by the host in the next section, which is for iterating and is not a store. Each bucket's endpoint is a configuration fact of the platform's own prefix: `{SPC}_ORGANIZATION_STATIC_PUBLIC_ENDPOINTS` and `_STATIC_ENDPOINTS`, `{SPC}_PLATFORM_STATIC_PUBLIC_ENDPOINTS` and `_STATIC_ENDPOINTS`, the shared level's `{SPC}_SHARED_STATIC_PUBLIC_ENDPOINTS` and `{SPC}_SHARED_STATIC_ENDPOINTS` (the shared prefix resolves through each environment's composition to its own workload's shared level, `np`'s or `prod`'s, carried as globals), and the app bucket's `{SPC}_RESOURCE_STORAGE_APP_…` with `_PUBLIC_ENDPOINTS`; a web app adds `VITE_` before each. The `_DOCS_` keys and `providers.storages.docs` are gone. Nothing migrates: stored data is reset, and the new buckets start empty.
 
-**The cloud's test verdicts and run reports live in the private static buckets under `private/devex/proving/`, and only the runner's identity writes there** (`RULE.SUPPORT.INFRA.173` · MUST · skill:spn-infra/implement). A verdict, or a report with no deployed environment, is the organization's, in `{org}-s3-static-private` at `private/devex/proving/<repo>/verdicts/<tier>/<key>.json` and `private/devex/proving/<repo>/runs/<run>/`; a report against a deployed environment is that platform environment's, in its own private static bucket, and goes with the environment. Retention is a lifecycle rule on the prefix: verdicts have no expiry, report files a year, attachments 30 days and 90 for a failing case. A developer reads them through the private site hosting and its sign-in, and `repo prove show --cloud` reads the verdicts under a read-only role on the prefix. The bucket, the prefix, the lifecycle rules, the runner's key and the read-only role are planned, and `devex` is a new area name below `private/`, to be confirmed with the estate's naming.
+**The cloud's test verdicts and run reports live in the private static buckets under `private/devex/proving/`, and only the runner's identity writes there** (`RULE.SUPPORT.INFRA.173` · MUST · skill:spn-infra/implement). A verdict, or a report with no deployed environment, is the organization's, in `{org}-s3-static-private` at `private/devex/proving/<repo>/verdicts/<tier>/<key>.json` and `private/devex/proving/<repo>/runs/<run>/`; a report against a deployed environment is that platform environment's, in its own private static bucket, and goes with the environment. Retention is a lifecycle rule on the prefix: verdicts have no expiry, report files a year, attachments 30 days and 90 for a failing case. A developer reads them through the private site hosting and its sign-in, and `repo prove show --cloud` reads the verdicts under a read-only role on the prefix. The bucket, the prefix, the lifecycle rules, the runner's key, the read-only role and the `--cloud` flag are planned, and `devex` is a new area name below `private/`, to be confirmed with the estate's naming.
 
 ## Locally, a workspace answers over HTTP from one host
 
