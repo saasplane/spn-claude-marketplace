@@ -5,26 +5,26 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/04-utils/01-spnutils.md",
-        "seen": "5251b3de"
+        "seen": "eb372785"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "f7087ecc"
+        "seen": "a90984e1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
         "section": "`infra` commands",
-        "seen": "e15c5267"
+        "seen": "3dda85fb"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
         "section": "The machine's own layout",
-        "seen": "76dbf370"
+        "seen": "d5472fab"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "State file nodes",
-        "seen": "d95b0f25"
+        "seen": "b0d9e176"
       }
     ],
     "decisions": [
@@ -86,7 +86,7 @@ realizes them. A realization may extend the contract and may never narrow it.
 | `workspace` | the folder your day runs in | anywhere — needs no repository at all |
 | `repo` | the repository and its remote (branches, protections, agent wiring) — never code, tests or docs | any repository |
 | `data` | the datasets and sites a repository holds | any repository |
-| `artifacts` | building and publishing those sites and datasets | any repository |
+| `artifacts` 🔮 | looking at those sites and datasets and bundling them. Planned: the tool has no such group yet, and `infra artifacts` publishes | any repository |
 | `apps` | the apps domain's nodes — scaffolds, generated sources, a tier's run, release | repositories declaring the apps world |
 | `infra` | the estate — layers, apps, config, estate packages | authoring in estate repositories; realization wherever a declaration resolves |
 | `store` | the machine store of local builds — show, sweep, move, and install a tool's local build | anywhere — it reads the machine, not a repository |
@@ -208,14 +208,14 @@ is broken rather than fussy.
 **`repo prove` is the one proving command of every world, and it conducts what exists and keeps no result of its own** (`RULE.DEVEX.UTILS.542` · MUST · skill:spn-devex/test). It reads the packages and the owed tiers from the repository's own manifests, asks the stack's toolchain its four questions, and calls `apps test`, `infra test`, the plugin suites and the book, dataset and artifacts checks for the files that lack a verdict. It replaces every hand-written run script. Its flags, its four report words and its run-file format are a published surface.
 
 ```text
-spnutils repo prove [--base <ref>] [--tier <tier>] [--node <package>] [--id <behaviour>] [--suite <file>] [-t <case>] [--plan] [--report] [--cold] [--runner --env <environment>]
-spnutils repo prove show <commit>             what is proven at a commit, by whom, and any open key fault
+spnutils repo prove [--base <ref>] [--tier <tier>] [--node <package>] [--id <behaviour>] [--suite <file>] [-t <case>] [--plan] [--run <name>] [--report] [--cold] [--runner --env <environment>] [--json]
+spnutils repo prove show <commit>             what a commit holds in results, and any open key fault
 spnutils repo prove push [--remote <name>] writes this machine's results for HEAD into your own note and pushes your own notes ref, and no other, to the remote (origin when none is named); pushing notes is your act, nothing else does it
-spnutils repo prove seed --from <run>    seeds verdicts from a clean run already made
-spnutils repo prove prune                drops notes that nothing can reach any more
+spnutils repo prove seed --from <run> [--commit <sha>]    seeds the store from a run the packages already hold
+spnutils repo prove prune [--keep <count>]    removes this machine's run reports past the newest 50; never verdicts or notes
 ```
 
-`--tier`, `--node`, `--id` and `--suite` each pick whole files, so a file that passed counts later; `-t` filters by case, proves no file and writes no verdict. `--plan` prints what would run and what would be reused, and runs nothing. `--report` also keeps the run's two files on the machine, the last 50. `--runner --env` is the cloud runner's own way in, naming the environment it proves. Reading the cloud's store with `show` is planned. `--cold` runs every owed file, reuses nothing and compares each outcome with the verdict held for the same key; a different outcome is a key fault, which stops releases until the key holds the missing input. A package and tier is reported as one of **ran**, **reused (unchanged inputs)**, **not affected** or **skipped (why)**.
+`--tier`, `--node`, `--id` and `--suite` each pick whole files, so a file that passed counts later; `-t` filters by case, proves no file and writes no verdict. `--plan` prints what would run and what would be reused, and runs nothing. `--report` also keeps the run's two files on the machine, the last 50. `--runner --env` is the cloud runner's own way in, naming the environment it proves. The cloud's store is 🔮 planned, and with it `show --cloud`, which reads that store; `prune` dropping the notes of commits no branch reaches is 🔮 planned too. `--cold` runs every owed file, reuses nothing and compares each outcome with the verdict held for the same key; a different outcome is a key fault, which stops releases until the key holds the missing input. A package and tier is reported as one of **ran**, **reused (unchanged inputs)**, **not affected** or **skipped (why)**.
 
 **For tests, the contract, the stack's toolchain, spnutils and the plugins each have one job, and none does another's** (`RULE.DEVEX.UTILS.543` · MUST · skill:spn-devex/test). The contract holds the shape of a verdict and of a run record; the toolchain answers the four questions and writes the run's detail; spnutils recomputes keys, decides what to reuse, signs and stores the verdicts, writes a report when asked, and runs the push gate, the release check, `show`, `prune` and `seed`; the plugins' skills tell the agent to prove with `repo prove`, their hooks run the write loop and refuse a push that the gate refuses, and they store, sign and decide nothing.
 
