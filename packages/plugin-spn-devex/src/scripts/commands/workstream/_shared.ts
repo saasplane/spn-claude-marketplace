@@ -4,7 +4,7 @@
 // lines the agent reads.
 
 import { basename } from "node:path";
-import { workstreamOf } from "../../lib/workstream-records.ts";
+import { recordsHere, workstreamOf } from "../../lib/workstream-records.ts";
 import { UsageFault, type Words } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { workspaceRecords, workspaceRepoOf } from "../../lib/kpis.ts";
 import { type KpiLine, kpiLineFaults } from "../../lib/workstream-value.ts";
@@ -27,7 +27,11 @@ export const arcNamed = (ref: string | undefined, allowNew = false): { ws: strin
 
 export function workstreamNamed(ref: string | undefined): string {
   if (!ref) throw new UsageFault("needs a workstream: its number, its folder name or its folder.");
-  const ws = findWorkstream(ref, workspaceOf(), process.cwd());
+  const root = workspaceOf();
+  const ws = findWorkstream(ref, root, process.cwd());
+  const records = ws || !root ? null : recordsHere(root);
+  if (records !== null && workstreamOf(records, ref) !== null)
+    throw new UsageFault(`reads a workstream of the old shape, and ${ref} is kept as records: \`workstream todo ${ref}\` says what is left, and \`workstream status\` with no number lists what waits on you.`);
   if (!ws) throw new UsageFault(`finds no workstream \`${ref}\`. Name its number or its folder, as \`spnutils workspace status\` lists it.`);
   return ws;
 }

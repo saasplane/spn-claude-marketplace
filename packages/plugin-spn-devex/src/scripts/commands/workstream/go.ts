@@ -31,11 +31,10 @@ import { installedVersion } from "../../lib/plugin-version.ts";
 import { DONE_STATES, GO_PART_SETTLED, PHASE_WORDS, phaseOfGo, phaseOfPart, renameDataToWork, type ArcData, type GoPart, type GoPlan, type SheetEntry } from "../../lib/workstream-schema.ts";
 import { arcNamed, listOf, workstreamNamed } from "./_shared.ts";
 import { layoutFindings, readLayout, readLayoutOf } from "./layout.ts";
-import { all, decisionId, nameOfDecision, ownerFault, read as readRecord, save as saveRecord, writer } from "../../lib/workstream-records.ts";
+import { all, decisionId, nameOfDecision, ownerFault, read as readRecord, save as saveRecord, recordsHere, writer } from "../../lib/workstream-records.ts";
 import { findingLines, planFindings } from "../../lib/plan-check.ts";
 import { heldFor, heldOrders, holdFor, mayTouchLines, reachOf, resumeFaults, resumeFor } from "../../lib/decision-reach.ts";
 import { isRecordWorkstream, moveOrders, planLines, releasePlan, startFault, writeBriefs } from "../../lib/record-lifecycle.ts";
-import { recordsOf } from "../../lib/order-records.ts";
 import { contextFrom } from "../../lib/window.ts";
 import { sizedStop } from "../../checks/child-size.ts";
 import { panelOnRecord, panelsVisible } from "../../checks/split-plan.ts";
@@ -327,7 +326,7 @@ function patchApplies(ws: string, arc: string, entry: SheetEntry, root: string):
 /** The records folder where the first word names a DOMAINS workstream (no `/<arc>`), else null: the arc-shaped go runs. */
 function recordsFor(ref: string | undefined): string | null {
   if (!ref || ref.includes("/")) return null;
-  const records = recordsOf(workspaceOf() ?? process.cwd());
+  const records = recordsHere(workspaceOf() ?? process.cwd());
   return records !== null && isRecordWorkstream(records, ref) ? records : null;
 }
 

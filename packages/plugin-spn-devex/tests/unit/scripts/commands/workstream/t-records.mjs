@@ -9,9 +9,9 @@ import { DELIVERABLE_KINDS, deciderFault, parseTold, nextId, supportAtLeast, wri
 import { overviewFaults } from "../../../../../src/scripts/commands/workstream/overview.ts";
 import { missingRepositories } from "../../../../../src/scripts/lib/workstream-trees.ts";
 import { pageFaults } from "../../../../../src/scripts/commands/workstream/page.ts";
-import { copiedLines, shapeNote } from "../../../../../src/scripts/lib/page-notes.ts";
-import { sampleNote } from "../../../../../src/scripts/lib/page-template.ts";
-import { proofsOf } from "../../../../../src/scripts/commands/workstream/release.ts";
+import { copiedLines, overviewNote, shapeNote } from "../../../../../src/scripts/lib/page-notes.ts";
+import { WORKSTREAM_TEMPLATES, keptNote, readTemplate } from "../../../../../src/scripts/lib/page-template.ts";
+import { noteNotes, proofsOf } from "../../../../../src/scripts/commands/workstream/release.ts";
 
 let failed = 0;
 let total = 0;
@@ -55,16 +55,23 @@ ok("[RULE.DEVEX.WORKSPACE.800] red: an Overview or a domain page not written und
   const sample = "<!-- a comment of more than eight words that is never a line -->\nWhen a class is full, you can ask for the next free seat.\n- Short line here.\n";
   ok("[RULE.DEVEX.WORKSPACE.837] red: a line of a sample kept on a page is found, as a bullet too", copiedLines("x\n- When a class is full, you can ask for the next free seat.\n", sample).map((one) => one.line).join() === "2");
   ok("[RULE.DEVEX.WORKSPACE.837] green: a short line both hold and a page of its own words are no copy", copiedLines("Short line here.\nA page in its own words, long enough to be read as one.\n", sample).length === 0);
-  const held = readFileSync(new URL("../../../../../src/refs/devex/workspace/docs/templates/artifacts/workstreams/domain-sample.md", import.meta.url), "utf8");
-  ok("[RULE.DEVEX.WORKSPACE.837] red: the domain template names its sample, so a page copied from it is told so", /domain-sample\.md/.test(sampleNote("workstreams/domain-template.md", held)) && sampleNote("workstreams/domain-template.md", told) === "");
-  ok("[RULE.DEVEX.WORKSPACE.801] green: the domain sample shows the shape its proposal needs", shapeNote("APPS", held) === "");
+  ok("[RULE.DEVEX.WORKSPACE.801] green: a proposal for the design language changes no one screen, so it owes no picture of one",
+    shapeNote("SURFACE", page("x").replace("### Orders\nx", "### Design language\nEvery dialog takes the quiet frame.")) === "");
+  const table = "| What could go wrong | What is done about it |\n| --- | --- |\n| A lead sends the same long list twice by mistake | Checked. |\n";
+  ok("[RULE.DEVEX.WORKSPACE.837] green: the head row of a sample's table is the shape of a page and no line copied; a row under it is",
+    copiedLines("| What could go wrong | What is done about it |\n| --- | --- |\n", table).length === 0 && copiedLines(table, table).length === 1);
 }
 {
-  // The one domain template's table is what a `###` may be, so the kinds a deliverable takes are read against it, domain by domain.
-  const template = readFileSync(new URL("../../../../../src/refs/devex/workspace/docs/templates/artifacts/workstreams/domain-template.md", import.meta.url), "utf8");
-  const table = Object.fromEntries([...template.matchAll(/^\| (Product|Surface|Apps|Infra|Analytics) \| ([^|]+) \|/gm)].map((row) => [row[1].toUpperCase(), row[2].split("·").map((one) => one.trim().toUpperCase())]));
-  const { CUSTOM, ...kinds } = DELIVERABLE_KINDS;
-  ok("[RULE.DEVEX.WORKSPACE.801] green: a deliverable's kinds are the domain template's table, and a custom page's are none", CUSTOM.length === 0 && JSON.stringify(table) === JSON.stringify(kinds), JSON.stringify(table));
+  const told = "## Why\nx\n## What\nx\n### Apps\nOne sentence.\n#### Sending a list\nToday one address is sent at a time. A list is checked whole first.\n#### Reminders\nA reminder goes out.\n## How\nx\n## Risks\nx\n";
+  const said = overviewNote(told, ["APPS", "INFRA", "INFRA", "CUSTOM"]);
+  ok("[RULE.DEVEX.WORKSPACE.797] red: a subject of What told in one sentence, and a domain with a page and no word in What, are named and refuse nothing",
+    /#### Reminders/.test(said) && !/Sending a list/.test(said) && /says nothing of Infra,/.test(said) && !/Apps/.test(said), said);
+  ok("[RULE.DEVEX.WORKSPACE.797] green: an Overview whose subjects are told and whose domains all stand gets no note", overviewNote(told.replace("A reminder goes out.", "Nobody is reminded today. A reminder goes out after three days."), ["APPS"]) === "");
+  // Each page of a workstream has a template of its own, and what is left of it on a page is named.
+  ok("[RULE.DEVEX.WORKSPACE.554] green: every page of a workstream has its template, which says how it is written", ["OVERVIEW", ...Object.keys(DELIVERABLE_KINDS), "DELIVERY"].every((one) => (readTemplate(WORKSTREAM_TEMPLATES[one])?.instructions ?? "").length > 400));
+  ok("[RULE.DEVEX.WORKSPACE.560] red: a placeholder and a word of the template's head left on a page are named", /\{Domain\}/.test(keptNote(WORKSTREAM_TEMPLATES.OVERVIEW, "### {Domain}\n")) && /agentInstructions/.test(keptNote(WORKSTREAM_TEMPLATES.OVERVIEW, '"agentInstructions": "x"\n')));
+  ok("[MKT.SCRIPTS.763] red: a breaking release whose note has no move is told where the steps go; green: one that has it, or breaks nothing, is not",
+    /## The move/.test(noteNotes([{ impact: "BREAKING" }], "You can now send a list.\n")) && noteNotes([{ impact: "BREAKING" }], "x\n\n## The move\n\n1. y\n") === "" && noteNotes([{ impact: "FEATURE" }], "x\n") === "");
 }
 ok("[MKT.SCRIPTS.763] green: a proof is passed of total", proofsOf(["4=3/5"]).get("4")?.passed === 3);
 ok("[MKT.SCRIPTS.763] red: more passed than total is refused", (() => { try { proofsOf(["4=6/5"]); return false; } catch { return true; } })());
@@ -274,6 +281,10 @@ console.log("\n=== the commands write the dataset");
   ok("[MKT.SCRIPTS.779] red: a fact whose source repository is no checkout is refused", ghost.code !== 0 && /no checkout/.test(ghost.out), ghost.out);
   execFileSync("git", ["-C", join(root, "devex"), "init", "-q"]);
   execFileSync("git", ["-C", join(root, "devex"), "-c", "user.email=a@b.c", "-c", "user.name=a", "commit", "-q", "--allow-empty", "-m", "i"]);
+  // The devex repository of a real workspace holds its files committed; the stand-in's own call log is no file of it.
+  writeFileSync(join(root, "devex", ".git", "info", "exclude"), "spnutils-calls.jsonl\n");
+  execFileSync("git", ["-C", join(root, "devex"), "add", "."]);
+  execFileSync("git", ["-C", join(root, "devex"), "-c", "user.email=a@b.c", "-c", "user.name=a", "commit", "-q", "-m", "the records so far"]);
   const fact = ana("fact", "add", "51", "--source", "devex/a.md:1", "--fact", "the sky is blue", "--used-by", decId);
   const factLines = () => readFileSync(join(records, "workstreams-fact", "51.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line));
   const factRecord = fact.code === 0 ? factLines()[0] : null;

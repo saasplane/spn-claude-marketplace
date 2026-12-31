@@ -28,6 +28,7 @@ import { currentPerson, peopleOf } from "../../lib/person.ts";
 import { readFileSync } from "node:fs";
 import { workspaceOf } from "../../lib/workstream.ts";
 import { shareWhenDone } from "../../lib/record-share.ts";
+import { standOnBranch } from "../../lib/record-branch.ts";
 import { moveChange, releasePlan, writeBrief } from "../../lib/record-lifecycle.ts";
 import { waitFault } from "../../lib/todo-list.ts";
 import { passTexts, docsFault, docsNamed, isDocsPass, rowOfFile, rowsOfFiles } from "../../lib/domain-table.ts";
@@ -60,6 +61,7 @@ const where = (): { root: string; records: string; login: string } => {
   if (!records) throw new UsageFault("finds no `spn-workstreams` dataset in the devex repository beside the workspace.");
   const login = currentPerson(root);
   if (!login) throw new UsageFault("needs a login: set `git config user.email` and the workspace's `usage.recordPerson`.");
+  standOnBranch(records, login);
   shareWhenDone(records, login);
   return { root, records, login };
 };

@@ -20,14 +20,13 @@ import { cardName, type ArcData, type GoPlan } from "../../lib/workstream-schema
 import { HANDOVER_COLUMN } from "../../events/stop.ts";
 import { workstreamNamed } from "./_shared.ts";
 import { handoverGround, handoverText } from "../../lib/record-lifecycle.ts";
-import { recordsOf } from "../../lib/order-records.ts";
 import { workspaceOf } from "../../lib/workstream.ts";
-import { writer } from "../../lib/workstream-records.ts";
+import { recordsHere, writer } from "../../lib/workstream-records.ts";
 
 /** The dataset's records folder where `ref` is a DOMAINS workstream's id, else null. */
 function recordsFor(ref: string | undefined): string | null {
   const root = workspaceOf();
-  const records = root ? recordsOf(root) : null;
+  const records = root ? recordsHere(root) : null;
   return ref && records && existsSync(join(records, "workstreams-workstream", `${ref}.json`)) ? records : null;
 }
 

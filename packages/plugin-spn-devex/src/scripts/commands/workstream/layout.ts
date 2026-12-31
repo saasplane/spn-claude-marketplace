@@ -18,7 +18,7 @@ import { join } from "node:path";
 import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { refFile } from "../../lib/work-map.ts";
 import { logEvent, now, readJson, writeWhole } from "../../lib/workstream.ts";
-import { recordsOf } from "../../lib/order-records.ts";
+import { recordsHere } from "../../lib/workstream-records.ts";
 import { workspaceOf } from "../../lib/workstream.ts";
 import { workstreamNamed } from "./_shared.ts";
 
@@ -62,7 +62,7 @@ type Place = { file: string; log: (kind: string, note: string, extra?: Record<st
 
 function placeOf(ref: string | undefined): Place {
   const root = workspaceOf();
-  const records = root ? recordsOf(root) : null;
+  const records = root ? recordsHere(root) : null;
   if (ref && records && existsSync(join(records, "workstreams-workstream", `${ref}.json`))) {
     const dir = join(records, "workstreams-workstream", ref);
     return {

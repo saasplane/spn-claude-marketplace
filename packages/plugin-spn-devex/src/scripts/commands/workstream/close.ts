@@ -34,8 +34,7 @@ import { checkGo, renameGo } from "./go.ts";
 import { workstreamNamed } from "./_shared.ts";
 import { closeFaults } from "../../lib/record-lifecycle.ts";
 import { kpiCatalogue } from "../../lib/kpis.ts";
-import { recordsOf } from "../../lib/order-records.ts";
-import { all, ownerFault, save as saveRecord, today, workstreamOf, writer } from "../../lib/workstream-records.ts";
+import { all, ownerFault, save as saveRecord, today, workstreamOf, recordsHere, writer } from "../../lib/workstream-records.ts";
 import { setOf } from "../../lib/worktree-owner.ts";
 import { sweepCache, sweepLines, sweepWorktrees } from "../../lib/close-sweep.ts";
 import { pinRefusal, sweepWorkstreamBuilds, workstreamBuilds, type StoreBuild } from "../../lib/local-builds.ts";
@@ -487,7 +486,7 @@ export function run(args: string[]): number {
   const words = readWords(args);
   const [ref, ...more] = words.paths;
   if (more.length) throw new UsageFault("takes one workstream.");
-  const dataset = (() => { const where = workspaceOf(); return where ? recordsOf(where) : null; })();
+  const dataset = (() => { const where = workspaceOf(); return where ? recordsHere(where) : null; })();
   if (ref && dataset && existsSync(join(dataset, "workstreams-workstream", `${ref}.json`))) {
     if (JSON.parse(readFileSync(join(dataset, "workstreams-workstream", `${ref}.json`), "utf8")).status === "CLOSED") return refuse(`${ref} is already closed`);
     return closeRecord(ref);
