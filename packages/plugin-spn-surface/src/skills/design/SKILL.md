@@ -837,3 +837,4 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **An example names sample records by id** (`RULE.SUPPORT.SURFACE.722` · MUST · skill:spn-surface/design)
 - **A case's name is two or three words** (`RULE.SUPPORT.SURFACE.741` · MUST · skill:spn-surface/design)
 - **A module page that several apps show is written so its words suit every one of them, and an app that needs other words gives its own** (`RULE.SUPPORT.SURFACE.742` · MUST · skill:spn-surface/design)
+- **A change to the design system, a unit, a token or a design language opens with a plan that names every reader of it** (`RULE.SUPPORT.SURFACE.744` · MUST · skill:spn-surface/design)

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "ad719de2"
+    "commit": "a1267bb2"
   },
   "rules": [
     {
@@ -2474,7 +2474,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/agent/skills.md",
-          "heading": "The set is 28, and the product skills are Ideate's"
+          "heading": "The set is closed, and the product skills are Ideate's"
         }
       ]
     },
@@ -2559,7 +2559,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "Growth and a content skill are not skills yet",
+      "sentence": "Growth and content are product skills, and neither waits for the Analytics module",
       "chapter": "02-constructs/01-devex/03-agent/02-skills.md",
       "heading": "The skill set",
       "decision": null,
@@ -2567,7 +2567,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/agent/skills.md",
-          "heading": "The set is 28, and the product skills are Ideate's"
+          "heading": "The set is closed, and the product skills are Ideate's"
         }
       ]
     },
@@ -3693,6 +3693,11 @@
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "Hand off by naming the next skill"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -3712,6 +3717,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/agent/review-gates.md",
           "heading": "The map: where a file may stand"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -3731,6 +3741,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/agent/review-gates.md",
           "heading": "The map: where a file may stand"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -3745,7 +3760,13 @@
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/03-file-kinds/README.md",
       "heading": "How a row reads",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.AGENT.253",
@@ -3763,6 +3784,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/agent/review-gates.md",
           "heading": "The map: where a file may stand"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -3782,6 +3808,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/agent/review-gates.md",
           "heading": "An order reads each file's row"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -5876,6 +5907,11 @@
           "plugin": "spn-devex",
           "path": "skills/bootstrap/SKILL.md",
           "heading": "The rounds, one section at a time"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -12492,7 +12528,7 @@
         "check": "command-shape"
       },
       "class": "checked",
-      "sentence": "The floor's git and GitHub rules follow the mode, and for a partner only a push and a merge ask",
+      "sentence": "The floor's git and GitHub rules follow the mode, and for a partner only an act that leaves the machine or changes a shared branch asks",
       "chapter": "04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
       "heading": "The three permission tiers",
       "decision": null,
@@ -22022,7 +22058,32 @@
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
       "heading": "Restatement discipline",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.817",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "You pick a domain's icon and hue by what the domain is about",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
+      "heading": "Purpose seat",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/writing-a-page.md",
+          "heading": "A docs site is drawn, never written"
+        }
+      ]
     },
     {
       "id": "RULE.LAUNCHPAD.CONTROL_PLANE.001",
@@ -32131,6 +32192,11 @@
           "plugin": "spn-product",
           "path": "skills/shape/SKILL.md",
           "heading": "A partner's own lists, and the data a screen shows"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/shape/SKILL.md",
+          "heading": "Preparing demo data"
         }
       ]
     },
@@ -38662,6 +38728,11 @@
           "plugin": "spn-product",
           "path": "skills/brief/SKILL.md",
           "heading": "Defaults to propose"
+        },
+        {
+          "plugin": "spn-product",
+          "path": "skills/brief/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -55756,7 +55827,51 @@
       "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/01-surface-types.md",
       "heading": "Reading the person",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.744",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A change to the design system, a unit, a token or a design language opens with a plan that names every reader of it",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/01-core/01-common/01-standards.md",
+      "heading": "A change to a shared thing",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "A change to a shared thing opens with its readers"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.745",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/review"
+      },
+      "class": "stated in a skill",
+      "sentence": "A fix made on one site or page of a type is made on every site and page of that type, samples included",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/02-site-page-kinds.md",
+      "heading": "A fix reaches the whole type",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/review/SKILL.md",
+          "heading": "A review reports, and the developer decides"
+        }
+      ]
     }
   ]
 }

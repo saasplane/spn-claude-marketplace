@@ -74,3 +74,4 @@ Convene the `ux` and `ui` lenses over what was reviewed, through the `spn-panel`
 
 - **A page's review template is one JSON file of `docs/specs/surface/templates/`, read against its contract state, and the table below is drawn from the files** (`RULE.SUPPORT.SURFACE.719` · MUST · skill:spn-surface/review)
 - **A public site is ready to go live when its pages write their head, its build writes the crawler's files, and everything private says noindex** (`RULE.SUPPORT.SURFACE.723` · MUST · skill:spn-surface/review)
+- **A fix made on one site or page of a type is made on every site and page of that type, samples included** (`RULE.SUPPORT.SURFACE.745` · MUST · skill:spn-surface/review)
