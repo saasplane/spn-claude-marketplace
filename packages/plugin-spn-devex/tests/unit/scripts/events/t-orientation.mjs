@@ -149,6 +149,29 @@ compare("[MKT.HOOKS.535] day zero resumed: the organization workstream is open a
    "spn-devex workstream layout show 1", "never ask again for one that has it"],
   ["Which would you like?", "what are we building today?"]);
 
+// EACH WORKSTREAM IS READ WHERE IT IS HELD. The checkout is on 002's branch, whose copy of 001 is the open one it was cut from; 001 closed since.
+{
+  const root = fixture("two-branches", { ...ORGANIZATION, ...record("1", "organization", "OPEN"),
+    "acme-first-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }), "acme-first-ts/CONCEPT.md": "# First\n" });
+  const devex = join(root, "acme-devex");
+  const git = (...args) => execFileSync("git", ["-C", devex, "-c", "user.email=a@example.com", "-c", "user.name=ana", ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+  const write = (id, subject, status) => { const [[path, text]] = Object.entries(record(id, subject, status)); writeFileSync(join(root, path), text); git("add", "."); git("commit", "-qm", `${id} ${status}`); };
+  git("init", "-q", "-b", "develop"); git("commit", "-q", "--allow-empty", "-m", "start");
+  git("checkout", "-q", "-b", "feat/001-organization"); write("1", "organization", "OPEN");
+  git("checkout", "-q", "-b", "feat/002-first-build"); write("2", "first-build", "OPEN");
+  const start = () => run("node", ["--input-type=module", "-e", `import { workstreams } from ${JSON.stringify(join(EVENTS, "orientation.ts"))}; console.log(workstreams(${JSON.stringify(root)}).map((one) => one.folder + " " + one.state).sort().join(" · "));`], root).trim();
+  const tell = (label, ok, detail) => { n += 1; if (!ok) failed += 1; console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok ? "" : `\n        ${detail}`}`); };
+  const both = start();
+  git("checkout", "-q", "feat/001-organization"); write("1", "organization", "CLOSED"); git("checkout", "-q", "feat/002-first-build");
+  const closed = start();
+  tell("[MKT.HOOKS.666] red: while both are open, both are listed open", both === "001-organization open · 002-first-build open", both);
+  tell("[MKT.HOOKS.666] green: closed on its own branch, 001 is closed from 002's checkout", closed === "001-organization closed · 002-first-build open", closed);
+  git("checkout", "-q", "develop"); git("merge", "-q", "--no-ff", "-m", "merge", "feat/001-organization"); git("branch", "-q", "-D", "feat/001-organization"); git("checkout", "-q", "feat/002-first-build");
+  const merged = start();
+  tell("[MKT.HOOKS.666] green: merged into develop with its branch gone, it is still closed, and the checkout has not moved", merged === closed && git("rev-parse", "--abbrev-ref", "HEAD") === "feat/002-first-build" && git("status", "--porcelain") === "", merged);
+  compare("[MKT.HOOKS.666] the start names 002 as the open work, and not 001", root, ["002"], ["001"]);
+}
+
 compare("[MKT.HOOKS.535] a product's repository stands: an ordinary session, which offers the open record by its name",
   fixture("day-zero-over", { ...ORGANIZATION, ...record("1", "organization", "CLOSED"), ...record("2", "first-build", "OPEN"),
     "acme-first-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }), "acme-first-ts/CONCEPT.md": "# First\n" }),

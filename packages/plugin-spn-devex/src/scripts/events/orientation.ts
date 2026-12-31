@@ -65,6 +65,8 @@ import { isBuilderWorkspace } from "../lib/builder.ts";
 import { arcIdsOf, notesDirOf, readJsonl, workstreamsOf } from "../lib/workstream.ts";
 import { behindOrders } from "../lib/order-versions.ts";
 import { recordsOf } from "../lib/order-records.ts";
+import { currentPerson } from "../lib/person.ts";
+import { everyWorkstream } from "../lib/record-branch.ts";
 import { standingLines, recordGos } from "../lib/record-lifecycle.ts";
 import { all, decisionName } from "../lib/workstream-records.ts";
 import { todoStartLines } from "../lib/todo-list.ts";
@@ -289,10 +291,24 @@ const FIRST_SUBJECT = "organization";
 /** The state each status of a workstream's record reads as: a paused one is still open work. */
 const RECORD_STATES: Record<string, string> = { OPEN: "open", PAUSED: "open", BACKLOG: "backlog", CLOSED: "closed" };
 
+const readAt = new Map<string, string | null>();
+/**
+ * The records the session start reads: each workstream from the branch that holds it, or from `develop` once merged, by the reader `workstream status` uses, so the two
+ * never disagree (RULE.DEVEX.WORKSPACE.314). Resolved once for each start; the checkout's own files where git cannot answer.
+ */
+function startRecords(root: string): string | null {
+  const held = readAt.get(root);
+  if (held !== undefined) return held;
+  let records = recordsOf(root);
+  try { if (records !== null) records = everyWorkstream(records, currentPerson(root) ?? ""); } catch { /* the checkout's own files */ }
+  readAt.set(root, records);
+  return records;
+}
+
 /** The workstreams kept as records of the organization's dataset, named as their branches are: `001-organization`. */
 function recordStreams(root: string): Workstream[] {
   try {
-    const records = recordsOf(root);
+    const records = startRecords(root);
     return (records ? (all(records, "workstream") as any[]) : []).filter((one) => one.isActive !== false && RECORD_STATES[one.status]).map((one) => {
       const number = String(one.id).padStart(3, "0");
       return { folder: `${number}-${one.subject}`, number, subject: String(one.subject ?? ""), state: RECORD_STATES[one.status],
@@ -944,7 +960,7 @@ export function goLines(root: string, named: number = GOS_NAMED, only: Set<strin
 /** The go of each workstream of records under way, one line each (RULE.DEVEX.WORKSPACE.813): its orders running, held and ready, and the command that plans it. */
 export function recordGoLines(root: string): string[] {
   try {
-    const records = recordsOf(root);
+    const records = startRecords(root);
     const listed = (label: string, ids: string[]) => (ids.length ? `${label} ${ids.slice(0, 4).join(", ")}${ids.length > 4 ? ` and ${ids.length - 4} more` : ""}` : "");
     return (records ? recordGos(records) : []).slice(0, GOS_NAMED).map((go) => `Go ${go.workstream}: ` +
       `${[listed("running", go.running), listed("held", go.held), listed("ready", go.ready)].filter(Boolean).join(" · ")}. Plan: \`spn-devex workstream go plan ${go.workstream}\``);
@@ -967,7 +983,7 @@ export function ordersBehindLine(root: string): string[] {
 /** The todo list of each OPEN workstream of the dataset, short, on every start and so after every compaction (RULE.DEVEX.WORKSPACE.813); none where no dataset stands beside the workspace. */
 export function todoLinesOf(root: string): string[] {
   try {
-    const records = recordsOf(root);
+    const records = startRecords(root);
     return records ? todoStartLines(records) : [];
   } catch { return []; }
 }
@@ -985,7 +1001,7 @@ const STANDING_WIDTH = 180;
 export function standingDirectionLines(root: string, named: number = STANDING_NAMED, only: Set<string> | null = null): string[] {
   const out: string[] = [];
   try {
-    const records = recordsOf(root);
+    const records = startRecords(root);
     for (const one of records ? (all(records, "workstream") as any[]).filter((ws) => ws.status === "OPEN" && ws.isActive !== false) : []) {
       const lines = standingLines(records!, one.id);
       if (lines.length) out.push(`Standing directions for ${one.id}, its answered decisions that need no work — read before acting (RULE.DEVEX.WORKSPACE.783):`, ...lines);
@@ -1030,7 +1046,7 @@ const PARKED_TITLE = 60;
 
 /** The same lines for the workstreams of records: a PARKED suggestion whose newest parking carries the mark, which stands on its event line. */
 function recordParked(root: string): string[] {
-  const records = recordsOf(root);
+  const records = startRecords(root);
   if (records === null) return [];
   const open = new Set(openRecordWorkstreams(records).map((one) => String(one.id)));
   return (allRecords(records, "decision") as any[]).filter((one) => one.status === "PARKED" && one.kind === "SUGGESTION" && one.isActive !== false && open.has(String(one.workstreamId))).flatMap((one) => {
@@ -1326,7 +1342,7 @@ export function afterCompaction(root: string, session: string | undefined): stri
   try {
     const mine = windowWorkstreams(root, session);
     const only = new Set(mine);
-    const records = recordsOf(root);
+    const records = startRecords(root);
     const recorded = records ? (all(records, "workstream") as any[]).filter((ws) => ws.status === "OPEN" && ws.isActive !== false) : [];
     if (!mine.length && !recorded.length) return "";
     const section = (title: string, lines: string[]) => (lines.length ? [title, ...lines] : []);
