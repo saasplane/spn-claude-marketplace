@@ -282,7 +282,7 @@ Treat cross-module composition as service composition. Ask the owning module's c
 Two narrow exceptions let data cross the boundary without a service call:
 
 - **Declared entity joins.** You may reference another module's rows by id, and join them in a read, only along a dependency your own manifest declares. Never join into a module you do not depend on, and route every *write* through the owning module's contract services regardless.
-- **Asynchronous events.** Send a cross-module write request as a queue event carrying an idempotency key, so at-least-once delivery is safe to act on. The queue carries events only, never Commands or States, and you publish post-commit — rolled-back work emits nothing. Work that must not be lost after commit is kept with the transaction by key.
+- **Asynchronous events.** Send a cross-module write request that nobody waits on as a queue event carrying an idempotency key, so at-least-once delivery is safe to act on. The queue carries events only, never Commands or States, and you publish post-commit — rolled-back work emits nothing. Work that must not be lost after commit is kept with the transaction by key.
 
 Hold both paths to the same discipline as a direct call: route every read and write on the asynchronous path through services, so you never skip a guarantee just because the call crossed a queue instead of a method signature.
 
@@ -313,7 +313,7 @@ A page owns one screen and is the only thing an address lands on. It reads the a
 - **A module's page may declare itself public with an address of its own, outside the base of its mount** (`RULE.SUPPORT.APPS.316` · MUST · skill:spn-apps/implement). Its entry is marked `isPublic`, carries the absolute address and has no `needs`. The app lists it by key in its public group, nowhere else and at no other address.
 - **An app's own page, such as Home, takes a plain word of the app's own.** It may not put one of its own pages under the base of a mounted module.
 - **A Home is the app's own page, and a module takes no part in it beyond the reads it exports as hooks.** The app draws the page from them.
-- **An address that changes answers with a redirect** (`RULE.SUPPORT.APPS.193` · MUST · skill:spn-apps/implement). The redirect is the app's own, in the router of the app that had the address.
+- **An address that changes answers with a redirect** (`RULE.SUPPORT.APPS.193` · MUST · skill:spn-apps/implement). The redirect is the app's own, a `{ from, page }` entry in the list the app passes, checked at start-up.
 - **On a `RECORD_HOME` page with its `GROUPS` case, the swap of the items for the groups changes the address** (`RULE.SUPPORT.SURFACE.079` · MUST · skill:spn-surface/design).
 - **An address has two parts** (`RULE.SUPPORT.APPS.194` · MUST · skill:spn-apps/implement). The path names the page. The part after `#` names an overlay any page can have, so a link to it works from every page. That part is never sent to a server.
 - **The app's navigation seam changes only the part after `#` where an address begins with `#`. Proposed** (`RULE.SUPPORT.APPS.197` · MUST · skill:spn-apps/implement).

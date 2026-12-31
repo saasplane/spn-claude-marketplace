@@ -169,7 +169,7 @@ The split of ignorance is the point: the boot manager never knows business domai
 
 **Entries MUST mount only after every module has initialized.** The HTTP entry mounts each mounted module's controllers, and registers its contract services to serve other services on the remote route, on a listener of its own; a remote module contributes no entry. An entry executes contract services, and nothing it invokes may still be assembling. Before the HTTP entry starts, boot collects every module's contract schemas and publishes each Command and State as a named OpenAPI component — the source the generated API clients read.
 
-**Migrations never run beside serving traffic.** They execute in a run mode of their own: boot phases 1 and 2 run identically, no entry starts, the run works over the migration connection — the only DDL-capable credential the application ever holds — in four steps: preflight (each owner validates the contributions it receives, checksums of frozen migrations are compared, all findings reported together), the pending migrations of every module, each owner applying its contributions (an owner held remotely receives them on the framework's `POST /remote-migration` route, never as a contract method), and a stamp of the contributions, which API boot compares and refuses on a mismatch. Then the process exits. **A module's code is 3 to 8 of A-Z and 0-9, starts with a letter and has no underscore — MUST**; boot refuses a code off the grammar and two managers that answer one code, `MIGRATE` included. A key that only the first run reads is named `{SPC}_PLATFORM_SEED_*` — MUST.
+**Migrations never run beside serving traffic.** They execute in a run mode of their own: boot phases 1 and 2 run identically, no entry starts, the run works over the migration connection — the only DDL-capable credential the application ever holds — in four steps: preflight (each owner validates the contributions it receives, checksums of frozen migrations are compared, all findings reported together), the pending migrations of every module, each owner applying its contributions (an owner held remotely receives them on the framework's `POST /remote-migration` route, never as a contract method), and a stamp of the contributions, which API boot compares and refuses on a mismatch. Then the process exits. **A module's code is exactly three capital letters for a SaaS Plane module and exactly four for a partner's, starts with a letter and has no underscore — MUST**; boot refuses a code off the grammar and two managers that answer one code, `MIGRATE` included. A key that only the first run reads is named `{SPC}_PLATFORM_SEED_*` — MUST.
 
 ### Cross-module collaboration goes through contracts
 
@@ -260,7 +260,7 @@ Release a change and every node's output goes one of three ways, decided by its 
 | Kind | Delivered as |
 | --- | --- |
 | `TOOLCHAIN` | published configuration, consumed by path at build time |
-| `SUPPORT_*` · `MODULE_*` | published libraries, carrying their symbol index |
+| `CONTRACT` · `SUPPORT_*` · `MODULE_*` | published libraries, carrying their symbol index |
 | `CLIENT_API` | regenerated from the released service's published surface, then published |
 | `APP_SERVER` | a deployed image — migrations first, then serving entries by run mode |
 | `APP_WEB` | a deployed static bundle behind declared entries |

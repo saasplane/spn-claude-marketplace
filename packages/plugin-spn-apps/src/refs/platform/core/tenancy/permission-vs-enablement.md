@@ -187,7 +187,7 @@ The record module's authz setup migration, written before the module took the re
 const EXTENDABLE_ENTITY_TYPES = ['HIR_JOB'];
 ```
 
-`ENT` is a foundation module and `HIR_JOB` belongs to the hiring module. Naming it there points the dependency the wrong way. The layer everyone builds on now knows one product's vocabulary. A partner's module cannot be added without editing `ENT`.
+`ENT`, the record module now named `REC`, is a foundation module and `HIR_JOB` belongs to the hiring module. Naming it there points the dependency the wrong way. The layer everyone builds on now knows one product's vocabulary. A partner's module cannot be added without editing `ENT`.
 
 The fix leaves every cell empty in `ENT`'s definition. `HIR` adds `HIR_JOB` as a selection key in its own contribution, and IAM adds it to each category whose app carries both modules. The options were never a list in the seed anyway — they resolve live from the entity-type registry, so registering the type is what makes it offerable at all. Only the value is the contributing module's to write.
 
