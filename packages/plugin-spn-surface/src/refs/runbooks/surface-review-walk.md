@@ -5,10 +5,11 @@
   "title": "Running Page Walk",
   "stage": "ideate",
   "owner": "spn-surface",
-  "version": 2,
+  "version": 3,
   "triggers": [
     "the pages of a running site or app are reviewed",
-    "a surface review is asked for"
+    "a surface review is asked for",
+    "a page is about to be given to the developer for review"
   ],
   "steps": [
     {
@@ -19,9 +20,15 @@
     },
     {
       "id": "walk",
-      "do": "Walk every page of the review's list in a headless browser",
-      "command": "spn-devex docs page look",
-      "rule": null
+      "do": "Review every page of the list in a headless browser, at each width and in both themes",
+      "command": "spnutils apps surface review [urls...] [--site <code>]",
+      "rule": "RULE.SUPPORT.SURFACE.720"
+    },
+    {
+      "id": "eyes",
+      "do": "Have a reader who did not build the pages look at them, signed in where the app asks for it",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.239"
     },
     {
       "id": "findings",
@@ -55,7 +62,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/surface-review-walk.md",
         "section": null,
-        "seen": "bbbaa824"
+        "seen": "f17c3cbb"
       }
     ]
   }
@@ -64,21 +71,22 @@
 
 # Running Page Walk
 
-`Runbook: ideate · spn-surface · v2`
+`Runbook: ideate · spn-surface · v3`
 
 A review of pages that exist, walked on a static build.
 
 ## Trigger
 
-A site or an app is running and its pages are to be reviewed against their design language.
+A site or an app is running and its pages are to be reviewed against their design language, or a page the agent built is about to be given to the developer for review.
 
 ## Steps
 
 1. Build the site or app once as a static build; long passes never run on hot reload.
-2. Walk every page of the review's list, in light and in dark, and read the console and the failed requests.
-3. Write each finding with its page and the rule it breaks.
-4. Report the findings. A review cuts, moves and rewrites nothing on a page the developer has seen: the developer decides which findings are fixed.
-5. Fix the findings the developer accepts, rebuild and walk again until each is closed.
+2. Review every page of the list with `spnutils apps surface review [urls...] [--site <code>]`: each page at 390, 1440 and 2560 pixels, and dark at 1440, with its console and its failed requests read. For a site drawn from data, `--site` takes the home, one page of each type and the edge cases, since pages of one type are drawn alike.
+3. A reader who did not build the pages then looks at the captures and at the running pages, signed in where the app asks for it. After a fix, look at the fixed page and at a second page of its type.
+4. Write each finding with its page and the rule it breaks.
+5. Report the findings. A review cuts, moves and rewrites nothing on a page the developer has seen: the developer decides which findings are fixed.
+6. Fix the findings the developer accepts, rebuild and walk again until each is closed.
 
 ## Done when
 

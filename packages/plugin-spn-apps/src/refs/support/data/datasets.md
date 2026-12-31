@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/02-data/04-datasets.md",
-        "seen": "e013f0f1"
+        "seen": "bab87c29"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/02-data/04-datasets/",
-        "seen": "d093d763"
+        "seen": "023d9b20"
       }
     ]
   }
@@ -150,7 +150,7 @@ A test reads sample records only through a provider, never by importing a record
 
 ## Scenarios: a dataset is sized by the stories it plays
 
-**A dataset is sized by the scenarios its journeys play, in a fixed base layer for tests and named scenario layers for the demo, covering every state, variant, empty state and role, with no minimum row count, no filler rows and no test on demo rows** (`RULE.SUPPORT.APPS.356` · MUST · skill:spn-devex/build). List what is known before writing records, the contract's fields and states, the construct's rules and the people the dataset already holds, and let each item end in a record or be left out with a reason (`RULE.DEVEX.WORKSPACE.837`); a finished set to read first is `records-sample.md`, in the `spn-devex` plugin's `refs/devex/workspace/docs/templates/artifacts/data/`. The product lead writes each journey's demo scenario and cast at shape, from the partner's own domain and before any record: a happy path and one blocked or empty path.
+**A dataset is sized by the scenarios its journeys play, in a fixed base layer for tests and named scenario layers for the demo, covering every state, variant, empty state and role, with no minimum row count, no filler rows and no test on demo rows** (`RULE.SUPPORT.APPS.356` · MUST · skill:spn-devex/build). List what is known before writing records, the contract's fields and states, the construct's rules and the people the dataset already holds, and let each item end in a record or be left out with a reason (`RULE.DEVEX.WORKSPACE.837` · MUST · skill:spn-devex/build); a finished set to read first is `records-sample.md`, in the `spn-devex` plugin's `refs/devex/workspace/docs/templates/artifacts/data/`. The product lead writes each journey's demo scenario and cast at shape, from the partner's own domain and before any record: a happy path and one blocked or empty path.
 
 One source holds two layers. A small fixed **base layer** serves the tests, and every row in it exists to make a named case fail once. Named **scenario layers** serve the demo, and no test reads them. The Surface site reads both, so the site, the tests and the demo use one dataset. A dataset covers what the behaviours name:
 
@@ -172,6 +172,8 @@ One source holds two layers. A small fixed **base layer** serves the tests, and 
 A site is a dataset of the site contract, in `data/sites/<code>/`; every other dataset is in `data/datasets/<code>/`, and a site and a dataset never share a code in one repository. The artifact viewer reads every dataset only through `SPDatasetProviderFetch`, live, by dataset links. A content block draws records by `::dataset{source="dataset:{code}/{record-type}" view=table|rows|grid|facts columns=… sort=… limit=… filter=… latest=CODE:DATE_CODE}`, where `latest` keeps the newest record for each value of the field `CODE`, by the date field `DATE_CODE`. A site's settings name the datasets its slots read. A Surface site's live screens call the generated client and the web seam answers it from the datasets, marks what the dataset lacks and never invents it. A login is an `SPArtifactSiteLogin` record of the site's own dataset, holding permission codes in the open; keep one least-privileged login (`RULE.SUPPORT.APPS.325` · MUST · skill:spn-apps/implement).
 
 **A long text is a RICH_TEXT field that a record on disk holds by reference, and the seam gives it inline** (`RULE.SUPPORT.APPS.351` · MUST · skill:spn-apps/implement). In git the row carries `"file:body.md"`, or `null` for no text, and the file sits in the record's folder, named by the field's code. The check refuses a reference with no file and a file no reference names, and it never rewrites a body. A post, a step, a release or a help article is one record and its `body.md`, never a page file apart from the data.
+
+**Before a record type is made, say what grows and what is private:** private data is never exposed as `PUBLIC`, and a dataset in storage takes the public or private bucket when it is added.
 
 **A definition's layout is ARRAY, PER_RECORD or LOG, and text files sit in the record's folder whatever it is** (`RULE.SUPPORT.APPS.352` · MUST · skill:spn-apps/implement). A record type that two branches change at once takes PER_RECORD, one that only grows takes LOG, and a short stable list stays ARRAY. A reader through the seam sees no difference. A record file is named for its record type's code in lowercase with dashes (`RULE.SUPPORT.APPS.324` · MUST · skill:spn-apps/implement), never for a plural.
 

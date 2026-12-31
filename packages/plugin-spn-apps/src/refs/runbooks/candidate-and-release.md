@@ -137,7 +137,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/candidate-and-release.md",
         "section": null,
-        "seen": "5861a2c4"
+        "seen": "982cb0da"
       }
     ]
   }
@@ -183,8 +183,8 @@ Never `npm publish` or `pnpm publish`; `publish-lockstep` refuses both.
 
 ## Why
 
-SPNHiring 1.10.0 was half published on 12-21. `apps release` publishes package by package, `gen symbols` failed after six, and the dry run had not run the step that failed. The book says every releasable project publishes together or none does; step 2 is how the tool is brought to that.
+SPNHiring 1.10.0 was half published on 12-21. `apps release` publishes package by package, `gen symbols` failed after six, and the dry run had not run the step that failed. The book says every releasable project publishes together or none does; step 3 is how the tool is brought to that.
 
-The developer, 12-22: "why agent missed showcase for units updates and went for release". Step 3 is the answer: a unit or prop added in the release has its showcase case before the dry run, and not after the release. The rule is [RULE.SUPPORT.SURFACE.408](../../../02-support/03-surface/05-delivery/02-showcase/01-common/01-showcase.md).
+The developer, 12-22: "why agent missed showcase for units updates and went for release". Step 4 is the answer: a unit or prop added in the release has its showcase case before the dry run, and not after the release. The rule is [RULE.SUPPORT.SURFACE.408](../../../02-support/03-surface/05-delivery/02-showcase/01-common/01-showcase.md).
 
 The developer, 12-29: "for workstreams full runs should always run after last review before closing such we can iterate faaster?". Steps 6 and 7 are the answer: a release waits for the final phase's full run, and nothing it pushes names a local build.
