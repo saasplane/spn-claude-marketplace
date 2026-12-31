@@ -9,11 +9,11 @@ description: How a running platform is observed, responded to, and maintained - 
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/07-operate.md",
-        "seen": "e33dca5b"
+        "seen": "50cd5563"
       }
     ]
   }
@@ -56,7 +56,7 @@ description: How a running platform is observed, responded to, and maintained - 
 
 An incident that changes nothing but a dashboard will happen again. Closing one produces at least one of:
 
-- **An incident record** in the owning node's `artifacts/` pocket — what happened, what was done, and what changed because of it. It is `KEPT`, dated, and never overwritten.
+- **An incident record** — what happened, what was done, and what changed because of it. It is dated and kept, and never overwritten.
 - **A behavior row**, where the gap was a capability nobody had specified.
 - **A register row**, where the gap was a standard that turned out to be wrong. Treat a standard that produced this failure as the defect; patching the instance and leaving the standard is how the same incident returns under a different name.
 - **A case carrying the behavior id**, where the gap was proof. A fix with no case is a claim.
