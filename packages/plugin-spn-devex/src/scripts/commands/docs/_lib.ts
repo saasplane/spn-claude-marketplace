@@ -599,9 +599,13 @@ export function checkGeneratedColumns(file: string, src: string): Finding[] {
  *
  * A chapter that teaches the document shape SHOWS one, so its example carries a `#` title and a tag
  * line of its own. Scanning the raw text finds two titles in a document that has one.
+ *
+ * A fence closes on a run of its own mark at least as long as the one that opened it, with nothing
+ * after it, so a longer fence holds shorter ones: a page that teaches Markdown shows a fenced block
+ * inside its example, and that inner fence closes nothing.
  */
 export function outsideFences(src: string): string {
-  return src.replace(/^(```|~~~)[^\n]*\n[\s\S]*?^\1[^\n]*$/gm, (m) => m.replace(/[^\n]/g, " "));
+  return src.replace(/^(`{3,}(?!`)|~{3,}(?!~))[^\n]*\n[\s\S]*?^\1[`~]*[ \t]*$/gm, (m) => m.replace(/[^\n]/g, " "));
 }
 
 /** The status chip: the icon is the rendering and the word is the value (02-document.md). */
@@ -3570,7 +3574,9 @@ export function checkLinks(file: string, src: string): Finding[] {
   // A fenced block is a SAMPLE, and a page teaching link syntax writes one on purpose. Reading it as
   // a path reports the page for explaining itself. No corpus page carries that shape today, which is
   // exactly why it is handled now rather than after somebody writes one and is told they are wrong.
-  const prose = outsideFences(src).replace(/<pre\b[\s\S]*?<\/pre>/gi, (m) => m.replace(/[^\n]/g, " "));
+  // An inline code span is a sample too: a table cell that shows `[links](page.md)` links nowhere.
+  const prose = outsideFences(src).replace(/<pre\b[\s\S]*?<\/pre>/gi, (m) => m.replace(/[^\n]/g, " "))
+    .replace(/(?<!`)(`+)(?!`)(?:[^\n]*?[^`\n])?\1(?!`)/g, (m) => m.replace(/[^\n]/g, " "));
   const targets = [
     ...[...prose.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]),
     ...[...prose.matchAll(/href="([^"]+)"/g)].map((m) => m[1]),

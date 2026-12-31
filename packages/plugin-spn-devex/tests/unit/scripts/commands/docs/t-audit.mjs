@@ -1706,5 +1706,19 @@ console.log("\n=== a head that names its kind by `type` is read as that kind, an
     out, (got) => !got.includes("runbooks/step.md"));
 }
 
+console.log("\n=== a sample inside a longer fence, or inside a code span, is not read as the page's own");
+{
+  const sample = ["`````markdown", "```env", "# Database", "```", "[more](gone.md)", "`````"].join("\n");
+  const root = repo({
+    "CONCEPT.md": "# c\n",
+    "docs/04-capabilities/01-x/01-blocks.md": block({ id: "blocks", title: "Blocks", type: "DOMAIN_CAPABILITY", description: "What Blocks is.", lenses: ["QA"], status: "DONE" })
+      + "\n# Blocks\n\n`For: Architect` · `Status: ✅ DONE`\n\n## Overview\n\nA paragraph takes `` `code` `` and `[links](page.md)`.\n\n" + sample + "\n\nA real [link](absent.md).\n",
+  });
+  const out = run(root, ["audit", "check", "docs"]);
+  one("[MKT.SCRIPTS.833] a `#` line inside a fence nested in a longer fence is no title of the page", out, lacks("`#` titles"));
+  one("[MKT.SCRIPTS.833] a link written in a code span or a longer fence is a sample, not a link", out, (g) => !g.includes("`page.md`") && !g.includes("`gone.md`"));
+  one("[MKT.SCRIPTS.833] a link of the page's own prose is still read", out, has("names `absent.md`"));
+}
+
 console.log(failed ? `\n  ${failed} of ${n} FAILED` : `\n  all ${n} passed`);
 process.exit(failed ? 1 : 0);
