@@ -16,7 +16,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Teammate voice",
-        "seen": "07840892"
+        "seen": "1875901f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -26,7 +26,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Full speed",
-        "seen": "8def7417"
+        "seen": "9c3319e5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -51,7 +51,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Small fixed base",
-        "seen": "cc4719a6"
+        "seen": "0344be25"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -186,6 +186,9 @@ middle of an arc calls no skill, so these lines are what carries the rules into 
 Every turn of every window reads the same fixed base again, so each byte in it is paid for on every
 reply of every session.
 
+- **After a compaction a short output says where the window stands:** the open workstreams, the todo list
+  and the rule to read it first, the running go and its next step, the open questions and the standing
+  directions, in at most 2,000 characters. It greets nobody, and a window with no workstream is told nothing.
 - **The session-start output holds what a first reply needs, in order of need, and stays inline:** the
   welcome word for word, the status line, the ask router's one-line index, the short rules, one line each,
   and the commands of the `debug` group, each with its arguments. Claude Code saves a hook's output past
@@ -242,7 +245,7 @@ words they were not shown.
 | a closing moment | its shape in the construct's *Closing moments* table: an icon, a title size, its sections and its retire line, one for each of the six moments (a row lands, a release ships, an arc lands, a handover, a window's handover is done, a workstream closes) |
 | a decision is needed | **Needs you** with the whole card, unchanged |
 | comparing options, designing | tables and code |
-| a quick answer or a status | one sentence, or two to four bullets, no heading, no icon |
+| a quick answer or a status | one sentence, or two to four bullets, no heading, no icon; several separate items are a checklist |
 | closing an arc, a workstream or a window | the full close format, unchanged |
 
 #### A closing moment has one shape, one icon and one title size

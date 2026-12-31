@@ -56,15 +56,15 @@ import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { commandWords, usageLine } from "../../../../plugin-support-lib/src/lib/command.ts";
 import { isDir, isFile, listdir, read, readPayload, runAlone, type Payload } from "../lib/payload.ts";
-import { clearTold, noteWelcome } from "../lib/window.ts";
+import { clearTold, noteWelcome, windowWorkstreams } from "../lib/window.ts";
 import { clockLine } from "../lib/presence.ts";
 import { ARCS, DEVEX, SESSIONS, WORKSTREAM_STATES, isApproachPage, isWorkspaceDevex, legacyWorkstreamsDir, workstreamsDir } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { isBuilderWorkspace } from "../lib/builder.ts";
-import { arcIdsOf, notesDirOf, workstreamsOf } from "../lib/workstream.ts";
+import { arcIdsOf, notesDirOf, readJsonl, workstreamsOf } from "../lib/workstream.ts";
 import { behindOrders } from "../lib/order-versions.ts";
 import { recordsOf } from "../lib/order-records.ts";
 import { standingLines } from "../lib/record-lifecycle.ts";
-import { all } from "../lib/workstream-records.ts";
+import { all, decisionName } from "../lib/workstream-records.ts";
 import { todoStartLines } from "../lib/todo-list.ts";
 import { installedVersion } from "../lib/plugin-version.ts";
 import { loadRunbooks } from "../lib/runbooks.ts";
@@ -905,9 +905,9 @@ export function goStandings(root: string, only: Set<string> | null = null, start
 export const GOS_NAMED = 3;
 
 /** The session start's lines for the running gos: one for each, inside the session start's limit. */
-export function goLines(root: string, named: number = GOS_NAMED): string[] {
+export function goLines(root: string, named: number = GOS_NAMED, only: Set<string> | null = null): string[] {
   let gos: ReturnType<typeof goStandings> = [];
-  try { gos = goStandings(root); } catch { return []; }
+  try { gos = goStandings(root, only); } catch { return []; }
   if (!gos.length) return [];
   const listed = (label: string, ids: string[]) => (ids.length ? `${label} ${ids.slice(0, 4).join(", ")}${ids.length > 4 ? ` and ${ids.length - 4} more` : ""}` : "");
   const lines = gos.slice(0, named).map((go) => `Go ${go.workstream}/${go.lead}: ` +
@@ -948,7 +948,7 @@ const STANDING_WIDTH = 180;
  * the developer's quoted words, are printed under one heading naming the file. None where no handover carries the section. For each open
  * workstream of records, its answered decisions that need no work are printed (`standingLines`).
  */
-export function standingDirectionLines(root: string, named: number = STANDING_NAMED): string[] {
+export function standingDirectionLines(root: string, named: number = STANDING_NAMED, only: Set<string> | null = null): string[] {
   const out: string[] = [];
   try {
     const records = recordsOf(root);
@@ -960,6 +960,7 @@ export function standingDirectionLines(root: string, named: number = STANDING_NA
   let workstreams: string[] = [];
   try { workstreams = workstreamsOf(root, ["open"]); } catch { return out; }
   for (const ws of workstreams) {
+    if (only && !only.has(basename(ws))) continue;
     const handovers: Array<{ file: string; at: number }> = [];
     for (const arc of arcIdsOf(ws)) {
       const work = join(notesDirOf(ws, arc), "work");
@@ -1248,6 +1249,67 @@ export function fetchMembers(paths: string[]): Promise<void> {
 export function chatBlocks(): string {
   try { return read(fileURLToPath(new URL("../../refs/devex/workspace/docs/replies/blocks.md", import.meta.url))).replace(/<!--[\s\S]*?-->\s*/g, "").trim(); }
   catch { return ""; }
+}
+
+/** The most characters the context after a compaction holds, beside the chat blocks. */
+export const AFTER_COMPACT_CEILING = 2_000;
+
+/** A section's lines, each clipped, as many as its budget holds; `more` says where the rest is read. */
+function within(lines: string[], budget: number, more: string, width = 130): string[] {
+  const out: string[] = [];
+  let used = 0;
+  for (const line of lines.filter((one) => one.trim())) {
+    const short = line.length > width ? `${line.slice(0, width - 1)}…` : line;
+    if (used + short.length + 1 > budget) return [...out, more];
+    out.push(short);
+    used += short.length + 1;
+  }
+  return out;
+}
+
+/** The open questions: a question card of a workstream this window works on, and an open question of an open workstream of records. */
+function openQuestions(root: string, mine: string[], records: string | null, ids: Set<string>): string[] {
+  const out: string[] = [];
+  for (const name of mine) for (const one of readJsonl(join(workstreamsDir(root, "open"), name, "questions.jsonl")) as Array<Record<string, unknown>>)
+    if (String(one.status ?? one.state ?? "").toLowerCase() === "open") out.push(`- ${name.split("-")[0]} Q${String(one.id).replace(/^q/i, "")} ${String(one.title ?? one.question ?? "")}`);
+  for (const one of records ? (all(records, "decision") as any[]) : [])
+    if (ids.has(one.workstreamId) && one.isActive !== false && one.status === "OPEN" && one.kind === "QUESTION") out.push(`- ${decisionName(one)} ${one.title || one.words}`);
+  return out;
+}
+
+/**
+ * WHERE THE WINDOW STANDS, SAID AGAIN AFTER A COMPACTION: a summary drops the plan. It names the open workstreams, the todo list and the rule to read it
+ * first (RULE.DEVEX.WORKSPACE.813, .814), the running go and its next step, the open questions and the standing directions. No welcome and no greeting.
+ * A window with no workstream is told nothing.
+ */
+export function afterCompaction(root: string, session: string | undefined): string {
+  try {
+    const mine = windowWorkstreams(root, session);
+    const only = new Set(mine);
+    const records = recordsOf(root);
+    const recorded = records ? (all(records, "workstream") as any[]).filter((ws) => ws.status === "OPEN" && ws.isActive !== false) : [];
+    if (!mine.length && !recorded.length) return "";
+    const section = (title: string, lines: string[]) => (lines.length ? [title, ...lines] : []);
+    return [
+      "## After the compaction: where this window stands",
+      ...within([`Open workstreams: ${[...mine, ...recorded.map((ws) => `${ws.id} ${ws.name ?? ""}`)].join(", ")}`], 200, "", 190),
+      "Read the todo list whole before a status, a \"ready\" or a next step; a decision stands in it before the reply ends (RULE.DEVEX.WORKSPACE.813, .814).",
+      ...within(todoLinesOf(root), 560, "- more: `spn-devex workstream todo <workstream>`"),
+      ...within(goLines(root, 1, only), 200, "", 190),
+      ...section("Open questions:", within(openQuestions(root, mine, records, new Set(recorded.map((ws) => ws.id))), 220, "- more: the workstream's cards")),
+      ...within(standingDirectionLines(root, 10, only), 600, "  more: the newest handover, or `spn-devex workstream decision list <workstream> --state answered`", 110),
+    ].filter(Boolean).join("\n");
+  } catch { return ""; }
+}
+
+if (runAlone("orientation.ts") && process.argv.includes("--after-compact")) {
+  const payload = readPayload();
+  const root = workspaceRootOf(payload.cwd || process.cwd());
+  // A COMPACTION DROPS WHAT THE WINDOW HAD READ, so the told mark clears and a note said before it is said again (MKT.HOOKS.496).
+  try { clearTold(root, payload.session_id); } catch { /* a mark that cannot be cleared costs a note, never the context */ }
+  const context = afterCompaction(root, payload.session_id);
+  if (context) console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: context } }));
+  process.exit(0);
 }
 
 if (runAlone("orientation.ts") && process.argv.includes("--chat-blocks")) {

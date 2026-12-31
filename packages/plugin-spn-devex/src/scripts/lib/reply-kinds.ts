@@ -120,7 +120,13 @@ export function askLineOf(prompt: string): string {
   const pick = (ask: string, steps: string, kind: string): string => `This ask is ${ask}: it reaches ${steps}; reply as ${kind}.`;
   const resumed = resumeOf(text);
   if (resumed?.block) return "This window resumes a handover: skip the first-time orientation. Check the handover's model and pins against what stands, confirm what is live, and go to its next step, in this short form: Resuming <workstream> · <arc>, from the handover of <date>; Checked; Live; Next.";
-  if (/^\s*(?:yes|ok(?:ay)?|approved?|go ahead|do it|merge it|release it|lgtm)\b[\s.!]*$/i.test(text) || /\ball approved\b/i.test(text)) return pick("an approval", "write and prove", "a closing");
+  // A YES THAT ALSO ASKS IS BOTH: the question after it is answered in full, never cut to the few lines a direction or a closing takes.
+  const lead = /^(?:yes|yeah|ok(?:ay)?|approved?|sure)\b[\s,.!]*/i.exec(text)?.[0];
+  const rest = lead === undefined ? null : text.slice(lead.length);
+  if (rest !== null && (/\?\s*$/.test(rest) || /\b(?:what|how|why|where|which)\s+(?:[\w-]+\s+){0,3}?(?:is|are|was|does|do|did|can|holds?|about)\b|(?:\b(?:and|also|but)|[,.;])\s+(?:is|are|was|does|do|did)\b/i.test(rest)))
+    return pick("an approval and a question", "write and prove, and read", "a closing and an answer, the question answered in full");
+  if ((rest !== null && /^(?:(?:u|you)\s+(?:can|may)\s+(?:delete|remove|merge|release|proceed|go ahead|do)(?:\s+(?:it|that|them|this))?)?[\s.!]*$/i.test(rest))
+    || /^(?:go ahead|do it|merge it|release it|lgtm)\b[\s.!]*$/i.test(text) || /\ball approved\b/i.test(text)) return pick("an approval", "write and prove", "a closing");
   if (/\b(?:let['\u2019]?s go|the go|go on|keep going|execute)\b/i.test(text)) return pick("a go", "read, discuss, write and prove", "a go: what runs, in what order, and what stops for you");
   if (/^\s*(?:\d+[.)]|point \d+)|\b(?:review points?|feedback|i reviewed)\b/i.test(text)) return pick("a review point", "read, write and prove", "a review point: noted, being fixed or why not, and where it will show");
   if (/\b(?:explain|why (?:is|are|does|do|did)|what is|what are)\b/i.test(text)) return pick("a request to explain", "read", "an explanation: the plain version first, then one real example");

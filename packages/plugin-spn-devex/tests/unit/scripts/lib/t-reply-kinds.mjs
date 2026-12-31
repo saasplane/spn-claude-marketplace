@@ -62,6 +62,9 @@ console.log("=== the prompt names the ask and the kind of reply");
 for (const [ask, prompt, kind] of [["an approval", "all approved", "a closing"], ["a go", "lets go", "a go"], ["a review point", "1. the menu is too wide", "a review point"], ["a request to explain", "explain how the slots work", "an explanation"], ["a discussion", "share a proposal for the data units", "a proposal"], ["a question", "does the dataset support search?", "an answer"], ["a change", "fix the label on the card", "a closing"], ["a direction", "I want the data folder shown like docs, one site for each repository", "a direction"]])
   ok(`${ask}: the line names it and its reply kind`, askLineOf(prompt).includes(`is ${ask}`) && askLineOf(prompt).includes(kind), askLineOf(prompt));
 ok("an ask it cannot tell has no line", askLineOf("ok then") === "");
+for (const [prompt, ask] of [["okay u can delete and what does remote folder holds in module", "an approval and a question"], ["yes remote was the separate dist entry correct?", "an approval and a question"],
+  ["is tree or checklist is right format", "a question"], ["also are u doing things at max speed?", "a question"], ["okay u can delete", "an approval"], ["yes", "an approval"]])
+  ok(`[RULE.DEVEX.AGENT.225] "${prompt}" is ${ask}`, askLineOf(prompt).includes(`is ${ask}:`), askLineOf(prompt));
 
 console.log("=== a reply that ends waiting says what runs and when");
 ok("[RULE.DEVEX.AGENT.227] a last line that waits with no run and no time is told", checkWaitingEnd("Landed the book.\nWaiting for it to finish.")[0]?.message.includes("what runs or when you will hear"));
