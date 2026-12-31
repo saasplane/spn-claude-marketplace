@@ -108,7 +108,7 @@ export function eventWorkspace(cwd: string | null | undefined): string | null {
  */
 export const REPLY_CHECKS: ReadonlySet<string> =
   new Set(["needs-you", "reply-shape", "handover", "how-it-runs", "partner-words", "page-path", "unfilled-page", "close-message", "card-case", "in-flight", "proposal-record", "reply-blocks", "welcome", "window", "hold",
-    "ready-open-steps", "ready-dropped-steps", "open-decisions"]);
+    "ready-open-steps", "ready-dropped-steps", "open-decisions", "surface-review"]);
 
 /** Visible entries of a folder, sorted, or nothing. */
 export function listdir(path: string): string[] {

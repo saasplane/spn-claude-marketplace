@@ -2076,9 +2076,9 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
   const editRows = (ws, change) => { const data = JSON.parse(readFileSync(arcFile(ws), "utf8")); change(data); writeFileSync(arcFile(ws), `${JSON.stringify(data, null, 2)}\n`); };
   const PROMISE = "The page is written and its checks are green.\n\nNext I'll build it.";
 
-  check("[MKT.HOOKS.341] the eighteen checks about the reply are one set in lib/payload.ts",
-    payloadLib.REPLY_CHECKS instanceof Set && payloadLib.REPLY_CHECKS.size === 18
-      && ["needs-you", "reply-shape", "handover", "how-it-runs", "partner-words", "page-path", "unfilled-page", "close-message", "card-case", "in-flight", "proposal-record", "reply-blocks", "welcome", "window", "hold", "ready-open-steps", "ready-dropped-steps", "open-decisions"].every((name) => payloadLib.REPLY_CHECKS.has(name)),
+  check("[MKT.HOOKS.341] the nineteen checks about the reply are one set in lib/payload.ts",
+    payloadLib.REPLY_CHECKS instanceof Set && payloadLib.REPLY_CHECKS.size === 19
+      && ["needs-you", "reply-shape", "handover", "how-it-runs", "partner-words", "page-path", "unfilled-page", "close-message", "card-case", "in-flight", "proposal-record", "reply-blocks", "welcome", "window", "hold", "ready-open-steps", "ready-dropped-steps", "open-decisions", "surface-review"].every((name) => payloadLib.REPLY_CHECKS.has(name)),
     JSON.stringify([...(payloadLib.REPLY_CHECKS ?? [])]));
 
   // The suite runs with SPN_TELEMETRY=off (tests/run.mjs); these cases read the rows a hook writes, so they take it out
@@ -2110,6 +2110,16 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
     bindOpen(root, "sb-held");
     const out = run("node", [HOOK], { cwd: root, session_id: "sb-held", last_assistant_message: PROMISE }, root);
     check("[MKT.HOOKS.341] a held finding writes none", !out.includes("[runnable]") && sendbacks(root).every((line) => line.check !== "runnable"), `${out.slice(0, 200)} · ${JSON.stringify(sendbacks(root))}`);
+  }
+  {
+    // A PARTNER'S WINDOW, with no book and no plugin source beside it, is held to the surface review too, also while its work runs.
+    const { root, ws } = await dataWorkspace("n031-partner-surface");
+    editRows(ws, (data) => { data.rows[0].state = "landed"; data.rows.push({ ...data.rows[1], id: "3", title: "run it", state: "running", waitsOn: [] }); });
+    bindOpen(root, "sb-surface");
+    const { noteCommit } = await import("../../../../src/scripts/lib/window.ts");
+    noteCommit(root, "sb-surface", "git commit -m page -- apps/web-www-ts/src/modules/home/entry/ui/pages/Home.tsx", "abcdef1", root);
+    const out = run("node", [HOOK], { cwd: root, session_id: "sb-surface", last_assistant_message: "The pricing page is ready." }, root);
+    check("[MKT.HOOKS.653] [RULE.SUPPORT.SURFACE.720] a partner's window that calls a page ready with no passing review run is sent back", out.includes("surface-review") && out.includes("spnutils apps surface review"), out.slice(0, 600));
   }
   if (telemetryWas === undefined) delete process.env.SPN_TELEMETRY; else process.env.SPN_TELEMETRY = telemetryWas;
 

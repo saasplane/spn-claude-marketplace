@@ -2482,7 +2482,8 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     }),
     // A SURFACE CHANGE IS READY ONLY AFTER A PASSING REVIEW RUN NEWER THAN ITS LAST COMMIT (RULE.SUPPORT.SURFACE.720): a main window only, the ledger and the run file only.
     ...span({ group: "stop", action: "surface-review" }, () => {
-      if (event.agent_id || !gatesOn(root)) return [];
+      // IN EVERY WORKSPACE: it restates a Support rule, and reads only the window's own commits and the run file `spnutils apps surface review` wrote.
+      if (event.agent_id) return [];
       try { return checkSurfaceReviewed(reply, patchOf(root, session), true); } catch { return []; }
     }),
     ...span({ group: "stop", action: "changed-command" }, () => {
