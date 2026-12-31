@@ -105,7 +105,7 @@ import { checkDecidedInTodo } from "../lib/todo-list.ts";
 import { checkOpenDecisionsPut, checkOrdersLeftReady, checkReadyNamesSteps } from "../lib/record-reply.ts";
 import { checkChangedCommand } from "../checks/changed-command.ts";
 import { checkApprovalPatches } from "../checks/split-plan.ts";
-import { readAreas, type AreaViews } from "../lib/areas.ts";
+import { readDomains, type DomainViews } from "../lib/domains.ts";
 import { ARC_ID, cardName, type ArcData, type LogLine, type Question } from "../lib/workstream-schema.ts";
 import { applyLine, standings } from "../lib/migration.ts";
 import { MIGRATIONS } from "../lib/migrations/index.ts";
@@ -1870,18 +1870,18 @@ export function checkProposalRecorded(reply: string, root: string, mine: Set<str
 const PROPOSES = /\b(?:I propose|I recommend|my recommendation|recommended|the proposal|proposed shape)\b/i;
 
 /**
- * A SHAPE PROPOSED FOR AN AREA NAMES THE AREA'S VIEWS (S48, RULE.DEVEX.AGENT.177): where the window's last prompt touched an area, a
+ * A SHAPE PROPOSED FOR A DOMAIN NAMES THE DOMAIN'S VIEWS (S48, RULE.DEVEX.AGENT.177): where the window's last prompt touched a domain, a
  * reply that proposes a shape and names none of the views the prompt event named for it is sent back, in chat as on a card.
  */
-export function checkAreaViews(reply: string, areas: AreaViews[]): Warning[] {
-  if (!areas.length) return [];
+export function checkDomainViews(reply: string, domains: DomainViews[]): Warning[] {
+  if (!domains.length) return [];
   const text = withoutFences(reply);
   if (!setsOutOptions(text) && !PROPOSES.test(text)) return [];
-  const views = [...new Set(areas.flatMap((one) => one.views))];
+  const views = [...new Set(domains.flatMap((one) => one.views))];
   if (views.some((view) => new RegExp(`\\b${view.replace(/_/g, "[_ ]")}\\b`, "i").test(text))) return [];
   return [{ check: "reply-shape", message:
-    `This reply proposes a shape for ${areas.map((one) => one.area).join(" and ")} and names none of its views. ` +
-    `Bring ${views.join(", ")} (and ${[...new Set(areas.map((one) => one.skill))].join(", ")}), each named, before the proposal (RULE.DEVEX.AGENT.177).` }];
+    `This reply proposes a shape for ${domains.map((one) => one.domain).join(" and ")} and names none of its views. ` +
+    `Bring ${views.join(", ")} (and ${[...new Set(domains.map((one) => one.skill))].join(", ")}), each named, before the proposal (RULE.DEVEX.AGENT.177).` }];
 }
 
 // ---------------------------------------------------------------------------- the closing message
@@ -2395,7 +2395,7 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
       if (event.agent_id || !event.transcript_path) return [];
       try { return checkInFlight(reply, backgroundRunsOpen(readFileSync(event.transcript_path, "utf8"))); } catch { return []; }
     }),
-    // WHILE A DESK REVIEW IS OPEN a reply is a batch message: it keeps `reply-shape` and skips `proposal-record`, `how-it-runs` and `area-views` (RULE.DEVEX.AGENT.238).
+    // WHILE A DESK REVIEW IS OPEN a reply is a batch message: it keeps `reply-shape` and skips `proposal-record`, `how-it-runs` and `domain-views` (RULE.DEVEX.AGENT.238).
     ...span({ group: "stop", action: "proposal-record" }, () => (deskOpen ? [] : checkProposalRecorded(reply, root, mine))),
     // A REPLY HOLDS THREE BLOCKS AND NOTHING ELSE IS A BLOCK (RULE.DEVEX.AGENT.245): one proposal, a question that is a real fork, a suggestion that is light, views once.
     ...span({ group: "stop", action: "reply-blocks" }, () => (deskOpen ? [] : checkReplyBlocks(reply))),
@@ -2533,7 +2533,7 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     // A PROPOSAL IS READ AS A FILE IS (RULE.DEVEX.AGENT.226): names, labels, paths and diffs, as a note; a main window only, and only for a proposal.
     ...span({ group: "stop", action: "proposal-code" }, () => (event.agent_id || replyKindOf(reply) !== "proposal" ? [] : checkProposalCode(reply, { root })))
 ,
-    ...span({ group: "stop", action: "area-views" }, () => (deskOpen ? [] : checkAreaViews(reply, readAreas(root, session)))),
+    ...span({ group: "stop", action: "domain-views" }, () => (deskOpen ? [] : checkDomainViews(reply, readDomains(root, session)))),
     ...span({ group: "stop", action: "handover" }, () => withRunbook(checkHandover(reply, root, mine, given, turn.earlier), "handover")),
     // A HANDOVER LISTS WHAT RUNS: its `live now:` line against the serves the ledger holds started and not stopped (RULE.DEVEX.AGENT.218).
     ...span({ group: "stop", action: "handover-live" }, () => {

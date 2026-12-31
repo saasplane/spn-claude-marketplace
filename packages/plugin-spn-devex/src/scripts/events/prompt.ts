@@ -19,7 +19,7 @@
 //
 // THE AREA A PROMPT TOUCHES brings its views and its skill before the agent answers (S48, RULE.DEVEX.AGENT.177): a site
 // page, docs, apps code, the estate or the direction of the work each name the lens map's views and the skill to bring
-// (`areasOf`), said to the agent with the prompt and kept for the window, so the reply check can send back a shape proposed
+// (`domainsOf`), said to the agent with the prompt and kept for the window, so the reply check can send back a shape proposed
 // without them.
 //
 // WHILE A GO RUNS, one prompt in every 20 minutes also carries the heartbeat (`heartbeatReminder`, RULE.DEVEX.WORKSPACE.499).
@@ -60,7 +60,7 @@ import { clockLine, deliveredPrompt, nextState, presenceWords, readNode, stampMe
 /** An arc as a handover text writes it: `N011`, `ideate` or `follow-ups`, not inside a longer word or a folder name. */
 const ARC_NAME = new RegExp(`(?<![\\w-])(?:${ARC_PART})(?![\\w-])`);
 import { goStandings } from "./orientation.ts";
-import { areasFile, type AreaViews } from "../lib/areas.ts";
+import { domainsFile, type DomainViews } from "../lib/domains.ts";
 
 /** What a session is called, and which of the two forms the name has. */
 export type SessionName = { name: string; form: "workstream" | "arc" };
@@ -303,10 +303,10 @@ export function answerFor(payload: Payload, start: string): string {
     for (const visited of [...citedOf(prompt, root), ...alsoOpenOf(prompt, root)]) bindVisited(root, session, visited);
   } catch { /* a binding that cannot be written is a window that hears less */ }
   const back = hearDeveloper(root, session, prompt);
-  const areas = areasOf(prompt);
-  const areaFile = areasFile(root, session);
-  if (areaFile) {
-    try { mkdirSync(dirname(areaFile), { recursive: true }); writeFileSync(areaFile, JSON.stringify(areas), "utf8"); } catch { /* a window that cannot keep them is checked without them */ }
+  const domains = domainsOf(prompt);
+  const domainFile = domainsFile(root, session);
+  if (domainFile) {
+    try { mkdirSync(dirname(domainFile), { recursive: true }); writeFileSync(domainFile, JSON.stringify(domains), "utf8"); } catch { /* a window that cannot keep them is checked without them */ }
   }
   // The mid-run reminder leads: while a go runs, what a message changes is read first.
   // THE WORK CONTEXT (RULE.DEVEX.AGENT.213): an order or a go sets it, and a window that has none takes the last request as its purpose. One line names it.
@@ -322,7 +322,7 @@ export function answerFor(payload: Payload, start: string): string {
   const desk = deskReviewOf(root, session);
   const reminder = (desk
     ? [back, deskReviewReminder(desk), releaseGoReminder(prompt), workLine]
-    : [back, midRunReminder(root, windowSet(root, session)), heartbeatReminder(root, session, windowSet(root, session)), areaReminder(areas), releaseGoReminder(prompt), workLine, isBuilderWorkspace(root) ? askLineOf(prompt) : ""]
+    : [back, midRunReminder(root, windowSet(root, session)), heartbeatReminder(root, session, windowSet(root, session)), domainReminder(domains), releaseGoReminder(prompt), workLine, isBuilderWorkspace(root) ? askLineOf(prompt) : ""]
   ).filter(Boolean).join("\n\n");
   const file = recordFile(root, session);
   let give = file ? nameToGive(sessionName(prompt, root), readRecord(file)) : null;
@@ -340,28 +340,28 @@ export function releaseGoReminder(prompt: string): string {
   return one ? runbookLine(one) : "";
 }
 
-const AREAS: Array<AreaViews & { pattern: RegExp }> = [
-  { area: "a site page", views: ["UX", "UI", "VOICE", "MARKETING"], skill: "spn-surface:design",
+const DOMAINS: Array<DomainViews & { pattern: RegExp }> = [
+  { domain: "Support · Surface (a site page)", views: ["UX", "UI", "VOICE", "MARKETING"], skill: "spn-surface:design",
     pattern: /\b(?:site|website|web ?page|landing|home ?page|topic page|www)\b/i },
-  { area: "docs", views: ["VOICE"], skill: "spn-devex:spn-prose-rewriter or spn-devex:spn-block-rewriter",
+  { domain: "DevEx (docs)", views: ["VOICE"], skill: "spn-devex:spn-prose-rewriter or spn-devex:spn-block-rewriter",
     pattern: /\b(?:docs?|chapter|the book|guide|readme|wording|words)\b/i },
-  { area: "apps code", views: ["ARCHITECT", "SERVER_DEV", "WEB_DEV"], skill: "spn-apps:implement",
+  { domain: "Support · Apps (code)", views: ["ARCHITECT", "SERVER_DEV", "WEB_DEV"], skill: "spn-apps:implement",
     pattern: /\b(?:service|endpoint|contract|module|screen|component|header|queue|listener|migration|api)\b/i },
-  { area: "the estate", views: ["INFRA", "TRUST"], skill: "spn-infra:implement",
+  { domain: "Support · Infra (an estate)", views: ["INFRA", "TRUST"], skill: "spn-infra:implement",
     pattern: /\b(?:infra|estate|cloud|deploy(?:ment)?|environment|terraform|tofu)\b/i },
-  { area: "the direction of the work", views: ["LEAD", "PRODUCT", "PARTNER"], skill: "spn-devex:ideate",
+  { domain: "DevEx (the direction of the work)", views: ["LEAD", "PRODUCT", "PARTNER"], skill: "spn-devex:ideate",
     pattern: /\b(?:should we|scope|priorit(?:y|ise|ize)|roadmap|strategy|pricing|what to build)\b/i },
 ];
 
-/** The areas a prompt touches, in the map's order, each once. A prompt that touches none brings none. */
-export function areasOf(prompt: string): AreaViews[] {
-  return AREAS.filter((one) => one.pattern.test(prompt)).map(({ area, views, skill }) => ({ area, views, skill }));
+/** The domains a prompt touches, in the map's order, each once. A prompt that touches none brings none. */
+export function domainsOf(prompt: string): DomainViews[] {
+  return DOMAINS.filter((one) => one.pattern.test(prompt)).map(({ domain, views, skill }) => ({ domain, views, skill }));
 }
 
-/** What the agent is told: each area with its views and its skill, to bring before it answers. Empty for none. */
-export function areaReminder(areas: AreaViews[]): string {
-  if (!areas.length) return "";
-  return `This prompt touches ${areas.map((one) => `${one.area} (bring ${one.views.join(", ")} and ${one.skill})`).join("; ")}. ` +
+/** What the agent is told: each domain with its views and its skill, to bring before it answers. Empty for none. */
+export function domainReminder(domains: DomainViews[]): string {
+  if (!domains.length) return "";
+  return `This prompt touches ${domains.map((one) => `${one.domain} (bring ${one.views.join(", ")} and ${one.skill})`).join("; ")}. ` +
     "Bring those views, each named, and the skill before you answer, in chat as on a card (RULE.DEVEX.AGENT.177). Say who it is for, one product or everyone, and where that is unclear take the narrower (RULE.DEVEX.AGENT.223).";
 }
 

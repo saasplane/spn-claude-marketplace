@@ -2385,15 +2385,15 @@ console.log("\n=== stop — send-backs are written as they are said, the welcome
 
   // A SHAPE PROPOSED FOR AN AREA NAMES THE AREA'S VIEWS (S48, RULE.DEVEX.AGENT.177).
   {
-    const site = [{ area: "a site page", views: ["UX", "UI", "VOICE", "MARKETING"], skill: "spn-surface:design" }];
+    const site = [{ domain: "Support · Surface (a site page)", views: ["UX", "UI", "VOICE", "MARKETING"], skill: "spn-surface:design" }];
     const bare = "The band has two buttons.\n\nI recommend the shorter heading, so the band reads in one line.";
     const viewed = "UX and VOICE read the band.\n\nI recommend the shorter heading, so the band reads in one line.";
-    const red = stopModule.checkAreaViews(bare, site);
-    check("[RULE.DEVEX.AGENT.177] [MKT.HOOKS.508] red: a reply that proposes a shape for the area the prompt touched and names none of its views is sent back, naming the views, the skill and the rule",
+    const red = stopModule.checkDomainViews(bare, site);
+    check("[RULE.DEVEX.AGENT.177] [MKT.HOOKS.508] red: a reply that proposes a shape for the domain the prompt touched and names none of its views is sent back, naming the views, the skill and the rule",
       red.length === 1 && red[0].check === "reply-shape" && red[0].message.includes("UX, UI, VOICE, MARKETING") && red[0].message.includes("spn-surface:design") && red[0].message.includes("RULE.DEVEX.AGENT.177"), JSON.stringify(red));
-    check("[RULE.DEVEX.AGENT.177] [MKT.HOOKS.508] green: the same proposal naming the views passes", stopModule.checkAreaViews(viewed, site).length === 0);
-    check("[RULE.DEVEX.AGENT.177] [MKT.HOOKS.508] green: a reply that proposes nothing, or a window whose prompt touched no area, owes no view",
-      stopModule.checkAreaViews("The band is drawn and the checks are green.", site).length === 0 && stopModule.checkAreaViews(bare, []).length === 0);
+    check("[RULE.DEVEX.AGENT.177] [MKT.HOOKS.508] green: the same proposal naming the views passes", stopModule.checkDomainViews(viewed, site).length === 0);
+    check("[RULE.DEVEX.AGENT.177] [MKT.HOOKS.508] green: a reply that proposes nothing, or a window whose prompt touched no domain, owes no view",
+      stopModule.checkDomainViews("The band is drawn and the checks are green.", site).length === 0 && stopModule.checkDomainViews(bare, []).length === 0);
   }
 
   // A RUN OUTSIDE THE WORKSPACE, WITH THE PROJECT DIRECTORY AT IT, READS THE WORKSPACE (s43).
@@ -2439,7 +2439,7 @@ console.log("\n=== stop — an approval is followed by detailed patches before t
   check("[MKT.HOOKS.619] a window working on no workstream is not held", splitPlan.checkApprovalPatches("The proposal is approved.", bare.root, new Set()).length === 0);
 }
 
-console.log("\n=== stop — a batch message of a desk review skips proposal-record, how-it-runs and area-views, and keeps reply-shape (RULE.DEVEX.AGENT.238)");
+console.log("\n=== stop — a batch message of a desk review skips proposal-record, how-it-runs and domain-views, and keeps reply-shape (RULE.DEVEX.AGENT.238)");
 {
   const check = (label, ok, detail = "") => { n += 1; if (!ok) failed += 1; console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok || !detail ? "" : `\n        ${String(detail).slice(0, 400)}`}`); };
   const { root } = await dataWorkspace("desk-stop");

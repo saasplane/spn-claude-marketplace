@@ -6,7 +6,7 @@
 
 import { all, decisionName, nameOfDecision, read, save } from "./workstream-records.ts";
 import { type Order, briefFault, briefText, decisionOfStep, ordersOf, readOrder, writeOrder } from "./order-records.ts";
-import { areaBriefRows, areasOfFiles } from "./area-table.ts";
+import { domainBriefRows, rowsOfFiles } from "./domain-table.ts";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -59,9 +59,18 @@ export function releasePlan(records: string, workstream: string): { waves: Wave[
   return { waves };
 }
 
+/** How the orders of one wave run: side by side across repositories, and in turn where two name one repository (RULE.DEVEX.WORKSPACE.316). */
+function sideBySide(orders: readonly Order[]): string {
+  if (orders.length < 2) return "";
+  const byRepo = new Map<string, string[]>();
+  for (const one of orders) byRepo.set(one.repo || one.id, [...(byRepo.get(one.repo || one.id) ?? []), one.id]);
+  const turns = [...byRepo].filter(([, ids]) => ids.length > 1).map(([repo, ids]) => `${ids.join(" then ")} take turns in ${repo}`);
+  return [byRepo.size > 1 ? " · in parallel" : "", ...turns.map((each) => ` · ${each}`)].join("");
+}
+
 /** One line for each wave, and the lines the release then needs: one full run for each repository, each change's proof, one approval and one pull request each. */
 export function planLines(waves: readonly Wave[]): string[] {
-  const out = waves.map((wave, i) => `wave ${i + 1} · ${wave.tier} · ${wave.orders.map((one) => `${one.id} (${one.repo || "no repository"})`).join(", ")}${wave.orders.length > 1 ? " · in parallel" : ""}`);
+  const out = waves.map((wave, i) => `wave ${i + 1} · ${wave.tier} · ${wave.orders.map((one) => `${one.id} (${one.repo || "no repository"})`).join(", ")}${sideBySide(wave.orders)}`);
   const repos = [...new Set(waves.flatMap((wave) => wave.orders.map((one) => one.repo).filter(Boolean)))];
   if (repos.length) out.push(`then one full run for each repository (${repos.join(", ")}), each change's proof, one approval, one pull request each, the tags, the ship`);
   return out;
@@ -176,7 +185,7 @@ export function writeBrief(records: string, order: Order, opts: { model: string;
   const folder = mkdtempSync(join(tmpdir(), "spn-brief-"));
   try {
     const files = filesOf(order.patch ?? []);
-    writeFileSync(join(folder, "brief.md"), briefText(order, { ...opts, nameOf: (id: string) => nameOfDecision(records, id), rows: [...areaBriefRows(areasOfFiles(files)), ...briefRows(files, kindsIn(eventWorkspace(process.cwd())))] }));
+    writeFileSync(join(folder, "brief.md"), briefText(order, { ...opts, nameOf: (id: string) => nameOfDecision(records, id), rows: [...domainBriefRows(rowsOfFiles(files)), ...briefRows(files, kindsIn(eventWorkspace(process.cwd())))] }));
     writeOrder(records, order, by, "brief", { model: opts.model, ...detail }, { brief: join(folder, "brief.md") });
   } finally { rmSync(folder, { recursive: true, force: true }); }
 }

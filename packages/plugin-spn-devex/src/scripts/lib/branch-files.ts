@@ -1,8 +1,8 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md § Planning by area (RULE.DEVEX.AGENT.258)
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md § Planning by domain (RULE.DEVEX.AGENT.258)
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // THE FILES AN ORDER'S BRANCH REALLY CHANGED. A patch entry says what an order means to change, and the branch holds what it did. So the code review and the
-// landing read the commits, and the passes of every area found there become steps of the order. Where the commits cannot be read on this machine, the caller
+// landing read the commits, and the passes of every row found there become steps of the order. Where the commits cannot be read on this machine, the caller
 // refuses and says why: an unread branch is never taken for an empty one.
 //
 //   called by: commands/workstream/order.ts

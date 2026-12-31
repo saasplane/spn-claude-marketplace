@@ -29,8 +29,9 @@ import { workspaceOf } from "../../lib/workstream.ts";
 import { shareWhenDone } from "../../lib/record-share.ts";
 import { moveChange, releasePlan, writeBrief } from "../../lib/record-lifecycle.ts";
 import { waitFault } from "../../lib/todo-list.ts";
-import { areasOfFiles, passTexts } from "../../lib/area-table.ts";
+import { passTexts, docsFault, docsNamed, isDocsPass, rowOfFile, rowsOfFiles } from "../../lib/domain-table.ts";
 import { foundFault, proofFault } from "../../lib/step-proof.ts";
+import { CHALLENGE_TEXT, challengeFault, isChallenge, owesChallenge } from "../../lib/challenge.ts";
 import { agentRan } from "../../lib/agent-runs.ts";
 import { mergedFiles, rangeFiles, trailerFiles } from "../../lib/branch-files.ts";
 import { coreFault } from "../../lib/core-release.ts";
@@ -104,8 +105,13 @@ function addRun(args: string[]): number {
   const outside = after.filter((id) => !held.includes(id));
   if (outside.length) throw new UsageFault(`\`--after\` names ${outside.join(", ")}, no order of ${change.workstreamId}.`);
   const order = newOrder(change.workstreamId, change.id, nextOrder(records, change.workstreamId), { title: words.value("title")?.trim() || change.words, summary: words.value("summary")?.trim() || null, repo, dependsOn: after });
+  // THE THINKING IS CHECKED BEFORE THE FIRST WRITE (RULE.DEVEX.FUNCTION.149): the change's first order opens with that step.
+  if (owesChallenge(change, held.filter((id) => readOrder(records, id)?.changeId === change.id).length))
+    order.steps.unshift({ text: CHALLENGE_TEXT, kind: "PROVE", status: "TODO", by: null, at: null, proof: null, found: null, lens: null, decisionId: null });
   writeOrder(records, order, login, "created", { change: change.id });
   console.log(`ok · order ${order.id} · change ${change.id} · ${repo} · ${order.steps.length} steps`);
+  const unchecked = challengeFault(order);
+  if (unchecked) console.log(unchecked);
   return 0;
 }
 
@@ -206,10 +212,10 @@ function entryRun(args: string[]): number {
     if (missing.length) throw new UsageFault(`the TRANSFORM entry's ${missing.join(" and ")} must exist in the order's \`patch/\` folder (${join(orderDir(records, order.id), "patch")}).`);
   }
   const added = must(addEntry(order, entry)).order;
-  // THE PASSES THE FILES' AREAS OWE ARE STEPS OF THE ORDER (RULE.DEVEX.AGENT.258), added as an entry brings an area in; a fix change owes none.
+  // THE PASSES THE FILES' ROWS OWE ARE STEPS OF THE ORDER (RULE.DEVEX.AGENT.258), added as an entry brings a row in; a fix change owes none.
   const passed = read<any>(records, "change", order.changeId)?.isFix
     ? { order: added, added: [] as string[] }
-    : withPasses(added, passTexts(areasOfFiles(filesOf(added.patch ?? []))));
+    : withPasses(added, passTexts(rowsOfFiles(filesOf(added.patch ?? []))));
   const next = passed.order;
   const file = filesOf([entry])[0];
   const kinds = file ? kindsIn(eventWorkspace(process.cwd())) : undefined;
@@ -217,6 +223,8 @@ function entryRun(args: string[]): number {
   saved(records, next, login, "entry add", { kind: entry.kind, path: entry.path ?? entry.script ?? entry.command ?? null, ...(file ? { fileKind } : {}) });
   console.log(`ok · ${order.id} patch entry ${(next.patch ?? []).length} · ${entry.kind}`);
   if (file) console.log(entryLines(file, filesOf(next.patch ?? []), kinds).join("\n"));
+  // A file the table holds no row for owes no pass, and is said so it does not go unseen.
+  if (file && !rowOfFile(file)) console.log(`no row of the planning-by-domain table holds ${file}: no pass is owed for it.`);
   if (passed.added.length) console.log(["passes owed before ready, now steps of the order:", ...passed.added.map((one) => `  - ${one}`)].join("\n"));
   return 0;
 }
@@ -241,9 +249,15 @@ function branchGate(root: string, records: string, login: string, order: Order, 
     if ("fault" in read) throw new UsageFault(read.fault);
     paths = read.files;
   }
+  // What a docs step says it brought up to date is on the branch.
+  if (!(landing ? saysNoFiles(order) : said.noFiles)) {
+    const named = order.steps.filter((one) => isDocsPass(one) && one.status === "DONE").flatMap((one) => docsNamed(one.proof ?? "", order.repo));
+    const astray = docsFault(named, paths);
+    if (astray) throw new UsageFault(`refuses the ${landing ? "landing" : "review"}: ${astray}`);
+  }
   if (read<any>(records, "change", order.changeId)?.isFix) return;
   const branch = paths.map((path) => `${order.repo}:${path}`), named = filesOf(order.patch ?? []);
-  const owed = passTexts(areasOfFiles([...named, ...branch]));
+  const owed = passTexts(rowsOfFiles([...named, ...branch]));
   const passed = withPasses(order, owed);
   if (passed.added.length) saved(records, passed.order, login, "passes from the branch", { added: passed.added.length });
   const open = passed.order.steps.flatMap((one, i) => (one.status === "TODO" && owed.includes(one.text) ? [`  ${i + 1}. ${one.text}`] : []));
@@ -270,7 +284,8 @@ function stepRun(args: string[]): number {
   const found = words.value("found") ?? words.value("result");
   const reader = words.value("by")?.trim() || login;
   if (!/^[A-Za-z0-9][A-Za-z0-9-]*$/.test(reader)) throw new UsageFault("`--by` is a GitHub handle, or the name of the agent that read it.");
-  if (!reviewing || order.runner === null) claimedBy(order, login);
+  const unheldCheck = verb === "done" && order.runner === null && isChallenge(order.steps[n - 1] ?? { text: "" });
+  if (!unheldCheck && (!reviewing || order.runner === null)) claimedBy(order, login);
   const at = new Date().toISOString();
   const answers = words.value("review");
   if (answers !== null && !reviewing) throw new UsageFault("`--review` holds a REVIEW step's answers; no other step takes it.");
@@ -293,7 +308,7 @@ function stepRun(args: string[]): number {
   const step = order.steps[n - 1];
   const noFiles = words.given("no-files");
   if (noFiles && !(verb === "done" && step && isCodeReview(step))) throw new UsageFault("`--no-files` is said at the code review; no other step takes it.");
-  // THE BRANCH IS READ AT THE CODE REVIEW AND AGAIN AT THE LANDING (RULE.DEVEX.AGENT.258), so a file no entry named still brings its area's passes.
+  // THE BRANCH IS READ AT THE CODE REVIEW AND AGAIN AT THE LANDING (RULE.DEVEX.AGENT.258), so a file no entry named still brings its row's passes.
   if (verb === "done" && step?.status === "TODO" && order.status === "RUNNING" && (isCodeReview(step) || step.kind === "LAND"))
     branchGate(root, records, login, order, step.kind === "LAND", { noFiles, base: words.value("base"), head: words.value("head"), merge: words.value("merge") });
   const result = verb === "drop"
