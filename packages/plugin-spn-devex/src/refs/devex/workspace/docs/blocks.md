@@ -282,7 +282,7 @@ A page's own sections come from its `##` headings, and a site's one marketing se
 | `ANALYTICS` | a number is drawn from an answer: a trend, a share, a figure that asks for its own data | a value known when the page is written (use FACTS or TABLE) | follows only the filters of the boxes it stands in; a content page has no filter bar |
 | `EXTENSION` | an app has a block of its own kind that no block above draws, such as a calendar | a shape a block above already draws (use that block) | a fallback in words for every reader who has no drawer |
 
-**Every block is open to you on every page, and the content picks it by purpose** (`RULE.DEVEX.WORKSPACE.836` · GUIDE). A template's `usual` is a suggestion and refuses nothing. A page refuses a block only where it cannot draw it or must not hold it, and these are all the cases:
+**Every block is open to you on every page, and the content picks it by purpose** (`RULE.DEVEX.WORKSPACE.836` · GUIDE). A template fixes no block, except where its body holds one. A page refuses a block only where it cannot draw it or must not hold it, and these are all the cases:
 
 | Block | Where it is not taken | Why |
 | --- | --- | --- |

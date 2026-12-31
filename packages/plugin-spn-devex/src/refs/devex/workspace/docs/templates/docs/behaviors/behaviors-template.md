@@ -8,61 +8,22 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/behaviors/behaviors-template.md",
         "section": null,
-        "seen": "c0892106"
+        "seen": "16f53d41"
       }
     ]
   },
-  "template": {
-    "pages": [
-      "DOCS_SEAT_BEHAVIORS"
-    ],
-    "head": "TOPIC",
-    "rail": false,
-    "sections": [
-      {
-        "heading": "Overview",
-        "required": true,
-        "note": "One sentence naming the construct whose promises the page lists.",
-        "depth": {
-          "lines": 1
-        }
-      },
-      {
-        "heading": "Promises",
-        "required": true,
-        "note": "The one table of promises: Id, Who, Does, Sees, Type, Tier, Status, Updated at.",
-        "depth": {
-          "items": 1,
-          "block": "table"
-        }
-      },
-      {
-        "free": true,
-        "min": 0,
-        "note": "Sections after the table, such as the retired ids.",
-        "divide": {
-          "one": "one thing the page needs",
-          "split": "when it holds two",
-          "merge": "a section of one sentence joins its neighbour",
-          "order": "after the sections the template fixes"
-        }
-      }
-    ]
-  },
+  "agentInstructions": "Before writing. Read the page that says what the thing is, the list of people it serves, and the running product where it exists. Go through every state and every refusal: each one somebody can meet is a promise. Do not write a promise from the code's functions, write it from what a person does.\n\nWho reads it. A builder of any kind, on the team or at a partner: an engineer, a product manager, a designer, somebody in operations or security. They were not there when it was decided. A product person checks that this is what was meant. An engineer builds to it. Somebody who tests turns each row into a test. They read one row at a time, so each row must make sense alone. Write you, in plain words, and explain a word of our own where it first appears. Never write a rule's number in a sentence.\n\nOverview. One sentence that names the thing whose promises these are, with a link to its page. Add a second only when the promises need something said about all of them.\n\nPromises. One table, one promise a row. Who is one person from the list of people, by the name used there. Does is one action, in the words that person would use. Sees is what they observe afterwards, exactly enough that two people would agree whether it happened. It is the acceptance, so write the words on the screen, the state it is in or the answer that comes back. Too thin: a lead can invite teachers, and it works. Right: a school lead pastes five addresses of which one is already a member, and checks the list; that line says Already a member, the other four say Will be sent, and Send stays off until the line is corrected or removed. One row holds one promise: an and in Does usually means two rows.\n\nWhat to cover. The path that works. Each refusal. What somebody without the permission sees. What happens when nothing is there yet, when it is done twice, and when a time runs out. Leave out what no person can observe, such as how it is stored.\n\nThe columns that others fill. An id is given once and never used again for something else. Type, tier, status and the date are filled as the promise is built and proved; a promise nobody has built yet says so. Never write that something is proved.\n\nAfter the table. Only what the page needs besides, such as the ids that are no longer used. If the topic is large, group the rows under headings a person would understand.\n\nThe page's head. The page opens with a head of its own above the first heading. The title is the topic's name. The description is one plain sentence of at most 160 characters that says what is true for the reader, with no figure and no slogan. The summary is one paragraph: what the page is, why somebody would read it, and how it runs. Do not repeat any of them under the first heading.\n\nBefore saving. Hand each row to somebody in your mind who has never seen the product: could they check it? Leave no placeholder.",
   "page": {
-    "id": "behaviors-{{domain}}-{{name}}",
-    "title": "{{Topic}} — What It Promises",
-    "type": "DOMAIN_BEHAVIORS",
-    "lenses": [
-      "{{LENS}}"
-    ],
-    "status": "PLANNING",
-    "description": "{{One sentence: the promises this topic makes.}}",
-    "summary": "{{One optional paragraph: who the promises are for and what the table holds.}}",
-    "personaIds": [
-      "{{PERSONA_ID}}"
-    ],
-    "keywords": []
+    "id": "template-behaviors",
+    "title": "Behaviours page",
+    "description": "Use it for the page that lists what a person or a partner can rely on, for one topic.",
+    "keywords": [
+      "behaviours",
+      "promises",
+      "who",
+      "does",
+      "sees"
+    ]
   }
 }
 -->
@@ -71,21 +32,13 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- ONE BEHAVIOURS FILE: the rows of one topic, in `docs/03-behaviors/<domain>/<name>.md`, beside the construct of the same
-     number. An author writes it by hand. In a foundation a row is a promise: `Type` reads `PROMISE` and there is no
-     status. Every behaviour table takes the same eight columns; in a foundation `Tier`, `Status` and `Updated at` read `—`, and a built
-     repository's run writes them.
-     Placeholders: {{Topic}} the construct's name · {{ID_PREFIX}} the domain that would have to change if the behaviour
-     changed · {{TOPIC}} the topic in capitals · {{LENS}} the lenses · {{Persona}} a ROLE, PERSON or SYSTEM row of `01-purpose/03-who.md`. -->
 
 ## Overview
 
-[{{Construct}}]({{relative path to the construct file}}.md) makes the promises listed below. Each row says what somebody can do and what they see when they do it.
+[{Thing}]({its page}) makes the promises below. Each row says what somebody can do, and what they see when they do it.
 
 ## Promises
 
-<!-- One table, one row for each promise. Every `Who` resolves to a ROLE, PERSON or SYSTEM row of `01-purpose/03-who.md`, never a CUSTOMER or BUILDER row. Every noun
-     resolves to the glossary. A file with no rows is honest wherever the product is not built. -->
 | Id | Who | Does | Sees | Type | Tier | Status | Updated at |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| {{ID_PREFIX}}.{{TOPIC}}.01 | {{Persona}} | {{what they can do}} | {{what they see when they do it}} | PROMISE | — | — | — |
+| {DOMAIN}.{TOPIC}.{such as 01} | {Person} | {one action, in their words} | {what they observe afterwards} | PROMISE | — | — | — |

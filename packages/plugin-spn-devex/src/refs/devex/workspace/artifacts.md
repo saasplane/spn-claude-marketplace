@@ -79,53 +79,53 @@ A site's own dataset holds four record types (`RULE.DEVEX.WORKSPACE.725` · MUST
 **A page is started from the template of its page type and never from an empty file or a copied neighbour.** The commands are `spnutils data site page add <site> --kind <page type>` for a framing page of a site, and `spnutils data record add <dataset> <record type>` for an item such as a help article or a guide task. Each seeds the record's `body.md` from the page type's template, which the book keeps in `docs/04-capabilities/01-devex/05-workspace/04-docs/templates/` and this plugin copies; it writes each required section as a heading saying what goes there.
 
 1. **Start it.** Run the command with the page type the table below gives for the site's type.
-2. **Read the template's `spn:template` block** before writing a word: its sections in order, each run's heading pattern and `min`, and each `divide` note. The `divide` note is how the page is cut into sections: `one` says what one section holds, `split` when to make two, `merge` when a small one joins its neighbour, `order` how they are ordered. A section's `depth`, where it has one, says how much it holds: lines, items or a block, and whether a figure is expected.
-3. **Fill each heading and keep the order.** Text the template does not declare goes inside a free run, or inside the section it belongs to; it never opens a section of its own.
+2. **Read the template's `agentInstructions`** before writing a word. It is a key of the head at the top of the file, written for you: what to read first, who reads the page, how to choose a block, what each section holds and what to check at the end. It never goes on the page.
+3. **Copy from the first line below the head, fill each `{placeholder}` and keep the order.** A site page and a text of a record carry no head; a docs file gets a head of its own. Text the template has no heading for goes inside the section it belongs to; it never opens a section of its own.
 4. **A refit of an existing page reads the same template** and moves its text into the sections, and drops none.
-5. **Close with `data site refresh` for a Docs or a Surface site, then `data validate`,** as the loop above says. While you write, the write-time check reads a source page against its template and tells you, as advice and never a refusal, which section is missing, which run is short and which section is thin, so the check finds nothing new at the end.
+5. **Close with `data site refresh` for a Docs or a Surface site, then `data validate`,** as the loop above says. While you write, the write-time check reads a source page against its template and tells you, as advice and never a refusal, which `##` heading is missing, which placeholder or word of the head is still there, and which line came from the sample.
 
 | Site type | Page kinds (the generated flat code of the site type and the page type) | Template, under `docs/templates/artifacts/`; a path starting `docs/` is under `docs/templates/` |
 | --- | --- | --- |
-| DOCS | `DOCS_HOME` | `home-template.md` |
+| DOCS | `DOCS_HOME` | none: drawn from the records |
 | | `DOCS_CONCEPT` | `docs/concept/concept-template.md`: the first page of every docs site, drawn from `CONCEPT.md` |
-| | `DOCS_CATEGORY_INDEX` | none: generated; its records are written from `category-template.md` |
+| | `DOCS_CATEGORY_INDEX` | none: drawn from its records |
 | | `DOCS_CATEGORY` | `docs/readmes/section-readme-template.md`, `area-readme-template.md`, `domain-readme-template.md` or `subdomain-readme-template.md`, by the category's depth |
 | | `DOCS_SEAT` | by the seat's type: `docs/constructs/construct-template.md`, `docs/purpose/*-template.md`, `docs/behaviors/behaviors-template.md`, `docs/compass/compass-*-template.md`, `docs/registers/register-template.md` (from `docs/templates/`); a glossary seat is generated |
 | | `DOCS_SEARCH` | none: the viewer draws it |
-| GUIDE | `GUIDE_HOME` | `home-template.md` |
-| | `GUIDE_CATEGORY_INDEX`, `GUIDE_CATEGORY` | none: generated; its records are written from `category-template.md` |
+| GUIDE | `GUIDE_HOME` | none: drawn from the records |
+| | `GUIDE_CATEGORY_INDEX`, `GUIDE_CATEGORY` | none: drawn from its records |
 | | `GUIDE_TOPIC` | `docs/guides/guide-template.md`, `docs/guides/move-template.md` (a guide in a `moves/` folder), `docs/guides/test-and-verify-template.md` |
 | | `GUIDE_SEARCH` | none: the viewer draws it |
-| HELP | `HELP_HOME` | `home-template.md` |
-| | `HELP_CATEGORY_INDEX`, `HELP_CATEGORY` | none: generated; its records are written from `category-template.md` |
+| HELP | `HELP_HOME` | none: drawn from the records |
+| | `HELP_CATEGORY_INDEX`, `HELP_CATEGORY` | none: drawn from its records |
 | | `HELP_TOPIC` | `help/article-template.md` |
 | | `HELP_SEARCH` | none: the viewer draws it |
-| CHANGELOG | `CHANGELOG_HOME` | `home-template.md` |
+| CHANGELOG | `CHANGELOG_HOME` | none: drawn from the records |
 | | `CHANGELOG_RELEASE` | `changelog/release-template.md` |
 | | `CHANGELOG_RELEASE_INDEX`, `CHANGELOG_SEARCH` | none: generated |
-| BLOG | `BLOG_HOME` | `home-template.md` |
-| | `BLOG_CATEGORY_INDEX`, `BLOG_CATEGORY` | none: generated; its records are written from `category-template.md` |
-| | `BLOG_AUTHOR_INDEX`, `BLOG_AUTHOR` | none: generated; its records are written from `blog/author-template.md` (a `BLOG_AUTHOR` record) |
+| BLOG | `BLOG_HOME` | none: drawn from the records |
+| | `BLOG_CATEGORY_INDEX`, `BLOG_CATEGORY` | none: drawn from its records |
+| | `BLOG_AUTHOR_INDEX`, `BLOG_AUTHOR` | none: drawn from its records |
 | | `BLOG_POST` | `blog/post-template.md` |
 | | `BLOG_SEARCH` | none: the viewer draws it |
 | SURFACE | `SURFACE_HOME` | `surface/home-template.md` |
 | | `SURFACE_LANGUAGE` | none: derived from the design language |
-| | `SURFACE_TOPIC` | `surface/module-template.md`, `surface/app-template.md` or `surface/flow-template.md`; a sample page of an arc is `workstreams/sample-template.md` |
+| | `SURFACE_TOPIC` | `surface/module-template.md`, `surface/app-template.md` or `surface/flow-template.md`; an arc's sample, of the old shape, has none |
 | | `SURFACE_UNIT`, `SURFACE_SCREEN`, `SURFACE_SEARCH` | none: generated or drawn live |
 | INSIGHTS | `INSIGHTS_HOME`, `INSIGHTS_DASHBOARD`, `INSIGHTS_REPORT`, `INSIGHTS_SEARCH` | none: each is a data page, whose kind lists data sections that read typed records through a known dataset's reader; the agent writes the records and never the page (`RULE.DEVEX.WORKSPACE.719` · MUST · skill:spn-devex/build) and the fill-in templates do not exist (`RULE.DEVEX.WORKSPACE.720` · MUST · skill:spn-devex/build) |
-| WORKSTREAMS | `WORKSTREAMS_HOME` | `workstreams/home-template.md` |
-| | `WORKSTREAMS_WORKSTREAM` | `workstreams/workstream-template.md` |
-| | `WORKSTREAMS_DOMAIN` | `workstreams/domain-template.md`, one template for every domain |
-| | `WORKSTREAMS_DELIVERY` | `workstreams/delivery-template.md`: a data page |
-| | `WORKSTREAMS_ARC` | `workstreams/arc-ideate-template.md`, `arc-build-template.md` or `arc-follow-ups-template.md` (old shape only) |
+| WORKSTREAMS | `WORKSTREAMS_HOME` | none: drawn from the records |
+| | `WORKSTREAMS_WORKSTREAM` | `workstreams/overview-template.md` |
+| | `WORKSTREAMS_DOMAIN` | `workstreams/product-template.md`, `surface-template.md`, `apps-template.md`, `infra-template.md` or `analytics-template.md`, by the page's domain |
+| | `WORKSTREAMS_DELIVERY` | none: a data page; each release's note is written from `workstreams/delivery-template.md` |
+| | `WORKSTREAMS_ARC` | none: old shape only, and none is started |
 | | `WORKSTREAMS_SEARCH` | none: the viewer draws it |
-| any | `CUSTOM_CUSTOM` | `workstreams/custom-template.md`: a page of content blocks alone, written freely |
+| any | `CUSTOM_CUSTOM` | `common/custom-template.md`: a page of content blocks alone, written freely |
 | | `<SITE>_NOT_FOUND` | none: the viewer draws it |
 | | `CUSTOM_SUPPORT` | `common/support-template.md` (the support page of a site) |
 
 Every template of the table is in this plugin's `refs/devex/workspace/docs/templates/`, a copy of the book's, so no kind has a gap. The pages that are not a site's (`CONCEPT.md`, a README, a seat chapter, a register, a workstream's plan, handover and order) have their templates in the same folder, and `writing-a-page.md` has a row for each.
 
-After a major change to a page, read it once as its reader does, section by section and subsection by subsection: whether each holds the detail its template's `depth` asks for, and whether each figure and table earns its place. The write-time check finds a missing, short or thin section; only a read finds one that is present and says little.
+After a major change to a page, read it once as its reader does, section by section and subsection by subsection: whether each explains what the template's `agentInstructions` asks of it, and whether each figure and table earns its place. The write-time check finds a missing heading; only a read finds a section that is present and says little.
 
 ## A page: the record and the body
 

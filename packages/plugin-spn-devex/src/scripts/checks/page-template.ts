@@ -6,9 +6,9 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { emit, readPayload, runAlone, type Payload, type Verdict } from "../lib/payload.ts";
-import { pageSeat, pageTemplateFindings } from "../lib/page-template.ts";
+import { pageTemplateFindings, templatesFor } from "../lib/page-template.ts";
 
-export function applies(path: string): boolean { return pageSeat(path) !== null; }
+export function applies(path: string): boolean { return templatesFor(path).length > 0; }
 
 /** The whole page after the call: a Write's content, or the file on disk with an Edit's replacement made. */
 function after(payload: Payload): string | null {

@@ -8,53 +8,22 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/flow-template.md",
         "section": null,
-        "seen": "49440da1"
+        "seen": "ea81ebdb"
       }
     ]
   },
-  "template": {
-    "pages": [
-      "SURFACE_TOPIC"
-    ],
-    "type": "FLOW",
-    "head": "TOPIC",
-    "rail": false,
-    "sections": [
-      {
-        "heading": null,
-        "required": true,
-        "usual": [
-          "PARAGRAPH"
-        ]
-      },
-      {
-        "repeat": {
-          "min": 1,
-          "max": null
-        },
-        "heading": {
-          "pattern": null,
-          "from": "one step of the flow, named as what the person does"
-        },
-        "divide": {
-          "one": "one step: one screen the person reaches, with its preview",
-          "split": "when a step shows two screens",
-          "merge": "a step that shows the screen of its neighbour joins it",
-          "order": "the order the person walks"
-        },
-        "usual": [
-          "PARAGRAPH",
-          "SURFACE_SCREEN",
-          "SURFACE_TREE"
-        ]
-      }
-    ]
-  },
+  "agentInstructions": "Before writing. Walk the flow in the running app, signed in as the person it is for, on a phone and on a desktop. Write down each screen in the order you met it, and where you could have gone wrong or stopped. Read which sign-in each step needs.\n\nWho reads it. A builder, on the team or at a partner: a designer who judges the look, an engineer who builds on it, a product person who wants to see what exists. They did not make these screens. They read the opening to know the task, then go down the page as the person in the app would, and stop at the step they came for. Write you, and use the names people see on the screen, not the names in the code, except where the reader needs the code's name to use the thing.\n\nThe opening. No heading. Who walks the flow, where they start, and what they have when it ends. Say how long it usually takes when that shapes the screens. Too thin: the person walks the tag pages. Right: a school lead brings in the teachers of a new term, from a list of emails to everybody invited; they do it once or twice a year, so the screen explains each step.\n\nEach step. One heading for each screen the person reaches, named as what they do there: Paste the emails, not Invite sheet. Under it, one or two sentences: what they do, what they decide and what takes them on. Then the screen itself, drawn: the running screen where it is built, a drawing of its layout where it is not. Never describe a screen in place of showing it. Where a step can fail, say what the person sees and how they get back on the path. Two things done on one screen are one step.\n\nWhat stays out. What a unit is made of and why a screen is arranged as it is belong on their own pages: link them.\n\nBefore saving. Walk the flow again with the page beside you. Every step you made is on it, in that order. Leave no placeholder.",
   "page": {
     "id": "template-surface-flow",
-    "title": "Surface flow page",
-    "description": "The outline a surface flow page is written to: its sections, in order, and the blocks each holds.",
-    "status": "DONE"
+    "title": "Flow on a Surface site",
+    "description": "Use it for the page that shows the screens a person walks in order to finish one task.",
+    "keywords": [
+      "surface",
+      "flow",
+      "steps",
+      "screens",
+      "task"
+    ]
   }
 }
 -->
@@ -63,17 +32,11 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A SURFACE FLOW PAGE: the screens a person walks in order, one step each. A written page of a SURFACE site, for an app's flow. A flow of the design language is data in its `spdl.json` and is drawn by the build, never written here. `data validate`
-     refuses a broken block.
-     Placeholders: {{FLOW}} the flow's name · {{STEP}} a step's name · {{PAGE_KEY}} the page key a step draws. -->
-<!-- BEFORE YOU WRITE. Nothing in this comment is written into the page.
-     THE RECORD holds the fields, and the site draws them: a `SITE_PAGE` record of the page type TOPIC, added by `spnutils data site page add <site> --kind TOPIC --title "{{FLOW}}" --slug apps/<app package>/flows/<task>`. This file is its body, and holds no head.
-     - description: who walks the flow and what they finish, in one sentence.
-     READ FIRST. A step is drawn, and never described in place of its screen:
-     - the app's menu and page entries: the page key of each step, written {{PAGE_KEY}}.
-     - the dataset's `login` rows: who walks each step. -->
-<!-- The body's blocks, in order. One step is one heading with its preview. -->
 
-<!-- OPENING, with no heading. Blocks: a paragraph, the person and what they set out to do. Reader gets: why the flow exists. -->
+{Who walks the flow, where they start, and what they have when it ends}
 
-<!-- EACH STEP. Heading: {{STEP}}, level 2, one for each step in the order walked. Blocks: a paragraph of what the person does here, then one `::surface-screen{app=… page={{PAGE_KEY}}}` where the step is built, or one `::surface-tree{src=assets/trees/<step>.tree.json}` where it is not. Reader gets: the screen as it will look. -->
+## {What the person does at this step}
+
+{What they do, what they decide, and what takes them on}
+
+::surface-screen{app={app package} page={page key}}

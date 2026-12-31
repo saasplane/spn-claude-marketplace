@@ -1,29 +1,6 @@
 <!-- spn:plugin
 {
-  "id": "{{kebab-case id, the file's name}}",
-  "type": "RUNBOOK",
-  "title": "{{the moment, in the reader's words}}",
-  "stage": "{{ideate · design · build · test · deliver · measure · operate · window}}",
-  "owner": "{{the plugin that carries it: spn-devex, spn-apps or spn-infra}}",
-  "version": 1,
-  "changedIn": "{{the plugin version whose release changed the steps; left out until one does}}",
-  "triggers": [
-    "{{what starts it, as the reader would say it}}"
-  ],
-  "steps": [
-    {
-      "id": "{{step id}}",
-      "do": "{{one action}}",
-      "command": "{{the command that does it, or null}}",
-      "rule": "{{RULE.DEVEX.… that decides it, or null}}"
-    }
-  ],
-  "doneWhen": {
-    "check": "{{the check's name that reads an artifact, or null}}",
-    "artifact": "{{what that check reads}}"
-  },
-  "blocking": false,
-  "trust": false,
+  "type": "TEMPLATE",
   "restates": {
     "docs": [],
     "decisions": [],
@@ -31,55 +8,56 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/runbook/runbook-template.md",
         "section": null,
-        "seen": "d891bafa"
+        "seen": "8c05cae0"
       }
+    ]
+  },
+  "agentInstructions": "Before writing. Go through the moment as it really happened the last few times: what started it, what was done in which order, what was forgotten and what that cost. Check that no other runbook starts on the same moment.\n\nWho reads it. An agent or a person in the middle of the moment, often in a hurry. They do not read, they follow: one step, then the next. Afterwards somebody asks why it is done this way and reads Why.\n\nThe file's own head. The id is the file's name, and the type is DOMAIN_RUNBOOK. It gives the title, the stage of the work, who carries it, its version, the triggers in the words a person would say, each step with its command and the rule behind it, what is looked at to say it is done, and whether the work stops while it is open. When the steps change, the version goes up and the release that changed them is named.\n\nThe opening. One sentence: which moment this is and what it leaves behind.\n\nTrigger. The moment in the reader's words, what they see that starts it, and who is there when that matters. One short paragraph.\n\nSteps. One action each, with its command. The order is the point, so say what must be finished before the next. A plain line may stand between two steps to explain. Too thin: tell the team. Right: write in the team's channel which app is down and since when, before you look for the cause.\n\nMessage shape. Only when the moment ends in something said to a person: its parts in order, one finished example, and the moment that looks alike and is not this one.\n\nDone when. What can be seen, and what looks at it. If nothing does yet, say so. Why. Why the moment has steps at all, and what went wrong when they were skipped.\n\nBefore saving. Follow it once, in order, without adding anything of your own. Leave no placeholder.",
+  "page": {
+    "id": "template-runbook",
+    "title": "Runbook",
+    "description": "Use it for the written steps of a moment that comes again and must go the same way each time.",
+    "keywords": [
+      "runbook",
+      "trigger",
+      "steps",
+      "done when"
     ]
   }
 }
 -->
 
-<!-- A runbook is the written steps for a moment that recurs, followed rather than remembered. One file, a JSON head and a body.
-     It is one of five kinds an agent's rule can take: rule · skill · runbook · command · check. A rule says what holds, a skill
-     does one unit of work, a command does the mechanical part, a check reads the result, and a runbook orders the steps of a
-     moment that all four serve. The construct is stated once, in 02-constructs/01-devex/01-lifecycle/07-operate.md; incident
-     response is one use of it.
-     The head is versioned surface: `id`, `triggers`, step ids, `doneWhen` and `trust` change only with a new `version`, and a
-     window keeps the version it started with. `changedIn`, where the head carries it, names the plugin release whose steps changed, so
-     an open order written for an older one is named behind (RULE.DEVEX.WORKSPACE.779). The body is for the reader: the trigger in the reader's words, one action for each
-     step, the closing message, the reason with the symptom of skipping it. A page points at its check by name and holds no
-     check text. A trigger is claimed by one runbook only; two claims fail the merge.
-     Not parts of a runbook: Who and Checks. Who is folded into Trigger, Checks into Done when. -->
-# {{Title}}
+# {Title}
 
-`Runbook: {{stage}} · {{owner}} · v{{version}}`
+`Runbook: {stage} · {owner} · v{version}`
 
-{{One sentence: what moment this is and what it leaves behind.}}
+{One sentence: what moment this is and what it leaves behind.}
 
 ## Trigger
 
-{{The moment, in the words the reader would use for it. One short paragraph. Name who is in the window when it matters, and what the reader sees that starts it.}}
+{The moment, in the words the reader would use for it. One short paragraph. Name who is in the window when it matters, and what the reader sees that starts it.}
 
 ## Steps
 
-1. {{One action. The command that does it, in code, when there is one.}}
-2. {{One action.}}
+1. {One action. The command that does it, in code, when there is one.}
+2. {One action.}
 
-{{A short plain line may stand between two steps. It never carries a step id.}}
+{A short plain line may stand between two steps. It never carries a step id.}
 
 ## Message shape
 
-{{Only when the moment ends in something said to the developer. The fixed named parts in order, then one finished example, then one line that says when this shape is not the one.}}
+{Only when the moment ends in something said to the developer. The fixed named parts in order, then one finished example, then one line that says when this shape is not the one.}
 
 ```text
-{{the finished example, in the voice the developer reads}}
+{the finished example, in the voice the developer reads}
 ```
 
-**Not when** {{the moment that looks like this one and is not}}.
+**Not when** {the moment that looks like this one and is not}.
 
 ## Done when
 
-{{The observable state. Name the check that reads it, by name. Write "no check reads this yet" when none does; a tick without an artifact behind it is a claim and never counts.}}
+{The observable state. Name the check that reads it, by name. Write "no check reads this yet" when none does; a tick without an artifact behind it is a claim and never counts.}
 
 ## Why
 
-{{The reason this moment has steps, and the symptom of skipping them: what went wrong on the day it was skipped.}}
+{The reason this moment has steps, and the symptom of skipping them: what went wrong on the day it was skipped.}

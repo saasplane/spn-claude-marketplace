@@ -8,44 +8,22 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/module-template.md",
         "section": null,
-        "seen": "24c1445d"
+        "seen": "248a8241"
       }
     ]
   },
-  "template": {
-    "pages": [
-      "SURFACE_TOPIC"
-    ],
-    "type": "MODULE",
-    "head": "TOPIC",
-    "rail": false,
-    "sections": [
-      {
-        "heading": null,
-        "required": true,
-        "usual": [
-          "PARAGRAPH"
-        ]
-      },
-      {
-        "heading": "What it ships",
-        "required": false,
-        "usual": [
-          "TABLE"
-        ]
-      },
-      {
-        "free": true,
-        "min": 0,
-        "note": "Any further sections the overview needs, each a level-2 heading with its blocks."
-      }
-    ]
-  },
+  "agentInstructions": "Before writing. Read what the module is for and whom it serves, then everything it gives an app: its pages, containers, widgets and components. Open the pages in a running app.\n\nWho reads it. A builder, on the team or at a partner: a designer who judges the look, an engineer who builds on it, a product person who wants to see what exists. They did not make these screens. An engineer comes to find the unit to place in their app. A designer comes to see what the module already draws. Both read the opening, then look through the list. Write you, and use the names people see on the screen, not the names in the code, except where the reader needs the code's name to use the thing.\n\nThe opening. No heading. What a person can do because the module is there, who meets it and in which app. Too thin: the module holds eleven pages and the units beneath them. Right: this module sends the product's messages; an administrator decides here what is sent and in which words, and sees whether each message arrived.\n\nWhat it ships. Every unit an app may use, grouped by where it is placed: pages first, then containers, widgets and components. For each, its name, linked, and one line that says what it shows and when to reach for it. A table fits. Write the line for somebody choosing between two units, so it says what sets this one apart. Too thin: a tag as one line. Right: one tag with its colour, for a list or a picker; for all the tags on a record, use the tag list. Leave out a group the module has nothing for.\n\nBefore saving. For each unit, ask whether its line would help somebody choose it or pass it over. Leave no placeholder.",
   "page": {
     "id": "template-surface-module",
-    "title": "Surface module page",
-    "description": "The outline a surface module page is written to: its sections, in order, and the blocks each holds.",
-    "status": "DONE"
+    "title": "Module overview on a Surface site",
+    "description": "Use it for the page that says what a module gives a person, and which screens and units it ships.",
+    "keywords": [
+      "surface",
+      "module",
+      "overview",
+      "units",
+      "screens"
+    ]
   }
 }
 -->
@@ -54,17 +32,11 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A SURFACE MODULE OVERVIEW: what a module does and the units it ships. An installed module another repository owns is listed by name and links to its producer's pages instead, with no overview here.
-     Placeholders: {{MODULE}} the module's name, as people call it · {{CODE}} the module code. -->
-<!-- BEFORE YOU WRITE. Nothing in this comment is written into the page.
-     THE RECORD holds the fields, and the site draws them: a `SITE_PAGE` record of the page type TOPIC, added by `spnutils data site page add <site> --kind TOPIC --title "{{MODULE}}" --slug modules/<code>/overview`. This file is its body, and holds no head.
-     - description: what the module gives a person, in one sentence.
-     READ FIRST:
-     - the module's construct page: what it does and for whom.
-     - the module's barrel: its pages, containers, widgets and components. -->
 
-<!-- OPENING, with no heading. Blocks: a paragraph, what the module does and who meets it. Reader gets: why the module exists. -->
+{What a person can do because the module is there, who meets it, and in which app}
 
 ## What it ships
 
-<!-- Blocks: a table, `Layer | Unit | What it shows`, one row for each unit, each linking its page. A layer the module has nothing for is left out. Reader gets: the doors. -->
+| Layer | Unit | What it shows |
+| --- | --- | --- |
+| {Page, Container, Widget or Component} | [{unit}]({its page}) | {what it shows, and when to reach for it} |

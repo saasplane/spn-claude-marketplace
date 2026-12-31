@@ -8,49 +8,20 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/common/support-template.md",
         "section": null,
-        "seen": "88d8bb33"
+        "seen": "9d7f1859"
       }
     ]
   },
-  "template": {
-    "pages": [
-      "CUSTOM_SUPPORT"
-    ],
-    "head": "SUPPORT",
-    "rail": false,
-    "sections": [
-      {
-        "heading": null,
-        "required": true,
-        "note": "The opening: a paragraph before the first heading, saying what the site's support covers and who answers.",
-        "depth": {
-          "lines": 3
-        }
-      },
-      {
-        "heading": "When to write",
-        "required": false,
-        "note": "Which questions reach a person, by who asks them.",
-        "depth": {
-          "lines": 3
-        }
-      },
-      {
-        "heading": "Before you write",
-        "required": false,
-        "note": "The pages of the product's other sites, its help centre and its guides, that answer the common questions, as links.",
-        "depth": {
-          "items": 3,
-          "block": "list"
-        }
-      }
-    ]
-  },
+  "agentInstructions": "Before writing. Read who answers which questions for the product or company, and the help and guide pages that already answer the common ones. Open each page you mean to link and check that it still answers the question.\n\nWho reads it. Somebody who uses the product and is stuck, often in a hurry and sometimes annoyed. They want to know whether a person will answer them and whether they can solve it now. They read the first lines and look for the way to reach somebody. Write you, in calm, everyday words, and never make them feel at fault.\n\nThe opening. No heading, one short paragraph. What support covers and who answers. Too thin: we are here to help. Right: we answer questions about your account, your bookings and your payouts; people of the Atelier team read every message, and questions about a workshop itself go to its teacher.\n\nWhen to write. Which questions a person has to answer, and what to put in the message so that one reply is enough: what the reader was doing, what they saw and on which page. Say who answers whom where that differs. A paragraph, or a short list where there are several kinds of question. If a time to an answer is promised, give it; if none is, promise none.\n\nBefore you write. The pages that answer the common questions, as links, each named by the question and not by the page's title alone. Three to six. Leave the section out when no page answers one.\n\nWhat stays out. The ways to reach a person, such as an email address or a chat, are shown under your words, so never type one. Do not write a list of popular pages either.\n\nBefore saving. Read it as somebody whose payment has just failed: do they know in ten seconds what to do? Leave no placeholder.",
   "page": {
     "id": "template-common-support",
     "title": "Support page",
-    "description": "The outline a support page is written to: its sections, in order, and the blocks each holds.",
-    "status": "DONE"
+    "description": "Use it for the page that tells a reader what support covers, when to write to a person, and where to look first.",
+    "keywords": [
+      "support",
+      "contact",
+      "help"
+    ]
   }
 }
 -->
@@ -59,24 +30,13 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A SUPPORT PAGE: the page of a custom site that tells a reader what support covers, every way to reach a person, then the pages to try first. The page writes only its words, the sections below, under a SUPPORT head. The viewer draws the rest from data, after the words: the ways to reach us from the product's and the company's contact records, then the pages to try first from the site's picks. So the body never types a channel and never writes a "Ways to reach us" or a "Try first" section, which would draw twice.
-     Placeholders: {{PRODUCT}} the product or company the site speaks for · {{POINT}} what support covers, in one sentence. -->
-<!-- BEFORE YOU WRITE. Nothing in this comment is written into the page.
-     THE RECORD holds the fields, and the site draws them: the site's `SITE_PAGE` record of the page type SUPPORT, added by `spnutils data site page add <site> --kind SUPPORT`. This file is its body, and holds no head.
-     - description: {{POINT}}
-     READ FIRST:
-     - the product's and the company's contact records: who answers what. The page draws the channels itself.
-     - the product's help and guide sites: the pages for Before you write. -->
-<!-- The body's sections, in order: the opening, then each a level-2 heading. The ways to reach us and the site's
-     picks are drawn after them, never written. -->
 
-<!-- THE OPENING, with no heading. Blocks: a paragraph. Reader gets: what support covers for {{PRODUCT}} and who answers. -->
+{What support covers, and who answers}
 
 ## When to write
 
-<!-- Blocks: a paragraph. Reader gets: whether their question is one a person answers. -->
+{Which questions a person answers, and what to put in the message}
 
 ## Before you write
 
-<!-- Blocks: a list of links to pages of the help and guide sites. Reader gets: the
-     answer to a common question without waiting. The site's own pages to try first are its picks, drawn last. -->
+- [{The question, as the reader asks it}]({page that answers it})

@@ -8,137 +8,25 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/concept/concept-template.md",
         "section": null,
-        "seen": "27212c2f"
+        "seen": "67a6f86d"
       }
     ]
   },
-  "template": {
-    "pages": [
-      "DOCS_CONCEPT"
-    ],
-    "head": null,
-    "rail": false,
-    "sections": [
-      {
-        "heading": "Overview",
-        "required": true,
-        "note": "The one idea the rest unpacks: a lead sentence, a short paragraph on why it matters, and one link to the Purpose pages.",
-        "depth": {
-          "lines": 2
-        }
-      },
-      {
-        "heading": "Why",
-        "required": true,
-        "note": "What goes wrong without the node: a lead sentence, a short paragraph in the reader's words, and one link to where it is argued.",
-        "depth": {
-          "lines": 2
-        }
-      },
-      {
-        "heading": "Vision",
-        "required": true,
-        "note": "What is true once the node is in use: a lead sentence, a short paragraph, and one link.",
-        "depth": {
-          "lines": 2
-        }
-      },
-      {
-        "heading": "Who",
-        "required": true,
-        "note": "Who it serves: a lead sentence, a short paragraph, and one link to the People page.",
-        "depth": {
-          "lines": 2
-        }
-      },
-      {
-        "heading": "What",
-        "required": true,
-        "note": "What it owns and what it refuses, as one short list, and its place in the chain: a lead sentence, a short paragraph, the list, and one link.",
-        "depth": {
-          "items": 3,
-          "block": "list"
-        }
-      },
-      {
-        "heading": "How",
-        "required": true,
-        "note": "How it is done, in the order a reader meets the steps: a lead sentence, a short paragraph, at most one figure, and the link to the book's page.",
-        "depth": {
-          "lines": 2
-        }
-      },
-      {
-        "heading": "Goals",
-        "required": true,
-        "note": "What it is measured by: a lead sentence, a short paragraph, at most one small table, and one link to where each is measured.",
-        "depth": {
-          "lines": 2
-        }
-      },
-      {
-        "heading": "Domains",
-        "required": true,
-        "note": "What the node holds: a lead sentence, one map of the domains, and one card for each domain with its one line and its link. Where its domains divide into subdomains, each domain is a ### section with its sentence and a card for each subdomain.",
-        "depth": {
-          "lines": 3
-        },
-        "subsections": [
-          {
-            "repeat": {
-              "min": 0,
-              "max": null
-            },
-            "heading": {
-              "pattern": null,
-              "from": "one domain, when the domains divide into subdomains"
-            },
-            "divide": {
-              "one": "one domain of the node",
-              "split": "when it holds two things a reader looks up separately",
-              "merge": "a domain of one sentence joins its neighbour",
-              "order": "the order the reader works"
-            },
-            "depth": {
-              "lines": 2,
-              "block": "cards"
-            }
-          }
-        ]
-      },
-      {
-        "heading": "Start here",
-        "required": true,
-        "note": "Where to read next, by reading path: the two or three pages to read first, as links.",
-        "depth": {
-          "lines": 1
-        }
-      },
-      {
-        "free": true,
-        "min": 0,
-        "note": "The shipping block the node owes (Release, What it publishes to an agent, Conformance, Known deviations, Sample), then one closing section kept whole (Carried forward, Declared gaps or Open).",
-        "divide": {
-          "one": "one thing the node ships, or its unfinished business",
-          "split": "when it holds two",
-          "merge": "a section of one sentence joins its neighbour",
-          "order": "after Start here: the shipping block, then the closing section"
-        }
-      }
-    ],
-    "exemplars": [
-      "CONCEPT.md (the foundation)",
-      "CONCEPT.md (spn-claude-marketplace)"
-    ]
-  },
+  "agentInstructions": "Before writing. Read the repository's purpose pages, the overview of each of its domains, and what it publishes. This page says the same as they do, shorter. If you find something here that they do not say, it belongs in them first.\n\nWho reads it. A builder of any kind, on the team or at a partner: an engineer, a product manager, a designer, somebody in operations or security. They were not there when it was decided. They have just arrived and may never read another page. They want to know what this is, whether it is for them and where to go next. They read the title and Overview, scan the headings, and leave through one link. Write you, in plain words, and explain a word of our own where it first appears. Never write a rule's number in a sentence.\n\nChoosing a block. Ask what the reader needs to do at that place. To follow a reason, write sentences. To see how something moves or connects, draw a diagram. To pick out several of one kind, write a list. To compare things on the same points, use a table. When unsure, write sentences.\n\nThe rhythm. Every section is one screen at most: a first sentence that could stand alone, a short paragraph on why it matters, at most one drawing and one list or small table, and one link to the page that tells the rest. The first sentence answers and does not announce. Too thin: this section describes the vision. Right: any good teacher should be able to run a school without becoming an administrator.\n\nOverview. The one idea everything else unpacks. Why. What goes wrong without it, for whom. Vision. What is true once it is in use. Who. Whom it serves, and whom it does not. What. What it does, what it owns and what it refuses, as a short list, and where it stands among its neighbours. How. How it is done, in the order a reader would meet the steps. Goals. What it is judged by, with no figures that will be out of date.\n\nDomains. What the repository holds: one drawing of the domains, then each domain with its one line and its link. Where the domains divide further, each domain is a ### with a sentence and its parts.\n\nStart here. The two or three pages to read first, for each kind of reader.\n\nAfter Start here. What the repository owes besides, such as how it is released and what it publishes, then whatever is still open. Leave out what it does not have.\n\nThe page's head. The page opens with a head of its own above the first heading. The title is what the reader gets, in words they would use themselves. The description is one plain sentence of at most 160 characters that says what is true for the reader, with no figure and no slogan. The summary is one paragraph: what the page is, why somebody would read it, and how it runs. Do not repeat any of them under the first heading.\n\nBefore saving. Read the title, the description and the first sentence of every section, and nothing else. Somebody outside the team must be able to say what this is. Leave no placeholder.",
   "page": {
-    "id": "concept",
-    "title": "{{The punchline: what the reader gets, in the words a reader would say.}}",
-    "type": "DOMAIN_CAPABILITY",
-    "description": "{{The statement: what the node is, in one sentence.}}",
-    "summary": "{{One paragraph: what the node holds, why to read on, how the page is laid out.}}",
-    "personaIds": [
-      "{{PERSONA_ID}}"
+    "id": "template-concept",
+    "title": "Concept page",
+    "description": "Use it for the one page that tells what a repository is, for somebody who has just arrived.",
+    "keywords": [
+      "concept",
+      "overview",
+      "why",
+      "vision",
+      "who",
+      "what",
+      "how",
+      "goals",
+      "domains"
     ]
   }
 }
@@ -148,78 +36,53 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- CONCEPT.md: the node's concept, at the repository root. It opens on its first ## after the head block: no # Title, no lead paragraph, no For or Status line. The head block carries the title (the punchline), the description (the statement, one sentence) and the summary (one paragraph: what the node holds, why to read on, how the page is laid out).
-     Each section is an overview: a lead sentence, a short paragraph or two on why it matters, at most one figure and one list or small table, and one link to the pocket that holds the depth. Domains holds what the node's kind makes it hold (skills/ideate, Outline). -->
-<!-- COLLECT: read these before writing.
-     | Read | Gives |
-     | --- | --- |
-     | the repository's docs/01-purpose/ pages | the Overview, Why, Vision, Who, What, How and Goals leads |
-     | the repository's docs/02-constructs/ domain READMEs | the Domains map and one card for each domain |
-     | the repository's release and conformance records | the shipping block |
--->
 
 ## Overview
 
-{{A lead sentence: the one idea the rest unpacks.}}
+{The one idea the rest unpacks}
 
-{{A short paragraph: why it matters.}} Read [{{Purpose}}]({{link}}).
+{Why it matters} Read [{Purpose}]({link}).
 
 ## Why
 
-{{A lead sentence: the gap, in the reader's words.}}
+{What goes wrong without it, for whom}
 
-{{A short paragraph on what goes wrong without the node.}} Read [{{Scope}}]({{link}}).
+{What that costs them} Read [Why]({link}).
 
 ## Vision
 
-{{A lead sentence: what is true once the gap is closed.}}
+{What is true once it is in use}
 
-{{A short paragraph.}} Read [{{Holds}}]({{link}}).
+{What that changes for somebody who builds on it} Read [Vision]({link}).
 
 ## Who
 
-{{A lead sentence: who consumes the node and who it is not for.}}
-
-{{A short paragraph.}} Read [People]({{link}}).
+{Whom it serves, and whom it does not} Read [Who]({link}).
 
 ## What
 
-{{A lead sentence: what the node owns and what it refuses, and its place in the chain.}}
+{What it is, and where it stands among its neighbours}
 
-- {{What it does.}}
-- {{What it owns.}}
-- {{What it refuses.}}
+- {What it does}
+- {What it owns}
+- {What it refuses}
 
-Read [{{Approach page}}]({{link}}).
+Read [What]({link}).
 
 ## How
 
-{{A lead sentence: how the node works the SaaS Plane Way, in the order a reader meets the steps.}}
-
-{{A short paragraph, and at most one figure.}} Read [The Way](https://foundation.saasplane.ai/purpose/how).
+{How it is done, in the order a reader meets the steps} Read [How]({link}).
 
 ## Goals
 
-{{A lead sentence: the measure of success.}}
-
-| Goal | Measured by |
-| --- | --- |
-| {{goal}} | {{measure}} |
-
-Read [{{Goals}}]({{link}}).
+{What it is judged by} Read [Goals]({link}).
 
 ## Domains
 
-{{A lead sentence: what the node divides into.}}
+{How the repository divides}
 
-```map
-{{one map of the domains}}
-```
-
-```cards
-{{Domain}} | {{its one line}} | {{link}}
-```
+- [{Domain}]({link}): {what it holds, in one line}
 
 ## Start here
 
-Read [{{page}}]({{link}}) and [{{page}}]({{link}}).
+- {Kind of reader}: [{page}]({link})

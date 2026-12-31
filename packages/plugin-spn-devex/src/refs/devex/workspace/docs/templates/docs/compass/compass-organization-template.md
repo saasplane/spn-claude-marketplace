@@ -8,59 +8,22 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/compass/compass-organization-template.md",
         "section": null,
-        "seen": "2cb6cf86"
+        "seen": "230c68f6"
       }
     ]
   },
-  "template": {
-    "pages": [
-      "DOCS_SEAT_COMPASS"
-    ],
-    "head": "TOPIC",
-    "rail": false,
-    "sections": [
-      {
-        "heading": "Accounts and tools",
-        "required": true,
-        "note": "Above the environment switch. Doors, `:::items{view=grid}`: one door for each tool the organization uses, with its full address. The build adds the estate providers' doors before them: cloud sign-in, source control, email and domains."
-      },
-      {
-        "heading": "Repositories",
-        "required": true,
-        "note": "Above the switch. One full-width table: repository, product, role."
-      },
-      {
-        "heading": "Product Compasses",
-        "required": false,
-        "note": "Above the switch. A short list of links, one for each product's Compass, laid side by side in `::::columns{count=2}`."
-      },
-      {
-        "heading": "Artifacts",
-        "required": false,
-        "note": "Inside each environment's tab. One full-width table of the organization's sites and datasets: name, kind, address."
-      },
-      {
-        "heading": "Resources",
-        "required": false,
-        "note": "Inside each tab. One small full-width table of the organization's own stores, secret and parameter stores included, as console links only: never a name, a value or a count."
-      },
-      {
-        "heading": "Observability",
-        "required": false,
-        "note": "Inside each tab. A short list of links."
-      },
-      {
-        "heading": "Start",
-        "required": false,
-        "note": "Inside the Local tab only. One callout: to bring it up, ask the agent. A Live tab shows no sign-in."
-      }
-    ]
-  },
+  "agentInstructions": "Before writing. Collect the addresses from where they are kept, and open each one signed in as a member of the team. Leave out one that does not open, or that no one could say what it is for.\n\nWho reads it. A builder, on the team or at a partner, who needs an address now: a repository, an app, a dashboard, a store. They open the page several times a day, look for one link and leave. Nobody reads it. So a name must be found in a second, and every link must open the right place.\n\nChoosing a block. The few places everybody uses are doors in a grid, each with one line. A long list with the same facts for each is a table over the full width. Two short lists stand side by side.\n\nAccounts and tools. One door for each tool the organization uses, with what it is used for in one line. The sign-ins for the cloud, the code, email and domains are added for you, so leave them out. Too thin: Figma, design. Right: Figma, where the studio's screens are drawn before they are built.\n\nRepositories. A row each: its name, linked, the product it belongs to, and which team looks after it and what it holds.\n\nProduct Compasses. A link to the same page of each product. A product without one is a plain name.\n\nThe tabs. What differs between environments stands in tabs, one for each environment, in the same order inside each: Apps where there are any, Artifacts, Resources, Observability, and Start on the local tab. Leave out a part an environment does not have.\n\nArtifacts. A row for each site and each set of data: name, kind, address. Resources. A row for each store of the organization's own, with a link to its console. Observability. Links to the dashboards and logs. Start. One line that says how to bring it up.\n\nWhat never stands here. No secret, no password, no value of a setting and no count of them: a store of secrets is a link to its console and nothing else. No region, size or price, since the page shows those by itself. For real people's accounts, say only that they sign in with their own.\n\nThe page's head. The page opens with a head of its own above the first heading. The title is the organization's name, then Compass. The description is one plain sentence of at most 160 characters that says what is true for the reader, with no figure and no slogan. The summary is one paragraph: what the page is, why somebody would read it, and how it runs. Do not repeat any of them under the first heading.\n\nBefore saving. Click every link once more, in every tab. Leave no placeholder.",
   "page": {
-    "id": "{{org-code}}-compass",
-    "type": "WORKSPACE_COMPASS",
-    "title": "{{Organization}} Compass",
-    "description": "{{One plain sentence of at most 160 characters: where every address of the organization is.}}"
+    "id": "template-compass-organization",
+    "title": "Compass of an organization",
+    "description": "Use it for the page that holds every address of an organization: its tools, repositories, stores and dashboards.",
+    "keywords": [
+      "compass",
+      "addresses",
+      "links",
+      "organization",
+      "environments"
+    ]
   }
 }
 -->
@@ -69,63 +32,51 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- THE ORGANIZATION'S COMPASS: the file `docs/02-constructs/compass.md`, a root entry beside Concept. -->
 
 ## Accounts and tools
-<!-- ABOVE THE SWITCH. What does not change by environment stands here, before the tabs. DOORS: the main places.
-     Write the tools only. The build adds the doors of the estate's providers (cloud sign-in, source control, email, domains). -->
 
 :::items{view=grid}
-- [**{{Tool}}**]({{full URL}}) — {{One line: what the organization uses it for.}}
+- [**{Tool}**]({full URL}) — {One line: what the organization uses it for.}
 :::
 
 ## Repositories
-<!-- FULL TABLE: a long list with columns. -->
 
 | Repository | Product | Role |
 | --- | --- | --- |
-| [{{repository}}]({{full URL}}) | {{Product}} | {{TEAM}} team: {{what it holds}} |
+| [{repository}]({full URL}) | {Product} | {TEAM} team: {what it holds} |
 
 ## Product Compasses
-<!-- SHORT LINK LISTS side by side. Plain names, with no link, until the product has its Compass. -->
 
 ::::columns{count=2}
 :::col
-- [{{Product}}]({{its Compass}})
+- [{Product}]({its Compass})
 :::
 :::col
-- [{{Product}}]({{its Compass}})
+- [{Product}]({its Compass})
 :::
 ::::
-
-<!-- THE SWITCH. One tabs block, its look a switch, one tab for each environment (Local, Live …). Every section below sits inside a tab.
-     A tab named for a setup of the estate (Dev, Live) becomes that environment's tab, `Live · IN`: the build opens it on its facts and
-     makes a tab for each declared environment the file writes none for. Never type a region, a size or a hosting. -->
 
 ::::::tabs{look=switch group=compass}
 :::::tab[Local]
 
 ### Artifacts
-<!-- FULL TABLE: sites and datasets together. -->
 
 | Artifact | Kind | Address |
 | --- | --- | --- |
-| [{{Site}}]({{full URL}}) | Site | `{{address}}` |
-| {{Dataset}} | Dataset | `{{repository/dataset}}` |
+| [{Site}]({full URL}) | Site | `{address}` |
+| {Dataset} | Dataset | `{repository/dataset}` |
 
 ### Resources
-<!-- FULL TABLE: the organization's own stores. A store of secrets or parameters is a console link and nothing else. -->
 
 | Resource | Kind | Console |
 | --- | --- | --- |
-| {{Store}} | {{kind}} | [Open]({{full URL of its console}}) |
+| {Store} | {kind} | [Open]({full URL of its console}) |
 
 ### Observability
 
-- [{{Link}}]({{full URL}})
+- [{Link}]({full URL})
 
 ### Start
-<!-- A CALLOUT, on the Local tab only. -->
 
 > [!TIP] Start
 > To bring it up, ask the agent.
@@ -137,17 +88,17 @@
 
 | Artifact | Kind | Address |
 | --- | --- | --- |
-| [{{Site}}]({{full URL}}) | Site | `{{address}}` |
+| [{Site}]({full URL}) | Site | `{address}` |
 
 ### Resources
 
 | Resource | Kind | Console |
 | --- | --- | --- |
-| {{Store}} | {{kind}} | [Open]({{full URL of its console}}) |
+| {Store} | {kind} | [Open]({full URL of its console}) |
 
 ### Observability
 
-- [{{Link}}]({{full URL}})
+- [{Link}]({full URL})
 
 Real people sign in with their own accounts. This page never shows a credential for Live.
 

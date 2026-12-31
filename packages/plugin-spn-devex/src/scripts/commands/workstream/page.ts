@@ -13,7 +13,7 @@ import { type Action, VALUE, UsageFault, readWords } from "../../../../../plugin
 import { DOMAINS, all, nextId, oneOf, ownerFault, read, save, today, writer } from "../../lib/workstream-records.ts";
 import { missingNote, whereItLandsFaults } from "../../lib/workstream-trees.ts";
 import { shapeNote } from "../../lib/page-notes.ts";
-import { sampleNote } from "../../lib/page-template.ts";
+import { WORKSTREAM_TEMPLATES, keptNote } from "../../lib/page-template.ts";
 import { planPieces } from "../../checks/workstream-shape.ts";
 import { bodyFile, headingFaults } from "./overview.ts";
 
@@ -29,10 +29,10 @@ export function pageFaults(domain: string, text: string): string[] {
   return [.../^##\s+\S/m.test(text) ? [] : ["has no `##` heading of its own"], ...plan];
 }
 
-/** The notes a written body earns, which refuse nothing: a repository the Overview's tree misses, a contract or a screen told in words alone, a line kept from the sample. */
+/** The notes a written body earns, which refuse nothing: a repository the Overview's tree misses, a contract or a screen told in words alone, and what was kept of the template or its sample. */
 const notesOf = (records: string, workstream: string, domain: string, file: string): string => {
   const text = readFileSync(file, "utf8");
-  return `${missingNote(records, workstream)}${shapeNote(domain, text)}${domain === "CUSTOM" ? "" : sampleNote("workstreams/domain-template.md", text)}`;
+  return `${missingNote(records, workstream)}${shapeNote(domain, text)}${keptNote(WORKSTREAM_TEMPLATES[domain] ?? "", text)}`;
 };
 
 const textOf = (words: ReturnType<typeof readWords>, name: string, held: string | null = null): string | null =>

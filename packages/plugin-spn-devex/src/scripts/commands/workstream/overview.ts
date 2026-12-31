@@ -16,7 +16,8 @@ import { shapeFault } from "../../checks/workstream-shape.ts";
 import { assertKpis } from "../../lib/workstream-value.ts";
 import { all, nextId, ownerFault, read, save, today, workstreamOf, writer } from "../../lib/workstream-records.ts";
 import { missingNote, whatChangesWhereFaults } from "../../lib/workstream-trees.ts";
-import { sampleNote } from "../../lib/page-template.ts";
+import { overviewNote } from "../../lib/page-notes.ts";
+import { WORKSTREAM_TEMPLATES, keptNote } from "../../lib/page-template.ts";
 import { kpiLinesFrom, listOf, productFault } from "./_shared.ts";
 
 export const describe = "a workstream's Overview: its goal, done when, the KPIs it moves or why none, and its body under Why, What, How and Risks";
@@ -59,6 +60,10 @@ export function bodyFile(file: string, label: string, faultsOf: (text: string) =
   return path;
 }
 
+/** The notes a written Overview earns, which refuse nothing: a repository its tree misses, a subject told in one sentence, a domain with a page and no word here, and what was kept of the template or its sample. */
+const notesOf = (records: string, workstream: string, text: string): string =>
+  `${missingNote(records, workstream)}${overviewNote(text, all<any>(records, "page").filter((one) => one.workstreamId === workstream && one.isActive !== false).map((one) => one.domain))}${keptNote(WORKSTREAM_TEMPLATES.OVERVIEW, text)}`;
+
 /**
  * Writes the Overview and its Measures for a workstream the dataset holds; `opening` is the Overview `workstream open` writes with the workstream, which has no body
  * yet and no owner check beyond the opener's own record. Returns the line it prints.
@@ -100,7 +105,7 @@ export function writeOverview(records: string, root: string, login: string, work
   const head = { ...(words.given("description") ? { description: words.value("description")?.trim() || null } : {}), ...(words.given("summary") ? { summary: words.value("summary")?.trim() || null } : {}),
     ...(words.given("keywords") ? { keywords: listOf(words, "keywords") ?? [] } : {}), ...(products !== null ? { productIds: products } : {}) };
   if (one && (held || Object.keys(head).length)) save(records, "workstream", { ...one, ...head, updatedAt: today() }, login, "overview write");
-  return `ok · ${workstream} Overview written${body ? " with its body" : ""} · ${lines !== null ? (lines.length ? lines.map((line) => line.kpi).join(", ") : "no measure") : overview.noKpi ? `no KPI: ${overview.noKpi}` : "measures kept"}${body ? `${missingNote(records, workstream)}${sampleNote("workstreams/workstream-template.md", readFileSync(body, "utf8"))}` : ""}`;
+  return `ok · ${workstream} Overview written${body ? " with its body" : ""} · ${lines !== null ? (lines.length ? lines.map((line) => line.kpi).join(", ") : "no measure") : overview.noKpi ? `no KPI: ${overview.noKpi}` : "measures kept"}${body ? notesOf(records, workstream, readFileSync(body, "utf8")) : ""}`;
 }
 
 function write(args: string[]): number {

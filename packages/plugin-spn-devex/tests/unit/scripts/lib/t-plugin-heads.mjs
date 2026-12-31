@@ -52,11 +52,11 @@ console.log("=== a whole-file copy carries a files stamp of its original");
   const copy = pluginCopyOf(runbook, "spn-foundation/docs/x/runbooks/r.md", "abcd1234");
   const head = pluginHead(copy ?? "");
   ok("a runbook becomes a RUNBOOK head with its own fields and the files stamp", head?.type === "RUNBOOK" && head.id === "r" && head.restates.files[0].seen === "abcd1234" && copy.endsWith("# R\n"));
-  const template = `<!-- spn:doc\n{"id":"t","isTemplate":true}\n-->\n<!-- spn:template {"pages":["X"],"sections":[]} -->\n# T\n`;
+  const template = `<!-- spn:doc\n{"id":"t","isTemplate":true,"agentInstructions":"Why. Say who."}\n-->\n# T\n`;
   const made = pluginHead(pluginCopyOf(template, "spn-foundation/docs/t.md", "11111111") ?? "");
-  ok("a template becomes a TEMPLATE head holding its outline and its page head", made?.type === "TEMPLATE" && made.template.pages[0] === "X" && made.page.id === "t");
+  ok("a template becomes a TEMPLATE head holding its instructions and, under `page`, what the template is", made?.type === "TEMPLATE" && made.agentInstructions === "Why. Say who." && made.page.id === "t" && !("agentInstructions" in made.page) && !("template" in made));
   ok("a page that is neither is left to be copied as it is", pluginCopyOf("# plain\n", "p", "1") === null);
-  ok("a plain template with no head is wrapped, with no outline", pluginHead(pluginCopyOf("# plain\n", "p", "1", true) ?? "")?.template === null);
+  ok("a plain template with no head is wrapped, with no instructions", pluginHead(pluginCopyOf("# plain\n", "p", "1", true) ?? "")?.agentInstructions === null);
   ok("a template of a Claude Code file keeps its frontmatter format and takes no head", pluginCopyOf("---\nname: x\n---\nbody\n", "p", "1", true) === null);
 }
 

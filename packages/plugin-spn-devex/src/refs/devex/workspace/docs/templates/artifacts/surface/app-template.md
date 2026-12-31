@@ -8,51 +8,22 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/app-template.md",
         "section": null,
-        "seen": "928291e6"
+        "seen": "9e24bea1"
       }
     ]
   },
-  "template": {
-    "pages": [
-      "SURFACE_TOPIC"
-    ],
-    "type": "APP",
-    "head": "TOPIC",
-    "rail": false,
-    "sections": [
-      {
-        "heading": null,
-        "required": true,
-        "usual": [
-          "PARAGRAPH"
-        ]
-      },
-      {
-        "heading": "Who it is for",
-        "required": true,
-        "usual": [
-          "PARAGRAPH"
-        ]
-      },
-      {
-        "heading": "Its menu",
-        "required": true,
-        "usual": [
-          "TABLE"
-        ]
-      },
-      {
-        "free": true,
-        "min": 0,
-        "note": "Any further sections the overview needs, each a level-2 heading with its blocks."
-      }
-    ]
-  },
+  "agentInstructions": "Before writing. Open the running app and sign in as the person it is for. Read its real menu, group by group, and which screen each entry opens. Read what the app was made for and the journeys it serves. Find the screens the menu does not name.\n\nWho reads it. A builder, on the team or at a partner: a designer who judges the look, an engineer who builds on it, a product person who wants to see what exists. They did not make these screens. They read the opening to know whether this is the app they mean, then use the menu as a map and leave for the screen they need. Write you, and use the names people see on the screen, not the names in the code, except where the reader needs the code's name to use the thing.\n\nThe opening. No heading. What the app is for, whose work it carries, and what they get done in it, in one or two sentences. Then what sets it apart from the other apps of the product, if there are several. Too thin: the app has five groups of pages. Right: the studio is where a teacher runs their workshops: they plan sessions, see who booked and get paid. A school lead also brings in their teachers here.\n\nWho it is for. The person, what they come for, how often, and on what device, since that decides how its screens are shaped. One paragraph. Say who else signs in and what they cannot see.\n\nIts menu. Every entry, in the real order of the menu, with its group and the screen it opens, linked. A table fits, since each entry has the same three facts. Put the screens the menu does not name last, in a group called Outside the menu.\n\nBefore saving. Compare the menu with the running app once more, line by line. Leave no placeholder.",
   "page": {
     "id": "template-surface-app",
-    "title": "Surface app page",
-    "description": "The outline a surface app page is written to: its sections, in order, and the blocks each holds.",
-    "status": "DONE"
+    "title": "App overview on a Surface site",
+    "description": "Use it for the page that says what an app is, who it is for, and what its menu holds.",
+    "keywords": [
+      "surface",
+      "app",
+      "overview",
+      "menu",
+      "screens"
+    ]
   }
 }
 -->
@@ -61,21 +32,15 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A SURFACE APP OVERVIEW: what an app is, who it is for, and its menu. A marketing website has no overview here: it is reviewed on its preview.
-     Placeholders: {{APP}} the app as people call it · {{PERSON}} the person its category names. -->
-<!-- BEFORE YOU WRITE. Nothing in this comment is written into the page.
-     THE RECORD holds the fields, and the site draws them: a `SITE_PAGE` record of the page type TOPIC, added by `spnutils data site page add <site> --kind TOPIC --title "{{APP}}" --slug apps/<app package>/overview`. This file is its body, and holds no head.
-     - description: what the app is for and whom, in one sentence.
-     READ FIRST:
-     - the app's construct page: its category, its person, its purpose and the journeys it serves.
-     - the app's menu: its groups, entries and the page each opens. -->
 
-<!-- OPENING, with no heading. Blocks: a paragraph, what the app is. Reader gets: why the app exists. -->
+{What the app is for, whose work it carries, and what they get done in it}
 
 ## Who it is for
 
-<!-- Blocks: a paragraph, {{PERSON}} and what they come for. Reader gets: whose eyes the screens are seen through. -->
+{The person, what they come for, how often and on what device}
 
 ## Its menu
 
-<!-- Blocks: a table, `Group | Entry | Screen`, in the order of the app's real menu, each screen linking its page, and a last group "Outside the menu" for the routed pages the menu does not name. Reader gets: the app as a map. -->
+| Group | Entry | Screen |
+| --- | --- | --- |
+| {group} | {entry} | [{screen}]({its page}) |

@@ -12,7 +12,7 @@
       }
     ]
   },
-  "template": null,
+  "agentInstructions": null,
   "page": null
 }
 -->

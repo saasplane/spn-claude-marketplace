@@ -13,7 +13,7 @@
 // THE COPY FOLLOWS THE BOOK BOTH WAYS. A template the book deleted is a copy somebody still copies
 // from, so `check` reports it as drift and `write` removes it.
 //
-// A PAGE TEMPLATE IS COPIED UNDER ITS OWN `spn:plugin` HEAD: type TEMPLATE, the template's outline and the head a page starts with, and a
+// A PAGE TEMPLATE IS COPIED UNDER ITS OWN `spn:plugin` HEAD: type TEMPLATE, how the page is written and what the template is, and a
 // `restates.files` stamp naming the book original and the hash it was copied at. Everything after the head is the book's text. A copy of
 // a spec (a pattern, a site pattern) stays byte-identical, and its stamp lives in the one `README.md` beside the folder, which
 // `restates check` reads.

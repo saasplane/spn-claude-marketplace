@@ -65,9 +65,10 @@ export function bookLinkFaults(file: string, text: string): string[] {
     if (!held.has(path)) held.set(path, anchorsOf(readFileSync(path, "utf8")));
     return held.get(path)!;
   };
+  // In a template a `{name}` in a link is a blank, filled when a page is written from it, and is not read.
+  const isTemplate = /\/templates\/.*-template\.md$/.test(resolve(file).split("\\").join("/"));
   for (const { line, target } of linksOf(text)) {
-    // A `{{name}}` in a link is a template's blank, filled when a page is written from it, and is not read.
-    if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith("//") || target.startsWith("/") || target.includes("{{")) continue;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith("//") || target.startsWith("/") || (isTemplate && target.includes("{"))) continue;
     const [path, ...rest] = target.split("#");
     const anchor = rest.join("#");
     const at = path === "" ? file : resolve(dirname(file), decodeURI(path));

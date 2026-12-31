@@ -8,54 +8,21 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/purpose/goals-template.md",
         "section": null,
-        "seen": "b23751ed"
+        "seen": "abebd1ec"
       }
     ]
   },
-  "template": {
-    "pages": [
-      "DOCS_SEAT_PURPOSE"
-    ],
-    "file": "06-goals.md",
-    "head": "TOPIC",
-    "rail": false,
-    "sections": [
-      {
-        "heading": "Overview",
-        "required": true,
-        "note": "How we know it works, in a short paragraph. It holds no goal number. Block: prose."
-      },
-      {
-        "heading": "North star",
-        "required": true,
-        "note": "The one measure it is judged by, in bold, and how it reads. Block: prose."
-      },
-      {
-        "heading": "What we refuse",
-        "required": false,
-        "note": "What it will not bet on, as a short list. Block: list."
-      },
-      {
-        "heading": "Where it reads",
-        "required": false,
-        "note": "Where each measure is read: a door to Insights on a private page; plain words with no link on a public page. Block: a door to Insights, or plain words."
-      }
-    ]
-  },
+  "agentInstructions": "Before writing. Read the goals that are kept for this level, so the page names the same ones, the Why page, and the same page one level up. The figures live with the goals and change often, so none is copied here.\n\nWho reads it. A builder of any kind, on the team or at a partner: an engineer, a product manager, a designer, somebody in operations or security. They were not there when it was decided. They are deciding whether to build on what this makes, or have just joined. They read the six purpose pages in one order: why, vision, who, what, how, goals. On this page they ask what the work is judged by. They read North star and go to the figures from there. Write you, in plain words, and explain a word of our own where it first appears. Never write a rule's number in a sentence.\n\nThe level. An organization and a product write this page. A repository writes none and links up.\n\nA section marked as optional below is written once it is real. An empty or invented section is worse than none.\n\nOverview. How we know it works, in one short paragraph with no figure in it.\n\nNorth star. The one measure that decides, in bold, then why this one, how it is counted in plain words, and what would make it lie. Too thin: active teachers. Right: teachers who taught at least one paid session in the month. It counts teaching and not signing in, so it cannot be raised by sending more emails. It says nothing about whether learners were happy, which is why refunds are watched beside it.\n\nWhat we refuse. Optional. What it will not do even if the measure would go up. A short list, each with its reason.\n\nWhere it reads. Optional. Where the figures can be seen, as a link. On a page anybody can open, say it in words with no link, because the figures are private.\n\nThe page's head. The page opens with a head of its own above the first heading. The title is Goals, the one word. The description is one plain sentence of at most 160 characters that says what is true for the reader, with no figure and no slogan. The summary is one paragraph: what the page is, why somebody would read it, and how it runs. Do not repeat any of them under the first heading.\n\nBefore saving. Search the page for digits: each one is a figure that will be wrong next month. Leave no placeholder.",
   "page": {
-    "id": "story-goals",
-    "type": "PURPOSE_GOALS",
-    "title": "Goals",
-    "lenses": [
-      "{{LENS}}"
-    ],
-    "status": "{{status}}",
-    "description": "{{One sentence under the title: how we know it works.}}",
-    "summary": "{{One optional paragraph: what the page says, why read on, how it runs.}}",
-    "personaIds": [
-      "{{PERSONA_ID}}"
-    ],
-    "keywords": []
+    "id": "template-purpose-goals",
+    "title": "Goals page of the purpose",
+    "description": "Use it for the page that says how an organization or a product knows that it works.",
+    "keywords": [
+      "purpose",
+      "goals",
+      "north star",
+      "measures"
+    ]
   }
 }
 -->
@@ -64,35 +31,19 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A PURPOSE PAGE: the Goals page of docs/01-purpose/, written at the level named in the table below as a story for a reader deciding whether to build on what it makes. It opens on `## Overview`: no `# Title`, no lead paragraph, no For or Status line. The title is the one word and never carries the repository's name. Written at: Organization and Product; a repository does not write it and links up. The chapter's rules on headings and on saying each thing once apply. -->
-<!-- COVERAGE: what each section holds at each level. Core sections are always written; optional ones are written once they are real, never invented. A dash means that level does not write the section. The agent checks coverage, never headings. Sub-sections are free inside any section.
-     | Section | Core or optional | Block | Organization | Product | Repository |
-     | --- | --- | --- | --- | --- | --- |
-     | Overview | core | prose | how we know the company works | how we know the product works | — |
-     | North star | core | prose | the company's one measure | the product's one measure | — |
-     | What we refuse | optional | list | what the company will not bet on | what the product will not bet on | — |
-     | Where it reads | optional | a door to Insights, or plain words | each product's goals on Insights | the product's dashboard on Insights | — |
--->
-<!-- COLLECT: read these before writing.
-     | Read | Gives |
-     | --- | --- |
-     | docs/01-purpose/README.md | the order and the questions |
-     | CONCEPT.md, the Goals lead | the lead to expand, never to contradict |
-     | the workspace's goal records for the product, read on Insights and never copied | what the page draws on |
--->
 
 ## Overview
 
-{{How we know it works, in a short paragraph. It holds no goal number.}}
+{How we know it works, with no figure}
 
 ## North star
 
-{{The one measure it is judged by, in bold, and how it reads.}}
+**{The one measure}** {why this one, how it is counted, and what would make it lie}
 
 ## What we refuse
 
-{{What it will not bet on, as a short list.}}
+- {What it will not do}, because {reason}
 
 ## Where it reads
 
-{{Where each measure is read: a door to Insights on a private page; plain words with no link on a public page.}}
+{Where the figures can be seen}
