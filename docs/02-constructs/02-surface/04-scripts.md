@@ -70,27 +70,35 @@ This construct realizes the book's `01-devex/02-agent/04-plugins`.
 
 ## Parts
 
-### Dispatcher — the dispatcher runs the chain and never takes it down
+### Dispatcher
+
+The dispatcher runs the chain and never takes it down.
 
 The first refusal wins and stops the chain, because a refusal is an answer. Warnings accumulate, because two pieces of advice are better than one. A check that throws is skipped, never fatal.
 
-### Own file — a check keeps its own file and can run alone
+### Own file
 
 Each check exports a verdict function and can be run by hand against a payload on stdin, so a verdict from the dispatcher is the verdict the check gives alone.
 
-### Shared timer — the timer is the shared one, bundled in
+### Shared timer
+
+The timer is the shared one, bundled in.
 
 The dispatcher records its run through the shared timing library, which writes only while the developer has asked for it and can never fail a gate.
 
-### Shared helpers — the shared helpers have one copy
+### Shared helpers
 
 The masker, the resulting text and the stack read are one copy each in the shared support folder, proven there once. This plugin imports them by relative path; the build copies them into its own bundle.
 
-### Bare name — the command line is typed by its bare name
+### Bare name
+
+The command line is typed by its bare name.
 
 A launcher under `bin/` puts the plugin's entry on the Bash tool's path while the plugin is enabled, and `tiers.json` declares the permission tier of each command group: `check` and `unit`, both allowed.
 
-### Unit lookup — the unit lookup reads the plugin, and the repository's index for a unit beyond the core
+### Unit lookup
+
+The unit lookup reads the plugin, and the repository's index for a unit beyond the core.
 
 `spn-surface unit show <Unit>` prints one unit for the agent that designs or builds a page. Its props, its usage, its index by value and the units their place sizes come from `refs/support/surface/construct.snapshot.json`, the CONSTRUCT snapshot written from the book of each release.
 
@@ -124,7 +132,7 @@ A partner holds the plugin and not the book, so the command never opens the book
   ] }
 ```
 
-### Lookup first — a Read of a unit's file is advised to run the lookup first
+### Lookup first
 
 A unit's file is named for the unit, so a `Read` of `ForgotPasswordStep.tsx` is a read of the unit `ForgotPasswordStep`. That holds under a module's `src/entry/ui/` and under the design system's `src/ui/` alike. **The read advice puts a note beside that Read**, naming `spn-surface unit show ForgotPasswordStep` and saying to read the source only for what it leaves out.
 

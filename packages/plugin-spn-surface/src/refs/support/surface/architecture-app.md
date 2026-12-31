@@ -13,7 +13,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/08-web.md",
-        "section": "Generated primitives are never hand-edited",
+        "section": "Generated primitives",
         "seen": "1230564a"
       }
     ]

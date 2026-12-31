@@ -45,7 +45,9 @@ This plugin ships a rule that runs on a person's design file and a skill whose s
 
 ## Special handling
 
-### A case runs the real process against a throwaway tree
+### Real process
+
+A case runs the real process against a throwaway tree.
 
 **Why** — *what a session gets is what a process wrote to its output*, not what a function returns when called directly.
 **What** — a case sends a real payload on standard input and reads the decision and the reason back out.

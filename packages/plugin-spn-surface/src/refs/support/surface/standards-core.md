@@ -185,7 +185,7 @@ An application and a site are built from the same units, and one theme gives bot
 
 A page is read in one of three ways, and its words follow the way it is read. In **a doc** — a guide, a reference, a help article — the reader came to learn or to follow steps. On **an app's screen** — an admin, a profile, a sign-in — the person is in the middle of a task. On **a marketing page** — a product site, a landing page, the design system's public landing — the reader is deciding whether to care. This is not a platform: all three can run on the web.
 
-- The writer decides what a page is for, from its purpose, before writing a word of it — the question § A page has one purpose asks: what did the person come here to do?
+- The writer decides what a page is for, from its purpose, before writing a word of it — the question § One page purpose asks: what did the person come here to do?
 - A page is one of the three, and not two at once. A product site's sign-in is an app's screen; a help article opened from a screen is a doc. A sign-in that argues for the product, a landing page holding a form of settings, and a guide that sells are each a finding.
 - `VOICE` writes the words in all three modes, and `MARKETING` owns what a marketing page says and to whom (the spn-devex plugin's `refs/devex/agent/lenses/`).
 

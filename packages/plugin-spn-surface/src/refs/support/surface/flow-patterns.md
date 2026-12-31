@@ -38,7 +38,7 @@ A flow pattern is a path across pages to one outcome (`RULE.SUPPORT.SURFACE.360`
 
 - **A flow MUST be built from the patterns that exist, and MUST add no unit and no page shape of its own** (`RULE.SUPPORT.SURFACE.360` · MUST · skill:spn-surface/design). A step that no pattern holds is a page arranged from nothing, and the next flow then copies it.
 - **A flow MUST name its outcome, the persons it is for, its steps by the pattern each follows, where it starts and ends, and what a person sees in each task state** (`RULE.SUPPORT.SURFACE.360` · MUST · skill:spn-surface/design). A path that names only its happy steps leaves its waits and its failures to each page.
-- **Each flow opens with its For line** (`RULE.SUPPORT.SURFACE.332` · MUST · skill:spn-surface/design): the persons it is for, and how it runs differently for one. A flow can carry a person from one person to another: a Visitor who signs up is a Team or an Individual at the Home the flow ends at. The persons are stated in `standards-core.md`, under *Who an app is for*.
+- **Each flow opens with its For line** (`RULE.SUPPORT.SURFACE.332` · MUST · skill:spn-surface/design): the persons it is for, and how it runs differently for one. A flow can carry a person from one person to another: a Visitor who signs up is a Team or an Individual at the Home the flow ends at. The persons are stated in `standards-core.md`, under *App audience*.
 
 An arrow, →, leads from one step to the next. The task states are Interaction's (`standards-interaction.md`), and a flow names no state of its own. **Where a flow is an entry in steps, one group of fields at a time in one panel, `DSStepper` shows where the person stands.** Its steps are data, and its task states are the steps' own.
 

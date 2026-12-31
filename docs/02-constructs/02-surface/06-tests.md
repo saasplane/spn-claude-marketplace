@@ -53,19 +53,21 @@ The runner walks the tier, runs each suite in its own process, and reads the exi
 
 ## Parts
 
-### Mirror — the mirror puts a test where its source is
+### Mirror
 
 A test for `scripts/checks/figma-connector.ts` sits at `tests/unit/scripts/checks/t-figma-connector.mjs`. Moving a source file moves its test with it.
 
-### Bundle proof — a suite is proven against the bundle as well as the source
+### Bundle proof
 
 The bundle-parity suite runs the committed bundle and the source over the same recorded calls and requires the same answer, and the staleness suite refuses a bundle older than its sources, so a hook never runs a rule nobody wrote.
 
-### Launcher and tiers — the launcher and the tiers file are held to the code
+### Launcher and tiers
+
+The launcher and the tiers file are held to the code.
 
 The launcher answers as the entry does from any folder, and the tiers file names exactly the groups the plugin ships.
 
-### Exit code — the runner judges on an exit code
+### Exit code
 
 A suite that prints a passing line and exits non-zero is red, and one that passes in different words is green. The runner never reads text to decide.
 

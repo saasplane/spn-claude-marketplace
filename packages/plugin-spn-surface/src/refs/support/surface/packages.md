@@ -13,7 +13,7 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/01-standards/05-names.md",
-        "section": "Families — The names of the data and content units",
+        "section": "Unit families",
         "seen": "db667851"
       }
     ]

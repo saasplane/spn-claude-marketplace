@@ -71,19 +71,21 @@ Ten of the notes read named design-system tags and literal values in a `.tsx` fi
 
 ## Special handling
 
-### A hook runs a committed bundle, not its source
+### Committed bundle
 
-**Why** — *a fresh process pays for start-up on every call, and type-stripping a TypeScript source is the largest piece of it* — the foundation's `04-plugins/02-shape.md` § *Why a hook runs a bundle* states the general case.
+**Why** — *a fresh process pays for start-up on every call, and type-stripping a TypeScript source is the largest piece of it* — the foundation's `04-plugins/02-shape.md` § *Why hooks bundle* states the general case.
 **What** — `hooks.json` names `dist/events/*.mjs`, never `scripts/events/*.ts`.
 **How** — `node scripts/build-plugins.mjs plugin-spn-surface` rebuilds this plugin; `tests/unit/t-dist-current.mjs` refuses a bundle older than its sources, and `t-bundle-parity.mjs` requires the bundle and the source to answer the same. `packages/plugin-spn-surface/src/hooks/hooks.json`.
 
-### The narrowest wiring this plugin could have
+### Narrowest wiring
+
+This is the narrowest wiring this plugin could have.
 
 **Why** — *a moment claimed for symmetry is a start-up paid on every call in a session*, for an answer nobody asked for.
 **What** — one moment, narrowed to the connector's `use_figma` and to a write, an edit or a read of a file; a write that is not a `.tsx` file in a web node's `src/` leaves the dispatcher on a test of its path before anything is read. Every other call a session makes never reaches this plugin at all.
 **How** — the harness applies the matcher before any process of this plugin's starts, so the filter is free. `packages/plugin-spn-surface/src/hooks/hooks.json`.
 
-### The connector check refuses only what the text shows
+### Connector check
 
 **Why** — *a word inside a comment or a string is not a call*.
 **What** — comment and string bodies are blanked before the script is read, a refusal names the API and what to do instead, and what the text cannot settle is a note that lets the call go.

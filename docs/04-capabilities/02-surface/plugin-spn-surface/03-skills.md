@@ -44,13 +44,15 @@ The folder under this plugin's `skills/` is named for a command of the Surface g
 
 ## Special handling
 
-### One skill holds its own steps, because the steps name no stack
+### Skill steps
+
+One skill holds its own steps, because the steps name no stack.
 
 **Why** — *a step is read when the work reaches it*. A window with no Figma connector never reaches the drawing, so it never loads those files.
 **What** — `design` serves the ideate stage. You ask it to design, lay out or draw a page, and it states the page as a tree of named blocks. Its step `draw` draws that tree in Figma.
 **How** — the steps are written in no language, so they sit in the skill's own folder and no provider holds them. `packages/plugin-spn-surface/src/skills/design/steps/draw.md`.
 
-### A step opens with the rules its skill holds
+### Step rule blocks
 
 **Why** — *a skill that names a rule only where its author remembered to leaves the rest to memory*, and a step is the moment a rule matters.
 **What** — each step that does a skill's work opens with a generated block of the rules that skill holds, each with the level the book gives it. A reader sees how strongly a rule binds without opening the book.
