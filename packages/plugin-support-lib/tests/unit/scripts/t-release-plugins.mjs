@@ -318,6 +318,38 @@ console.log("\n=== prepare reads the book SPN_BOOK names, as the build does");
   } finally { f.cleanup(); }
 }
 
+console.log("\n=== prepare holds the plugins to the book at origin/develop, never to the sibling as it stands");
+{
+  const f = fixture();
+  try {
+    // A real book beside the marketplace: what it landed reads clean, and what its checkout holds beyond that does not.
+    const bookRemote = join(f.home, "book.git");
+    const book = join(f.home, "spn-foundation");
+    f.git(f.home, "init", "-q", "--bare", "-b", "develop", bookRemote);
+    f.git(f.home, "init", "-q", "-b", "develop", book);
+    writeFileSync(join(book, "drift.txt"), "0\n", "utf8");
+    f.git(book, "add", "-A");
+    f.git(book, "commit", "-q", "-m", "landed");
+    f.git(book, "remote", "add", "origin", bookRemote);
+    f.git(book, "push", "-q", "origin", "develop");
+    writeFileSync(join(book, "drift.txt"), "3\n", "utf8");
+    f.git(book, "commit", "-q", "-am", "not pushed");
+    const dir = join(f.work, "packages", "plugin-spn-devex", "src", "dist", "commands", "restates");
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "check.mjs"),
+      'import { readFileSync } from "node:fs";\n' +
+      `export const findBook = (named) => named ?? ${JSON.stringify(book)};\n` +
+      'export const writeRulesIndex = () => ({ commit: "abc", rules: 1, written: [], faults: [] });\n' +
+      'export const main = ([path]) => Number(readFileSync(`${path}/drift.txt`, "utf8"));\n', "utf8");
+    f.git(f.work, "add", "-A");
+    f.git(f.work, "commit", "-q", "-m", "a stub restates bundle");
+    const landed = f.release("prepare", "0.76.0");
+    ok("[MKT.SCRIPTS.211] what the book has not pushed is not counted", landed.status === 0 && /origin\/develop/.test(said(landed)), said(landed));
+    const named = spawnSync(process.execPath, [SCRIPT, "prepare", "0.77.0"], { cwd: f.work, env: { ...isolatedEnv(f.home), SPN_BOOK: book }, encoding: "utf8" });
+    ok("[MKT.SCRIPTS.211] known-bad: a book named by SPN_BOOK is read as it stands", named.status !== 0 && /3 line\(s\) above 0/.test(said(named)), said(named));
+  } finally { f.cleanup(); }
+}
+
 console.log("\n=== prepare reads the book before it writes the version or builds anything");
 {
   const f = fixture();
