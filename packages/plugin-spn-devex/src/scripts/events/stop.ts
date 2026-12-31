@@ -128,6 +128,7 @@ import { alreadyTold, deskReviewOf, runningNow, servesOf, takeTold, arcsWrittenS
 import { type PresenceState, readPresence } from "../lib/presence.ts";
 import { runbookFor, runbookLine, unmetMoments } from "../lib/runbooks.ts";
 import { asksApproval, blocksOf, checkReplyBlocks } from "../lib/reply-blocks.ts";
+import { readTemplate } from "../lib/page-template.ts";
 
 type Warning = { check: string; message: string };
 
@@ -242,11 +243,11 @@ export function withoutFences(reply: string): string {
 
 /**
  * A FENCE THAT QUOTES A TEMPLATE IS NOT A HANDOVER. A `diff` block is a change being previewed, and a
- * block still holding `{{` placeholders is a template nobody filled in. Both are somebody's text
+ * block still holding a placeholder of the handover template (`{number}`), or the old `{{…}}`, is a template nobody filled in. Both are somebody's text
  * about a handover, so neither is taken as the block the check asks for.
  */
 export function quotesTemplate(fence: Fence): boolean {
-  return fence.info === "diff" || fence.body.includes("{{");
+  return fence.info === "diff" || fence.body.includes("{{") || (readTemplate("workstream/handover-template.md")?.slots ?? []).some((slot) => fence.body.includes(slot));
 }
 function read(p: string): string {
   try { return readFileSync(p, "utf8"); } catch { return ""; }
@@ -1153,9 +1154,9 @@ export function checkHandover(reply: string, root: string, mine: Set<string>, gi
   const labels = HANDOVER_LABELS.map((label) => `${label}:`).join(" · ");
   const block = shaped.find((fence) => !quotesTemplate(fence));
   if (!block && shaped.length)
-    return [{ check: "handover", message: `the handover block still holds \`{{…}}\` placeholders. Fill in every one — ${labels}.` + WHOLE_AGAIN }];
+    return [{ check: "handover", message: `the handover block still holds \`{…}\` placeholders. Fill in every one — ${labels}.` + WHOLE_AGAIN }];
   if (!block)
-    return [{ check: "handover", message: `this reply passes work on to another session and carries no handover block. Run \`spn-devex workstream handover <workstream> --continue "…" --do-not-touch "…"\` and give the block it prints, whole. A workstream of arcs has the nine labels — ${labels}, one per line, each value starting in the column \`do not touch:\` sets — with no \`{{…}}\` left.` }];
+    return [{ check: "handover", message: `this reply passes work on to another session and carries no handover block. Run \`spn-devex workstream handover <workstream> --continue "…" --do-not-touch "…"\` and give the block it prints, whole. A workstream of arcs has the nine labels — ${labels}, one per line, each value starting in the column \`do not touch:\` sets — with no \`{…}\` left.` }];
   // THE BLOCK OF A WORKSTREAM OF RECORDS is the command's own print: every line stands, and the two the agent owes are said. It has no column and no arc.
   if (isRecordHandover(block.body)) {
     const gone = missingLabels(block.body);
