@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/07-operate.md",
-        "seen": "e33dca5b"
+        "seen": "50cd5563"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/07-operate.md",

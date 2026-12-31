@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "8aacea50"
+        "seen": "081e5c24"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "02825256"
+        "seen": "8252d3f0"
       }
     ]
   }

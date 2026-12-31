@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-        "seen": "d344775d"
+        "seen": "6aa4be54"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/04-test.md",
-        "seen": "dc2d9f24"
+        "seen": "c9d4c74a"
       }
     ]
   }
@@ -56,7 +56,7 @@
 
 **A case that needs sample records does not make a fixture of them: it reads a dataset through the seam, and treats the dataset's `referenceDate` as now.** 
 
-**Never infer one gate from another.** A passing build says nothing about structural conformance, and a passing lint says nothing about tests. A gate runs at one placement: format, lint and generated-file protection at commit; freshness, structure and types at commit where fast, otherwise on the pull request; unit and component suites at the merge; integration and contract on the affected projects; journeys after deployment to a quiesced stack; release gates inside the release. A commit-time gate never reaches the network, and journey credentials come from the environment, never hardcoded or defaulted.
+**Never infer one gate from another.** A passing build says nothing about structural conformance, and a passing lint says nothing about tests. A gate's answer is made once and read wherever it is asked: format, lint and generated-file protection at commit; freshness, structure and types at commit where fast, otherwise on the pull request; unit, component and integration suites of the touched nodes before the push, read from the verdicts of exactly the content pushed; contract tiers on the affected projects at the pull request; journeys after deployment to a quiesced stack; release gates inside the release. A commit-time gate never reaches the network, and journey credentials come from the environment, never hardcoded or defaulted.
 
 **Harness, fixture and helper are kept apart.** A harness runs cases, a fixture is data, a helper is shared code. Merging them makes a failure in one read as a failure in another.
 
