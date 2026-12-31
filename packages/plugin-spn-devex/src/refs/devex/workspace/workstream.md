@@ -15,11 +15,11 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "0ce9ca14"
+        "seen": "ee48b181"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "7595a668"
+        "seen": "83c60489"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -63,7 +63,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "b6626a17"
+        "seen": "f3ec59f1"
       }
     ]
   }
@@ -1872,6 +1872,10 @@ The workstream records of the new shape live in the `<org>-workstreams` dataset.
 **A stage, a count and a progress share are never stored: the records give them, and a page draws them** (`RULE.DEVEX.WORKSPACE.798` · MUST · skill:spn-devex/ideate). Progress is a graded bar of done over total, and the floating bar keeps one place and one behaviour on every page (`RULE.DEVEX.WORKSPACE.802` · MUST · check:workstream-status-bar.spec.ts); a custom page has none. No usage total (time open, agent hours, cost) stands on a workstream page.
 
 **Every approved line of a decision is one step record on the order that carries it out, and never a sentence in a brief** (`RULE.DEVEX.WORKSPACE.811` · MUST · check:workstream-state). A step holds its words, the decision it comes from, its state (`OPEN`, `DONE` or `DROPPED`) and its proof; `order step done <order> <n> --proof …` checks one off, and an order and its change refuse `LANDED` while a step is `OPEN`.
+
+**A workstream has one todo list, read from its records, and an order starts only in its turn** (`RULE.DEVEX.WORKSPACE.813` · MUST · check:workstream-state). `workstream todo <workstream>` prints the orders in the order they run, each with its steps ticked or open, what each waits on, and what was decided and stands in no step. The session start prints it short for each open workstream, after a compaction too: read it before a status, a "ready" or a next step. `order claim` and `order take` refuse an order while one it waits on has not landed. The person's words change the order: `order after <order> --on <orders>|none --words "…"`.
+
+**What a turn decides stands in the list before the reply ends** (`RULE.DEVEX.WORKSPACE.814` · MUST · check:workstream-state). Open the change a decision needs with `change open`, add its line with `order step add`, and show the changed lines of the list; or say in one line why it needs no work. The reply check sends a reply back once for each decision left out.
 
 **The next workstream number is the highest number in the `<org>-workstreams` dataset on origin plus one, and no counter lives on the machine** (`RULE.DEVEX.WORKSPACE.356` · MUST · skill:spn-devex/build). `workstream open` fetches, reads the highest number (the folders of workstreams opened before 43 count too), writes the record and pushes at once; a push that collides is refused, and the command renumbers, says so and pushes again. `.spndevex/` keeps scratch, sessions, telemetry and presence, and no number. `state.json` has no `workstreams` node.
 

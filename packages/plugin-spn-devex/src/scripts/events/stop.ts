@@ -101,6 +101,7 @@ import { checkCloseFormat } from "../checks/close-format.ts";
 import { checkDecidedAnchor } from "../checks/decided-anchor.ts";
 import { checkDirectionRecorded } from "../checks/direction-recorded.ts";
 import { recordsOf } from "../lib/order-records.ts";
+import { checkDecidedInTodo } from "../lib/todo-list.ts";
 import { checkChangedCommand } from "../checks/changed-command.ts";
 import { checkApprovalPatches } from "../checks/split-plan.ts";
 import { readAreas, type AreaViews } from "../lib/areas.ts";
@@ -2450,6 +2451,15 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
         const ledger = patchOf(root, session);
         const found = [...checkAuditLine(reply), ...checkSymbolsAfterBuild(reply, ledger), ...(deskOpen ? [] : checkShownStep(blocksOf(withoutFences(reply)).proposal !== null, ledger))];
         return found.filter((one) => !alreadyTold(root, session, `once|${one.check}`, String(ledger.turnAt ?? 0)));
+      } catch { return []; }
+    }),
+    // WHAT THE TURN DECIDED STANDS IN THE TODO LIST (RULE.DEVEX.WORKSPACE.814): a main window only, each decision sent back once.
+    ...span({ group: "stop", action: "decided-in-todo" }, () => {
+      if (event.agent_id || !gatesOn(root)) return [];
+      try {
+        const records = recordsOf(root);
+        if (!records) return [];
+        return checkDecidedInTodo(records, patchOf(root, session).turnAt).filter((one) => !alreadyTold(root, session, `once|${one.check}`, one.message));
       } catch { return []; }
     }),
     // AFTER AN APPROVAL THE DETAILED PATCHES ARE WRITTEN BEFORE THE WORK STARTS, as rows or sheet entries; a main window only.

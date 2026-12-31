@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
         "section": "The figures — what sits inside a block, and the closed set of them",
-        "seen": "4c531844"
+        "seen": "1d36d087"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
@@ -99,6 +99,8 @@ Where the passage is unsure, these lines decide:
 - **A caption states only what the passage states.** A cardinality or an exception the passage does not say is not written in the caption.
 
 **A figure is its `dg` block, and the drawing is an asset a site places** (`RULE.DEVEX.WORKSPACE.625` · MUST · skill:spn-devex/build). A seat file carries its figure as a fenced specification, and `docs figure draw --book` is the one drawer: it draws every `dg` block of the book into `docs/assets/figures/<spec-hash>.svg`, named by the hash of its spec and stamped with it (`data-spec-hash`). A site places that asset inline and never draws one; a missing asset or one stamped with another hash is refused with the command that draws it, and a drawing no block uses any more is removed by the next draw.
+
+**A wire carries no arrowhead** (`RULE.DEVEX.WORKSPACE.543` · MUST · check:doc-check). It is a solid 1px line with a soft corner of 8, and a reply is dashed.
 
 **A skeleton is marked `"planned": true` at the top of its spec when its unit is not built yet.** A skeleton of a built unit is drawn without the mark, each part in its design-system name.
 
