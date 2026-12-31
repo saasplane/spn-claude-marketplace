@@ -152,6 +152,8 @@ The step files are the `server-dev` and `web-dev` lenses worn — they carry the
 | `APP_MOUNTS` · `prepareAppPages` · `prepareAppNav` · `APP_LINKS` in an app's files | the app's addresses, menu and links as written, in the app's symbol file | a menu and screens that a tool must copy by hand |
 | `getAnalyticsHandlers(app, module)` · `getRecordHandlers(app, module)` on `<MOD>RuntimeModuleManager` | the sources of figures and the record types the module owns, collected at boot; each returns `[]` where the module has none | a module the analytics and record routes never reach |
 
+**Analytics has its own ref.** Before you write a source, a record handler, a shipped page or a warehouse provider, read `refs/support/analytics/README.md`.
+
 **A key the service reads is declared in its group.** A module exports `<MOD>_ENV_KEYS`, a list of `SPEnvKeyGroup`, and reads no key it does not list. Each key is `CONFIG` (read at boot and while the service runs) or `SEED` (written into the database once, by the first-run migration), with its value type, allowed values, default, required and secret flags. A group is `PLAIN` where its keys are read together, and `CASES` where a provider is picked: a type key names the case, and each case adds its own keys. A key the estate publishes is the estate's, and sits in no module's list.
 
 Three more that decide whether a symbol appears at all:
