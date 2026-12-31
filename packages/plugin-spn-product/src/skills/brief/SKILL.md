@@ -76,3 +76,4 @@ description: Ideate stage - research a partner's industry lens by lens from name
 - **A goal is what a product aims for in a period, judged by its KPIs with their direction, a target where a number is held, and a wrong-if reading.** (`RULE.SUPPORT.PRODUCT.020` · MUST · skill:spn-product/brief)
 - **A goal refers to a measure by the word and definition Support › Analytics › Measures gives it, and does not define one itself. A target lives in Goals and never inside a measure's definition, and a release budget, which is no target, sits with the measure (decision 53-goals-and-measures-d9).** (`RULE.SUPPORT.PRODUCT.021` · MUST · skill:spn-product/brief)
 - **An industry fact on a page cites a research source by name and the date it was read.** (`RULE.SUPPORT.PRODUCT.028` · MUST · skill:spn-product/brief)
+- **The industry brief proposes defaults, each with its source** (`RULE.SUPPORT.PRODUCT.063` · MUST · skill:spn-product/brief)

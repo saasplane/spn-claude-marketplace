@@ -328,6 +328,7 @@ Read `refs/devex/workspace/workstream.md` for where the page lives and how the a
 - **A reply holds three blocks, a Proposal, a Question and a Suggestion, and nothing else is a block** (`RULE.DEVEX.AGENT.245` · MUST · skill:spn-devex/ideate)
 - **A question never restates a settled choice, and approving the proposal is the decision** (`RULE.DEVEX.AGENT.246` · MUST · skill:spn-devex/ideate)
 - **An approved proposal and an answered question fold into the workstream's docs without rewording** (`RULE.DEVEX.AGENT.247` · MUST · skill:spn-devex/ideate)
+- **Each role on a team is served by the skills of its own work, and the agent fills every role that nobody holds** (`RULE.DEVEX.AGENT.249` · MUST · skill:spn-devex/ideate)
 - **spec-first** (`RULE.DEVEX.FUNCTION.007` · MUST · skill:spn-devex/ideate)
 - **`IDEATE` decides the shape, and designing a requirement inside that shape is part of it** (`RULE.DEVEX.FUNCTION.016` · MUST · skill:spn-devex/ideate)
 - **The DevEx stages are seven, and this phase covers both deciding a node's shape and designing a requirement inside it** (`RULE.DEVEX.FUNCTION.062` · MUST · skill:spn-devex/ideate)
