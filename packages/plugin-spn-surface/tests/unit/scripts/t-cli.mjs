@@ -40,8 +40,8 @@ console.log("=== cli — help lists the three commands");
   let parsed;
   try { parsed = JSON.parse(out); } catch { parsed = null; }
   ok("--json exits clean and names the plugin", code === 0 && parsed?.plugin === "spn-surface", out);
-  ok("[MKT.SCRIPTS.672] --json lists `catalogue show`, `check facts`, `check module`, `check page`, `check scan`, `language check`, `language diff`, `language resolve`, `language samples write`, `language samples trees`, `language write`, `page copy`, `plan check`, `unit find` and `unit show`, and nothing else",
-    JSON.stringify(parsed?.commands?.map((listed) => listed.command)) === '["catalogue show","check facts","check module","check page","check scan","language check","language diff","language resolve","language samples write","language samples trees","language write","page copy","plan check","unit find","unit show"]', out);
+  ok("[MKT.SCRIPTS.672] --json lists `catalogue show`, `check facts`, `check module`, `check page`, `check scan`, `language check`, `language diff`, `language resolve`, `language samples write`, `language samples trees`, `language write`, `page copy`, `plan check`, `plan write`, `unit find` and `unit show`, and nothing else",
+    JSON.stringify(parsed?.commands?.map((listed) => listed.command)) === '["catalogue show","check facts","check module","check page","check scan","language check","language diff","language resolve","language samples write","language samples trees","language write","page copy","plan check","plan write","unit find","unit show"]', out);
 }
 
 console.log("\n=== cli — unknown names, refused by name");
