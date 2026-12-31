@@ -89,6 +89,7 @@
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- A DOMAIN README is the domain's overview: one hand-written section for each chapter, moved in the same arc as the chapter. It lives at docs/<seat>/<NN-domain>/README.md. The head block above carries the title, description, summary and facts; the file opens on its first ##. -->
+<!-- A TOP DOMAIN names its mark in the head block, `icon` and `hue`. Pick both by what the domain is about, give sibling domains different ones, keep red, orange and gold for warnings, and never change a mark already picked (RULE.DEVEX.WORKSPACE.817). -->
 <!-- COLLECT: read these before writing.
      | Read | Gives |
      | --- | --- |

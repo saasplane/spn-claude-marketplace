@@ -37,6 +37,8 @@ A review has two halves, and one is not the other: a copy shows what a section w
 - **Where a page and its recipe differ on a site the developer approved, the recipe follows the site.** The website keeps the order it was approved in. Enhance a section inside its place; its drawings, its height and its place stay.
 - **A fix is one the finding names and changes nothing a person chose**: a broken link, an overflow, text too small to read, a missing head tag. Anything that changes what is on the page or in which order is a finding, never a fix.
 
+**A fix made on one site or page of a type reaches every one of that type** (`RULE.SUPPORT.SURFACE.745` · MUST · skill:spn-surface/review). For each fix, name the type, the site's kind and the page's kind, and read every other site and page of it, the samples that stand for partners' sites among them. A fault still standing on one of them is a finding, and a fix is not reported done until each has been read.
+
 ## A partner's own kinds are read beside SaaS Plane's
 
 **Defaults, not walls.** A page kind, a part and a block are defaults. Read the partner's own, each with when to choose it, from the design language the node resolves (`spn-surface language resolve <name>`: a part's `add` and `customize` cases) beside the catalogue's, and judge a page against the kind it names, whichever of the two it comes from. **A page that departs from its template passes when its facts line says why**; one that departs and says nothing is a finding that asks for the reason, never one that asks for the template back.
