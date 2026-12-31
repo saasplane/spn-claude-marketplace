@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/04-apps/04-resources.md",
-        "seen": "2c2568a3"
+        "seen": "f72229dc"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/04-resources/",
-        "seen": "1d41e051"
+        "seen": "db400f5a"
       }
     ]
   }
