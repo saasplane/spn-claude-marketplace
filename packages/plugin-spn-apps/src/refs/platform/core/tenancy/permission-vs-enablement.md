@@ -5,12 +5,12 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
-        "seen": "f316167e"
+        "seen": "926ffbfa"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/03-people-access.md",
         "section": "Enablement",
-        "seen": "bebf5cc1"
+        "seen": "d3155d05"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/06-service.md",
@@ -141,7 +141,7 @@ A module owns a question, or it contributes an option to someone else's. The two
 | # | Refused |
 | --- | --- |
 | 1 | a code whose prefix is not its own module's |
-| 2 | a code whose second segment is not `MANAGE` |
+| 2 | a code whose second segment is not `MANAGE`, or `LIMIT` for a `NUMBER` definition |
 | 3 | a multi-value definition named after a generic area |
 | 4 | a hardcoded set of organization types in a service, or a category code in a ceiling |
 
