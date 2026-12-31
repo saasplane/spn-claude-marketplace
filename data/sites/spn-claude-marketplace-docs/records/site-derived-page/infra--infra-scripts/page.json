@@ -2,8 +2,8 @@
   "code": "INFRA_SCRIPTS",
   "slug": "scripts",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-30T13:55:29.000Z",
-  "updatedAt": "2026-12-30T13:55:29.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "Scripts",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
@@ -14,7 +14,7 @@
   "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
-  "readingMinutes": 9,
+  "readingMinutes": 8,
   "keywords": [
     "scripts",
     "dispatcher",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/04-scripts.md",
-      "seen": "0de0a19a18ea17af4249941bb7a76207d1372163"
+      "seen": "521f625a07a65e0fde14bad5ce703a1648798fbe"
     },
     {
       "path": "docs/03-behaviors/04-infra/04-scripts.md",
@@ -589,9 +589,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "three-folders-three-folders-and-what-decides-which-one-a-file-goes-in",
+        "id": "three-folders",
         "level": 3,
-        "text": "Three folders — three folders, and what decides which one a file goes in"
+        "text": "Three folders"
       },
       {
         "mtype": "ITEMS",
@@ -637,9 +637,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "unsure-allows-unsure-means-allow-and-every-exit-is-zero",
+        "id": "unsure-allows",
         "level": 3,
-        "text": "Unsure allows — unsure means allow, and every exit is zero"
+        "text": "Unsure allows"
       },
       {
         "mtype": "PARAGRAPH",
@@ -647,9 +647,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "added-text-it-reads-the-text-the-call-would-add-not-the-file",
+        "id": "added-text",
         "level": 3,
-        "text": "Added text — it reads the text the call would add, not the file"
+        "text": "Added text"
       },
       {
         "mtype": "PARAGRAPH",
@@ -657,9 +657,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "cloud-discovery-the-gate-discovers-the-clouds-and-deliberately-runs-every-one",
+        "id": "cloud-discovery",
         "level": 3,
-        "text": "Cloud discovery — the gate discovers the clouds and deliberately runs every one"
+        "text": "Cloud discovery"
       },
       {
         "mtype": "PARAGRAPH",
@@ -685,9 +685,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "flat-rule-bodies-the-rule-bodies-sit-flat-because-every-one-of-them-is-cloud-free",
+        "id": "flat-rule-bodies",
         "level": 3,
-        "text": "Flat rule bodies — the rule bodies sit flat, because every one of them is cloud-free"
+        "text": "Flat rule bodies"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The rule bodies sit flat, because every one of them is cloud-free."
       },
       {
         "mtype": "PARAGRAPH",
@@ -774,9 +778,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "identifier-refusal-an-identifier-is-refused-where-a-key-names-it",
+        "id": "identifier-refusal",
         "level": 3,
-        "text": "Identifier refusal — an identifier is refused where a key names it"
+        "text": "Identifier refusal"
       },
       {
         "mtype": "PARAGRAPH",
@@ -784,9 +788,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "estate-manifest-one-rule-reads-only-the-estate-manifest",
+        "id": "estate-manifest",
         "level": 3,
-        "text": "Estate manifest — one rule reads only the estate manifest"
+        "text": "Estate manifest"
       },
       {
         "mtype": "PARAGRAPH",
@@ -794,9 +798,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "refusal-cards-every-refusal-names-the-card-that-explains-it",
+        "id": "refusal-cards",
         "level": 3,
-        "text": "Refusal cards — every refusal names the card that explains it"
+        "text": "Refusal cards"
       },
       {
         "mtype": "PARAGRAPH",
@@ -1017,7 +1021,7 @@
                 },
                 {
                   "mtype": "TEXT",
-                  "text": " § When an edit becomes behaviour"
+                  "text": " § When edits apply"
                 }
               ],
               "facts": [],
@@ -1036,7 +1040,7 @@
           ],
           [
             {
-              "text": "Plugin in spn-devex · The folder moved to packages/, and a shared folder now sits beside it",
+              "text": "Plugin in spn-devex · Move to packages",
               "facts": [],
               "blocks": []
             },

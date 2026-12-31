@@ -2,8 +2,8 @@
   "code": "SURFACE_HOOKS",
   "slug": "hooks",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "Hooks",
   "mtype": "SEAT",
   "categoryCode": "SURFACE",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/02-surface/02-hooks.md",
-      "seen": "2c4570855d90287d5ab1675e22a9e8770cf01d02"
+      "seen": "7923655985792c27bc9803587d86c5ced686f8d8"
     },
     {
       "path": "docs/03-behaviors/02-surface/02-hooks.md",
@@ -313,9 +313,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "one-moment-one-moment-and-why-the-others-are-not-claimed",
+        "id": "one-moment",
         "level": 3,
-        "text": "One moment — one moment, and why the others are not claimed"
+        "text": "One moment"
       },
       {
         "mtype": "PARAGRAPH",
@@ -323,9 +323,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "matcher-the-matcher-is-the-first-and-cheapest-filter",
+        "id": "matcher",
         "level": 3,
-        "text": "Matcher — the matcher is the first and cheapest filter"
+        "text": "Matcher"
       },
       {
         "mtype": "PARAGRAPH",
@@ -333,9 +333,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "text-refusal-the-check-refuses-only-what-the-text-shows",
+        "id": "text-refusal",
         "level": 3,
-        "text": "Text refusal — the check refuses only what the text shows"
+        "text": "Text refusal"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The check refuses only what the text shows."
       },
       {
         "mtype": "PARAGRAPH",
@@ -356,9 +360,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "throwing-checks-a-check-that-throws-is-skipped-never-fatal",
+        "id": "throwing-checks",
         "level": 3,
-        "text": "Throwing checks — a check that throws is skipped, never fatal"
+        "text": "Throwing checks"
       },
       {
         "mtype": "PARAGRAPH",
@@ -366,9 +370,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "plugin-root-the-wiring-names-the-plugin-root-never-a-checkout",
+        "id": "plugin-root",
         "level": 3,
-        "text": "Plugin root — the wiring names the plugin root, never a checkout"
+        "text": "Plugin root"
       },
       {
         "mtype": "PARAGRAPH",
@@ -511,7 +515,7 @@
                 },
                 {
                   "mtype": "TEXT",
-                  "text": " § When an edit becomes behaviour"
+                  "text": " § When edits apply"
                 }
               ],
               "facts": [],

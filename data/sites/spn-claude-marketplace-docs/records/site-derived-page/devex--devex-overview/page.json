@@ -2,8 +2,8 @@
   "code": "DEVEX_OVERVIEW",
   "slug": "overview",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-29T18:08:53.000Z",
-  "updatedAt": "2026-12-29T18:08:53.000Z",
+  "publishedAt": "2026-12-31T06:03:24.000Z",
+  "updatedAt": "2026-12-31T06:03:24.000Z",
   "name": "spn-devex",
   "mtype": "CATEGORY",
   "categoryCode": "DEVEX",
@@ -25,7 +25,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/01-devex/README.md",
-      "seen": "05b738620fe08950be82d7361edb058c97e0da06"
+      "seen": "9a9643084008a2e8a03b03b9165b2b34394961dd"
     }
   ],
   "body": {
@@ -299,9 +299,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "instrument-kinds-a-shape-not-a-seat",
+        "id": "instrument-kinds",
         "level": 3,
-        "text": "Instrument kinds — a shape, not a seat"
+        "text": "Instrument kinds"
       },
       {
         "mtype": "PARAGRAPH",

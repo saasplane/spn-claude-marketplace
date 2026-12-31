@@ -2,8 +2,8 @@
   "code": "APPS_TESTS",
   "slug": "tests",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "Tests",
   "mtype": "SEAT",
   "categoryCode": "APPS",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/03-apps/07-tests.md",
-      "seen": "e292bd731dc437c9123d8355ce0398261458d8a5"
+      "seen": "4e38ae24d17bbe8f13f48765e6e697c8dc602b33"
     },
     {
       "path": "docs/03-behaviors/03-apps/07-tests.md",
@@ -342,9 +342,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "tier-folder-the-tier-is-the-first-folder-and-the-mirror-sits-under-it",
+        "id": "tier-folder",
         "level": 3,
-        "text": "Tier folder — The tier is the first folder, and the mirror sits under it"
+        "text": "Tier folder"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The tier is the first folder, and the mirror sits under it."
       },
       {
         "mtype": "PARAGRAPH",
@@ -375,9 +379,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "empty-tiers-a-tier-with-nothing-in-it-has-no-folder",
+        "id": "empty-tiers",
         "level": 3,
-        "text": "Empty tiers — A tier with nothing in it has no folder"
+        "text": "Empty tiers"
       },
       {
         "mtype": "PARAGRAPH",
@@ -385,9 +389,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "exact-mirror-the-mirror-is-exact-so-a-rule-and-its-proof-move-together",
+        "id": "exact-mirror",
         "level": 3,
-        "text": "Exact mirror — The mirror is exact, so a rule and its proof move together"
+        "text": "Exact mirror"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The mirror is exact, so a rule and its proof move together."
       },
       {
         "mtype": "PARAGRAPH",
@@ -395,9 +403,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "runner-the-runner-walks-and-judges-on-the-exit-code",
+        "id": "runner",
         "level": 3,
-        "text": "Runner — The runner walks, and judges on the exit code"
+        "text": "Runner"
       },
       {
         "mtype": "PARAGRAPH",
@@ -405,9 +413,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "error-output-a-suite-s-own-error-output-is-discarded",
+        "id": "error-output",
         "level": 3,
-        "text": "Error output — A suite's own error output is discarded"
+        "text": "Error output"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A suite's own error output is discarded."
       },
       {
         "mtype": "PARAGRAPH",
@@ -415,9 +427,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "depth-counting-nothing-counts-its-own-depth",
+        "id": "depth-counting",
         "level": 3,
-        "text": "Depth counting — Nothing counts its own depth"
+        "text": "Depth counting"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Nothing counts its own depth."
       },
       {
         "mtype": "PARAGRAPH",
@@ -425,9 +441,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "case-names-a-case-names-the-rule-never-its-folder",
+        "id": "case-names",
         "level": 3,
-        "text": "Case names — A case names the rule, never its folder"
+        "text": "Case names"
       },
       {
         "mtype": "PARAGRAPH",
@@ -435,9 +451,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "real-process-a-case-runs-the-real-process-against-a-throwaway-tree",
+        "id": "real-process",
         "level": 3,
-        "text": "Real process — A case runs the real process against a throwaway tree"
+        "text": "Real process"
       },
       {
         "mtype": "PARAGRAPH",
@@ -445,9 +461,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "replayed-payloads-the-payload-a-case-replays-sits-beside-the-suites-once-per-event",
+        "id": "replayed-payloads",
         "level": 3,
-        "text": "Replayed payloads — The payload a case replays sits beside the suites, once per event"
+        "text": "Replayed payloads"
       },
       {
         "mtype": "PARAGRAPH",
@@ -464,9 +480,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "bundle-cases-two-more-cases-prove-the-bundle-not-one-file",
+        "id": "bundle-cases",
         "level": 3,
-        "text": "Bundle cases — Two more cases prove the bundle, not one file"
+        "text": "Bundle cases"
       },
       {
         "mtype": "PARAGRAPH",
@@ -679,7 +695,7 @@
                 },
                 {
                   "mtype": "TEXT",
-                  "text": " § When an edit becomes behaviour"
+                  "text": " § When edits apply"
                 }
               ],
               "facts": [],

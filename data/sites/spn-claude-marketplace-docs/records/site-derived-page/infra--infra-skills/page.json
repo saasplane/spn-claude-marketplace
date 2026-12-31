@@ -2,8 +2,8 @@
   "code": "INFRA_SKILLS",
   "slug": "skills",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-30T13:55:29.000Z",
-  "updatedAt": "2026-12-30T13:55:29.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "Skills",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/03-skills.md",
-      "seen": "6c2ab62d2525a207ed4334a51ee276763d8606b3"
+      "seen": "07a82a24d1863d9109a5157e460e4c203d97444c"
     },
     {
       "path": "docs/03-behaviors/04-infra/03-skills.md",
@@ -396,9 +396,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "declaring-declaring-is-a-manifest-edit-reviewed-line-by-line",
+        "id": "declaring",
         "level": 3,
-        "text": "Declaring — declaring is a manifest edit, reviewed line by line"
+        "text": "Declaring"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Declaring is a manifest edit, reviewed line by line."
       },
       {
         "mtype": "PARAGRAPH",
@@ -406,9 +410,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "rendering-a-rendering-is-read-before-anything-is-approved",
+        "id": "rendering",
         "level": 3,
-        "text": "Rendering — a rendering is read before anything is approved"
+        "text": "Rendering"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A rendering is read before anything is approved."
       },
       {
         "mtype": "PARAGRAPH",
@@ -416,9 +424,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "module-authoring-authoring-a-module-names-what-is-not-a-module",
+        "id": "module-authoring",
         "level": 3,
-        "text": "Module authoring — authoring a module names what is not a module"
+        "text": "Module authoring"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Authoring a module names what is not a module."
       },
       {
         "mtype": "PARAGRAPH",
@@ -426,9 +438,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "version-edit-the-version-is-a-reviewed-edit-and-the-tool-s-command-does-the-rest",
+        "id": "version-edit",
         "level": 3,
-        "text": "Version edit — the version is a reviewed edit, and the tool's command does the rest"
+        "text": "Version edit"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The version is a reviewed edit, and the tool's command does the rest."
       },
       {
         "mtype": "PARAGRAPH",
@@ -461,9 +477,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "standing-up-standing-a-node-up-and-running-a-layer-are-doors-not-journeys",
+        "id": "standing-up",
         "level": 3,
-        "text": "Standing up — standing a node up and running a layer are doors, not journeys"
+        "text": "Standing up"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Standing a node up and running a layer are doors, not journeys."
       },
       {
         "mtype": "PARAGRAPH",
@@ -521,9 +541,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "skill-and-card-a-skill-names-the-card-and-the-card-holds-the-words",
+        "id": "skill-and-card",
         "level": 3,
-        "text": "Skill and card — a skill names the card, and the card holds the words"
+        "text": "Skill and card"
       },
       {
         "mtype": "PARAGRAPH",

@@ -2,8 +2,8 @@
   "code": "SURFACE_TESTS",
   "slug": "tests",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "Tests",
   "mtype": "SEAT",
   "categoryCode": "SURFACE",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/02-surface/06-tests.md",
-      "seen": "3aac32957c540efac77f44fc3f68f6a844e48d0d"
+      "seen": "9f3559b49cce9587eb62152c576a38b90c46d928"
     },
     {
       "path": "docs/03-behaviors/02-surface/06-tests.md",
@@ -310,9 +310,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "mirror-the-mirror-puts-a-test-where-its-source-is",
+        "id": "mirror",
         "level": 3,
-        "text": "Mirror — the mirror puts a test where its source is"
+        "text": "Mirror"
       },
       {
         "mtype": "PARAGRAPH",
@@ -341,9 +341,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "bundle-proof-a-suite-is-proven-against-the-bundle-as-well-as-the-source",
+        "id": "bundle-proof",
         "level": 3,
-        "text": "Bundle proof — a suite is proven against the bundle as well as the source"
+        "text": "Bundle proof"
       },
       {
         "mtype": "PARAGRAPH",
@@ -351,9 +351,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "launcher-and-tiers-the-launcher-and-the-tiers-file-are-held-to-the-code",
+        "id": "launcher-and-tiers",
         "level": 3,
-        "text": "Launcher and tiers — the launcher and the tiers file are held to the code"
+        "text": "Launcher and tiers"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The launcher and the tiers file are held to the code."
       },
       {
         "mtype": "PARAGRAPH",
@@ -361,9 +365,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "exit-code-the-runner-judges-on-an-exit-code",
+        "id": "exit-code",
         "level": 3,
-        "text": "Exit code — the runner judges on an exit code"
+        "text": "Exit code"
       },
       {
         "mtype": "PARAGRAPH",

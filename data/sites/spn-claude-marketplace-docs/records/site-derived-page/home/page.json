@@ -2,8 +2,8 @@
   "code": "HOME",
   "slug": "home",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-30T17:05:08.000Z",
-  "updatedAt": "2026-12-30T17:05:08.000Z",
+  "publishedAt": "2026-12-31T19:54:39.000Z",
+  "updatedAt": "2026-12-31T19:54:39.000Z",
   "name": "Home",
   "mtype": "HOME",
   "categoryCode": "ROOT",
@@ -22,7 +22,7 @@
   "restates": [
     {
       "path": "docs/README.md",
-      "seen": "4e2764a0bb181e6fbd996da8c2efaa62fbaa2a02"
+      "seen": "d393a64b26ed2bec836037d0bc0acc2dcfa69658"
     },
     {
       "path": "CONCEPT.md",

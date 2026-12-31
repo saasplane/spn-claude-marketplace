@@ -9,7 +9,7 @@
   "categoryCode": "APPS",
   "language": "en-US",
   "title": "Behaviors in spn-apps",
-  "description": "What you can count on from spn-apps: 75 behaviors, 14 proven, 61 planned.",
+  "description": "What you can count on from spn-apps: 76 behaviors, 14 proven, 62 planned.",
   "tagCodes": [],
   "personaIds": [],
   "authorCodes": [],
@@ -44,7 +44,7 @@
     },
     {
       "path": "docs/03-behaviors/03-apps/05-refs.md",
-      "seen": "7d6da1a30d8c3109f2781bcee670f803a7e1d17a"
+      "seen": "2f31aedcafc9df17ac8625ebb60f2260c8a6e46a"
     },
     {
       "path": "docs/03-behaviors/03-apps/06-providers.md",
@@ -62,7 +62,7 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "14 proven, 61 planned, 0 pending; the newest stamp is 2026-12-20."
+            "text": "14 proven, 62 planned, 0 pending; the newest stamp is 2026-12-20."
           }
         ]
       },
@@ -3390,6 +3390,208 @@
             ]
           },
           {
+            "title": "Backend Developer · 3 promises",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "TOOLTIP",
+                "value": 0,
+                "max": 3,
+                "text": "0/3",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "factsPlacement": "END",
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Open a folder and learn its subject rather than its contents",
+                      "id": "MKT.REFS.11",
+                      "description": "A folder's face is about the folder, never a listing of what sits inside it",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.REFS.11"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Look for a procedure and not find one here",
+                      "id": "MKT.REFS.16",
+                      "description": "A ref states what is true; what a skill performs lives under the provider for the stack",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.REFS.16"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Read how a module wires into analytics before writing it",
+                      "id": "MKT.REFS.28",
+                      "description": "One ref holds the sources' two hooks, the pages a module ships and the warehouse seam, and the implement skill and the product plugin's analytics ref both send you to it",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.REFS.28"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
             "title": "Partner Integrator · 2 promises",
             "isOpen": false,
             "facts": [
@@ -3495,160 +3697,6 @@
                           "mtype": "CODE",
                           "label": "",
                           "text": "MKT.REFS.15"
-                        }
-                      ],
-                      "facts": [],
-                      "blocks": []
-                    },
-                    {
-                      "text": "",
-                      "titleFacts": [],
-                      "facts": [
-                        {
-                          "mtype": "CODE",
-                          "label": "",
-                          "text": "UNIT"
-                        }
-                      ],
-                      "blocks": []
-                    },
-                    {
-                      "text": "",
-                      "titleFacts": [],
-                      "facts": [
-                        {
-                          "mtype": "BADGE",
-                          "label": "Status",
-                          "text": "Planned",
-                          "color": "DEFAULT",
-                          "variant": "SUBTLE"
-                        }
-                      ],
-                      "blocks": []
-                    },
-                    {
-                      "text": "",
-                      "titleFacts": [],
-                      "facts": [],
-                      "blocks": []
-                    }
-                  ]
-                ],
-                "foot": []
-              }
-            ]
-          },
-          {
-            "title": "Backend Developer · 2 promises",
-            "isOpen": false,
-            "facts": [
-              {
-                "mtype": "PROGRESS",
-                "label": "Proven",
-                "labelDisplay": "TOOLTIP",
-                "value": 0,
-                "max": 2,
-                "text": "0/2",
-                "grading": {
-                  "better": "UP",
-                  "basis": "SHARE"
-                }
-              }
-            ],
-            "factsPlacement": "END",
-            "blocks": [
-              {
-                "mtype": "TABLE",
-                "columns": [
-                  {
-                    "code": "promise",
-                    "title": "Promise"
-                  },
-                  {
-                    "code": "tier",
-                    "title": "Tier",
-                    "wrap": false
-                  },
-                  {
-                    "code": "status",
-                    "title": "Status",
-                    "wrap": false
-                  },
-                  {
-                    "code": "stamped",
-                    "title": "Stamped",
-                    "width": {
-                      "value": 120,
-                      "unit": "PX",
-                      "min": 120
-                    },
-                    "wrap": false
-                  }
-                ],
-                "rows": [
-                  [
-                    {
-                      "text": "Open a folder and learn its subject rather than its contents",
-                      "id": "MKT.REFS.11",
-                      "description": "A folder's face is about the folder, never a listing of what sits inside it",
-                      "titleFacts": [
-                        {
-                          "mtype": "CODE",
-                          "label": "",
-                          "text": "MKT.REFS.11"
-                        }
-                      ],
-                      "facts": [],
-                      "blocks": []
-                    },
-                    {
-                      "text": "",
-                      "titleFacts": [],
-                      "facts": [
-                        {
-                          "mtype": "CODE",
-                          "label": "",
-                          "text": "UNIT"
-                        }
-                      ],
-                      "blocks": []
-                    },
-                    {
-                      "text": "",
-                      "titleFacts": [],
-                      "facts": [
-                        {
-                          "mtype": "BADGE",
-                          "label": "Status",
-                          "text": "Planned",
-                          "color": "DEFAULT",
-                          "variant": "SUBTLE"
-                        }
-                      ],
-                      "blocks": []
-                    },
-                    {
-                      "text": "",
-                      "titleFacts": [],
-                      "facts": [],
-                      "blocks": []
-                    }
-                  ],
-                  [
-                    {
-                      "text": "Look for a procedure and not find one here",
-                      "id": "MKT.REFS.16",
-                      "description": "A ref states what is true; what a skill performs lives under the provider for the stack",
-                      "titleFacts": [
-                        {
-                          "mtype": "CODE",
-                          "label": "",
-                          "text": "MKT.REFS.16"
-                        },
-                        {
-                          "mtype": "BADGE",
-                          "label": "Promise",
-                          "text": "Refused"
                         }
                       ],
                       "facts": [],

@@ -2,8 +2,8 @@
   "code": "INFRA_PROVIDERS",
   "slug": "providers",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-30T13:55:29.000Z",
-  "updatedAt": "2026-12-30T13:55:29.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "Providers",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/06-providers.md",
-      "seen": "a02f1fff1f4f9a2adc1caa846644412c4fcfc0ff"
+      "seen": "ca7838930c3798e3853b9ed2c6bbd879f227c6d1"
     },
     {
       "path": "docs/03-behaviors/04-infra/06-providers.md",
@@ -407,9 +407,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "shipped-clouds-the-clouds-this-plugin-ships-a-parse-for",
+        "id": "shipped-clouds",
         "level": 3,
-        "text": "Shipped clouds — the clouds this plugin ships a parse for"
+        "text": "Shipped clouds"
       },
       {
         "mtype": "PARAGRAPH",
@@ -476,9 +476,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "missing-folder-a-cloud-with-no-folder-is-a-cloud-with-no-parse-and-it-says-so",
+        "id": "missing-folder",
         "level": 3,
-        "text": "Missing folder — a cloud with no folder is a cloud with no parse, and it says so"
+        "text": "Missing folder"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A cloud with no folder is a cloud with no parse, and it says so."
       },
       {
         "mtype": "PARAGRAPH",
@@ -495,9 +499,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "vocabulary-the-vocabulary-is-a-fact-so-it-lives-in-refs-rather-than-here",
+        "id": "vocabulary",
         "level": 3,
-        "text": "Vocabulary — the vocabulary is a fact, so it lives in refs rather than here"
+        "text": "Vocabulary"
       },
       {
         "mtype": "PARAGRAPH",
@@ -540,9 +544,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "cloud-discovery-the-gate-discovers-the-clouds-and-runs-every-one-of-them",
+        "id": "cloud-discovery",
         "level": 3,
-        "text": "Cloud discovery — the gate discovers the clouds and runs every one of them"
+        "text": "Cloud discovery"
       },
       {
         "mtype": "PARAGRAPH",
@@ -568,9 +572,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "rule-factory-a-shared-rule-body-is-a-factory-not-a-rule",
+        "id": "rule-factory",
         "level": 3,
-        "text": "Rule factory — a shared rule body is a factory, not a rule"
+        "text": "Rule factory"
       },
       {
         "mtype": "PARAGRAPH",

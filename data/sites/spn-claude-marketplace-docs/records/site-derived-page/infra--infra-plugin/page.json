@@ -2,8 +2,8 @@
   "code": "INFRA_PLUGIN",
   "slug": "plugin",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-30T13:55:29.000Z",
-  "updatedAt": "2026-12-30T13:55:29.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "Plugin",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
@@ -14,7 +14,7 @@
   "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
-  "readingMinutes": 6,
+  "readingMinutes": 5,
   "keywords": [
     "plugin",
     "manifest",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/01-plugin.md",
-      "seen": "e6864c4009b9af8b760b78a2c31e6abbe355716a"
+      "seen": "d55f963f1a72d4d5760c2d174abf7fe675ff9795"
     },
     {
       "path": "docs/03-behaviors/04-infra/01-plugin.md",
@@ -388,9 +388,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "shared-number-the-four-plugins-carry-one-number-and-every-release-moves-all-four",
+        "id": "shared-number",
         "level": 3,
-        "text": "Shared number — the four plugins carry one number, and every release moves all four"
+        "text": "Shared number"
       },
       {
         "mtype": "PARAGRAPH",
@@ -412,9 +412,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "published-number-the-number-names-what-is-published-not-what-somebody-is-working-on",
+        "id": "published-number",
         "level": 3,
-        "text": "Published number — the number names what is published, not what somebody is working on"
+        "text": "Published number"
       },
       {
         "mtype": "PARAGRAPH",
@@ -436,9 +436,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "description-the-description-is-this-plugin-s-own-and-it-decides-the-load",
+        "id": "description",
         "level": 3,
-        "text": "Description — the description is this plugin's own, and it decides the load"
+        "text": "Description"
       },
       {
         "mtype": "PARAGRAPH",
@@ -460,9 +460,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "infra-loading-it-loads-where-a-repository-declares-infra",
+        "id": "infra-loading",
         "level": 3,
-        "text": "INFRA loading — it loads where a repository declares INFRA"
+        "text": "INFRA loading"
       },
       {
         "mtype": "PARAGRAPH",
@@ -492,9 +492,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "plugin-contents-what-this-plugin-holds-and-what-it-leaves-out",
+        "id": "plugin-contents",
         "level": 3,
-        "text": "Plugin contents — what this plugin holds, and what it leaves out"
+        "text": "Plugin contents"
       },
       {
         "mtype": "PARAGRAPH",
@@ -810,7 +810,7 @@
                 },
                 {
                   "mtype": "TEXT",
-                  "text": " § The set a repo gets is derived from its own claim"
+                  "text": " § Derived plugin set"
                 }
               ],
               "facts": [],

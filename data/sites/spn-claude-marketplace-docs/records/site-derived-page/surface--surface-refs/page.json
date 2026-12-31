@@ -2,8 +2,8 @@
   "code": "SURFACE_REFS",
   "slug": "refs",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T13:52:15.000Z",
-  "updatedAt": "2026-12-25T13:52:15.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "Refs",
   "mtype": "SEAT",
   "categoryCode": "SURFACE",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/02-surface/05-refs.md",
-      "seen": "a6ba1c483d023cc645ae8b0e905ec2d407661402"
+      "seen": "7b26d91eee0c43af3d9225c99067e8fbbde75aa6"
     },
     {
       "path": "docs/03-behaviors/02-surface/05-refs.md",
@@ -368,9 +368,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "domain-folder-one-folder-holds-the-whole-domain-one-file-to-a-construct",
+        "id": "domain-folder",
         "level": 3,
-        "text": "Domain folder — one folder holds the whole domain, one file to a construct"
+        "text": "Domain folder"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "One folder holds the whole domain, one file to a construct."
       },
       {
         "mtype": "PARAGRAPH",
@@ -417,9 +421,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "spec-copies-the-specs-are-copies-owned-by-the-book",
+        "id": "spec-copies",
         "level": 3,
-        "text": "Spec copies — the specs are copies, owned by the book"
+        "text": "Spec copies"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The specs are copies, owned by the book."
       },
       {
         "mtype": "PARAGRAPH",
@@ -440,9 +448,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "construct-snapshot-the-construct-snapshot-sits-beside-the-refs",
+        "id": "construct-snapshot",
         "level": 3,
-        "text": "Construct snapshot — the CONSTRUCT snapshot sits beside the refs"
+        "text": "Construct snapshot"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The CONSTRUCT snapshot sits beside the refs."
       },
       {
         "mtype": "PARAGRAPH",
@@ -483,9 +495,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "stack-half-the-stack-specific-half-is-the-apps-plugin-s",
+        "id": "stack-half",
         "level": 3,
-        "text": "Stack half — the stack-specific half is the apps plugin's"
+        "text": "Stack half"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The stack-specific half is the apps plugin's."
       },
       {
         "mtype": "PARAGRAPH",
@@ -493,9 +509,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "stale-refs-a-ref-that-fell-behind-says-so",
+        "id": "stale-refs",
         "level": 3,
-        "text": "Stale refs — a ref that fell behind says so"
+        "text": "Stale refs"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A ref that fell behind says so."
       },
       {
         "mtype": "PARAGRAPH",

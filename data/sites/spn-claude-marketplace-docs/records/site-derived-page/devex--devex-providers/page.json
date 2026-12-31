@@ -2,8 +2,8 @@
   "code": "DEVEX_PROVIDERS",
   "slug": "providers",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-30T13:55:29.000Z",
-  "updatedAt": "2026-12-30T13:55:29.000Z",
+  "publishedAt": "2026-12-31T06:03:24.000Z",
+  "updatedAt": "2026-12-31T06:03:24.000Z",
   "name": "Providers",
   "mtype": "SEAT",
   "categoryCode": "DEVEX",
@@ -14,7 +14,7 @@
   "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
-  "readingMinutes": 7,
+  "readingMinutes": 6,
   "keywords": [
     "provider",
     "instance",
@@ -34,7 +34,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/01-devex/07-providers.md",
-      "seen": "e181c46617f34602bde1e5609e6ac2b48580e52c"
+      "seen": "7cbdb6609ff98a47dc4ceab94f12ff1c56bcc64a"
     },
     {
       "path": "docs/03-behaviors/01-devex/07-providers.md",
@@ -554,9 +554,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "instance-names-a-gate-never-names-an-instance",
+        "id": "instance-names",
         "level": 3,
-        "text": "Instance names — A gate never names an instance"
+        "text": "Instance names"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A gate never names an instance."
       },
       {
         "mtype": "PARAGRAPH",
@@ -577,9 +581,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "two-halves-the-two-halves-and-what-each-holds",
+        "id": "two-halves",
         "level": 3,
-        "text": "Two halves — The two halves, and what each holds"
+        "text": "Two halves"
       },
       {
         "mtype": "PARAGRAPH",
@@ -618,9 +622,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "private-rules-a-private-rule-sits-behind-an-underscore",
+        "id": "private-rules",
         "level": 3,
-        "text": "Private rules — A private rule sits behind an underscore"
+        "text": "Private rules"
       },
       {
         "mtype": "PARAGRAPH",
@@ -628,9 +632,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "skills-half-a-skills-half-is-earned-by-changing-the-authoring-stack",
+        "id": "skills-half",
         "level": 3,
-        "text": "Skills half — A skills half is earned by changing the authoring stack"
+        "text": "Skills half"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A skills half is earned by changing the authoring stack."
       },
       {
         "mtype": "PARAGRAPH",
@@ -669,9 +677,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "rule-factory-a-shared-rule-body-is-a-factory-not-a-rule",
+        "id": "rule-factory",
         "level": 3,
-        "text": "Rule factory — A shared rule body is a factory, not a rule"
+        "text": "Rule factory"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A shared rule body is a factory, not a rule."
       },
       {
         "mtype": "PARAGRAPH",

@@ -2,8 +2,8 @@
   "code": "INFRA_HOOKS",
   "slug": "hooks",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "Hooks",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
@@ -14,7 +14,7 @@
   "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
-  "readingMinutes": 6,
+  "readingMinutes": 5,
   "keywords": [
     "hook",
     "hooks.json",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/02-hooks.md",
-      "seen": "50d1a270acbaa8d3ada4b6c9dbd7005e6d5ac63a"
+      "seen": "6bddf58904c62e21724677439575fd3aeb23c1d0"
     },
     {
       "path": "docs/03-behaviors/04-infra/02-hooks.md",
@@ -338,9 +338,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "one-moment-one-moment-because-every-law-here-is-about-text",
+        "id": "one-moment",
         "level": 3,
-        "text": "One moment — one moment, because every law here is about text"
+        "text": "One moment"
       },
       {
         "mtype": "PARAGRAPH",
@@ -370,9 +370,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "matcher-the-matcher-narrows-before-the-command-runs",
+        "id": "matcher",
         "level": 3,
-        "text": "Matcher — the matcher narrows before the command runs"
+        "text": "Matcher"
       },
       {
         "mtype": "PARAGRAPH",
@@ -380,9 +380,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "plugin-root-the-command-is-written-against-the-plugin-root",
+        "id": "plugin-root",
         "level": 3,
-        "text": "Plugin root — the command is written against the plugin root"
+        "text": "Plugin root"
       },
       {
         "mtype": "PARAGRAPH",
@@ -407,9 +407,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "wiring-folder-the-folder-holds-the-wiring-and-nothing-else",
+        "id": "wiring-folder",
         "level": 3,
-        "text": "Wiring folder — the folder holds the wiring and nothing else"
+        "text": "Wiring folder"
       },
       {
         "mtype": "PARAGRAPH",
@@ -451,9 +451,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "timeout-one-timeout-and-it-is-generous-on-purpose",
+        "id": "timeout",
         "level": 3,
-        "text": "Timeout — one timeout, and it is generous on purpose"
+        "text": "Timeout"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "There is one timeout, and it is generous on purpose."
       },
       {
         "mtype": "PARAGRAPH",
@@ -621,7 +625,7 @@
                 },
                 {
                   "mtype": "TEXT",
-                  "text": " § When an edit becomes behaviour"
+                  "text": " § When edits apply"
                 }
               ],
               "facts": [],
@@ -670,7 +674,7 @@
           ],
           [
             {
-              "text": "Plugin in spn-devex · The folder moved to packages/, and a shared folder now sits beside it",
+              "text": "Plugin in spn-devex · Move to packages",
               "facts": [],
               "blocks": []
             },

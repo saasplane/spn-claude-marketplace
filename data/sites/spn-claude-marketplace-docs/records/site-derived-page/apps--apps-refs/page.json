@@ -2,8 +2,8 @@
   "code": "APPS_REFS",
   "slug": "refs",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T13:52:15.000Z",
-  "updatedAt": "2026-12-25T13:52:15.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "Refs",
   "mtype": "SEAT",
   "categoryCode": "APPS",
@@ -33,11 +33,11 @@
   "restates": [
     {
       "path": "docs/02-constructs/03-apps/05-refs.md",
-      "seen": "cc4c934243c13b2d84a2d0e6dba4b8a34efbacd1"
+      "seen": "403fa01edf6c80e14d3191cee18015a5e4defa22"
     },
     {
       "path": "docs/03-behaviors/03-apps/05-refs.md",
-      "seen": "7d6da1a30d8c3109f2781bcee670f803a7e1d17a"
+      "seen": "2f31aedcafc9df17ac8625ebb60f2260c8a6e46a"
     }
   ],
   "body": {
@@ -359,9 +359,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "domain-folders-the-tree-holds-domain-folders-and-nothing-else",
+        "id": "domain-folders",
         "level": 3,
-        "text": "Domain folders — The tree holds domain folders and nothing else"
+        "text": "Domain folders"
       },
       {
         "mtype": "PARAGRAPH",
@@ -369,9 +369,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "folder-face-a-folder-s-face-is-that-folder-s-own-subject",
+        "id": "folder-face",
         "level": 3,
-        "text": "Folder face — A folder's face is that folder's own subject"
+        "text": "Folder face"
       },
       {
         "mtype": "PARAGRAPH",
@@ -379,9 +379,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "restated-domains-what-this-plugin-restates-and-in-which-domains",
+        "id": "restated-domains",
         "level": 3,
-        "text": "Restated domains — What this plugin restates, and in which domains"
+        "text": "Restated domains"
       },
       {
         "mtype": "PARAGRAPH",
@@ -389,9 +389,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "stack-placement-a-stack-sits-inside-the-domain-not-beside-it",
+        "id": "stack-placement",
         "level": 3,
-        "text": "Stack placement — A stack sits inside the domain, not beside it"
+        "text": "Stack placement"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A stack sits inside the domain, not beside it."
       },
       {
         "mtype": "PARAGRAPH",
@@ -399,9 +403,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "ref-statements-a-ref-states-what-is-true-it-never-says-what-to-do",
+        "id": "ref-statements",
         "level": 3,
-        "text": "Ref statements — A ref states what is true; it never says what to do"
+        "text": "Ref statements"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A ref states what is true and never says what to do."
       },
       {
         "mtype": "PARAGRAPH",
@@ -409,9 +417,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "self-contained-leaf-a-leaf-is-self-contained-because-the-reader-has-no-book",
+        "id": "self-contained-leaf",
         "level": 3,
-        "text": "Self-contained leaf — A leaf is self-contained, because the reader has no book"
+        "text": "Self-contained leaf"
       },
       {
         "mtype": "PARAGRAPH",
@@ -419,9 +427,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "written-file-one-file-is-written-by-a-command-and-says-so",
+        "id": "written-file",
         "level": 3,
-        "text": "Written file — One file is written by a command, and says so"
+        "text": "Written file"
       },
       {
         "mtype": "PARAGRAPH",
@@ -429,9 +437,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "module-list-the-module-list-is-not-generated-because-the-folder-is-the-list",
+        "id": "module-list",
         "level": 3,
-        "text": "Module list — The module list is not generated, because the folder is the list"
+        "text": "Module list"
       },
       {
         "mtype": "PARAGRAPH",
@@ -672,7 +680,7 @@
                 },
                 {
                   "mtype": "TEXT",
-                  "text": " § When an edit becomes behaviour"
+                  "text": " § When edits apply"
                 }
               ],
               "facts": [],

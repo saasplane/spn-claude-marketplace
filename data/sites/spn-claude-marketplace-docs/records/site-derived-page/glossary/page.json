@@ -866,6 +866,10 @@
                 {
                   "name": "What",
                   "href": "/purpose/what"
+                },
+                {
+                  "name": "Scripts",
+                  "href": "/devex/scripts"
                 }
               ],
               "searchHref": "/search?q=a%20lens"
@@ -1143,12 +1147,7 @@
                 "href": "/apps/providers"
               },
               "href": "/apps/providers#term-a-private-rule",
-              "uses": [
-                {
-                  "name": "Providers",
-                  "href": "/devex/providers"
-                }
-              ],
+              "uses": [],
               "searchHref": "/search?q=a%20private%20rule"
             },
             {
@@ -2528,10 +2527,6 @@
               "href": "/surface/skills#term-a-tree",
               "uses": [
                 {
-                  "name": "Scripts",
-                  "href": "/devex/scripts"
-                },
-                {
                   "name": "Tests",
                   "href": "/devex/tests"
                 },
@@ -3429,19 +3424,7 @@
               "uses": [
                 {
                   "name": "Tests",
-                  "href": "/devex/tests"
-                },
-                {
-                  "name": "Tests",
                   "href": "/surface/tests"
-                },
-                {
-                  "name": "Tests",
-                  "href": "/apps/tests"
-                },
-                {
-                  "name": "Tests",
-                  "href": "/infra/tests"
                 }
               ],
               "searchHref": "/search?q=the%20bundle"
@@ -4184,16 +4167,8 @@
                   "href": "/apps/scripts"
                 },
                 {
-                  "name": "Tests",
-                  "href": "/apps/tests"
-                },
-                {
                   "name": "Hooks",
                   "href": "/infra/hooks"
-                },
-                {
-                  "name": "Tests",
-                  "href": "/infra/tests"
                 }
               ],
               "searchHref": "/search?q=the%20exit%20code"
@@ -5341,20 +5316,12 @@
                   "href": "/surface/plugin"
                 },
                 {
-                  "name": "Hooks",
-                  "href": "/surface/hooks"
-                },
-                {
                   "name": "Tests",
                   "href": "/surface/tests"
                 },
                 {
                   "name": "The Plugin",
                   "href": "/apps/plugin"
-                },
-                {
-                  "name": "Hooks",
-                  "href": "/apps/hooks"
                 },
                 {
                   "name": "Tests",
@@ -5401,20 +5368,12 @@
                   "href": "/surface/plugin"
                 },
                 {
-                  "name": "Hooks",
-                  "href": "/surface/hooks"
-                },
-                {
                   "name": "Tests",
                   "href": "/surface/tests"
                 },
                 {
                   "name": "The Plugin",
                   "href": "/apps/plugin"
-                },
-                {
-                  "name": "Hooks",
-                  "href": "/apps/hooks"
                 },
                 {
                   "name": "Tests",
@@ -5457,20 +5416,12 @@
                   "href": "/surface/plugin"
                 },
                 {
-                  "name": "Hooks",
-                  "href": "/surface/hooks"
-                },
-                {
                   "name": "Tests",
                   "href": "/surface/tests"
                 },
                 {
                   "name": "The Plugin",
                   "href": "/apps/plugin"
-                },
-                {
-                  "name": "Hooks",
-                  "href": "/apps/hooks"
                 },
                 {
                   "name": "Tests",
@@ -5513,20 +5464,12 @@
                   "href": "/surface/plugin"
                 },
                 {
-                  "name": "Hooks",
-                  "href": "/surface/hooks"
-                },
-                {
                   "name": "Tests",
                   "href": "/surface/tests"
                 },
                 {
                   "name": "The Plugin",
                   "href": "/apps/plugin"
-                },
-                {
-                  "name": "Hooks",
-                  "href": "/apps/hooks"
                 },
                 {
                   "name": "Tests",

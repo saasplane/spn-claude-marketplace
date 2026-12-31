@@ -2,8 +2,8 @@
   "code": "APPS_PROVIDERS",
   "slug": "providers",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-30T13:55:29.000Z",
-  "updatedAt": "2026-12-30T13:55:29.000Z",
+  "publishedAt": "2026-12-31T07:30:59.000Z",
+  "updatedAt": "2026-12-31T07:30:59.000Z",
   "name": "Providers",
   "mtype": "SEAT",
   "categoryCode": "APPS",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/03-apps/06-providers.md",
-      "seen": "71a665c8a653c9b0fe009afef860fc6e264ddd85"
+      "seen": "03d578348a34c321b978208b417014e7f4cd157c"
     },
     {
       "path": "docs/03-behaviors/03-apps/06-providers.md",
@@ -157,7 +157,7 @@
               "textParts": [
                 {
                   "mtype": "CODE",
-                  "text": "config.stack"
+                  "text": "stack"
                 }
               ],
               "facts": [],
@@ -358,9 +358,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "mirrored-names-the-folder-mirrors-the-plugin-s-own-names",
+        "id": "mirrored-names",
         "level": 3,
-        "text": "Mirrored names — The folder mirrors the plugin's own names"
+        "text": "Mirrored names"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The folder mirrors the plugin's own names."
       },
       {
         "mtype": "PARAGRAPH",
@@ -402,9 +406,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "build-steps-the-build-steps-are-the-skills-half",
+        "id": "build-steps",
         "level": 3,
-        "text": "Build steps — The build steps are the skills half"
+        "text": "Build steps"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The build steps are the skills half."
       },
       {
         "mtype": "PARAGRAPH",
@@ -412,9 +420,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "skill-folder-a-folder-is-named-for-the-skill-not-for-the-plugin-that-ships-it",
+        "id": "skill-folder",
         "level": 3,
-        "text": "Skill folder — A folder is named for the skill, not for the plugin that ships it"
+        "text": "Skill folder"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A folder is named for the skill, not for the plugin that ships it."
       },
       {
         "mtype": "PARAGRAPH",
@@ -422,9 +434,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "two-subjects-the-subjects-are-two-and-they-line-up-with-the-paths-the-rules-watch",
+        "id": "two-subjects",
         "level": 3,
-        "text": "Two subjects — The subjects are two, and they line up with the paths the rules watch"
+        "text": "Two subjects"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The subjects are two, and they line up with the paths the rules watch."
       },
       {
         "mtype": "PARAGRAPH",
@@ -445,9 +461,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "door-parsing-a-door-parses-once-orders-the-answers-and-survives-a-rule-that-throws",
+        "id": "door-parsing",
         "level": 3,
-        "text": "Door parsing — A door parses once, orders the answers, and survives a rule that throws"
+        "text": "Door parsing"
       },
       {
         "mtype": "PARAGRAPH",
@@ -455,9 +471,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "private-rules-a-rule-is-private-to-the-door-beside-it",
+        "id": "private-rules",
         "level": 3,
-        "text": "Private rules — A rule is private to the door beside it"
+        "text": "Private rules"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A rule is private to the door beside it."
       },
       {
         "mtype": "PARAGRAPH",
@@ -465,9 +485,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "source-refusals-what-the-source-subject-refuses",
+        "id": "source-refusals",
         "level": 3,
-        "text": "Source refusals — What the source subject refuses"
+        "text": "Source refusals"
       },
       {
         "mtype": "PARAGRAPH",
@@ -475,9 +495,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "twice-written-rule-one-rule-is-written-twice-on-purpose-and-says-where-the-other-copy-is",
+        "id": "twice-written-rule",
         "level": 3,
-        "text": "Twice-written rule — One rule is written twice on purpose, and says where the other copy is"
+        "text": "Twice-written rule"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "One rule is written twice on purpose, and says where the other copy is."
       },
       {
         "mtype": "PARAGRAPH",
@@ -485,9 +509,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "test-refusals-what-the-tests-subject-refuses-and-what-it-only-warns-about",
+        "id": "test-refusals",
         "level": 3,
-        "text": "Test refusals — What the tests subject refuses, and what it only warns about"
+        "text": "Test refusals"
       },
       {
         "mtype": "PARAGRAPH",

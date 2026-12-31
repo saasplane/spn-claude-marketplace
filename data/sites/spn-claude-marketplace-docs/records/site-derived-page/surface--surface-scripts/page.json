@@ -2,8 +2,8 @@
   "code": "SURFACE_SCRIPTS",
   "slug": "scripts",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-30T13:55:29.000Z",
-  "updatedAt": "2026-12-30T13:55:29.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "Scripts",
   "mtype": "SEAT",
   "categoryCode": "SURFACE",
@@ -33,11 +33,11 @@
   "restates": [
     {
       "path": "docs/02-constructs/02-surface/04-scripts.md",
-      "seen": "e38ba5e3935bef45b22f3e2b08d175a882250b79"
+      "seen": "75de947beb55474d865fadc8efdca54fcd2928b8"
     },
     {
       "path": "docs/03-behaviors/02-surface/04-scripts.md",
-      "seen": "33e9ec42f576f91ed1054c39b66e7dfcc374db8a"
+      "seen": "2cb93d86646a904c57990a0104e23dd8c74b6472"
     }
   ],
   "body": {
@@ -494,9 +494,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "dispatcher-the-dispatcher-runs-the-chain-and-never-takes-it-down",
+        "id": "dispatcher",
         "level": 3,
-        "text": "Dispatcher — the dispatcher runs the chain and never takes it down"
+        "text": "Dispatcher"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The dispatcher runs the chain and never takes it down."
       },
       {
         "mtype": "PARAGRAPH",
@@ -504,9 +508,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "own-file-a-check-keeps-its-own-file-and-can-run-alone",
+        "id": "own-file",
         "level": 3,
-        "text": "Own file — a check keeps its own file and can run alone"
+        "text": "Own file"
       },
       {
         "mtype": "PARAGRAPH",
@@ -514,9 +518,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "shared-timer-the-timer-is-the-shared-one-bundled-in",
+        "id": "shared-timer",
         "level": 3,
-        "text": "Shared timer — the timer is the shared one, bundled in"
+        "text": "Shared timer"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The timer is the shared one, bundled in."
       },
       {
         "mtype": "PARAGRAPH",
@@ -524,9 +532,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "shared-helpers-the-shared-helpers-have-one-copy",
+        "id": "shared-helpers",
         "level": 3,
-        "text": "Shared helpers — the shared helpers have one copy"
+        "text": "Shared helpers"
       },
       {
         "mtype": "PARAGRAPH",
@@ -534,9 +542,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "bare-name-the-command-line-is-typed-by-its-bare-name",
+        "id": "bare-name",
         "level": 3,
-        "text": "Bare name — the command line is typed by its bare name"
+        "text": "Bare name"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The command line is typed by its bare name."
       },
       {
         "mtype": "PARAGRAPH",
@@ -581,9 +593,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "unit-lookup-the-unit-lookup-reads-the-plugin-and-the-repository-s-index-for-a-unit-beyond-the-core",
+        "id": "unit-lookup",
         "level": 3,
-        "text": "Unit lookup — the unit lookup reads the plugin, and the repository's index for a unit beyond the core"
+        "text": "Unit lookup"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The unit lookup reads the plugin, and the repository's index for a unit beyond the core."
       },
       {
         "mtype": "PARAGRAPH",
@@ -946,9 +962,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "lookup-first-a-read-of-a-unit-s-file-is-advised-to-run-the-lookup-first",
+        "id": "lookup-first",
         "level": 3,
-        "text": "Lookup first — a Read of a unit's file is advised to run the lookup first"
+        "text": "Lookup first"
       },
       {
         "mtype": "PARAGRAPH",

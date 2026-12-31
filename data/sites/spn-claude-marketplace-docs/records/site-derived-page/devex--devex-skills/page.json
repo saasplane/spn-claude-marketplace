@@ -2,8 +2,8 @@
   "code": "DEVEX_SKILLS",
   "slug": "skills",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T13:52:15.000Z",
-  "updatedAt": "2026-12-25T13:52:15.000Z",
+  "publishedAt": "2026-12-31T06:03:24.000Z",
+  "updatedAt": "2026-12-31T06:03:24.000Z",
   "name": "Skills",
   "mtype": "SEAT",
   "categoryCode": "DEVEX",
@@ -33,11 +33,11 @@
   "restates": [
     {
       "path": "docs/02-constructs/01-devex/04-skills.md",
-      "seen": "d0fd073bbbd0d400e13865eb502d21089b938bea"
+      "seen": "8323747061d7a3ac238cee63e8e630a9e3757c2f"
     },
     {
       "path": "docs/03-behaviors/01-devex/04-skills.md",
-      "seen": "a4fe781344cbbd0b6d10b2f67fbceb91113d6ab1"
+      "seen": "888793f111be7b4a2d806a57d60f48c2609dee1d"
     }
   ],
   "body": {
@@ -326,9 +326,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "loaded-file-the-file-a-session-loads",
+        "id": "loaded-file",
         "level": 3,
-        "text": "Loaded file — The file a session loads"
+        "text": "Loaded file"
       },
       {
         "mtype": "PARAGRAPH",
@@ -399,9 +399,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "outgrowing-one-file-a-skill-that-outgrows-one-file",
+        "id": "outgrowing-one-file",
         "level": 3,
-        "text": "Outgrowing one file — A skill that outgrows one file"
+        "text": "Outgrowing one file"
       },
       {
         "mtype": "PARAGRAPH",
@@ -409,9 +409,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "modes-a-mode-is-an-argument-never-a-second-skill",
+        "id": "modes",
         "level": 3,
-        "text": "Modes — A mode is an argument, never a second skill"
+        "text": "Modes"
       },
       {
         "mtype": "PARAGRAPH",
@@ -429,9 +429,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "steps-not-rules-a-skill-carries-steps-and-never-a-rule",
+        "id": "steps-without-rules",
         "level": 3,
-        "text": "Steps, not rules — A skill carries steps, and never a rule"
+        "text": "Steps without rules"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A skill carries steps, and never a rule."
       },
       {
         "mtype": "PARAGRAPH",
@@ -439,9 +443,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "instance-steps-a-step-that-varies-by-instance-lives-with-the-instance",
+        "id": "instance-steps",
         "level": 3,
-        "text": "Instance steps — A step that varies by instance lives with the instance"
+        "text": "Instance steps"
       },
       {
         "mtype": "PARAGRAPH",
@@ -449,9 +453,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "asking-skills-some-skills-ask-rather-than-read",
+        "id": "asking-skills",
         "level": 3,
-        "text": "Asking skills — Some skills ask rather than read"
+        "text": "Asking skills"
       },
       {
         "mtype": "PARAGRAPH",
@@ -654,7 +658,7 @@
                 },
                 {
                   "mtype": "TEXT",
-                  "text": " § When an edit becomes behaviour"
+                  "text": " § When edits apply"
                 }
               ],
               "facts": [],

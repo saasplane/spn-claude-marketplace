@@ -2,8 +2,8 @@
   "code": "APPS_PLUGIN",
   "slug": "plugin",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-30T13:55:29.000Z",
-  "updatedAt": "2026-12-30T13:55:29.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "The Plugin",
   "mtype": "SEAT",
   "categoryCode": "APPS",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/03-apps/01-plugin.md",
-      "seen": "57c7aa401d41d6b589efc5ceea140ba37d0287bf"
+      "seen": "397ea23f0d975be12c873c90f6da0e19844bba9f"
     },
     {
       "path": "docs/03-behaviors/03-apps/01-plugin.md",
@@ -341,9 +341,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "plugin-identity-the-identity-is-this-plugin-s-own",
+        "id": "plugin-identity",
         "level": 3,
-        "text": "Plugin identity — The identity is this plugin's own"
+        "text": "Plugin identity"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The identity is this plugin's own."
       },
       {
         "mtype": "PARAGRAPH",
@@ -364,9 +368,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "who-gets-it-the-world-decides-who-gets-it",
+        "id": "who-gets-it",
         "level": 3,
-        "text": "Who gets it — The world decides who gets it"
+        "text": "Who gets it"
       },
       {
         "mtype": "PARAGRAPH",
@@ -374,9 +378,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "shared-version-the-version-is-shared-and-it-is-not-a-claim-about-this-folder",
+        "id": "shared-version",
         "level": 3,
-        "text": "Shared version — The version is shared, and it is not a claim about this folder"
+        "text": "Shared version"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The shared version is not a claim about this folder."
       },
       {
         "mtype": "PARAGRAPH",
@@ -402,9 +410,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "release-count-the-count-moves-after-a-release-never-before",
+        "id": "release-count",
         "level": 3,
-        "text": "Release count — The count moves after a release, never before"
+        "text": "Release count"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The count moves after a release, never before."
       },
       {
         "mtype": "PARAGRAPH",
@@ -430,9 +442,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "plugin-contents-what-this-plugin-holds-and-what-it-does-not",
+        "id": "plugin-contents",
         "level": 3,
-        "text": "Plugin contents — What this plugin holds, and what it does not"
+        "text": "Plugin contents"
       },
       {
         "mtype": "PARAGRAPH",
@@ -645,7 +657,7 @@
                 },
                 {
                   "mtype": "TEXT",
-                  "text": " § The set a repo gets is derived from its own claim"
+                  "text": " § Derived plugin set"
                 }
               ],
               "facts": [],

@@ -2,8 +2,8 @@
   "code": "SURFACE_PLUGIN",
   "slug": "plugin",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-30T13:55:29.000Z",
-  "updatedAt": "2026-12-30T13:55:29.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "The Plugin",
   "mtype": "SEAT",
   "categoryCode": "SURFACE",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/02-surface/01-plugin.md",
-      "seen": "2f24e925bc6093a4b63ef9356e74db89390a4ddb"
+      "seen": "6534b8214d6f3d6f41184f35091dd3c567df327d"
     },
     {
       "path": "docs/03-behaviors/02-surface/01-plugin.md",
@@ -308,9 +308,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "plugin-identity-the-identity-is-this-plugin-s-own",
+        "id": "plugin-identity",
         "level": 3,
-        "text": "Plugin identity — the identity is this plugin's own"
+        "text": "Plugin identity"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The identity is this plugin's own."
       },
       {
         "mtype": "PARAGRAPH",
@@ -339,9 +343,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "who-gets-it-the-world-decides-who-gets-it",
+        "id": "who-gets-it",
         "level": 3,
-        "text": "Who gets it — the world decides who gets it"
+        "text": "Who gets it"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The world decides who gets this plugin."
       },
       {
         "mtype": "PARAGRAPH",
@@ -349,9 +357,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "version-number-the-version-is-the-number-of-what-is-published",
+        "id": "version-number",
         "level": 3,
-        "text": "Version number — the version is the number of what is published"
+        "text": "Version number"
       },
       {
         "mtype": "PARAGRAPH",
@@ -372,9 +380,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "plugin-contents-what-this-plugin-holds-and-what-it-does-not",
+        "id": "plugin-contents",
         "level": 3,
-        "text": "Plugin contents — what this plugin holds, and what it does not"
+        "text": "Plugin contents"
       },
       {
         "mtype": "PARAGRAPH",
@@ -557,7 +565,7 @@
                 },
                 {
                   "mtype": "TEXT",
-                  "text": " § The set a repo gets is derived from its own claim"
+                  "text": " § Derived plugin set"
                 }
               ],
               "facts": [],

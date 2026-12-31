@@ -2,8 +2,8 @@
   "code": "DEVEX_REFS",
   "slug": "refs",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T13:52:15.000Z",
-  "updatedAt": "2026-12-25T13:52:15.000Z",
+  "publishedAt": "2026-12-31T06:03:24.000Z",
+  "updatedAt": "2026-12-31T06:03:24.000Z",
   "name": "Refs",
   "mtype": "SEAT",
   "categoryCode": "DEVEX",
@@ -14,7 +14,7 @@
   "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
-  "readingMinutes": 7,
+  "readingMinutes": 6,
   "keywords": [
     "ref",
     "spn:plugin",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/01-devex/06-refs.md",
-      "seen": "ad3ad990579af331c717fa1185a177a477acf5f6"
+      "seen": "026641c9540a8ee5e604ff77859bc4e421ccf1db"
     },
     {
       "path": "docs/03-behaviors/01-devex/06-refs.md",
@@ -326,9 +326,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "folder-mirror-the-folder-mirrors-the-book-and-holds-nothing-else",
+        "id": "folder-mirror",
         "level": 3,
-        "text": "Folder mirror — The folder mirrors the book, and holds nothing else"
+        "text": "Folder mirror"
       },
       {
         "mtype": "PARAGRAPH",
@@ -349,9 +349,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "the-block-the-block-and-what-it-holds",
+        "id": "the-block",
         "level": 3,
-        "text": "The block — The block, and what it holds"
+        "text": "The block"
       },
       {
         "mtype": "PARAGRAPH",
@@ -381,9 +381,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "stamp-precision-a-stamp-is-as-precise-as-the-sentence-it-replaces",
+        "id": "stamp-precision",
         "level": 3,
-        "text": "Stamp precision — A stamp is as precise as the sentence it replaces"
+        "text": "Stamp precision"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A stamp is as precise as the sentence it replaces."
       },
       {
         "mtype": "PARAGRAPH",
@@ -391,9 +395,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "hash-ignores-what-the-hash-ignores-and-what-it-does-not",
+        "id": "hash-ignores",
         "level": 3,
-        "text": "Hash ignores — What the hash ignores, and what it does not"
+        "text": "Hash ignores"
       },
       {
         "mtype": "PARAGRAPH",
@@ -401,9 +405,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "shared-parser-the-parser-lives-once-because-two-checks-read-it",
+        "id": "shared-parser",
         "level": 3,
-        "text": "Shared parser — The parser lives once because two checks read it"
+        "text": "Shared parser"
       },
       {
         "mtype": "PARAGRAPH",
@@ -411,9 +415,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "block-credit-a-block-used-to-get-credit-for-what-it-left-out",
+        "id": "block-credit",
         "level": 3,
-        "text": "Block credit — A block used to get credit for what it left out"
+        "text": "Block credit"
       },
       {
         "mtype": "PARAGRAPH",
@@ -421,9 +425,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "restatement-failures-three-ways-a-restatement-fails-and-they-are-not-the-same-finding",
+        "id": "restatement-failures",
         "level": 3,
-        "text": "Restatement failures — Three ways a restatement fails, and they are not the same finding"
+        "text": "Restatement failures"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Three ways a restatement fails, and they are not the same finding."
       },
       {
         "mtype": "ITEMS",
@@ -544,9 +552,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "source-comments-a-source-comment-is-not-a-stamp",
+        "id": "source-comments",
         "level": 3,
-        "text": "Source comments — A source comment is not a stamp"
+        "text": "Source comments"
       },
       {
         "mtype": "PARAGRAPH",

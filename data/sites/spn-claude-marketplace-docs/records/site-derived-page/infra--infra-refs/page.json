@@ -2,8 +2,8 @@
   "code": "INFRA_REFS",
   "slug": "refs",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-30T13:55:29.000Z",
-  "updatedAt": "2026-12-30T13:55:29.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "Refs",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/05-refs.md",
-      "seen": "2fdf6c7f6c12934c8204617ddf1baa6cdf60996f"
+      "seen": "bbb9d75f7ae900b23a2ee981e3e90eb1f5f0dfb6"
     },
     {
       "path": "docs/03-behaviors/04-infra/05-refs.md",
@@ -366,9 +366,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "laws-card-the-laws-card-is-written-to-be-read-first",
+        "id": "laws-card",
         "level": 3,
-        "text": "Laws card — the laws card is written to be read first"
+        "text": "Laws card"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The laws card is written to be read first."
       },
       {
         "mtype": "PARAGRAPH",
@@ -376,9 +380,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "node-lookup-a-node-is-found-by-its-manifest-never-by-its-folder-name",
+        "id": "node-lookup",
         "level": 3,
-        "text": "Node lookup — a node is found by its manifest, never by its folder name"
+        "text": "Node lookup"
       },
       {
         "mtype": "PARAGRAPH",
@@ -386,9 +390,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "layer-order-the-layers-are-read-in-order-and-the-order-explains-most-failures",
+        "id": "layer-order",
         "level": 3,
-        "text": "Layer order — the layers are read in order, and the order explains most failures"
+        "text": "Layer order"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The layers are read in order."
       },
       {
         "mtype": "PARAGRAPH",
@@ -396,9 +404,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "composed-names-a-name-that-cannot-be-composed-from-coordinates-is-a-defect",
+        "id": "composed-names",
         "level": 3,
-        "text": "Composed names — a name that cannot be composed from coordinates is a defect"
+        "text": "Composed names"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A name that cannot be composed from coordinates is a defect."
       },
       {
         "mtype": "PARAGRAPH",
@@ -406,9 +418,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "cloud-vocabulary-each-cloud-s-vocabulary-is-a-fact-so-it-is-restated-rather-than-executed",
+        "id": "cloud-vocabulary",
         "level": 3,
-        "text": "Cloud vocabulary — each cloud's vocabulary is a fact, so it is restated rather than executed"
+        "text": "Cloud vocabulary"
       },
       {
         "mtype": "PARAGRAPH",
@@ -416,9 +428,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "invented-platform-every-example-uses-one-invented-platform",
+        "id": "invented-platform",
         "level": 3,
-        "text": "Invented platform — every example uses one invented platform"
+        "text": "Invented platform"
       },
       {
         "mtype": "PARAGRAPH",
