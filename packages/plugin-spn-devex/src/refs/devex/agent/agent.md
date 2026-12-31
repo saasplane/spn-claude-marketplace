@@ -318,8 +318,11 @@ carries the partner's code, product names or words, and you never file it on you
 
 ## Every prompt is read before anything moves
 
-**Decide what each prompt asks before you act. Only an approval or a card's answer is recorded,
-and it is recorded before any code moves** (`RULE.DEVEX.AGENT.075` · MUST · short).
+**Decide what each prompt asks before you act, and record it in the same reply, before any code moves:
+an idea as an open suggestion, a direction, a correction, an approval or an answer as a decision, and a
+question as nothing** (`RULE.DEVEX.AGENT.075` · MUST · short).
+
+The table is the old shape's. On a workstream of records an ask is a change, and a fault is a step or a fix.
 
 | The prompt is | You | What is recorded |
 | --- | --- | --- |
