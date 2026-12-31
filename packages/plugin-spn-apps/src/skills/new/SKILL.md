@@ -30,7 +30,7 @@ Every node declares exactly **one kind**, in `spn.apps.kind.json` at its root �
 
 ## Target: repo
 
-A new platform monorepo — the workspace root, which declares `spn.devex.repo.json` `{ type: APPS }` with the stack claim and the infra couplings (roots are never nodes, so the root carries `spn.devex.repo.json` alone). **A new platform starts from the foundation workstream, never from this target alone** — the **spn-devex plugin's `bootstrap` skill** writes it and walks it (cross-plugin pointer; it ships alongside this plugin from the `saasplane` marketplace). Its rounds settle the apps, the domains and the stack before anything is created, and the manifests are typed from its answers.
+A new platform monorepo — the workspace root, which declares `spn.devex.repo.json` `{ "mtype": "APPS" }` with the stack claim and the infra couplings (roots are never nodes, so the root carries `spn.devex.repo.json` alone). **A new platform starts from the foundation workstream, never from this target alone** — the **spn-devex plugin's `bootstrap` skill** writes it and walks it (cross-plugin pointer; it ships alongside this plugin from the `saasplane` marketplace). Its rounds settle the apps, the domains and the stack before anything is created, and the manifests are typed from its answers.
 
 Then:
 
@@ -61,7 +61,7 @@ Then:
 
 | Target | Kind | Runtime | What gets created | Commands after creation |
 | --- | --- | --- | --- | --- |
-| `repo` | `spn.devex.repo.json` `{ type: APPS }` — a repo type, not a kind | — | The workspace root — see **Target: repo** above | — |
+| `repo` | `spn.devex.repo.json` `{ mtype: APPS }` — a repo type, not a kind | — | The workspace root — see **Target: repo** above | — |
 | `toolchain` | `TOOLCHAIN` | universal | `packages/toolchain-ts` — the tsconfig bases, flat lint config, test presets, bundler factory, release bins. Publishes **files consumed by path**, so no barrel and no symbol index. Singleton, one per stack | — |
 | `contract` | `CONTRACT` | universal | `packages/support-contract{-usecase}-ts` or `packages/module-contract-<mod>-ts` — a contract as a package of its own: `spn.apps.kind.json` (`code` the module's code, or `null` for Support's or a shared contract), the barrel and an `openapi/` folder, with `src/contract/{constants.ts, states/, services/}` written by hand and `methods/`, `validators/`, `openapi/openapi.json` and, where a method carries `@cli`, `cli/commands.json` produced. Pure: no function, imports only `CONTRACT` packages. Run `spnutils apps scaffold kind contract -c <CODE>` | `spnutils apps gen validators <pkg>` · `gen barrel <pkg>` |
 | `support-universal` | `SUPPORT_UNIVERSAL` | universal | Capability-group package under `packages/`, runtime-agnostic (`src/<group>/…`, root barrel) | `spnutils apps gen barrel <pkg>` |

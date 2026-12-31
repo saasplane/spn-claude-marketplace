@@ -111,6 +111,7 @@ Read the ports and hosts from the pinned platform declaration's `apps.environmen
    - **Type a search that matches a record on another page of the list.** A search that finds nothing ran in the page, and that is a finding (`RULE.SUPPORT.SURFACE.070` · MUST · skill:spn-surface/design).
    - **A difference the refs list as not done yet is a gap of the unit, and not a finding on the page.** The entry ref's route 3 lists them. Report it as a gap, with the unit. A private copy that a page built to close such a gap is a finding.
    - **Say where a finding rests on a proposed rule.** The refs mark each proposed rule.
+   - **A fault fixed on one site or page of a type is checked on every site and page of that type, samples included, before the fix is called done** (`RULE.SUPPORT.SURFACE.745` · MUST · skill:spn-surface/review). A page the developer has approved is reported on, and changed only on their decision.
    - **Report the page kind by name, the screen classes you looked at, and each finding with its rule id.** Name each screen class you did not look at.
 
 Report per check: pass/fail with the observed evidence. Never report a check you did not run.
