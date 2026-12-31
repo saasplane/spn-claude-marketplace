@@ -2,12 +2,15 @@
 //           RULE.DEVEX.WORKSPACE.489, a workstream closes only once every suggestion is decided, parked or dropped
 //           RULE.DEVEX.WORKSPACE.485, a go's first plan and each release part wait for a panel's verdict on record
 //           RULE.DEVEX.WORKSPACE.206, a close is a milestone, and the agent writes its message before it asks, or right after it closes on a standing grant
+//           RULE.DEVEX.FUNCTION.134 and 136 (Deliver § Local releases), no close with a working tree pinned into its builds, and the close sweeps them
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 //   spn-devex workstream close <workstream>
 //
 // Runs the retrospective, then the close gate, stamps the approach page DONE and moves the folder into `closed/`. A go that `go check` finds
 // anything in refuses the close before the gate runs, and a refused close leaves the page and the folder as they were.
+// A working tree still pointing into a local build of the workstream refuses it too. Once closed, its builds are listed
+// and swept by `spnutils` (`lib/local-builds.ts`); a refused close sweeps nothing, and the command has no dry run.
 
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
@@ -30,6 +33,7 @@ import { closeFaults } from "../../lib/record-lifecycle.ts";
 import { recordsOf } from "../../lib/order-records.ts";
 import { ownerFault, save as saveRecord, today, workstreamOf, writer } from "../../lib/workstream-records.ts";
 import { setOf } from "../../lib/worktree-owner.ts";
+import { pinRefusal, sweepWorkstreamBuilds, workstreamBuilds, type StoreBuild } from "../../lib/local-builds.ts";
 
 export const describe = "close a workstream: run the close gate, stamp the approach page DONE, and move the folder into closed/";
 export const usage = "<workstream>";
@@ -407,6 +411,18 @@ function openRefusal(ws: string): string | null {
     "Decide, park or drop each with `workstream decision state set` before the workstream closes (RULE.DEVEX.WORKSPACE.489)";
 }
 
+/**
+ * A CLOSE LEAVES NO TREE ON A LOCAL BUILD (RULE.DEVEX.FUNCTION.134). The workstream's builds as `spnutils` reports them,
+ * and the refusal where one is pinned or the store cannot be read. A machine with no `spnutils` has no store to hold.
+ */
+function storeGate(root: string, name: string): { builds: StoreBuild[]; refusal: string | null } {
+  const { builds, fault } = workstreamBuilds(root, name);
+  if (builds === null) {
+    return { builds: [], refusal: fault === null ? null : `whether a working tree still points into a local build cannot be read: ${fault.split("\n")[0]} (RULE.DEVEX.FUNCTION.134)` };
+  }
+  return { builds, refusal: pinRefusal(name, builds) };
+}
+
 /** `close` on a DOMAINS workstream: its owner's; the gate reads the records, and where it holds, the record is stamped CLOSED with the day and shared. */
 function closeRecord(ref: string): number {
   const { root, records, login } = writer();
@@ -414,12 +430,16 @@ function closeRecord(ref: string): number {
   if (foreign) return refuse(foreign.replace(/\.$/, ""));
   const held = workstreamOf(records, ref);
   const faults = closeFaults(records, ref);
-  const standing = worktreeRefusal(root, basename(setOf(root, ref, held.subject) ?? ref));
+  const folder = basename(setOf(root, ref, held.subject) ?? ref);
+  const standing = worktreeRefusal(root, folder);
   if (standing) faults.push(standing);
+  const store = storeGate(root, folder);
+  if (store.refusal) faults.push(store.refusal);
   if (faults.length) return refuse(`${ref} is not ready to close: ${faults.join("; ")}`);
   const day = today();
   saveRecord(records, "workstream", { ...held, status: "CLOSED", closedAt: day, updatedAt: day }, login, "close");
   console.log(`ok · ${ref} closed`);
+  sweepWorkstreamBuilds(root, folder, store.builds);
   return 0;
 }
 
@@ -447,6 +467,9 @@ export function run(args: string[]): number {
   // A WORKTREE LEFT STANDING IS SPACE NOBODY WILL CLAIM BACK (F12.43): the close names each one and the command that removes the set.
   const standing = worktreeRefusal(root, ws);
   if (standing) return refuse(standing);
+
+  const store = storeGate(root, basename(ws));
+  if (store.refusal) return refuse(store.refusal);
 
   // A DECISION IS MADE ONCE, IN A DOCUMENT (RULE.DEVEX.WORKSPACE.676): a decided card or suggestion with no `landedIn` refuses the close.
   const unlanded = unlandedItems(ws);
@@ -497,6 +520,8 @@ export function run(args: string[]): number {
   mkdirSync(dirname(target), { recursive: true });
   renameSync(ws, target);
   console.log(`ok · ${basename(ws)} closed · approach page stamped DONE · moved from ${held}/ into closed/`);
+  // THE STORE IS CLEANED AT THE CLOSE (RULE.DEVEX.FUNCTION.136), after the folder has moved and nothing can refuse it.
+  sweepWorkstreamBuilds(root, basename(ws), store.builds);
   // A CLOSE IS A MILESTONE (RULE.DEVEX.WORKSPACE.206): the message is written right now, and the Stop hook sends back a reply that lacks it.
   console.log("Next: write the closing message now: a `# 🚀 <workstream> (<title>) is closed` heading, a line reading `&nbsp;`, one paragraph, " +
     "`### 📦 What we delivered` with bullets, `### 🧠 What we learned` with bullets, `Thank you 👍`, and one sentence that this window is done and can be retired (RULE.DEVEX.WORKSPACE.206).");

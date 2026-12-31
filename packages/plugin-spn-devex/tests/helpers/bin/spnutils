@@ -7,6 +7,8 @@ import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writ
 import { dirname, join, resolve } from "node:path";
 
 const [group, noun, verb, dataset, code, ...rest] = process.argv.slice(2);
+// `workstream close` asks the machine store for the workstream's local builds: the stand-in's store holds none.
+if (group === "store" && noun === "show") { console.log(JSON.stringify({ builds: [] })); process.exit(0); }
 if (group !== "data" || noun !== "record" || !["add", "update", "append"].includes(verb)) { console.error(`the stand-in runs only data record add|update|append, not ${process.argv.slice(2).join(" ")}`); process.exit(2); }
 if (verb === "append") {
   // The lines go to the part their record type is partitioned by (a login's for usage, else a workstream's), listed in `files.jsonl`; a held id is refused.
