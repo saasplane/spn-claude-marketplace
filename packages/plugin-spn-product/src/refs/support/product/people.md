@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/01-product/03-people.md",
-        "seen": "99b46258"
+        "seen": "4227a120"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/03-people/",
@@ -62,7 +62,7 @@ A product's record in `data/<org>-workspace/records/workspace-product.json` may 
 
 ### The two trees
 
-The **organization tree** says who: the organization (its own record, `records/org.json` of the public `data/<org>/` dataset), under it the functions, under a function its teams (each names the function it reports to as `under`), and under a team the people seated on it. The **work tree** says what: the organization holds its products, a product holds the repositories that build it, and a repository may hold parts. **Ownership joins the two**: a team owns a repository, the product's repository row names the team, and a part names another team only where one repository is split between teams. A repository's team owns every part no part row names.
+The **organization tree** says who: the organization (its own record, `records/organization.json` of the public `data/<org>/` dataset), under it the functions, under a function its teams (each names the function it reports to as `under`), and under a team the people seated on it. The **work tree** says what: the organization holds its products, a product holds the repositories that build it, and a repository may hold parts. **Ownership joins the two**: a team owns a repository, the product's repository row names the team, and a part names another team only where one repository is split between teams. A repository's team owns every part no part row names.
 
 Three rules hold across both trees. **Down:** the catalogue and the standards bars are set at the organization, in one file named `bars`; every repository is graded against that one set, and a product holds no bar of its own. **Up:** figures roll up the trees, and a decider is found by climbing the organization tree. **A dashboard is one node, and its children are its splits:** a split with one value is not drawn, and a single child folds into its parent. Some things are worked out and never typed: whether a team's repository is dedicated or shared, the products a team serves, the products a repository serves (those that install it, at the commit each installs), the deciders, and whether a reading is stale or flagged.
 

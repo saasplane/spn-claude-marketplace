@@ -31,7 +31,7 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
-        "seen": "66eaa9b0"
+        "seen": "c0a875c1"
       },
       {
         "path": "spn-foundation/CONCEPT.md",
