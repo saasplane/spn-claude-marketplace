@@ -113,7 +113,7 @@ repo-manifest           r/spn.devex.repo.json                                   
 concept                 r/CONCEPT.md                                                  r/concepts.md
 workstream-state        w/.spndevex/workstreams/open/1-x/arcs/N001/log.jsonl          r/logs/N001/log.jsonl
 workstream-records      w/.spndevex/workstreams/open/1-x/questions.jsonl              r/src/questions.jsonl
-generated-rules         r/CLAUDE.md                                                   r/claude-notes.md
+generated-rules         r/rules.md                                                    r/rules-notes.md
 built-dist              r/dist/cli.mjs                                                r/distance/cli.mjs
 secrets                 r/allowed-signers                                             r/signers.md
 personal-settings       w/.claude/settings.local.json                                 w/.claude/settings.json
@@ -206,6 +206,7 @@ ok("[RULE.DEVEX.AGENT.250] a folder no hand writes beats a deeper row", idOf("/r
 ok("[RULE.DEVEX.AGENT.250] a copied folder beats the row it was copied from", idOf("/r/src/_shadcn/lib/utils.ts") === "vendored");
 ok("[RULE.DEVEX.AGENT.250] a named file beats a folder", idOf("/r/src/modules/x/entry/ui/pages/A.stories.tsx") === "record-unit" && idOf("/r/tests/unit/app/services/XY.spec.ts") === "test-spec", `${idOf("/r/src/modules/x/entry/ui/pages/A.stories.tsx")} ${idOf("/r/tests/unit/app/services/XY.spec.ts")}`);
 ok("[RULE.DEVEX.AGENT.250] the nearest folder a row names wins", idOf("/r/apps/utility-ts/src/app/services/a.ts") === "server-service" && idOf("/r/apps/utility-ts/src/helpers/a.ts") === "package-source");
+ok("a file with a hand region is not command-written", idOf("/r/CLAUDE.md") === "readme" && refusalOf(kindOf("/r/CLAUDE.md"), "/r/CLAUDE.md") === null);
 ok("a folder deeper than a row names has that row", idOf("/r/src/contract/states/core/deep/er/order.ts") === "contract-state");
 ok("a folder no row names has none", idOf("/r/odd/place/thing.xyz") === null);
 const { partnerRows, nameFault, layoutTree, PARTNER_FILE } = await import(join(LIB, "file-kinds.ts"));

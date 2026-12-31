@@ -253,11 +253,11 @@ function onceForAFile(shown) {
                     content: "/**\n * The live sessions. This used to be a regular expression.\n */\nexport const sessionsOf = (id) => id;\n" } },
     "deny", { says: "history word", parity: false, why: "the Python dispatcher never carried this check" });
 
-  one("and a source write whose comments are right passes the chain untouched",
+  one("and a source write whose comments are right passes, with its kind's card",
     { tool_name: "Write",
       tool_input: { file_path: join(PROBE_REPO, "packages", "pkg", "src", "app", "Session.ts"),
                     content: "/**\n * Every session an identity holds, across devices.\n */\nexport const sessionsOf = (id) => id;\n" } },
-    "silent", { parity: false, why: "the Python dispatcher never carried this check" });
+    "note", { says: "File kind: server-support", parity: false, why: "the Python dispatcher never carried this check" });
 }
 
 console.log("\n=== pretooluse — a source edit waits while a test run for that repository is going");
@@ -354,10 +354,10 @@ console.log("\n=== pretooluse — a block `spnutils` writes is never edited by h
 
   one("[MKT.HOOKS.34] an Edit below the end marker passes",
     { tool_name: "Edit", tool_input: { file_path: managed, old_string: "A line a person wrote.", new_string: "A line a person changed." } },
-    "silent", waived);
+    "note", { ...waived, says: "File kind: readme" });
   one("[MKT.HOOKS.34] a Write that keeps the block's bytes passes",
     { tool_name: "Write", tool_input: { file_path: managed, content: BLOCK + "\n\n## Other notes\n\nAnother line.\n" } },
-    "silent", waived);
+    "note", { ...waived, says: "File kind: readme" });
   const plain = join(PROBE_REPO, "NOTES.txt");
   writeFileSync(plain, "one\ntwo\nthree\n");
   one("[MKT.HOOKS.34] an Edit of a file with no marker passes",
