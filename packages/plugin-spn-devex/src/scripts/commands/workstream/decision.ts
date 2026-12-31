@@ -117,7 +117,7 @@ function kindOf(value: string | null, fallback: string | null = null): (typeof K
 const ownerOf = (records: string, workstream: string): string | null => workstreamOf(records, workstream)?.owner ?? null;
 
 /** A decision as the contract holds it; its id is the next of the dataset's decisions, which questions, suggestions and directions share. */
-const decisionRecord = (records: string, login: string, workstream: string, over: Record<string, unknown>): any => ({
+export const decisionRecord = (records: string, login: string, workstream: string, over: Record<string, unknown>): any => ({
   id: nextId(records, "decision"), isActive: true, workstreamId: workstream, kind: "QUESTION", status: "OPEN", title: "", words: "", answer: null, decider: null,
   raisedBy: login, deliverableIds: [], raisedAt: new Date().toISOString(), decidedAt: null, ...over,
 });
@@ -208,7 +208,7 @@ function decisionNamed(ref: string | undefined): { records: string; login: strin
 const replacing = (records: string, login: string, next: any, old: string): void =>
   save(records, "decision", { ...next, replacesIds: [...new Set([...(next.replacesIds ?? []), old])] }, login, "replaces", { old });
 
-function moveRecord(to: "ANSWERED" | "PARKED" | "DROPPED", ref: string | undefined, said: string | null, by: string | null = null, choice: string | null = null): number {
+function moveRecord(to: "ANSWERED" | "PARKED" | "DROPPED", ref: string | undefined, said: string | null, by: string | null = null, choice: string | null = null, changesWork = false): number {
   if (!said?.trim()) throw new UsageFault(`needs \`--words "…"\`: ${to === "ANSWERED" ? "the answer, in the decider's words" : "the reason, in your words"}.`);
   if (by && ref) {
     const who = writer(), old = read<any>(who.records, "decision", decisionId(ref)), next = read<any>(who.records, "decision", decisionId(by));
@@ -230,7 +230,7 @@ function moveRecord(to: "ANSWERED" | "PARKED" | "DROPPED", ref: string | undefin
   const next = by ? read<any>(records, "decision", decisionId(by)) : null;
   if (by && !next) throw new UsageFault(`finds no decision \`${by}\` for \`--by\`: it names the decision that replaces this one, of the dataset.`);
   // A decision still open that another replaces is taken out of use; the one that replaces it says so.
-  save(records, "decision", { ...one, status: to, answer: said.trim(), decidedAt: new Date().toISOString(), ...(by ? { isActive: false } : {}), ...(choice ? { choice } : {}) }, login, by ? "superseded" : to.toLowerCase(), by ? { by } : {});
+  save(records, "decision", { ...one, status: to, answer: said.trim(), decidedAt: new Date().toISOString(), ...(by ? { isActive: false } : {}), ...(choice ? { choice } : {}) }, login, by ? "superseded" : to.toLowerCase(), { ...(by ? { by } : {}), ...(changesWork ? { changesWork: true } : {}) });
   if (next) replacing(records, login, next, one.id);
   // THE WORK CONTEXT IS THE ANSWER (RULE.DEVEX.AGENT.213): what the window does next rests on the card it answered.
   if (to === "ANSWERED") contextFrom({ purpose: String(one.title || one.words).slice(0, 200), anchors: [`decision ${decisionName(one)}`, said.trim().slice(0, 160)], scope: [], source: "card" });
@@ -323,7 +323,9 @@ function stateSet(args: string[]): number {
   if (kind === "S") return stateSetSuggestion(args);
   const moves: Record<string, "ANSWERED" | "PARKED" | "DROPPED"> = { decided: "ANSWERED", answered: "ANSWERED", parked: "PARKED", dropped: "DROPPED" };
   if (!to || !Object.hasOwn(moves, to)) throw new UsageFault(`moves a decision of the dataset to one of ${Object.keys(moves).join(" · ")}.`);
-  return moveRecord(moves[to], ref, words.value("words"));
+  // PARKING TAKES THE MARK HERE TOO (RULE.DEVEX.WORKSPACE.503): the record holds no member for it, so it stands on the event that parked the decision.
+  if (words.given("changes-work") && moves[to] !== "PARKED") throw new UsageFault("takes `--changes-work` only with `parked`.");
+  return moveRecord(moves[to], ref, words.value("words"), null, null, words.given("changes-work"));
 }
 
 function land(args: string[]): number {

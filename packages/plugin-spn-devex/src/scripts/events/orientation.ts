@@ -49,6 +49,8 @@
 // test is a byte-for-byte diff of the two against this workspace and against fixtures for the states
 // it is not in.
 
+import { all as allRecords } from "../lib/workstream-records.ts";
+import { openRecordWorkstreams } from "../lib/record-gates.ts";
 import { execFileSync, spawn } from "node:child_process";
 import { readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
 import { homedir } from "node:os";
@@ -1026,15 +1028,29 @@ const PARKED_NAMED = 3;
 /** The longest title the start shows for a parked suggestion. */
 const PARKED_TITLE = 60;
 
+/** The same lines for the workstreams of records: a PARKED suggestion whose newest parking carries the mark, which stands on its event line. */
+function recordParked(root: string): string[] {
+  const records = recordsOf(root);
+  if (records === null) return [];
+  const open = new Set(openRecordWorkstreams(records).map((one) => String(one.id)));
+  return (allRecords(records, "decision") as any[]).filter((one) => one.status === "PARKED" && one.kind === "SUGGESTION" && one.isActive !== false && open.has(String(one.workstreamId))).flatMap((one) => {
+    let events: any[] = [];
+    try { events = readFileSync(join(records, "workstreams-decision", String(one.id), "events.jsonl"), "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line)); } catch { return []; }
+    if (events.filter((line) => line.what === "parked").at(-1)?.changesWork !== true) return [];
+    const title = String(one.title ?? "").replace(/\s+/g, " ").trim();
+    return [`Parked, changes your work: ${String(one.workstreamId).padStart(3, "0")} S${one.id} "${title.length > PARKED_TITLE ? `${title.slice(0, PARKED_TITLE - 1)}…` : title}"`];
+  });
+}
+
 /**
  * One line for each suggestion parked with the mark that it changes how the developer works (035 Q34), in the workstreams
  * that are open, until it is decided or dropped. A suggestion without the mark is not shown.
  */
 export function parkedLines(root: string, named: number = PARKED_NAMED): string[] {
-  const found: string[] = [];
+  const found: string[] = [...recordParked(root)];
   let base: string;
-  try { base = workstreamsDir(root, "open"); } catch { return []; }
-  for (const folder of listdir(base)) {
+  try { base = workstreamsDir(root, "open"); } catch { base = ""; }
+  for (const folder of base ? listdir(base) : []) {
     let text = "";
     try { text = readFileSync(join(base, folder, "suggestions.jsonl"), "utf8"); } catch { continue; }
     for (const line of text.split("\n")) {

@@ -16,6 +16,7 @@
 // of the order that carries it out, with its words and its decision (RULE.DEVEX.WORKSPACE.811). An entry that names a file is matched to the file's row (RULE.DEVEX.AGENT.254). An order's change follows it:
 // RUNNING from the first claim, and LANDED once every order of it has landed, which an open step or a missing review refuses.
 
+import { splitLine, splitOf } from "./close.ts";
 import { recordCommandTimings } from "../../lib/command-timing.ts";
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -338,6 +339,8 @@ function stepRun(args: string[]): number {
   if (reviewing && reader !== login && !peopleOf(root).includes(reader) && !agentRan(root, reader))
     console.log(`warning · \`${reader}\` is no teammate this workspace records and no agent that has run on this machine; the review is kept as named.`);
   console.log(`ok · ${order.id} step ${n} ${verb === "done" ? "DONE" : "DROPPED"}${next.status === "LANDED" ? " · the order is LANDED" : ""}${moved === "LANDED" ? ` · its change ${order.changeId} is LANDED` : ""}`);
+  // THE MANAGING RATIO AT EACH LANDING (RULE.DEVEX.WORKSPACE.477), read from the telemetry.
+  if (next.status === "LANDED") console.log(splitLine(splitOf(root, order.id.split("-")[0])));
   return 0;
 }
 
