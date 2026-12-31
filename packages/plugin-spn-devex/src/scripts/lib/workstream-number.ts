@@ -6,11 +6,14 @@
 // the same origin, so they take different numbers.
 
 import { execFileSync } from "node:child_process";
-import { dirname, relative } from "node:path";
+import { basename, dirname, join, relative } from "node:path";
 import { realpathSync } from "node:fs";
 import { fetchRecords } from "./record-share.ts";
 
 const attempt = (repo: string, args: string[]): string => { try { return execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 60000 }); } catch { return ""; } };
+
+/** The records folder as a path under the repository root, resolved from the dataset's own folder: a dataset just made has no `records/` until its first record. */
+const recordsUnder = (root: string, records: string): string => join(relative(root, realpathSync(dirname(records))), basename(records));
 
 /** The numbers of the workstream records a branch (or any ref) holds: `workstreams-workstream/<number>.json`, the id a digit string under the records folder. */
 export function numbersOnRef(root: string, ref: string, recordsRel: string): number[] {
@@ -23,7 +26,7 @@ export function numbersTaken(records: string, working: readonly number[]): numbe
   const root = attempt(dirname(records), ["rev-parse", "--show-toplevel"]).trim();
   if (root === "") return [...working];
   fetchRecords(records);
-  const rel = relative(root, realpathSync(records));
+  const rel = recordsUnder(root, records);
   const refs = attempt(root, ["for-each-ref", "--format=%(refname)", "refs/heads", "refs/remotes/origin"]).split("\n").filter(Boolean);
   return [...working, ...refs.flatMap((ref) => numbersOnRef(root, ref, rel))];
 }
@@ -44,7 +47,7 @@ function refsOf(records: string): { root: string; refs: string[] } | null {
 export function topOnBranches(records: string, folder: string, idOf: RegExp): number {
   const at = refsOf(records);
   if (at === null) return 0;
-  const rel = `${relative(at.root, realpathSync(records))}/${folder}/`;
+  const rel = `${recordsUnder(at.root, records)}/${folder}/`;
   let top = 0;
   for (const ref of at.refs) for (const line of attempt(at.root, ["ls-tree", "--name-only", ref, rel]).split("\n")) top = Math.max(top, Number(idOf.exec(line.slice(rel.length))?.[1] ?? 0));
   return top;
@@ -54,7 +57,7 @@ export function topOnBranches(records: string, folder: string, idOf: RegExp): nu
 export function topLineOnBranches(records: string, folder: string): number {
   const at = refsOf(records);
   if (at === null || !at.refs.length) return 0;
-  const found = attempt(at.root, ["grep", "-h", "-o", "-E", '"id": ?"[0-9]+"', ...at.refs, "--", `${relative(at.root, realpathSync(records))}/${folder}/`]);
+  const found = attempt(at.root, ["grep", "-h", "-o", "-E", '"id": ?"[0-9]+"', ...at.refs, "--", `${recordsUnder(at.root, records)}/${folder}/`]);
   return found.split("\n").reduce((top, line) => Math.max(top, Number(/(\d+)"$/.exec(line)?.[1] ?? 0)), 0);
 }
 
