@@ -62,6 +62,7 @@ const ARC_NAME = new RegExp(`(?<![\\w-])(?:${ARC_PART})(?![\\w-])`);
 import { goStandings } from "./orientation.ts";
 import { recordGos, type RecordGo } from "../lib/record-lifecycle.ts";
 import { recordsOf } from "../lib/order-records.ts";
+import { hearMachineFree } from "../lib/machine-free.ts";
 import { domainsFile, type DomainViews } from "../lib/domains.ts";
 
 /** What a session is called, and which of the two forms the name has. */
@@ -280,6 +281,7 @@ export function hearDeveloper(root: string, session: string, prompt: string): st
     // The welcome is read before this message stamps the clock: the gap it measures is the time away.
     const welcome = current === "AWAY" && next === "PRESENT" ? clockLine(root, null) : null;
     if (next !== current) writeState(root, next, presenceWords(prompt) ? prompt.trim().slice(0, 80) : null);
+    hearMachineFree(root, prompt, next === "WATCHING");
     if (current === "AWAY" && next === "PRESENT") back = `${welcome?.catchUp ? `${welcome.line} ` : ""}${BACK_LINE}`;
   } catch { /* no state file to write: the words set nothing */ }
   try { if (staysInWindow(prompt)) noteStay(root, session); } catch { /* the offer lines are muted by a note that is missing */ }
@@ -416,7 +418,7 @@ export function heartbeatReminder(root: string, session: string | undefined, min
   if (!heartbeatDue(root, session, now, HEARTBEAT_MS)) return "";
   return "Heartbeat, 20 minutes into the go (RULE.DEVEX.WORKSPACE.499): read the plan and the newest output of each running run; stop a run that repeats one-cause failures and fix the cause; " +
     "never end a turn on a helper's run while an independent step is open (unlocked work is the repository's docs, another repository, the notes and the next run's preparation); " +
-    "if nothing is unlocked, open the reply with `Nothing unlocked is left:` and the reason; one heavy run at a time; name a step that needs the developer while the rest finishes; stop a journey run at the tenth failed case. " +
+    "if nothing is unlocked, open the reply with `Nothing unlocked is left:` and the reason; one heavy run at a time, or side by side in different repositories while the developer has said the machine is free; name a step that needs the developer while the rest finishes; stop a journey run at the tenth failed case. " +
     "Read the go's phase (`go show`, RULE.DEVEX.WORKSPACE.777): before the final phase, run only the touched specs and the local releases and never start a full run; in the final phase, walk the affected full runs, the registry releases and the switch-back in chain order. " +
     "Ask who is free, what holds the next step and what part of it can move to the free one or be prepared now: the most hands go to the longest chain (`go plan` names it), and speed takes out no reading, check, review or gate. " +
     "Then give one short line on what landed.";

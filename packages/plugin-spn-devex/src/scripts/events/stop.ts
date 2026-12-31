@@ -22,8 +22,9 @@
 //              working detail (`lib/working-detail.ts`)
 //   notes      a note, once: an answered card a preview shows, whose arc's notes did not move
 //   carried    a proposed arc never carries a review point to a later row of itself
-//   handover   a reply that says a new window is needed carries the nine labelled lines, in one column,
-//              once while the rows stand, and names each open card in one line; a close or a handover
+//   handover   a reply that says a new window is needed carries the block `workstream handover` prints: the lines of
+//              the records (`lib/handover-form.ts`), or for a workstream of arcs the nine labelled lines in one column,
+//              once while the work stands, and names each open card in one line; a close or a handover
 //              never opens with a table, a heading or a count
 //   unfilled-page  a reply that links a `file:///` page still holding a `{{…}}` slot (outside `templates/`) is sent back to fill it or say it is a template (RULE.DEVEX.WORKSPACE.560)
 //   how-it-runs, partner-words, page-path  the reply's last asks about running the work, the words a partner cannot open, and its page addresses, after the handover
@@ -116,6 +117,7 @@ import { TERMINAL } from "../checks/arc-status.ts";
 import { REPLY_CHECKS, eventWorkspace, workspaceRoot } from "../lib/payload.ts";
 import { DEVEX, isApproachPage, workstreamsDir } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { WORKSTREAM_NAME, continueRefusal } from "../lib/handover-continue.ts";
+import { isRecordHandover, missingLabels, owedLines } from "../lib/handover-form.ts";
 import { sessionDir } from "../../../../plugin-support-lib/src/lib/debug-store.ts";
 import { cacheState, goStandings, welcome } from "./orientation.ts";
 import { begin, span, end, settle, tagsOf } from "../../../../plugin-support-lib/src/lib/timing.ts";
@@ -137,7 +139,8 @@ export function withRunbook(found: Warning[], id: string): Warning[] {
 }
 
 // The labels the handover template carries (`templates/workstream/handover-template.md`, which the build copies from the book), in its
-// order, as the chapter's table and `workstream handover` hold them (RULE.DEVEX.WORKSPACE.394). Every handover owes all nine: a line that has
+// order, as the chapter's table and `workstream handover` hold them (RULE.DEVEX.WORKSPACE.394) for a workstream of arcs; the block of a
+// workstream of records has its own lines (`lib/handover-form.ts`). Every handover of an arc owes all nine: a line that has
 // nothing to say still says so (`no reload`, `none`), because a label left out cannot be told from a label forgotten. A label counts only
 // where it opens a line, lowercase, with its colon, which is the layout the chapter states; the sentence form (`Continue workstream …`,
 // `Model: …`) names none of them and is refused as a block missing all nine. `state:` holds what every row reached, and in a go with a plan
@@ -192,7 +195,7 @@ export function handoverColumns(body: string): Map<string, number> {
  * replace. One label alone is too little — `state:` opens many a status block that hands nothing on.
  */
 function looksLikeHandover(body: string): boolean {
-  return handoverLines(body).size >= 2 || (/workstream/i.test(body) && /\barc\b/i.test(body));
+  return isRecordHandover(body) || handoverLines(body).size >= 2 || (/workstream/i.test(body) && /\barc\b/i.test(body));
 }
 
 /** One fenced block of a reply: its info string (`diff`, `text`, or empty) and its body. */
@@ -967,7 +970,7 @@ function handoverFences(reply: string): Fence[] {
  */
 function handoverFragments(reply: string): Fence[] {
   return fencesOf(reply).filter((fence) => {
-    if (fence.info === "diff") return false;
+    if (fence.info === "diff" || isRecordHandover(fence.body)) return false;
     const size = handoverLines(fence.body).size;
     return size > 0 && size < HANDOVER_LABELS.length;
   });
@@ -1007,15 +1010,16 @@ const WHOLE_AGAIN =
 
 /** A block's body as two blocks are compared: its labelled lines, each value with its spaces folded. */
 const blockText = (body: string): string =>
-  [...handoverLines(body)].map(([label, value]) => `${label}: ${value.replace(/\s+/g, " ")}`).join("\n");
+  isRecordHandover(body) ? body.replace(/\s+/g, " ").trim() : [...handoverLines(body)].map(([label, value]) => `${label}: ${value.replace(/\s+/g, " ")}`).join("\n");
 
 /**
- * Whether the reply holds a handover block that is filled in and carries all nine labels. The hook
+ * Whether the reply holds a handover block that is filled in and carries every line of its form. The hook
  * keeps this, so the block is asked for once (RULE.DEVEX.WORKSPACE.189).
  */
 export function givesHandover(reply: string): boolean {
   const block = handoverFences(reply).find((fence) => !quotesTemplate(fence));
   if (!block) return false;
+  if (isRecordHandover(block.body)) return missingLabels(block.body).length === 0;
   const lines = handoverLines(block.body);
   return HANDOVER_LABELS.every((label) => lines.has(label));
 }
@@ -1087,7 +1091,7 @@ export function checkHandover(reply: string, root: string, mine: Set<string>, gi
   if (opening)
     return [{ check: "handover", message:
       (handing
-        ? `This handover opens with ${opening}. Open it with \`## ✈️ Handing over <arc> (<title>)\`, then what was delivered and what was learned, then the block (RULE.DEVEX.WORKSPACE.206).`
+        ? `This handover opens with ${opening}. Open it with \`## ✈️ Handing over <title>\`, then what was delivered and what was learned, then the block (RULE.DEVEX.WORKSPACE.206).`
         : `This close opens with ${opening}. Open with what was delivered and what was learned, in short paragraphs, then the ask (RULE.DEVEX.WORKSPACE.206).`) }];
   if (!handing) return [];
 
@@ -1149,7 +1153,18 @@ export function checkHandover(reply: string, root: string, mine: Set<string>, gi
   if (!block && shaped.length)
     return [{ check: "handover", message: `the handover block still holds \`{{…}}\` placeholders. Fill in every one — ${labels}.` + WHOLE_AGAIN }];
   if (!block)
-    return [{ check: "handover", message: `this reply passes work on to another session and carries no handover block. Fill in the handover template in a fenced block — ${labels}, one per line, each value starting in the column \`do not touch:\` sets — with no \`{{…}}\` left, and write the same block into the arc's log.` }];
+    return [{ check: "handover", message: `this reply passes work on to another session and carries no handover block. Run \`spn-devex workstream handover <workstream> --continue "…" --do-not-touch "…"\` and give the block it prints, whole. A workstream of arcs has the nine labels — ${labels}, one per line, each value starting in the column \`do not touch:\` sets — with no \`{{…}}\` left.` }];
+  // THE BLOCK OF A WORKSTREAM OF RECORDS is the command's own print: every line stands, and the two the agent owes are said. It has no column and no arc.
+  if (isRecordHandover(block.body)) {
+    const gone = missingLabels(block.body);
+    if (gone.length)
+      return [{ check: "handover", message: `the handover block is missing ${gone.map((label) => `\`${label}:\``).join(" · ")}. Give the block as \`spn-devex workstream handover <workstream>\` prints it. The next window starts from that block and has nothing else.` + WHOLE_AGAIN }];
+    const owed = owedLines(block.body);
+    if (owed.length)
+      return [{ check: "handover", message: `the handover block leaves ${owed.map((label) => `\`${label}:\``).join(" and ")} unsaid, which only you can say. Run \`workstream handover\` again with \`--continue "…"\` and \`--do-not-touch "…"\` (or \`nothing\`).` + WHOLE_AGAIN }];
+    // A workstream of records has no arc, so its title is the workstream's alone.
+    return handoverShape(reply, shaped, { ...shapeOf("handover"), title: "Handing over <title>", titleText: /^Handing over \S.*$/u });
+  }
   const lines = handoverLines(block.body);
   const missing = HANDOVER_LABELS.filter((label) => !lines.has(label));
   if (missing.length)
@@ -1164,10 +1179,14 @@ export function checkHandover(reply: string, root: string, mine: Set<string>, gi
   const refusal = continueRefusal(lines.get("continue") ?? "");
   if (refusal)
     return [{ check: "handover", message: `the handover block's \`continue:\` line cannot start the next window: ${refusal}. Open it with the workstream folder and its arc, as \`continue:     <NNN-subject>/<arc> — <what the next window does>\`. The next window finds everything else from those two.` + WHOLE_AGAIN }];
-  // EVERY REPLY THAT GIVES THE BLOCK IS HELD TO THE HANDOVER'S SHAPE (S136), whatever it opens with: the title, what was
-  // delivered and learned, the block between two \`&nbsp;\` lines, one closing paragraph. On 12-21 a handover that opened
-  // with plain sentences slipped past a check that held only replies opening on the heading.
-  const shape = shapeOf("handover");
+  return handoverShape(reply, shaped, shapeOf("handover"));
+}
+
+/**
+ * EVERY REPLY THAT GIVES THE BLOCK IS HELD TO THE HANDOVER'S SHAPE (S136), whatever it opens with: the title, what was delivered and learned, the block between two
+ * `&nbsp;` lines, one closing paragraph.
+ */
+function handoverShape(reply: string, shaped: readonly Fence[], shape: ReturnType<typeof shapeOf>): Warning[] {
   // A block given alone, with no words of the reply's own around it, is a sample of the block and is read for its lines only.
   const wrapped = shaped.some((fence) => !quotesTemplate(fence)) && withoutFences(reply).trim() !== "";
   if (shapeByTitle(reply, true)?.moment !== "handover" && !wrapped) return [];

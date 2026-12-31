@@ -24,6 +24,6 @@ export function checkCloseFormat(reply: string): Array<{ check: string; message:
   if (CLOSING_TITLE.test(first.trim())) return [];
   return [{ check: "close-format", message:
     "This reply tells the developer to retire the window, and it is not in a closing moment's shape (RULE.DEVEX.AGENT.170). " +
-    "A window's handover done opens `## 🛬 This window's handover is done` and ends on `Thank you 👍`; a handover opens `## ✈️ Handing over <arc> (<title>)` and asks for the window to be retired after its block; " +
+    "A window's handover done opens `## 🛬 This window's handover is done` and ends on `Thank you 👍`; a handover opens `## ✈️ Handing over <title>` and asks for the window to be retired after its block; " +
     "a workstream close opens `# 🚀 …`. Use that shape, or leave the retire line out." }];
 }
