@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/constructs/construct-template.md",
         "section": null,
-        "seen": "edfcf389"
+        "seen": "6c9add79"
       }
     ]
   },
@@ -83,6 +83,7 @@
       }
     ],
     "exemplars": [
+      "docs/constructs/construct-sample.md",
       "docs/02-constructs/01-devex/05-workspace/04-docs.md"
     ]
   },
@@ -110,6 +111,8 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
+<!-- Read one finished page first: construct-sample.md, beside this file. Its words are never copied. Any block of the blocks reference may be used, picked by its purpose:
+     a rule nobody may miss is `> [!IMPORTANT] Title`, a contract is a code fence, a state that turns is a `dg` figure of kind `flowchart`. -->
 <!-- THE ONLY FILE AN AGENT AUTHORS for a construct. The file is the head block and then its sections: it opens on `## Overview`, with no `# Title`, no lead paragraph and no `For:` or `Status:` line (the For fact is `personaIds`, the Status chip the `status` key). `docs page write` produces the HTML page from it — one block per
      `##`, no block is forced and none is numbered. The block keeps eight keys: `id`, `variant`, `title`, `lenses`,
      `status`, `dependsOn`, `description`, `summary`. `description` is the construct's one-sentence promise and `summary` the optional paragraph under the

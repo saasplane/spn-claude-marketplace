@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/app-template.md",
         "section": null,
-        "seen": "ac6584ac"
+        "seen": "928291e6"
       }
     ]
   },
@@ -23,21 +23,21 @@
       {
         "heading": null,
         "required": true,
-        "blocks": [
+        "usual": [
           "PARAGRAPH"
         ]
       },
       {
         "heading": "Who it is for",
         "required": true,
-        "blocks": [
+        "usual": [
           "PARAGRAPH"
         ]
       },
       {
         "heading": "Its menu",
         "required": true,
-        "blocks": [
+        "usual": [
           "TABLE"
         ]
       },
@@ -61,40 +61,21 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A SURFACE APP OVERVIEW: what an app is, who it is for, and its menu. Add the page record with slug apps/<app package>/overview, a TOPIC page, and write its body. A marketing website has no overview here: it is reviewed on its preview.
+<!-- A SURFACE APP OVERVIEW: what an app is, who it is for, and its menu. A marketing website has no overview here: it is reviewed on its preview.
      Placeholders: {{APP}} the app as people call it · {{PERSON}} the person its category names. -->
+<!-- BEFORE YOU WRITE. Nothing in this comment is written into the page.
+     THE RECORD holds the fields, and the site draws them: a `SITE_PAGE` record of the page type TOPIC, added by `spnutils data site page add <site> --kind TOPIC --title "{{APP}}" --slug apps/<app package>/overview`. This file is its body, and holds no head.
+     - description: what the app is for and whom, in one sentence.
+     READ FIRST:
+     - the app's construct page: its category, its person, its purpose and the journeys it serves.
+     - the app's menu: its groups, entries and the page each opens. -->
 
-# Surface app overview
+<!-- OPENING, with no heading. Blocks: a paragraph, what the app is. Reader gets: why the app exists. -->
 
-## Head
+## Who it is for
 
-<!-- Keys of the head, `<!-- spn:doc { "type": "TOPIC", … } -->`. -->
+<!-- Blocks: a paragraph, {{PERSON}} and what they come for. Reader gets: whose eyes the screens are seen through. -->
 
-| Field | Holds |
-| --- | --- |
-| `type` | `APP`, the kind of Surface page this is; left null where the page's folder tells it |
-| `title` | {{APP}}, as people call it |
-| `description` | what the app is for and whom, in one sentence |
+## Its menu
 
-## Collect
-
-<!-- Read these before writing. -->
-
-| Read | Gives |
-| --- | --- |
-| the app's construct page | its category, its person, its purpose and the journeys it serves |
-| the app's menu | its groups, entries and the page each opens |
-
-## Body
-
-### Opening
-
-<!-- Heading: none. Blocks: a paragraph, what the app is. Reader gets: why the app exists. -->
-
-### Who it is for
-
-<!-- Heading: "Who it is for", level 2. Blocks: a paragraph, {{PERSON}} and what they come for. Reader gets: whose eyes the screens are seen through. -->
-
-### Its menu
-
-<!-- Heading: "Its menu", level 2. Blocks: a table, `Group | Entry | Screen`, in the order of the app's real menu, each screen linking its page, and a last group "Outside the menu" for the routed pages the menu does not name. Reader gets: the app as a map. -->
+<!-- Blocks: a table, `Group | Entry | Screen`, in the order of the app's real menu, each screen linking its page, and a last group "Outside the menu" for the routed pages the menu does not name. Reader gets: the app as a map. -->

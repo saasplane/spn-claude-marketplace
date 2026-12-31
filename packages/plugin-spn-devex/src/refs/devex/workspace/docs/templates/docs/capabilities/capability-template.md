@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/capabilities/capability-template.md",
         "section": null,
-        "seen": "519a8377"
+        "seen": "71fb82ea"
       }
     ]
   },
@@ -84,6 +84,9 @@
           "block": "table"
         }
       }
+    ],
+    "exemplars": [
+      "docs/capabilities/capability-sample.md"
     ]
   },
   "page": {
@@ -115,6 +118,8 @@
      One chapter per construct per package that realizes it, numbered as the constructs are:
      04-capabilities/<domain>/<package>/<NN>-<construct>.md. A package that does not realize a construct has no chapter for it,
      and its README says so. -->
+
+<!-- Read one finished page first: capability-sample.md, beside this file. Its words are never copied. Any block of the blocks reference may be used, picked by its purpose. -->
 
 # <Construct> in <package>
 
@@ -149,7 +154,7 @@
 
 **Why** — <the construct's rule, by name, and what breaks without it.>
 **What** — <one sentence: what happens that the pattern does not do.>
-**How** — <the mechanism in prose; the place: `src/app/services/<file>`.>
+**How** — <the mechanism in prose; the place: `src/app/services/<file>`. The few lines that matter may follow as a code fence with its language, or the order of calls as a `dg` figure of kind `sequence`.>
 
 ## Between modules
 

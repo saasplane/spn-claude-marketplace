@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/home-template.md",
         "section": null,
-        "seen": "6c9d6d61"
+        "seen": "e3261e80"
       }
     ]
   },
@@ -93,43 +93,28 @@
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- A SITE'S HOME PAGE: the home `SITE_PAGE` record of data/sites/<code>/, one to a site. `spnutils data site page add`
-     writes it as a head and no body, and a home keeps no body: the site draws its picks, its feed and its
+     writes the record with no body, and a home keeps none: the site draws its picks, its feed and its
      doors from the site's settings and its items. Its page type is HOME.
      Placeholders: {{SITE}} what the site is, in the reader's words · {{WHO}} who reads it. -->
-# Home page
+<!-- BEFORE YOU WRITE. Nothing in this comment is written into a page.
+     THE RECORD holds the fields, and the site draws them as the page's opening:
+     - title: the site's name, such as the product's name and "Help".
+     - description: {{SITE}}, for {{WHO}}, in one sentence.
+     READ FIRST. A home page sends the reader on; it says nothing the pages below do not:
+     - the site's `SITE_SETTINGS` record: the site's type, its slots and its product's code.
+     - the site's `SITE_MENU` records: its menu, where it is set by hand.
+     - the home `SITE_PAGE` record: its picks.
+     - the site's `SITE_PART` records: its feed.
+     - the items dataset's category records: the doors, in the menu's order.
+     - the items dataset's records: the first page of each category, and the newest pages. -->
 
-## Head
-
-<!-- Keys of the head, `<!-- spn:doc { "type": "HOME", … } -->`. A home page has no trail and no kind line: the site draws
-     the title and the description as the page's opening, and nothing else. Never write either as a block. -->
-
-| Field | Holds |
-| --- | --- |
-| `title` | the site's name, such as the product's name and "Help" |
-| `description` | {{SITE}}, for {{WHO}}, in one sentence |
-
-## Collect
-
-<!-- Read these before writing. A home page sends the reader on; it says nothing the pages below do not. -->
-
-| Read | Gives |
-| --- | --- |
-| the site's `SITE_SETTINGS` record | the site's type, its slots and its product's code |
-| the site's `SITE_MENU` records | its menu, where it is set by hand |
-| the home `SITE_PAGE` record | its picks |
-| the site's `SITE_PART` records | its feed |
-| the items dataset's category records | the doors, in the menu's order |
-| the items dataset's records | the first page of each category, and the newest pages |
-
-## Body
-
-<!-- A home page has no body. The file is its head and nothing after it; what the reader sees below the
+<!-- A home page has no body. What the reader sees below the
      opening comes from the site, by its type. Only an INSIGHTS home, the Insights site's own home page,
      carries a body of its own, and it holds doors only: Search, Organization, Products, Functions, Teams,
      Repositories and Measures, in that order, one section for each, a sentence and a link. With one product the
      Organization door opens the product's page. A figure, a flag or a finding is never on a home; it is on the page
      a door opens. A home with nothing yet to open says the next step: "Run your first report" or "Write your first
-     goals". See RULE.DEVEX.WORKSPACE.644 in the docs pages chapter. -->
+     goals". See RULE.DEVEX.WORKSPACE.644 in the docs pages chapter.
 
 | Site type | The home draws, from the site's settings and its items |
 | --- | --- |
@@ -139,3 +124,4 @@
 | CHANGELOG, BLOG | the newest pages, from the `feed` |
 | INSIGHTS | the doors above, from the workspace's data |
 | SURFACE | a door for each language |
+-->

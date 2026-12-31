@@ -50,6 +50,7 @@ console.log("\n=== a link is read against the file and the anchors it names");
     const missing = faults("[a](sub/none.md)");
     ok("known-bad: a link to no file is named", missing.length === 1 && missing[0].includes("points at no file"), missing.join("\n"));
     ok("a link in a code span or a fence is an example and is not read", faults("`[a](none.md)`\n\n```md\n[a](none.md)\n```\n").length === 0);
+    ok("a finished sample beside a template links pages of its made-up book, so its links are not read", bookLinkFaults(join(dir, "templates", "docs", "guide-sample.md"), "[a](none.md)").length === 0 && bookLinkFaults(join(dir, "docs", "guide-sample.md"), "[a](none.md)").length === 1);
     ok("a link that leaves the repository is not read", faults("[a](https://example.com/x#y) [b](mailto:a@b.c)").length === 0);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }

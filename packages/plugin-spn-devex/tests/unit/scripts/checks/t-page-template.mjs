@@ -21,13 +21,21 @@ const write = (file_path, content) => ({ tool_name: "Write", cwd: dir, tool_inpu
 const said = (path, text) => pageTemplateFindings(path, text).map(([, message]) => message);
 const verdictOf = (verdict) => (verdict?.deny ? "deny" : verdict?.note ? "note" : "silent");
 
+console.log("=== a line kept from the sample of the page's kind (RULE.DEVEX.WORKSPACE.837)");
+{
+  const article = put("data/datasets/x-help/records/help-article/1/body.md", "");
+  ok("a help article that keeps a line of its sample is told so, as SOFT advice", pageTemplateFindings(article, "When a workshop is full, you can ask for the next free seat, and the person who has waited longest is asked first. Waiting costs nothing: you pay only if you take a seat.\n")
+    .some(([severity, message]) => severity === "SOFT" && message.includes("keeps a line of artifacts/help/article-sample.md")));
+  ok("a help article in its own words is told nothing of the sample", !said(article, "Open the order and choose **Return**. You have thirty days from the day it arrived.\n").some((m) => m.includes("sample")));
+}
+
 console.log("=== family: a book seat (CONCEPT.md, a behaviors file)");
 const concept = (extra = "") => `## Overview
 
 What it is and owns.
 Read the Purpose pages.
 
-## Problem
+## Why
 
 The gap, in words.
 Read the scope.
@@ -37,21 +45,21 @@ Read the scope.
 What is true once closed.
 Read holds.
 
-## The Way
+## Who
 
-Works the Way.
-Read The Way.
+Who consumes it.
+Read People.
 
-## Approach
+## What
 
 - does one thing
 - owns one thing
 - refuses one thing
 
-## People
+## How
 
-Who consumes it.
-Read People.
+How it works.
+Read the constructs.
 
 ## Goals
 

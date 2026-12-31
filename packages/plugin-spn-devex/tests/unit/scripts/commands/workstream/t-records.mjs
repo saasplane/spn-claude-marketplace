@@ -9,6 +9,8 @@ import { DELIVERABLE_KINDS, deciderFault, parseTold, nextId, supportAtLeast, wri
 import { overviewFaults } from "../../../../../src/scripts/commands/workstream/overview.ts";
 import { missingRepositories } from "../../../../../src/scripts/lib/workstream-trees.ts";
 import { pageFaults } from "../../../../../src/scripts/commands/workstream/page.ts";
+import { copiedLines, shapeNote } from "../../../../../src/scripts/lib/page-notes.ts";
+import { sampleNote } from "../../../../../src/scripts/lib/page-template.ts";
 import { proofsOf } from "../../../../../src/scripts/commands/workstream/release.ts";
 
 let failed = 0;
@@ -40,6 +42,22 @@ ok("[RULE.DEVEX.WORKSPACE.800] red: an Overview or a domain page not written und
   ok("[RULE.DEVEX.WORKSPACE.238] red: a folder tree in a text fence is refused on an Overview and on a page", /```tree/.test(overviewFaults(how(tree(good, "text"))).join()) && /```tree/.test(pageFaults("APPS", page("text")).join()));
   ok("[RULE.DEVEX.WORKSPACE.238] green: a page's tree fence stands, and so does a text fence that is no folder tree", pageFaults("APPS", page("tree")).length === 0 && pageFaults("APPS", page("tree").replace("One line.", "```text\na record is saved\n  ↓\n```")).length === 0);
   ok("[RULE.DEVEX.WORKSPACE.800] green: a repository the pages name and the Overview's tree misses is named", missingRepositories(how(tree(good)), [page("tree")]).join() === "spn-hiring-ts" && missingRepositories(how(tree([...good, "spn-hiring-ts/   new · jobs"])), [page("tree")]).length === 0);
+}
+{
+  const page = (proposed) => `## Today\nThe contract stands.\n## Proposed\n### Orders\n${proposed}\n## Where it lands\nThe contract, here.\n`;
+  const told = page("The order contract gains a due date.");
+  ok("[RULE.DEVEX.WORKSPACE.801] red: a Proposed that changes a contract or a screen in words alone gets a note", /shows none/.test(shapeNote("APPS", told)) && /surface-tree/.test(shapeNote("SURFACE", page("The order screen gains a tab."))));
+  ok("[RULE.DEVEX.WORKSPACE.801] red: a folder tree and a code name in a sentence are not the contract", /shows none/.test(shapeNote("APPS", page("The contract gains `dueAt`.\n\n```tree\nsrc/\n```"))));
+  ok("[RULE.DEVEX.WORKSPACE.801] green: a diff, a code fence, a table of its fields or a figure is the shape a contract needs",
+    ["```diff lang=ts\n+ dueAt: string;\n```", "```ts\ntype Order = {};\n```", "| Field | Holds |\n| --- | --- |\n| `dueAt` | the day |", "```dg\n{}\n```"].every((shape) => shapeNote("APPS", page(`The contract gains a due date.\n\n${shape}`)) === ""));
+  ok("[RULE.DEVEX.WORKSPACE.801] green: a surface tree is the shape a screen needs, and a custom page or a proposal of neither gets no note",
+    shapeNote("SURFACE", page("The order screen.\n\n::surface-tree[Orders]{src=assets/trees/orders.tree.json}")) === "" && shapeNote("CUSTOM", told) === "" && shapeNote("PRODUCT", page("A buyer sees the day it arrives.")) === "");
+  const sample = "<!-- a comment of more than eight words that is never a line -->\nWhen a class is full, you can ask for the next free seat.\n- Short line here.\n";
+  ok("[RULE.DEVEX.WORKSPACE.837] red: a line of a sample kept on a page is found, as a bullet too", copiedLines("x\n- When a class is full, you can ask for the next free seat.\n", sample).map((one) => one.line).join() === "2");
+  ok("[RULE.DEVEX.WORKSPACE.837] green: a short line both hold and a page of its own words are no copy", copiedLines("Short line here.\nA page in its own words, long enough to be read as one.\n", sample).length === 0);
+  const held = readFileSync(new URL("../../../../../src/refs/devex/workspace/docs/templates/artifacts/workstreams/domain-sample.md", import.meta.url), "utf8");
+  ok("[RULE.DEVEX.WORKSPACE.837] red: the domain template names its sample, so a page copied from it is told so", /domain-sample\.md/.test(sampleNote("workstreams/domain-template.md", held)) && sampleNote("workstreams/domain-template.md", told) === "");
+  ok("[RULE.DEVEX.WORKSPACE.801] green: the domain sample shows the shape its proposal needs", shapeNote("APPS", held) === "");
 }
 {
   // The one domain template's table is what a `###` may be, so the kinds a deliverable takes are read against it, domain by domain.

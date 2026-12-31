@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/guides/guide-template.md",
         "section": null,
-        "seen": "b727710e"
+        "seen": "5a7a9f26"
       }
     ]
   },
@@ -82,6 +82,9 @@
         "heading": "Related",
         "required": false
       }
+    ],
+    "exemplars": [
+      "docs/guides/guide-sample.md"
     ]
   },
   "page": {
@@ -107,6 +110,8 @@
      Placeholders: {{TASK}} the task, named as the task · {{OUTCOME}} what you have at the end, in the
      reader's own terms · {{STAGE}} a stage, named for what is true when it ends · {{STEP}} a step, named
      for what you do. -->
+
+<!-- Read one finished page first: guide-sample.md, beside this file. Its words are never copied. Any block of the blocks reference may be used, picked by its purpose. -->
 
 # {{TASK}}
 
@@ -145,7 +150,7 @@
 
 ## If something fails
 
-<!-- Optional. One short paragraph for each known problem: the symptom, what it means, and what to run. -->
+<!-- Optional. One short paragraph for each known problem: the symptom, what it means, and what to run. A warning that belongs to a step stands in the step: `> [!WARNING] Title`, then its text on the next `>` line. -->
 
 ## Where to go next
 

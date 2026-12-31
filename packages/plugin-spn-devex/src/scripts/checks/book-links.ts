@@ -57,6 +57,8 @@ const isFile = (path: string): boolean => { try { return statSync(path).isFile()
  * heading its Markdown target does not hold. `file` is the chapter's own path, and the links resolve from its folder.
  */
 export function bookLinkFaults(file: string, text: string): string[] {
+  // A finished sample beside a template links the pages of the made-up book it is from, which are not here.
+  if (/\/templates\/.*-sample\.md$/.test(file.split("\\").join("/"))) return [];
   const faults: string[] = [];
   const held = new Map<string, Set<string>>();
   const anchorsAt = (path: string): Set<string> => {

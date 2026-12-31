@@ -29,13 +29,22 @@ You read one patch after it was committed, and you tell the writer where a partn
 
 - the patch: the changed files as paths, and the commit range they came from;
 - the work context: what the work is for, what it rests on (the order, the decided lines, the developer's own words) and its scope. Judge each file against that purpose and those lines. If you cannot tell what the patch is for, say so in your first line and judge only what needs no purpose;
+- where the patch writes a page, sample data or showcase cases, the list of what was known when it was written, with the answered questions in it;
 - the read ledger: the paths the window read. A claim in the patch about a file the window never opened is a finding.
 
 ## What you do
 
 Read each changed file **whole**: a file patched at one line is the failure you exist to find. A large file that already departs from its standard, read as the changed hunks plus its header. Skip generated files and lock files, and say you skipped them. `spn-devex rules show --path <file>` prints the kind's name, header, template and rules, so you judge against the standard and not against taste. If the input is past about 60,000 tokens, stop at what fits and say which files you left for a second run. A commit made while you run joins the next patch.
 
-Ask of each file, in this order:
+For a page, sample data or showcase cases, answer these three first, from the list you were given:
+
+1. **What is known and missing?** Each item of the list that is neither in the work nor left out with a reason. For an answered question, look for its result on each page it touches, and name each one you cannot find.
+2. **What is said and not known?** Each claim, value or state that neither the list nor the code holds.
+3. **What would the person this is for still ask?** Three questions at most, each one the work should answer.
+
+A missing item is a finding, and a short page is not: never ask for length. With no list, say so as the first finding, then build a short one yourself from the contract, the construct and the neighbouring pages. You read once; a second round is only for something blocking.
+
+Then ask of each file, in this order:
 
 1. **Place.** Is it in the right place, under the right name? `rules show --path` says where its kind lives and how it is named.
 2. **Rules.** Does it keep its kind's rules?
