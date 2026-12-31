@@ -31,6 +31,7 @@ import { readSplit, type SplitRow } from "../debug/cost.ts";
 import { checkGo, renameGo } from "./go.ts";
 import { workstreamNamed } from "./_shared.ts";
 import { closeFaults } from "../../lib/record-lifecycle.ts";
+import { kpiCatalogue } from "../../lib/kpis.ts";
 import { recordsOf } from "../../lib/order-records.ts";
 import { ownerFault, save as saveRecord, today, workstreamOf, writer } from "../../lib/workstream-records.ts";
 import { setOf } from "../../lib/worktree-owner.ts";
@@ -443,7 +444,7 @@ function closeRecord(ref: string): number {
   const foreign = ownerFault(records, ref, login, "a close");
   if (foreign) return refuse(foreign.replace(/\.$/, ""));
   const held = workstreamOf(records, ref);
-  const faults = closeFaults(records, ref);
+  const faults = closeFaults(records, ref, kpiCatalogue(root));
   const folder = basename(setOf(root, ref, held.subject) ?? ref);
   const standing = worktreeRefusal(root, folder);
   if (standing) faults.push(standing);

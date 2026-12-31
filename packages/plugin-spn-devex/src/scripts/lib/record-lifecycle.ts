@@ -4,6 +4,7 @@
 // What `go`, `close` and `handover` read of a DOMAINS workstream: its orders, changes, decisions and releases, one file each of the `spn-workstreams` dataset
 // (F4.18, F4.16), and the one write a change takes from its orders, `moveChange`. The functions take the dataset's `records` folder.
 
+import { type Catalogue, codeFaults } from "./kpis.ts";
 import { all, decisionName, nameOfDecision, read, save } from "./workstream-records.ts";
 import { type Order, briefFault, briefText, decisionOfStep, ordersOf, readOrder, writeOrder } from "./order-records.ts";
 import { domainBriefRows, rowsOfFiles } from "./domain-table.ts";
@@ -122,8 +123,8 @@ export function uncarried(records: string, workstream: string): any[] {
   });
 }
 
-/** What stops a close, one line each: an OPEN decision, a change not shipped or LANDED and in no SHIPPED release, an order neither landed nor stopped, an ANSWERED decision no step carries, a workstream whose Overview names no measure and no reason for none. */
-export function closeFaults(records: string, workstream: string): string[] {
+/** What stops a close, one line each: an OPEN decision, a change not shipped or LANDED and in no SHIPPED release, an order neither landed nor stopped, an ANSWERED decision no step carries, a workstream whose Overview names no measure and no reason for none, a change's KPI no Measure holds, and a Measure's code the catalogue no longer has, where the workspace gives a catalogue. */
+export function closeFaults(records: string, workstream: string, catalogue: Catalogue | null = null): string[] {
   const faults: string[] = [];
   const decisions = all<any>(records, "decision").filter((one) => one.workstreamId === workstream && one.isActive !== false);
   for (const one of decisions) {
@@ -142,6 +143,11 @@ export function closeFaults(records: string, workstream: string): string[] {
   const measures = all<any>(records, "measure").filter((one) => one.workstreamId === workstream && one.isActive !== false);
   if (overview === null) faults.push("it has no Overview: `workstream overview write` says its goal, its done when and the KPIs it moves, or why none");
   else if (!overview.noKpi && !measures.length) faults.push("its Overview names no measure and no reason for none");
+  // WHAT THE WORK WAS FOR (RULE.DEVEX.WORKSPACE.624): a change moves only what a Measure of its workstream holds, and every Measure is a code the catalogue still has.
+  const measured = new Set(measures.map((one) => one.kpiId));
+  for (const one of all<any>(records, "change").filter((c) => c.workstreamId === workstream && c.isActive !== false && c.status !== "DROPPED"))
+    for (const kpi of (one.kpis ?? []).filter((code: string) => !measured.has(code))) faults.push(`change ${one.id}'s KPI ${kpi} is no Measure of this workstream: \`overview write --kpis\``);
+  if (catalogue) faults.push(...codeFaults([...measured], catalogue));
   return faults;
 }
 
