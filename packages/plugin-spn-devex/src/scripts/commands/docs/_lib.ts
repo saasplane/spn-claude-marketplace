@@ -3587,6 +3587,13 @@ export function isAuditedPage(path: string): boolean {
 }
 
 /**
+ * Whether a file is the front page of a repository or a node: a `README.md` or `CONCEPT.md` outside `docs/` that carries no head. The head and the seat rules bind the
+ * documents of the tree alone (RULE.DEVEX.WORKSPACE.594), so the audit asks nothing of it, and still reads the terms a `CONCEPT.md` names.
+ */
+export const isFrontPage = (path: string, src: string): boolean =>
+  /(?:^|\/)(?:README|CONCEPT)\.md$/.test(path.replace(/\\/g, "/")) && !path.replace(/\\/g, "/").split("/").includes("docs") && readBlock(src).error === "no spn:doc block";
+
+/**
  * A CONTRACT FENCE NAMES ITS VIEW. A `ts` fence that exports an interface or an enum, a service interface, or an `_ENV_KEYS` list
  * shows a contract, and the design system draws it as a model, a service or a key table where the info string names the view:
  * `view=model` (with `root=<Name>`), `view=service`, `view=seam`, `view=keys`. A plain fence shows the source as text. An `env` fence of
@@ -3717,6 +3724,7 @@ export function audit(paths: string[], workspace: string): Finding[] {
     const block = withVariant(read.block);
     blocks.set(p, block);
     sources.set(p, src);
+    if (isFrontPage(p, src)) continue;
     findings.push(...checkBlock(p, src, block, error));
     if (!block) continue;
     findings.push(...checkOutline(p, src, block));

@@ -16,7 +16,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { type Action, FLAG, OPTIONAL, REQUIRED, onePath, readWords, repositoryOf, scopeOf, under } from "../../../../../plugin-support-lib/src/lib/command.ts";
-import { VARIANTS, audit, gapReport, isAuditedPage, readBlock, resolveWorkspace, walkFiles } from "./_lib.ts";
+import { VARIANTS, audit, gapReport, isAuditedPage, isFrontPage, readBlock, resolveWorkspace, walkFiles } from "./_lib.ts";
 
 export const describe = "the invariants a page must hold";
 
@@ -66,11 +66,11 @@ function check(args: string[]): number {
     return variantByFile.get(file) ?? "";
   };
   const selected = (file: string): boolean => !variants.length || variants.includes(variantOf(file));
-  const pages = [...named].filter(isAuditedPage).filter(selected);
+  const pages = [...named].filter(isAuditedPage).filter((file) => !isFrontPage(file, readFileSync(file, "utf8"))).filter(selected);
   if (!pages.length) {
     if (missing.length) return 1;
     console.log(variants.length && named.size ? `no page under that path declares the variant ${variants.join(" · ")}`
-      : named.size ? "no page under that path — a sample, a template and a bundled copy are not audited as pages"
+      : named.size ? "no page under that path — a sample, a template and a bundled copy are not audited as pages, nor is a README.md or CONCEPT.md outside docs/ that carries no head"
       : "no document under that path");
     return 0;
   }
