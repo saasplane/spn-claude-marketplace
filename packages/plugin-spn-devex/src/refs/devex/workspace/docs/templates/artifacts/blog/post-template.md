@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/blog/post-template.md",
         "section": null,
-        "seen": "c8a5896a"
+        "seen": "af29969e"
       }
     ]
   },
@@ -87,7 +87,7 @@
 | Read | Gives |
 | --- | --- |
 | the changelog's release records it draws on | what shipped, and when |
-| the workstream's approach page, its Why and its decisions | why it was done that way |
+| the workstream's Overview, its Why and its decisions | why it was done that way |
 | the brief the developer gave, word for word | the point the post makes |
 
 ## Body
@@ -96,7 +96,7 @@
 
 ### The problem
 
-<!-- Heading: none. From: the approach's Why. Blocks: the cover is the page's own file in
+<!-- Heading: none. From: the workstream's Why. Blocks: the cover is the page's own file in
      `assets/covers/<slug>.*`, never a block; then a paragraph, what was wrong for the people it serves; a
      quote (`> text`) where a person said it best. Reader gets: why they should
      care. -->
@@ -113,4 +113,4 @@
 
 ### Further sections
 
-<!-- Heading: free, level 2. From: the approach's decisions and the release. Blocks: any content block. Divide: one section is one idea the reader needs; split a section of two ideas or of more than about six blocks; join a one-sentence section to its neighbour; run them in the order the reader needs them. Leave out when the three parts say it all. -->
+<!-- Heading: free, level 2. From: the workstream's decisions and the release. Blocks: any content block. Divide: one section is one idea the reader needs; split a section of two ideas or of more than about six blocks; join a one-sentence section to its neighbour; run them in the order the reader needs them. Leave out when the three parts say it all. -->

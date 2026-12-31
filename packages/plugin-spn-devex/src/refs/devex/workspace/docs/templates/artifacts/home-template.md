@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/home-template.md",
         "section": null,
-        "seen": "f4c580a5"
+        "seen": "6c9d6d61"
       }
     ]
   },
@@ -53,7 +53,7 @@
         "authors"
       ],
       "SURFACE": [
-        "an area for each language, with where to start in it"
+        "a door for each language, with where to start in it"
       ],
       "INSIGHTS": [
         "search",
@@ -138,4 +138,4 @@
 | HELP | the search bar, the categories and the `picks` |
 | CHANGELOG, BLOG | the newest pages, from the `feed` |
 | INSIGHTS | the doors above, from the workspace's data |
-| SURFACE | an area for each language |
+| SURFACE | a door for each language |

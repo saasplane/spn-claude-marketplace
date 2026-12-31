@@ -31,7 +31,7 @@
     },
     {
       "id": "one",
-      "do": "Run only one heavy run at a time",
+      "do": "Run one heavy run at a time, unless the developer says the machine is free",
       "command": null,
       "rule": null
     },
@@ -77,7 +77,7 @@ A change is built and is to be proved. A tier runs once, under a run name.
 1. Choose a fresh run name.
 2. Run each tier the node owes once with `spnutils apps test <tier> <run> <package>`.
 3. Read each result whole and name any case that did not run.
-4. Never run two heavy runs at once.
+4. Run one heavy run at a time, unless the developer says the machine is free.
 5. Stamp the rows the run proved.
 
 ## Done when

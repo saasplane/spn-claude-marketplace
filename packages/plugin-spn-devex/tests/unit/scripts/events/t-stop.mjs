@@ -664,7 +664,7 @@ console.log("\n=== handover — the template's fields, and a fence that quotes t
     console.log(`  ${sentBack ? "PASS" : "FAIL"}  [MKT.HOOKS.438] known-bad: a block without \`state:\` is sent back, naming it and the nine labels in the book's order${sentBack ? "" : ` — got ${JSON.stringify(noState)}`}`);
     n += 1;
     const template = readFileSync(resolve(PLUGIN, "src", "refs", "devex", "workspace", "docs", "templates", "workstream", "handover-template.md"), "utf8");
-    const own = /```text\n([\s\S]*?)\n```/.exec(template)?.[1] ?? "";
+    const own = /```text\n(continue:[\s\S]*?)\n```/.exec(template)?.[1] ?? "";
     // Its placeholders filled in as the writer would, every value left where the template puts it.
     const filled = own.replace(/\{\{next NNN-subject\}\}/g, "032-next").replace(/\{\{NNN-subject\}\}/g, "031-probe").replace(/N\{\{nnn\}\}|\{\{arc\}\}/g, "N001").replace(/\{\{[^}]*\}\}/g, "x");
     const labelsOf = filled.split("\n").filter((line) => /^[a-z ]+:/.test(line)).map((line) => line.split(":")[0]);

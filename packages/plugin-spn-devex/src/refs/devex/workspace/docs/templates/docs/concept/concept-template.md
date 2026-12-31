@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/concept/concept-template.md",
         "section": null,
-        "seen": "18136dc0"
+        "seen": "27212c2f"
       }
     ]
   },
@@ -79,7 +79,7 @@
       {
         "heading": "Domains",
         "required": true,
-        "note": "What the node holds: a lead sentence, one map of the domains, and one card for each domain with its one line and its link. Where the node divides into areas, each area is a ### section with its sentence and its cards.",
+        "note": "What the node holds: a lead sentence, one map of the domains, and one card for each domain with its one line and its link. Where its domains divide into subdomains, each domain is a ### section with its sentence and a card for each subdomain.",
         "depth": {
           "lines": 3
         },
@@ -91,12 +91,12 @@
             },
             "heading": {
               "pattern": null,
-              "from": "one area, when the node divides into areas"
+              "from": "one domain, when the domains divide into subdomains"
             },
             "divide": {
-              "one": "one area of the node",
+              "one": "one domain of the node",
               "split": "when it holds two things a reader looks up separately",
-              "merge": "an area of one sentence joins its neighbour",
+              "merge": "a domain of one sentence joins its neighbour",
               "order": "the order the reader works"
             },
             "depth": {

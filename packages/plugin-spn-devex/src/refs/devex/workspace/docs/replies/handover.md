@@ -15,14 +15,14 @@
 
 # Reply: the handover
 
-A handover is the construct's handover moment: `## ✈️ Handing over <arc> (<title>)`, what was delivered and learned, the fenced handover block the Stop hook asks for (continue, model, read first, pins, state, live now, done when, do not touch, open), and the paragraph that says where the next window picks up. It is written to the arc's log.
+A handover is the construct's handover moment: `## ✈️ Handing over <title>`, what was delivered and learned, the fenced block that `spn-devex workstream handover <workstream>` prints from the records, copied whole, and the paragraph that says where the next window picks up. The command keeps the block on the workstream's record. A workstream of the old shape hands over under `## ✈️ Handing over <arc> (<title>)`, with its nine labels (continue, model, read first, pins, state, live now, done when, do not touch, open), and its block goes to the arc's log.
 
 ```text
-## ✈️ Handing over <arc> (<title>)
+## ✈️ Handing over <title>
 ### 📦 What we delivered
 ### 🧠 What we learned
 &nbsp;
-<the fenced handover block>
+<the block, in a fence of its own>
 &nbsp;
 <where the next window picks up, and the ask to retire this window. Thank you 👍>
 ```
