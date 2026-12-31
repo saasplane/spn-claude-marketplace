@@ -11,7 +11,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Opening welcome",
-        "seen": "b8162d01"
+        "seen": "33103070"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -113,8 +113,8 @@ judgment gate*).
 
 ## A session opens on the welcome, then one status line
 
-**The first reply of every new window opens with the whole welcome, whatever the prompt, and then the status line, with one clock line under it where the workspace names the developer's timezone — MUST** (`RULE.DEVEX.AGENT.164` · MUST · check:stop) (`DEC.DEVEX.WORKSPACE.045`).
-A window is new when the developer starts it or clears it; a compaction or a resume continues a window whose first reply was already given. The welcome costs about 2,000 tokens at the start of each window. The session-start hook prints it. It has four forms. A first visit is a heading that greets the developer by name, the tagline, 🤖 who the agent is, 🧭 how the work goes from the first idea to a running product, and 👥 the voices it brings into a conversation, then the status line and the clock line. A return is the heading *Welcome back*, the status line and the clock line, and nothing more; after 6 hours or more away the heading adds *You've been away since HH:MM.* and the catch-up follows it as a list marked ✅ ⏳ ❓. A window opened on a handover is *Picking up where we left off*, with the workstream number and what's next, three list items and the clock line. A workspace that holds no workstream yet is greeted as new, *Let's build something great*, and any other as a return. In a builder's workspace, the one
+**The first reply of every new window opens with the whole welcome, whatever the prompt, and then the status line, with one clock line under it where the workspace names the developer's timezone, except that a window whose first message is a handover is welcomed short — MUST** (`RULE.DEVEX.AGENT.164` · MUST · check:stop) (`DEC.DEVEX.WORKSPACE.045`).
+A window is new when the developer starts it or clears it; a compaction or a resume continues a window whose first reply was already given. The welcome costs about 2,000 tokens at the start of each window. The session-start hook prints it. It has four forms. A first visit is a heading that greets the developer by name, the tagline, 🤖 who the agent is, 🧭 how the work goes from the first idea to a running product, and 👥 the voices it brings into a conversation, then the status line and the clock line. A return is the heading *Welcome back*, the status line and the clock line, and nothing more; after 6 hours or more away the heading adds *You've been away since HH:MM.* and the catch-up follows it as a list marked ✅ ⏳ ❓. A window opened on a handover (a pasted block, or *continue*, *handover* or *resume* with a workstream's name) is *Picking up where we left off*, with the workstream number and what's next, three list items (what was picked up and whether the model and pins match, what is live, what is next) and the clock line, with no tagline and no team lines. A workspace that holds no workstream yet is greeted as new, *Let's build something great*, and any other as a return. In a builder's workspace, the one
 `SPN_DEVEX_AGENT_WORKSPACE` names, the 👥 line also speaks up for the partners who build on what the builders publish: that view
 speaks for those people and is no seat on a partner's team. The
 plugin types it, so a partner's workspace shows the same words with no book in it. The 👥 line names the team's voices by function (`RULE.DEVEX.WORKSPACE.283` · MUST · check:stop).
