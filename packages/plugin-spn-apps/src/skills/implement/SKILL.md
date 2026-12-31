@@ -55,7 +55,7 @@ If the `ideate` skill ran, the design is already in the owning module's docs as 
 | **FE-only** | Surface change against an **unchanged** contract (page, component, nav, gating) | ui → test → docs |
 | **Full-stack** | Contract surface changes and a surface consumes it | docs → contract → ui on sample data → service → entry → join → test |
 
-A feature with a page draws its pages on sample data right after the contract, behind the same client the service will answer, so the page is seen and corrected before the service is written (`RULE.DEVEX.FUNCTION.148`).
+A feature with a page draws its pages on sample data right after the contract, behind the same client the service will answer, so the page is seen and corrected before the service is written (`RULE.DEVEX.FUNCTION.148` · MUST · skill:spn-devex/build).
 
 Gates before starting:
 
