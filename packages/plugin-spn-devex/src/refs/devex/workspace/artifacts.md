@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Site sources",
-        "seen": "45150f55"
+        "seen": "1fa767a5"
       }
     ],
     "decisions": [],
