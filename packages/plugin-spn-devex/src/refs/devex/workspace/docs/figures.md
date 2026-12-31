@@ -6,12 +6,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
         "section": "Closed figure set",
-        "seen": "1d36d087"
+        "seen": "043eec41"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
         "section": "Rendered unit trees",
-        "seen": "14736466"
+        "seen": "5db17426"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
@@ -101,6 +101,8 @@ Where the passage is unsure, these lines decide:
 **A figure is its `dg` block, and the drawing is an asset a site places** (`RULE.DEVEX.WORKSPACE.625` · MUST · skill:spn-devex/build). A seat file carries its figure as a fenced specification, and `docs figure draw --book` is the one drawer: it draws every `dg` block of the book into `docs/assets/figures/<spec-hash>.svg`, named by the hash of its spec and stamped with it (`data-spec-hash`). A site places that asset inline and never draws one; a missing asset or one stamped with another hash is refused with the command that draws it, and a drawing no block uses any more is removed by the next draw.
 
 **A wire carries no arrowhead** (`RULE.DEVEX.WORKSPACE.543` · MUST · check:doc-check). It is a solid 1px line with a soft corner of 8, and a reply is dashed.
+
+**Every docs figure follows one look, and you ask nothing before drawing one.** It is drawn at step M on the 928 column, still unless its spec's `motion` field says otherwise: `none` is the default, `draw-once` and `pulse` move wires, `focus-steps` lets the reader step through a `map` or a `chain`, and a page holds at most one step-through. One unit is in focus in a figure. A figure follows the paragraph that introduces it, never leads a section, and has no card or fill of its own. The drawer draws no people: a figure that needs a character is an authored SVG. The chapter's *Drawing look* holds the units, styles and sizes.
 
 **A skeleton is marked `"planned": true` at the top of its spec when its unit is not built yet.** A skeleton of a built unit is drawn without the mark, each part in its design-system name.
 
