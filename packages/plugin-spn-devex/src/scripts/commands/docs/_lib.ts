@@ -3612,6 +3612,53 @@ export function checkContractViews(file: string, src: string): Finding[] {
   return f;
 }
 
+/** A line that declares a named TypeScript type: an interface, a type alias, an enum or a class. */
+const TYPE_DECLARATION = /^[ \t]*(?:export[ \t]+)?(?:default[ \t]+)?(?:declare[ \t]+)?(?:abstract[ \t]+)?(?:const[ \t]+)?(?:interface|type|enum|class)[ \t]+([A-Z]\w*)[ \t]*(?=[<={]|extends\b|implements\b)/gm;
+
+/** The types the source of one repository declares: every `apps/<node>/src` and `packages/<node>/src`, generated and test files apart. */
+function typesDeclaredIn(repo: string): Set<string> {
+  const names = new Set<string>();
+  const walk = (dir: string): void => {
+    let entries;
+    try { entries = readdirSync(dir, { withFileTypes: true }); } catch { return; }
+    for (const entry of entries) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (entry.name !== "node_modules" && entry.name !== "dist" && entry.name !== "tests" && entry.name[0] !== ".") walk(full);
+      } else if (/\.tsx?$/.test(entry.name) && !entry.name.endsWith(".d.ts")) {
+        for (const found of readFileSync(full, "utf8").matchAll(TYPE_DECLARATION)) names.add(found[1]);
+      }
+    }
+  };
+  for (const holder of ["apps", "packages"]) {
+    let nodes;
+    try { nodes = readdirSync(join(repo, holder), { withFileTypes: true }); } catch { continue; }
+    for (const node of nodes) if (node.isDirectory()) walk(join(repo, holder, node.name, "src"));
+  }
+  return names;
+}
+
+/**
+ * A CAPABILITY PAGE DECLARES NO TYPE THE CODE HAS. A type written out again on the page is a second copy, and it goes stale
+ * with nothing to say so. The page names the type and what it is for, and keeps only the advice the code does not give.
+ * Only capability pages are read: a standard's example teaches a shape, and no code of its repository declares it.
+ */
+export function checkDeclaredTypes(file: string, src: string, declared: Map<string, Set<string>> = new Map()): Finding[] {
+  const f: Finding[] = [];
+  if (!file.endsWith(".md") || !/(?:^|\/)docs\/04-capabilities\//.test(resolve(file).replace(/\\/g, "/"))) return f;
+  const repo = repoOf(file);
+  if (!repo) return f;
+  for (const fence of src.matchAll(/^```(?:ts|tsx|typescript)\b[^\n]*\n([\s\S]*?)^```/gm)) {
+    for (const found of fence[1].matchAll(TYPE_DECLARATION)) {
+      if (!declared.has(repo)) declared.set(repo, typesDeclaredIn(repo));
+      if (!declared.get(repo)!.has(found[1])) continue;
+      const line = src.slice(0, fence.index! + fence[0].indexOf("\n") + 1 + found.index!).split("\n").length;
+      f.push({ check: "declared-type", grade: "RULE", file, message: `line ${line}: the page declares \`${found[1]}\`, a type the code already has — name it and say what it is for, and keep only the advice the code does not give` });
+    }
+  }
+  return f;
+}
+
 /** The pages that may name a workstream, an arc or a card: the workspace chapter, a workstream's own pages, the registers and the staging folders. */
 const escapeRegExp = (word: string): string => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const WORKSTREAM_WORDS_OK = new RegExp(
@@ -3656,6 +3703,8 @@ export function audit(paths: string[], workspace: string): Finding[] {
   const { enums: realized, shapes } = sourceDeclarations(workspace);
   const templates = process.env.SPN_TEMPLATES
     ?? bookTemplatesDir(join(workspace, "spn-foundation"));
+  // Each repository's declared types, read once and only where a capability page writes a declaration.
+  const declared = new Map<string, Set<string>>();
   for (const p of paths) {
     if (!isAuditedPage(p)) continue;
     const src = readFileSync(p, "utf8");
@@ -3689,6 +3738,7 @@ export function audit(paths: string[], workspace: string): Finding[] {
     findings.push(...checkProduced(p, src, block, workspace, templates));
     findings.push(...checkVocabulary(p, src, realized));
     findings.push(...checkContractViews(p, src));
+    findings.push(...checkDeclaredTypes(p, src, declared));
     findings.push(...checkReaderWords(p, src));
     // THE STATUS CHECK, WITH ITS WRITE TURNED OFF. A construct whose status differs from what its
     // behaviour rows derive is an audit finding, and the seat file is left as it is. Only that
