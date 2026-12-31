@@ -43,7 +43,7 @@ several of its clauses are **MUST**. This file exists because the plugins ship w
 book beside them. It restates the grammar for an agent that cannot open that chapter, and it
 must be kept in step with it. **When the two disagree, the book wins.** The book states that section for the approach page of the old workstream shape: a workstream of the new shape has no approach document, and its first page is the Overview, followed by a page for each domain it uses and by Delivery. The card's grammar is the same wherever the card is drawn.
 
-**Where this file says an arc or a row, a workstream of records says a change or an order.** There a decision is recorded and answered on the workstream (`workstream decision raise`, `decision answer`), and the arc's log, its preview and the approach page are the old shape's.
+**Where this file says an arc or a row, a workstream of records says a change or an order.** There a decision is recorded and answered on the workstream (`workstream decision raise`, `decision answer`), and the arc's log, its preview and the approach page are the old shape's. The card is held on the decision (`decision raise <workstream> --kind QUESTION --file card.json`; `decision raise <workstream> --template` prints one), and the site draws it under *Questions* while it is open. An answered one is drawn on no page: write the answer into the page it settles, then name that page with `decision land <decision-id> --in <page-id>`.
 
 ## It governs conversation, not just documents
 
