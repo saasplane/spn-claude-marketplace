@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
         "section": "The direction",
-        "seen": "1453c083"
+        "seen": "7efca396"
       }
     ]
   }
