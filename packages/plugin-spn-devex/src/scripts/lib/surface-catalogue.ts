@@ -83,8 +83,8 @@ function gapCases(g: Json): Json[] | null {
 }
 
 const SPEC_TOP = ["name", "extends", "domain", "references", "shared", "categories", "gaps"];
-/** A language may name the dataset its samples read (`"dataset": "atelier"`); a language that names none inherits its parent's. */
-const SPEC_OPTIONAL = ["dataset"];
+/** A language may name the dataset its samples read (`"dataset": "atelier"`); a language that names none inherits its parent's. Its `flows`, and a category's, are data a site draws (RULE.SUPPORT.SURFACE.714): these pages draw none. */
+const SPEC_OPTIONAL = ["dataset", "flows"];
 const DECISION_KEYS = ["source", "why", "values", "kinds"];
 const KINDS_KEYS = ["isPickAll", "pick", "customize", "add", "notUsed"];
 
@@ -151,6 +151,7 @@ export function checkSpec(raw: Json, outline: Outline): { spec: Spec | null; pro
       if (fresh) for (const k of ["family", "person", "from"]) if (typeof byPart[k] !== "string") problems.push(`\`categories.${cat}.${k}\`: a category of its own names its family, person and from`);
       for (const [k, d] of Object.entries(byPart)) {
         if (fresh && ["family", "person", "from"].includes(k)) continue;
+        if (k === "flows") continue;
         if (!styled.includes(k)) problems.push(`\`categories.${cat}.${k}\` is not a part (${styled.join(", ")})`);
         else decision(`categories.${cat}.${k}`, d, true);
       }
@@ -373,7 +374,17 @@ function kindLine(kind: Kind): string {
   return clean(kind.description || (g.chooseWhen as string) || "");
 }
 
-const CATALOG = "```catalog layout=LIST facts=AFTER_DESCRIPTION";
+const ITEMS = ":::items{view=rows}";
+const END = ":::";
+
+/** One record of a list: its name in bold, and its line after a dash where it has one. */
+const record = (title: string, line?: string): string => `- **${title}**${line ? ` — ${line}` : ""}`;
+
+/** One fact under a record. */
+const fact = (key: string, value: string): string => `  - ${key}: ${value}`;
+
+/** A block's attribute in the quotes its value leaves free. */
+const quoted = (value: string): string => (value.includes('"') ? `'${value.replace(/'/g, "’")}'` : `"${value}"`);
 
 /** A code in words: `CHILD_SECTION_WITH_POINTS` is "child section with points". */
 const inWords = (code: string): string => code.replace(/_/g, " ").toLowerCase();
@@ -386,22 +397,22 @@ function entryLines(kind: Obj): string[] {
   const out: string[] = [];
   const empty = (v: Json): boolean => v === undefined || v === null || v === "" || (isObj(v) && !Object.keys(v).length) || (Array.isArray(v) && !v.length);
   const placement = isObj(kind.placement) ? kind.placement : {};
-  for (const [key, value] of [["Units", kind.units], ["Placement", kind.placement], ["Style", kind.style]] as Array<[string, Json]>) if (!empty(value)) out.push(`  ${key}: \`${compact(value)}\``);
-  if (typeof kind.defaultCase === "string") out.push(`  Default case: ${inWords(kind.defaultCase)}`);
-  else if (Array.isArray(kind.cases) && kind.cases.length) out.push("  Default case: the kind's own arrangement");
-  if (typeof placement.level === "string" || typeof placement.level === "number") out.push(`  At level: ${typeof placement.level === "string" ? inWords(placement.level) : placement.level}`);
+  for (const [key, value] of [["Units", kind.units], ["Placement", kind.placement], ["Style", kind.style]] as Array<[string, Json]>) if (!empty(value)) out.push(fact(key, `\`${compact(value)}\``));
+  if (typeof kind.defaultCase === "string") out.push(fact("Default case", inWords(kind.defaultCase)));
+  else if (Array.isArray(kind.cases) && kind.cases.length) out.push(fact("Default case", "the kind's own arrangement"));
+  if (typeof placement.level === "string" || typeof placement.level === "number") out.push(fact("At level", `${typeof placement.level === "string" ? inWords(placement.level) : placement.level}`));
   if (Array.isArray(kind.order) && kind.order.length)
-    out.push(`  Order: ${kind.order.map((e) => (typeof e === "string" ? cap(inWords(e)) : isObj(e) ? `${cap(inWords(String(e.kind)))} (${inWords(String(e.case))})` : "")).join(" → ")}`);
+    out.push(fact("Order", kind.order.map((e) => (typeof e === "string" ? cap(inWords(e)) : isObj(e) ? `${cap(inWords(String(e.kind)))} (${inWords(String(e.case))})` : "")).join(" → ")));
   for (const c of (Array.isArray(kind.cases) ? kind.cases : []) as Obj[]) {
     const needs = c.status === "PLANNED" && c.missing ? ` Planned: needs ${clean(c.missing as string)}.` : "";
-    out.push(`  Case: ${cap(inWords(String(c.code)))} | ${clean(c.when ?? "")}${needs}`);
+    out.push(fact("Case", `${cap(inWords(String(c.code)))} | ${clean(c.when ?? "")}${needs}`));
   }
   return out;
 }
 
 /** A tab's list of kinds. `resolved` carries a language's states; the catalogue passes none and the rows are the stand-in's. */
 function kindList(part: string, kinds: Array<{ kind: Kind; state?: State; definedIn?: string; change?: string; was?: State }>, anchors?: { category: string; seen: Set<string> }): string {
-  const rows = [CATALOG];
+  const rows = [ITEMS];
   // The keys count across the whole list, one column each (RULE.DEVEX.WORKSPACE.576): where any row carries From or Change, every
   // row's config stands as one Config fact, so the list names three keys at most.
   const anyOwn = kinds.some(({ state, definedIn, change }) => (state === "INHERITED" && definedIn) || change);
@@ -410,31 +421,31 @@ function kindList(part: string, kinds: Array<{ kind: Kind; state?: State; define
     const whole = kind as unknown as Obj;
     const planned = anchors && whole.status === "PLANNED";
     const needs = anchors && whole.missing ? ` Planned: needs ${clean(whole.missing as string)}.` : "";
-    rows.push(kindName(kind) + (line || needs ? ` | ${line}${needs}`.replace(/^ \| $/, "") : ""));
+    rows.push(record(kindName(kind), `${line}${needs}`.trim()));
     // The catalogue gives each kind's entry an anchor, `<category>-<kind>` in lower case with hyphens, which a sample's note links to; a kind that stands in a second part of a category keeps the first part's.
     const anchor = anchors ? `${anchors.category}-${kind.code}`.toLowerCase().replace(/[^a-z0-9]+/g, "-") : "";
-    if (anchor && !anchors!.seen.has(anchor)) { anchors!.seen.add(anchor); rows.push(`  Anchor: ${anchor}`); }
+    if (anchor && !anchors!.seen.has(anchor)) { anchors!.seen.add(anchor); rows.push(fact("Anchor", anchor)); }
     const facts = configFacts(part, kind);
     // The first fact that is only tags is the row's badge, so the state stands in it beside the code.
-    rows.push(`  ${facts[0][0]}: ${facts[0][1]}${state ? ` [${state}]` : ""}${planned ? " [PLANNED]" : ""}`);
+    rows.push(fact(facts[0][0], `${facts[0][1]}${state ? ` [${state}]` : ""}${planned ? " [PLANNED]" : ""}`));
     // A LIST HOLDS UP TO THREE FACTS BESIDE ITS BADGE (RULE.DEVEX.WORKSPACE.576): with From or Change on the row, the config stands as one fact.
     const own: Array<[string, string]> = [];
     if (state === "INHERITED" && definedIn) own.push(["From", `${definedIn}${was && was !== "PICKED" ? ` (${was.toLowerCase().replace("_", " ")})` : ""}`]);
     if (change) own.push(["Change", clean(change)]);
     const config = facts.slice(1);
     const merged: Array<[string, string]> = anyOwn && config.length ? [["Config", config.map(([k, v]) => `${k} ${v}`).join(" · ")]] : config;
-    for (const [k, v] of [...own, ...merged]) rows.push(`  ${k}: ${v}`);
-    for (const [k, v] of guidanceLines(kind)) rows.push(`  ${k}: ${v}`);
+    for (const [k, v] of [...own, ...merged]) rows.push(fact(k, v));
+    for (const [k, v] of guidanceLines(kind)) rows.push(fact(k, v));
     if (anchors) rows.push(...entryLines(whole));
   }
-  rows.push("```");
+  rows.push(END);
   return rows.join("\n");
 }
 
 /** An empty part is one row of the list: "None defined yet" and, after it, the part's own reason. */
 function emptyList(none: string | undefined): string {
   const [head, ...rest] = (none ?? "none defined yet").split(": ");
-  return `${CATALOG}\n${cap(head)}${rest.length ? ` | ${rest.join(": ")}` : ""}\n\`\`\``;
+  return [ITEMS, record(cap(head), rest.join(": ")), END].join("\n");
 }
 
 /** A value on one line, with a space after each comma outside a string so a long one can wrap. */
@@ -442,20 +453,21 @@ const compact = (v: Json): string => (typeof v === "string" ? v : JSON.stringify
 
 /** A part's values under its list: one row a key, tagged OWN or INHERITED; the part's why stands once, in its source line. */
 function valueList(values: ResolvedValue[]): string {
-  const rows = [CATALOG];
+  const rows = [ITEMS];
   for (const v of values) {
-    rows.push(keyInWords(v.key));
-    rows.push(`  Source: [${v.source}]`);
-    if (v.source === "INHERITED") rows.push(`  From: ${v.definedIn}`);
-    rows.push(`  Value: \`${clean(compact(v.value))}\``);
+    rows.push(record(keyInWords(v.key)));
+    rows.push(fact("Source", `[${v.source}]`));
+    if (v.source === "INHERITED") rows.push(fact("From", `${v.definedIn}`));
+    rows.push(fact("Value", `\`${clean(compact(v.value))}\``));
   }
-  rows.push("```");
+  rows.push(END);
   return rows.join("\n");
 }
 
 /** A group is one panel: its name and one line, holding one tabs block, a tab to a part. */
 function groupPanel(name: string, description: string, tabs: Array<{ label: string; body: string }>): string {
-  return `~~~group ${name} | ${description}\n~~~tabs look=LINE\n${tabs.map((t) => `--- ${t.label}\n${t.body}`).join("\n")}\n~~~\n~~~`;
+  const body = tabs.map((t) => `::::tab[${t.label}]\n${t.body}\n::::`).join("\n");
+  return `::::::panel[${name}]{description=${quoted(description)}}\n:::::tabs{look=line}\n${body}\n:::::\n::::::`;
 }
 
 /** The Shared panel of the catalogue: a tab for each part, with the value keys a language sets it under. */
@@ -464,7 +476,7 @@ function catalogueShared(outline: Outline): string {
   const tabs = group.parts.map((p) => {
     const seen: string[] = [];
     for (const keys of Object.values(p.values)) for (const k of keys) if (!seen.includes(k)) seen.push(k);
-    return { label: p.title, body: `${CATALOG}\n${p.title} | ${cap(p.description)}. Values only, set by each language\n  Value keys: ${seen.map((k) => `\`${k}\``).join(" ")}\n\`\`\`` };
+    return { label: p.title, body: [ITEMS, record(p.title, `${cap(p.description)}. Values only, set by each language`), fact("Value keys", seen.map((k) => `\`${k}\``).join(" ")), END].join("\n") };
   });
   return groupPanel("Shared", clean(group.description), tabs);
 }
@@ -478,7 +490,7 @@ function languageShared(outline: Outline, shared: ResolvedPart[]): string {
 
 /** Who fills a part, as a one-row list: the source as a tag and the part's why as its words. */
 function sourceLine(p: ResolvedPart): string {
-  return `${CATALOG}\nSource of this part${p.why ? ` | ${clean(p.why)}` : ""}\n  Filled by: [${p.source}]\n\`\`\``;
+  return [ITEMS, record("Source of this part", p.why ? clean(p.why) : ""), fact("Filled by", `[${p.source}]`), END].join("\n");
 }
 
 /** The catalogue: Shared, then each category's heading with its Structure and Style panels, then the JSON in a fold. */
@@ -487,7 +499,7 @@ export function renderCatalogue(catalogue: Catalogue, jsonPath: string): string 
   const out: string[] = [catalogueShared(outline), ""];
   for (const [cat, byPart] of Object.entries(catalogue.categories)) {
     const seen = new Set<string>();
-    out.push(`### ${cat} — ${clean(outline.categories[cat].description.split(", who")[0])}`, "");
+    out.push(`### ${cat}`, "", `${cap(clean(outline.categories[cat].description.split(", who")[0]))}.`, "");
     for (const g of outline.groups.filter((g) => g.code !== "SHARED")) {
       const tabs = g.parts.map((p) => {
         const kinds = byPart[p.code];
@@ -509,11 +521,11 @@ export function renderLanguage(catalogue: Catalogue, resolved: Resolved, opts: {
   const refs = spec.references.map((r) => clean((r.id ?? r.url ?? JSON.stringify(r)) as string));
   // The panel's title carries the language's name and its line who reads the product (RULE.DEVEX.WORKSPACE.576).
   const product = clean(spec.domain.product) + (spec.domain.reads ? `, read by ${clean(spec.domain.reads)}` : "");
-  const panel = [CATALOG, `${spec.name} | ${product}`, `  Extends: ${parent}`,
-    `  Records: ${spec.domain.records.map(clean).join(", ") || "none"}`, `  References: ${refs.join(", ") || "none"}`, "```"].join("\n");
-  out.push(`~~~group Language | ${clean(spec.name)}\n${panel}\n~~~`, "", languageShared(outline, resolved.shared), "");
+  const panel = [ITEMS, record(spec.name, product), fact("Extends", parent),
+    fact("Records", spec.domain.records.map(clean).join(", ") || "none"), fact("References", refs.join(", ") || "none"), END].join("\n");
+  out.push(`::::panel[Language]{description=${quoted(clean(spec.name))}}\n${panel}\n::::`, "", languageShared(outline, resolved.shared), "");
   for (const cat of resolved.categories) {
-    out.push(`### ${cat.code} — ${clean(cat.description.split(", who")[0])}${cat.fresh ? " (a category of its own)" : ""}`, "");
+    out.push(`### ${cat.code}`, "", `${cap(clean(cat.description.split(", who")[0]))}.${cat.fresh ? " It is a category of its own." : ""}`, "");
     if (cat.wholly) { out.push(`Inherited whole from ${spec.extends}: this language says nothing here.`, ""); continue; }
     for (const g of outline.groups.filter((g) => g.code !== "SHARED")) {
       const tabs = g.parts.map((p) => {
@@ -524,12 +536,16 @@ export function renderLanguage(catalogue: Catalogue, resolved: Resolved, opts: {
       out.push(groupPanel(g.title, clean(g.description), tabs) + "\n");
     }
   }
-  const gaps = Object.entries({ notInTheLanguage: "Not in the language", designSystemGaps: "Design system gaps", whatTheAgentMustAsk: "What the agent must ask" })
+  const gaps = Object.entries({ notInTheLanguage: "Not in the language", designSystemGaps: "Design system gaps", whatTheAgentMustAsk: "Questions to ask" })
     .map(([key, label]) => {
       const cases = gapCases(spec.gaps[key]) ?? [];
       const g = spec.gaps[key];
       const why = isObj(g) && typeof g.why === "string" ? clean(g.why) : "";
-      return { label, body: `${CATALOG}\n${cases.length ? cases.map((c) => clean(typeof c === "string" ? c : JSON.stringify(c))).join("\n") : `None${why ? ` | ${why}` : ""}`}\n\`\`\`` };
+      const rows = cases.map((c) => {
+        const [title, ...rest] = clean(typeof c === "string" ? c : JSON.stringify(c)).split(" | ");
+        return record(title, rest.join(" | "));
+      });
+      return { label, body: [ITEMS, ...(rows.length ? rows : [record("None", why)]), END].join("\n") };
     });
   out.push(groupPanel("Gaps", "what the language leaves to a person, the design system or the agent", gaps) + "\n");
   out.push(`\`\`\`json file=docs/${opts.specPath} fold`, "```");

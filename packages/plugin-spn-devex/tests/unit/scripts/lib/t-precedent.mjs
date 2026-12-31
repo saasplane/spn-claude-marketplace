@@ -29,6 +29,11 @@ console.log("=== what a register and the rules index hold");
   ok("[MKT.SCRIPTS.316] a rule is read with its heading and its short line", rulesIn(rules)[0].text.includes("moment it is raised") && rulesIn(rules)[0].text.includes("Record each suggestion"));
 }
 
+{
+  const [card] = decisionsIn("### D19 Platform key\n\nIs the reserved key enforced by the driver?\n", "register");
+  if (card?.id !== "D19" || !card.text.includes("enforced by the driver")) { console.log("  FAIL  a card headed by its name carries the question under it", JSON.stringify(card)); process.exit(1); }
+  console.log("  PASS  a card headed by its name carries the question under it");
+}
 const candidates = [...decisionsIn(register, "register"), ...rulesIn(rules)];
 
 console.log("\n=== a subject finds what speaks to it");
