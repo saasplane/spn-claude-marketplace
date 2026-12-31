@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/05-measures.md",
-        "seen": "e8a66294"
+        "seen": "f83c7181"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/05-measures/",
@@ -33,7 +33,7 @@ Read this before you write a goal, a lens file or a report. Teams use words like
 | Direction | `better` | UP, DOWN or NONE: which way a change is good news |
 | Catalogue | `SPAnalyticsCatalogue` | the organisation's one list of KPIs, each defined once |
 | Count digest | — | a short fingerprint of how a KPI was counted (its counting and unit), written on each run line |
-| Break | — | the point in a trend where a KPI's digest differs from the current catalogue's |
+| Break | — | the point where a KPI's counting changed, so the readings before it are not compared with those after |
 | Lens | — | the viewpoint that names a measure, as its lens file does: Finance, Sales, Support and Business are lenses |
 
 ## The rules
@@ -46,11 +46,11 @@ Read this before you write a goal, a lens file or a report. Teams use words like
 
 **A target lives in goals, as `RULE.SUPPORT.PRODUCT.021` says, and never in a measure's definition** (`RULE.SUPPORT.ANALYTICS.023` · MUST · skill:spn-devex/build).
 
-**An organisation defines every KPI once, in one catalogue** (`RULE.SUPPORT.ANALYTICS.037` · MUST · skill:spn-devex/report). The catalogue is one record type, `WORKSPACE_KPI` of the workspace's own dataset, with a file for each KPI under its `records/workspace-kpi/` folder, and no version and no archive folder. Each entry holds the KPI's name and how it is counted, its unit and format, its direction `better`, its bands, its owning function `groupCode` (one catalogue group for each function), its dimensions, and its collector: the `source` it reads, its `interval` and its `audience`, and a `budget` where a release bound is held. A release budget is no target, so it sits in the catalogue and never in a goal (53 D9).
+**An organisation defines every KPI once, in one catalogue** (`RULE.SUPPORT.ANALYTICS.037` · MUST · skill:spn-devex/report). The catalogue is one record type, `WORKSPACE_KPI` of the workspace's own dataset, with a file for each KPI under its `records/workspace-kpi/` folder, and no version and no archive folder. Each entry holds the KPI's `name`, a `description` where the name does not say what it measures, its `unit`, its `direction` (`UP` or `DOWN`), its owning function `functionId`, the stage it becomes active `activeStage`, and its collector: the `source` it reads, its `interval` and its `audience`, and a `budget` where a release bound is held. A release budget is no target, so it sits in the catalogue and never in a goal (53 D9). How a figure is counted and the dimensions it splits by stand on the catalogue and its metrics, not on the KPI.
 
 **A KPI's catalogue entry names its collector** (`RULE.SUPPORT.ANALYTICS.042` · MUST · skill:spn-devex/report): the `source` it reads, the `interval` it is read on and the `audience` its readings describe, and a measure with a performance or accessibility budget states the `budget` there. A reading carries its `audience` and its build origin in `build`: a real release, `LOCAL` or `LOCAL_DIRTY`. An entry whose collector is not built is still written, its `source` reading *None yet*, and the check flags it as unsourced rather than letting a number stand in.
 
-**A reading is graded against the current bands, and a change of counting shows as a break** (`RULE.SUPPORT.ANALYTICS.038` · MUST · skill:spn-devex/report). Each run line records a count digest for every KPI it measured. Where a digest differs from the current catalogue's, the trend shows a break for that KPI alone, worded "counted differently from <date>". Bands and direction change freely.
+**A reading is compared with its target and budget as they stand, and a change of counting is a break** (`RULE.SUPPORT.ANALYTICS.038` · MUST · skill:spn-devex/report). The catalogue grades no reading. A reading is compared with the goal's target and the KPI's `budget`, each as it stands now. Each run line records a count digest for every KPI it measured. Where a digest differs from the current catalogue's, that KPI alone has a break. No page draws the break yet: a trend runs on across it.
 
 **A source code names its family, and REPO, NODE and TEAM are dimensions** (`RULE.SUPPORT.ANALYTICS.039` · MUST · skill:spn-devex/report). DevEx measures use `DVX.PROGRESS`, `DVX.SETUP`, `DVX.CODE`, `DVX.DOCS`, `DVX.TEST_RUNS`, `DVX.DELIVERY` and `DVX.WORK`, a product's KPI keeps its module's code, and a KPI the organisation defines for a function starts with the reserved `KPI.`. REPO, NODE and TEAM are dimensions in the DevEx group of the standard catalogue. `DVX.WORK` and `DVX.DELIVERY` are built from the usage lines of the workstream chapter, each one day, person and stage with the workstream's id and the deliverable the work served, kept in the shared dataset of the organization's workstreams; `report refresh` reads them. Their totals, time open, agent hours and cost, show on the Insights site only, cut by workstream, deliverable and stage, and no workstream page shows them. Team, function, product and goal are joined from the organization model when a reading is made and never stored on a line.
 

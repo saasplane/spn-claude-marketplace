@@ -405,7 +405,7 @@ You never write this page. The site draws it for any run from the run's own file
 - **Each dashboard type runs its own sections, and only the last date measured stands** (`RULE.DEVEX.WORKSPACE.769` · MUST · skill:spn-devex/report)
 - **A measure whose source has not landed reads "not measured yet" and raises no card, as [RULE.DEVEX.FUNCTION.110](../../../01-devex/01-lifecycle/06-measure.md#named-sources) says** (`RULE.SUPPORT.ANALYTICS.022` · MUST · skill:spn-devex/report)
 - **An organisation defines every KPI once, in one catalogue** (`RULE.SUPPORT.ANALYTICS.037` · MUST · skill:spn-devex/report)
-- **A reading is graded against the current bands, and a change of counting shows as a break** (`RULE.SUPPORT.ANALYTICS.038` · MUST · skill:spn-devex/report)
+- **A reading is compared with its target and budget as they stand, and a change of counting is a break** (`RULE.SUPPORT.ANALYTICS.038` · MUST · skill:spn-devex/report)
 - **A source code names its family, and REPO, NODE and TEAM are dimensions** (`RULE.SUPPORT.ANALYTICS.039` · MUST · skill:spn-devex/report)
 - **A KPI's catalogue entry names its collector: the `source` it reads, the `interval` it is read on and the `audience` its readings describe, and a measure with a performance or accessibility budget states the `budget` there** (`RULE.SUPPORT.ANALYTICS.042` · MUST · skill:spn-devex/report)
 - **A run's detail stays outside git, and the dataset keeps only its summary** (`RULE.SUPPORT.APPS.370` · MUST · skill:spn-devex/report)

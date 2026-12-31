@@ -90,7 +90,7 @@ export const CARD_TEMPLATE = {
   why: "<why the question exists: the goal or the requirement it serves>",
   what: "<what is true today, citing what you read: a file and line such as scripts/commands/workstream/decision.ts:68, or a fact id such as f9>",
   viewsLead: "<one line saying whose views follow and what they were asked>",
-  views: [{ lens: "<a lens: strategy, lead, architect, server-dev, web-dev, qa, infra, product, ux, ui, marketing, voice, sales, business, growth, support, finance, trust, data, ai, partner>", text: "<what that lens said>", made: "FRESH | SPOKEN", words: "<the file under notes/<arc>/work/ that holds a FRESH view's whole words>" }],
+  views: [{ lens: "<a lens: strategy, lead, architect, server-dev, web-dev, qa, infra, product, ux, ui, marketing, voice, sales, business, growth, support, finance, trust, data, ai, partner>", text: "<what that lens said>", made: "FRESH | SPOKEN", words: "<older format only: the file under notes/<arc>/work/ that holds a FRESH view's whole words>" }],
   options: [
     { key: "A", does: "<what it does>", costs: "<what it costs>", leaveIt: true, code: "<a few lines, only what differs, where the card is about CODE>" },
     { key: "B", does: "<what it does>", costs: "<what it costs>" },

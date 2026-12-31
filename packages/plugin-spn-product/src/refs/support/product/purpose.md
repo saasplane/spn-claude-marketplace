@@ -14,7 +14,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
         "section": "The Purpose pages",
-        "seen": "ccaa1ee4"
+        "seen": "393b746a"
       }
     ]
   }

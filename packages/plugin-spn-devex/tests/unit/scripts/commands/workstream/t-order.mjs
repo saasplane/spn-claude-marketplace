@@ -144,9 +144,18 @@ console.log("\n=== the command writes the dataset");
   ok("[MKT.SCRIPTS.764] red: a brief names a model of the set", badModel.code !== 0 && /--model/.test(badModel.out), badModel.out);
   const briefed = run("brief", "51-x-O1", "--model", "sonnet", "--limits", "this repo only; stop at 150k context");
   const text = readFileSync(join(records, "workstreams-order", "51-x-O1", "brief.md"), "utf8");
+  ok("[RULE.DEVEX.WORKSPACE.262] the brief says where a helper's scratch stays and what must outlive the work", /scratch folder, outside every repository, and is never committed/.test(text) && /goes into this report or the order's patch/.test(text), text);
   ok("[MKT.SCRIPTS.764] green: the brief names the steps, the patch entries with their form and the limits", briefed.code === 0 && read().brief === "file:brief.md" && /WRITE/.test(text) && /GENERATE · `build` · form: generated/.test(text) && /stop at 150k/.test(text), briefed.out + text);
   const folded = run("report", "write", "51-x-O1", report);
   ok("[MKT.SCRIPTS.764] green: the report folds into the order, its commits join the ledger and its unnamed list is shown", folded.code === 0 && read().report === "file:report.md" && read().ledger.some((l) => l.commit === "abcdef1") && /the Offers construct/.test(folded.out), folded.out);
+  const ws = (...args) => cli(root, ["workstream", "report", "write", ...args], { GIT_CONFIG_GLOBAL: gitconfig });
+  const own = join(records, "workstreams-order", "51-x-O1", "report.md");
+  writeFileSync(own, "---\npart: \"51-x-O1\"\noutcome: \"landed\"\nproof: \"unit green\"\ncommits: [\"abcdef2\"]\n---\n");
+  const byId = ws("51-x-O1");
+  ok("[RULE.DEVEX.WORKSPACE.262] `report write` with an order id folds the report held in the order's own folder", byId.code === 0 && read().ledger.some((l) => l.commit === "abcdef2"), byId.out);
+  writeFileSync(own, "---\npart: \"51-x-O1\"\noutcome: \"landed\"\nproof: \"unit green\"\ncommits: [\"abcdef3\"]\n---\n");
+  const byPath = ws(own);
+  ok("[RULE.DEVEX.WORKSPACE.262] `report write` with a file of the order's folder folds it into that order", byPath.code === 0 && read().ledger.some((l) => l.commit === "abcdef3"), byPath.out);
   writeFileSync(report, "---\npart: \"51-x-O1\"\n---\n");
   ok("[MKT.SCRIPTS.764] red: a report with no outcome or proof is refused", run("report", "write", "51-x-O1", report).code !== 0);
 }

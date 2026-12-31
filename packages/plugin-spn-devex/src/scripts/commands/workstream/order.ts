@@ -356,10 +356,18 @@ function briefRun(args: string[]): number {
 function reportRun(args: string[]): number {
   const words = readWords(args);
   if (words.paths[0] !== "write") throw new UsageFault("takes `write <order-id> <report.md>`.");
+  return foldOrderReport(words.paths[1], words.paths[2]);
+}
+
+/**
+ * Folds a report into one order of the dataset. With no file named it reads the order's own `report.md`. `workstream report write`
+ * reads a report of a workstream of records through this too, so the two commands cannot differ.
+ */
+export function foldOrderReport(id: string | undefined, named?: string): number {
   const { records, login } = where();
-  const order = orderNamed(records, words.paths[1]);
-  const file = words.paths[2];
-  if (!file || !existsSync(file)) throw new UsageFault("needs the report file the helper wrote.");
+  const order = orderNamed(records, id);
+  const file = named ?? join(orderDir(records, order.id), "report.md");
+  if (!existsSync(file)) throw new UsageFault(named ? "needs the report file the helper wrote." : `finds no report at \`${file}\`.`);
   claimedBy(order, login);
   const text = readFileSync(file, "utf8");
   const meta = frontMatter(text);

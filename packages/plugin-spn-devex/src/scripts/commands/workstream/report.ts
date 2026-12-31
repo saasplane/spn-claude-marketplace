@@ -3,6 +3,12 @@
 //           RULE.DEVEX.WORKSPACE.488, a suggestion belongs to an arc, as a card does, and the arc's sheet cites it
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
+//   spn-devex workstream report write <order-id> [<report.md>]
+//   spn-devex workstream report write <path/to/workstreams-order/<order-id>/report.md>
+//
+// A WORKSTREAM OF RECORDS keeps an order's report in the order's own folder. With an order id, or a file in that folder, the report
+// folds into the order, as `order report write` does. The two forms below are for a workstream in the older format, of arcs and notes.
+//
 //   spn-devex workstream report write [<workstream>] <notes/<arc>/orders/<row>.report.md>
 //   spn-devex workstream report write <workstream>/<arc> <part-id> [--run <name>]
 //
@@ -33,9 +39,13 @@ import { namedRun, worst } from "../../../../../plugin-support-lib/src/lib/runs.
 import { logFiles, telemetryFolder } from "../../../../../plugin-support-lib/src/lib/debug-store.ts";
 import { USAGE_LOG } from "../../lib/usage.ts";
 import { isFullRun, nextStep, renameGo, save } from "./go.ts";
+import { foldOrderReport } from "./order.ts";
 import { renameFirstRead } from "./sheet.ts";
 import { readSplit } from "../debug/cost.ts";
 import { refusalsOf } from "./close.ts";
+
+/** An order's id in the dataset, `<workstream>-O<n>`. */
+const ORDER_ID = /^\d+-[a-z0-9-]+-O\d+$/;
 
 export const describe = "a child's hand-back, folded into its row from the report's front matter";
 
@@ -175,6 +185,10 @@ function write(args: string[]): number {
   const words = readWords(args, { run: VALUE });
   const [first, second, ...more] = words.paths;
   if (more.length || !first) throw new UsageFault("takes a report, after its workstream where it is named from there, or an arc and a part: `report write <workstream>/<arc> <part-id> [--run <name>]`.");
+  // AN ORDER OF THE DATASET keeps its report in its own folder; nothing under `arcs/` or `notes/` is read for it.
+  const inFolder = /\/workstreams-order\/([^/]+)\/[^/]+\.md$/.exec(resolve(second ?? first).split("\\").join("/"));
+  const orderId = ORDER_ID.test(first) ? first : inFolder?.[1];
+  if (orderId) return foldOrderReport(orderId, ORDER_ID.test(first) ? second : resolve(second ?? first));
   // THE SECOND FORM NAMES A PART, NOT A FILE: with no report saved for it, the report is written here and folded.
   const byPart = !!second && !second.endsWith(".md") && !existsSync(resolve(second));
   let path: string;
@@ -261,5 +275,5 @@ function write(args: string[]): number {
 }
 
 export const actions: Record<string, Action> = {
-  write: { describe: "fold a child's report into its row: state, proof, commits, follow-ups; with an arc and a part id and no report file it writes the report itself from the plan, the commits since the part started and the named run", usage: "[<workstream>] <report.md> | <workstream>/<arc> <part-id> [--run <name>]", run: write },
+  write: { describe: "fold a child's report into its order, or in a workstream of the older format into its row: state, proof, commits, follow-ups; there, with an arc and a part id and no report file it writes the report itself from the plan, the commits since the part started and the named run", usage: "<order-id> [<report.md>] | [<workstream>] <report.md> | <workstream>/<arc> <part-id> [--run <name>]", run: write },
 };
