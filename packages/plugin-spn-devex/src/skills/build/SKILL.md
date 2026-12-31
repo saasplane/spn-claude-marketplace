@@ -268,7 +268,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **A page speaks to you, never about "the developer"** (`RULE.DEVEX.WORKSPACE.599` · MUST · skill:spn-devex/build)
 - **A house word is explained where a page first uses it, and the list of house words is data** (`RULE.DEVEX.WORKSPACE.600` · MUST · skill:spn-devex/build)
 - **The seats are the same in every repository, and what a kind of repository puts in them differs** (`RULE.DEVEX.WORKSPACE.601` · MUST · skill:spn-devex/build)
-- **An organization keeps one workspace repository, and each of its products is a construct in the workspace's one Products domain, never a domain and never an area** (`RULE.DEVEX.WORKSPACE.602` · MUST · skill:spn-devex/build)
+- **An organization keeps one workspace repository, and each of its products is a construct in the workspace's one Products domain, never a domain and never a subdomain** (`RULE.DEVEX.WORKSPACE.602` · MUST · skill:spn-devex/build)
 - **A repository's docs site is drawn from its `docs/` by one map, and nobody writes it by hand** (`RULE.DEVEX.WORKSPACE.603` · MUST · skill:spn-devex/build)
 - **A domain's Behaviors page groups its promises by topic and then by person, and each person's promises are one table** (`RULE.DEVEX.WORKSPACE.604` · MUST · skill:spn-devex/build)
 - **Each repository kind holds the sites below and no others** (`RULE.DEVEX.WORKSPACE.605` · MUST · skill:spn-devex/build)
