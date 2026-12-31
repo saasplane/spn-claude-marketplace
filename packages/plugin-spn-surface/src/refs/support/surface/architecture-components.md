@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/02-components/",
-        "seen": "aeac7898"
+        "seen": "9f8c50fc"
       }
     ]
   }
@@ -30,7 +30,7 @@ Read this before you place a block on a page, before you propose a new one, or b
 | Group | one of the groups a component belongs to. Each answers one need of a surface |
 | Host | the block that takes data and draws its item once for each entry |
 | Item | the unit a host draws once for each entry of its data |
-| Node | `DSDataMenuNodeType` — the kind of one entry a host that draws a tree takes: `ITEM` · `GROUP` · `SECTION` · `SEPARATOR` · `CUSTOM` |
+| Node | `SPDataNavEntryType` — the kind of one entry a host that draws a tree takes: `TITLE` · `SECTION` · `GROUP` · `ITEM` · `SWITCH` · `SEPARATOR` · `EXTENSION` · `CUSTOM` |
 | Item line | `DSItem` — one thing shown as a line: a picture, a title, a description, a line of facts, and what stands at its end |
 | Item media type | `SPDataMediaType` — the kind of picture an item line is given: `ICON` · `MARK` · `AVATAR` · `AVATAR_GROUP` · `CUSTOM` |
 | Date form | `DSFormatDateType` — the form the two date units write a date in: `DEFAULT`, the date as it is, or `AGO`, how long ago in words |
@@ -54,42 +54,27 @@ The groups, in the showcase's order, each answering one need of a surface. The l
 | Typography | text | `DSText` · `DSKbd` |
 | Actions | the ways a person asks for something | `DSButton` · `DSButtonGroup` · `DSToolbar` |
 | Entry · Fields | every input a form is built from | `DSInput` · `DSInputNumber` · `DSInputNumberGroup` · `DSInputOTP` · `DSInputPhone` · `DSTextarea` · `DSLabel` · `DSCheckbox` · `DSCheckboxGroup` · `DSRadio` · `DSRadioGroup` · `DSSwitch` · `DSToggle` · `DSToggleGroup` · `DSToggleGroupMulti` · `DSSlider` · `DSSliderRange` · `DSTagGroup` · `DSControlGroup` · `DSAttachment` · `DSAttachmentMulti` · `DSImagePicker` · `DSJSONControl` |
-| Entry · Pickers | choosing from a set, a date or a time | `DSSelect` · `DSSelectMulti` · `DSAutocomplete` · `DSAutocompleteMulti` · `DSCommand` · `DSDatePicker` · `DSDateRangePicker` · `DSTimePicker` · `DSDateTimePicker` · `DSCalendar` · `DSColorPicker` |
+| Entry · Pickers | choosing from a set, a date or a time | `DSSelect` · `DSSelectMulti` · `DSAutocomplete` · `DSAutocompleteMulti` · `DSCommand` · `DSDatePicker` · `DSDateRangePicker` · `DSTimePicker` · `DSDateTimePicker` · `DSCalendar` · `DSColorPicker` · `DSIconPicker` |
 | Entry · Forms | the form frame, and the forms built for an address and for the theme | `DSForm` · `DSAddressForm` · `DSThemeForm` |
-| Display | how records and values are shown | `DSActorView` · `DSAddressView` · `DSAvatar` · `DSAvatarGroup` · `DSBadge` · `DSColorView` · `DSDataUnit` · `DSDataUnitGroup` · `DSRatingView` · `DSStatusActiveView` |
-| Items and features | one thing or one capability, said in a row or a card | `DSItem` · `DSItemCard` · `DSItemFacts` · `DSFeature` · `DSQuote` |
-| Collections | many things of one kind, listed, tabled or nested | `DSCarousel` · `DSList` · `DSSurfaceTree` · `DSTable` · `DSTreeView` |
-| Code and documents | code, data and written text, read as they are | `DSCodeView` · `DSCommandView` · `DSDiffView` · `DSJSONView` · `DSMarkdownView` |
+| Display | how records and values are shown | `DSActorView` · `DSAddressView` · `DSAvatar` · `DSAvatarGroup` · `DSBadge` · `DSColorView` · `DSDataFieldView` · `DSDataUnit` · `DSDataUnitGroup` · `DSRatingView` · `DSStatusActiveView` |
+| Items and features | one thing or one capability, said in a row or a card | `DSItem` · `DSItemCard` · `DSItemFacts` · `DSFeature` · `DSQuote` · `DSFeatureCard` |
+| Collections | many things of one kind, listed, tabled or nested | `DSCarousel` · `DSList` · `DSSurfaceTree` · `DSTable` · `DSTreeView` · `DSSurfaceFrame` · `DSTimeline` |
+| Code and documents | code, data and written text, read as they are | `DSCodeView` · `DSCommandView` · `DSDiffView` · `DSJSONView` · `DSMarkdownView` · `DSCodeExample` · `DSJSONValue` |
 | Media | images and icons | `DSAspectRatio` · `DSAudio` · `DSEmbed` · `DSGallery` · `DSIcon` · `DSMark` · `DSImage` · `DSLogoBadge` · `DSVideo` · `DSWindowFrame` |
 | Charts | the units that draw chart data from any producer: a chart, the small trend line of one column and the box over a point, each from the contract's chart shapes (`RULE.SUPPORT.SURFACE.684` · MUST · skill:spn-surface/design) | `DSChart` · `DSChartSparkline` · `DSChartTooltip` |
-| Graphs | boxes and wires that show how things connect | `DSGraph` |
-| Chat | a conversation, message by message | `DSChatMessage` |
+| Graphs | boxes and wires that show how things connect | `DSGraph` · `DSGraphSheet` |
+| Chat | a conversation, message by message | `DSChatMessage` · `DSChatComposer` |
 | Composites | blocks built from components that carry one task end to end and that no other component is built from: a data table, the filters, a search bar, a comparison | `DSDataTable` · `DSDataFilters` · `DSSearchBar` · `DSComparison` |
 | Navigation | moving between places | `DSBreadcrumb` · `DSMenubar` · `DSNavList` · `DSNavMenu` · `DSNavBarSide` · `DSNavBarTop` · `DSNavEntry` · `DSPagination` · `DSTabs` · `DSStepper` · `DSLink` · `DSAnchor` |
-| Structure | the small blocks that divide, scroll or fold a part of a page | `DSArrange` · `DSBox` · `DSCollapsible` · `DSHScroll` · `DSScrollArea` · `DSSeparator` · `DSAccordion` · `DSAccordionGroup` · `DSCard` |
-| Page | the units that work across a page's content: the head of a page that stands in no box, `DSPageHead`; the page setting `DSPageCategory`; and the page frames `DSPageFrame*`, which place a page's parts in slots (`RULE.SUPPORT.SURFACE.613` · MUST · skill:spn-surface/design); `DSPageLevel`, a setting of a box's parts, is a stack unit below. | `DSPageHead` · `DSPageCategory` · `DSPageFrameGroups` · `DSPageFrameAside` |
+| Structure | the small blocks that divide, scroll or fold a part of a page | `DSArrange` · `DSBox` · `DSCollapsible` · `DSHScroll` · `DSScrollArea` · `DSSeparator` · `DSAccordion` · `DSAccordionGroup` · `DSCard` · `DSSurfaceAccordionGroup` |
+| Page | the units that work across a page's content: the head of a page that stands in no box, `DSPageHead`; the page setting `DSPageCategory`; and the page frames `DSPageFrame*`, which place a page's parts in slots (`RULE.SUPPORT.SURFACE.613` · MUST · skill:spn-surface/design); and `DSPageLevel`, a setting of a box's parts. | `DSPageHead` · `DSPageCategory` · `DSPageFrameGroups` · `DSPageFrameAside` · `DSPageLevel` · `DSPageFrameBuilder` |
 | Feedback | what a surface says while it works, and when it fails | `DSAlert` · `DSSpinner` · `DSToast` · `DSProgress` · `DSProgressCircle` · `DSSkeleton` · `DSEmpty` |
 | Overlays | interruption | `DSDialog` · `DSConfirmDialog` · `DSDrawer` · `DSSheet` · `DSEntryOverlay` · `DSBackdrop` · `DSCommandPalette` |
-| Popovers | more, shown beside the block that asked for it | `DSContextMenu` · `DSDropdownMenu` · `DSHoverCard` · `DSPopover` · `DSConfirmPopover` · `DSTooltip` |
+| Popovers | more, shown beside the block that asked for it | `DSContextMenu` · `DSDropdownMenu` · `DSHoverCard` · `DSPopover` · `DSConfirmPopover` · `DSTooltip` · `DSNameTip` |
 | Formats | one value written as the reader's locale writes it | `DSFormatCurrency` · `DSFormatDate` · `DSFormatDateTime` · `DSFormatDuration` · `DSFormatBytes` · `DSFormatNumber` · `DSFormatQuantity` · `DSFormatTime` · `DSFormatNumberUnit` |
-| Utility | blocks that draw nothing: they gate, place or observe another block, and the book states them in words | `DSAuthz` · `DSAnchorContainer` · `DSElementObserver` · `DSSticky` · `DSSurfaceUnits` |
+| Utility | blocks that draw nothing: they gate, place or observe another block, and the book states them in words | `DSAuthz` · `DSAnchorContainer` · `DSElementObserver` · `DSSticky` · `DSSurfaceUnits` · `DSPortal` · `DSPressRegion` |
 
-**The web stack holds these beside them, under the same groups.** They are exported by `support-web-ds-ts`, and the list above does not name them.
-
-| Group | Also exported on the web |
-| --- | --- |
-| Entry · Pickers | `DSIconPicker` |
-| Items and features | `DSFeatureCard` |
-| Collections | `DSSurfaceFrame` · `DSTimeline` |
-| Code and documents | `DSCodeExample` · `DSJSONValue` |
-| Graphs | `DSGraphSheet` |
-| Chat | `DSChatComposer` |
-| Structure | `DSSurfaceAccordionGroup` |
-| Page | `DSPageLevel` · `DSPageFrameBuilder` |
-| Popovers | `DSNameTip` |
-| Utility | `DSPortal` · `DSPressRegion` |
-
-The Data, Analytics and Content packages hold their own units, outside these groups (`packages.md`): the forms, views and builders of a record's fields, `DSDataFieldView` among them (`DSData*`), the units that draw a source's answer (`DSAnalytics*`, `RULE.SUPPORT.SURFACE.678` · MUST · skill:spn-surface/design) and those that draw the contract's page body (`DSContent*`, `RULE.SUPPORT.SURFACE.685` · MUST · skill:spn-surface/design).
+The Data, Analytics and Content packages hold their own units, outside these groups (`packages.md`): the forms and builders of a record's fields (`DSData*`; `DSDataFieldView` is Base's, though the showcase's menu lists it under Data), the units that draw a source's answer (`DSAnalytics*`, `RULE.SUPPORT.SURFACE.678` · MUST · skill:spn-surface/design) and those that draw the contract's page body (`DSContent*`, `RULE.SUPPORT.SURFACE.685` · MUST · skill:spn-surface/design).
 
 A designer reads a block in the design library, so each table of the book also says what the library draws of it, in the column *The library draws*. A block outside a table carries the same words in one line under its heading. The column names, in this order, what the block's set crosses; what it draws once; its modes; its texts and its swaps; and last its usage, its primary use with the blocks it stands with. A prop the column does not name is the stack's behaviour, and the library never draws it.
 
@@ -181,18 +166,19 @@ Every Base unit with a closed prop has its table in this ref, under its unit whe
 
 | Group | The units |
 | --- | --- |
+| Typography | `DSKbd` |
+| Entry · Fields | `DSInputNumber` · `DSInputNumberGroup` · `DSSwitch` · `DSTextarea` · `DSInputPhone` · `DSCheckbox` · `DSCheckboxGroup` · `DSLabel` · `DSSlider` · `DSSliderRange` · `DSTagGroup` · `DSControlGroup` · `DSAttachment` · `DSAttachmentMulti` |
+| Entry · Pickers | `DSSelect` · `DSAutocomplete` · `DSSelectMulti` · `DSAutocompleteMulti` · `DSColorPicker` · `DSIconPicker` · `DSCommand` |
 | Entry · Forms | `DSForm` · `DSAddressForm` |
-| Data · Components | `DSDataFieldForm` |
-| Display | `DSDataUnit` · `DSDataUnitGroup` · `DSActorView` · `DSDataFieldView` |
+| Display | `DSDataUnit` · `DSDataUnitGroup` · `DSActorView` |
 | Collections | `DSList` · `DSTable` · `DSTreeView` · `DSTimeline` |
 | Code and documents | `DSCommandView` · `DSDiffView` |
 | Chat | `DSChatMessage` |
-| Feedback | `DSEmpty` |
-| Entry · Fields | `DSInputNumber` · `DSInputNumberGroup` · `DSSwitch` · `DSTextarea` · `DSInputPhone` · `DSCheckbox` · `DSCheckboxGroup` · `DSLabel` · `DSSlider` · `DSSliderRange` · `DSTagGroup` · `DSControlGroup` · `DSAttachment` · `DSAttachmentMulti` |
-| Entry · Pickers | `DSSelect` · `DSAutocomplete` · `DSSelectMulti` · `DSAutocompleteMulti` · `DSColorPicker` · `DSIconPicker` · `DSCommand` · `DSCommandPalette` |
-| Navigation | `DSPagination` · `DSNavList` · `DSNavMenu` · `DSNavBarTop` · `DSNavEntry` |
 | Composites | `DSComparison` · `DSDataFilters` |
-| Typography | `DSKbd` |
+| Navigation | `DSPagination` · `DSNavList` · `DSNavMenu` · `DSNavBarTop` · `DSNavEntry` |
+| Feedback | `DSEmpty` |
+| Overlays | `DSCommandPalette` |
+| Data · Components | `DSDataFieldForm` · `DSDataFieldView` |
 
 ## The page model — 🔮
 
@@ -875,7 +861,7 @@ The navigation is drawn by units of its own, and the layouts are built from them
 `IDSNavLook` is `color`, `strength` and `entry`. `IDSNavBarLook` is a surface look — `color`, `strength`, `opacity`, `bordered`, `raised` — with `entry`, and it is also the shell of the theme (`architecture-app.md`).
 
 - **A navigation unit MUST take its look as one prop, `look`, and MUST NOT read the theme** (`RULE.SUPPORT.SURFACE.156` · MUST · skill:spn-surface/design). The layouts alone read the theme and hand the look down, so a unit draws the same outside a layout, such as the side list of a settings page. A bar draws its look's fill, opacity, line and shadow, and hands the look to its inner part. Where the look of an inner part names a colour, the part draws its entries for that fill alone.
-- **The navigation's data is the menu's narrowed, never a second family:** `IDSNavItem` (an entry, with its own `actions`), `IDSNavGroup` (entries and `IDSNavGroupSection`s, one level deep, and an optional `renderPanel`), `IDSNavGroupSection` (a section inside a group, holding entries alone), `IDSNavSection`, `IDSNavSeparator` (its own type), and `IDSNavNode`, with no custom node. The kinds stay `DSDataMenuNodeType`, so one filter by `permissions` and `enablements` reads both, and drops a section of a group with nothing left. A group that holds the open page in one of its sections holds it. What a drawing needs beyond the data, a line of description or a picture, rides in the entry's `data`.
+- **The navigation's data is the menu's narrowed, never a second family:** `IDSNavItem` (an entry, with its own `actions`), `IDSNavGroup` (entries and `IDSNavGroupSection`s, one level deep, and an optional `renderPanel`), `IDSNavGroupSection` (a section inside a group, holding entries alone), `IDSNavSection`, `IDSNavSeparator` (its own type), and `IDSNavNode`, with no custom node. The kinds stay `SPDataNavEntryType`, so one filter by `permissions` and `enablements` reads both, and drops a section of a group with nothing left. A group that holds the open page in one of its sections holds it. What a drawing needs beyond the data, a line of description or a picture, rides in the entry's `data`.
 - **A group of the navigation MUST open in place, one level deep. A group of a menu MAY fly out to any depth.**
 - **A navigation unit MUST take every size, `SPSurfaceSizeType` from `XS` to `XL`, as every unit does** (`RULE.SUPPORT.SURFACE.256` · MUST · skill:spn-surface/design). With no `size`, a unit takes the size of its place, then the theme's, so a scope's size reaches the bar, the column and the menu as it is. A layout hands its config's `size` to its bar (`architecture-layouts.md`).
 
@@ -1203,9 +1189,9 @@ A row states its kind in `mtype`, which takes `SPSurfaceComparisonRowType`: `FIE
 | Media | the feature's one picture, given as data of one kind; a node of art is its `CUSTOM` kind | `media` |
 | The whole feature as a link | the feature pressed as one tile | `anchor` |
 | A frame | the fill, the edge and the corners around the words, the media, or both | `lookParts`, `look` |
-| Its size, its form and its alignment | the level that sizes it, where the media stands against the words, where the text lines up inside its place, and where the two columns of a split stand against each other | `pageLevel`, `type`, `textAlign`, `verticalAlign` |
+| Its size, its form and its alignment | the level that sizes it, where the media stands against the words, where the text lines up inside its place, and where the two columns of a split stand against each other | `pageLevel`, `mediaPlacement`, `isMediaBesideItems`, `textAlign`, `verticalAlign` |
 
-`type` takes `DSFeatureType` and `textAlign` takes `SPSurfaceAlignHorizontalType` (`START` · `CENTER` · `END`; `START` when unset), `pageLevel` takes `SPSurfacePageLevelType` (unset, the level of the box it stands in, and `PAGE` straight on a page), `factsPlacement` takes `SPSurfaceFactPlacementType` (`AFTER_DESCRIPTION` when unset), `actionsPlacement` takes `SPSurfaceFeatureActionsPlacementType` (`BEFORE_ITEMS`, `AFTER_ITEMS`; `AFTER_ITEMS` when unset) and `lookParts` takes `DSFeaturePartType` (`TEXT`, `MEDIA`; none when unset). `look` is an `IDSBoxLook`, and a key it leaves out takes the design system's fixed feature default, `FEATURE_SURFACE_DEFAULT`: `BASE`, `SUBTLE`, flat, rounded. `eyebrow` is one `IDSItemFact`, `items` is one group, `IDSFeatureItemsProps`, below, and `actions` are the props of `DSButton` whole but `size`, each with a `key`. The `items` prop is one group, `IDSFeatureItemsProps`, built from the feature's own words so that a wrapper can take it whole. Its keys are:
+`mediaPlacement` takes `SPSurfacePlacementMediaType` (`START` · `END` · `TOP` · `BOTTOM` · `BACKDROP`; the level's default when unset), `isMediaBesideItems` is yes or no (no when unset; read with `START` and `END` alone), `textAlign` takes `SPSurfaceAlignHorizontalType` (`START` · `CENTER` · `END`; `START` when unset), `pageLevel` takes `SPSurfacePageLevelType` (unset, the level of the box it stands in, and `PAGE` straight on a page), `factsPlacement` takes `SPSurfaceFactPlacementType` (`AFTER_DESCRIPTION` when unset), `actionsPlacement` takes `SPSurfaceFeatureActionsPlacementType` (`BEFORE_ITEMS`, `AFTER_ITEMS`; `AFTER_ITEMS` when unset) and `lookParts` takes `DSFeaturePartType` (`TEXT`, `MEDIA`; none when unset). `look` is an `IDSBoxLook`, and a key it leaves out takes the design system's fixed feature default, `FEATURE_SURFACE_DEFAULT`: `BASE`, `SUBTLE`, flat, rounded. `eyebrow` is one `IDSItemFact`, `items` is one group, `IDSFeatureItemsProps`, below, and `actions` are the props of `DSButton` whole but `size`, each with a `key`. The `items` prop is one group, `IDSFeatureItemsProps`, built from the feature's own words so that a wrapper can take it whole. Its keys are:
 
 | Key | Takes | What it decides |
 | --- | --- | --- |
@@ -1225,23 +1211,23 @@ A node a page hands in ends in `Node`, so what stands after the words is `afterN
 
 #### The level and the form
 
-- **A feature MUST be sized by its `pageLevel` alone, and placed by its `type`** (`RULE.SUPPORT.SURFACE.233` · MUST · skill:spn-surface/design). The level sets the size of the title, the step of the description, the gaps, the room between the items and the level they are drawn at, the box of a small picture, the size of the buttons and the inset of a frame. A page writes no type step, no gap and no class for any of them.
+- **A feature MUST be sized by its `pageLevel` alone, and placed by its `mediaPlacement`** (`RULE.SUPPORT.SURFACE.233` · MUST · skill:spn-surface/design). The level sets the size of the title, the step of the description, the gaps, the room between the items and the level they are drawn at, the box of a small picture, the size of the buttons and the inset of a frame. A page writes no type step, no gap and no class for any of them.
 - **A feature MUST keep every level of `SPSurfacePageLevelType`, and `CONTENT` and `INLINE` keep a look of their own** (`RULE.SUPPORT.SURFACE.252` · MUST · skill:spn-surface/design). The look of `CONTENT` and `INLINE` is the item line's rows, so a small feature stands in a small place; there is no narrower vocabulary of levels for a feature.
-- **A feature MUST draw the type the level allows, and a type the level does not allow MUST draw as the default of that level.** The design system warns in development. A type is only ever added to the vocabulary.
+- **A feature MUST draw the placement the level allows, and a placement the level does not allow MUST draw as the default of that level.** The design system warns in development. A placement is only ever added to the vocabulary.
 
-| `type` | Where the media stands | `PAGE` | `CONTAINER` | `WIDGET` | `GROUP` | `CONTENT` · `INLINE` |
+| `mediaPlacement` | Where the media stands | `PAGE` | `CONTAINER` | `WIDGET` | `GROUP` | `CONTENT` · `INLINE` |
 | --- | --- | --- | --- | --- | --- | --- |
-| `SPLIT_END` | the words at the start, the media at the end, side by side | default | default | — | — | — |
-| `SPLIT_START` | the media at the start, the words at the end | allowed | allowed | — | — | — |
-| `MEDIA_TOP` | the media over the words, the width of the feature | — | allowed | default | default | default |
-| `MEDIA_BOTTOM` | the words over the media | allowed | allowed | allowed | allowed | — |
+| `END` | the words at the start, the media at the end, side by side | default | default | — | — | — |
+| `START` | the media at the start, the words at the end | allowed | allowed | — | — | — |
+| `TOP` | the media over the words, the width of the feature | — | allowed | default | default | default |
+| `BOTTOM` | the words over the media | allowed | allowed | allowed | allowed | — |
 | `BACKDROP` | the media fills the feature and the words stand over it | allowed | allowed | — | — | — |
-| `ITEMS_SPLIT_END` | the words across the feature; under them the items at the start and the media at the end, side by side | allowed | allowed | — | — | — |
-| `ITEMS_SPLIT_START` | the words across the feature; under them the media at the start and the items at the end | allowed | allowed | — | — | — |
+| `END` with `isMediaBesideItems` | the words across the feature; under them the items at the start and the media at the end, side by side | allowed | allowed | — | — | — |
+| `START` with `isMediaBesideItems` | the words across the feature; under them the media at the start and the items at the end | allowed | allowed | — | — | — |
 
-- **A small media MUST stand in a square of the level's box, on step 1 of the surface, with `MEDIA_TOP` at `GROUP` and below.** At `PAGE`, `CONTAINER` and `WIDGET` the media is drawn as given.
+- **A small media MUST stand in a square of the level's box, on step 1 of the surface, with `TOP` at `GROUP` and below.** At `PAGE`, `CONTAINER` and `WIDGET` the media is drawn as given.
 - **The side of a small picture MUST be one box per level, whatever lines the feature has** (`RULE.SUPPORT.SURFACE.274` · MUST · skill:spn-surface/design), which replaces the sizing of (`RULE.SUPPORT.SURFACE.253` · MUST · skill:spn-surface/design). The picture is a mark, an avatar, a group of avatars or a bare icon. It stands above or beside a column of words in every type, never on the words' own line, so the lines under the title do not size it: it is 80, 64, 56, 44, 32 and 28px at `PAGE`, `CONTAINER`, `WIDGET`, `GROUP`, `CONTENT` and `INLINE`. A bare icon is the step nearest half the side, and a tie goes to the larger step: 40, 32, 32, 24, 16 and 14px. No form of the text picks a size; the vertical `DSItem` takes one box per level too (`RULE.SUPPORT.SURFACE.278` · MUST · skill:spn-surface/design). A `mediaNode` is art and is not sized by it.
-- **A small picture MUST stand close to its words, and art MUST keep the level's gap** (`RULE.SUPPORT.SURFACE.434` · MUST · skill:spn-surface/design). `media` of a sign's kind, the small picture in the level's box, stands a quarter of its box from the words over or under it, rounded to the 4px scale, and one 4px step more beside them. Art, `media` of the `CUSTOM` kind, keeps the level's gap, "Words to media" in the table below, in every `DSFeatureType`. Where a split folds on a phone, a box that stood beside the words takes the over-or-under gap.
+- **A small picture MUST stand close to its words, and art MUST keep the level's gap** (`RULE.SUPPORT.SURFACE.434` · MUST · skill:spn-surface/design). `media` of a sign's kind, the small picture in the level's box, stands a quarter of its box from the words over or under it, rounded to the 4px scale, and one 4px step more beside them. Art, `media` of the `CUSTOM` kind, keeps the level's gap, "Words to media" in the table below, in every placement. Where a split folds on a phone, a box that stood beside the words takes the over-or-under gap.
 
 | Level | Box | Over or under the words | Beside the words | Art (`media` `CUSTOM`), the level's gap |
 | --- | --- | --- | --- | --- |
@@ -1253,10 +1239,10 @@ A node a page hands in ends in `Node`, so what stands after the words is `afterN
 | `INLINE` | 28px | 8px | 12px | 12px |
 
 - **`BACKDROP` MUST keep the words readable.** The words stand over the media where `textAlign` puts them, on a scrim of the surface's own fill, and on a phone the scrim covers the whole width. From the tablet up the scrim follows the words: with `START` it is full at the start of the reading direction and clear at its end, so a right-to-left page has it on the right; with `END` it is the mirror, full at the end; with `CENTER` it is an even wash across the whole feature.
-- **In `ITEMS_SPLIT_END` and `ITEMS_SPLIT_START` the words MUST stand across the feature, and `textAlign` MUST line up the words alone** (`RULE.SUPPORT.SURFACE.233` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.248` · MUST · skill:spn-surface/design). The eyebrow, the title, the description, the facts and the actions before the items stand across; the items, or a `contentNode`, and the actions after them stand at the start of their column beside the media. The columns are `1.1fr` to `1fr` from the tablet up, mirrored for the start. With no items and no `contentNode` nothing is split, and the feature draws as `SPLIT_END` or `SPLIT_START`.
-- **In `ITEMS_SPLIT_END` and `ITEMS_SPLIT_START` the items set the row's height, and the art beside them is held to it** (Q59 B). From the tablet up the media part fills the row and reaches into the level's room before the actions, `--level-<level>-actions-gap`, above and below, adding nothing to the height. A picture is shown whole, `object-contain`, never cropped, and any other node is cut at that height. `CENTER` centres the art on the items; `TOP` and `BOTTOM` hold its edge to the items' edge and reach into the room on that side only where the art is taller. The art lines up with its column's outer edge, mirrored in a right-to-left language. On a phone, and in every other form, the art keeps its own size.
-- **A split MUST stand its two columns by `verticalAlign`: `TOP`, `CENTER` or `BOTTOM`, `CENTER` when unset** (`RULE.SUPPORT.SURFACE.248` · MUST · skill:spn-surface/design). It is read in `SPLIT_END`, `SPLIT_START`, `ITEMS_SPLIT_END` and `ITEMS_SPLIT_START`, and nowhere else. The row is as tall as its taller column, so one value moves the shorter one.
-- **The text MUST align inside the place its type gives it, by `textAlign`, and `BACKDROP`'s scrim MUST follow it** (`RULE.SUPPORT.SURFACE.248` · MUST · skill:spn-surface/design). `textAlign` takes `SPSurfaceAlignHorizontalType`: `START`, the default, `CENTER` or `END`, read in the reading direction, so `END` on a right-to-left page stands at the left. It applies in every type, and in a split inside the text's column; in `ITEMS_SPLIT_END` and `ITEMS_SPLIT_START` it moves the words across the feature alone, and the split under them stands at the start. It moves the eyebrow, the title, the description and the facts, the row of actions, and a small `media` in the level's box. A wide `mediaNode` stands where the type puts it. The items, `items` or a `contentNode`, keep their own layout: the block of items takes the width of the text part and is not aligned again. A centred pitch is a type with `textAlign` `CENTER`, so the type answers one question, where the media stands.
+- **Where `isMediaBesideItems` is set the words MUST stand across the feature, and `textAlign` MUST line up the words alone** (`RULE.SUPPORT.SURFACE.233` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.248` · MUST · skill:spn-surface/design). The eyebrow, the title, the description, the facts and the actions before the items stand across; the items, or a `contentNode`, and the actions after them stand at the start of their column beside the media. The columns are `1.1fr` to `1fr` from the tablet up, mirrored for the start. With no items and no `contentNode` nothing is split, and the feature draws with its media beside the words.
+- **Where `isMediaBesideItems` is set the items set the row's height, and the art beside them is held to it** (Q59 B). From the tablet up the media part fills the row and reaches into the level's room before the actions, `--level-<level>-actions-gap`, above and below, adding nothing to the height. A picture is shown whole, `object-contain`, never cropped, and any other node is cut at that height. `CENTER` centres the art on the items; `TOP` and `BOTTOM` hold its edge to the items' edge and reach into the room on that side only where the art is taller. The art lines up with its column's outer edge, mirrored in a right-to-left language. On a phone, and in every other form, the art keeps its own size.
+- **A split MUST stand its two columns by `verticalAlign`: `TOP`, `CENTER` or `BOTTOM`, `CENTER` when unset** (`RULE.SUPPORT.SURFACE.248` · MUST · skill:spn-surface/design). It is read in `END` and `START`, beside the words or beside the items, and nowhere else. The row is as tall as its taller column, so one value moves the shorter one.
+- **The text MUST align inside the place its placement gives it, by `textAlign`, and `BACKDROP`'s scrim MUST follow it** (`RULE.SUPPORT.SURFACE.248` · MUST · skill:spn-surface/design). `textAlign` takes `SPSurfaceAlignHorizontalType`: `START`, the default, `CENTER` or `END`, read in the reading direction, so `END` on a right-to-left page stands at the left. It applies in every placement, and in a split inside the text's column; where `isMediaBesideItems` is set it moves the words across the feature alone, and the split under them stands at the start. It moves the eyebrow, the title, the description and the facts, the row of actions, and a small `media` in the level's box. A wide `mediaNode` stands where the type puts it. The items, `items` or a `contentNode`, keep their own layout: the block of items takes the width of the text part and is not aligned again. A centred pitch is a type with `textAlign` `CENTER`, so the type answers one question, where the media stands.
 
 | Level | Title: step, desktop · phone | Description | Eyebrow, and facts after the title | To the description | To facts below | Before the actions | Words to media | Inset, framed | Box of a small media | Buttons | Items at | An item: title over description | Between two items | `STATS`: number over label |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1305,7 +1291,7 @@ Each of these but the box of a small media is a token of the level (`architectur
 
 #### The phone and the frame
 
-- **A feature MUST fold its form on a phone by its type, and it MUST read no device** (`RULE.SUPPORT.SURFACE.237` · MUST · skill:spn-surface/design). `SPLIT_END` becomes `MEDIA_BOTTOM`, `SPLIT_START` becomes `MEDIA_TOP`, `ITEMS_SPLIT_END` becomes one column of the words, the items, then the media, `ITEMS_SPLIT_START` one column of the words, the media, then the items, and every other type keeps its shape. The size of the title on a phone is the phone value of its type step, and a page never chooses a smaller step for a phone.
+- **A feature MUST fold its form on a phone by its placement, and it MUST read no device** (`RULE.SUPPORT.SURFACE.237` · MUST · skill:spn-surface/design). `END` becomes `BOTTOM`, `START` becomes `TOP`, `END` with `isMediaBesideItems` becomes one column of the words, the items, then the media, `START` with it one column of the words, the media, then the items, and every other placement keeps its shape. The size of the title on a phone is the phone value of its type step, and a page never chooses a smaller step for a phone.
 - **A feature MAY reveal its parts through `reveal`, and it MUST play once, the words first, then the media, then the items** (`RULE.SUPPORT.SURFACE.282` · MUST · skill:spn-surface/design). `reveal` is `IDSFeatureRevealProps`: `text` (`NONE`, `FADE`, `RISE`, `BLUR`), `media` (adds `SLIDE`, `ZOOM`, `BLUR`) and `items` (`NONE`, `FADE`, `RISE`, `ZOOM`, `BLUR`), each a member of `SPSurfaceMotionType`, and left out it takes the site page's design language, else nothing moves. Items come in 60 ms apart, and from the sixth on together. The words are in the page before any script runs.
 - **A view holds at most one `SOLID` button, its main action** (`RULE.SUPPORT.SURFACE.370` · GUIDE), as *The button, and its choice table* states with the button's cases, and a feature's buttons are that rule's case for a feature.
 - **A feature's buttons follow its level, as the case of a feature for that rule** (`RULE.SUPPORT.SURFACE.287` · MUST · skill:spn-surface/design). The primary is the only `SOLID` in view, and an arrow stands only on a link that goes somewhere.
@@ -1324,22 +1310,22 @@ A label starts with a verb, is 1 to 3 words and names where it goes.
 
 #### The choice table of `DSFeature`
 
-A feature is chosen by the level it stands at and by what proves its claim: a picture, items, or the product running. The level gives its sizes and the forms it may take, and the type says where the media stands.
+A feature is chosen by the level it stands at and by what proves its claim: a picture, items, or the product running. The level gives its sizes and the forms it may take, and the placement says where the media stands.
 
 **The cases**, read from the top; the first that matches wins.
 
-| The feature is | Where it stands | `pageLevel` | `type` | `textAlign` | `verticalAlign` | `actionsPlacement` | `factsPlacement` | The page writes | Rule |
+| The feature is | Where it stands | `pageLevel` | `mediaPlacement` | `textAlign` | `verticalAlign` | `actionsPlacement` | `factsPlacement` | The page writes | Rule |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| a hero: the claim of a page, with its media beside it | the top of a site's page, or a band | `PAGE` (the place's) | `SPLIT_END` (the level's) | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the words, the media and the actions, one `SOLID` `PRIMARY` first | `RULE.SUPPORT.SURFACE.234` |
-| a hero whose words stand over a picture that fills it | the top of a site's page | `PAGE` (the place's) | `BACKDROP` | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the type and the picture | this table |
-| a hero whose actions lead before its items, such as a sign-up over its proofs | the top of a site's page | `PAGE` (the place's) | `SPLIT_END` (the level's) | `START` (the unit's) | `CENTER` (the unit's) | `BEFORE_ITEMS` | `AFTER_DESCRIPTION` (the unit's) | the actions' place | this table |
-| a band of a page with its words centred over a grid of items or a picture | a band of a site, or a panel | `CONTAINER` (the place's) | `MEDIA_BOTTOM` | `CENTER` | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the type and the alignment | this table |
-| a band whose words and media stand side by side, the media first | a band of a site | `CONTAINER` (the place's) | `SPLIT_START` | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the type | this table |
-| a band whose words run across, over its items and its media side by side | a band of a site | `CONTAINER` (the place's) | `ITEMS_SPLIT_END` or `ITEMS_SPLIT_START` | `START` (the unit's) | `TOP` where the items are taller | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the type, and the alignment | this table |
+| a hero: the claim of a page, with its media beside it | the top of a site's page, or a band | `PAGE` (the place's) | `END` (the level's) | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the words, the media and the actions, one `SOLID` `PRIMARY` first | `RULE.SUPPORT.SURFACE.234` |
+| a hero whose words stand over a picture that fills it | the top of a site's page | `PAGE` (the place's) | `BACKDROP` | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the placement and the picture | this table |
+| a hero whose actions lead before its items, such as a sign-up over its proofs | the top of a site's page | `PAGE` (the place's) | `END` (the level's) | `START` (the unit's) | `CENTER` (the unit's) | `BEFORE_ITEMS` | `AFTER_DESCRIPTION` (the unit's) | the actions' place | this table |
+| a band of a page with its words centred over a grid of items or a picture | a band of a site, or a panel | `CONTAINER` (the place's) | `BOTTOM` | `CENTER` | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the placement and the alignment | this table |
+| a band whose words and media stand side by side, the media first | a band of a site | `CONTAINER` (the place's) | `START` | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the placement | this table |
+| a band whose words run across, over its items and its media side by side | a band of a site | `CONTAINER` (the place's) | `END` or `START`, with `isMediaBesideItems` | `START` (the unit's) | `TOP` where the items are taller | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the placement, and the alignment | this table |
 | a band or a card whose items each open a page, with no picture beside them: doors | a band of a site, or a panel | `CONTAINER` or `WIDGET` (the place's) | the level's | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | `items.type` `GRID`, columns by the count; every item has an `anchor`, stands boxed and raised (`items.surface`), takes `media` `MARK` and ends on an arrow, `ARROW_RIGHT` inside the site and `ARROW_UP_RIGHT` leaving it | `RULE.SUPPORT.SURFACE.716` |
 | a band or a card whose items open nothing, with no picture beside them: plain points | a band of a site, or a panel | `CONTAINER` or `WIDGET` (the place's) | the level's | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | `items.type` `GRID`, columns by the count; no `items.surface`, `media` `ICON` bare, no arrow | `RULE.SUPPORT.SURFACE.716` |
-| a band whose items stand in one column beside its one picture | a band of a site | `CONTAINER` (the place's) | `SPLIT_END` or `SPLIT_START` | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | `items.type` `LIST`, which belongs beside a picture, or to doors that are many; the items' look follows their link, as in the two rows above | `RULE.SUPPORT.SURFACE.716` |
-| a card that sells one thing, with a picture over its words | a cell of a grid | `WIDGET` (the place's) | `MEDIA_TOP` (the level's) | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the words and the media | this table |
+| a band whose items stand in one column beside its one picture | a band of a site | `CONTAINER` (the place's) | `END` or `START` | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | `items.type` `LIST`, which belongs beside a picture, or to doors that are many; the items' look follows their link, as in the two rows above | `RULE.SUPPORT.SURFACE.716` |
+| a card that sells one thing, with a picture over its words | a cell of a grid | `WIDGET` (the place's) | `TOP` (the level's) | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_DESCRIPTION` (the unit's) | the words and the media | this table |
 | a feature whose facts say what it is before its sentence, such as a plan's price | a card, a part of one, or a row | `WIDGET`, `GROUP` or `INLINE` (the place's) | the level's | `START` (the unit's) | `CENTER` (the unit's) | `AFTER_ITEMS` (the unit's) | `AFTER_TITLE` | the facts' place | `RULE.SUPPORT.SURFACE.242` |
 | a record's head on an app's page | — | not a feature: an item line at `PAGE` | — | — | — | — | — | — | `RULE.SUPPORT.SURFACE.209` |
 
@@ -1353,10 +1339,10 @@ The levels of the facts row are those of the showcase's rows of the Levels that 
 | --- | --- | --- |
 | `pageLevel` | `PAGE` · `CONTAINER` · `WIDGET` | a hero; a band or a panel; a card of a grid |
 | `pageLevel` | `GROUP` · `CONTENT` · `INLINE` | the place's: a feature inside a part of a card or a row takes the level of its box |
-| `type` | `SPLIT_END` | a hero; the default at `PAGE` and `CONTAINER` |
-| `type` | `BACKDROP` · `SPLIT_START` · `MEDIA_BOTTOM` | each by its case |
-| `type` | `ITEMS_SPLIT_END` · `ITEMS_SPLIT_START` | words across, over items and media side by side |
-| `type` | `MEDIA_TOP` | a card of a grid; the default from `WIDGET` down |
+| `mediaPlacement` | `END` | a hero; the default at `PAGE` and `CONTAINER` |
+| `mediaPlacement` | `BACKDROP` · `START` · `BOTTOM` | each by its case |
+| `isMediaBesideItems` | `true` | words across, over items and media side by side |
+| `mediaPlacement` | `TOP` | a card of a grid; the default from `WIDGET` down |
 | `items.type` | `GRID` | items with no picture beside them, doors or plain points (`RULE.SUPPORT.SURFACE.716` · MUST · skill:spn-surface/design) |
 | `items.type` | `LIST` | items in one column beside a picture, or doors that are many |
 | `items.media` | `MARK` · `ICON` | a door's mark, in its tile; a plain point's bare icon |
@@ -3381,7 +3367,7 @@ This ref states which components exist, in which group, and what every one must 
 | `RULE.SUPPORT.SURFACE.245` | a drawer, a sheet and a dialog offer the extent `FIT`, as wide or as tall as what they hold |
 | `RULE.SUPPORT.SURFACE.246` | the drawer of the filter bar on a phone fits its fields, and the bar's size sets only how dense its controls are |
 | `RULE.SUPPORT.APPS.218` | a module makes the item line specific for each record it owns as `<State>Item`, the same parts at all six levels, what it keeps at `INLINE` decided once by the Item for its record, a place gives it `IDSItemPlacementProps`, and may leave out the description or the facts and never changes a part or adds one |
-| `RULE.SUPPORT.SURFACE.248` | a feature's text aligns inside the place its type gives it, by `textAlign`, and `BACKDROP`'s scrim follows it |
+| `RULE.SUPPORT.SURFACE.248` | a feature's text aligns inside the place its placement gives it, by `textAlign`, and `BACKDROP`'s scrim follows it |
 | `RULE.SUPPORT.SURFACE.250` | a dialog, a sheet and a drawer are each one surface: the panel draws the fill, the corners, the line and the shadow, and what it holds draws none |
 | `RULE.SUPPORT.SURFACE.251` | a feature's actions stand after its items, or before them where `actionsPlacement` says so |
 | `RULE.SUPPORT.SURFACE.252` | a feature keeps every level of `SPSurfacePageLevelType`, `CONTENT` and `INLINE` with a look of their own, and what it draws under its words are its items |
