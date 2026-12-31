@@ -70,7 +70,7 @@ Three rules hold across both trees. **Down:** the catalogue and the standards ba
 
 **A team, a function and a domain are separate things, and none stands in for another** (`RULE.SUPPORT.PRODUCT.037` · MUST · skill:spn-product/shape). A function is a discipline in the function tree; a team is a group of people that reports to one function through `under`, and one with no `under` reports to the organization; a domain is a boundary of the product's work, drawn in its concept.
 
-**No measure, tile or dashboard is split by person** (`RULE.SUPPORT.PRODUCT.038` · MUST · skill:spn-product/review). A measure is read for a node; a dashboard may list the people on a team and shows no figure beside a name.
+**No measure, tile or dashboard is split by person, with one exception on a team's dashboard** (`RULE.SUPPORT.PRODUCT.038` · MUST · skill:spn-product/review). A measure is read for a node, and a list of a team's people shows no figure beside a name. The exception is the *By member* card of a team dashboard's Work section, which cuts that team's hours, tokens and cost by member.
 
 ### What the workspace records
 

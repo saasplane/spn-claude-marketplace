@@ -172,7 +172,7 @@ Get these wrong and you rename accounts, package scopes and every code prefix af
 | 7 | The region they launch in, and where each Account's data must stay | the cloud walk | `regions[].code`, and the residency answer the compliance envelope reads |
 | 8 | Which business models the partner sells — **more than one is allowed** | 3.3 | The category tree, and through it the pools, categories and apps the partner's product module declares |
 | 9 | Which service domains the product needs | B.1 | The app set and the module set — and whether an existing module already answers |
-| 10 | Whether they want a public marketing site at launch | C.3 | Whether `www` is scaffolded |
+| 10 | Whether they want a public marketing website at launch, a web app of its own and not an artifact site | C.3 | Whether `www` is scaffolded |
 | 11 | The stack | F.1 | Which apps plugin binds the platform repo, and which scaffolds run |
 | 12 | Which platform here is the closest twin | B.1 | Whether a mechanism transfers, or whether they are genuinely inventing one |
 

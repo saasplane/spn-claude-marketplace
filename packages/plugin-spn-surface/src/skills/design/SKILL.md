@@ -371,6 +371,23 @@ Take each block from the tree by layer of the app page kind, and from the list i
 - **Write no `variant` or `color` to make a mark, an avatar or a badge lighter on a coloured navigation or band.** A unit that is shown takes the lighter tints of the ground it stands on by itself, and a status badge keeps its hue (`architecture-core.md`).
 - **Write no duration, ease or animation.** Each unit enters and leaves by its role, at the theme's `motionSpeed` (`standards-core.md`, *Motion*). An icon moves only through what holds it: write `motion` and `hoverNode` on `DSIcon`, `startIconMotion` or `endIconMotion` on `DSButton`, or `iconMotion` on `DSMark`, where the movement says something, such as `NUDGE_START` on a way back.
 - **Give `DSDataTable` the layout that step 2 chose, and the `LIST` layout for a phone** (`RULE.SUPPORT.SURFACE.068` · GUIDE). Give `DSDataFilters` its filters, and say which are pinned, which are shown and which wait behind *More*. Never rearrange the row (`RULE.SUPPORT.SURFACE.073` · MUST · skill:spn-surface/design).
+- **Choose the filter bar by where it stands, then pin, then take each control from its data.** This is guidance, the book's choice table of `DSDataFilters`; where rules 724 to 729 say otherwise, the rules win.
+
+  | Choose | From | Take |
+  | --- | --- | --- |
+  | The look | a few filters over the list the page is for | `TOOLBAR` |
+  | | the filters that set the question of a report or dashboard | `FIELDS`, with titles |
+  | | a card's head, or any narrow place | `ADDONS`, `size` `SM` in a card's head |
+  | | five filters or more over a long result, with counts | `orientation` `VERTICAL`, a rail |
+  | No titles (`isLabelShown` false) | at most three text searches or selects, each named by its placeholder | otherwise `TOOLBAR` or `ADDONS` |
+  | What is pinned, in order | the search, then the status that splits the list where it is no tab, then a filter whose default is not All, then those read on most visits | the rest in order of use, past `moreLimit` under More |
+  | The control | a status that splits the list, up to six values | `TABS` |
+  | | one of two to four values · five to fifteen | `TOGGLE_GROUP` · `SELECT` |
+  | | more than fifteen, or a person, company or place | `AUTOCOMPLETE` |
+  | | several of a few values | `CHECKBOXES` on a rail, `SELECT` in a row |
+  | | a date | `CALENDAR` with its presets; `PRESETS` where no other date is asked |
+  | | an amount or a count | `BANDS` where the domain has known steps, else `SLIDER_INPUTS` |
+  | | yes or no · words | `SWITCH` · the search field |
 - **A search that starts the finding is `DSSearchBar`, and one that narrows a list is `DSDataFilters`, the one unit that draws filters.** `DSDataFilters` draws the contract's filters, as a row above the records or a rail beside them, and shows back what is chosen; `DSSearchBar` takes its field kinds as data and, where the search has verticals, its tabs as `scopes`. It takes the shape of a mark, `shape`, of `DSMarkShapeType` (`CIRCLE`, `ROUNDED` or `SQUARE`), and a page writes none unless its design language asks for one.
 - **Where a ref says a unit does not do a thing yet, name it under *Missing*.** `architecture-components.md` says so plainly, under *Not there yet*. Write the tree as the pattern asks, and say which line waits for the unit.
 
@@ -448,7 +465,7 @@ Move          New order      working: shown on the button · failed: the place s
 Missing       nothing. The page reads the device and lists LIST on a phone, and gives the table a place in the panel's footer for its paging
 ```
 
-**A site's page is checked as a plan before any code** (RULE.SUPPORT.SURFACE.721). Write the page's plan as JSON beside the tree: its page kind, then each section in order with its `part`, its `unit` (and `isNew` with a `why` where no unit of its layer fits), its `items`, its predicted `screens` at 1440 px, what it `reads` (the names of its data in lower camel case, `[]` for none) and its `slots` (the words of each content slot, `{}` for none), and the head's predicted height as `head: { "1440": …, "390": … }`. Run `spn-surface plan check <plan.json>`, and fold each finding into the plan before the build starts. The build then starts from the plan: `spn-surface plan write <plan.json> --page <Name> --out <folder> --tests <folder>` writes the page's skeleton, its data wiring and its component test. Swap each section's body for the unit it names, and give each reader its contract call. The page is ready later only once a review run of it passes (RULE.SUPPORT.SURFACE.720).
+**A page, a site's or an app's, is checked as a plan before any code** (RULE.SUPPORT.SURFACE.721). Write the page's plan as JSON beside the tree: its page kind, then each section in order with its `part`, its `unit` (and `isNew` with a `why` where no unit of its layer fits), its `items`, its predicted `screens` at 1440 px, what it `reads` (the names of its data in lower camel case, `[]` for none) and its `slots` (the words of each content slot, `{}` for none), and the head's predicted height as `head: { "1440": …, "390": … }`. Run `spn-surface plan check <plan.json>`, and fold each finding into the plan before the build starts. The build then starts from the plan: `spn-surface plan write <plan.json> --page <Name> --out <folder> --tests <folder>` writes the page's skeleton, its data wiring and its component test. Swap each section's body for the unit it names, and give each reader its contract call. The page is ready later only once a review run of it passes (RULE.SUPPORT.SURFACE.720).
 
 ## 7. Draw it in Figma — only where the window holds the connector
 
@@ -480,6 +497,7 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 
 <!-- Generated by the plugins build from `spn-devex/src/refs/rules.json`. Change the book, never these lines. -->
 
+- **A page a person approved is changed only where they ask** (`RULE.DEVEX.AGENT.259` · MUST · skill:spn-surface/design)
 - **A page's or a unit's look is decided on the arc's preview before the go, and a Figma library, where one is kept, is drawn from the book beside the code passes, never from the built code after them** (`RULE.DEVEX.WORKSPACE.512` · MUST · skill:spn-surface/design)
 - **A footer holds at most four columns, in one order: the site's own columns, then More from the product, then Company, and under them the legal bar** (`RULE.DEVEX.WORKSPACE.645` · MUST · skill:spn-surface/design)
 - **A column's heading is the one word its site type uses for that kind** (`RULE.DEVEX.WORKSPACE.646` · MUST · skill:spn-surface/design)
@@ -838,3 +856,4 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **A case's name is two or three words** (`RULE.SUPPORT.SURFACE.741` · MUST · skill:spn-surface/design)
 - **A module page that several apps show is written so its words suit every one of them, and an app that needs other words gives its own** (`RULE.SUPPORT.SURFACE.742` · MUST · skill:spn-surface/design)
 - **A change to the design system, a unit, a token or a design language opens with a plan that names every reader of it** (`RULE.SUPPORT.SURFACE.744` · MUST · skill:spn-surface/design)
+- **Where a section's picture is its bottom, `MEDIA_BOTTOM`, the section's items stand in a grid and never in a list** (`RULE.SUPPORT.SURFACE.746` · MUST · skill:spn-surface/design)

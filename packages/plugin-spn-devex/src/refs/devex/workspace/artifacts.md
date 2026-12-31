@@ -199,7 +199,7 @@ A figure is a `dg` fence, and the viewer places the SVG the drawer made, which `
 
 - **As docs change.** A site derived from the book is refreshed in the same change as the doc: `data site refresh`, then `data validate`.
 - **As an app changes.** A HELP site's articles about a changed screen are refreshed in the same change.
-- **As a release ships.** The release's record goes to `docs/releases/versions/<version>.md` and, where a CHANGELOG site is held, its `CHANGELOG_RELEASE` record in the changelog's items dataset; then `data validate`; the viewer re-sorts the feed as it draws it.
+- **As a release ships.** The release's `CHANGELOG_RELEASE` record goes in the changelog's items dataset, whether or not a CHANGELOG site is on; then `data validate`; the viewer re-sorts the feed as it draws it.
 - **As a workstream moves.** The workstream commands write its records, and the viewer draws the site from them.
 
 ## The content blocks

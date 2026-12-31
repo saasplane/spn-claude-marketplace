@@ -129,4 +129,5 @@ A helper told to write a page writes it by [`refs/devex/workspace/docs/writing-a
 - **Work is called done after one audit and one final review, with a fresh reader for each landing, spot checks of a helper's claims and a walk of every touched surface on the way** (`RULE.DEVEX.WORKSPACE.808` · MUST · skill:spn-devex/execute)
 - **A brief lists the decisions it applies, and its acceptance is the template** (`RULE.DEVEX.WORKSPACE.809` · MUST · skill:spn-devex/execute)
 - **Each level is reviewed once it reports done, by a reader who did not do the work, against the decision's words and never the doer's report** (`RULE.DEVEX.WORKSPACE.812` · MUST · skill:spn-devex/execute)
+- **For SaaS Plane's own builders, an agreed change to how the agent works ships first, in a release of its own, and the other work waits for it** (`RULE.DEVEX.WORKSPACE.821` · MUST · skill:spn-devex/execute)
 - **A run chooses its nodes from what changed, and the full run reruns only what changed since a node last passed** (`RULE.SUPPORT.APPS.371` · MUST · skill:spn-devex/execute)

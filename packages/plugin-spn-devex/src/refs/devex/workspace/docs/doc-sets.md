@@ -96,7 +96,6 @@ Documentation is not one place. Resolve which surface a change belongs to **befo
 | domain folder | beneath a seat, named for a domain the **concept** names | that domain's share of the seat's answer | `DESIGN` lands rows, `BUILD` and `PROVE` realize them | rows land or change |
 | capability chapter | `04-capabilities/<domain>/<package>/`, carrying the number of the **construct** it realizes | what this package does that the pattern does not | `BUILD` | the construct or the package moves |
 | `registers/` | pocket, **governing nodes only** | the node's own rules and decision log | on a decision | a rule is decided |
-| `releases/` | pocket, holding `versions/` and `moves/`, and nothing in either numbered | what a release Added, Changed, Fixed and Removed, in a product reader's words, and the move guide a breaking release ships | the repository that releases | each release |
 | **intent comment** | every contract method and exported component | why this exists, in one line, harvested into the symbol index | `BUILD` (`RULE.SUPPORT.APPS.006` · MUST · skill:spn-apps/implement) | the symbol's intent moves |
 
 **Three rules resolve almost every case.**
@@ -172,7 +171,7 @@ The workspace repository's artifacts sit at its root, in `artifacts/`, as in eve
 | where built, tier, status, updated at | the code repository's `03-behaviors/` rows | a run proves it | the workspace stores no status |
 | journeys | the product's lead repository, `03-behaviors/` face | a journey changes | each step links a promise |
 | how packages build it, and guides | the code repository's `04-capabilities/` and its guide site, `data/sites/guides/` over its guides items dataset | the code changes | never in the workspace |
-| releases | the code repository that releases, in `releases/versions/` and `releases/moves/` | each release | the product site can list them all |
+| releases | the code repository that releases, as `CHANGELOG_RELEASE` records of its changelog items dataset | each release | the product site can list them all |
 | decisions | a product's: its lead repository's `registers/`; the organization's: the workspace's `registers/`; engineering's: the code repository's `registers/` | a decision is made | linked, never copied |
 
 **A Goals page is written for its north star and drawn for its goals.** It closes on one north star, the product's goals and the KPIs that judge them. The docs build writes one generated part, "Goals", after the north star, from the workspace's goal records: for each goal of the repository's product, matched through the workspace's product records, its code and title, its KPIs with direction and target, its period and its wrong-if. The part stands between `<!-- spn:generated goals … -->` and `<!-- /spn:generated -->` and nobody edits inside the markers. The page's Markdown holds only the north star sentence, What we refuse and Where it reads, and the organization's Goals page keeps listing its products and holds no goal of its own.
@@ -183,7 +182,7 @@ The workspace repository's artifacts sit at its root, in `artifacts/`, as in eve
 
 ### The pockets
 
-A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat. **`releases/` holds two folders, `versions/` and `moves/`, and nothing in either is numbered** (`RULE.DEVEX.WORKSPACE.606` · MUST · skill:spn-devex/build). `releases/versions/<version>.md` is the record of one release: a file such as `releases/versions/16.0.0.md` states the version, the date, the areas it touched, and what was Added, Changed, Fixed and Removed, in words a reader of the product uses. `releases/moves/<version>-<subject>.md` is the move guide a breaking release ships, named by the version it moves past and its subject, and the record of that release links it under Changed. The guides items dataset keeps tasks only. The repository that releases writes the record at every release, whether or not a changelog site is on, and the site orders the records by version.
+A docs tree has one pocket, `registers/`, and no artifacts seat. **A release is a record, never a docs folder** (`RULE.DEVEX.WORKSPACE.606` · MUST · skill:spn-devex/build). The repository that releases writes a `CHANGELOG_RELEASE` record for the version in its changelog items dataset at every release, whether or not a changelog site is on. The record states the version, the date, the parts it touched, and what was Added, Changed, Fixed and Removed, in words a reader of the product uses. A breaking release also ships a move guide, on the guide site in its Moves group.
 
 ## The docs site — drawn from the seats by one map
 
@@ -199,8 +198,8 @@ A docs tree has two pockets, `registers/` and `releases/`, and no artifacts seat
 | `02-constructs/<area>/<domain>/README.md` | the domain overview, with no counted line for the promises: the Behaviors entry in its menu carries the link | Area › Domain |
 | `02-constructs/…/NN-x.md` | the construct page, with no Behaviors section: the domain's Behaviors entry in the menu holds its promises | Area › Domain › x |
 | `03-behaviors/<area>/<domain>/` | one *Behaviors* page for each domain, last in its menu: a section for each construct, and each promise drawn as an item | Area › Domain |
-| `releases/versions/<version>.md` | one changelog page, drawn from its record by the viewer | Changelog site |
-| `releases/moves/<version>-<subject>.md` | not on a docs site: a move guide goes on the guide site, in its Moves group | none |
+| a `CHANGELOG_RELEASE` record | one changelog page, drawn from its record by the viewer | Changelog site |
+| a move guide | on the guide site, in its Moves group | Guide site |
 | `04-capabilities/`, `registers/` | capability pages are on no docs site, they are for building; the Rules and Decisions pages are drawn from them, under Reference, by `data site refresh`: the Rules page lists every rule id the book states with its weight and one line, grouped by area and domain, and the Decisions page lists every resolved row of `registers/decisions.md` | Reference › Rules, Decisions |
 
 **A promise is drawn as an item, and the item carries only what a reader needs.** The person is the item's eyebrow, the outcome is its title, and what the person sees is its description. A badge appears only when the promise is proved or refused. The promise's id is an anchor and never shows as text.

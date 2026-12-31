@@ -1,6 +1,6 @@
 ---
 name: implement
-description: THE requirement router for SaaS Plane TS repos. Use whenever the user asks to build, add, change, or fix a feature or behavior in an SPN platform - it classifies the requirement (BE-only, FE-only, full-stack) and sequences the golden-path steps in contract-first order, contract, service, entry, ui, test, docs, closing with tests and the contract review gate.
+description: THE requirement router for SaaS Plane TS repos. Use whenever the user asks to build, add, change, or fix a feature or behavior in an SPN platform - it classifies the requirement (BE-only, FE-only, full-stack) and sequences the golden-path steps in contract-first order (with a page: docs, contract, the pages on sample data, service, entry, their join, test), closing with tests and the contract review gate.
 ---
 <!-- spn:plugin
 {
@@ -53,7 +53,9 @@ If the `ideate` skill ran, the design is already in the owning module's docs as 
 | --- | --- | --- |
 | **BE-only** | New/changed capability with no surface change (a service rule, a queue flow, a migration, an internal method) | contract → service → entry → test → docs |
 | **FE-only** | Surface change against an **unchanged** contract (page, component, nav, gating) | ui → test → docs |
-| **Full-stack** | Contract surface changes and a surface consumes it | contract → service → entry → ui → test → docs |
+| **Full-stack** | Contract surface changes and a surface consumes it | docs → contract → ui on sample data → service → entry → join → test |
+
+A feature with a page draws its pages on sample data right after the contract, behind the same client the service will answer, so the page is seen and corrected before the service is written (`RULE.DEVEX.FUNCTION.148`).
 
 Gates before starting:
 
@@ -356,7 +358,7 @@ Three more that decide whether a symbol appears at all:
 - **Seven rules about addresses hold in every app, and no row can break one** (`RULE.SUPPORT.APPS.292` · MUST · skill:spn-apps/implement)
 - **A link is one of two shapes, and each begins with `/link` on the app's own host** (`RULE.SUPPORT.APPS.293` · MUST · skill:spn-apps/implement)
 - **A token rides after `#`, and the page sends it in the body of a call after one click** (`RULE.SUPPORT.APPS.294` · MUST · skill:spn-apps/implement)
-- **`APP_LINKS` maps each record and each verb of a mounted module to a page, or declines it with `null`, and an app stops at start-up when one is neither** (`RULE.SUPPORT.APPS.295` · MUST · skill:spn-apps/implement)
+- **`APP_LINKS` maps the records an app opens and each verb of a mounted module to a page, or declines a verb with `null`, and an app stops at start-up when a verb is neither** (`RULE.SUPPORT.APPS.295` · MUST · skill:spn-apps/implement)
 - **A record code, a verb and a value name are published: they are never renamed or reused, and a value name may only be added** (`RULE.SUPPORT.APPS.296` · MUST · skill:spn-apps/implement)
 - **A notification template writes a link as `{{link.<name>}}`, and the host is the app site's, never typed** (`RULE.SUPPORT.APPS.297` · MUST · skill:spn-apps/implement)
 - **A page's `roleMeta` carries what the module ships for it** (`RULE.SUPPORT.APPS.298` · MUST · skill:spn-apps/implement)
@@ -392,9 +394,10 @@ Three more that decide whether a symbol appears at all:
 - **A definition's layout is ARRAY, PER_RECORD or LOG, and text files sit in the record's folder whatever it is.** (`RULE.SUPPORT.APPS.352` · MUST · skill:spn-apps/implement)
 - **A known dataset has one folder of record States, one file for each record type, and the known datasets are twelve: organization, workspace, insights, worklog, workstreams, site, help, guide, changelog, blog, custom and surface.** (`RULE.SUPPORT.APPS.353` · MUST · skill:spn-apps/implement)
 - **A PER_RECORD or LOG record type holds a sorted `files.jsonl`, an ARRAY type holds none, the check rebuilds it and refuses a missing, wrong or unsorted list, and `.gitattributes` merges it by union.** (`RULE.SUPPORT.APPS.354` · MUST · skill:spn-apps/implement)
+- **Every string a person reads on a surface is a translate call, written with its key and its message where it is drawn** (`RULE.SUPPORT.APPS.376` · MUST · skill:spn-apps/implement)
 - **Every field type has one typed form for a reader and one raw form on disk, joined by one mapping that lives once, and no reader parses a raw value or builds a typed one by hand.** (`RULE.SUPPORT.DATA.001` · MUST · skill:spn-apps/implement)
 - **A money value carries its currency and two amounts in different currencies are never added.** (`RULE.SUPPORT.DATA.002` · MUST · skill:spn-apps/implement)
-- **A value groups fields one level deep or repeats one field, and anything deeper or with a life of its own is its own record type linked by id.** (`RULE.SUPPORT.DATA.003` · MUST · skill:spn-apps/implement)
+- **A value stays inline in its record at any depth, and anything with a life of its own is its own record type linked by id.** (`RULE.SUPPORT.DATA.003` · MUST · skill:spn-apps/implement)
 - **A new field type is added to the one list of field types, with its typed and raw forms, and never beside it.** (`RULE.SUPPORT.DATA.004` · MUST · skill:spn-apps/implement)
 - **A field definition holds its name, rules, filter, sort and display, and no store, no screen and no permission.** (`RULE.SUPPORT.DATA.005` · MUST · skill:spn-apps/implement)
 - **A record's custom values are carried beside its owner's State in a summary and in details, and never inside the State.** (`RULE.SUPPORT.DATA.006` · MUST · skill:spn-apps/implement)
