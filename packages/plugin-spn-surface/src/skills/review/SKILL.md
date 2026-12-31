@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review the pages of a site or an app that exist. Use when the user asks to review the pages of a running site or app, such as the SaaS Plane site or a demo site, once its design language exists, when an arc re-checks a site that is running, or when a page sample is to be read against the standard for its kind. It copies each running page into a surface page, applies the decided sections, media and words in the copy only, writes a note for each section, and walks the live site at a phone, a tablet and a desktop width in light and dark, reading computed values. For a dashboard or portal page it reads the page's facts line and checks the built page against its page kind's template and the catalogue's rows. Not for designing a page that does not exist yet (the `design` skill), not for making a design language (the `language` skill) and not for the Figma library, which this plugin does not change.
+description: Review the pages of a site or an app that exist. Use when the user asks to review the pages of a running site or app, such as the SaaS Plane site or a demo site, once its design language exists, when a change re-checks a site that is running, or when a page sample is to be read against the standard for its kind. It copies each running page into a surface page, applies the decided sections, media and words in the copy only, writes a note for each section, and walks the live site at a phone, a tablet and a desktop width in light and dark, reading computed values. For a dashboard or portal page it reads the page's facts line and checks the built page against its page kind's template and the catalogue's rows. Not for designing a page that does not exist yet (the `design` skill), not for making a design language (the `language` skill) and not for the Figma library, which this plugin does not change.
 ---
 <!-- spn:plugin
 {
@@ -9,15 +9,15 @@ description: Review the pages of a site or an app that exist. Use when the user 
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "e88b8dd5"
+        "seen": "081e5c24"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "a130ecfa"
+        "seen": "3ad0d83d"
       }
     ]
   }
@@ -53,6 +53,8 @@ A review has two halves, and one is not the other: a copy shows what a section w
 - **The checks** the page runs through: `spn-surface check page <spec.json> --app <app root>`, `spn-surface check facts <page file or folder>` and `spn-surface check module <folder>`.
 
 ## Close
+
+**A surface change is ready only after a review run that passed, made after its last commit** (`RULE.SUPPORT.SURFACE.720` · MUST · check:stop): `spnutils apps surface review [urls...] [--site <code>]` reads each page at 390, 1440 and 2560 and dark at 1440, and a reader who did not build the pages then looks at them, signed in where the app asks.
 
 **A site or an app is given for review only after it passes the basics**, each checked on the running pages and never assumed:
 

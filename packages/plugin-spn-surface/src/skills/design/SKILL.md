@@ -9,15 +9,15 @@ description: Design a page of a SaaS Plane app from the blocks of the design sys
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "e88b8dd5"
+        "seen": "081e5c24"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "a130ecfa"
+        "seen": "3ad0d83d"
       }
     ]
   }
@@ -26,7 +26,7 @@ description: Design a page of a SaaS Plane app from the blocks of the design sys
 
 # design — a page, from its layout down to its blocks
 
-**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
+**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does while work runs, and how a reply closes.
 
 **Then read `refs/support/surface/README.md`, in this plugin: the entry ref, and its route 1.** It names each Surface ref this skill reads, in the order the decisions below run: the levels of a page and the rules of content, the flow, the layout, the patterns, the panels, the tasks, then the blocks, whose props come from the choice tables. This skill holds the order of the decisions, the patterns, and the form of the result.
 
@@ -50,13 +50,13 @@ Take the scope from the argument: one page, or a flow of pages. A flow is severa
 
 **Where the ask brings a design of the page, or points at a page to follow, read `skills/design/steps/given-design.md` before step 1, and run the steps below through it.** It is the same skill and the same tree: the facts come first, the design is read once, each of steps 1 to 5 checks the partner's version instead of starting from nothing, and the reply ends on two lists and a stop before any code. It is guidance: the cases guide, and the partner's choice stands wherever they keep it.
 
-**Before a page is drawn, start from the node's language; where the language is being made or changed, the `language` skill runs `skills/language/steps/design-language.md`.** Read the node's `spn.surface.json`, resolve the language it names with `spn-surface language resolve <name>` (the repository's own, then an installed package's, then one this plugin's `languages.json` lists, then the base it carries), and read its folder: `spdl.json`, `types.json`, `samples.json` and `data/`. A page the agent draws without them reads as another hand's. The language holds no colour or theme value: each web app's `src/spn.surface.json` is the app's own theme, `{ themes: { main, categories } }`, set by the app and never written from the language, and nothing checks one against the other. A web module's pages keep the structure their owner's language gives them; a host app draws them in its own frame, menu, theme, words and records. A design comes before its build, and it is drawn where the developer works: in Figma through the library, on the web through `spnutils apps surface render`, or natively when that runtime arrives; nothing is generated unasked. A page takes the looks of its own surface category from the route group the app's router puts it in, and never names a category itself.
+**Before a page is drawn, start from the node's language; where the language is being made or changed, the `language` skill runs `skills/language/steps/design-language.md`.** Read the node's `spn.surface.json`, resolve the language it names with `spn-surface language resolve <name>` (the repository's own, then an installed package's, then one this plugin's `languages.json` lists, then the base it carries), and read its `spdl.json`, with the records of its dataset and the samples on the Surface site (the base this plugin carries still holds `types.json` and `samples.json` beside it). A page the agent draws without them reads as another hand's. The language holds no colour or theme value: each web app's `src/spn.surface.app.json` is the app's own theme, `{ themes: { main, categories } }`, set by the app and never written from the language, and nothing checks one against the other. A web module's pages keep the structure their owner's language gives them; a host app draws them in its own frame, menu, theme, words and records. A design comes before its build, and it is drawn where the developer works: in Figma through the library, on the web through `spnutils apps surface render`, or natively when that runtime arrives; nothing is generated unasked. A page takes the looks of its own surface category from the route group the app's router puts it in, and never names a category itself.
 
 **A page of the work, a hand page or a mock's index, is written by the devex runbook:** a page the developer will open is written by `refs/devex/workspace/docs/writing-a-page.md` of `spn-devex`: pick the template, start it, fill every slot and section, check, look, hand on (RULE.DEVEX.WORKSPACE.560).
 
 **Once the contract exists, the design is the real units** (`RULE.DEVEX.AGENT.194` · MUST · skill:spn-devex/ideate). Run steps 0 to 5 to choose the blocks, then write the page as code: a thin page file composing units, with every task state, against the contract's generated client, a dataset standing in for the service, its header naming the person, the step of the journey and the facts of the data. Write it by the apps plugin's `implement` skill, its `ui` step. The person reads the running page, and a journey is accepted when they finish it there. No tree file is kept beside the units, so there is no drift to check, and Figma, where the window holds its connector, is synced from the units and is never the source. Steps 6 to 8 are for a page asked for before its contract exists, and for a drawing the person asks for.
 
-**Before the contract, your output is one tree for each page**, a working note: every block by the name the book gives it, with its props and the case each follows. The units are written from it; the reply shows the picture of the page, and the tree in full only when the developer asks. In a partner's repository, write only the draft rows the partner accepts, in its behaviours, and each kept line as a comment in the code at the line it keeps; the tree itself is never written there. In a workstream, write it where the running arc names. A mock is the same tree drawn on a page (step 8): the render draws each unit the design system builds, and a skeleton stands only for what it does not build yet. Before the contract you write no code here.
+**Before the contract, your output is one tree for each page**, a working note: every block by the name the book gives it, with its props and the case each follows. The units are written from it; the reply shows the picture of the page, and the tree in full only when the developer asks. In a partner's repository, write only the draft rows the partner accepts, in its behaviours, and each kept line as a comment in the code at the line it keeps; the tree itself is never written there. In a workstream, write it where the running change names. A mock is the same tree drawn on a page (step 8): the render draws each unit the design system builds, and a skeleton stands only for what it does not build yet. Before the contract you write no code here.
 
 The decisions run in one order. Each level of a page owns one thing, and the level above it decides first. Who the app is for comes before all of them, and a block is the last thing chosen.
 
