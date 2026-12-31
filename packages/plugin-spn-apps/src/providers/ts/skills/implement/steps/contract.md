@@ -10,11 +10,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/11-generation.md",
-        "seen": "7017d95b"
+        "seen": "f36248cf"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/05-app/01-server/01-lifecycle.md",
-        "seen": "f03355e8"
+        "seen": "c59dd748"
       }
     ],
     "decisions": []
@@ -193,7 +193,7 @@ A method with a public route says so in its own JSDoc with one tag, `@route METH
 
 ### The contract package, and the pure contract
 
-A module's contract is a package of its own (`RULE.SUPPORT.APPS.304` · MUST · skill:spn-apps/implement): `module-contract-<code>-ts`, kind `CONTRACT` (the one contract kind, DEC.SUPPORT.APPS.285: `support-contract{-usecase}-ts` for Support's own or a shared contract, whose `config.code` is `null` and which carries no `@route`), with `src/contract/` (`constants.ts`, `states/`, `services/`, and the produced `methods/` and `validators/`), `openapi/openapi.json` and, where a method carries `@cli`, `cli/commands.json` beside the barrel. It holds no function and imports only `CONTRACT` packages, with no cycle. Scaffold it with `spnutils apps scaffold kind contract -c <CODE>`. The server half and the web half import it, and `module-server-<code>-ts` stops holding `src/contract/`; a web module still takes its types from the generated API client.
+A module's contract is a package of its own (`RULE.SUPPORT.APPS.304` · MUST · skill:spn-apps/implement): `module-contract-<code>-ts`, `mtype: CONTRACT` in its `spn.apps.kind.json`, beside its `name` and `code` (the one contract kind, DEC.SUPPORT.APPS.285: `support-contract{-usecase}-ts` for Support's own or a shared contract, whose `code` is `null`, which carries no `@route` and is written by hand), with `src/contract/` (`constants.ts`, `states/`, `services/`, and the produced `methods/` and `validators/`), `openapi/openapi.json` and, where a method carries `@cli`, `cli/commands.json` beside the barrel. It holds no function and imports only `CONTRACT` packages, with no cycle. Scaffold it with `spnutils apps scaffold kind contract -c <CODE>`. The server half and the web half import it, and `module-server-<code>-ts` stops holding `src/contract/`; a web module still takes its types from the generated API client.
 
 **The contract holds no function** (`RULE.SUPPORT.APPS.305` · MUST · skill:spn-apps/implement): data and types only, with no `utils/`, and it imports nothing but `support-contract-ts`. A helper, a mapper or a queue-name builder lives in the app layer or in a support package (a Support function in `support-ts`).
 
@@ -215,7 +215,7 @@ Two traps: a field is published even when **no known consumer calls it** — pub
 ## Generate — part of the edit, not a step at the end
 
 ```bash
-spnutils apps gen validators <folder-name>   # after ANY contract/states/** or contract/services/** edit (or a @route tag) — validators, method data (with routes) and openapi/openapi.json are generated, never hand-edited
+spnutils apps gen validators <folder-name>   # after ANY contract/states/** or contract/services/** edit (or a @route tag) — validators, method data (with routes), openapi/openapi.json and cli/commands.json are generated, never hand-edited
 spnutils apps gen barrel <folder-name>       # lib packages that gained/lost files — NEVER apps, NEVER the API client, NEVER the CLI package
 ```
 

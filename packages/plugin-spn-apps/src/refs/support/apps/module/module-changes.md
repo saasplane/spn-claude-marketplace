@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/01-shape/03-architecture.md",
-        "seen": "3c7f593e"
+        "seen": "aee60215"
       },
       {
         "path": "spn-foundation/docs/registers/conformance.md",
-        "seen": "f899d09a"
+        "seen": "e714418e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/01-contract/01-states.md",
-        "seen": "d38cef75"
+        "seen": "c9c62976"
       }
     ]
   }
@@ -35,8 +35,10 @@ A contract is a chain of six constructs: **Contract** → **Services** → **Met
 - **Context the runtime already authenticated never rides the command body.** The caller's organization and the caller's own identity come from the auth context. (Deliberate system-path exceptions — where the full actor rides the command — are documented at the contract, not assumed.)
 
 - **A command carries the caller's intent only — never the entity's stored configuration shape.** Server-derived data (masked displays, provider selection, minted secrets and their parameters) is computed server-side and never appears on a command. A client stubbing placeholder values for such fields is the signal the command shape is wrong. Where the input varies by variant, the command family itself is discriminated, each variant carrying only that operation's fields. Shapes designed as pure write input (input types; authored configurations whose secrets ride the write-only half) may embed.
-- **A state names and types its fields by a few set forms.** A field that is on or off is a boolean read `is`, `has` or `can` plus the word, and a status enum never stands in for it in the naming chapter (`RULE.SUPPORT.APPS.232` · MUST · check:read-verb-naming); the job schedule's `isActive` carries pause, so it has no CANCELLED state. A field that may be absent is `T | null`, never optional. A shared shape is read before a field is written: `SPAddress` or `SPAddressRegion`, `SPCurrencyCodeType`, `SPCountryCodeType`, `SPLanguageCodeType`, from `support-contract-ts/src/contract/states/global`. A value that comes in kinds is a base plus `mtype` plus one carrier for each kind, never two nullable fields. A field that holds a person's data ends in one of the closed forms (`RULE.SUPPORT.APPS.225` · MUST · skill:spn-apps/implement), and an audit actor is never null.
+- **A state names and types its fields by a few set forms.** A field that is on or off is a boolean read `is`, `has` or `can` plus the word, and a status enum never stands in for it in the naming chapter (`RULE.SUPPORT.APPS.232` · MUST · check:read-verb-naming); the job schedule's `isActive` carries pause, so it has no CANCELLED state. A field that may be absent is `T | null`, never optional. A shared shape is read before a field is written: `SPDataAddress` or `SPDataAddressRegion`, `SPCurrencyCodeType`, `SPCountryCodeType`, `SPLanguageCodeType`, from `support-contract-ts/src/contract/states/common` and `models`, searched before a second type is written (`RULE.SUPPORT.APPS.275` · MUST · skill:spn-apps/implement). A value that comes in kinds is a base plus `mtype` plus one carrier for each kind, never two nullable fields. A field that holds a person's data ends in one of the closed forms (`RULE.SUPPORT.APPS.225` · MUST · skill:spn-apps/implement), and an audit actor is never null.
 - **States are backward-compatible.** Once published, a field is never removed, retyped, or repurposed. New optional fields may be added at any time. Keep one consistent shape for success, failure, and effects.
+- **A file, a stored record and a value each say their kind in one fixed place** (`RULE.SUPPORT.APPS.375` · MUST · skill:spn-apps/implement): `mtype` at the root of a `spn.*.json` file, `<entity>Type` on a row or a dataset record, and `mtype` on a value. What only some kinds of a stored entity have sits in `config`.
+- **A polymorphic family is a base plus extending variants, never a union.** A new variant is additive. An unknown `mtype` fails validation, so consumers take the new contract before a producer emits it.
 - **Events are immutable, minimal, append-only.** Past-tense names (`<Concern>Event`); identifiers, timestamps, type, correlation — never a snapshot, which is wrong the moment its source changes. Write corrections as new events. The queue carries events only — never commands, never states.
 - **Enums are stable and additive.** New values may be added; existing values are never renamed or reused; consumers tolerate unknown values from a newer producer.
 - **Reuse shared command primitives** (get, bulk get, key lookup, active toggle) before minting a bespoke command for a single id or field.
@@ -64,8 +66,10 @@ A contract is a chain of six constructs: **Contract** → **Services** → **Met
 
 ## Evolution and versioning
 
+These apply to a **published** surface: released, or deployed where another team can call it. Before that it is a draft, and it is renamed, retyped or deleted freely; an open branch is still a draft.
+
 - **Additive by default.** New optional command fields, new state fields, new enum values, new events, new methods, a new optional option on a command in `cli/commands.json` — an additive change must not break any existing consumer.
-- **Breaking** = removing or renaming a command, option, option value or positional in `cli/commands.json` (`RULE.SUPPORT.APPS.311` · MUST · skill:spn-apps/implement), removing/renaming a field, changing a type, changing the meaning of a published field or code, tightening validation on an existing command field.
+- **Breaking** = removing or renaming a command, option, option value or positional in `cli/commands.json` (`RULE.SUPPORT.APPS.311` · MUST · skill:spn-apps/implement), removing/renaming a field, changing a type, changing the meaning of a published field or code, tightening validation on an existing command field, flipping an optional command field to required, removing or reusing an enum value, permission code or error code, and changing an error code's category.
 - Treat a breaking change as a **planned, versioned event**: announced ahead, shipped alongside the old version, documented with a migration path, removed only after consumers move. Semantic versioning governs every contract artifact; compatibility is enforced in CI, not remembered.
 
 ## The generation chain
