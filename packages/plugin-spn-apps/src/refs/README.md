@@ -12,6 +12,7 @@
 | --- | --- |
 | [`support/apps/`](support/apps/) | what a node is, and everything it is built from — shape, packages, modules, resources, apps, tests, comments, the agent surface, what it ships, and the stacks that realize it. What a person sees and touches is the spn-surface plugin's |
 | [`support/data/`](support/data/) | what a product knows — values typed for a reader and raw on disk, fields, records, datasets and the three providers that read them, and the shapes a backend produces. What a value looks like painted is the spn-surface plugin's; spn-surface, spn-devex and spn-product name these refs and carry no copy |
+| [`support/analytics/`](support/analytics/) | what a module being built wires into Analytics — its two hooks and sources, the pages it ships as data, and the warehouse seam. The shape, events, consent and measures refs are the spn-product plugin's |
 | [`platform/core/`](platform/core/) | the platform a partner adopts rather than rebuilds — tenancy, identity, surfaces, data and trust, lifecycle |
 | [`platform/modules/`](platform/modules/) | one ref per module that ships, and the face says what a module is |
 

@@ -27,6 +27,7 @@ Every row below is declared and none is claimed: a run writes the last two cells
 | MKT.REFS.14 | Editor | be told when a restatement has fallen behind the chapter it copies | Each ref carries the chapters it restates and the hash last read from each, and a run compares them | NEGATIVE | UNIT | PLANNED | — |
 | MKT.REFS.15 | Partner Integrator | trust the list of packages a node may depend on after a release | That one file is written by a command and carries the citation naming it, so re-running the command checks it | POSITIVE | UNIT | PLANNED | — |
 | MKT.REFS.16 | Backend Developer | look for a procedure and not find one here | A ref states what is true; what a skill performs lives under the provider for the stack | NEGATIVE | UNIT | PLANNED | — |
+| MKT.REFS.28 | Backend Developer | read how a module wires into analytics before writing it | One ref holds the sources' two hooks, the pages a module ships and the warehouse seam, and the implement skill and the product plugin's analytics ref both send you to it | POSITIVE | UNIT | PLANNED | — |
 
 ## Retired ids
 

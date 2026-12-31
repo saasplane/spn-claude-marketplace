@@ -29,6 +29,6 @@ Read this before you write a goal, name a measure or ask what may be counted. An
 | [`consent.md`](consent.md) | what may be counted about a person, and what is not decided |
 | [`measures.md`](measures.md) | the standard measures, one word each, which a goal names |
 
-**Not carried here:** the sources' two hooks, what a module ships, and the warehouse provider. They concern a module being built and belong to the apps plugin's side of the book. Analytics does not run a product analytics tool and does not watch servers: observability belongs to Infra, and billing's usage to billing's module.
+**Not carried here:** the sources' two hooks, what a module ships, and the warehouse provider. They concern a module being built, and the apps plugin holds them, in its `refs/support/analytics/README.md`. Analytics does not run a product analytics tool and does not watch servers: observability belongs to Infra, and billing's usage to billing's module.
 
-A module being built wires Analytics through the `implement` skill of `spn-apps`. Read `shape.md` first. A goal's measure is `measures.md`; `../product/goals.md` sets the target.
+A module being built wires Analytics through the `implement` skill of `spn-apps`. Read `shape.md` first, then the apps plugin's `refs/support/analytics/README.md`. A goal's measure is `measures.md`; `../product/goals.md` sets the target.
