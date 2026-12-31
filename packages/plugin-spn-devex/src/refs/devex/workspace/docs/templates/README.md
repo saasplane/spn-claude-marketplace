@@ -7,7 +7,7 @@
     "files": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates",
-        "seen": "dc5c8440"
+        "seen": "cb59aa2d"
       }
     ]
   }
@@ -71,7 +71,7 @@ Written means you write it, from its template where it has one. Made means a com
 | File | Lives | How it comes to be | Template | Sample | Note |
 | --- | --- | --- | --- | --- | --- |
 | a template's copy, and the two indexes | the book's `templates/` and the plugin's `refs/devex/workspace/docs/templates/` | made |  |  | a template is written in the book; `spn-devex restates files write` makes the copies and the indexes |
-| a fixture of a test | `tests/**/fixtures/` | written, no template |  |  | it holds what its test needs and no more |
+| a fixture of a test | `tests/**/fixtures/`, or beside the spec that reads it | written, no template |  |  | it holds what its test needs and no more |
 | `CLAUDE.md`, and the rules beside it | a repository's root and `.claude/saasplane/` | made |  |  | `spnutils repo agent-sync` |
 | `SECURITY.md` | a repository's root | made |  |  | `spnutils repo agent-sync` |
 | third-party notices | a repository's root or a package's | made |  |  | the build that ships the code of others |
@@ -101,6 +101,9 @@ Written means you write it, from its template where it has one. Made means a com
 | a repository's, an app's or a package's README | beside its manifest | made |  |  | `spnutils apps scaffold`, `infra scaffold` or `workspace init` writes the first one from its own template, and it is yours from then on; keep its headings when you add to it |
 | a package's changelog | `CHANGELOG.md` beside its manifest | written, no template |  |  | a line under *Unreleased* for each change a consumer meets: what it is, then what they do. A breaking one says so first |
 | how to contribute | `CONTRIBUTING.md` | written, no template |  |  | one page for a repository, and it links the guides and repeats none of them |
+| a list a package's code cites | `packages/<package>/docs/` | written, no template |  |  | its first paragraph says what a row is and when one leaves; the code that follows a row names the file |
+| a page a command copies out | `assets/` of the app that ships the command | written, no template |  |  | it is written for the person who finds it where the command puts it: what the folder is, and what may be changed in it |
+| sample words a showcase draws | `public/content/`, or beside the showcase's example | written, no template |  |  | it shows a block at work, in the words of the sample brand; the template of the page it stands for says how it reads |
 
 ## Samples with no template
 

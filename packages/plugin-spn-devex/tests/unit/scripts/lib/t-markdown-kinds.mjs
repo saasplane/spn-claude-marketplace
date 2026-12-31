@@ -38,6 +38,10 @@ ok("the map names a sample that exists and no other", text.includes("`article-sa
 ok("a file kind with neither a template nor a command says why", FILE_KINDS.every((one) => one.templates?.length || one.from));
 
 ok("a file a command makes is told from one you write", markdownKindOf("CLAUDE.md")?.how === "MADE" && markdownKindOf("docs/02-constructs/01-a/02-b.md")?.how === "WRITTEN");
+ok("a file beside code is known by its folder, and a README keeps its own kind", [
+  ["packages/a/docs/skip-list.md", "a list a package's code cites"], ["apps/a/assets/b/c.README.md", "a page a command copies out"], ["apps/a/public/content/b.md", "sample words a showcase draws"],
+  ["apps/a/tests/unit/b/c.approach.md", "a fixture of a test"], ["apps/a/tests/README.md", "a repository's, an app's or a package's README"],
+].every(([path, kind]) => markdownKindOf(path)?.kind === kind));
 ok("a file of no known kind has none", markdownKindOf("notes-to-self.md") === null);
 ok("a page is read against templates the map gives for its file", ["docs/02-constructs/01-a/02-b.md", "docs/03-behaviors/01-a/02-b.md", "docs/04-capabilities/01-a/02-b.md", "CONCEPT.md", "docs/01-purpose/01-why.md", "docs/01-purpose/README.md"]
   .every((path) => templatesFor(path).length > 0 && templatesFor(path).every((one) => markdownKindOf(path)?.templates?.includes(one))));
