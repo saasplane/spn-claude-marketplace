@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/06-app/",
-        "seen": "076c08b6"
+        "seen": "0358aafe"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/08-web.md",

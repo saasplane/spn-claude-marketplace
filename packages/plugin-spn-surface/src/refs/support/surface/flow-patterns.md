@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/04-patterns/01-common/02-flow-patterns.md",
-        "seen": "4098da9e"
+        "seen": "39ddf9b2"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/04-patterns/02-web/02-flow-patterns.md",
-        "seen": "ad7a5fd4"
+        "seen": "c3c820da"
       }
     ]
   }

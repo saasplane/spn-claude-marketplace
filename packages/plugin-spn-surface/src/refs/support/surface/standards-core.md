@@ -9,11 +9,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/01-core/",
-        "seen": "74cf7dca"
+        "seen": "6e2e4dad"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/01-surface-types.md",
-        "seen": "b3bf7f01"
+        "seen": "27b12104"
       }
     ]
   }
@@ -131,7 +131,7 @@ A surface is a **site**, which people read, or an **app**, which people work in.
 - **A public site of records is a MARKETPLACE.** A shop, a site of cars, a job board and a matrimony site are each one: a Seeker comes to find one record among many and choose it.
 - **Web and Native are a separate axis.** A native app is a DASHBOARD or a PORTAL on Native; the category does not change with the platform.
 
-## Who an app is for — 🔮
+## App audience — 🔮
 
 Every page asks who comes to it, how often, and to do what, and that answer belongs to the page. One question comes before it, asked once for the whole app: who is the app for? The same list is built one way for a trained team that works in it all day, and another way for many people who open it now and then, on a phone, and were never shown how. So the answer is read before any pattern is chosen, and every pattern reads it.
 
@@ -159,6 +159,8 @@ The person is read once for the app, from what the partner has already written: 
 - **Where two page kinds fit a page's data, the person MUST decide between them** (`RULE.SUPPORT.SURFACE.333` · MUST · skill:spn-surface/design). The table below says which one each person takes.
 
 The register page is where a Visitor becomes a Team or Individual: the Visitor reads it, and it ends at the new place's home, which takes the person the app is for. The person belongs to the app, and how often a person comes stays a fact of each page: a Team comes daily to a list and rarely to its setup page.
+
+- **A module page that several apps show is written so its words suit every one of them, and an app that needs other words gives its own** (`RULE.SUPPORT.SURFACE.742` · MUST · skill:spn-surface/design). The module's own words name no one app's person, product or trade.
 
 ### What each person changes
 
@@ -276,6 +278,8 @@ A review asks the same questions of any page, each answered from one part of thi
 
 A question that cannot be answered from a part is a matter of taste, and it is not a finding.
 
+**A change to the design system, a unit, a token or a design language opens with a plan that names every reader of it** (`RULE.SUPPORT.SURFACE.744` · MUST · skill:spn-surface/design). The plan lists them before the first edit: from the symbol index of every repository that uses the thing, the units, screens and sites that draw it; from the catalogue, the page kinds, container kinds, patterns and review templates that name it; for a design language, every site, app and language that resolves it or is built on it. Each reader is then changed, checked as it now draws, or named as unaffected with the reason.
+
 ## The web's own standards — 🔮
 
 A device type is two closed sets, stated in full in the web's chapter (`docs/04-capabilities/02-support/03-surface/01-standards/01-core/02-web/01-standards.md`): screen class (`MOBILE` · `TABLET` · `DESKTOP`) and orientation (`PORTRAIT` · `LANDSCAPE`). A page holds at each screen class and each orientation; a block decides its layout from the device type, read from the context it is drawn in, and never measures a width of its own. There is one exception: a unit that can stand in a narrow place inside a wide window **MAY** arrange itself by the width of its place (`RULE.SUPPORT.SURFACE.133` · GUIDE). The device type says how wide the window is, and it cannot say how wide a column of that window is. Such a unit reads the width of its own place, and never the width of the window. `DSPagination` and the footer of `DSDataTable` are such units. On the web, a pattern states the keys that carry it and what the pointer does, and whatever the pointer can do the keyboard must be able to do too. Hover is a shown state of the web alone, never a prop, and never the only way to reach something a person needs. A prop **MAY** state whether a block answers to the pointer at all, and **never** that a pointer is over it: `hoverable` on `DSTable` is such a prop, and the row's hover fill stays a shown state that the caller cannot claim.
@@ -310,6 +314,8 @@ This ref states what a surface is built in, what one page is for, and what a pag
 | `RULE.SUPPORT.SURFACE.282` | a reveal plays once, words first, and leaves the words shown without a script |
 | `RULE.SUPPORT.SURFACE.286` | the words of a marketing page fit a length budget by level |
 | `RULE.SUPPORT.SURFACE.287` | a feature's words, buttons and items follow its level and its form |
+| `RULE.SUPPORT.SURFACE.742` | a module page that several apps show is written so its words suit every one of them |
+| `RULE.SUPPORT.SURFACE.744` | a change to a shared thing opens with a plan that names every reader of it |
 
 ## Proof
 

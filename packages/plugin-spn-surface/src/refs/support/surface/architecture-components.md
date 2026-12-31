@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/02-architecture/02-components.md",
-        "seen": "8c05dab5"
+        "seen": "c492c04d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/02-components/",
-        "seen": "51b2d423"
+        "seen": "aeac7898"
       }
     ]
   }
@@ -53,22 +53,22 @@ Sixteen groups, each answering one need of a surface. The list holds the Base un
 | --- | --- | --- |
 | Actions | the ways a person asks for something | `DSButton` · `DSButtonGroup` · `DSToolbar` |
 | Display | how records and values are shown | `DSAccordion` · `DSAccordionGroup` · `DSActorView` · `DSAddressView` · `DSAvatar` · `DSAvatarGroup` · `DSBadge` · `DSCard` · `DSCarousel` · `DSChatMessage` · `DSCodeView` · `DSColorView` · `DSCommandView` · `DSDataFieldView` · `DSDataUnit` · `DSDataUnitGroup` · `DSDiffView` · `DSItem` · `DSItemCard` · `DSItemFacts` · `DSJSONView` · `DSList` · `DSMarkdownView` · `DSRatingView` · `DSStatusActiveView` · `DSSurfaceTree` · `DSTable` |
-| Entry · Fields | every input a form is built from | `DSInput` · `DSInputNumber` · `DSInputNumberGroup` · `DSInputOTP` · `DSInputPhone` · `DSTextarea` · `DSLabel` · `DSCheckbox` · `DSCheckboxGroup` · `DSRadio` · `DSRadioGroup` · `DSSwitch` · `DSToggle` · `DSToggleGroup` · `DSToggleGroupMulti` · `DSSlider` · `DSSliderRange` · `DSTagGroup` · `DSControlGroup` |
+| Entry · Fields | every input a form is built from | `DSInput` · `DSInputNumber` · `DSInputNumberGroup` · `DSInputOTP` · `DSInputPhone` · `DSTextarea` · `DSLabel` · `DSCheckbox` · `DSCheckboxGroup` · `DSRadio` · `DSRadioGroup` · `DSSwitch` · `DSToggle` · `DSToggleGroup` · `DSToggleGroupMulti` · `DSSlider` · `DSSliderRange` · `DSTagGroup` · `DSControlGroup` · `DSAttachment` · `DSAttachmentMulti` · `DSImagePicker` · `DSJSONControl` |
 | Entry · Pickers | choosing from a set, a date or a time | `DSSelect` · `DSSelectMulti` · `DSAutocomplete` · `DSAutocompleteMulti` · `DSCommand` · `DSCommandPalette` · `DSDatePicker` · `DSDateRangePicker` · `DSTimePicker` · `DSDateTimePicker` · `DSCalendar` · `DSColorPicker` |
-| Entry · Compound fields | the form frame, and inputs built from other inputs | `DSForm` · `DSAddressForm` · `DSAttachment` · `DSAttachmentMulti` · `DSJSONControl` · `DSDataFieldForm` · `DSDataForm` · `DSDataFieldBuilder` · `DSDataFieldDefinitionBuilder` · `DSDataFilterBuilder` · `DSDataRecordSchemaBuilder` · `DSImagePicker` · `DSThemeForm` |
+| Entry · Forms | the form frame, and the forms built for an address and for the theme | `DSForm` · `DSAddressForm` · `DSThemeForm` |
 | Composites | blocks built from components that carry one task end to end and that no other component is built from: a data table, the filters, a comparison, a quote, a feature | `DSDataTable` · `DSDataFilters` · `DSSearchBar` · `DSComparison` · `DSQuote` · `DSFeature` |
 | Feedback | what a surface says while it works, and when it fails | `DSAlert` · `DSSpinner` · `DSToast` · `DSProgress` · `DSProgressCircle` · `DSSkeleton` · `DSEmpty` |
 | Structure | the small blocks that divide, scroll or fold a part of a page | `DSArrange` · `DSBox` · `DSCollapsible` · `DSHScroll` · `DSScrollArea` · `DSSeparator` · `DSTreeView` |
 | Page | the units that work across a page's content: the head of a page that stands in no box, `DSPageHead`; the page setting `DSPageCategory`; and the page frames `DSPageFrame*`, which place a page's parts in slots (`RULE.SUPPORT.SURFACE.613` · MUST · skill:spn-surface/design); `DSPageLevel`, a setting of a box's parts, stands in Structure. | `DSPageHead` · `DSPageCategory` · `DSPageFrameGroups` · `DSPageFrameAside` |
 | Charts | the units that draw chart data from any producer: a chart, the small trend line of one column and the box over a point, each from the contract's chart shapes (`RULE.SUPPORT.SURFACE.684` · MUST · skill:spn-surface/design) | `DSChart` · `DSChartSparkline` · `DSChartTooltip` |
-| Analytics | the units that draw a source's answer: a stat, a widget, a section, one block of each kind with its drawers, the seam below which blocks ask for their answers, and a whole page, each from the contract's analytics shapes (`RULE.SUPPORT.SURFACE.678` · MUST · skill:spn-surface/design). They are the Analytics pack's, kept by their layers and shown under `Packs/Analytics`, not under Components, as [the names](05-standards-names.md) state | `DSAnalyticsStat` · `DSAnalyticsWidget` · `DSAnalyticsContainer` · `DSAnalyticsBlocks` · `DSAnalyticsBlock` · `DSAnalyticsBlockStat` · `DSAnalyticsBlockTabs` · `DSAnalyticsBlockCard` · `DSAnalyticsPage` |
-| Content | the units that draw the contract's page body from data: a block and its drawers, the registry of an app's own drawers, the rail beside the text, a page and the doors between pages (`RULE.SUPPORT.SURFACE.685` · MUST · skill:spn-surface/design). They are the Content pack's, kept by their layers and shown under `Packs/Content`, not under Components, as [the names](05-standards-names.md) state | `DSContentBlock` · `DSContentBlock<Kind>` · `DSContentBlocks` · `DSContentRail` · `DSContentPage` · `DSContentDoor` |
 | Media | images and icons | `DSAspectRatio` · `DSAudio` · `DSEmbed` · `DSGallery` · `DSIcon` · `DSMark` · `DSImage` · `DSLogoBadge` · `DSVideo` · `DSWindowFrame` |
 | Navigation | moving between places | `DSBreadcrumb` · `DSMenubar` · `DSNavList` · `DSNavMenu` · `DSNavBarSide` · `DSNavBarTop` · `DSNavEntry` · `DSPagination` · `DSTabs` · `DSStepper` · `DSLink` · `DSAnchor` |
 | Overlays | interruption | `DSDialog` · `DSConfirmDialog` · `DSDrawer` · `DSSheet` · `DSEntryOverlay` · `DSBackdrop` |
 | Popovers | more, shown beside the block that asked for it | `DSContextMenu` · `DSDropdownMenu` · `DSHoverCard` · `DSPopover` · `DSConfirmPopover` · `DSTooltip` |
 | Typography | text | `DSText` · `DSKbd` |
 | Utility | blocks that draw nothing: they format, gate, place or observe another block, and the book states them in words | `DSFormatCurrency` · `DSFormatDate` · `DSFormatDateTime` · `DSFormatDuration` · `DSFormatBytes` · `DSFormatNumber` · `DSFormatQuantity` · `DSFormatTime` · `DSFormatUnit` · `DSAuthz` · `DSAnchorContainer` · `DSElementObserver` · `DSSticky` · `DSSurfaceUnits` |
+
+The Data, Analytics and Content packages hold their own units, outside these groups (`packages.md`): the forms and builders of a record's fields (`DSData*`), the units that draw a source's answer (`DSAnalytics*`, `RULE.SUPPORT.SURFACE.678` · MUST · skill:spn-surface/design) and those that draw the contract's page body (`DSContent*`, `RULE.SUPPORT.SURFACE.685` · MUST · skill:spn-surface/design).
 
 A designer reads a block in the design library, so each table of the book also says what the library draws of it, in the column *The library draws*. A block outside a table carries the same words in one line under its heading. The column names, in this order, what the block's set crosses; what it draws once; its modes; its texts and its swaps; and last its usage, its primary use with the blocks it stands with. A prop the column does not name is the stack's behaviour, and the library never draws it.
 
@@ -83,7 +83,7 @@ Five units joined the groups with their own rows in the book:
 | `DSActorView` | Display | shows who did a thing and when, read-only: the name, and under it the date and time in the muted tone, with a small avatar before them where a picture is given. It is the value of a reading such as Created or Updated, and it draws no link |
 | `DSDataUnitGroup` | Display | the readings of one record as a grid of `DSDataUnit`, three across at a desktop, two at a tablet and one on a phone unless the page says otherwise. A unit may take more than one column through `span`, 1 to 4, and every unit takes the size of the group |
 | `DSStatusActiveView` | Display | shows whether a record is active, the same way on every page: a badge in the success colour with the word Active, or in the default colour with the word Inactive. The page may give its own words |
-| `DSThemeForm` | Entry · Compound fields | the form that edits the theme an app chooses: five layers of choices, each with its own reset, and a reset of every choice. It applies nothing and keeps nothing: the page holds the theme and hands each change back |
+| `DSThemeForm` | Entry · Forms | the form that edits the theme an app chooses: five layers of choices, each with its own reset, and a reset of every choice. It applies nothing and keeps nothing: the page holds the theme and hands each change back |
 | `DSEntryOverlay` | Overlays | the overlay an entry opens in, over the page it belongs to: a dialog for a small entry and a sheet at the right for a medium one, both 480 px wide. The caller draws the entry with the overlay's parts |
 
 **A prop that takes a vocabulary is marked in the book's rows of props.** Beside the prop, the row names the vocabulary, as `type` (`SPSurfaceTimePickerType`) of `DSTimePicker` or `format` (`SPDateFormatType`) of `DSDatePicker`. The values, and for the design system's own vocabularies the default, are in the tables of `architecture-names.md`. A shared vocabulary of the platform, one named `SP…Type`, is stated in the second of those tables. `variant`, `color` and `size` name no vocabulary in a row, because they take the three shared names and their vocabularies.
@@ -160,10 +160,11 @@ Every Base unit with a closed prop has its table in this ref, under its unit whe
 
 | Group | The units |
 | --- | --- |
-| Entry · Compound fields | `DSForm` · `DSDataFieldForm` · `DSAddressForm` · `DSAttachment` · `DSAttachmentMulti` |
+| Entry · Forms | `DSForm` · `DSAddressForm` |
+| Data · Components | `DSDataFieldForm` |
 | Display | `DSList` · `DSChatMessage` · `DSDataUnit` · `DSDataUnitGroup` · `DSActorView` · `DSDataFieldView` · `DSTable` |
 | Feedback | `DSEmpty` |
-| Entry · Fields | `DSInputNumber` · `DSInputNumberGroup` · `DSSwitch` · `DSTextarea` · `DSInputPhone` · `DSCheckbox` · `DSCheckboxGroup` · `DSLabel` · `DSSlider` · `DSSliderRange` · `DSTagGroup` · `DSControlGroup` |
+| Entry · Fields | `DSInputNumber` · `DSInputNumberGroup` · `DSSwitch` · `DSTextarea` · `DSInputPhone` · `DSCheckbox` · `DSCheckboxGroup` · `DSLabel` · `DSSlider` · `DSSliderRange` · `DSTagGroup` · `DSControlGroup` · `DSAttachment` · `DSAttachmentMulti` |
 | Entry · Pickers | `DSSelect` · `DSAutocomplete` · `DSSelectMulti` · `DSAutocompleteMulti` · `DSColorPicker` · `DSIconPicker` · `DSCommand` · `DSCommandPalette` |
 | Navigation | `DSPagination` · `DSNavList` · `DSNavMenu` · `DSNavBarTop` · `DSNavEntry` |
 | Composites | `DSComparison` · `DSDataFilters` |
@@ -1048,7 +1049,7 @@ A data table is chosen by how a person tells its records apart: by comparing the
 
 ### DSDataFilters
 
-`DSDataFilters` draws the filters of a page or a widget from the contract's filters. Each filter is drawn by the control it names: a select, radios, a toggle group or an autocomplete for one choice; checkboxes, a multi select, a toggle group, tags or an autocomplete for several; a slider, two boxes or bands for a number; a calendar or presets for a date; a switch, a checkbox or a toggle group for yes and no; a box for words. The page holds the values and the defaults, the unit sends the whole list of values on each change, and Clear returns to the defaults. Sorts are the sort menu's, never a filter's. It is the one filter unit: `DSDataFilters` and `DSFilterFacets` are removed, and `DSSearchBar` takes its kinds from its own `DSSearchBarFieldType`.
+`DSDataFilters` draws the filters of a page or a widget from the contract's filters. Each filter is drawn by the control it names, chosen by the filter's data: a select, radios, a toggle group or an autocomplete for one choice; checkboxes, a multi select, a toggle group, tags or an autocomplete for several; a slider, two boxes or bands for a number; a calendar or presets for a date; a switch, a checkbox or a toggle group for yes and no; a box for words. The page holds the values and the defaults, the unit sends the whole list of values on each change, and Clear returns to the defaults. Sorts are the sort menu's, never a filter's. It is the one filter unit: `DSDataFilters` and `DSFilterFacets` are removed, and `DSSearchBar` takes its kinds from its own `DSSearchBarFieldType`.
 
 | Prop | What it takes | Default |
 | --- | --- | --- |
@@ -1059,6 +1060,7 @@ A data table is chosen by how a person tells its records apart: by comparing the
 | `facets` | `SPDataFacet[]`: what one search counted for each filter | none |
 | `orientation` | `SPSurfaceAlignOrientationType`: `HORIZONTAL` is a bar's row, `VERTICAL` a rail | `HORIZONTAL` |
 | `moreLimit` · `moreLimitTablet` | how many filters stand in the row before the rest wait under More | 3 · 2 |
+| `look` | `TOOLBAR` (one line of buttons, for a list or table) · `FIELDS` (each field under its title, for a report's or dashboard's question) · `ADDONS` (the title joined to its field, in a card or a narrow place) | `FIELDS` |
 | `sheetLayout` | `DSDataFiltersSheetLayoutType`: `SECTIONS` · `TABS` | `SECTIONS` |
 | `size` | `SPSurfaceSizeType` | the size of its place |
 
@@ -2227,7 +2229,7 @@ A group of toggles is one choice among a few short values, shown whole. Its colo
 | --- | --- | --- | --- | --- | --- | --- |
 | one view among two to four, or one short value of a form | a bar over what it switches, or a field | `DEFAULT` (the unit's) | the place's | the field's | the options, and `isAttached` `false` where each stands apart | `RULE.SUPPORT.SURFACE.299` |
 | a choice of several values | — | not this unit: a `DSToggleGroupMulti` | — | — | — | `RULE.SUPPORT.SURFACE.299` |
-| a choice of more than about five values | — | not this unit: a `DSSelect` | — | — | — | `RULE.SUPPORT.SURFACE.299` |
+| a choice of five or more values | — | not this unit: a `DSSelect` | — | — | — | `RULE.SUPPORT.SURFACE.299` |
 
 **The limits across a view.** The unit holds none of its own.
 
@@ -2271,7 +2273,7 @@ A radio standing alone is one option of a choice a page lays out itself; its typ
 | --- | --- | --- | --- | --- | --- | --- |
 | one of a few options a person reads, each with its label and perhaps a line under it | a field of a form | `DEFAULT` (the unit's) | the place's | the field's | the options | `RULE.SUPPORT.SURFACE.299` |
 | one of a few short values, such as a plan, shown as chips | a field of a form | `BADGE` | the place's | the field's | the type | this table |
-| one of more than about five values | — | not this unit: a `DSSelect` | — | — | — | `RULE.SUPPORT.SURFACE.299` |
+| one of five or more values | — | not this unit: a `DSSelect` | — | — | — | `RULE.SUPPORT.SURFACE.299` |
 
 **The limits across a view.** The unit holds none of its own.
 
@@ -2294,7 +2296,7 @@ A radio group is chosen by a choice of one among a few options, shown whole.
 | --- | --- | --- | --- | --- | --- | --- |
 | one of a few options a person reads, each with its label and perhaps a line under it | a field of a form | `DEFAULT` (the unit's) | the place's | the field's | the options | `RULE.SUPPORT.SURFACE.299` |
 | one of a few short values, such as a plan, shown as chips | a field of a form | `BADGE` | the place's | the field's | the type | this table |
-| one of more than about five values | — | not this unit: a `DSSelect` | — | — | — | `RULE.SUPPORT.SURFACE.299` |
+| one of five or more values | — | not this unit: a `DSSelect` | — | — | — | `RULE.SUPPORT.SURFACE.299` |
 
 **The limits across a view.** The unit holds none of its own.
 
@@ -2441,7 +2443,7 @@ A date and time picker is chosen by a moment a person sets, such as when a messa
 | `size` | `XS` to `XL` | the place's |
 | `validationType` | `ERROR` | the field's, from `DSForm.Field` |
 
-### Entry · Compound fields
+### Entry · Forms
 
 #### The choice table of `DSImagePicker`
 
@@ -3458,6 +3460,7 @@ This ref states which components exist, in which group, and what every one must 
 | `RULE.SUPPORT.SURFACE.624` | `DSItem` is an item line and knows nothing of navigation: the way back is the head's, never the item's |
 | `RULE.SUPPORT.SURFACE.626` | `DSPageLevel` gives a level, a part and `flush` to what it holds and lays out nothing, as `DSBox` gives a surface; a head is laid out by `DSPageHead` or by its box's own head, and the `HEADER` layout stays one major version, deprecated |
 | `RULE.SUPPORT.SURFACE.627` | a new unit's props start from its nearest units' props: a field a neighbour has is reused whole, and a proposal lists the neighbours it read and names each new field it could not reuse |
+| `RULE.SUPPORT.SURFACE.746` | the items of a section whose picture is its bottom stand in a grid and never in a list |
 
 ## Proof
 
