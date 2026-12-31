@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/14-libraries.md",
-        "seen": "be209803"
+        "seen": "a95060e5"
       }
     ]
   }
@@ -39,4 +39,4 @@
 
 ## The shared contract types are searched before a field is written
 
-**`support-contract-ts` holds the contract types every module shares, in `src/contract/states/global` (14 files: address, currency, country, language, date, number, reach and others), and the folder is searched before a field is written.** A field of the same meaning as one of them takes its type, as the module chapter's section *Fields: how a state names and types them* (`module/README.md`) rules, and a second type for an address or a currency is not made.
+**`support-contract-ts` holds the contract types every module shares, in `src/contract/states/global` (14 files: address, currency, country, language, date, number, reach and others), and the folder is searched before a field is written.** A field of the same meaning as one of them takes its type, as the contract chapter's section *State fields* (`03-module/01-server/01-contract/01-states.md`) rules, and a second type for an address or a currency is not made.

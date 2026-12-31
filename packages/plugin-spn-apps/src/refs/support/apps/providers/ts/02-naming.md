@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/02-naming.md",
-        "seen": "6a8ba5b4"
+        "seen": "39206c8c"
       }
     ]
   }
@@ -301,6 +301,8 @@ A field's name says whether it holds a person's data, as `_id` and `_at` say wha
 **Scope a label by reuse, not by where it renders.** `common.*` is flat and holds generic vocabulary translated once; a module scope holds module-specific messages and may add a subscope. A `common.*` key mirrors its own English value rather than inventing a semantic name. The second argument is both the English source and the runtime fallback.
 
 **Keep error labels in a separate keyspace keyed by the error code**, not by display text.
+
+**Every string a person reads on a surface takes one of these keys through `translate`** (`RULE.SUPPORT.APPS.376` · MUST · skill:spn-apps/implement). A record's own words are data and take no key.
 
 ### Test selector attributes
 

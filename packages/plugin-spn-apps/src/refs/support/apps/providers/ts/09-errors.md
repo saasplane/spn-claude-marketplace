@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/09-errors.md",
-        "seen": "a53bc185"
+        "seen": "496694b4"
       }
     ]
   }
