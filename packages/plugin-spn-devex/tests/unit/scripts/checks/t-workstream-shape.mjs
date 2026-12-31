@@ -9,9 +9,14 @@ const ok = (label, condition, detail = "") => {
   console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`);
 };
 
+const { pageFaults } = await import("../../../../src/scripts/commands/workstream/page.ts");
 const refused = retiredWords("# Today\nThe work is in arc 3.\n", "today.md");
 ok("[MKT.SCRIPTS.780] red: a page saying \"arc 3\" is refused with file:line and the new word", refused.length === 1 && refused[0].startsWith("today.md:2:") && /use domain/.test(refused[0]), JSON.stringify(refused));
 ok("[MKT.SCRIPTS.780] red: a retired page heading is refused", retiredWords("# Plan\n", "p.md").length === 1);
+const infra = "## Today\nx\n## Proposed\n### Node\n#### Plan\nAn apply makes one database.\n## Where it lands\nx\n";
+ok("[MKT.SCRIPTS.780] green: `#### Plan` under Proposed is what an apply does, and stands on an Infra page", retiredWords(infra, "p.md").length === 0 && !pageFaults("INFRA", infra).some((one) => /Plan/.test(one)));
+ok("[MKT.SCRIPTS.780] red: `#### Plan` on a page of another domain is refused, by its line", ["APPS", "CUSTOM"].every((domain) => pageFaults(domain, infra).some((one) => /`#### Plan` at line 5/.test(one))));
+ok("[MKT.SCRIPTS.780] red: Plan as a section, as a `###`, or outside Proposed is still refused", ["## Plan\n", "## Proposed\n### Plan\n", "## Today\n#### Plan\n"].every((text) => retiredWords(text, "p.md").length === 1));
 ok("[MKT.SCRIPTS.780] red: \"ideate arc\" names a part or a change", /part, or a change/.test(retiredWords("the ideate arc waits", "p.md")[0] ?? ""));
 ok("[MKT.SCRIPTS.780] green: a page in the record shape's words passes", shapeFault("# Overview\nThe domain, its parts and its orders.\n", "o.md") === null);
 ok("[MKT.SCRIPTS.780] green: a word inside a code block is not read", shapeFault("```\narc 3 row 2\n```\n", "o.md") === null);
