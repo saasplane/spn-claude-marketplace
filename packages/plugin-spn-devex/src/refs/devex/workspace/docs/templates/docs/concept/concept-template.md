@@ -137,8 +137,8 @@
     "type": "DOMAIN_CAPABILITY",
     "description": "{{The statement: what the node is, in one sentence.}}",
     "summary": "{{One paragraph: what the node holds, why to read on, how the page is laid out.}}",
-    "personaCodes": [
-      "{{PERSONA_CODE}}"
+    "personaIds": [
+      "{{PERSONA_ID}}"
     ]
   }
 }

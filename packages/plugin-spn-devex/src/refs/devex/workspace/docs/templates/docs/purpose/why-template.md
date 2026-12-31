@@ -62,8 +62,8 @@
     "status": "{{status}}",
     "description": "{{One sentence under the title: why the repository exists.}}",
     "summary": "{{One optional paragraph: what the page says, why read on, how it runs.}}",
-    "personaCodes": [
-      "{{PERSONA_CODE}}"
+    "personaIds": [
+      "{{PERSONA_ID}}"
     ],
     "keywords": []
   }

@@ -114,7 +114,7 @@ Documentation is not one place. Resolve which surface a change belongs to **befo
 
 ## A docs page's head and its facts grid
 
-**A page runs top to bottom in one order: the head, an optional summary, the facts grid, then the sections, and the first section is `## Overview`.** The head is the eyebrow, the title, the description and the head facts. The eyebrow is the page type's word, or, for a category, its depth: Section, Area, Domain or Subdomain. The head facts are the short ones, `Status` and `Updated`, and they are never a list. The facts grid holds `For` and the longer facts the page type carries. `For` is always in the grid, drawn from the `personaCodes` records, and there is no "Who it's for" widget. Each part is read from the page's head block and never from the body.
+**A page runs top to bottom in one order: the head, an optional summary, the facts grid, then the sections, and the first section is `## Overview`.** The head is the eyebrow, the title, the description and the head facts. The eyebrow is the page type's word, or, for a category, its depth: Section, Area, Domain or Subdomain. The head facts are the short ones, `Status` and `Updated`, and they are never a list. The facts grid holds `For` and the longer facts the page type carries. `For` is always in the grid, drawn from the `personaIds` records, and there is no "Who it's for" widget. Each part is read from the page's head block and never from the body.
 
 | Page type | Head facts | Facts grid |
 | --- | --- | --- |

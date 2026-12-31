@@ -57,8 +57,8 @@
     "status": "{{status}}",
     "description": "{{One sentence under the title: how we think, how it is put together, and how it is made and shipped.}}",
     "summary": "{{One optional paragraph: what the page says, why read on, how it runs.}}",
-    "personaCodes": [
-      "{{PERSONA_CODE}}"
+    "personaIds": [
+      "{{PERSONA_ID}}"
     ],
     "keywords": []
   }
