@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/04-apps/08-agent-surface.md",
-        "seen": "a71918ca"
+        "seen": "f8839d2d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/08-agent-surface/",

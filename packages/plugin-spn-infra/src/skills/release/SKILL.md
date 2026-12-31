@@ -13,7 +13,7 @@ description: Publishing an estate package - bump the version field in spn.infra.
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "6c692a6a"
+        "seen": "28b11b04"
       }
     ]
   }

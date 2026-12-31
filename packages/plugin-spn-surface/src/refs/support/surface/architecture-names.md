@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/05-names/",
-        "seen": "2acba6ee"
+        "seen": "1b00f7d8"
       }
     ]
   }
@@ -212,7 +212,7 @@ A design and its code agree on a prop only when they agree on what it takes. Wit
 | `DSHScroll` | `arrowType` | `DEFAULT` · `OVERLAY`, `DEFAULT` when unset | `SPSurfaceScrollArrowType` |
 | `DSTabs` | `type` | `LINE` · `SWITCH` · `PILL`, the look the `pageLevel` picks when unset | `SPSurfaceTabsType` |
 | `DSTabs` | `color` | `BASE` · `DEFAULT` · `PRIMARY`, the theme's `layout.navigation.color` when unset | `SPSurfaceColorType` |
-| `DSTabs` | `entry` | `SOLID` · `QUIET` · `SUBTLE` · `LINE` · `PLAIN`, the theme's `layout.navigation.entry` when unset | `SPSurfaceNavEntryLookType` |
+| `DSTabs` | `entry` | `FILL_SOLID` · `FILL_QUIET` · `FILL_SUBTLE` · `EDGE` · `TEXT`, the theme's `layout.navigation.entry` when unset | `SPSurfaceNavEntryLookType` |
 | `DSTabs` | `isRaised` | yes or no, no by default: a soft shadow and no colour, on the switch's open tab, on the pill's bar, or on the open tab of either where it stands without a bar; the line ignores it | none |
 | `DSStepper` | `type` | `NUMBER` · `ICON` · `DOT`, `NUMBER` when unset: the form of a step's indicator. `DOT` and not `BULLET`, because the `marker` of `DSList` already means a list's mark | `SPSurfaceStepperType` |
 | `IDSStepperItem`, on `DSStepper`'s `items` | `taskState` | `IDLE` · `WORKING` · `DONE` · `FAILED`, four of the six values of the task state; unset, it follows from the step's place against the active step | `SPSurfaceFeedbackTaskStateType` |

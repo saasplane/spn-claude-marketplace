@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds/README.md",
-        "seen": "7685ca54"
+        "seen": "6f9fcef8"
       }
     ]
   }

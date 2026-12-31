@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/06-app/",
-        "seen": "d9ebca23"
+        "seen": "46f09130"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/08-web.md",
@@ -248,7 +248,7 @@ This ref states what an app hands a surface, once, and in what order a block res
 | `RULE.SUPPORT.SURFACE.277` | the theme holds no feature look, and a framed feature takes each key of its `look` left out from the design system's fixed feature default |
 | `RULE.SUPPORT.SURFACE.279` | a unit's look stands in the theme only where the unit frames by default and repeats across an app: the panel container, the card and the card widget |
 | `RULE.SUPPORT.SURFACE.289` | `IDSBoxLook` carries `elevation`, `MD` where left out and read only where `isRaised` is true; a bar hands its elevation to the panels it opens |
-| `RULE.SUPPORT.SURFACE.300` | every navigation is the neutral hue at `SUBTLE` by default, and its open entry is `SUBTLE` |
+| `RULE.SUPPORT.SURFACE.300` | every navigation is the neutral hue at `SUBTLE` by default, and its open entry is `FILL_SUBTLE` |
 | `RULE.SUPPORT.SURFACE.261` | a look that paints a box is an `IDSBoxLookResolved` held under `look` beside its `lookParts`, and one resolver keeps the theme's value for a key left out |
 | `RULE.SUPPORT.SURFACE.262` | a part not listed in a unit's `lookParts` stands flat outside the frame |
 | `RULE.SUPPORT.SURFACE.257` | the bar's width and the size of the navigation's entries are the layout's config, not the theme's |

@@ -17,11 +17,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/07-data.md",
-        "seen": "cf74b9c6"
+        "seen": "b1c1edaa"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/03-structure.md",
-        "seen": "d7023ebb"
+        "seen": "185b98a4"
       }
     ]
   }

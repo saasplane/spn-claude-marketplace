@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/",
-        "seen": "a52fab44"
+        "seen": "6e1ee733"
       }
     ]
   }
@@ -69,7 +69,7 @@ The table above compresses each module to one commitment. Here is what actually 
 **Reference Data**
 - Read countries, currencies, languages and base labels from the catalog. Do not declare a second copy anywhere, even a small one.
 - A currency's symbol position and a language's reading direction are properties of the value, not of a screen. Do not hard-code either into a layout.
-- The record-type registry is open — any module may register a type, naming itself as owner. The capability set a type may opt into is closed: `CUSTOM_FIELDS`, `TAGS`, `LOOKUP` and `DATA_SCOPE`, `LOOKUP` making the type a data source a field may pick from and `DATA_SCOPE` letting its records narrow what one person sees. Do not invent a new capability name to describe what a type accepts. Register a type when a feature uses it, and opt it only into what it supports.
+- The record-type registry is open — any module may register a type, naming itself as owner. The capability set a type may opt into is closed: `CUSTOM_FIELDS`, `TAGS`, `OPTION_SOURCE` and `DATA_SCOPE`, `OPTION_SOURCE` making the type a data source a field may pick from and `DATA_SCOPE` letting its records narrow what one person sees. Do not invent a new capability name to describe what a type accepts. Register a type when a feature uses it, and opt it only into what it supports.
 - A record type is SYSTEM or CUSTOM by one rule ([`../../support/data/records.md`](../../support/data/records.md)), and the registry holds both kinds, a custom one carrying its organization as a plain marker. Every field carries a data class, and a personal, health or restricted field never leaves the record.
 - Reference Data depends on nothing else in the standard library, and nothing in the standard library may become a dependency of it. Do not add one, even a small one — it removes the bottom of every other module's dependency chain.
 

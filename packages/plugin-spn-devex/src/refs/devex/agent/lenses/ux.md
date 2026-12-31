@@ -10,17 +10,17 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "b486112d"
+        "seen": "97bc5d89"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/03-packages/01-base/01-common/18-layouts.md",
         "section": "The layout",
-        "seen": "04a184a8"
+        "seen": "fba24214"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/03-packages/01-base/01-common/17-containers.md",
         "section": "The panel",
-        "seen": "10033607"
+        "seen": "b0877c6b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/02-interaction/01-common/01-interaction.md",
