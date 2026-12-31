@@ -4,6 +4,7 @@
 //   spn-devex workstream change open <workstream> --words "…" --impact ADDITIVE|BREAKING --reach PRODUCT|EVERYONE --decision <id>[,<id>] [--deliverable <id>,…] [--kpis <code>,…]
 //   spn-devex workstream change add <workstream> --words "…" --impact ADDITIVE|BREAKING --reach PRODUCT|EVERYONE [--deliverable <id>,…]      an ask, before its decisions are answered
 //   spn-devex workstream change state set <change-id> PLANNED --decision <id>[,<id>] [--deliverable <id>,…] [--kpis <code>,…]
+//   spn-devex workstream change state set <change-id> PLANNED --kpis <code>,… --words "…"      the KPIs of an opened change, in the developer's words; its status stays
 //   spn-devex workstream change batch <workstream> <file> [--dry-run]    lines `words | impact | decision ids | deliverable ids | KPI codes`, the last two optional; every line opens one change
 //   spn-devex workstream change fix <workstream> --deliverable <id> --words "…" --impact ADDITIVE|BREAKING [--found-in <release-id>] [--repo <repo>]
 //   spn-devex workstream change drop <change-id> --reason "…"
@@ -83,7 +84,7 @@ function open(args: string[]): number {
   const fault = changeFault(records, workstream, ids, deliverables, kpis);
   if (fault) throw new UsageFault(fault);
   const change = changeRecord(nextId(records, "change"), workstream, { words: words.value("words")!.trim(), impact, reach, decisionIds: ids, deliverableIds: deliverables, kpis, status: "PLANNED" });
-  save(records, "change", change, login, "open", { workstream });
+  save(records, "change", change, login, "open", { workstream, kpis: change.kpiIds });
   console.log(`ok · change ${change.id} · PLANNED · ${impact} · for ${reach} · ${ids.length} decision(s)`);
   return 0;
 }
@@ -104,21 +105,33 @@ function add(args: string[]): number {
   return 0;
 }
 
+/** The KPIs of an opened change, altered with the developer's words; the event holds both, which the close gate reads. */
+function alterKpis(records: string, login: string, change: any, kpis: string[], said: string | null): number {
+  if (!said?.trim()) throw new UsageFault("needs `--words`: a change's KPIs are altered after it opened only with the developer's words.");
+  const fault = changeFault(records, change.workstreamId, [], [], kpis);
+  if (fault) throw new UsageFault(fault);
+  save(records, "change", { ...change, kpiIds: kpis }, login, "kpis", { kpis, words: said.trim() });
+  console.log(`ok · change ${change.id} · KPIs ${kpis.join(", ") || "none"}`);
+  return 0;
+}
+
 /** `change state set <id> PLANNED`: an ask whose decisions are answered is planned on them. Every later state follows its orders and its release. */
 function stateSet(args: string[]): number {
-  const words = readWords(args, { decision: VALUE, deliverable: VALUE, kpis: VALUE });
+  const words = readWords(args, { decision: VALUE, deliverable: VALUE, kpis: VALUE, words: VALUE });
   const [id, to] = words.paths;
   const { records, login } = writer();
   const change = read<any>(records, "change", id ?? "");
   if (!change) throw new UsageFault("needs the id of a change of the dataset.");
   if (to?.toUpperCase() !== "PLANNED") throw new UsageFault("moves an ask to PLANNED; its orders move it to RUNNING and LANDED, and its release to SHIPPED.");
+  // A CHANGE OF THE KPIS OF AN OPENED CHANGE IS THE DEVELOPER'S TO SAY (RULE.DEVEX.WORKSPACE.624): `--kpis` with their `--words` writes them, and its status stays.
+  if (change.status !== "ASKED" && words.given("kpis")) return alterKpis(records, login, change, listFrom(words.value("kpis")), words.value("words"));
   if (change.status !== "ASKED") throw new UsageFault(`change ${change.id} is ${change.status}, no longer an ask.`);
   const decisionIds = decisionIdsFrom(words.value("decision"));
   if (!decisionIds.length) throw new UsageFault("needs `--decision`: a change is planned on answered decisions.");
   const deliverableIds = words.given("deliverable") ? listFrom(words.value("deliverable")) : change.deliverableIds, kpis = listFrom(words.value("kpis"));
   const fault = changeFault(records, change.workstreamId, decisionIds, deliverableIds, kpis);
   if (fault) throw new UsageFault(fault);
-  save(records, "change", { ...change, status: "PLANNED", decisionIds, deliverableIds, kpiIds: kpis }, login, "planned");
+  save(records, "change", { ...change, status: "PLANNED", decisionIds, deliverableIds, kpiIds: kpis }, login, "planned", { kpis });
   console.log(`ok · change ${change.id} · PLANNED · ${decisionIds.length} decision(s)`);
   return 0;
 }
@@ -154,7 +167,7 @@ function batch(args: string[]): number {
   const made: string[] = [];
   for (const one of lines) {
     const change = changeRecord(nextId(records, "change"), workstream, { words: one.words, impact: one.impact, reach: one.reach, decisionIds: one.decisions, deliverableIds: one.deliverables, kpis: one.kpis, status: "PLANNED" });
-    save(records, "change", change, login, "open in batch", { workstream });
+    save(records, "change", change, login, "open in batch", { workstream, kpis: change.kpiIds });
     made.push(change.id);
   }
   console.log(`ok · ${made.length} change(s) · ${made.join(", ")}`);
@@ -178,7 +191,7 @@ function fix(args: string[]): number {
   if (outside) throw new UsageFault(outside);
   const change = changeRecord(nextId(records, "change"), workstream, { words: words.value("words")!.trim(), impact, reach, decisionIds: [], deliverableIds: [deliverableId], kpis: [], status: "RUNNING", isFix: true, foundIn });
   const order = newOrder(workstream, change.id, nextOrder(records, workstream), { title: change.words, repo: words.value("repo") ?? "" });
-  save(records, "change", change, login, "fix", { workstream, deliverable: deliverableId });
+  save(records, "change", change, login, "fix", { workstream, deliverable: deliverableId, kpis: change.kpiIds });
   writeOrder(records, order, login, "created", { change: change.id });
   console.log(`ok · fix change ${change.id} · order ${order.id} · ${order.steps.length} steps`);
   return 0;

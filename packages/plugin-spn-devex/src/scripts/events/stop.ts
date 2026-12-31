@@ -2075,8 +2075,10 @@ function momentOwed(reply: string, results: readonly string[]): Moment | null {
  * the reply is sent back unless it keeps that moment's shape (`CLOSING_SHAPES`). A handover's shape is held by `checkHandover`.
  *
  * @param results  the tool results of the turn (`toolResultsOf`)
+ * @param helper   the reply is a helper's: the message is the main window's, so a helper whose step lands an order is never asked for it
  */
-export function checkCloseMessage(reply: string, results: readonly string[]): Warning[] {
+export function checkCloseMessage(reply: string, results: readonly string[], helper = false): Warning[] {
+  if (helper) return [];
   const moment = momentOwed(reply, results);
   if (!moment || moment.shape.moment === "handover") return [];
   const problems = closingProblems(reply, moment.shape);
@@ -2426,7 +2428,7 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     ...span({ group: "stop", action: "migration" }, () => checkMigrations(root)),
     ...span({ group: "stop", action: "runnable" }, () => checkRunnable(root, baseline?.at ?? 0, baseline?.steps ?? {}, wrote, mine, reply)),
     ...span({ group: "stop", action: "hold" }, () => checkHold(root, mine, reply, presence.state)),
-    ...span({ group: "stop", action: "close-message" }, () => withRunbook(checkCloseMessage(reply, event.transcript_path ? toolResultsOf(event.transcript_path) : []), "close-and-retire")),
+    ...span({ group: "stop", action: "close-message" }, () => withRunbook(checkCloseMessage(reply, event.transcript_path ? toolResultsOf(event.transcript_path) : [], !!event.agent_id), "close-and-retire")),
     // A RUNBOOK WHOSE MOMENT PASSED AND WHOSE DONE-WHEN IS UNMET STOPS THE REPLY AND NAMES IT. A main window only: a helper's hand-back waits on nothing.
     ...span({ group: "stop", action: "runbook-unmet" }, () => event.agent_id ? [] : unmetMoments(root, session)),
     // A REPLY THAT RETIRES THE WINDOW TAKES A CLOSING MOMENT'S SHAPE (RULE.DEVEX.AGENT.170); a main window only.
