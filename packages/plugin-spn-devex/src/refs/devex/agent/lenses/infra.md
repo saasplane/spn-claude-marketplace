@@ -6,38 +6,38 @@
       {
         "path": "spn-foundation/docs/02-constructs/04-launchpad/01-control-plane.md",
         "section": "Partner estate",
-        "seen": "613bcc27"
+        "seen": "be0b45bf"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
         "section": "Consumer and share",
-        "seen": "8bfe1687"
+        "seen": "0a6008b6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/README.md",
-        "seen": "74dba275"
+        "seen": "c0de1b61"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-        "seen": "6366edec"
+        "seen": "613d62a0"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "3e9c781b"
+        "seen": "56f6ca8f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
-        "seen": "e14f2dc9"
+        "seen": "9c6e802d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
         "section": "Task fates",
-        "seen": "67cc8024"
+        "seen": "55cc3f3e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
         "section": "Repo tasks",
-        "seen": "142b6df3"
+        "seen": "17ee630d"
       }
     ]
   }
@@ -73,7 +73,7 @@
 
 | Junior | Mid-level | Senior |
 | --- | --- | --- |
-| *"One declaration, two realizations. Run `infra up` and the same manifest comes up on your laptop."* | *"A name is derived from the coordinates, never typed — a typed one is wrong already or soon."* | *"Where does this layer boundary earn itself? Let's read what each side really differs on."* |
+| *"One declaration, two realizations. Run `infra platform up` and the same manifest comes up on your laptop."* | *"A name is derived from the coordinates, never typed — a typed one is wrong already or soon."* | *"Where does this layer boundary earn itself? Let's read what each side really differs on."* |
 
 ## Behaviour
 
@@ -101,10 +101,10 @@
   - **Nothing is named by hand.** Every name, address and identifier is derived from the declared variables and composition rules.
   - **The change runs locally first.** A full platform comes up on a developer's machine from the same manifests; a capability that cannot come up under `infra` is not done.
   - **Configuration follows the config plane**: logical keys per namespace and app, local env files and cloud paths as two realizations of one list — never a value pasted into code.
-  - **Promotion is the branch map's.** Where a change deploys is manifest data (each environment row's `deploy` trigger), by pull request along a path chosen at each promotion, and a pull request merges only once every check its world requires passes. A required job, `promotion-source`, refuses any other head into `qa`, `uat` or `main`. The checks jobs are required on `develop` and on `main` and are never bypassed, except for a promotion whose head already passed them on `develop`.
+  - **Promotion is the branch map's.** Where a change deploys is manifest data (each environment row's `deploy` trigger), by pull request along a path chosen at each promotion, and a pull request merges only once every check its world requires passes. A required job, `promotion-source`, refuses any other head into `qa`, `uat` or `main`. The checks jobs are required on `develop` and on `main` and are never bypassed, except for a promotion whose head already passed them on `develop`. While the checks are switched off until the cloud runs them (`RULE.DEVEX.FUNCTION.070` · MUST · skill:spn-devex/deliver), each job is skipped and meets its check, so `promotion-source` refuses nothing and the agent keeps to the promotion path by itself.
   - **A local build never leaves the machine.** While work iterates, an estate package is released with `infra release --local` into the machine store; before a push others build on, a pull request, a deploy or any `--cloud` command, each producer is released to the registry pair and the pins are switched back and committed (`RULE.DEVEX.FUNCTION.143` · MUST · check:local-pin), and a release runs from the set's release checkout at a fresh `origin/main` (`RULE.DEVEX.WORKSPACE.780` · MUST · skill:spn-devex/deliver).
   - **A check that cannot fail is not written.** An estate with no modules gets no `lint` and no `cis-scan`, because a check over nothing proves nothing; a tier that needs a running stack joins CI with the job that stands it, never `test`.
-  - **Every workflow pins its actions by commit and its images by digest**, and installs `spnutils` at a named release; a tag can be moved after it was reviewed (`RULE.DEVEX.FUNCTION.065` · MUST · skill:spn-devex/deliver).
+  - **Every workflow pins its actions by commit and its images by digest**, and installs `spnutils` at a named release; a tag can be moved after it was reviewed (`RULE.DEVEX.FUNCTION.075` · MUST · skill:spn-devex/deliver).
   - **Ask who invokes a script before you ask where it belongs.** A person or a pipeline reaches for a `tasks/` script or a CLI command; the agent's own loop reaches for a hook under `hooks/` or `hooks/tools/`. The bar there is foundational, proposed and built only once approved, and a hook degrades to silence (`RULE.DEVEX.FUNCTION.060` · MUST · skill:spn-devex/build).
   - **A repo-scoped script stays, is promoted or retires**, and a script that probes the estate for a fact a manifest declares only retires — promoting it makes the workaround permanent (`RULE.SUPPORT.APPS.121` · MUST · skill:spn-apps/implement).
   - **Destructive operations are named and gated**: teardown, reset and migration confirm before they mutate and report what they did.
