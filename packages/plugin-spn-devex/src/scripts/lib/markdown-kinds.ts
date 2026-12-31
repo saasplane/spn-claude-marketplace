@@ -90,7 +90,7 @@ const REFS = "refs/devex/workspace/docs";
 export const FILE_KINDS: FileKind[] = [
   // What a command or a build makes.
   { kind: "a template's copy, and the two indexes", lives: `the book's \`templates/\` and the plugin's \`${REFS}/templates/\``, path: /(?:^|\/)(?:docs|repo\/artifacts)\/templates\//, how: "MADE", from: "a template is written in the book; `spn-devex restates files write` makes the copies and the indexes" },
-  { kind: "a fixture of a test", lives: "`tests/**/fixtures/`", path: /(?:^|\/)tests\/(?:.*\/)?fixtures\//, how: "NONE", from: "it holds what its test needs and no more" },
+  { kind: "a fixture of a test", lives: "`tests/**/fixtures/`, or beside the spec that reads it", path: /(?:^|\/)tests\/(?:(?:.*\/)?fixtures\/|(?:.*\/)?(?!README\.md$)[^/]+\.md$)/, how: "NONE", from: "it holds what its test needs and no more" },
   { kind: "`CLAUDE.md`, and the rules beside it", lives: "a repository's root and `.claude/saasplane/`", path: /(?:^|\/)(?:CLAUDE\.md|\.claude\/saasplane\/rules\.md)$/, how: "MADE", from: "`spnutils repo agent-sync`" },
   { kind: "`SECURITY.md`", lives: "a repository's root", path: /^SECURITY\.md$/, how: "MADE", from: "`spnutils repo agent-sync`" },
   { kind: "third-party notices", lives: "a repository's root or a package's", path: /(?:^|\/)THIRD-PARTY-NOTICES\.md$/, how: "MADE", from: "the build that ships the code of others" },
@@ -125,6 +125,9 @@ export const FILE_KINDS: FileKind[] = [
   { kind: "a repository's, an app's or a package's README", lives: "beside its manifest", path: /(?:^|\/)README\.md$/, how: "MADE", from: "`spnutils apps scaffold`, `infra scaffold` or `workspace init` writes the first one from its own template, and it is yours from then on; keep its headings when you add to it" },
   { kind: "a package's changelog", lives: "`CHANGELOG.md` beside its manifest", path: /(?:^|\/)CHANGELOG\.md$/, how: "NONE", from: "a line under *Unreleased* for each change a consumer meets: what it is, then what they do. A breaking one says so first" },
   { kind: "how to contribute", lives: "`CONTRIBUTING.md`", path: /(?:^|\/)CONTRIBUTING\.md$/, how: "NONE", from: "one page for a repository, and it links the guides and repeats none of them" },
+  { kind: "a list a package's code cites", lives: "`packages/<package>/docs/`", path: /(?:^|\/)packages\/[^/]+\/docs\/[^/]+\.md$/, how: "NONE", from: "its first paragraph says what a row is and when one leaves; the code that follows a row names the file" },
+  { kind: "a page a command copies out", lives: "`assets/` of the app that ships the command", path: /(?:^|\/)apps\/[^/]+\/assets\/.+\.md$/, how: "NONE", from: "it is written for the person who finds it where the command puts it: what the folder is, and what may be changed in it" },
+  { kind: "sample words a showcase draws", lives: "`public/content/`, or beside the showcase's example", path: /(?:^|\/)(?:public\/content|modules\/showcase)\/(?:.*\/)?[^/]+\.md$/, how: "NONE", from: "it shows a block at work, in the words of the sample brand; the template of the page it stands for says how it reads" },
 ];
 
 /** The kind of a Markdown file by its path in its repository; null where the map does not know it. */
