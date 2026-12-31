@@ -68,6 +68,7 @@ good("[MKT.SCRIPTS.756] green: go starts before any release is approved", ana("g
 good("[RULE.DEVEX.FUNCTION.149] green: the thinking is checked before anyone holds the order", ana("order", "step", "done", order, "1", "--proof", "read the ask against the six questions", "--found", "nothing to change"));
 good("[MKT.SCRIPTS.756] green: the order is claimed", ana("order", "claim", order), () => rec("workstreams-change", change).status === "RUNNING");
 good("[MKT.SCRIPTS.764] green: its brief is a text of the record", ana("order", "brief", order, "--model", "sonnet", "--limits", "spn-x only"), () => /one index for each record type/.test(readFileSync(join(records, "workstreams-order", order, "brief.md"), "utf8")));
+good("[RULE.DEVEX.WORKSPACE.262] green: `report write` takes the id an order of the dataset has", ana("report", "write", order, file("report.md", `---\npart: "${order}"\noutcome: "landed"\nproof: "unit green"\n---\n`)), () => rec("workstreams-order", order).report === "file:report.md");
 good("[MKT.SCRIPTS.755] green: a patch entry is one the contract takes", ana("order", "entry", "add", order, "--kind", "GENERATE", "--command", "build", "--form-reason", "generated"));
 for (const n of ["2", "3"]) good(`[MKT.SCRIPTS.757] green: step ${n} is done`, ana("order", "step", "done", order, n, "--proof", "ran it, exit 0", "--found", "nothing wrong"));
 
@@ -110,6 +111,12 @@ writeFileSync(join(bin, "spnutils"), `#!/bin/sh\nif [ "$1" = data ]; then exec "
 const shipped = cli(root, ["workstream", "release", "ship", release, "--version", "spn-x=1.0.0"], { GIT_CONFIG_GLOBAL: join(root, "gitconfig-ana"), PATH: `${bin}:${PATH}` });
 good("[MKT.SCRIPTS.763] green: it ships, and its change with it", shipped, () => rec("workstreams-release", release).status === "SHIPPED" && rec("workstreams-change", change).status === "SHIPPED");
 good("[MKT.SCRIPTS.760] green: a sample stands under its deliverable", ana("sample", "add", deliverable, "--group", "screens", "--title", "Results", "--site-type", "SURFACE", "--page-type", "SCREEN", "--decision", decision, "--file", file("s.md", "The page.\n")));
+
+// One measured turn of an earlier day, tagged with the window's workstream folder, as the hooks write it.
+mkdirSync(join(root, ".spndevex", "workstreams", "open", "001-search"), { recursive: true });
+mkdirSync(join(root, ".spndevex", ".debug", "telemetry"), { recursive: true });
+writeFileSync(join(root, ".spndevex", ".debug", "telemetry", "usage.jsonl"), `${JSON.stringify({ v: 1, mtype: "TURN", id: "t1", at: "2026-12-20T10:00:00Z", session: "s1", workstream: "001-search", deliverable: order, stage: "BUILD", model: "claude-sonnet-5-6", ms: 60000, tokens: { in: 100, cacheRead: 10, cacheWrite: 5, out: 50 } })}\n`);
+good("[MKT.SCRIPTS.758] green: the day's usage is a line of the record's own workstream", ana("order", "usage"), () => JSON.parse(readFileSync(join(records, "workstreams-usage", "ana.jsonl"), "utf8").trim().split("\n")[0]).workstreamId === ws);
 
 console.log("\n=== the close, and the whole dataset");
 // The other person closes from the same checkout, so nothing of theirs is shared: their branch is their own.
