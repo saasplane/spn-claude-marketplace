@@ -15,11 +15,11 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "abbb2cc7"
+        "seen": "ed5beae5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "05ac5c28"
+        "seen": "44559ba3"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -1885,7 +1885,7 @@ The workstream records of the new shape live in the `<org>-workstreams` dataset.
 
 **A workstream has one todo list, read from its records, and an order starts only in its turn** (`RULE.DEVEX.WORKSPACE.813` · MUST · check:workstream-state). `workstream todo <workstream>` prints the orders in the order they run, each with its steps ticked or open, what each waits on, and what was decided and stands in no step. The session start prints it short for each open workstream, after a compaction too: read it before a status, a "ready" or a next step. `order claim` and `order take` refuse an order while one it waits on has not landed, and a wait on a core repository's order ends only once its release is installed. The person's words change the order: `order after <order> --on <orders>|none --words "…"`.
 
-**What a turn decides stands in the list before the reply ends** (`RULE.DEVEX.WORKSPACE.814` · MUST · check:workstream-state). Open the change a decision needs with `change open … --reach PRODUCT|EVERYONE`, add its line with `order step add`, and show the changed lines of the list; or record why it needs no work, `decision no-work <id> --reason "…"`. The reply check sends a reply back once for each decision left out.
+**What a turn decides stands in the list before the reply ends** (`RULE.DEVEX.WORKSPACE.814` · MUST · check:workstream-state). Open the change a decision needs with `change open … --reach PRODUCT|EVERYONE`, add its line with `order step add`, and show the changed lines of the list; or record why it needs no work, `decision no-work <id> --reason "…"`. The reply check sends a reply back once for each decision left out. **A direction for the whole workstream is such a decision**, *"nothing is pushed while a pin is local"* for one: recorded answered, carried by no change, with `decision no-work` saying why. While the workstream is open, the session start and the handover print these under *Standing directions* (`RULE.DEVEX.WORKSPACE.783` above).
 
 **The reply check holds a turn to the list** (`RULE.DEVEX.WORKSPACE.823` · MUST · check:stop). A turn does not stop on a promise while a step waits and no decision is open, and a reply saying ready or done names each open step, and each dropped one with its reason. A reply that names more than three open decisions is sent back once with the ones to hold (`RULE.DEVEX.WORKSPACE.544` · MUST · check:stop).
 
