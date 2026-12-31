@@ -2467,7 +2467,7 @@ console.log("\n=== stop — close-format, decided-anchor, template-review, chang
     one("[MKT.HOOKS.630] [RULE.DEVEX.AGENT.170] close-format reaches the turn: a reply that retires the window with no closing title",
       build("stop-close-format"), "warns", { says: "[close-format]", reply: "Everything is in place. You can retire this window now.", ...none });
     one("[MKT.HOOKS.630] a reply that retires the window under a closing moment's title is not sent back for its shape",
-      build("stop-close-format-ok"), "silent", { reply: "## 🛬 This window's handover is done\n\nYou can retire this window now. Thank you 👍", ...none });
+      build("stop-close-format-ok"), "silent", { reply: "## 🛬 This window's handover is done\n\n&nbsp;\n\nAll is in.\n\n&nbsp;\n\n### 📦 What we delivered\n\n- the probe\n\n&nbsp;\n\n### 🧠 What we learned\n\n- it works\n\n&nbsp;\n\nThank you 👍\n\nThis window is done and can be retired.", ...none });
 
     one("[MKT.HOOKS.631] [RULE.DEVEX.AGENT.100] decided-anchor reaches the turn: a reply that says the developer decided something and cites nothing",
       build("stop-decided-anchor"), "warns", { says: "[decided-without-anchor]", reply: "The developer decided the layout last week, so I built it.", ...none });
