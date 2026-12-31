@@ -86,9 +86,9 @@ export function readTemplate(file: string, dir: string | null = templatesDir()):
 
 /** The template of each page of a workstream: its Overview, a page of each domain, a custom page, and a release's note. */
 export const WORKSTREAM_TEMPLATES: Record<string, string> = {
-  OVERVIEW: "artifacts/workstreams/overview-template.md", PRODUCT: "artifacts/workstreams/product-template.md", SURFACE: "artifacts/workstreams/surface-template.md",
-  APPS: "artifacts/workstreams/apps-template.md", INFRA: "artifacts/workstreams/infra-template.md", ANALYTICS: "artifacts/workstreams/analytics-template.md",
-  DELIVERY: "artifacts/workstreams/delivery-template.md", CUSTOM: "artifacts/common/custom-template.md",
+  OVERVIEW: `${POCKET.artifacts}/${WORKSTREAMS}/overview-template.md`, PRODUCT: `${POCKET.artifacts}/${WORKSTREAMS}/product-template.md`, SURFACE: `${POCKET.artifacts}/${WORKSTREAMS}/surface-template.md`,
+  APPS: `${POCKET.artifacts}/${WORKSTREAMS}/apps-template.md`, INFRA: `${POCKET.artifacts}/${WORKSTREAMS}/infra-template.md`, ANALYTICS: `${POCKET.artifacts}/${WORKSTREAMS}/analytics-template.md`,
+  DELIVERY: `${POCKET.artifacts}/${WORKSTREAMS}/delivery-template.md`, CUSTOM: `${POCKET.artifacts}/common/custom-template.md`,
 };
 
 /** The templates a guide may be written from: a task, a move to a release, and the one that says how to test and verify. */
@@ -100,8 +100,8 @@ export const GUIDE_TEMPLATES = ["docs/guides/guide-template.md", "docs/guides/mo
  * a body does not hold, so it is read against no template here.
  */
 export const RECORD_TEMPLATES: Record<string, string[]> = {
-  "help-article": ["artifacts/help/article-template.md"], "guide-task": GUIDE_TEMPLATES, "blog-post": ["artifacts/blog/post-template.md"],
-  "changelog-release": ["artifacts/changelog/release-template.md"], "custom-page": [WORKSTREAM_TEMPLATES.CUSTOM], "workstreams-overview": [WORKSTREAM_TEMPLATES.OVERVIEW],
+  "help-article": [`${POCKET.artifacts}/help/article-template.md`], "guide-task": GUIDE_TEMPLATES, "blog-post": [`${POCKET.artifacts}/blog/post-template.md`],
+  "changelog-release": [`${POCKET.artifacts}/changelog/release-template.md`], "custom-page": [WORKSTREAM_TEMPLATES.CUSTOM], "workstreams-overview": [WORKSTREAM_TEMPLATES.OVERVIEW],
 };
 
 /** The six Purpose pages, each with a template of its own, and the folder's first page. */

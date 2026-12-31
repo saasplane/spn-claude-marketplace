@@ -69,12 +69,14 @@ console.log("=== docs book check");
 
 {
   const root = book({
-    "docs/01-a.md": `${CLEAN}\nSee [b](02-b.md), [its heading](02-b.md#the-part), [here](#a-chapter), [out](https://example.com/x#y), [blank]({{link}}) and \`[code](nowhere.md)\`.\n\n\`\`\`md\n[fenced](nowhere.md)\n\`\`\`\n`,
+    "docs/01-a.md": `${CLEAN}\nSee [b](02-b.md), [its heading](02-b.md#the-part), [here](#a-chapter), [out](https://example.com/x#y) and \`[code](nowhere.md)\`.\n\n\`\`\`md\n[fenced](nowhere.md)\n\`\`\`\n`,
     "docs/02-b.md": `${CLEAN}\n## The part\n\n## The part\n`,
+    // In a template a link in braces is a blank, filled when a page is written from it.
+    "docs/templates/page-template.md": `${CLEAN}\nSee [blank]({{link}}).\n`,
   });
   const { out, code } = check(root);
-  ok("[MKT.SCRIPTS.752] a relative link to a file and a heading that exist, a link out and a link in code are not faults",
-    code === 0 && out.includes("clean — 3 chapters read"), out);
+  ok("[MKT.SCRIPTS.752] a relative link to a file and a heading that exist, a link out, a link in code and a template's blank are not faults",
+    code === 0 && out.includes("clean — 4 chapters read"), out);
 }
 
 {

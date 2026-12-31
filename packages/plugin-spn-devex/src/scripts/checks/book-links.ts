@@ -15,6 +15,7 @@
 
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { TEMPLATES } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 
 /** The anchors the headings of a Markdown text make, in the host's form. */
 export function anchorsOf(text: string): Set<string> {
@@ -58,7 +59,7 @@ const isFile = (path: string): boolean => { try { return statSync(path).isFile()
  */
 export function bookLinkFaults(file: string, text: string): string[] {
   // A finished sample beside a template links the pages of the made-up book it is from, which are not here.
-  if (/\/templates\/.*-sample\.md$/.test(file.split("\\").join("/"))) return [];
+  if (new RegExp(`/${TEMPLATES}/.*-sample\\.md$`).test(file.split("\\").join("/"))) return [];
   const faults: string[] = [];
   const held = new Map<string, Set<string>>();
   const anchorsAt = (path: string): Set<string> => {
@@ -66,7 +67,7 @@ export function bookLinkFaults(file: string, text: string): string[] {
     return held.get(path)!;
   };
   // In a template a `{name}` in a link is a blank, filled when a page is written from it, and is not read.
-  const isTemplate = /\/templates\/.*-template\.md$/.test(resolve(file).split("\\").join("/"));
+  const isTemplate = new RegExp(`/${TEMPLATES}/.*-template\\.md$`).test(resolve(file).split("\\").join("/"));
   for (const { line, target } of linksOf(text)) {
     if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith("//") || target.startsWith("/") || (isTemplate && target.includes("{"))) continue;
     const [path, ...rest] = target.split("#");

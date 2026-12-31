@@ -11,8 +11,8 @@ import { FILE_KINDS, markdownKindOf, namedTemplates, PAGE_KINDS, renderKinds } f
 import { templateFiles, templatesFor } from "../../../../src/scripts/lib/page-template.ts";
 
 const contract = createRequire(join(PLUGIN, "package.json"))("@saasplane/support-contract-ts");
-let failed = 0;
-const ok = (label, condition, detail = "") => { if (!condition) failed += 1; console.log(`  ${condition ? "PASS" : "FAIL"}  ${label}${condition || !detail ? "" : `\n        ${detail}`}`); };
+let failed = 0, total = 0;
+const ok = (label, condition, detail = "") => { total += 1; if (!condition) failed += 1; console.log(`  ${condition ? "PASS" : "FAIL"}  ${label}${condition || !detail ? "" : `\n        ${detail}`}`); };
 
 console.log("=== the map of every kind of Markdown");
 const enumOf = (site) => Object.values(contract[`SPArtifact${site[0]}${site.slice(1).toLowerCase()}PageType`]);
@@ -51,5 +51,5 @@ const root = resolve(PLUGIN, "..", "..", "..");
 const unknown = readdirSync(root).filter((one) => one.startsWith("spn-") && existsSync(join(root, one, ".git"))).flatMap((one) =>
   execFileSync("git", ["ls-files", "*.md"], { cwd: join(root, one), encoding: "utf8", maxBuffer: 1 << 26 }).split("\n").filter((path) => path && markdownKindOf(path) === null).map((path) => `${one}/${path}`));
 for (const path of unknown) console.log(`  NOTE  ${path} is Markdown of no kind the map knows`);
-console.log(failed ? `${failed} failed` : "all passed");
+console.log(failed ? `${failed} of ${total} FAILED` : `all ${total} passed`);
 process.exit(failed ? 1 : 0);

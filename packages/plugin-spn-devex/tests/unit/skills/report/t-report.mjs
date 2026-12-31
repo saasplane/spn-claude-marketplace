@@ -44,8 +44,8 @@ check("5.1: the plain words table maps seat, construct, kind and owed tier",
   /\| seat \| docs folder/.test(SKILL) && /\| construct, construct page \| design topic/.test(SKILL) && /\| kind \| project type/.test(SKILL) && /\| owed tier \|/.test(SKILL));
 check("5.1: the report fixes nothing — a change for the agent's items, a question for the developer's",
   /\*\*The report fixes nothing\.\*\*/.test(SKILL) && /open a change for the records you may close/.test(SKILL) && /`workstream decision raise`/.test(SKILL));
-check("2l: never published unless the developer asks, handed over as the full path",
-  /Never publish a report unless the developer asks\*\* \(`RULE\.DEVEX\.WORKSPACE\.117` · MUST/.test(SKILL) && /full path/.test(SKILL) && /RULE\.DEVEX\.WORKSPACE\.117/.test(SKILL));
+check("2l: never published unless the developer asks, handed over as its address on the local site",
+  /Never publish a report unless the developer asks\*\* \(`RULE\.DEVEX\.WORKSPACE\.117` · MUST/.test(SKILL) && /\*\*address\*\* of the drawn page on the local site/.test(SKILL) && /RULE\.DEVEX\.WORKSPACE\.117/.test(SKILL));
 
 console.log("\n=== 5.1 — each report type: its command, its tables and its record groups");
 const TYPES = {
