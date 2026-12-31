@@ -2,7 +2,7 @@
 {
   "id": "local-release-loop",
   "type": "RUNBOOK",
-  "title": "Iterate on local releases, and switch back before anything leaves the machine",
+  "title": "Local Release Loop",
   "stage": "deliver",
   "owner": "spn-apps",
   "version": 1,
@@ -104,14 +104,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/local-release-loop.md",
         "section": null,
-        "seen": "b7b4cb38"
+        "seen": "7d0184c4"
       }
     ]
   }
 }
 -->
 
-# Iterate on local releases, and switch back before anything leaves the machine
+# Local Release Loop
 
 `Runbook: deliver · spn-apps · v1`
 

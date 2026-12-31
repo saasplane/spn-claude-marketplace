@@ -2,7 +2,7 @@
 {
   "id": "new-module-or-app",
   "type": "RUNBOOK",
-  "title": "Add a module or an app",
+  "title": "New Module or App",
   "stage": "build",
   "owner": "spn-apps",
   "version": 1,
@@ -55,14 +55,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/new-module-or-app.md",
         "section": null,
-        "seen": "fb1a42c9"
+        "seen": "5fd510cd"
       }
     ]
   }
 }
 -->
 
-# Add a module or an app
+# New Module or App
 
 `Runbook: build · spn-apps · v1`
 
