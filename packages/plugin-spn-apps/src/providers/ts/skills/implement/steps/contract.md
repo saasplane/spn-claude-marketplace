@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/01-contract/01-states.md",
-        "section": "Evolution — the change classification",
+        "section": "Change classification",
         "seen": "6cae03ca"
       },
       {

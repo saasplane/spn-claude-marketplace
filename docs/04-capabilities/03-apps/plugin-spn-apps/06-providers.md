@@ -59,55 +59,73 @@ One folder sits under `packages/plugin-spn-apps/src/providers/`, named for the s
 
 ## Special handling
 
-### Both halves, because for this domain the instance is the stack
+### Both halves
+
+This plugin carries both halves, because for this domain the instance is the stack.
 
 **Why** — *writing a contract, a service and an entry is a different procedure in a different language*. Where the instance is a cloud and every rendering is written against the same engine, the procedure does not change and the provider carries a scripts half alone. Here it changes every time.
 **What** — the folder carries a `skills/` half and a `scripts/` half, under the plugin's own folder names.
 **How** — a contributor filling either has already read the folders it mirrors, so plugging in a stack needs no explanation. `packages/plugin-spn-apps/src/providers/ts/`.
 
-### A folder named for the skill, not for the plugin that ships it
+### Skill folder
+
+A folder is named for the skill, not for the plugin that ships it.
 
 **Why** — *what a reader needs to know is which skill loads this material*, and that skill lives in the core plugin rather than in this one.
 **What** — the material for deciding what a node is sits under that skill's own name here: how ownership of a capability is read from the installed packages a repository actually composes, and where markdown may not go.
 **How** — this is the first material proving a provider folder works across plugins — a core skill loading a domain plugin's provider. `packages/plugin-spn-apps/src/providers/ts/skills/ideate/plan.md`.
 
-### Two subjects, because a contract subject overlapped the source one on every file
+### Two subjects
+
+There are two subjects because a contract subject overlapped the source one on every file.
 
 **Why** — *every contract rule watches a path under `src/`*. While contracts were a subject of their own, a write to a contract state matched both, and the file was read and masked twice — at write time, where a person is waiting.
 **What** — a write is asked about its source and about its tests, and nothing else.
 **How** — which rules apply is decided by the path and the node's kind rather than by a subject's name. `packages/plugin-spn-apps/src/providers/ts/scripts/checks/src.ts`.
 
-### A door parses once, keeps the first refusal, and survives a rule that throws
+### Door parsing
+
+A door parses once, keeps the first refusal, and survives a rule that throws.
 
 **Why** — *a person fixes one thing at a time*, so several refusals for one edit read as a broken gate rather than as several problems. And a subject that crashes takes every other rule in the chain with it, which is worse than any single miss.
 **What** — the door builds the resulting text once per write, returns the first refusal, collects every note when nothing refused, and skips a rule that throws.
 **How** — advice never outranks a refusal, because advice is advice and several pieces can be true at once. `packages/plugin-spn-apps/src/providers/ts/scripts/checks/tests.ts`.
 
-### A rule is private to the door beside it
+### Private rules
+
+A rule is private to the door beside it.
 
 **Why** — *a rule is an implementation detail of the check that runs it*, not an entry in a shared registry. A registry is where rules drift that only one instance ever needed.
 **What** — each rule sits behind an underscore folder named for its own subject, so listing the checks folder shows the doors alone.
 **How** — nothing outside a private folder imports into it, and the suites find a rule by searching those folders rather than by naming one. `packages/plugin-spn-apps/src/providers/ts/scripts/checks/_src/`.
 
-### One rule is written twice, and its header says where the other copy is
+### Twice-written rule
+
+One rule is written twice, and its header says where the other copy is.
 
 **Why** — *the failure the cycle rule prevents lands at start-up*. The generated validators import in the same shape as the states, so a loop resolves to nothing and the application comes up broken rather than failing to build — and a check that runs at review time runs after the damage.
 **What** — the rule is also in the command-line tool. This copy refuses the write; that copy is the single home of the rule.
 **How** — the header names the tool's own file and carries the instruction: a change is made there first, then here, in the same change. `packages/plugin-spn-apps/src/providers/ts/scripts/checks/_src/contract-cycle.ts`.
 
-### Refusals where the model is settled, warnings where it is not
+### Refusals and warnings
+
+There are refusals where the model is settled and warnings where it is not.
 
 **Why** — *a refusal on a rule still being designed teaches people to work around the hook*. The coverage model belongs to its own argument.
 **What** — the coverage findings warn and under-report on purpose; the grammar, naming, sequencing, cycle and host rules refuse, because each is settled and each names its own exception. The app-style rule only notes, because how a unit is used is guidance with cases and the choice stays with whoever writes the page.
 **How** — the coverage file marks the function to replace when the model lands, and keeps its trigger and its message meanwhile. `packages/plugin-spn-apps/src/providers/ts/scripts/checks/_tests/coverage.ts`.
 
-### An exclude carries its reason, and nothing else is enforced
+### Coverage excludes
+
+An exclude carries its reason, and nothing else is enforced.
 
 **Why** — *code coverage is measured and reported, never enforced* (`RULE.SUPPORT.APPS.133`, amended 2026-09-29 to drop the floor): a percentage used as a gate gets met the cheapest way, by lowering the number or by writing cases that run code without checking what it does.
 **What** — the one rule left reads no percentage at all. A Jest `coveragePathIgnorePatterns` entry or a Vitest `coverage.exclude` entry is refused only where it carries no comment, on its own line or the line above it, saying why that code cannot be reached by a case. An exclude already on disk is not this write's to answer for, and a Playwright configuration is never read.
 **How** — the check reads the file as it stood before the write and as the write would leave it, so only what the pending write adds is judged. `packages/plugin-spn-apps/src/providers/ts/scripts/checks/_tests/coverage-excludes.ts` and `packages/plugin-spn-apps/src/providers/ts/scripts/lib/coverage-excludes.ts`, proven in `packages/plugin-spn-apps/tests/unit/providers/ts/checks/_tests/t-coverage-excludes.mjs`.
 
-### Two rules exist because a green run was lying
+### Green-run lies
+
+Two rules exist because a green run was lying.
 
 **Why** — *a pattern loose enough to match inside a longer string is a check that cannot fail*. One matched a redirect address sitting inside a provider's own consent URL, so a browser journey agreed it was home while the screen was still the vendor's.
 **What** — a host assertion compares a parsed host for equality, or anchors its pattern, and fires only where the literal looks like a host and the statement is about navigation.

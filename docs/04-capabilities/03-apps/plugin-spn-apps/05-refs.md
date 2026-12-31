@@ -51,37 +51,47 @@ A partner holding this plugin has no checkout of the foundation book beside it, 
 
 ## Special handling
 
-### The tree holds domain folders and nothing else
+### Domain folders
+
+The tree holds domain folders and nothing else.
 
 **Why** — *a folder that is neither a domain nor a group inside one is a folder nobody can place*. This tree once held a procedure, which restates no construct and belonged under the provider instead.
 **What** — the top is one folder per book domain. A folder under a domain is a group, a file under a group is named for a construct the book states, and a construct needing more than one file becomes a folder named for it.
 **How** — every folder carries a face, and the face is about the folder rather than a listing of it. `packages/plugin-spn-apps/src/refs/README.md`.
 
-### A stack sits inside the domain, not beside it
+### Stack placement
+
+A stack sits inside the domain, not beside it.
 
 **Why** — *this plugin is the apps domain, and a stack is a realization of that domain*. A plugin per stack would have been a domain name with a stack's name in it.
 **What** — the stack entries sit under the apps domain folder, one folder per stack.
 **How** — every stack answers the same questions under the same file names, so the folder listing is the coverage, and a stack with no capability for one of them writes the file anyway and says what to do instead. `packages/plugin-spn-apps/src/refs/support/apps/providers/README.md`.
 
-### A stack is claimed, never detected
+### Claimed stacks
+
+A stack is claimed, never detected.
 
 **Why** — *a repository's language is not something a tool works out by looking at the files*. It is a claim the repository states about itself, and the organization's own declaration grants it.
 **What** — the stack face states this before any entry describes what the stack does, so a reader meets the rule before the detail.
 **How** — the same claim is what every gate in this plugin reads. `packages/plugin-spn-apps/src/refs/support/apps/providers/README.md`.
 
-### One file is generated, and the rest are not
+### Generated file
+
+One file is generated, and the rest are not.
 
 **Why** — *a published set moves every release*, so a hand-written list of packages is stale the day after it is written and nothing reports that. There is no construct per package either, so nothing in the book lists them.
 **What** — the package table is written by a command and carries the citation naming it. Re-running the command is how a reader checks it.
 **How** — the module list stays hand-kept, because there is one entry per module and the folder is therefore already the list. A generator over it would produce a second answer able to disagree with the first. `packages/plugin-spn-apps/src/refs/support/apps/providers/ts/14-libraries.md`.
 
-### A leaf is complete, which is the cost of being installable alone
+### Self-contained leaf
+
+A leaf is complete, which is the cost of being installable alone.
 
 **Why** — *the reader holds the plugin and not the book*, so a link into the foundation is a link nobody can follow.
 **What** — everything a ref restates is written out here, under a stamp naming each chapter and the hash last read from it.
 **How** — a drift run compares those hashes, so a copy that fell behind is reported rather than believed. `packages/plugin-spn-apps/src/refs/support/apps/shape.md`.
 
-### A parenthesis restates the rule whole
+### Parenthesis restatements
 
 **Why** — *a ref that names a rule without its level lets the sentence around it soften the rule*, and nothing compared the two.
 **What** — every parenthesis a ref writes after a sentence restates the book's mark: the rule's id, its level and the check, skill or arc that holds it, as the book states them. A ref that drops a MUST is a finding.

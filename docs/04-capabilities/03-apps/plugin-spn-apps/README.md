@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "spn-apps-capabilities",
-  "title": "Capabilities — spn-apps",
+  "title": "spn-apps Capabilities",
   "lenses": [
     "SERVER_DEV",
     "WEB_DEV"
@@ -20,7 +20,7 @@
 }
 -->
 
-# Capabilities — spn-apps
+# spn-apps Capabilities
 
 `For: Backend developer · Web developer` · `Status: ✅ DONE`
 
@@ -33,7 +33,7 @@
 | [03 — Stack Skills](03-skills.md) | Five skills, one of them divided into seven ordered steps in contract-first order |
 | [04 — Stack Refs](05-refs.md) | One file: the planning layer for an `APPS` and TypeScript node |
 
-## The rest of the domain
+## Rest of domain
 
 | Construct | Realized by |
 | --- | --- |

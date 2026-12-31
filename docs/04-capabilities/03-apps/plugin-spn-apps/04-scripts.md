@@ -56,55 +56,65 @@ The folder divides by what calls each file. `events/` holds the one process the 
 
 ## Special handling
 
-### One entry, `<group> [<subject>] <action>`, dispatches under two groups
+### One command entry
+
+One entry, `<group> [<subject>] <action>`, dispatches under two groups.
 
 **Why** — the foundation's `04-plugins/02-shape.md` states the target every plugin here realizes: one entry, `<group> [<subject>] <action>`, in place of a tool reached by typing its own path.
 **What** — `cli.ts` dispatches to a file under `commands/<group>/`. A file is one action of its group, or a subject that names its own actions. This plugin's groups are `coverage` and `library`. `coverage` holds the action `check`, over the TS parts under `providers/ts`. `library` holds the subject `catalogue`, with the actions `check` and `write`.
 **How** — a command is printed as `spn-apps coverage check`, never as a bare path.
 
-### The gate composes the provider path, and that is why a second stack costs no edit
+### Composed provider path
+
+The gate composes the provider path, and that is why a second stack costs no edit.
 
 **Why** — *a gate that could name a stack is a gate somebody edits to add the next one*, and that edit is what the provider shape exists to remove.
 **What** — the gate reads the declared stack and imports `providers/<stack>/scripts/checks/<subject>.ts`. The import is composed rather than written out, because a written one would be this file naming a stack.
 **How** — a declaration this plugin ships no folder for resolves to no subject, silently: a gate that refused what it cannot classify would refuse far more than it was asked to, and a stub that answered would teach a reader the realization works. `packages/plugin-spn-apps/src/scripts/checks/subjects.ts`.
 
-### The subjects are ordered by what they cost
+### Subject order
 
 **Why** — *one subject reads a single file and another walks a whole test tree to answer*.
 **What** — the cheaper subject is asked first, and a refusal there means the walk never happens.
 **How** — which rules apply is decided by the path and the node's kind, never by a subject's name. Same file.
 
-### One entry, and the measurement behind it
+### One entry
 
 **Why** — *the interpreter start-ups were nine parts in ten of the cost*. One ordinary edit across eight separate entries cost 1,123 ms on 19 September 2026, of which 1,040 ms was starting programs; the checking was about 83 ms.
 **What** — the wiring declares one entry and this file runs the chain behind it.
 **How** — the saving lives in the registration rather than in the scripts: eight entries in any language are still eight start-ups. `packages/plugin-spn-apps/src/scripts/events/pretooluse.ts`.
 
-### A source file is read with the write already applied, once per write
+### Applied writes
 
 **Why** — *reading what is on disk reports faults somebody else wrote and misses the one arriving now*.
 **What** — comments and string bodies are masked, the caller's pending text is laid over the file, and the search runs on that.
 **How** — the reading is shared code rather than private to one rule, and the subject builds it once rather than once per rule. `packages/plugin-spn-apps/src/scripts/lib/source.ts`.
 
-### This plugin's libraries are its own copies, deliberately
+### Own library copies
+
+This plugin's libraries are its own copies, deliberately.
 
 **Why** — *a partner may hold this plugin with no core plugin beside it on disk*, and the installed cache puts a version directory between a plugin and its files. An import across plugin folders would work in this checkout and break in every install.
 **What** — the payload shape, the timing record and the restatement hash each exist here as well as in the core plugin, named for the same job in both.
 **How** — the hash is the one that must agree byte for byte, because two spellings would report drift between files that agree — and a finding that is wrong teaches people to stop reading the run. A case in this plugin's suite hashes a fixture with both copies and fails if they differ. `packages/plugin-spn-apps/src/scripts/lib/stamp.ts`.
 
-### A register is found by its header, never by a path
+### Register header
 
 **Why** — *a documents tree that moves must break no tool*. It is also the only way to be right in the layout a repository has today and in the one that follows it.
 **What** — any table carrying the behaviour headings is a register, wherever in the repository it sits.
 **How** — the headings and the row test are one exported pair read by every tool that touches a register, because two tools parsing a table differently means one writes rows the other cannot see. `packages/plugin-support-lib/src/lib/register.ts`.
 
-### The join is a repository gate, and the stack says where a case lives
+### Repository join gate
+
+The join is a repository gate, and the stack says where a case lives.
 
 **Why** — *a case that exists is not a case that ran*, and the join asks only the first question: does a case cite each `SUCCESS` row, and does each cited id name a row. It reads both sets whole, so it cannot be a check at the moment one file is written. Whether a run supports a row is the core plugin's proof check, and stamping a row is the core plugin's writer (the book's RULE.DEVEX.UTILS.071).
 **What** — the join names a `SUCCESS` row no case title cites, and a case title citing an id no row declares. It exits non-zero on a finding; `--report` prints the same and exits zero.
 **How** — where a case lives and how its title is written are the stack's, so the join imports `providers/<stack>/scripts/lib/cases.ts` by a composed path, the way the gate does. It reads rows through the register grammar in the shared support folder, the one copy every plugin imports. `packages/plugin-spn-apps/src/scripts/checks/behaviour-join.ts`, proven in `packages/plugin-spn-apps/tests/unit/scripts/checks/t-behaviour-join.mjs`.
 
-### One table is written by a command, because nobody could keep it by hand
+### Generated table
+
+One table is written by a command, because nobody could keep it by hand.
 
 **Why** — *a published set moves every release*, so a hand-written list is stale the day after it is written and nothing reports that.
 **What** — `spn-apps library catalogue write <workspace>` reads what the support repository publishes and writes the table, leaving out anything a partner could not depend on. `spn-apps library catalogue check <workspace>` reports what a write would change, and writes nothing.
