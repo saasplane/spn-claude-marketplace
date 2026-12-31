@@ -9,11 +9,11 @@ description: Publish this repository's releasable projects, in lockstep, through
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "55314b43"
+        "seen": "6c692a6a"
       }
     ]
   }
@@ -22,7 +22,7 @@ description: Publish this repository's releasable projects, in lockstep, through
 
 # release — publish the repository, in lockstep
 
-**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
+**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does while work runs, and how a reply closes.
 
 `apps release` is a repository-scoped command. It never takes a package: every releasable
 project in the repository publishes together, at one version, or none of them do
@@ -42,6 +42,8 @@ rather than pretending the option exists.
 | the developer has not said yes to publishing yet | run `--dry-run` and show the result; never pass `-y`/`--approved` on your own judgment — that flag exists so the developer's yes travels with the command instead of stopping at a prompt you cannot see |
 
 **When the registry release runs.** In a workstream, the registry release is a step of the go's final phase: after the developer's last review and the repository's affected full run, in chain order, cut from the set's release checkout, `spnutils workspace worktree add <number> --release <repo>` (`RULE.DEVEX.WORKSPACE.777` · MUST · check:test-run) (`RULE.DEVEX.WORKSPACE.780` · MUST · skill:spn-devex/deliver). Until then every release is local.
+
+**A release is proved where it is used.** Install it where it will be used, try it there, and write on the release step of its order where it was installed, what was run and what came back. A green pipeline and a published version show only that the release exists (`RULE.DEVEX.FUNCTION.150` · MUST · skill:spn-devex/deliver).
 
 ## What one release does, in order
 

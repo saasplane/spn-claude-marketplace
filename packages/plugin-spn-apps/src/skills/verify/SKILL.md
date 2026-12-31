@@ -9,11 +9,11 @@ description: Prove SaaS Plane TS work is sound by running gates. Use when the as
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-        "seen": "d344775d"
+        "seen": "6aa4be54"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/",
@@ -26,7 +26,7 @@ description: Prove SaaS Plane TS work is sound by running gates. Use when the as
 
 # verify — run the gates against a target
 
-**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
+**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does while work runs, and how a reply closes.
 
 **First decide what was actually asked**, because developers say *verify* for two different jobs:
 

@@ -9,11 +9,11 @@ description: Author an estate node - locate it, write the choices a person actua
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "79fee9f9"
+        "seen": "0b26ea5f"
       }
     ]
   }
@@ -22,7 +22,7 @@ description: Author an estate node - locate it, write the choices a person actua
 
 # implement — locate the node, write the choices, build the module
 
-**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
+**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does while work runs, and how a reply closes.
 
 **The estate declares; it never implements what it declares.** A change to what exists is an edit to a `src/spn.infra.estate.json` (or a `spn.infra.package.json`), and the whole change must read back as the small set of choices it makes. Read `refs/support/infra/packages.md`, in this plugin, for the manifest shapes and the locator rules; `refs/support/infra/README.md` (the estate laws) for the lines no edit may cross; `refs/support/infra/apps.md` for app rows by level and shipped apps; `refs/support/infra/modules.md` for what a module is and where it may attach.
 

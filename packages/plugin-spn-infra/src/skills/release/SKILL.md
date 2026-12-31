@@ -9,11 +9,11 @@ description: Publishing an estate package - bump the version field in spn.infra.
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "55314b43"
+        "seen": "6c692a6a"
       }
     ]
   }
@@ -22,7 +22,7 @@ description: Publishing an estate package - bump the version field in spn.infra.
 
 # release — bump by review, publish whole, to the org's registry pair
 
-**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
+**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does while work runs, and how a reply closes.
 
 **A version is published once, then promoted.** The declaration gets the discipline an image already has: built once, promoted by name, recorded in resolved state.
 
@@ -55,6 +55,8 @@ spnutils infra release <package> --local -y    # → the machine store, staged o
 ## 4 · After — pins flip at their own pace
 
 Consumers cite `{ package, version }` — the org's `blueprint` pin, a `modules.{level}[].source` — and flip from path to pin per package, per the `implement` skill. An apply fetches the published version and applies *that*, never a checkout. `spnutils infra show <spc>` confirms PINNED @ version per layer.
+
+**A release is proved where it is used.** Try the published version where it will be used, and write on the release step of its order where that was, what was run and what came back; a published version shows only that the release exists (`RULE.DEVEX.FUNCTION.150` · MUST · skill:spn-devex/deliver).
 
 ## The line that holds
 

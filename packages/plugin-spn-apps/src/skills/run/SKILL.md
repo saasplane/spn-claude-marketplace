@@ -9,11 +9,11 @@ description: Start a SaaS Plane TS platform locally or run its test suites. Use 
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "79fee9f9"
+        "seen": "0b26ea5f"
       }
     ]
   }
@@ -22,7 +22,7 @@ description: Start a SaaS Plane TS platform locally or run its test suites. Use 
 
 # run — local stack and test suites
 
-**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
+**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does while work runs, and how a reply closes.
 
 Pick the mode (`local` | `tests`). pnpm only — never npm/yarn. All infra goes through `spnutils infra`, driven by the platform declaration that `spn.devex.repo.json` pins and each app's row in it — never hand-rolled docker.
 
@@ -282,7 +282,7 @@ npx nx run-many -t test:unit --all --run <run>   # every unit suite, under one r
 
 Codegen freshness comes before any suite. Run `spnutils apps gen validators <pkg>` for packages with edited `contract/states/**`. Run `spnutils apps gen barrel <pkg>` for lib packages that gained/lost files — never apps, never the API client.
 
-Each gate runs at exactly one placement, and none is inferred from another: a passing build says nothing about structure, and a passing lint says nothing about tests. The unit, component and integration suites of the nodes a change touches run before the commit; a contract tier needs real resources, so it runs scoped, in the pull request; journeys need a quiesced running stack, so they run after the branch is deployed to its rung and never on a machine mid-work. A commit's own check stays offline.
+A gate's answer is made once and read wherever it is asked, and none is inferred from another: a passing build says nothing about structure, and a passing lint says nothing about tests. The unit, component and integration suites of the nodes a change touches run before the push, read from the verdicts of exactly the content pushed; a contract tier needs real resources, so it runs scoped, in the pull request; journeys need a quiesced running stack, so they run after the branch is deployed to its rung and never on a machine mid-work. A commit's own check runs no test and stays offline.
 
 Report per-suite results honestly — a suite you did not run is "not run", never assumed green. Test-state hygiene rules: the `implement` skill steps/test.md.
 

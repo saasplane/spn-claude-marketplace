@@ -9,11 +9,11 @@ description: Read an estate plan or a declaration diff back before anything appl
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "79fee9f9"
+        "seen": "0b26ea5f"
       }
     ]
   }
@@ -22,7 +22,7 @@ description: Read an estate plan or a declaration diff back before anything appl
 
 # review — the plan is the review
 
-**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
+**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does while work runs, and how a reply closes.
 
 **Review plans from the checkout — unpublished changes must plan; merge publishes; an apply fetches the published version and applies that, never a checkout.** Treat the plan, therefore, as the one artifact a human judges. A plan comes from `spnutils infra <layer> up --plan` (add `--cloud` for the cloud form, `--json` for a machine-readable one); a teardown's plan comes from `down --plan`. Hold it to both lists below and give a named verdict.
 
