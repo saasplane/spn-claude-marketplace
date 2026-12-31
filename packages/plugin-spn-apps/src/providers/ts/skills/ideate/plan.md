@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "a12ff49d"
+        "seen": "02825256"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/README.md",
@@ -30,7 +30,7 @@ What is here is only what a different language would answer differently.
 
 ## Locating ownership
 
-**Which module owns a capability is read from three places, in this order.** The workspace module map; the **installed `@saasplane/module-server-*` packages**, which is what this repository actually composes rather than what it could; and `.claude/saasplane/rules.md` where the repository has one.
+**Which module owns a capability is read from three places, in this order.** The workspace module map; the **installed `@saasplane/module-server-*` packages**, which is what this repository actually composes rather than what it could (`spn-devex precedent find --modules` lists both, with each code and what it owns); and `.claude/saasplane/rules.md` where the repository has one.
 
 Where no module owns it, this is a scaffolding conversation before it is a planning one — and the ladder is **use → configure → generalize into the platform → build domain-specific**. Descend only with a reason written down. **A partner's own list, one only the organization knows the shape of, is the configure rung**: a CUSTOM record type in an organization's dataset, served by Records with its tags, comments, attachments, custom fields and history, and never a module of its own. Read `refs/support/data/records.md` for the SYSTEM or CUSTOM rule and `.claude/saasplane/spn.apps.symbols.json` for what exists before any row proposes a State.
 
