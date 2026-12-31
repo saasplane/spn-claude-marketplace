@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/03-blueprints.md",
-        "seen": "96b19293"
+        "seen": "7354944e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/03-blueprints/",
-        "seen": "d1b2aea1"
+        "seen": "1f814847"
       }
     ]
   }
@@ -151,7 +151,7 @@ An environment names the workload it belongs to; nothing else about it — not i
 XS · SM · MD · LG · XL · 2XL · 3XL
 ```
 
-The default catalog has seven sizes, one ladder for both workloads, and a size is an open catalog code rather than a closed list — seven rather than three, because a three-rung ladder collapses production-at-launch and production-at-scale into one letter, which is exactly the moment a product needs room to grow. **A size is a name, not a number** — the estate manifest ships what each one means as data, each entry carries a burstable mark, the organization may change that or add a size of its own in its catalog, and retuning a size changes no platform's declaration (`RULE.SUPPORT.INFRA.150` · MUST · skill:spn-infra/implement), the size being an open catalog code, the organization owning the catalog and each platform choosing from it.
+The default catalog has seven sizes, one ladder for both workloads, and a size is an open catalog code rather than a closed list — seven rather than three, because a three-rung ladder collapses production-at-launch and production-at-scale into one letter, which is exactly the moment a product needs room to grow. **A size is a name, not a number** — the blueprints ship what each one means, each entry carries a burstable mark, the organization may change that or add a size of its own in its catalog, and retuning a size changes no platform's declaration (`RULE.SUPPORT.INFRA.150` · MUST · skill:spn-infra/implement), the size being an open catalog code, the organization owning the catalog and each platform choosing from it.
 
 **A burstable size is refused in production, by name** (`RULE.SUPPORT.INFRA.149` · MUST · skill:spn-infra/implement). `XS` and `SM` are burstable machines, so production refuses them.
 

@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/02-packages/01-manifests.md",
-        "seen": "a84cc21c"
+        "seen": "a79ed12a"
       }
     ]
   }
