@@ -15,11 +15,11 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "24132d8e"
+        "seen": "eeeb9d20"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "d39fa2f6"
+        "seen": "cf29cedd"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -59,11 +59,11 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Written from a layout",
-        "seen": "128b96b3"
+        "seen": "2e4389fa"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "cbef7551"
+        "seen": "5ed66ad4"
       }
     ]
   }
@@ -206,7 +206,7 @@ A go answers only what it names: words that name nothing while several things wa
 
 **The developer's standing grants are acted on without asking, in every window and through every handover** (`RULE.DEVEX.WORKSPACE.425` · MUST · check:workstream-state). **Once they say go, keep going or finish, you carry the work to its end in the same turn** (`RULE.DEVEX.WORKSPACE.426` · MUST · check:workstream-state): never end a turn on a promise, a list of needs or a stop while unblocked work remains.
 
-**A go is written down, or it did not happen.** A go held in the conversation ends with the window, and the next session cannot tell a proposal from an agreement. **A write into a repository waits for it, whatever writes it** (`RULE.DEVEX.WORKSPACE.782` · MUST · check:confirmed): an edit, a redirection, `tee`, `cp`, `mv`, `install`, `rsync`, `touch`, or a script that names the path. The one write before a go is a patch, in the workstream's worktree. In a workstream of records, the go for a repository is an order of it that you have claimed and that is `RUNNING`.
+**A go is written down, or it did not happen.** A go held in the conversation ends with the window, and the next session cannot tell a proposal from an agreement. **A write into a repository waits for it, whatever writes it** (`RULE.DEVEX.WORKSPACE.782` · MUST · check:confirmed): an edit, a redirection, `tee`, `cp`, `mv`, `install`, `rsync`, `touch`, or a script that names the path. The one write before a go is a patch, in the workstream's worktree. In a workstream of records, the go for a repository is an order of it that you have claimed and that is `RUNNING`; a write into the datasets passes, and so does a worktree file that an order's `patch` entry names.
 
 **Work found wrong or not needed is dropped, never deferred** (`RULE.DEVEX.WORKSPACE.279` · MUST · skill:spn-devex/build), with the reason on the step or the change: a deferral nobody will come back to is a leftover.
 
@@ -220,7 +220,7 @@ A go answers only what it names: words that name nothing while several things wa
 
 **A discussion keeps one proposal page, and a reply shows the depth that was asked.** At the first proposal of a discussion the agent writes one proposal page and changes it in place after every answer: a superseded line is rewritten, never followed by a note that it is superseded, and each point reads decided, proposed or open. The page always carries the full detail (each decision, its shape, its commands and its open points), and a reply picks the depth the developer asked for: a summary with one line and a status for each section, one section in full, or the whole page. A reply that shows the whole proposal is the page's own text, never a fresh summary written from memory, and the page is never thinned to match a short reply. When the work starts, the workstream's pages are made from it.
 
-**A feature is built only when the person asked for it in their own words** (`RULE.DEVEX.WORKSPACE.824` · MUST · skill:spn-devex/ideate). Your own idea is asked once, as a suggestion, and where it is not taken up it is gone. `change open` refuses a change resting only on your own suggestions until the decider's own words are the recorded answer to one. **A workstream opened to review holds the review only** (`RULE.DEVEX.WORKSPACE.825` · MUST · skill:spn-devex/ideate): no feature and no leftovers.
+**A feature is built only when the person asked for it in their own words** (`RULE.DEVEX.WORKSPACE.824` · MUST · skill:spn-devex/ideate). Your own idea is asked once, as a suggestion, and where it is not taken up it is gone. `change open` refuses a change resting only on your own suggestions until the decider's own words are the recorded answer to one, and `decision raise` refuses a suggestion of yours already raised on the workstream. **A workstream opened to review holds the review only** (`RULE.DEVEX.WORKSPACE.825` · MUST · skill:spn-devex/ideate): no feature and no leftovers. A subject that is `review` or ends in `-review` marks one: it takes no new deliverable, and an ask on it names the finding it comes from.
 
 ### Before a workstream exists, you know six things
 
@@ -239,7 +239,7 @@ Before it opens, propose the KPIs the work expects to move, taken from the activ
 workstream that moves none says why in words (`--no-kpi`). You never pick them quietly: `workstream overview write` takes `--kpis <CODE>,…` with `--how <CODE>="…"` for each, or `--no-kpi "<why>"`,
 and refuses neither, both, a KPI with no how, an estimate with no basis, or a code the workspace's catalogue lacks or has retired.
 
-You do not need the changes, the orders or the sizes: shaping finds those. At the yes, run `workstream open`, which takes the six things as one block and refuses a block with one missing. It carries the developer's words, takes the next number and writes the record; the Overview is the only page it starts with.
+You do not need the changes, the orders or the sizes: shaping finds those. At the yes, run `workstream open`, which takes the six things as one block and refuses a block with one missing. It carries the developer's words, takes the next number and writes the record, with the products the work is for (`--products`, on `open` and `overview write`); the Overview is the only page it starts with.
 
 ### Another change, or a workstream of its own
 
@@ -272,6 +272,8 @@ You do not need the changes, the orders or the sizes: shaping finds those. At th
 | Surface page | `surface-template.md` | the same, with On the Surface site (known) before Questions |
 | Custom page | `common/custom-template.md` | Head (known) · the writer's own headings (written) |
 | Delivery | `delivery-template.md` | Head · Waiting for you · Changes · Releases (known), and each release's note, written |
+
+**List what is known before you write a page** (`RULE.DEVEX.WORKSPACE.837` · MUST · skill:spn-devex/build): each item ends in the page or is left out with a reason, and what is not known is asked or marked open ([writing a page](docs/writing-a-page.md)).
 
 **Read the template's `agentInstructions` before you write a page** (`refs/devex/workspace/docs/templates/artifacts/workstreams/`): it says who reads the page, what each section holds, and what is too thin and what is right. **In `Why`, tell the problem as it is today with its evidence**, a `###` for each separate reason. **In `What`, tell the outcome domain by domain**: a `###` for each domain the work uses, and under it a `####` for each of its pages that explains the subject so a reader understands it without opening the page. The commands note a `####` told in one sentence, and a domain with a page and no word in What.
 
@@ -394,6 +396,8 @@ the rule.
 
 **Suggestion or question** (`RULE.DEVEX.WORKSPACE.199` · MUST · check:stop) (`RULE.DEVEX.WORKSPACE.252` · MUST · short). While no change owns the subject, put a suggestion to the developer: `S<n>`, in chat, recorded the moment it is raised with `workstream decision raise --kind SUGGESTION`, which gives it its number. A suggestion is light (`RULE.DEVEX.AGENT.245` · MUST · skill:spn-devex/ideate): the idea, why, where it lands and when, with no options table. A choice that would change the proposal is a question, `Q<n>`, and a question is a whole card. When one reply holds both, put the questions and the suggestions in two sections. Once the answer settles the shape, open the change on it: a suggestion that is taken up rides a change as any decision does (`RULE.DEVEX.WORKSPACE.488` · MUST · check:split-plan), and before that change lands every suggestion it raised is answered, parked or dropped (`RULE.DEVEX.WORKSPACE.435` · MUST · check:workstream-state).
 
+**A question that offers a choice keeps its options on its record, and its page draws them.** `workstream decision raise <workstream> --kind QUESTION --file <card.json>` writes the card and prints it, and you show the options in chat too. A question in words alone takes `--title` and `--words` and shows no options. `decision answer --choice` takes only the letter of an option the card holds. A suggestion you park names the deliverables it touches (`decision state set <id> parked --deliverable <id>`), and *Deferred* lists it under their domain, or under *Other*.
+
 **A question is put when its answer is next, and at most three stand in one reply.** The answer to one often settles another, so order them by what waits on them. The rest stay `OPEN` in the records until their turn, and the reply that puts one says so.
 
 **A question reaches the developer for one of three reasons, and for no other — MUST.**
@@ -451,7 +455,7 @@ them this way:
 
 **A proposal shown to the developer carries the choices the agent settled, and ends with the open questions only the developer or a partner must decide** (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). How the work runs, its timing, its gates, how often it is reviewed, and whether a thing is backfilled or built now, is decided inside the proposal: write each as *decided in this proposal: X, because …*, with what was weighed in one line. The **Open questions** section holds only what is theirs to decide, a goal, the scope, a product or brand choice, or a cost they carry, each card in full: its `Q<n>`, why, the views, two or three lettered options with what each does and costs, and the recommendation with its reason. A proposal with nothing of theirs to decide has no Open questions section, and approving the proposal is the decision. Keep one copy of the proposal current and show it updated, each round showing only what changed, and the whole only when it is asked for.
 
-**An answer lands in the record and in the page that states it in the same turn — MUST.** An answer to a card, or any point the developer makes in review, is recorded before the turn ends, folded into the page where it is then stated, with no mark that it was revised, and carried by a step of every order it affects. A sample changes only where it shows the card that was answered. A change nobody has started takes a review point now, never in a later order of itself.
+**An answer lands in the record and in the page that states it in the same turn — MUST.** An answer to a card, or any point the developer makes in review, is recorded before the turn ends, folded into the page where it is then stated, with no mark that it was revised, and carried by a step of every order it affects. A sample changes only where it shows the card that was answered. A change nobody has started takes a review point now, never in a later order of itself. An answered question leaves *Questions*, and its record names the pages its answer is written into: `decision answer --written-in <page-id>,…`, or `decision land <id> --in <page-id>,…` once the page is written; the workstream's own id stands for its Overview.
 
 **A go is asked for only once the orders and their steps are written, because the steps are the execution checklist.** A go given on work with no steps approves something nobody has listed.
 
@@ -687,14 +691,14 @@ ends waiting on a run and says neither.
 - **A new workstream's branch starts from `develop` — MUST.** `workstream open` stands a clean devex checkout there first. With uncommitted files on another branch it changes nothing, and says what to commit and which command to run.
 - **A close brings the records to `develop` — MUST.** With no remote, `workstream close` merges the workstream's branch into `develop` on this machine with a merge commit, says so in one line and keeps the branch. A conflict undoes only that merge, the files are named, and the workstream stays closed on its branch. With a remote it merges, pushes and opens nothing for the merge: it names the pull request, `spnutils repo pr open`, as the next step. In a checkout under `.worktrees/` it merges nothing and says where to.
 - **`workstream status` and the checks at the session start, at a prompt, before a write, before a full test run and at the end of a turn read each workstream from the branch that holds it — MUST**, or from `develop` once that branch is merged. So a workstream's checkout never shows an older copy of another.
-- **While a fix change is under way, all of the workstream's records are written on its fix branch** — MUST, which is cut from the workstream's own and so holds everything that one does. Once the fix has shipped or been dropped, the workstream's own branch moves up to it, and the records are written there again.
+- **While a fix change is under way, all of the workstream's records are written on its fix branch — MUST.** That branch is cut from the workstream's own and so holds everything that one does. Once the fix has shipped or been dropped, the workstream's own branch moves up to it, and the records are written there again.
 - **The pull request is rebase-merged into `develop` each time a group of orders lands — MUST.** Each commit stays as it was written. The branch is not deleted then, because the workstream goes on using it.
 - **The branch takes `develop` at three moments, and in each repository the moment touches** (`RULE.DEVEX.FUNCTION.071` · MUST · skill:spn-devex/deliver). At the start of each pass (§ *Drift and the passes*) the agent fetches, and where `develop` moved it rebases the branch. Before each push and each pull request it rebases again, so the pull request merges clean. Git drops the commits already upstream, so the push carries only what `develop` does not hold. After that rebase the owed tiers run again only where it changed a node's content, because the stamp's content hash already says which, and a node whose content did not change keeps its stamp.
 - **A merge into `develop` is told to every open workstream that holds the repository — MUST.** The window that merges names what changed, a dependency the merge added, and a breaking change's cutover: what must land with it, and in what order.
 - **A window that opens names a branch that is behind `develop` — MUST.** It fetches every member in parallel and says, for each branch behind, how many commits it is behind and that a rebase comes before the next push.
 - **A conflict outside the order's own files stops the agent — MUST.** The developer decides how a conflict in another workstream's files resolves, because the agent does not own those files.
 - **After a rebase, a merge or a pull from `develop`, the agent re-reads what moved underneath its open orders** (`RULE.DEVEX.WORKSPACE.317` · GUIDE). Two things count and no more: a file that `develop` changed since the old merge base and the branch also changed, and a pinned fact whose source moved. The agent re-checks both and tells the developer in one line what moved and what it re-checked.
-- **One worktree set serves the whole workstream, and its lanes take turns by repository** (`RULE.DEVEX.WORKSPACE.316` · MUST · check:pretooluse). Lanes that touch the same repository run one after another, because they share one branch in one checkout. Lanes in different repositories run side by side. An order names the repository it touches, and two orders that name the same one are not started together.
+- **One worktree set serves the whole workstream, and its lanes take turns by repository** (`RULE.DEVEX.WORKSPACE.316` · MUST · check:workstream-state). Lanes that touch the same repository run one after another, because they share one branch in one checkout. Lanes in different repositories run side by side. An order names the repository it touches, and two orders that name the same one are not started together. `order claim` refuses a second running order of a repository and names the one that runs, which lands or is held first.
 
 ## A message while an order runs
 
@@ -756,6 +760,8 @@ replies. Choosing costs the work built on the choice.
 | the whole workstream | `workstream state set <workstream> PAUSED`, with the words that say why | the same command, `OPEN` |
 
 A claim does not start a held order: it leaves it `HELD`. An order cut short for good is stopped, `order stop --reason`, and never runs again. A step you began and put down is not marked done: say on the hold what already reached its files, what did not, and what nobody may touch.
+
+**A step or an order is corrected by its command.** `order step done <order> <n> --reopen --reason "…"` opens a done or dropped step again, with any review done after it. `order hold` and `order stop` take `--unclaimed` for an order nobody holds, run by the workstream's owner.
 
 **A turn that ends with a step ready or a report waiting to be folded, and no open question, is told the next step** (`RULE.DEVEX.WORKSPACE.462` · MUST · check:stop). The note is for you, before the developer sees the reply, and it blocks nothing: take the step.
 
@@ -874,7 +880,7 @@ card again. A card repeated in full in every reply buries the progress, just as 
 chat bury a card, and a card shown twice in one reply reads as a second question. The full card stays
 in the record, where anybody can read it again.
 
-**The reply check holds a turn to the list** (`RULE.DEVEX.WORKSPACE.823` · MUST · check:stop). A turn does not stop on a promise while a step waits and no decision is open, and a reply saying ready or done names each open step, and each dropped one with its reason. A reply that names more than three open decisions is sent back once with the ones to hold (`RULE.DEVEX.WORKSPACE.544` · MUST · check:stop).
+**The reply check holds a turn to the list** (`RULE.DEVEX.WORKSPACE.823` · MUST · check:stop). A turn does not stop on a promise while a step waits and no decision is open, and a reply saying ready or done names each open step, and each dropped one with its reason; one that says all of the work is ready, naming no number, is read against the workstreams its window holds. A reply that names more than three open decisions is sent back once with the ones to hold (`RULE.DEVEX.WORKSPACE.544` · MUST · check:stop).
 
 **Agent reports, test and check output, and hook replies stay out of the chat.** In the chat they bury the one thing the developer must act on, which is the card. An order or a step is named by what it does, never by its number alone, and no reply cites a rule id.
 
@@ -1087,6 +1093,8 @@ The stop check sends the block back while `continue:` or `do not touch:` is unsa
 - an order that has neither landed nor stopped;
 - an Overview with no measure and no reason for none, or a KPI check that fails (`RULE.DEVEX.WORKSPACE.624` · MUST · check:workstream-state);
 - a worktree still standing (`RULE.DEVEX.WORKSPACE.325` · MUST · check:split-plan), or a local build still pinned.
+
+A change's KPIs are altered after it opened only on the developer's words: `workstream change state set <change-id> PLANNED --kpis <codes> --words "…"`.
 
 There is no override. Work the developer drops is dropped with their words, and work they defer is parked or moved to a workstream they name.
 

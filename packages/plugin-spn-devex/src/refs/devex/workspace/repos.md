@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/03-repos.md",
-        "seen": "a54d9740"
+        "seen": "fabffb0e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
-        "seen": "968b87dd"
+        "seen": "39d9388b"
       }
     ]
   }
@@ -150,7 +150,7 @@ You change a pin by editing this one file, and the one-line difference is the wh
 
 ## One workspace
 
-An organization has one workspace repository, however many products and platforms it builds. Each product is a construct page in the workspace's one Products domain, and the product's own purpose, domains and promises live in its lead repository, the one that realizes most of it (`docs/doc-sets.md` § *Products as constructs* shows the folders). The workspace repository keeps its artifacts at its root, in `artifacts/`, like every other repository. It also keeps the organization's two datasets, the public `data/datasets/<org>-company/` that every site in every repository reads (`records/organization.json`) and the private `data/datasets/<org>-org/` that holds the organization model, and its products as `ORGANIZATION_PRODUCT` records of the public one; a product is what a site speaks for, and the company is the organization behind all of them.
+An organization has one workspace repository, however many products and platforms it builds. Each product is a construct page in the workspace's one Products domain, and the product's own purpose, domains and promises live in its lead repository, the one that realizes most of it (`docs/doc-sets.md` § *Products as constructs* shows the folders). The workspace repository keeps its sites and datasets at its root, in `data/sites/` and `data/datasets/`, like every other repository. It also keeps the organization's two datasets, the public `data/datasets/<org>-company/` that every site in every repository reads (`records/organization.json`) and the private `data/datasets/<org>-org/` that holds the organization model, and its products as `ORGANIZATION_PRODUCT` records of the public one; a product is what a site speaks for, and the company is the organization behind all of them.
 
 Each product page carries a **Realized by** table: one row for each kind of thing that realizes the product, and each row names where that thing lives, never its detail. A row says where to look, so a reader and the agent can reach the thing. It never restates a value that lives there, such as a region, a port, a grant, a colour or a key.
 
@@ -159,7 +159,7 @@ Each product page carries a **Realized by** table: one row for each kind of thin
 | apps | the platform repository, with its modules and apps | the code repository |
 | estate | the estate repository, with its platform and environments | the estate declaration, where grants stay in the app rows |
 | design | the design language and its Figma files | the language folder and its `spdl.json` |
-| sites | the product docs site, the guide site and the changelog site | each repository's `data/sites/<code>/` and the datasets it names, built into its `artifacts/` |
+| sites | the product docs site, the guide site and the changelog site | each repository's `data/sites/<code>/` and `data/datasets/` |
 | work | the DevEx repository: the workstreams | the workstream records |
 
 The check reads each locator and refuses one that does not resolve. Each workspace domain's face also carries one line for each repository that realizes it, naming the repository and the module or node in it, and a product's page lists its repositories from those lines.
