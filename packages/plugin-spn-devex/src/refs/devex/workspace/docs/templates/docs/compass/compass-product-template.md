@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/compass/compass-product-template.md",
         "section": null,
-        "seen": "3436955f"
+        "seen": "0e3ca492"
       }
     ]
   },
@@ -27,7 +27,7 @@
       {
         "heading": "Apps",
         "required": false,
-        "note": "Inside each environment's tab. Doors, `:::items{view=grid}`: the app's title as the link, one line saying who it is for, its full address as the third line. Local tabs list an app's sample accounts under it; a Live tab shows no sign-in."
+        "note": "Inside each environment's tab. Doors, `:::items{view=grid}`: the app's title as the link, one line saying who it is for, its full address as the third line. Local tabs list an app's sample accounts under it, each a line `Sign in as: …`; a Live tab shows no sign-in."
       },
       {
         "heading": "Artifacts",
@@ -93,10 +93,12 @@
 :::::tab[Local]
 
 ### Apps
-<!-- DOORS: the main places of the product. One door for each app. -->
+<!-- DOORS: the main places of the product. One door for each app. A sample account is a line nested under its door, written `Label: value`: `Sign in as: …`.
+     The build refuses a nested line with no colon. -->
 
 :::items{view=grid}
 - [**{{App}}**]({{full URL of the app on the local domain}}) — {{One line: who it is for.}}
+  - Sign in as: `{{sample account's address}}` · {{Person, organization}}
 :::
 
 {{One line under the doors: where the sample accounts' password is set. Never the password.}}
