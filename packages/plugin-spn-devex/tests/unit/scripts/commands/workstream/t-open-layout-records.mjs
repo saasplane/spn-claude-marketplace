@@ -1,5 +1,6 @@
 // `workstream open` and `workstream layout` on a DOMAINS workstream — the record, its value, and the layout kept beside it.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { workspace } from "../../../../helpers/fixture.mjs";
 import { cli, writeCatalogue } from "../../../../helpers/workstream-fixture.mjs";
@@ -51,6 +52,26 @@ const held = JSON.parse(readFileSync(join(dir, "layout.json"), "utf8"));
 ok("[MKT.SCRIPTS.769] an answer is a decision the section cites, and an event line is kept", r.code === 0 && held.sections.find((s) => s.id === "1.2").state === "PROPOSED" && /layout answered/.test(readFileSync(join(dir, "events.jsonl"), "utf8")), r.out);
 r = cli(root, ["workstream", "layout", "check", "52"], env);
 ok("[MKT.SCRIPTS.769] check refuses while a section is Pending", r.code !== 0 && /Pending/.test(r.out), r.out);
+
+console.log("\n=== a layout write leaves the devex repository clean, so the next workstream opens");
+const devex = join(root, "devex");
+const inDevex = (...args) => execFileSync("git", ["-C", devex, "-c", "user.name=ana", "-c", "user.email=ana@example.com", ...args], { encoding: "utf8", env: { ...process.env, ...env } }).trim();
+inDevex("init", "--quiet", "--initial-branch=develop");
+inDevex("add", "--all");
+inDevex("commit", "--quiet", "--no-gpg-sign", "-m", "the records so far");
+const sharing = { ...env, SPN_DEVEX_NO_SHARE: "" };
+for (const [what, ...args] of [
+  ["answer", "answer", "52", "1.3", "--said", "one region"],
+  ["decide", "decide", "52", "1.1,1.2,1.3"],
+  ["change", "change", "52", "D001", "--said", "customers and partners"],
+  ["drop", "drop", "52", held.sections.at(-1).id, "--words", "not for us"],
+]) {
+  r = cli(root, ["workstream", "layout", ...args], sharing);
+  ok(`[MKT.SCRIPTS.769] layout ${what} commits its layout and event`, r.code === 0 && inDevex("status", "--porcelain") === "" && inDevex("log", "-1", "--format=%s").startsWith("records(52): workstream layout"), `${r.out}\n${inDevex("status", "--porcelain")}`);
+}
+const heads = inDevex("rev-parse", "HEAD");
+r = cli(root, ["workstream", "layout", "show", "52"], sharing);
+ok("[MKT.SCRIPTS.769] layout show writes and commits nothing", r.code === 0 && inDevex("rev-parse", "HEAD") === heads && inDevex("status", "--porcelain") === "", r.out);
 
 console.log("\n=== another organization's dataset, just made");
 const theirs = workspace("open-records-abc", { "devex/spn.devex.repo.json": JSON.stringify({ mtype: "DEVEX" }), "devex/data/datasets/abc-workstreams/dataset.json": JSON.stringify({ code: "abc-workstreams", name: "ABC workstreams", version: "1.0.0", description: null, referenceDate: null, owner: null, isActive: true, createdAt: "2026-01-01T00:00:00.000Z", updatedAt: "2026-01-01T00:00:00.000Z" }), "devex/data/datasets/abc-workstreams/definitions.json": "[]", "devex/data/datasets/abc-workstreams/assets.json": "[]" });

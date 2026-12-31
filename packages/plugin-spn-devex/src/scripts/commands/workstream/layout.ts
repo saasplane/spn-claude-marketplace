@@ -18,7 +18,7 @@ import { join } from "node:path";
 import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { refFile } from "../../lib/work-map.ts";
 import { logEvent, now, readJson, writeWhole } from "../../lib/workstream.ts";
-import { recordsHere } from "../../lib/workstream-records.ts";
+import { recordsHere, writer } from "../../lib/workstream-records.ts";
 import { workspaceOf } from "../../lib/workstream.ts";
 import { workstreamNamed } from "./_shared.ts";
 
@@ -59,6 +59,13 @@ export const layoutFileOf = (ws: string): string => join(ws, "arcs", LAYOUT_ARC,
 
 /** Where a workstream's layout lives: an arc folder (`arcs/ideate/layout.json`, events in the arc's log), or, for a DOMAINS record, `workstream/<id>/layout.json` with events beside it. */
 type Place = { file: string; log: (kind: string, note: string, extra?: Record<string, unknown>) => void; records: boolean };
+
+/** The place an action writes: a record's layout and events are committed with the workstream's records when the command ends, as every other record is. */
+function writtenPlaceOf(ref: string | undefined): Place {
+  const place = placeOf(ref);
+  if (place.records) writer();
+  return place;
+}
 
 function placeOf(ref: string | undefined): Place {
   const root = workspaceOf();
@@ -127,7 +134,7 @@ function newDecision(layout: Layout, said: string): Decision {
 function write(args: string[]): number {
   const words = readWords(args, { known: VALUE, layout: VALUE, part: VALUE });
   if (words.paths.length !== 1) throw new UsageFault("takes one workstream: `layout write <workstream> [--known <section>=<words> …]`.");
-  const place = placeOf(words.paths[0]);
+  const place = writtenPlaceOf(words.paths[0]);
   if (readAt(place)) throw new UsageFault("finds a layout already written here: its sections hold answers, and a second write would lose them.");
   const data = layoutDataOf(words.value("layout") ?? null, words.value("part") ?? null);
   const layout: Layout = {
@@ -158,7 +165,7 @@ function answer(args: string[]): number {
   const words = readWords(args, { said: VALUE, known: VALUE });
   const [ref, list, ...more] = words.paths;
   if (!ref || more.length) throw new UsageFault("takes a workstream and its sections: `layout answer <workstream> <section>[,<section>…] --said \"…\"`.");
-  const place = placeOf(ref);
+  const place = writtenPlaceOf(ref);
   const said = words.value("said");
   if (!said?.trim()) throw new UsageFault("needs `--said`: the founder's words, as they gave them.");
   const layout = layoutOf(place);
@@ -179,7 +186,7 @@ function change(args: string[]): number {
   const words = readWords(args, { said: VALUE });
   const [ref, id, ...more] = words.paths;
   if (!ref || !id || more.length) throw new UsageFault("takes a workstream and one decision: `layout change <workstream> <decision> --said \"…\"`.");
-  const place = placeOf(ref);
+  const place = writtenPlaceOf(ref);
   const said = words.value("said");
   if (!said?.trim()) throw new UsageFault("needs `--said`: the founder's new words.");
   const layout = layoutOf(place);
@@ -203,7 +210,7 @@ function decide(args: string[]): number {
   const words = readWords(args, {});
   const [ref, list, ...more] = words.paths;
   if (!ref || more.length) throw new UsageFault("takes a workstream and its sections: `layout decide <workstream> <section>[,<section>…]`.");
-  const place = placeOf(ref);
+  const place = writtenPlaceOf(ref);
   const layout = layoutOf(place);
   const sections = sectionsNamed(layout, list);
   const pending = sections.filter((one) => one.state === "PENDING");
@@ -223,7 +230,7 @@ function drop(args: string[]): number {
   const words = readWords(args, { words: VALUE });
   const [ref, list, ...more] = words.paths;
   if (!ref || more.length) throw new UsageFault("takes a workstream and its sections: `layout drop <workstream> <section>[,<section>…] --words \"…\"`.");
-  const place = placeOf(ref);
+  const place = writtenPlaceOf(ref);
   const said = words.value("words");
   if (!said?.trim()) throw new UsageFault("needs `--words`: a part is dropped only by the founder's recorded words.");
   const layout = layoutOf(place);
