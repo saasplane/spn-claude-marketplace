@@ -234,34 +234,23 @@ export function ownPlugins() {
 }
 
 /**
- * The workspace's KPI catalogue as the reader reads it: the dataset folder `spn-ws/data/<org>-workspace/` with `dataset.json`, `definitions.json` (the real
- * workspace's, copied from `fixtures/workspace-dataset-definitions.json`) and the two record files a KPI code stands on, `catalogue-metric-field` (the field of an
- * organization measure, its `code`) and `product-catalogue-metric` (a product's measure, its `field.code`). `kpis` is `{ code, retired?, product? }`: a `product`
- * one is a product-catalogue record, the others are fields; `retired` sets `isActive: false`. Only the fixture's own records are written, and the three parents the
- * provider's reference check refuses the dataset without (`catalogue`, `catalogue-metric` and `product-catalogue`, one record each).
+ * The workspace's KPI catalogue as the reader reads it: the dataset folder `spn-ws/data/datasets/<org>-org/` with `dataset.json`, `definitions.json` (the real workspace's
+ * `WORKSPACE_KPI` and `WORKSPACE_PERSON`, copied into `fixtures/workspace-dataset-definitions.json`) and one `workspace-kpi/<code>.json` for each KPI, its id its code. `kpis` is
+ * `{ code, retired?, product? }`: `retired` sets `isActive: false`, and `product` only changes the function that owns it, because both kinds are one record type.
  */
 let catalogues = 0;
 export function writeCatalogue(root, kpis, { org = `fixture${catalogues += 1}` } = {}) {
   // A catalogue is read once for a dataset (the reader memoizes by repository and dataset code), so each write takes a dataset of its own and replaces the last.
   const repo = join(root, "spn-ws");
   rmSync(join(repo, "data"), { recursive: true, force: true });
-  const dir = join(repo, "data", `${org}-workspace`);
-  mkdirSync(join(dir, "records"), { recursive: true });
+  const dir = join(repo, "data", "datasets", `${org}-org`);
+  mkdirSync(join(dir, "records", "workspace-kpi"), { recursive: true });
   writeFileSync(join(repo, "spn.devex.repo.json"), JSON.stringify({ type: "WORKSPACE" }));
-  writeFileSync(join(dir, "dataset.json"), `${JSON.stringify({ code: `${org}-workspace`, name: "Fixture workspace", description: "The fixture's KPI catalogue.", referenceDate: null, privateOnly: true, isActive: true }, null, 2)}\n`);
+  writeFileSync(join(dir, "dataset.json"), `${JSON.stringify({ code: `${org}-org`, name: "Fixture workspace", description: "The fixture's KPI catalogue.", referenceDate: null, isActive: true }, null, 2)}\n`);
   writeFileSync(join(dir, "definitions.json"), readFileSync(join(import.meta.dirname, "..", "fixtures", "workspace-dataset-definitions.json"), "utf8"));
-  const words = (code) => code.split(".").pop().toLowerCase();
-  const fields = kpis.filter((one) => !one.product).map((one, at) => ({
-    id: `FX-${String(at + 1).padStart(2, "0")}`, isActive: !one.retired, catalogueMetricId: "FX-01", mtype: "NUMBER", code: one.code, label: words(one.code), description: `The fixture's ${words(one.code)}.` }));
-  const products = kpis.filter((one) => one.product).map((one, at) => ({
-    id: `FXP-${String(at + 1).padStart(2, "0")}`, isActive: !one.retired, productCatalogueId: "FXP", position: at + 1, type: "VALUE",
-    field: { mtype: "NUMBER", code: one.code, label: words(one.code), description: `The fixture's ${words(one.code)}.`, display: "TEXT" },
-    better: "UP", aggregation: "COUNT_DISTINCT", aggregations: [], dimensionCodes: [], reaches: [], groupCode: "FXP", isAdvanced: false }));
-  const one = (name, record) => writeFileSync(join(dir, "records", `${name}.json`), `${JSON.stringify([record], null, 2)}\n`);
-  one("catalogue", { id: "FX", isActive: true, title: "Fixture measures", groups: [{ code: "FX", title: "Fixture" }] });
-  one("catalogue-metric", { id: "FX-01", isActive: true, catalogueId: "FX", position: 1, type: "VALUE", better: "UP", aggregation: "SUM", aggregations: [], dimensionCodes: [], reaches: [], groupCode: "FX", isAdvanced: false });
-  one("product-catalogue", { id: "FXP", isActive: true, title: "Fixture product measures", groups: [{ code: "FXP", title: "Fixture product" }], dimensions: [] });
-  writeFileSync(join(dir, "records", "catalogue-metric-field.json"), `${JSON.stringify(fields, null, 2)}\n`);
-  writeFileSync(join(dir, "records", "product-catalogue-metric.json"), `${JSON.stringify(products, null, 2)}\n`);
+  for (const one of kpis) {
+    const word = one.code.split(".").pop().toLowerCase();
+    writeFileSync(join(dir, "records", "workspace-kpi", `${one.code}.json`), `${JSON.stringify({ id: one.code, isActive: !one.retired, name: word, description: `The fixture's ${word}.`, unit: "count", direction: "UP", owner: one.product ? "PRODUCT" : "ENGINEERING", source: null }, null, 2)}\n`);
+  }
   return dir;
 }

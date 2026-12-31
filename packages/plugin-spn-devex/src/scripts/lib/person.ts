@@ -1,6 +1,6 @@
 // Who the day rows of a workstream's usage are written for (`workstream usage roll`): the signed-in Git user. The local usage log holds no person.
 //
-// The person is a `PERSON` record of the workspace's dataset, `data/datasets/<org>-workspace` of the repository whose `spn.devex.repo.json` says `WORKSPACE`, read through
+// The person is a `WORKSPACE_PERSON` record of the workspace's dataset (`spn-org`), in the repository whose `spn.devex.repo.json` says `WORKSPACE`, read through
 // Support's file provider (`SPDatasetProviderFile`) the way `kpis.ts` reads the catalogue, never by a path into its files. The username is the GitHub handle the GitHub
 // CLI is signed in as on this machine (the developer, 29 Dec 2026: "lets use github handle as just username"), spelled as the record spells it. With no GitHub sign-in,
 // the record holds a `login` and a `name` and no email, so the Git email is matched by what it names: its local part, or the login after the `+` of a GitHub no-reply
@@ -22,14 +22,14 @@ export function recordsPerson(root: string): boolean {
   return json(join(root, ".spndevex", "state.json"))?.usage?.recordPerson !== false;
 }
 
-/** What runs in a child process: the installed provider reads the `PERSON` records and prints their logins. Synchronous callers wait on it. */
+/** What runs in a child process: the installed provider reads the `WORKSPACE_PERSON` records and prints their logins. Synchronous callers wait on it. */
 const READER = `
 const { createRequire } = require("node:module");
 const [pkg, data, dataset] = process.argv.slice(1);
 const { SPDatasetProviderFile } = createRequire(pkg + "/package.json")("./index.cjs");
 const provider = new SPDatasetProviderFile({ root: data });
 (async () => {
-  const found = await provider.searchDatasetRecords({ dataset, recordType: "PERSON", fieldCodes: [], facetCodes: [], parts: ["RECORDS"], page: { page: 1, records: null },
+  const found = await provider.searchDatasetRecords({ dataset, recordType: "WORKSPACE_PERSON", fieldCodes: [], facetCodes: [], parts: ["RECORDS"], page: { page: 1, records: null },
     filter: { activeState: "ACTIVE", fields: [], ids: [] }, sorts: [] });
   process.stdout.write(JSON.stringify(found.records.map((one) => one.fields.login?.value).filter((login) => typeof login === "string" && login)));
 })().catch((fault) => { process.stderr.write(String(fault && fault.message || fault)); process.exit(1); });
@@ -37,7 +37,7 @@ const provider = new SPDatasetProviderFile({ root: data });
 
 const memo = new Map<string, string[]>();
 
-/** The logins of the workspace dataset's `PERSON` records, or an empty list where there is no dataset, no provider or no record. */
+/** The logins of the workspace dataset's `WORKSPACE_PERSON` records, or an empty list where there is no dataset, no provider or no record. */
 function peopleOf(root: string): string[] {
   const repo = workspaceRepoOf(root);
   const dataset = repo ? workspaceDataset(repo) : null;
@@ -64,7 +64,7 @@ function namesIn(mail: string): string[] {
   return [login, local].filter(Boolean);
 }
 
-/** The person a Git email stands for: the `login` of the `PERSON` record the email names, else the email's local part. Null for no email. */
+/** The person a Git email stands for: the `login` of the `WORKSPACE_PERSON` record the email names, else the email's local part. Null for no email. */
 export function personForEmail(root: string, email: string | null): string | null {
   const mail = email?.trim().toLowerCase();
   if (!mail) return null;
@@ -87,7 +87,7 @@ function githubHandle(root: string): string | null {
 }
 
 /**
- * The person a signed-in user is, from what this machine knows: the GitHub handle is the username, spelled as the `PERSON` record spells it where one matches, and as
+ * The person a signed-in user is, from what this machine knows: the GitHub handle is the username, spelled as the `WORKSPACE_PERSON` record spells it where one matches, and as
  * the handle where none does; with no handle, the Git email decides, as `personForEmail` says. The handle wins because it is the same login GitHub, the records and the
  * workstream's owner already use, and a Git email's local part (`pateldhruv05@…` for the login `dhruvppatel`) need not be.
  */
