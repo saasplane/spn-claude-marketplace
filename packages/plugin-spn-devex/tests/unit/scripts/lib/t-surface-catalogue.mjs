@@ -153,6 +153,8 @@ ok("a language's flows, and a category's, are read and not drawn", (() => {
   put(join(dir, "kid2", "kid2.spdl.json"), spec("kid2", "surface@1"));
   const alias = readChain(join(dir, "kid2", "kid2.spdl.json"), outline, [dir]);
   ok("a child that still extends surface finds the language named base", alias.problems.length === 0 && alias.chain.map((c) => c.name).join() === "base,kid2", alias.problems.join("; "));
+  const named = resolveLanguage(catalogue, [root, spec("sited", "surface@1", { references: [{ name: "livekit", url: "https://livekit.com/", readOn: "2026-11-18", pages: [], notes: [] }] })]);
+  ok("a reference is named by its `name`, as the contract writes it", renderLanguage(catalogue, named, { specPath: "s.json" }).includes("  - References: livekit"));
   const flat = readChain(join(dir, "old.spdl.json"), outline, [dir]);
   ok("a child that names surface@1 is still read", flat.problems.length === 0 && flat.chain.length === 2, flat.problems.join("; "));
 }
