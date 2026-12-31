@@ -93,9 +93,9 @@
   - **Structure before content.** Units, names and grouping are designed before anything is put in them.
   - **Ownership, and the direction of a dependency.** Who owns this, and which of two things knows the name of the other.
   - **Every place a change lands**: each repository, the estate and the cloud, the local stack, the book and the plugin. A place nobody followed it to is where the correction comes from later.
-  - **What the work needs written.** Before an arc's rows, decide what goes on the approach page, in a preview, a sample, the plan and an order, each judged by its reader (`refs/devex/workspace/workstream.md` § *What each file of an arc holds is decided by its reader*).
-  - **The order of the steps inside one piece of work**: every decision that sets a shape before anything is built on it, one release after the last change it carries, the first piece built as the pattern, independent pieces side by side, each piece on the cheapest mechanism that does it properly (§ *The order of execution is set before the rows are written*). Ordering pieces of work against each other is `LEAD`'s.
-  - **The build.** Read the code that was written against the design before a row lands.
+  - **What the work needs written.** Before the orders, decide what goes on a page, in a sample, a decision and an order's steps, each judged by its reader (`refs/devex/workspace/workstream.md` § *The pages of a workstream*).
+  - **The order of the steps inside one piece of work**: every decision that sets a shape before anything is built on it, one release after the last change it carries, the first piece built as the pattern, independent pieces side by side, each piece on the cheapest mechanism that does it properly (§ *Plan the orders*). Ordering pieces of work against each other is `LEAD`'s.
+  - **The build.** Read the code that was written against the design before an order lands.
 - **The module, the contract and the saas model** — held by `apps lint` and the contract hooks.
   - **One module owns it.** Cross-module needs pass through the other module's contract services — or a queue for writes — never its internals or storage.
   - **Call or queue, chosen deliberately.** A synchronous contract call where the caller needs the answer, a queue event where it needs the fact. Audit, notification and schedule ride queues.

@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/01-workspace.md",
-        "seen": "36cf64e3"
+        "seen": "7aab6693"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "7507a863"
+        "seen": "24132d8e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "0e1fd6f6"
+        "seen": "ad1f50c2"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -28,22 +28,22 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Landed arcs",
-        "seen": "0f746f1b"
+        "seen": "96db72a0"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "Two dot-homes",
-        "seen": "8e5bf753"
+        "seen": "0ba592f1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "State file nodes",
-        "seen": "b0d9e176"
+        "seen": "8cbe54d1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "The worktree set",
-        "seen": "fd08172a"
+        "seen": "3a052305"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
@@ -53,7 +53,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
         "section": "Scope control",
-        "seen": "36cc08d5"
+        "seen": "52b9133e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
@@ -63,7 +63,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "DevEx Workspace",
-        "seen": "f101b43d"
+        "seen": "5f3dd4d0"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -181,18 +181,17 @@ A run writes what it can see, and it stops there. **It never deletes a key becau
 
 **Retiring a key is not deleting it.** A value in the keep region may be the only copy on the machine, so a run carries what it finds and stops writing it back.
 
-
 ## The workspace's working state — `.spndevex/`
 
 The workspace folder carries two dot-homes: `.claude/` (settings — the marketplace, the plugin union, the permission floor) and `.spndevex/` — the agent's working state. **State and settings, never rules**: a rule filed there has two homes, and the copy nobody updates is the one an agent reads.
 
-**A workstream has two shapes, and this ref states the old one.** In the shape the book now describes, a workstream is one reason and every change it needs: its records hold the Overview, the pages and the deliverables being argued, the decisions, changes, orders and releases, and the notes of each order. A workstream opened before it keeps its approach page, its arcs as data and each arc's notes with its preview, and runs on arcs and rows with every rule it had until it closes; it is never migrated, and a workstream of records is written fresh. The arcs, rows, approach pages and cards below are that old shape, and the rules about windows, orders, commits, tests, documents and stopping hold for both.
+**A workstream is records of the `<org>-workstreams` dataset, and has no folder here.** Its record's `status` says its state: `BACKLOG`, `OPEN`, `PAUSED` or `CLOSED`. Its Overview, pages, decisions, changes, orders, releases, briefs and reports are records too, and only the `workstream` commands write them. [`workstream.md`](workstream.md) says how one is worked, and [§ The records, the number and the usage lines](workstream.md#the-records-the-number-and-the-usage-lines) what its records are. The one workstream opened as a folder keeps it until it closes ([the last heading](#the-old-shape-until-042-closes)).
 
 **While a workstream is open, the folder also carries its worktree set, which is no home and no member (`RULE.DEVEX.WORKSPACE.315` · MUST · skill:spn-devex/build).** A workstream works in a folder of its own, so two workstreams never share a checkout and a main checkout never holds work. The set is the folder `.worktrees/<NNN>-<subject>/` in the workspace root — MUST. `spnutils workspace worktree add <NNN>` fetches every member and makes it, and a `--repo` option adds one repository more. A fix that production or one environment needs is cut from that branch: `--from <branch>` cuts the workstream's branch from `main`, `uat` or `qa` in place of `develop`, and writes `branch.<name>.spnBase` for it.
 
 | In the set | What it is |
 | --- | --- |
-| a worktree, for each repository the workstream's orders name (in the old shape, its rows) | on `feat/<nnn>-<subject>` (`fix/<nnn>-<subject>` for a fix change), cut from a fresh `origin/develop` |
+| a worktree, for each repository the workstream's orders name | on `feat/<nnn>-<subject>` (`fix/<nnn>-<subject>` for a fix change), cut from a fresh `origin/develop` |
 | a link, for each other member | to the member's main checkout, so a sibling path such as `../spn-infra` still resolves |
 | `.spndevex` | a link to the workspace's one store, so every window reads the same workstreams |
 | `.claude/settings.json` | written by the writer `workspace init` uses |
@@ -207,43 +206,14 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 - **`spnutils workspace worktree remove <NNN>` removes the set and refuses work that is not on origin — MUST.** It refuses while any worktree holds a commit that is not on origin or a change that is not committed. Once the repository's pull requests are merged, it deletes the branch on origin too, and it never deletes a permanent branch (`develop`, `qa`, `uat`, `main`).
 - **A worktree has an owner, is counted at the start of a window, and goes when its work lands** (`RULE.DEVEX.WORKSPACE.673` · MUST · skill:spn-devex/execute). `spnutils workspace worktree add` records the workstream as the owner and the branch `feat/<nnn>-<subject>`, and a hook refuses a raw `git worktree add`. `workspace status` lists every copy as merged, unpushed or dirty and shows the count at the start of a window, and the close gate refuses a workstream whose merged worktrees still stand. A copy is merged as of the last fetch, so a branch that no commit has left yet is never swept as merged. `spnutils workspace worktree` is the group, with `worktrees` as an alias; its `list` shows the copies and its `sweep` removes the clean, merged and unused ones.
 - **Repositories in one workspace work together without a release** (`RULE.DEVEX.WORKSPACE.674` · MUST · skill:spn-devex/deliver). A consumer takes a sibling's unreleased change through a local release and a local pin: `spnutils apps pins switch --to local <repo>`, and `--to registry` puts the files back. The older live link, `spnutils workspace local on <repo>`, links a sibling's built `dist/`, and commit, push, release and CI are refused while it is on; the book removes it once `apps pins switch` lands. A test run made while linked is stamped as not whole, and the Support packages both sides pin must be one version.
-- **The set goes when its workstream closes, and a set left behind is named at session start** (`RULE.DEVEX.WORKSPACE.325` · MUST · check:split-plan). `workstream close` refuses while a worktree in the set holds uncommitted or unmerged work, and removes a clean, merged set itself. The session's status line names each set whose workstream is in `closed/`, or whose name no workstream folder carries, with the command that removes it.
+- **The set goes when its workstream closes, and a set left behind is named at session start** (`RULE.DEVEX.WORKSPACE.325` · MUST · check:split-plan). `workstream close` refuses while a worktree in the set holds uncommitted or unmerged work, and removes a clean, merged set itself. The session's status line names each set whose workstream is closed, or whose number no workstream carries, with the command that removes it.
 - **A close sweeps what the workstream left on the machine** (`RULE.DEVEX.WORKSPACE.819` · MUST · skill:spn-devex/build): its local builds, its clean and merged worktrees, and its folders under `~/.saasplane/cache/`. So name a review copy or a temporary folder for the workstream: `cache/<workstream folder>-<purpose>/` or `cache/<NNN>-review/`. Never uncommitted or unmerged work, a build a tree points into, a folder a running program uses, another workstream's, or a shared cache. In doubt it stays, and one line names it and why.
 
-**The folder is a git repository with no remote, and that is what makes a mistake survivable.** `workspace init` starts its history; the record keeps its own versions locally and is never pushed anywhere. So a script that rewrote a page, part, decision, order or arc wrongly can be read back with `git -C .spndevex diff`, and a line somebody deleted is still there in the last commit. **Nothing else tracks this folder** — it sits above every checkout, so without that repository there is no yesterday to ask about. Its `.gitignore` carries two lines, `.debug/` and `.state.*`, so neither the machinery's notes nor the state file's lock and temporary file reach the history, and a re-run of `workspace init` adds a line it finds missing. `state.json` is in the history on purpose: a record of when telemetry was on is worth having beside the cost figures it explains. No command commits, so a change to it is in whatever commit is made there next.
-
-**A workstream opened now is a record of the `<org>-workstreams` dataset, and has no folder here.** Its record's `status` says its state: `BACKLOG`, `OPEN`, `PAUSED` or `CLOSED`. Its pages, decisions, orders, briefs and reports are records, written by the workstream commands ([the new shape](workstream.md#the-new-shape-the-pages-the-number-the-patch-entries-and-the-usage-lines)). The folders, arcs and notes below are a workstream of the older format.
-
-**The container is a workstream, and it is named for its subject.** One folder holds everything a subject needs: the argument you read, the arcs the agent executes, and the brief behind every delegated run. Its name is a number and the subject; its parent folder is its state.
+**The folder is a git repository with no remote, and that is what makes a mistake survivable.** `workspace init` starts its history; the record keeps its own versions locally and is never pushed anywhere. So a script that rewrote a file here wrongly can be read back with `git -C .spndevex diff`, and a line somebody deleted is still there in the last commit. **Nothing else tracks this folder** — it sits above every checkout, so without that repository there is no yesterday to ask about. Its `.gitignore` carries two lines, `.debug/` and `.state.*`, so neither the machinery's notes nor the state file's lock and temporary file reach the history, and a re-run of `workspace init` adds a line it finds missing. `state.json` is in the history on purpose: a record of when telemetry was on is worth having beside the cost figures it explains. No command commits, so a change to it is in whatever commit is made there next.
 
 ```
 .spndevex/
-  state.json                              what the commands record, a node for each owner: workspace, workstreams, debug, developer, presence
-  workstreams/
-    backlog/
-      {NNN}-{subject}/                    prepared, blocked, or not picked up yet
-    open/
-      {NNN}-{subject}/                    being worked now
-        approach.html                     yours: the argument, with the progress and Open blocks the commands write
-        suggestions.jsonl                 each suggestion, from raised to decided, parked or dropped
-        questions.jsonl                   each question card, open, answered or dropped
-        arcs/
-          <arc>/                          N<nnn>, or the fixed ideate and follow-ups
-            state.json                    the arc's header and every row
-            log.jsonl                     one line per event
-            facts.jsonl                   each fact read, pinned to its commit
-            sheet.json                    the arc's change sheet: one entry for each file operation, written by the `workstream sheet` commands
-            <subject>.md                  the arc's name: its goal, its status and its links, written by the commands
-        notes/
-          <arc>/                          the same three forms; one arc's work order: at most these six entries, each made when the arc needs it
-            arc.html                      the arc's one page, where something must be seen or worded to decide
-            samples/                      real files of the kind the work produces, each in its own format
-            plan.md                       what a row needs beside it: the traps, a set, a move table
-            orders/                       one brief per delegated execution, named by its row, and its report
-            scripts/                      what a mechanical row runs
-            work/                         what the work leaves behind: a view's whole words, a proof's output, a baseline
-    closed/
-      {NNN}-{subject}/                    the whole folder, once its plan is accounted for
+  state.json                              what the commands record, a node for each owner: workspace, debug, developer, presence
   .debug/                                 what the agent's own machinery says about itself
     sessions/<session-id>/                one folder for each window; swept 14 days after its newest write
     workspace/                            what spans windows: filter.json
@@ -252,7 +222,7 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
   README.md
 ```
 
-**`workstreams/` and `.debug/` are the only two containers, and `state.json` sits beside them.** `workstreams/` holds one folder per scope of work, `.debug/` holds what the machinery keeps and costs: its notes about each window and its logs, and `state.json` holds what the commands record that the tree cannot show. A leading dot hides `.debug/` from every reader of the workstreams, by a rule the corpus already carries. **`.debug/` holds three containers, and each has one lifetime rule — MUST.** `sessions/<session-id>/` is one folder for each Claude Code window, holding its notes (`name.json`, `window.json` for its bound workstreams, `stop.json` for the Stop baseline and `stop.<agent>.json` for each child's own, so a child and its window never write one file, `confirmed.json`, `mirror` for the mirrors already named to this window, one per line, `tags.json`, `usage-offsets.json` and `pending/`); it is swept whole, 14 days after the folder's newest write, at session start and by `debug window sweep`, and no store prunes on its own. `workspace/` is kept and holds what spans windows, `filter.json`. `telemetry/` holds `hooks.jsonl` and `usage.jsonl`; a log past 20 MB is renamed `<name>.1.jsonl`, replacing the previous one, and starts anew, a reader reads both, and `debug cost show` says the earliest time it covers. **The plugin is the only writer of `.debug/`.** The switch that starts the recording is not there: it is the `debug` node of `state.json`. Read it with `spn-devex debug cost show`, `debug hooks show`, `debug window show`, `debug window sweep`, `debug switch show|on|off` and `debug store show`. Beside them sits one file, `migrations.jsonl`: the ledger of the plugin migrations applied here, appended to only by `spn-devex plugin migration write` (`refs/devex/agent/plugins.md` § A release carries its migration, and a window applies what is pending first).
+**`.debug/` is the only container, and `state.json` sits beside it.** `.debug/` holds what the machinery keeps and costs: its notes about each window and its logs, and `state.json` holds what the commands record that the tree cannot show. **`.debug/` holds three containers, and each has one lifetime rule — MUST.** `sessions/<session-id>/` is one folder for each Claude Code window, holding its notes (`name.json`, `window.json` for its bound workstreams, `stop.json` for the Stop baseline and `stop.<agent>.json` for each child's own, so a child and its window never write one file, `confirmed.json`, `mirror` for the mirrors already named to this window, one per line, `tags.json`, `usage-offsets.json` and `pending/`); it is swept whole, 14 days after the folder's newest write, at session start and by `debug window sweep`, and no store prunes on its own. `workspace/` is kept and holds what spans windows, `filter.json`. `telemetry/` holds `hooks.jsonl` and `usage.jsonl`; a log past 20 MB is renamed `<name>.1.jsonl`, replacing the previous one, and starts anew, a reader reads both, and `debug cost show` says the earliest time it covers. **The plugin is the only writer of `.debug/`.** The switch that starts the recording is not there: it is the `debug` node of `state.json`. Read it with `spn-devex debug cost show`, `debug hooks show`, `debug window show`, `debug window sweep`, `debug switch show|on|off` and `debug store show`. Beside it sits one more file, `migrations.jsonl`: the ledger of the plugin migrations applied here, appended to only by `spn-devex plugin migration write` (`refs/devex/agent/plugins.md` § A release carries its migration, and a window applies what is pending first).
 
 **A telemetry row holds ids, times, counts and the names of things, never what was typed, and a field off its pattern is written as null** (`RULE.DEVEX.WORKSPACE.185` · MUST · skill:spn-devex/build). Every line of `hooks.jsonl` and `usage.jsonl` is one `SPDevExWorkspaceTelemetryRow`, in the variant its `mtype` names: `TURN` (a model turn, in `usage.jsonl`, with its `model` and `tokens`), `CHECK` (a hook check's run, with `check`, `verdict`, `out` and `pluginVersion`), `COMMAND` (`call`, `exit` and `refusal`, the first line a non-zero exit printed, `null` on a zero exit), `FILE` (a file read or edited, with its `tool`, its `file` as `<repo>:<path>` and the `entry` of the change sheet it serves, never what was read or written), `TEST` (a test run, in place of its command's row, with `call`, `test` and `status`) or `PANEL` (`lens` and `verdict`). Every row holds the fields of the base, of which `workContext` and `step` may be left out by a row written before them: `v` (the one value `1`), `mtype`, `id`, `at`, `ms`, `session`, `agent`, then the tags `workstream` (its id, a digit string), `arcType`, `arc` (a build arc's number), `deliverable`, `skill`, `stage`, `work`, `retryOf`, `workContext` (the piece of work the row was spent on) and `step` (the step of the loop); the variant adds its `event`. `arcType` is `IDEATE`, `BUILD` or `FOLLOW_UPS`, both are `null` outside an arc, and `stage` is a value of `SPDevExStageType` or `null`. A command is written as its program, group and action and its exit, never its arguments. A reader skips a row whose `v` is not `1`, and the writer moves a log whose first line has no `v` to `<name>.1.jsonl` before it appends. A send-back is a `CHECK` row whose verdict is `DENY`, and no log of its own holds it.
 
@@ -294,42 +264,23 @@ A node joins the file only when the folder tree cannot show its fact — MUST; a
 
 **A workstream is never a Claude Code session.** Claude Code owns the window, and `SessionStart` is its hook. A workstream is a scope of work, and it outlives every window you open on it.
 
-**The number is an identity, never a priority.** You assign it once, in creation order, and nothing reuses or renumbers it. It rides along when the folder moves state, so a number reads the same wherever it sits. **A workstream holds one or more arcs**, and how many is the subject's business. **A new ask goes first into the arc that already owns its subject**, judged by what the arc changes and releases, and a new arc opens only when no arc owns it. Say which arc and which row took the ask. **A running row is never edited underneath**, because a session is following it as a brief.
+**The number is an identity, never a priority.** It is given once, in creation order, and nothing reuses or renumbers it, whatever state the workstream is in. **A new ask goes first to the change and the order that already own its subject**: [`workstream.md`](workstream.md#placing-something-new) holds the one order of questions that places it. Say which order and which step took the ask. **A running order is never edited underneath**, because a session is following it as a brief.
 
-| The state | Holds | You arrive by |
+| The status | Holds | You arrive by |
 | --- | --- | --- |
-| `backlog/` | prepared, blocked, or not picked up yet | opening it there, which is where most work starts |
-| `open/` | what is being worked now | `mv` from `backlog/` — no ceremony, and no gate fires |
-| `closed/` | a subject whose split plan is accounted for | `mv` from `open/`, and the close gate below decides it |
+| `BACKLOG` | prepared, blocked, or not picked up yet | `workstream open` with its blocker, or `workstream state set` |
+| `OPEN` | what is being worked now | `workstream open`, or `workstream state set`, with no ceremony and no gate |
+| `PAUSED` | open work put down, with the reason | `workstream state set` |
+| `CLOSED` | a subject whose work is all accounted for | `workstream close`, whose gate decides it |
 
-| Inside a workstream | Written for | Lives | Ends as |
-| --- | --- | --- | --- |
-| the approach page | **you** — argued, corrected, re-read | while the subject is open | the argument, kept as a receipt once its arcs have moved the content into the documents that own it |
-| an arc | the agent, through the `workstream` commands — rows, each with its repository, its work, its check, what it waits on, what it writes and its state | until its rows are accounted for | closed through the sweep |
-| an order | the agent — one delegated execution | until the child reports back | the report is appended, and it stays as the audit trail |
+**The window is never part of the state of the work.** Claude Code owns window identity, and a subject outlives any window. Which workstream a window works on is context you hold from the conversation. The plugin keeps a note of its own for hooks, `window.json` in that window's folder under `.debug/sessions/`, and the note never says which state a workstream is in: its record says that.
 
-**There is no workstream file, and adding one is a defect.** The folder name is the subject, its parent is the state, and each arc's data carries its own rows and status.
-
-**The workstream is kept as data, and every file has one owner** (`RULE.DEVEX.WORKSPACE.249` · GUIDE). The `.jsonl`
-files and each arc's folder under `arcs/` are written only by the `spn-devex workstream` commands, and the
-PreToolUse hook refuses a direct edit to them. The approach page, the preview, the samples, the plan and the
-orders are yours to write by hand, and no command writes them. Two marked regions of the page are the
-exception, each with one owner: the progress block and the `Open` block, which the commands write. A build arc is
-named by its number, `N<nnn>`, and two arcs by a fixed word, `ideate` first and `follow-ups` last; its short subject, its title and its goal are fields of its data; one
-number names its two folders, and `notes/` and `arcs/` hold nothing but arc folders. Its address is its row
-on the approach page, `approach.html#<arc>`, where the address is `N<nnn>`, `ideate` or `follow-ups` and no other value, and every link to an arc points there. The commands, the formats and the life of an arc are in [`workstream.md`](workstream.md). Anything a status file would hold is expressed by the tree, so a second copy only gives it somewhere to fall out of date. **The window is never part of the state of the work** — Claude Code owns window identity, and a subject outlives any window. Which workstream a window works on is context the agent holds from the conversation. The plugin keeps a note of its own for hooks, `window.json` in that window's folder under `.debug/sessions/`, and the note never says which state a workstream is in: the folder tree says that.
-
-**A change to how something looks is made in the arc's preview first, as often as the developer likes, and built once in one order after their go** (`RULE.DEVEX.WORKSPACE.274` · MUST · check:workstream-state). A written order runs on Sonnet, shaping, cards and previews stay on the largest model, and every launch names its model (`RULE.DEVEX.AGENT.104` · MUST · check:agent-model). An order quotes the facts it needs, each with its commit, and points to the rules it follows (`RULE.DEVEX.WORKSPACE.276` · MUST · skill:spn-devex/execute). The log gets one note per milestone (`RULE.DEVEX.WORKSPACE.275` · MUST · check:confirmed).
-
-**Every arc stands on its workstream's approach page** (`RULE.DEVEX.WORKSPACE.263` · MUST · check:workstream-state). Its row in *Plan* is its address, `approach.html#<arc>`, so a subject with an arc and no page is a gap, and `workstream state check` names it. A page that argues nothing yet still carries the masthead and the Cycles row.
-
-- **Scope belongs to the developer, and you only ever propose.** A workstream holds as much as they want it to hold. Widening is the default; splitting is the exception you raise, and never a folder you open on your own initiative.
-- **One release train at a time.** That is mechanical and it holds. Any number of arcs in one workstream is their judgement, and you do not overrule it.
-- **Closing a window costs nothing. Closing a scope is a check.** Moving `open/x` to `closed/x` is the one deliberate act in the loop, and the close gate below decides whether it may happen.
+- **Scope belongs to the developer, and you only ever propose.** A workstream holds as much as they want it to hold. Widening is the default; splitting is the exception you raise, and never a workstream you open on your own initiative.
+- **One release at a time.** That is mechanical and it holds. How many changes one workstream holds is their judgement, and you do not overrule it.
+- **Closing a window costs nothing. Closing a scope is a check.** `workstream close` is the one deliberate act in the loop, and [its gate](workstream.md#close-a-workstream) decides whether it may happen.
 - **A close ends the session, and names the scope that runs next.** The number never chooses it, so the close says which open scope to run and why, what it freed for the others, and what it carried to whom.
-- **A stop is a handover too.** Where you cannot finish, the question becomes the next `Q<n>` card and every row's state is written down. The prompt the next window starts from is recorded, because no file otherwise holds it.
-- **The handover goes in the arc and in the reply, as markdown**, and **the prompt itself is a fenced code block** of nine aligned labelled lines, copied from `handover-template.md`. A fence carries a copy control; a blockquote reads the same and cannot be copied in one action.
-- **Execution starts when the page, the arc and the notes are all current**, never when the one you touched last is.
+- **A stop is a handover too.** Where you cannot finish, the question becomes the next `Q<n>`, every order that waits on it is held with its reason, and the handover is written from the records ([§ Hand over](workstream.md#hand-over)).
+- **Execution starts when the page and the orders with their steps are current**, never when the one you touched last is.
 
 When a window opens, surface what is stale — a subject untouched across sittings, an order nobody ran. Nothing has its permanent home in `.spndevex/`: everything there is on its way somewhere, and anything that stops moving is a decision nobody took.
 
@@ -340,7 +291,7 @@ When a window opens, surface what is stale — a subject untouched across sittin
 | It earns one when the work… | Because |
 | --- | --- |
 | needs an **argument before it is built** | the reasoning needs a page, and that page needs a home while you correct it |
-| **crosses more than one repo** | the split plan is the only thing holding the halves in order |
+| **crosses more than one repo** | the orders, and what each one waits on, hold the halves in order |
 | **outlives one sitting** | the next window finds it by reading, never by remembering |
 
 **A new workstream takes the number after the highest one in the `<org>-workstreams` dataset on origin** (`RULE.DEVEX.WORKSPACE.356` · MUST · skill:spn-devex/build). A number is written plain, with no padding and no limit, and is never reused. `workstream open` fetches, reads the highest number, counting the folders of the workstreams opened before 43 too, writes the record and pushes at once, so two people share one count and the machine keeps none.
@@ -353,19 +304,19 @@ When a window opens, surface what is stale — a subject untouched across sittin
 
 | Propose | When | The tell |
 | --- | --- | --- |
-| **`open/`** | it can be started now | nothing blocks it — no unanswered card, no trigger, no workstream it waits on |
-| **`backlog/`** | it cannot be started yet | it waits on a trigger, on another workstream, or on questions nobody answered — **and you can name the blocker** |
+| **`OPEN`** | it can be started now | nothing blocks it — no unanswered decision, no trigger, no workstream it waits on |
+| **`BACKLOG`** | it cannot be started yet | it waits on a trigger, on another workstream, or on questions nobody answered — **and you can name the blocker** |
 
-**Name the blocker, or the proposal is `open/`.** *Feels like later* is not a blocker. Where you cannot say what would unblock it, the work is available and belongs in `open/`. That rule matters more than the split itself: a backlog nobody can explain is where work goes to be forgotten.
+**Name the blocker, or the proposal is `OPEN`.** *Feels like later* is not a blocker. Where you cannot say what would unblock it, the work is available and belongs at `OPEN`. That rule matters more than the split itself: a backlog nobody can explain is where work goes to be forgotten.
 
 **Two shapes tell you how the rule reads in practice**, and neither names a workstream:
 
-- **A blocker you can name sends it to `backlog/`.** Cards nobody has answered, or a row wanting something that does not exist yet — an account, a released package, another workstream's output. Name it, and parking is right and reversible.
-- **A sequencing preference does not.** *After the other one* is an order you chose, not a thing standing in the way, so the work is available and belongs in `open/`.
+- **A blocker you can name sends it to `BACKLOG`.** Decisions nobody has answered, or an order wanting something that does not exist yet — an account, a released package, another workstream's output. Name it, and parking is right and reversible.
+- **A sequencing preference does not.** *After the other one* is an order you chose, not a thing standing in the way, so the work is available and belongs at `OPEN`.
 
-**Never name a live workstream in a file like this one.** The workspace is discovered rather than declared, so a list here becomes a second answer competing with the folders. Your session's orientation prints the real one at start, read from `.spndevex/` itself.
+**Never name a live workstream in a file like this one.** The workspace is discovered rather than declared, so a list here becomes a second answer competing with the records. Your session's orientation prints the real one at start, read from the records themselves.
 
-**`backlog/` → `open/` is how work starts.** It needs no ceremony, it is not a close, and no gate fires on it.
+**`BACKLOG` → `OPEN` is how work starts.** It needs no ceremony, it is not a close, and no gate fires on it.
 
 ## Open a workstream with the agent update, and execute after
 
@@ -466,109 +417,21 @@ When a window opens, surface what is stale — a subject untouched across sittin
 
 **Run the hook harness after any hook edit**, and read what it says rather than its exit code.
 
-## The two gates a workstream carries
+## A change across repositories is one order for each
 
-Both read one thing: the **split plan**, which is the rows of every arc read by their **Repo** column. You never write a separate plan — you filter by repository, and each repository's rows are what that repository must change.
+**Plan one change across repositories as orders of its workstream, one repository each** ([§ Plan the orders](workstream.md#plan-the-orders)). They run in the map's order, a repository coming after what it consumes in the workspace. Each piece of work also has a **depth**, which decides where it runs.
 
-| Gate | Fires when | Verdict |
-| --- | --- | --- |
-| **documents first** | you write an approach page into a repo's own pocket while an open workstream's plan still has rows that have not landed | a **warning** naming the workstream. Getting ahead of the plan is sometimes right, so it never refuses |
-| **close** | a subject moves into `workstreams/closed/` | a **refusal** while any row is one nobody decided, one somebody started and put down, one held on an open card, or one still marked in progress |
-| **answered card** | you write while an approach page still asks a question its arc records as answered | a **warning** naming the card. Fold it into the section that now states it |
-
-**An approach page reads Why, What, Plan, How, Open, Deferred, and Plan lists the arcs** (`RULE.DEVEX.WORKSPACE.487` · MUST · check:doc-check). After `What` comes a section of its own, `<section id="arcs">` under the `h2` *Plan*, so `approach.html#arcs` opens the table from anywhere. An open or backlog page that still ends `How` in an older *Cycles* subsection has it moved into *Plan* by the plugin's migration (011), and a closed page keeps the shape it closed with.
-
-**The arcs carry the rows, and the approach page does not.** The page argues the change, and a *Plan* section after `What` holds a table with one row per arc, written from each arc's data, with the generated progress block under it. No stamp is kept on a *Plan* row: *Plan*, *How* and *Deferred* are drawn from the records, so an arc proposed or moved to a new goal or repository never puts the page behind (`RULE.DEVEX.WORKSPACE.698` · MUST · check:doc-check), and the places of `How` are produced from the rows' `repo`. Where the page and an arc disagree, the arc is right.
-
-**The close gate reads every row of every arc as one split plan**, so a documentation row is held exactly as a code row is. Park one in a note beside the page and no gate can see it.
-
-**The close gate checks that work is accounted for, never that it is finished.** Every row reaches one of three states, and all three pass:
-
-| State | Means | Reads as |
-| --- | --- | --- |
-| `landed` | the content is in the node that owns it | `landed → spn-platform-ts/packages/module-server-iam-ts/docs/…` |
-| `carried` | it moves to a named successor scope, which is now open | `carried → captcha-foundation-concept` |
-| `deferred` | consciously parked, with an event somebody will notice | `deferred → the first consumer outside this repo` |
-| empty | nobody decided. **The gate refuses it** | — |
-| `in progress` | somebody is on it now. **The gate refuses it** | `in progress 2026-09-29 14:32 +05:30` |
-| `◐ stopped` | begun and put down. **The gate refuses it too** — half an edit sits in the tree and only the agent that stopped knows where | `stopped → Q8 answered · did the chapter · left the row · unsafe decisions.md` |
-| `⏸ held on Q<n>` | waits for the answer to card `Q<n>`, because that answer can change it (`RULE.DEVEX.WORKSPACE.188` · MUST · short). **The gate refuses it** | `⏸ held on Q12` |
-
-**A stopped row is finished, or split honestly.** The half that reached its node becomes a landed row, and the half that did not becomes a second row, carried or deferred. Never retype the mark and leave the done half unrecorded.
-
-**There is no override, and none is needed.** If you want to close and defer, say so and the row becomes `deferred` with its trigger. Recording the deferral is how you get through, and a flag would leave no trace where a recorded deferral is exactly what a later scope needs to find.
-
-## An arc is the unit of cross-repo change
-
-Plan one change across repos as an **arc**: ordered rows, each carrying **Repo · Work · What · Mechanism · Acceptance · State**. The rows run in the map's order by repository, then by work, a repository coming after what it consumes in the workspace (`DOCS` · `CODE` · `GENERATED` · `DESIGN` · `RELEASE` · `PROOF`). Each row also has a **depth**, which decides where it runs.
-
-| Row is… | Execute |
+| The work is… | Execute |
 | --- | --- |
 | **shallow** — mechanical once decided | inline, in the workspace window, under the target's law |
-| **deep** — needs the repo's full context | **delegate** to a child session rooted in the target repo, the row file as its brief; fold the result back. The developer keeps one window |
-| **absent** — the repo is not in this workspace | an order of the workstream for that repository (`workstream order add <change-id> --repo <repo>`), handed to whoever holds it; in the older format, an order in the arc's `notes/N<nnn>/orders/` |
+| **deep** — needs the repo's full context | **delegate** to a child session rooted in the target repo, the order as its brief; fold the result back. The developer keeps one window |
+| **absent** — the repo is not in this workspace | an order of the workstream for that repository (`workstream order add <change-id> --repo <repo>`), handed to whoever holds it |
 
 **The return path is unchanged.** Where work in any repo uncovers something contradicting the foundation, that comes home as a decision-register row. A convention corrected quietly in a sibling is a fork nobody declared.
 
 **The partner boundary crosses upward only as an ask, never as work.** No level takes orders from the level below.
 
-### An arc carries a status, and it is one of six
-
-**The set is closed (`RULE.DEVEX.WORKSPACE.058` · MUST · check:arc-status), and the developer's words are stored while the rest is
-worked out (`RULE.DEVEX.WORKSPACE.307` · MUST · check:arc-status).** Every check reads the status through one owner, `arcStatus` in the
-plugin's workstream library, so no two of them disagree.
-
-| Status | Stored or worked out | Runnable work? | Terminal | Must also carry |
-| --- | --- | --- | --- | --- |
-| `PROPOSED` | stored: being shaped, and reshaped freely while never decided | **no** — not agreed | no | — |
-| `DECIDED` | stored: the developer's go on its preview, and any wait they gave | **yes**, unless it holds a wait | no | the wait, where they gave one |
-| `RUNNING` | worked out: decided, and a row has started | **yes** | no | — |
-| `LANDED` | worked out: every row landed, the deferred, carried and replaced left out, and the proof passed | no | yes | — |
-| `CARRIED` | stored: the remaining work left this workstream | no | yes | where it went |
-| `DROPPED` | stored: not wanted, once decided | no | yes | its reason |
-
-**Words that are not statuses**, and each already had a word in the set: `OPEN` and `PREPARED` are
-`DECIDED` (or `PROPOSED` where nobody agreed it); `CLOSED`, `CLOSED IN` and `CLOSING` are `LANDED`, or
-`CARRIED` where the work moved to another workstream; `IN FLIGHT` and `PART-LANDED` are `RUNNING`, which the
-rows work out; `HELD` is `DECIDED` with the developer's words as its wait. The pattern is a word for a
-**stage** rather than a word for a **state**.
-
-**No row starts before the go, and reading is never a row** (`RULE.DEVEX.WORKSPACE.278` · MUST · short). Reading and
-drafting are planning jobs, which record no row. Rows may be written before the go; `row add` and `row state` refuse
-one written `running` or `landed` on an arc not `DECIDED`, or holding a wait. **The go is its own write, and
-it carries the developer's words**: `arc edit <ws>/<arc> --status DECIDED --note "<the developer's words>"`,
-logged beside the move. A stored `PROPOSED` wins over the rows: a changed goal stops what was building until
-the next go. The review-fixes arc reads `RUNNING` until the word to close stores its `LANDED`.
-
-**Every workstream opens with its ideate arc and its follow-up arc, and the numbered build arcs sit between them** (`RULE.DEVEX.WORKSPACE.494` · MUST · check:arc-status). The ideate arc is first and holds the read, the fresh views, one preview of the whole shape and its cards, and it proposes the build arcs, each opened from its decided preview and given its own go. The follow-up arc is last. The shape is settled when an existing construct fits the kind of problem and the change shows fewer than two signs of complexity, and a settled shape proposes the one build arc. The ideate arc has no rows, because reading and drafting are planning jobs, so its status is worked out another way: it reads `LANDED` once its preview is decided and every build arc it proposed is opened. An arc's address is closed to three values, `N<nnn>`, `ideate` and `follow-ups`. A telemetry row holds the arc as its `arcType` and a build arc's number.
-
-**The status decides none of these three.** It does not carry **ordering**, which is the plan's
-business. It does not describe a **workstream**, whose state is the folder it sits in. It does not
-describe the **approach document**, which carries the document status vocabulary instead. Three
-levels, three vocabularies, and no word shared between them.
-
-**The stored status is written by `arc edit --status`, into the arc's `state.json`.** The plugin's schema
-holds the stored set, so `row add` and `row state` refuse a word outside it, `RUNNING` among them, and `workstream state
-check` names a `state.json` that holds one. A file at `schemaVersion` 1 is brought to 2 by plugin migration 006.
-
-**A terminal status means the arc is finished, so its unlanded rows are history rather than work.**
-
-### A landed arc is never reopened
-
-**The kind of change decides what moves (`RULE.DEVEX.WORKSPACE.261` · MUST · check:workstream-state).**
-
-| Moment | What moves |
-| --- | --- |
-| A small decision while building, inside what was agreed | a row; no status moves, and the decision is logged |
-| A fix to what a landed arc delivered, its goal unchanged | a row on the review-fixes arc, naming the arc it fixes |
-| New scope, which no arc's goal promised | a new arc, `PROPOSED` |
-| The developer agrees an open arc's goal changed | the arc back to `PROPOSED`; its running rows stop until their go |
-| The workstream is closed | nothing reopens; new scope is a new workstream |
-
-**A row is never added to an arc that reads `LANDED`**: `row add` and `row state` refuse it, and names the review-fixes
-arc. A stored `LANDED` arc with a row not landed is named by `workstream state check`, which the Stop hook
-runs for this window's workstreams.
-
+**A change and an order hold their status in their record, one closed set each** ([the states](workstream.md#the-loop-from-your-words-to-a-release)), and what has landed is never reopened: new work gets a new order.
 
 ## Producer and partner — two shapes of workspace
 
@@ -638,3 +501,175 @@ A window has moments that recur, and each is written once as a runbook, the cons
 | A new window offered as the conversation grows | `new-window-offer` | `window` |
 | A handover | `handover` | `handover` |
 | A window closed or retired | `close-and-retire` | `close-message` |
+
+## The old shape, until 042 closes
+
+This is the folder shape 042 alone still runs in, and it is removed whole when 042 closes. It is never migrated: 042 keeps its approach page, its arcs as data and each arc's notes until then. **Everything before this heading holds for 042 too**, with an order read as a row or a part of a go, and a status read as the folder it stands in. In that shape `.spndevex/` holds one container more, `workstreams/`, and an order for a repository that is not in this workspace stands in the arc's `notes/N<nnn>/orders/`.
+
+**The container is a workstream, and it is named for its subject.** One folder holds everything a subject needs: the argument you read, the arcs the agent executes, and the brief behind every delegated run. Its name is a number and the subject; its parent folder is its state.
+
+```
+.spndevex/
+  state.json                              what the commands record, a node for each owner: workspace, workstreams, debug, developer, presence
+  workstreams/
+    backlog/
+      {NNN}-{subject}/                    prepared, blocked, or not picked up yet
+    open/
+      {NNN}-{subject}/                    being worked now
+        approach.html                     yours: the argument, with the progress and Open blocks the commands write
+        suggestions.jsonl                 each suggestion, from raised to decided, parked or dropped
+        questions.jsonl                   each question card, open, answered or dropped
+        arcs/
+          <arc>/                          N<nnn>, or the fixed ideate and follow-ups
+            state.json                    the arc's header and every row
+            log.jsonl                     one line per event
+            facts.jsonl                   each fact read, pinned to its commit
+            sheet.json                    the arc's change sheet: one entry for each file operation, written by the `workstream sheet` commands
+            <subject>.md                  the arc's name: its goal, its status and its links, written by the commands
+        notes/
+          <arc>/                          the same three forms; one arc's work order: at most these six entries, each made when the arc needs it
+            arc.html                      the arc's one page, where something must be seen or worded to decide
+            samples/                      real files of the kind the work produces, each in its own format
+            plan.md                       what a row needs beside it: the traps, a set, a move table
+            orders/                       one brief per delegated execution, named by its row, and its report
+            scripts/                      what a mechanical row runs
+            work/                         what the work leaves behind: a view's whole words, a proof's output, a baseline
+    closed/
+      {NNN}-{subject}/                    the whole folder, once its plan is accounted for
+  .debug/                                 what the agent's own machinery says about itself
+    sessions/<session-id>/                one folder for each window; swept 14 days after its newest write
+    workspace/                            what spans windows: filter.json
+    telemetry/                            hooks.jsonl and usage.jsonl; a log past 20 MB is renamed <name>.1.jsonl
+  migrations.jsonl                        the plugin migrations this workspace has applied, one line each
+  README.md
+```
+
+**The number is an identity, never a priority.** You assign it once, in creation order, and nothing reuses or renumbers it. It rides along when the folder moves state, so a number reads the same wherever it sits. **A workstream holds one or more arcs**, and how many is the subject's business. **A new ask goes first into the arc that already owns its subject**, judged by what the arc changes and releases, and a new arc opens only when no arc owns it. Say which arc and which row took the ask. **A running row is never edited underneath**, because a session is following it as a brief.
+
+| The state | Holds | You arrive by |
+| --- | --- | --- |
+| `backlog/` | prepared, blocked, or not picked up yet | opening it there, which is where most work starts |
+| `open/` | what is being worked now | `mv` from `backlog/` — no ceremony, and no gate fires |
+| `closed/` | a subject whose split plan is accounted for | `mv` from `open/`, and the close gate below decides it |
+
+| Inside a workstream | Written for | Lives | Ends as |
+| --- | --- | --- | --- |
+| the approach page | **you** — argued, corrected, re-read | while the subject is open | the argument, kept as a receipt once its arcs have moved the content into the documents that own it |
+| an arc | the agent, through the `workstream` commands — rows, each with its repository, its work, its check, what it waits on, what it writes and its state | until its rows are accounted for | closed through the sweep |
+| an order | the agent — one delegated execution | until the child reports back | the report is appended, and it stays as the audit trail |
+
+**There is no workstream file, and adding one is a defect.** The folder name is the subject, its parent is the state, and each arc's data carries its own rows and status.
+
+**The workstream is kept as data, and every file has one owner** (`RULE.DEVEX.WORKSPACE.249` · GUIDE). The `.jsonl`
+files and each arc's folder under `arcs/` are written only by the `spn-devex workstream` commands, and the
+PreToolUse hook refuses a direct edit to them. The approach page, the preview, the samples, the plan and the
+orders are yours to write by hand, and no command writes them. Two marked regions of the page are the
+exception, each with one owner: the progress block and the `Open` block, which the commands write. A build arc is
+named by its number, `N<nnn>`, and two arcs by a fixed word, `ideate` first and `follow-ups` last; its short subject, its title and its goal are fields of its data; one
+number names its two folders, and `notes/` and `arcs/` hold nothing but arc folders. Its address is its row
+on the approach page, `approach.html#<arc>`, where the address is `N<nnn>`, `ideate` or `follow-ups` and no other value, and every link to an arc points there. The commands, the formats and the life of an arc are in [`workstream.md`](workstream.md). Anything a status file would hold is expressed by the tree, so a second copy only gives it somewhere to fall out of date. **The window is never part of the state of the work** — Claude Code owns window identity, and a subject outlives any window. Which workstream a window works on is context the agent holds from the conversation. The plugin keeps a note of its own for hooks, `window.json` in that window's folder under `.debug/sessions/`, and the note never says which state a workstream is in: the folder tree says that.
+
+**A change to how something looks is made in the arc's preview first, as often as the developer likes, and built once in one order after their go** (`RULE.DEVEX.WORKSPACE.274` · MUST · check:workstream-state). A written order runs on Sonnet, shaping, cards and previews stay on the largest model, and every launch names its model (`RULE.DEVEX.AGENT.104` · MUST · check:agent-model). An order quotes the facts it needs, each with its commit, and points to the rules it follows (`RULE.DEVEX.WORKSPACE.276` · MUST · skill:spn-devex/execute). The log gets one note per milestone (`RULE.DEVEX.WORKSPACE.275` · MUST · check:confirmed).
+
+**Every arc stands on its workstream's approach page** (`RULE.DEVEX.WORKSPACE.263` · MUST · check:workstream-state). Its row in *Plan* is its address, `approach.html#<arc>`, so a subject with an arc and no page is a gap, and `workstream state check` names it. A page that argues nothing yet still carries the masthead and the Cycles row.
+
+- **Scope belongs to the developer, and you only ever propose.** A workstream holds as much as they want it to hold. Widening is the default; splitting is the exception you raise, and never a folder you open on your own initiative.
+- **One release train at a time.** That is mechanical and it holds. Any number of arcs in one workstream is their judgement, and you do not overrule it.
+- **Closing a window costs nothing. Closing a scope is a check.** Moving `open/x` to `closed/x` is the one deliberate act in the loop, and the close gate below decides whether it may happen.
+- **A close ends the session, and names the scope that runs next.** The number never chooses it, so the close says which open scope to run and why, what it freed for the others, and what it carried to whom.
+- **A stop is a handover too.** Where you cannot finish, the question becomes the next `Q<n>` card and every row's state is written down. The prompt the next window starts from is recorded, because no file otherwise holds it.
+- **The handover goes in the arc and in the reply, as markdown**, and **the prompt itself is a fenced code block** of nine aligned labelled lines, copied from `handover-template.md`. A fence carries a copy control; a blockquote reads the same and cannot be copied in one action.
+- **Execution starts when the page, the arc and the notes are all current**, never when the one you touched last is.
+
+### The two gates a workstream carries
+
+Both read one thing: the **split plan**, which is the rows of every arc read by their **Repo** column. You never write a separate plan — you filter by repository, and each repository's rows are what that repository must change.
+
+| Gate | Fires when | Verdict |
+| --- | --- | --- |
+| **documents first** | you write an approach page into a repo's own pocket while an open workstream's plan still has rows that have not landed | a **warning** naming the workstream. Getting ahead of the plan is sometimes right, so it never refuses |
+| **close** | a subject moves into `workstreams/closed/` | a **refusal** while any row is one nobody decided, one somebody started and put down, one held on an open card, or one still marked in progress |
+| **answered card** | you write while an approach page still asks a question its arc records as answered | a **warning** naming the card. Fold it into the section that now states it |
+
+**An approach page reads Why, What, Plan, How, Open, Deferred, and Plan lists the arcs** (`RULE.DEVEX.WORKSPACE.487` · MUST · check:doc-check). After `What` comes a section of its own, `<section id="arcs">` under the `h2` *Plan*, so `approach.html#arcs` opens the table from anywhere. An open or backlog page that still ends `How` in an older *Cycles* subsection has it moved into *Plan* by the plugin's migration (011), and a closed page keeps the shape it closed with.
+
+**The arcs carry the rows, and the approach page does not.** The page argues the change, and a *Plan* section after `What` holds a table with one row per arc, written from each arc's data, with the generated progress block under it. No stamp is kept on a *Plan* row: *Plan*, *How* and *Deferred* are drawn from the records, so an arc proposed or moved to a new goal or repository never puts the page behind (`RULE.DEVEX.WORKSPACE.698` · MUST · check:doc-check), and the places of `How` are produced from the rows' `repo`. Where the page and an arc disagree, the arc is right.
+
+**The close gate reads every row of every arc as one split plan**, so a documentation row is held exactly as a code row is. Park one in a note beside the page and no gate can see it.
+
+**The close gate checks that work is accounted for, never that it is finished.** Every row reaches one of three states, and all three pass:
+
+| State | Means | Reads as |
+| --- | --- | --- |
+| `landed` | the content is in the node that owns it | `landed → spn-platform-ts/packages/module-server-iam-ts/docs/…` |
+| `carried` | it moves to a named successor scope, which is now open | `carried → captcha-foundation-concept` |
+| `deferred` | consciously parked, with an event somebody will notice | `deferred → the first consumer outside this repo` |
+| empty | nobody decided. **The gate refuses it** | — |
+| `in progress` | somebody is on it now. **The gate refuses it** | `in progress 2026-09-29 14:32 +05:30` |
+| `◐ stopped` | begun and put down. **The gate refuses it too** — half an edit sits in the tree and only the agent that stopped knows where | `stopped → Q8 answered · did the chapter · left the row · unsafe decisions.md` |
+| `⏸ held on Q<n>` | waits for the answer to card `Q<n>`, because that answer can change it (`RULE.DEVEX.WORKSPACE.188` · MUST · short). **The gate refuses it** | `⏸ held on Q12` |
+
+**A stopped row is finished, or split honestly.** The half that reached its node becomes a landed row, and the half that did not becomes a second row, carried or deferred. Never retype the mark and leave the done half unrecorded.
+
+**There is no override, and none is needed.** If you want to close and defer, say so and the row becomes `deferred` with its trigger. Recording the deferral is how you get through, and a flag would leave no trace where a recorded deferral is exactly what a later scope needs to find.
+
+### An arc is the unit of cross-repo change
+
+Plan one change across repos as an **arc**: ordered rows, each carrying **Repo · Work · What · Mechanism · Acceptance · State**. The rows run in the map's order by repository, then by work, a repository coming after what it consumes in the workspace (`DOCS` · `CODE` · `GENERATED` · `DESIGN` · `RELEASE` · `PROOF`). Each row also has a **depth**, which decides where it runs.
+
+#### An arc carries a status, and it is one of six
+
+**The set is closed (`RULE.DEVEX.WORKSPACE.058` · MUST · check:arc-status), and the developer's words are stored while the rest is
+worked out (`RULE.DEVEX.WORKSPACE.307` · MUST · check:arc-status).** Every check reads the status through one owner, `arcStatus` in the
+plugin's workstream library, so no two of them disagree.
+
+| Status | Stored or worked out | Runnable work? | Terminal | Must also carry |
+| --- | --- | --- | --- | --- |
+| `PROPOSED` | stored: being shaped, and reshaped freely while never decided | **no** — not agreed | no | — |
+| `DECIDED` | stored: the developer's go on its preview, and any wait they gave | **yes**, unless it holds a wait | no | the wait, where they gave one |
+| `RUNNING` | worked out: decided, and a row has started | **yes** | no | — |
+| `LANDED` | worked out: every row landed, the deferred, carried and replaced left out, and the proof passed | no | yes | — |
+| `CARRIED` | stored: the remaining work left this workstream | no | yes | where it went |
+| `DROPPED` | stored: not wanted, once decided | no | yes | its reason |
+
+**Words that are not statuses**, and each already had a word in the set: `OPEN` and `PREPARED` are
+`DECIDED` (or `PROPOSED` where nobody agreed it); `CLOSED`, `CLOSED IN` and `CLOSING` are `LANDED`, or
+`CARRIED` where the work moved to another workstream; `IN FLIGHT` and `PART-LANDED` are `RUNNING`, which the
+rows work out; `HELD` is `DECIDED` with the developer's words as its wait. The pattern is a word for a
+**stage** rather than a word for a **state**.
+
+**No row starts before the go, and reading is never a row** (`RULE.DEVEX.WORKSPACE.278` · MUST · short). Reading and
+drafting are planning jobs, which record no row. Rows may be written before the go; `row add` and `row state` refuse
+one written `running` or `landed` on an arc not `DECIDED`, or holding a wait. **The go is its own write, and
+it carries the developer's words**: `arc edit <ws>/<arc> --status DECIDED --note "<the developer's words>"`,
+logged beside the move. A stored `PROPOSED` wins over the rows: a changed goal stops what was building until
+the next go. The review-fixes arc reads `RUNNING` until the word to close stores its `LANDED`.
+
+**Every workstream opens with its ideate arc and its follow-up arc, and the numbered build arcs sit between them** (`RULE.DEVEX.WORKSPACE.494` · MUST · check:arc-status). The ideate arc is first and holds the read, the fresh views, one preview of the whole shape and its cards, and it proposes the build arcs, each opened from its decided preview and given its own go. The follow-up arc is last. The shape is settled when an existing construct fits the kind of problem and the change shows fewer than two signs of complexity, and a settled shape proposes the one build arc. The ideate arc has no rows, because reading and drafting are planning jobs, so its status is worked out another way: it reads `LANDED` once its preview is decided and every build arc it proposed is opened. An arc's address is closed to three values, `N<nnn>`, `ideate` and `follow-ups`. A telemetry row holds the arc as its `arcType` and a build arc's number.
+
+**The status decides none of these three.** It does not carry **ordering**, which is the plan's
+business. It does not describe a **workstream**, whose state is the folder it sits in. It does not
+describe the **approach document**, which carries the document status vocabulary instead. Three
+levels, three vocabularies, and no word shared between them.
+
+**The stored status is written by `arc edit --status`, into the arc's `state.json`.** The plugin's schema
+holds the stored set, so `row add` and `row state` refuse a word outside it, `RUNNING` among them, and `workstream state
+check` names a `state.json` that holds one. A file at `schemaVersion` 1 is brought to 2 by plugin migration 006.
+
+**A terminal status means the arc is finished, so its unlanded rows are history rather than work.**
+
+#### A landed arc is never reopened
+
+**The kind of change decides what moves (`RULE.DEVEX.WORKSPACE.261` · MUST · check:workstream-state).**
+
+| Moment | What moves |
+| --- | --- |
+| A small decision while building, inside what was agreed | a row; no status moves, and the decision is logged |
+| A fix to what a landed arc delivered, its goal unchanged | a row on the review-fixes arc, naming the arc it fixes |
+| New scope, which no arc's goal promised | a new arc, `PROPOSED` |
+| The developer agrees an open arc's goal changed | the arc back to `PROPOSED`; its running rows stop until their go |
+| The workstream is closed | nothing reopens; new scope is a new workstream |
+
+**A row is never added to an arc that reads `LANDED`**: `row add` and `row state` refuse it, and names the review-fixes
+arc. A stored `LANDED` arc with a row not landed is named by `workstream state check`, which the Stop hook
+runs for this window's workstreams.
