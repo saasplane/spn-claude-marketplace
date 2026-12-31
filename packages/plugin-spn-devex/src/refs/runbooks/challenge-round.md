@@ -2,7 +2,7 @@
 {
   "id": "challenge-round",
   "type": "RUNBOOK",
-  "title": "Run the challenge round before proposing a shape",
+  "title": "Challenge Round",
   "stage": "ideate",
   "owner": "spn-devex",
   "version": 4,
@@ -32,7 +32,7 @@
     },
     {
       "id": "record",
-      "do": "Keep one proposal current in the arc's notes, ended by the developer's approval; the lenses' answers are recorded as facts",
+      "do": "Keep one proposal current in the workstream's notes, ended by the developer's approval; the lenses' answers are recorded as facts",
       "command": "spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact \"…\"",
       "rule": "RULE.DEVEX.AGENT.185"
     },
@@ -62,14 +62,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/challenge-round.md",
         "section": null,
-        "seen": "0f30f3dc"
+        "seen": "849e921c"
       }
     ]
   }
 }
 -->
 
-# Run the challenge round before proposing a shape
+# Challenge Round
 
 `Runbook: ideate · spn-devex · v4`
 
@@ -84,7 +84,7 @@ You are about to put a shape in chat, to set a pattern in a part's proposal, or 
 1. Write the problem and the constructs nearest to it, and no proposal: raise the problem as a card of kind `QUESTION` with `spn-devex workstream decision raise <workstream> --kind QUESTION --file <card.json> [--part <id>]`. Its words are the brief a fresh view reads.
 2. Convene the lenses with the `spn-panel` agent, one lens each, and read their first answers before any proposal is written.
 3. Draft from what they said, and cut it.
-4. Propose once, and keep one copy of it current in the arc's notes, shown updated each time; the developer's approval is the decision, recorded in the reply that gives it as a question already answered (`decision add <workstream> --kind QUESTION --answered --words "…" --binds Q<n>`). Record what the lenses read with `spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact "…"`.
+4. Propose once, and keep one copy of it current in the workstream's notes, shown updated each time; the developer's approval is the decision, recorded in the reply that gives it as a question already answered (`decision add <workstream> --kind QUESTION --answered --words "…" --binds Q<n>`). Record what the lenses read with `spn-devex workstream fact add <workstream> --source <repository>/<path>[:<line>] --fact "…"`.
 5. Mark each part of the proposal Today (with its source), Decided (with its anchor) or New; a New part names its nearest existing construct, or says none was found.
 6. Show the panel's verdict in the proposal's Views.
 
