@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/05-delivery/02-showcase.md",
-        "seen": "ad3c56f9"
+        "seen": "fe966a1d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/02-showcase/",
@@ -70,14 +70,14 @@ The showcase's site stands beside the sidebar and is no section of it: a small w
 | Layout | its Overview, then `DSLayout` and its layouts, and `DSSiteLayout` |
 | Container | its Overview, which names the level its units stand at and links Page levels, then the containers |
 | Widget | its Overview, which names the level its units stand at and links Page levels, then the widgets |
-| Components | Typography, Media, Actions, Entry (Fields, Pickers, Forms), Composites, Charts, Graphs, Display, Navigation, Structure, Feedback, Overlays, Popovers, and Utility last |
+| Components | Typography, Actions, Entry (Fields, Pickers, Forms), Display, Items and features, Collections, Code and documents, Media, Charts, Graphs, Chat, Composites, Navigation, Structure, Page, Feedback, Overlays, Popovers, Formats, and Utility last |
 
 The group of a unit is its path in the sidebar, so the title of a unit is its group and its name. A unit does not choose its layer: the layer follows from the group.
 
 | Layer | Its groups, in order |
 | --- | --- |
 | Core | Core |
-| Components | `Components/Typography` · `Media` · `Actions` · `Entry/Fields` · `Entry/Pickers` · `Entry/Forms` · `Composites` · `Charts` · `Graphs` · `Display` · `Navigation` · `Structure` · `Feedback` · `Overlays` · `Popovers` · `Utility` |
+| Components | `Components/Typography` · `Actions` · `Entry/Fields` · `Entry/Pickers` · `Entry/Forms` · `Display` · `Items and features` · `Collections` · `Code and documents` · `Media` · `Charts` · `Graphs` · `Chat` · `Composites` · `Navigation` · `Structure` · `Page` · `Feedback` · `Overlays` · `Popovers` · `Formats` · `Utility` |
 | Widgets | `Widget` |
 | Containers | `Container` |
 | Layouts | `Layout` |
@@ -105,26 +105,32 @@ Each unit below is listed with its category (a component only; any other unit's 
 
 | Group | Its units |
 | --- | --- |
-| Components/Typography | `DSText` Display · Wide · colours, content. `DSKbd` Display · Inline · sizes, content, data |
-| Components/Media | `DSAspectRatio` Display · Wide · content. Display · Inline: `DSIcon` sizes, colours, states, content · `DSMark` sizes, colours, variants, content · `DSImage` sizes, states, content |
-| Components/Actions | `DSButton` Control · Inline · sizes, colours, variants, states, content, opener. Control · Wide · sizes, content each: `DSButtonGroup` · `DSToolbar` |
-| Components/Entry/Fields | Control · Medium: `DSInput` · `DSInputNumber` · `DSInputOTP` · `DSTextarea` · `DSRadio` sizes, states, content, value each · `DSInputPhone` · `DSCheckbox` · `DSSwitch` · `DSSlider` · `DSSliderRange` sizes, states, value each · `DSCheckboxGroup` · `DSRadioGroup` sizes, states, content, value, data each · `DSToggle` sizes, colours, states, content, value · `DSToggleGroup` · `DSToggleGroupMulti` sizes, colours, states, content, value, data each · `DSTagGroup` sizes, states. Control · Wide: `DSAttachment` sizes, states, content, value, data · `DSAttachmentMulti` sizes, states, value, data · `DSJSONControl` sizes, states, value. Control · Inline: `DSLabel` sizes, states · `DSImagePicker` states, content, opener |
-| Components/Entry/Pickers | Control · Medium: `DSSelect` · `DSSelectMulti` · `DSAutocomplete` · `DSAutocompleteMulti` sizes, states, content, value, data each · `DSDatePicker` · `DSTimePicker` · `DSDateTimePicker` sizes, states, content, value each · `DSDateRangePicker` sizes, states, content, value, data · `DSCalendar` states, value · `DSColorPicker` sizes, states, value. `DSCommand` Control · Medium · sizes, states, content, data. `DSCommandPalette` Overlay · Medium · sizes, states, content, opener, data |
-| Components/Entry/Forms | `DSForm` Control · Full width · sizes · a form; scenario pages All controls and Field behavior. `DSAddressForm` Control · Wide · sizes, states, value. `DSThemeForm` Control · Medium · states, value |
-| Components/Composites | `DSDataTable` Display · Full width · data; scenario pages Table, List, Grid, Record actions, Sticky columns. `DSDataFilters` Control · Full width · sizes, content, data; scenario page With overflow. `DSQuote` Display · Wide · levels, content |
-| Components/Charts | its Overview, then Display · Full width: `DSChart` sizes, states, content · `DSChartSparkline` sizes, colours, content · `DSChartTooltip` content |
-| Components/Graphs | its Overview, then `DSGraph` Display · Wide · content |
+| Components/Typography | Display · Wide: `DSText` colours, content. Display · Inline: `DSKbd` sizes, content, data |
+| Components/Actions | Control · Inline: `DSButton` sizes, colours, variants, states, content, opener. Control · Wide: `DSButtonGroup` sizes, content · `DSToolbar` sizes, content |
+| Components/Entry/Fields | Control · Medium: `DSInput` sizes, states, content, value · `DSInputNumber` sizes, states, content, value · `DSInputOTP` sizes, states, content, value · `DSInputPhone` sizes, states, value · `DSTextarea` sizes, states, content, value · `DSCheckbox` sizes, states, value · `DSCheckboxGroup` sizes, states, content, value, data · `DSRadio` sizes, states, content, value · `DSRadioGroup` sizes, states, content, value, data · `DSSwitch` sizes, states, value · `DSToggle` sizes, colours, states, content, value · `DSToggleGroup` sizes, colours, states, content, value, data · `DSToggleGroupMulti` sizes, colours, states, content, value, data · `DSSlider` sizes, states, value · `DSSliderRange` sizes, states, value · `DSTagGroup` sizes, states. Control · Inline: `DSLabel` sizes, states · `DSImagePicker` states, content, opener. Control · Wide: `DSAttachment` sizes, states, content, value, data · `DSAttachmentMulti` sizes, states, value, data · `DSJSONControl` sizes, states, value |
+| Components/Entry/Pickers | Control · Medium: `DSSelect` sizes, states, content, value, data · `DSSelectMulti` sizes, states, content, value, data · `DSAutocomplete` sizes, states, content, value, data · `DSAutocompleteMulti` sizes, states, content, value, data · `DSCommand` sizes, states, content, data · `DSDatePicker` sizes, states, content, value · `DSDateRangePicker` sizes, states, content, value, data · `DSTimePicker` sizes, states, content, value · `DSDateTimePicker` sizes, states, content, value · `DSCalendar` states, value · `DSColorPicker` sizes, states, value |
+| Components/Entry/Forms | Control · Full width: `DSForm` sizes · a form; scenario pages All controls, Field behavior. Control · Wide: `DSAddressForm` sizes, states, value. Control · Medium: `DSThemeForm` states, value |
+| Components/Display | Display · Wide: `DSAddressView` sizes, states, content, data · `DSDataUnit` sizes, states, content. Display · Inline: `DSAvatar` sizes, content · `DSAvatarGroup` sizes, content · `DSBadge` sizes, colours, variants, states, content, opener · `DSColorView` states, content · `DSRatingView` sizes, content |
+| Components/Items and features | Display · Wide: `DSQuote` levels, content · `DSItem` sizes, content, opener · `DSItemCard` sizes, states, content, opener. Display · Inline: `DSItemFacts` levels, data |
+| Components/Collections | Display · Wide: `DSCarousel` content · `DSList` sizes, states, content, opener · `DSTable` sizes, content |
+| Components/Code and documents | Display · Wide: `DSCodeView` sizes, content · `DSJSONView` data |
+| Components/Media | Display · Wide: `DSAspectRatio` content. Display · Inline: `DSIcon` sizes, colours, states, content · `DSMark` sizes, colours, variants, content · `DSImage` sizes, states, content |
+| Components/Charts | Display · Full width: `DSChart` sizes, states, content · `DSChartSparkline` sizes, colours, content · `DSChartTooltip` content |
+| Components/Graphs | Display · Wide: `DSGraph` content |
+| Components/Chat | its Overview, and no unit of the list |
+| Components/Composites | Display · Full width: `DSDataTable` data; scenario pages Table, List, Grid, Record actions, Sticky columns. Control · Full width: `DSDataFilters` sizes, content, data; scenario pages With overflow |
+| Components/Navigation | Control · Wide: `DSBreadcrumb` states, content, data · `DSMenubar` sizes, states, content, data · `DSNavList` sizes, states, content, data · `DSNavMenu` sizes, states, content, data · `DSNavBarSide` sizes, states, content, data · `DSNavBarTop` sizes, states, content, data · `DSPagination` sizes, states, content, value · `DSTabs` sizes, states, content, data · `DSAnchor` states, content. Control · Inline: `DSLink` sizes, colours, states, content |
+| Components/Structure | Utility · Wide: `DSCollapsible` sizes, states, content · `DSHScroll` content · `DSScrollArea` content · `DSSeparator` colours, content. Display · Wide: `DSAccordion` sizes, states, content · `DSAccordionGroup` sizes, content, data · `DSCard` sizes, content, opener |
+| Components/Page | its Overview, and no unit of the list |
+| Components/Feedback | Display · Wide: `DSAlert` sizes, colours, content · `DSProgress` sizes, colours, states, content · `DSProgressCircle` sizes, colours, states · `DSSkeleton` content · `DSEmpty` sizes, content. Display · Inline: `DSSpinner` sizes, colours, content. Overlay · Wide: `DSToast` colours, content |
+| Components/Overlays | Overlay · Wide: `DSDialog` sizes, content · `DSConfirmDialog` colours, states, content · `DSDrawer` sizes, content · `DSSheet` sizes, content · `DSBackdrop` content. Overlay · Medium: `DSCommandPalette` sizes, states, content, opener, data |
+| Components/Popovers | Overlay · Wide: `DSContextMenu` sizes, states, content, opener, data · `DSDropdownMenu` sizes, states, content, opener, data · `DSHoverCard` states, content, opener · `DSPopover` states, content, opener · `DSConfirmPopover` states, content, opener · `DSTooltip` sizes, states, content, opener |
+| Components/Formats | Display · Wide: `DSFormatCurrency` content · a table of types · `DSFormatDate` none · a table of types · `DSFormatDateTime` content · a table of types · `DSFormatNumber` none · a table of types · `DSFormatTime` none · a table of types |
+| Components/Utility | Utility · Wide: `DSAuthz` content · `DSAnchorContainer` states, content, opener · `DSElementObserver` content · `DSSticky` states, content |
 | Data, its own package: Components | `DSDataFieldForm` Control · Wide · sizes, states, value, data · `DSDataFieldView` Display · Wide · sizes, states, content, data · `DSDataFieldBuilder` Control · Wide · states, content, value, data · `DSDataForm` Control · Wide · content · `DSDataFieldDefinitionBuilder` · `DSDataRecordSchemaBuilder` Control · Wide · states, content, value each · `DSDataFilterBuilder` Control · Wide · states, content, value, data |
 | Data, its own package: Field types | its Overview, then a family page for each of Text, Numbers, Choices, Dates and times, Files and media, and Built from fields, with a tab for each type |
-| Components/Analytics | its Overview, then `DSAnalyticsStat` Display · Full width · sizes, states, content. `DSAnalyticsWidget` Widget · Medium · content |
-| Components/Content | its Overview, which says the group holds the stack's own content units |
-| Components/Display | Display · Wide: `DSAccordion` sizes, states, content · `DSAccordionGroup` sizes, content, data · `DSAddressView` sizes, states, content, data · `DSCard` sizes, content, opener · `DSCarousel` content · `DSDataUnit` sizes, states, content · `DSItem` sizes, content, opener · `DSItemCard` sizes, states, content, opener · `DSJSONView` data · `DSList` sizes, states, content, opener · `DSTable` sizes, content. Display · Content: `DSCodeView` sizes, content. Display · Inline: `DSAvatar` sizes, content · `DSAvatarGroup` sizes, content · `DSBadge` sizes, colours, variants, states, content, opener · `DSColorView` states, content · `DSItemFacts` levels, data · `DSRatingView` sizes, content |
-| Components/Navigation | Control · Wide: `DSBreadcrumb` states, content, data · `DSMenubar` sizes, states, content, data · `DSNavList` sizes, states, content, data · `DSNavMenu` sizes, states, content, data · `DSNavBarSide` sizes, states, content, data · `DSNavBarTop` sizes, states, content, data · `DSPagination` sizes, states, content, value · `DSTabs` sizes, states, content, data · `DSAnchor` states, content. `DSLink` Control · Inline · sizes, colours, states, content |
-| Components/Structure | Utility · Wide: `DSCollapsible` sizes, states, content · `DSHScroll` content · `DSScrollArea` content · `DSSeparator` colours, content |
-| Components/Feedback | Display · Wide: `DSAlert` sizes, colours, content · `DSProgress` sizes, colours, states, content · `DSProgressCircle` sizes, colours, states · `DSSkeleton` content · `DSEmpty` sizes, content. `DSSpinner` Display · Inline · sizes, colours, content. `DSToast` Overlay · Wide · colours, content |
-| Components/Overlays | Overlay · Wide: `DSDialog` sizes, content · `DSConfirmDialog` colours, states, content · `DSDrawer` sizes, content · `DSSheet` sizes, content · `DSBackdrop` content |
-| Components/Popovers | Overlay · Wide: `DSContextMenu` sizes, states, content, opener, data · `DSDropdownMenu` sizes, states, content, opener, data · `DSHoverCard` states, content, opener · `DSPopover` states, content, opener · `DSConfirmPopover` states, content, opener · `DSTooltip` sizes, states, content, opener |
-| Components/Utility | Display · Wide · a table of types: `DSFormatCurrency` content · `DSFormatDate` none · `DSFormatDateTime` content · `DSFormatNumber` none · `DSFormatTime` none. Utility · Wide: `DSAuthz` content · `DSAnchorContainer` states, content, opener · `DSElementObserver` content · `DSSticky` states, content |
+| Analytics, its own package | its Overview, then `DSAnalyticsStat` Display · Full width · sizes, states, content. `DSAnalyticsWidget` Display · Full width · content |
+| Content, its own package | its Overview, which says the group holds the stack's own content units |
 | Widget | `DSCardWidget` Widget · Narrow · sizes, content |
 | Container | `DSPanelContainer` Container · Full width · sizes; Full screen scenario pages Listing, Form, Dashboard, each one tab holding one screen inside the app's layout |
 | Layout | `DSLayout` Layout · Full screen · content, data · a Playground, and a page for each layout type: Rail, Dock, Top nav, Canvas. `DSSiteLayout` Layout · Full screen · content · an Overview |

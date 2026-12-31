@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/02-architecture/02-components.md",
-        "seen": "c492c04d"
+        "seen": "bd488030"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/02-components/",
@@ -47,28 +47,49 @@ A **block** is any unit a surface is built from — a layout, a container, a wid
 
 ## The groups — 🔮
 
-Sixteen groups, each answering one need of a surface. The list holds the Base units: the library draws one page per group, each provider keeps one folder per group, the showcase opens each group of units with an Overview page, and a new Base unit joins this list before it is drawn or built anywhere. A stack may provide further units of its own beside them, and this list names none of those.
+The groups, in the showcase's order, each answering one need of a surface. The list holds the Base units: the library draws one page per group, each provider keeps one folder per group, the showcase opens each group of units with an Overview page, and a new Base unit joins this list before it is drawn or built anywhere. A stack may provide further units of its own beside them, and this list names none of those.
 
 | Group | Answers | Blocks |
 | --- | --- | --- |
-| Actions | the ways a person asks for something | `DSButton` · `DSButtonGroup` · `DSToolbar` |
-| Display | how records and values are shown | `DSAccordion` · `DSAccordionGroup` · `DSActorView` · `DSAddressView` · `DSAvatar` · `DSAvatarGroup` · `DSBadge` · `DSCard` · `DSCarousel` · `DSChatMessage` · `DSCodeView` · `DSColorView` · `DSCommandView` · `DSDataFieldView` · `DSDataUnit` · `DSDataUnitGroup` · `DSDiffView` · `DSItem` · `DSItemCard` · `DSItemFacts` · `DSJSONView` · `DSList` · `DSMarkdownView` · `DSRatingView` · `DSStatusActiveView` · `DSSurfaceTree` · `DSTable` |
-| Entry · Fields | every input a form is built from | `DSInput` · `DSInputNumber` · `DSInputNumberGroup` · `DSInputOTP` · `DSInputPhone` · `DSTextarea` · `DSLabel` · `DSCheckbox` · `DSCheckboxGroup` · `DSRadio` · `DSRadioGroup` · `DSSwitch` · `DSToggle` · `DSToggleGroup` · `DSToggleGroupMulti` · `DSSlider` · `DSSliderRange` · `DSTagGroup` · `DSControlGroup` · `DSAttachment` · `DSAttachmentMulti` · `DSImagePicker` · `DSJSONControl` |
-| Entry · Pickers | choosing from a set, a date or a time | `DSSelect` · `DSSelectMulti` · `DSAutocomplete` · `DSAutocompleteMulti` · `DSCommand` · `DSCommandPalette` · `DSDatePicker` · `DSDateRangePicker` · `DSTimePicker` · `DSDateTimePicker` · `DSCalendar` · `DSColorPicker` |
-| Entry · Forms | the form frame, and the forms built for an address and for the theme | `DSForm` · `DSAddressForm` · `DSThemeForm` |
-| Composites | blocks built from components that carry one task end to end and that no other component is built from: a data table, the filters, a comparison, a quote, a feature | `DSDataTable` · `DSDataFilters` · `DSSearchBar` · `DSComparison` · `DSQuote` · `DSFeature` |
-| Feedback | what a surface says while it works, and when it fails | `DSAlert` · `DSSpinner` · `DSToast` · `DSProgress` · `DSProgressCircle` · `DSSkeleton` · `DSEmpty` |
-| Structure | the small blocks that divide, scroll or fold a part of a page | `DSArrange` · `DSBox` · `DSCollapsible` · `DSHScroll` · `DSScrollArea` · `DSSeparator` · `DSTreeView` |
-| Page | the units that work across a page's content: the head of a page that stands in no box, `DSPageHead`; the page setting `DSPageCategory`; and the page frames `DSPageFrame*`, which place a page's parts in slots (`RULE.SUPPORT.SURFACE.613` · MUST · skill:spn-surface/design); `DSPageLevel`, a setting of a box's parts, stands in Structure. | `DSPageHead` · `DSPageCategory` · `DSPageFrameGroups` · `DSPageFrameAside` |
-| Charts | the units that draw chart data from any producer: a chart, the small trend line of one column and the box over a point, each from the contract's chart shapes (`RULE.SUPPORT.SURFACE.684` · MUST · skill:spn-surface/design) | `DSChart` · `DSChartSparkline` · `DSChartTooltip` |
-| Media | images and icons | `DSAspectRatio` · `DSAudio` · `DSEmbed` · `DSGallery` · `DSIcon` · `DSMark` · `DSImage` · `DSLogoBadge` · `DSVideo` · `DSWindowFrame` |
-| Navigation | moving between places | `DSBreadcrumb` · `DSMenubar` · `DSNavList` · `DSNavMenu` · `DSNavBarSide` · `DSNavBarTop` · `DSNavEntry` · `DSPagination` · `DSTabs` · `DSStepper` · `DSLink` · `DSAnchor` |
-| Overlays | interruption | `DSDialog` · `DSConfirmDialog` · `DSDrawer` · `DSSheet` · `DSEntryOverlay` · `DSBackdrop` |
-| Popovers | more, shown beside the block that asked for it | `DSContextMenu` · `DSDropdownMenu` · `DSHoverCard` · `DSPopover` · `DSConfirmPopover` · `DSTooltip` |
 | Typography | text | `DSText` · `DSKbd` |
-| Utility | blocks that draw nothing: they format, gate, place or observe another block, and the book states them in words | `DSFormatCurrency` · `DSFormatDate` · `DSFormatDateTime` · `DSFormatDuration` · `DSFormatBytes` · `DSFormatNumber` · `DSFormatQuantity` · `DSFormatTime` · `DSFormatUnit` · `DSAuthz` · `DSAnchorContainer` · `DSElementObserver` · `DSSticky` · `DSSurfaceUnits` |
+| Actions | the ways a person asks for something | `DSButton` · `DSButtonGroup` · `DSToolbar` |
+| Entry · Fields | every input a form is built from | `DSInput` · `DSInputNumber` · `DSInputNumberGroup` · `DSInputOTP` · `DSInputPhone` · `DSTextarea` · `DSLabel` · `DSCheckbox` · `DSCheckboxGroup` · `DSRadio` · `DSRadioGroup` · `DSSwitch` · `DSToggle` · `DSToggleGroup` · `DSToggleGroupMulti` · `DSSlider` · `DSSliderRange` · `DSTagGroup` · `DSControlGroup` · `DSAttachment` · `DSAttachmentMulti` · `DSImagePicker` · `DSJSONControl` |
+| Entry · Pickers | choosing from a set, a date or a time | `DSSelect` · `DSSelectMulti` · `DSAutocomplete` · `DSAutocompleteMulti` · `DSCommand` · `DSDatePicker` · `DSDateRangePicker` · `DSTimePicker` · `DSDateTimePicker` · `DSCalendar` · `DSColorPicker` |
+| Entry · Forms | the form frame, and the forms built for an address and for the theme | `DSForm` · `DSAddressForm` · `DSThemeForm` |
+| Display | how records and values are shown | `DSActorView` · `DSAddressView` · `DSAvatar` · `DSAvatarGroup` · `DSBadge` · `DSColorView` · `DSDataUnit` · `DSDataUnitGroup` · `DSRatingView` · `DSStatusActiveView` |
+| Items and features | one thing or one capability, said in a row or a card | `DSItem` · `DSItemCard` · `DSItemFacts` · `DSFeature` · `DSQuote` |
+| Collections | many things of one kind, listed, tabled or nested | `DSCarousel` · `DSList` · `DSSurfaceTree` · `DSTable` · `DSTreeView` |
+| Code and documents | code, data and written text, read as they are | `DSCodeView` · `DSCommandView` · `DSDiffView` · `DSJSONView` · `DSMarkdownView` |
+| Media | images and icons | `DSAspectRatio` · `DSAudio` · `DSEmbed` · `DSGallery` · `DSIcon` · `DSMark` · `DSImage` · `DSLogoBadge` · `DSVideo` · `DSWindowFrame` |
+| Charts | the units that draw chart data from any producer: a chart, the small trend line of one column and the box over a point, each from the contract's chart shapes (`RULE.SUPPORT.SURFACE.684` · MUST · skill:spn-surface/design) | `DSChart` · `DSChartSparkline` · `DSChartTooltip` |
+| Graphs | boxes and wires that show how things connect | `DSGraph` |
+| Chat | a conversation, message by message | `DSChatMessage` |
+| Composites | blocks built from components that carry one task end to end and that no other component is built from: a data table, the filters, a search bar, a comparison | `DSDataTable` · `DSDataFilters` · `DSSearchBar` · `DSComparison` |
+| Navigation | moving between places | `DSBreadcrumb` · `DSMenubar` · `DSNavList` · `DSNavMenu` · `DSNavBarSide` · `DSNavBarTop` · `DSNavEntry` · `DSPagination` · `DSTabs` · `DSStepper` · `DSLink` · `DSAnchor` |
+| Structure | the small blocks that divide, scroll or fold a part of a page | `DSArrange` · `DSBox` · `DSCollapsible` · `DSHScroll` · `DSScrollArea` · `DSSeparator` · `DSAccordion` · `DSAccordionGroup` · `DSCard` |
+| Page | the units that work across a page's content: the head of a page that stands in no box, `DSPageHead`; the page setting `DSPageCategory`; and the page frames `DSPageFrame*`, which place a page's parts in slots (`RULE.SUPPORT.SURFACE.613` · MUST · skill:spn-surface/design); `DSPageLevel`, a setting of a box's parts, is a stack unit below. | `DSPageHead` · `DSPageCategory` · `DSPageFrameGroups` · `DSPageFrameAside` |
+| Feedback | what a surface says while it works, and when it fails | `DSAlert` · `DSSpinner` · `DSToast` · `DSProgress` · `DSProgressCircle` · `DSSkeleton` · `DSEmpty` |
+| Overlays | interruption | `DSDialog` · `DSConfirmDialog` · `DSDrawer` · `DSSheet` · `DSEntryOverlay` · `DSBackdrop` · `DSCommandPalette` |
+| Popovers | more, shown beside the block that asked for it | `DSContextMenu` · `DSDropdownMenu` · `DSHoverCard` · `DSPopover` · `DSConfirmPopover` · `DSTooltip` |
+| Formats | one value written as the reader's locale writes it | `DSFormatCurrency` · `DSFormatDate` · `DSFormatDateTime` · `DSFormatDuration` · `DSFormatBytes` · `DSFormatNumber` · `DSFormatQuantity` · `DSFormatTime` · `DSFormatNumberUnit` |
+| Utility | blocks that draw nothing: they gate, place or observe another block, and the book states them in words | `DSAuthz` · `DSAnchorContainer` · `DSElementObserver` · `DSSticky` · `DSSurfaceUnits` |
 
-The Data, Analytics and Content packages hold their own units, outside these groups (`packages.md`): the forms and builders of a record's fields (`DSData*`), the units that draw a source's answer (`DSAnalytics*`, `RULE.SUPPORT.SURFACE.678` · MUST · skill:spn-surface/design) and those that draw the contract's page body (`DSContent*`, `RULE.SUPPORT.SURFACE.685` · MUST · skill:spn-surface/design).
+**The web stack holds these beside them, under the same groups.** They are exported by `support-web-ds-ts`, and the list above does not name them.
+
+| Group | Also exported on the web |
+| --- | --- |
+| Entry · Pickers | `DSIconPicker` |
+| Items and features | `DSFeatureCard` |
+| Collections | `DSSurfaceFrame` · `DSTimeline` |
+| Code and documents | `DSCodeExample` · `DSJSONValue` |
+| Graphs | `DSGraphSheet` |
+| Chat | `DSChatComposer` |
+| Structure | `DSSurfaceAccordionGroup` |
+| Page | `DSPageLevel` · `DSPageFrameBuilder` |
+| Popovers | `DSNameTip` |
+| Utility | `DSPortal` · `DSPressRegion` |
+
+The Data, Analytics and Content packages hold their own units, outside these groups (`packages.md`): the forms, views and builders of a record's fields, `DSDataFieldView` among them (`DSData*`), the units that draw a source's answer (`DSAnalytics*`, `RULE.SUPPORT.SURFACE.678` · MUST · skill:spn-surface/design) and those that draw the contract's page body (`DSContent*`, `RULE.SUPPORT.SURFACE.685` · MUST · skill:spn-surface/design).
 
 A designer reads a block in the design library, so each table of the book also says what the library draws of it, in the column *The library draws*. A block outside a table carries the same words in one line under its heading. The column names, in this order, what the block's set crosses; what it draws once; its modes; its texts and its swaps; and last its usage, its primary use with the blocks it stands with. A prop the column does not name is the stack's behaviour, and the library never draws it.
 
@@ -162,7 +183,10 @@ Every Base unit with a closed prop has its table in this ref, under its unit whe
 | --- | --- |
 | Entry · Forms | `DSForm` · `DSAddressForm` |
 | Data · Components | `DSDataFieldForm` |
-| Display | `DSList` · `DSChatMessage` · `DSDataUnit` · `DSDataUnitGroup` · `DSActorView` · `DSDataFieldView` · `DSTable` |
+| Display | `DSDataUnit` · `DSDataUnitGroup` · `DSActorView` · `DSDataFieldView` |
+| Collections | `DSList` · `DSTable` · `DSTreeView` · `DSTimeline` |
+| Code and documents | `DSCommandView` · `DSDiffView` |
+| Chat | `DSChatMessage` |
 | Feedback | `DSEmpty` |
 | Entry · Fields | `DSInputNumber` · `DSInputNumberGroup` · `DSSwitch` · `DSTextarea` · `DSInputPhone` · `DSCheckbox` · `DSCheckboxGroup` · `DSLabel` · `DSSlider` · `DSSliderRange` · `DSTagGroup` · `DSControlGroup` · `DSAttachment` · `DSAttachmentMulti` |
 | Entry · Pickers | `DSSelect` · `DSAutocomplete` · `DSSelectMulti` · `DSAutocompleteMulti` · `DSColorPicker` · `DSIconPicker` · `DSCommand` · `DSCommandPalette` |
@@ -335,7 +359,7 @@ A type page drawn under `types` has its sections and tabs from the book, and the
 - **A record's tick box and menu stand once on each form of its unit** (`RULE.SUPPORT.SURFACE.704` · MUST · skill:spn-surface/design). On a `ROW` the tick box leads the line and the menu ends it; on a `SIDE` form the menu ends the line and the tick box appears only while a selection is open; on a `CELL` both stand over the card.
 - **A record's units are one `<State>Item` and one `<State>Feature` for each state, with variants named `<JOB>_<FORM>`, and no `<State>Widget`** (`RULE.SUPPORT.SURFACE.705` · MUST · skill:spn-surface/design).
 - **A chart's look belongs to the theme, and a chart states only what it changes** (`RULE.SUPPORT.SURFACE.706` · MUST · skill:spn-surface/design). The look has sixteen fields held on the theme and overridable on one chart.
-- **The artifact pack's footer container, page card widget, pager widget and category pages widget read the contract's own shapes** (`RULE.SUPPORT.SURFACE.707` · MUST · skill:spn-surface/design): `DSArtifactFooterContainer`, `DSArtifactPageCardWidget`, `DSArtifactPagerWidget` and `DSArtifactCategoryPagesWidget`.
+- **The artifact pack's footer container, page card widget, pager widget and category pages widget read the contract's own shapes** (`RULE.SUPPORT.SURFACE.707` · MUST · skill:spn-surface/design): `DSArtifactFooterContainer`, `DSArtifactPageCardWidget`, `DSArtifactPager` and `DSArtifactCategoryPagesWidget`.
 - `DSTable` takes `rowRoom` (`SPSurfaceSizeType`): the room added above and below each body row, in 8 px steps (`XS` 4 to `XL` 20), on top of what its size gives; the sides stay with `size`, and the head keeps its height.
 
 ### How a web module declares its units
@@ -391,7 +415,7 @@ A unit that is drawn from data shows each trait its data takes, and a column of 
 
 `DSTable` **MUST** take `hoverable`, a yes-or-no prop. A table that is not `hoverable` draws no reaction in its body rows when the pointer rests on one; a table that is `hoverable` fills the body row under the pointer with the table's row-hover fill. A selected row **MUST** keep its selected fill, and a row that holds an open menu **MUST** keep its fill, whichever way `hoverable` is set: the prop decides only whether the pointer changes a row.
 
-The reason is that a hover tells a person the row answers to them. A row that does nothing when it is pressed should not react, so a plain table stays still, and a table whose rows a person acts on turns `hoverable` on. A theme that turns it on does so for every table of the app. `DSDataTableWidget` turns it on. `hoverable` is not a prop for the hover state: hover stays a shown state that the browser produces, and the prop states only whether this block answers to the pointer at all.
+The reason is that a hover tells a person the row answers to them. A row that does nothing when it is pressed should not react, so a plain table stays still, and a table whose rows a person acts on turns `hoverable` on. A theme that turns it on does so for every table of the app. `DSDataTable` turns it on. `hoverable` is not a prop for the hover state: hover stays a shown state that the browser produces, and the prop states only whether this block answers to the pointer at all.
 
 - **`DSTable` MUST decide `striped` and `hoverable` in one order: its own prop where the prop is given, else the value of the theme** (`RULE.SUPPORT.SURFACE.126` · MUST · skill:spn-surface/design). A prop that says no is given, so a table that says no to `striped` draws no stripes under a theme that says yes. The default theme draws stripes and no hover, and the table keeps no value of its own for an unset theme. The theme holds the two values in its block `table` (`architecture-app.md`).
 - **A row of the body of `DSTable` MAY be marked as the row in view, with `selected`** (`RULE.SUPPORT.SURFACE.125` · GUIDE). It is the row of the record that the page shows beside the table or under it, such as the order whose detail is open. `selected` is a yes-or-no prop of the row that is no by default. The row in view **MUST** draw the band that a chosen row of a list draws, and it **MUST** carry `aria-current="true"`. It takes no hover fill while it is in view.
@@ -425,7 +449,7 @@ Each rule below is of one block or one prop. The props, their values and their d
 | `DSTable` | **A cell, head or data, MAY take `verticalAlignment`** (`RULE.SUPPORT.SURFACE.177` · GUIDE). It says where the content sits when the row is taller than it: `TOP`, `CENTER` or `BOTTOM` (`SPSurfaceAlignVerticalType`). Left out, the content sits in the middle. A cell takes no class for it |
 | `DSTable` | **A data cell MAY be `marked`.** A marked cell is the one that stands out in its row, such as the name of a record. Its text is drawn in the medium weight and the default text colour. No cell is marked by default |
 | `DSList` | **A list takes its columns and its lines as one `grid`, an `IDSGrid`** (`RULE.SUPPORT.SURFACE.271` · MUST · skill:spn-surface/design): the columns at each screen class and `borderType`, `NONE` where left out, `GRID` for a line between the cells and none around the outside, `EDGE` for the lines between them and one around the outside, rounded with the theme's corners. **A list of several columns with no lines draws its own gap** (`RULE.SUPPORT.SURFACE.177` · GUIDE): wide between the columns and narrow between the rows. A list of one column draws none. A list with lines stands its rows in a grid with no gap, at one column too: each cell draws its own line at its end and its bottom, in the grid's line colour, so a short last row keeps its lines, and a row's hover and chosen fill reach its lines and stop there. A row of such a list fills its cell, which the tallest row of its line sets, so its hover and chosen fill reach the cell's edges, and its content stands at the top (025 N023 row 42) |
-| `DSTable`, `DSList` | **A fixed ordered set MAY reorder, through `reorder`** (`RULE.SUPPORT.SURFACE.182` · GUIDE). `reorder` is `IDSReorder`, with one function, `onReorder`, which takes a move: the `id` of the row, its `toIndex` and the full order `ids`. A row of the table body or an item of the list takes `reorderId`. A row with a `reorderId` in a block with `reorder` draws a handle, in a first cell of its own in a table (the head row has an empty cell for it) and at the start of the item in a list. A person moves it by dragging the handle, or with Alt and the up or down arrow on the focused handle, one place; a polite live region says the new place, a line at the drop place in the focus colour shows where the row lands, and Escape cancels. A row with no `reorderId` has no handle and does not move. The block calls `onReorder` once for a move, shows the new order at once and keeps no order of its own: the page holds the order and draws its rows in it, and when `onReorder` answers `false` or fails the block shows the order it had before. The drag is the browser's own. It is for a set whose order is the meaning and that is small enough to show whole; `DSDataTableWidget`, ordered by its viewer's sort, never takes it |
+| `DSTable`, `DSList` | **A fixed ordered set MAY reorder, through `reorder`** (`RULE.SUPPORT.SURFACE.182` · GUIDE). `reorder` is `IDSReorder`, with one function, `onReorder`, which takes a move: the `id` of the row, its `toIndex` and the full order `ids`. A row of the table body or an item of the list takes `reorderId`. A row with a `reorderId` in a block with `reorder` draws a handle, in a first cell of its own in a table (the head row has an empty cell for it) and at the start of the item in a list. A person moves it by dragging the handle, or with Alt and the up or down arrow on the focused handle, one place; a polite live region says the new place, a line at the drop place in the focus colour shows where the row lands, and Escape cancels. A row with no `reorderId` has no handle and does not move. The block calls `onReorder` once for a move, shows the new order at once and keeps no order of its own: the page holds the order and draws its rows in it, and when `onReorder` answers `false` or fails the block shows the order it had before. The drag is the browser's own. It is for a set whose order is the meaning and that is small enough to show whole; `DSDataTable`, ordered by its viewer's sort, never takes it |
 | `DSCard` | **A card's size MUST set its own spacing and reach no block it holds** (`RULE.SUPPORT.SURFACE.114` · MUST · skill:spn-surface/design). The size pads the card's parts and sets the gaps between them; a block inside, a button, a badge, a row's words and its chevron, takes the size of the place above the card, so a large card is roomier and what it holds is drawn as it is anywhere else (`architecture-containers.md` states it for every box). **A card MAY hold the parts `DSCard.Header`, `DSCard.Content` and `DSCard.Footer`.** A part pads itself, from the size of the card. Each part takes `flush`, which drops that padding so that what the part holds reaches the edge of the card, and no other prop. The title of a card is an item line in its header, and it starts where what the card holds starts. `divided` draws a line between each two parts, from edge to edge. It is a prop of the card that the page writes, and it is no by default. A card takes each key of its `look` from its own prop where the prop is given, else from the card look of the theme, and the parts its frame holds from its `lookParts` (`architecture-app.md`). A pressed card is pressed whole, its flat header with it. A part not listed in `lookParts` stands flat outside the frame, half the card's gap from the frame beside it (`RULE.SUPPORT.SURFACE.262` · MUST · skill:spn-surface/design). **A panel or a card that holds parts, or more than one content part, has a title:** an item line in its header, at the level its box gives, `CONTAINER` for a panel and `WIDGET` for a card. A card that is one plain block of content needs none. A card takes no height of its own (`RULE.SUPPORT.SURFACE.270` · MUST · skill:spn-surface/design): in a block it is as tall as what it holds, and in a grid or a row every card stands as tall as the tallest, so the cards of one row end on one line. `fullHeight` makes the card fill the height of a place with a set height. A content part of a card is never shorter than what it holds, and only the last content part grows to fill the card, so the footer stands at the end. What then tells a card from a panel is in `architecture-containers.md` |
 | `DSItem` | **A `DSItem` draws its picture, its text and its end node, and nothing around them** (`RULE.SUPPORT.SURFACE.175` · MUST · skill:spn-surface/design). It takes no padding, no border and no fill under the pointer, at any level and at any size, and no `bleed`. Its `anchor` stays: one link that covers the item, with its end node outside the link and a focus ring. The place it stands in gives it its room and its highlight. A row of `DSList.Item` pads by its size and lights up under the pointer where the row or the item it holds is a link. A row in a `flush` part keeps the padding of its size above and below and takes the inset of its place at its two sides, so its text lines up with a title in a part that insets and its band runs from edge to edge. A data table's list, a card widget's rows, the header and the parts of a panel and of a card, the header of an overlay and the trigger of a menu that wraps an item line give that room the same way |
 | `DSColorView` | **Shows a stored colour that a person reads:** a small swatch, and the value beside it as text. With no colour it shows a dash, or the words of `emptyLabel`. `swatchOnly` draws the swatch alone. A colour that is part of a block's own look, such as a badge drawn in its colour, is not shown through this block |
@@ -894,9 +918,9 @@ A composite is a block built from components that carries one task end to end, a
 
 | Unit | Others built from it | Group |
 | --- | --- | --- |
-| `DSItem`, `DSList`, `DSTable`, `DSCard` | yes: a list's row, `DSItemCard`, `DSItemFacts`, a data table's records, `DSCardWidget`, the header of a panel | Display |
-| `DSDataTable`, `DSDataFilters`, `DSSearchBar`, `DSComparison`, `DSQuote` | no: only containers and pages use them | Composites |
-| `DSFeature` | no | Composites |
+| `DSItem`, `DSList`, `DSTable`, `DSCard` | yes: a list's row, `DSItemCard`, `DSItemFacts`, a data table's records, `DSCardWidget`, the header of a panel | Items and features · Collections · Structure |
+| `DSDataTable`, `DSDataFilters`, `DSSearchBar`, `DSComparison` | no: only containers and pages use them | Composites |
+| `DSFeature`, `DSQuote` | no: only containers and pages use them | Items and features |
 
 A composite owns its inner wiring and its size. It takes one size, from its own prop or from the block above it, and **passes that size to every part inside it**, so a page sets one size for the whole composite and never dresses its parts separately. A composite adds no states of its own: the states its records can be in are the task state of `standards-interaction.md`, and this ref carries no second definition of them.
 
@@ -909,7 +933,7 @@ A composite owns its inner wiring and its size. It takes one size, from its own 
 | `DSQuote` | How does a site show a person's or a company's words and who said them, as a testimonial, a story or a review? |
 | `DSFeature` | How does a page make a claim at any level and ask the reader to act, from data alone? |
 
-**Surface's Base composites are the data table, the filter bar, the facet group, the comparison, the quote and the feature** (`RULE.SUPPORT.SURFACE.230` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.181` · MUST · skill:spn-surface/design). Every stack builds each of them, and the design library draws each of them. A stack may provide further composites of its own, as the Base units above state. The web stack has one, `DSListDetail`, which places a list beside the detail of its chosen row. It is not a Base unit (`RULE.SUPPORT.SURFACE.099` · MUST · skill:spn-surface/design), and the book states no rule for it: `architecture-containers.md` states what a person sees on such a page.
+**Surface's Base composites are the data table, the filter bar, the facet group, the comparison, the quote and the feature** (`RULE.SUPPORT.SURFACE.230` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.181` · MUST · skill:spn-surface/design). Every stack builds each of them, and the design library draws each of them. A stack may provide further composites of its own, as the Base units above state.
 
 ### DSDataTable
 
@@ -1049,7 +1073,7 @@ A data table is chosen by how a person tells its records apart: by comparing the
 
 ### DSDataFilters
 
-`DSDataFilters` draws the filters of a page or a widget from the contract's filters. Each filter is drawn by the control it names, chosen by the filter's data: a select, radios, a toggle group or an autocomplete for one choice; checkboxes, a multi select, a toggle group, tags or an autocomplete for several; a slider, two boxes or bands for a number; a calendar or presets for a date; a switch, a checkbox or a toggle group for yes and no; a box for words. The page holds the values and the defaults, the unit sends the whole list of values on each change, and Clear returns to the defaults. Sorts are the sort menu's, never a filter's. It is the one filter unit: `DSDataFilters` and `DSFilterFacets` are removed, and `DSSearchBar` takes its kinds from its own `DSSearchBarFieldType`.
+`DSDataFilters` draws the filters of a page or a widget from the contract's filters. Each filter is drawn by the control it names, chosen by the filter's data: a select, radios, a toggle group or an autocomplete for one choice; checkboxes, a multi select, a toggle group, tags or an autocomplete for several; a slider, two boxes or bands for a number; a calendar or presets for a date; a switch, a checkbox or a toggle group for yes and no; a box for words. The page holds the values and the defaults, the unit sends the whole list of values on each change, and Clear returns to the defaults. Sorts are the sort menu's, never a filter's. It is the one filter unit, and `DSSearchBar` takes its kinds from its own `DSSearchBarFieldType`.
 
 | Prop | What it takes | Default |
 | --- | --- | --- |
@@ -2443,7 +2467,7 @@ A date and time picker is chosen by a moment a person sets, such as when a messa
 | `size` | `XS` to `XL` | the place's |
 | `validationType` | `ERROR` | the field's, from `DSForm.Field` |
 
-### Entry · Forms
+### Entry · Fields: the image picker and the JSON control
 
 #### The choice table of `DSImagePicker`
 
@@ -3238,7 +3262,7 @@ These are the rules of the units that draw the contract's data, as the book stat
 | `RULE.SUPPORT.SURFACE.680` | the standard is the chart the contract stores, `SPChart`, and a stack's chart engine is its realization | GUIDE |
 | `RULE.SUPPORT.SURFACE.681` | a block follows the filters its `follows` names, and each code has one owner along the chain | GUIDE |
 | `RULE.SUPPORT.SURFACE.682` | a page of analytics is drawn by `DSAnalyticsPage`, which passes the stored page and fetches nothing | GUIDE |
-| `RULE.SUPPORT.SURFACE.683` | a value that holds a `unitCode` is written through `DSFormatUnit` | GUIDE |
+| `RULE.SUPPORT.SURFACE.683` | a value that holds a `unitCode` is written through `DSFormatNumberUnit` | GUIDE |
 | `RULE.SUPPORT.SURFACE.687` | `titleFacts` stand on the title's line after its words, take every fact kind, and a fact is in one list, never both | MUST |
 | `RULE.SUPPORT.SURFACE.688` | a feature's `mediaStage` is a fill behind its picture with an image of the site's own over it, never drawn behind a sign | GUIDE |
 | `RULE.SUPPORT.SURFACE.689` | `lookParts` frames one part of a feature, and a frame round the whole feature is `DSFeatureCard`'s | MUST |

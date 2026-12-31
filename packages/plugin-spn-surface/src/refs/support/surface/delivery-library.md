@@ -13,7 +13,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/03-providers/01-figma/",
-        "seen": "b1ce96ac"
+        "seen": "61d099cd"
       }
     ]
   }
@@ -59,7 +59,7 @@ A file can use only what another file has published. SaaS Plane's own library is
 | File | Its pages |
 | --- | --- |
 | DS 1-Core | Colour · Type · Scale · Icons · States, the pages of the showcase's Core entries that show tokens |
-| DS 2-Components | one page for each group of the showcase, in its order, a page's name being the group's name read from the showcase's title without `Components/`: Typography · Media · Actions · Entry · Fields · Entry · Pickers · Entry · Forms · Composites · Data display · Navigation · Structure · Feedback · Overlays · Popovers · Utility. Each set sits in its unit's section on its group's page |
+| DS 2-Components | one page for each group of the showcase, in its order, a page's name being the group's name read from the showcase's title without `Components/`: Typography · Actions · Entry · Fields · Entry · Pickers · Entry · Forms · Display · Items and features · Collections · Code and documents · Media · Charts · Graphs · Chat · Composites · Navigation · Structure · Page · Feedback · Overlays · Popovers · Formats · Utility. Each set sits in its unit's section on its group's page |
 | DS 3-Widgets | Widgets: `DSDataTable`, then `DSDataFilters` |
 | DS 4-Containers | Containers |
 | DS 5-Layouts | Layouts |
