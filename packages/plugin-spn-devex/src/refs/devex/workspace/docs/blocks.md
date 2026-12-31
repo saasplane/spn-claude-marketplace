@@ -11,7 +11,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Blocks over prose",
-        "seen": "a4183072"
+        "seen": "52987ab5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -26,12 +26,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Block type guidance",
-        "seen": "a4438853"
+        "seen": "c365f61c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Block and fence choice",
-        "seen": "9f1afe3f"
+        "seen": "571a1401"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -171,7 +171,7 @@ A page's own sections come from its `##` headings, and a site's one marketing se
 - **Grid or rows:** a grid for a fixed set a reader scans, when every item fits a tile (a name of up to four words, a line of about fifteen words, at most three short facts); rows for anything longer. A set too long for one list takes a panel each.
 - **Two to four things make a table of records; five or more, or seven facts or more, stay a plain table.**
 - **A record needs a name for each item, once.** A table whose first column repeats a name, or has none, stays a table. A column of numbers, owners, states or one-word values stays a table.
-- **Facts are sub-bullets, `  - Key: value`, and records name where they stand** (`RULE.DEVEX.WORKSPACE.563` · GUIDE): `facts=end` for up to three short facts as columns at the row's end under a header row (`name=` heads the main column); the default is under the description, one `Key: value` line or a cell for each key. A longer value or a fourth column under `end` stops the write. In a list `facts=` is for rows only: in a grid, a tile with two or more facts places them at its foot, in columns across its width, `facts=after` keeps them under the description, and a tile with one fact keeps it there.
+- **Facts are sub-bullets, `  - Key: value`, and records name where they stand** (`RULE.DEVEX.WORKSPACE.563` · GUIDE): `facts=end` for up to three short facts as columns at the row's end under a header row (`name=` heads the main column); the default is under the description, one `Key: value` line or a cell for each key. A keyed fact always shows its key. A longer value or a fourth column under `end` stops the write. In a list `facts=` is for rows only: in a grid, a tile with two or more facts places them at its foot, in columns across its width, `facts=after` keeps them under the description, and a tile with one fact keeps it there.
 - **Codes from a closed set are tags** (`RULE.DEVEX.WORKSPACE.564` · GUIDE): `Owes: [UNIT] [COMPONENT]`, one badge each; a line of tags with no key, `  - [UNIT] [COMPONENT]`, is bare badges, an item's one fact.
 - **Which part of an item?** A short value compared down the list is a fact with `facts=end`. Words that describe the item are its line. What the item prints is a `> ` line under it. A phrase that holds only under a condition is a `~ Label: phrase` line. A sentence-long fact, or more than three facts, goes under the description. A few codes with no name are a line of tags.
 - **The writer holds a list to what it can draw** (`RULE.DEVEX.WORKSPACE.576` · GUIDE): four or more fact keys in rows stop the write, and so does `facts=end` over items that name more than three; `facts=end` with no fact is a finding.
@@ -989,7 +989,7 @@ One invitation is waiting.
 - **Use when** you list named things with no order between them, each with a name, a line and facts.
 - **Not for** a record read down a column (use TABLE) or loose points (use LIST).
 - **Its limit:** one line an item.
-- **Options:** `view` is `rows` for longer lines, `grid` for tiles, `table` for two to four things compared, `pager` for the pages before and after; `facts=end` sets up to three short facts as columns at the row's end, and `name=` heads the first; a linked name is a door.
+- **Options:** `view` is `rows` for longer lines, `grid` for tiles (two across for two or four of them, else three), `table` for two to four things compared, `pager` for the pages before and after; `facts=end` sets up to three short facts as columns at the row's end, and `name=` heads the first; a linked name is a door.
 - **Drawn on** every written page.
 
 Copy this:
