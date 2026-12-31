@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/02-data/03-records.md",
-        "seen": "19e8f56e"
+        "seen": "f9213226"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/02-data/03-records/",
-        "seen": "b678bf87"
+        "seen": "ee4760b8"
       }
     ]
   }
@@ -33,7 +33,7 @@ A record is one thing of one kind: a candidate, a supplier, an invoice. Every sc
 
 A **save** sends `SPDataRecordCommandFields`: a value of null clears a field and a field left out is unchanged, so a form showing some groups never clears the others. A field with no value, or one the reader may not see, is absent.
 
-A **fact** (`SPDataFact`) is one short statement on a line or a card, in one of six forms: text, badge, badges, code, JSON and a progress bar. A fact carries no business meaning: a status stays a field and its look stays a look hint.
+A **fact** (`SPDataFact`) is one short statement on a line or a card, in one of six stored forms: text, badge, badges, code, JSON and a progress bar (`SPDataFactType` also has CUSTOM, a block of the page's own that is never stored). A fact carries no business meaning: a status stays a field and its look stays a look hint.
 
 ## Record type and code
 
