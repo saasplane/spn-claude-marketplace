@@ -12,7 +12,7 @@
 // Refuses a whole suite, by any runner the repository uses, unless a baseline, full or proof run of a go is running for that
 // repository: `workstream go start` marks one running in the lead arc's `go.json`. A narrowed run always passes.
 
-import { recordsOf } from "../lib/order-records.ts";
+import { heldRecords } from "../lib/held-records.ts";
 import { approvedReleaseFor, ordersIn, windowRecordWorkstreams } from "../lib/record-gates.ts";
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -228,7 +228,8 @@ export function checkWholeSuite(payload: Payload): Verdict {
   if (stamped && plans.some(({ plan }) => plan.parts.some((part) => forRepo(part) && part.state !== "dropped"))) return null;
   // A WORKSTREAM OF RECORDS HAS NO GO PLAN (RULE.DEVEX.WORKSPACE.777): a stamped run of one node is owed while an order works in the repository, and the whole
   // suite waits for the release your last review approves.
-  const records = recordsOf(root);
+  // Each workstream is read where it is held (RULE.DEVEX.WORKSPACE.314), so an older copy whose release is approved admits no full run.
+  const records = heldRecords(root);
   const recorded = records === null ? [] : windowRecordWorkstreams(records, new Set());
   if (records !== null && recorded.length) {
     if (stamped && ordersIn(records, recorded).some((order) => order.status !== "STOPPED" && (!repo || order.repo === repo))) return null;
