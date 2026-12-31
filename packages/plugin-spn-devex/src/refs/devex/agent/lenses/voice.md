@@ -19,7 +19,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-        "seen": "e346e486"
+        "seen": "434635f9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
@@ -53,7 +53,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
         "section": "The behaviour row",
-        "seen": "0d90ccdc"
+        "seen": "d47436d3"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
@@ -162,7 +162,7 @@
   - **A capability page names a type and never writes it out**: it says what the type is for and keeps only the advice the code does not give; a standard's own example stands (`RULE.DEVEX.WORKSPACE.816` · MUST · skill:spn-devex/build).
   - **A report uses plain words — MUST**: *docs folder*, *design topic*, *project type*, *worked out from*, *implement*, *folder*, *test*; the book's term only in `code`; the unit defined before it is counted.
   - **A behaviour row is a record with a shape, and two of its cells are not yours to write** (`RULE.DEVEX.WORKSPACE.128` · GUIDE). The agent writes `Status` and `Updated at` from a named run; `Sees` is never empty; a status is a reading, never a claim.
-  - **A foundation row is a promise of five cells, and a built repository's row carries all ten** (`RULE.DEVEX.WORKSPACE.131` · GUIDE) (`RULE.DEVEX.WORKSPACE.132` · MUST · check:corpus); a foundation row claiming a status is refused.
+  - **Every behaviour table takes one set of eight columns: a foundation promise fills the first five and reads `—` in the rest, and a proven row fills all eight** (`RULE.DEVEX.WORKSPACE.131` · GUIDE) (`RULE.DEVEX.WORKSPACE.132` · MUST · check:corpus); a foundation row claiming a status is refused.
   - **A persona is who the rows speak for, and the side is a different set.** The side, `CUSTOMER` or `BUILDER`, says who benefits from the repository; every persona (`ROLE`, `PERSON` or `SYSTEM`) names the construct that defines it and the side it acts for, and a behaviour row's `Who` is a persona, never a side (`RULE.DEVEX.WORKSPACE.090` · GUIDE). The one people table is drawn on the Who page, `01-purpose/03-who.md`.
   - **A register row is a record and stays one** (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check): one clause a sentence, the ruling and nothing else, no *you*.
   - **An edit leaves what it touched at standard** (`RULE.DEVEX.WORKSPACE.142` · MUST · check:doc-check), and the reach stops at the file the change opened.

@@ -27,7 +27,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-        "seen": "e346e486"
+        "seen": "434635f9"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
@@ -139,7 +139,7 @@ The templates in `templates/docs/` carry the same head, so a page copied from on
 | APPS: platform, launchpad, support | the product's purpose in six pages, in its lead repository; a repository that realizes only part of a product holds one This repository page instead | names only people from the workspace's list | Home opens with that account and links to the product's page in the workspace |
 | INFRA | the same | the same | the same |
 
-A Who cell is always a person. A built repository's behaviour row names the promise it delivers, in its own `03-behaviors/` or in the book.
+A Who cell is always a person. A built repository's behaviour row names the promise it delivers in its `Realizes` cell, where the table has one, in its own `03-behaviors/` or in the book.
 
 ### Products as constructs
 
@@ -178,7 +178,7 @@ The workspace repository's artifacts sit at its root, in `artifacts/`, as in eve
 
 **A persona is a record, and the People table is drawn from the records.** `ORGANIZATION_PERSONA` and `ORGANIZATION_PRODUCT_PERSONA` live in the organization's public dataset, and the organization's real people stay private in the workspace dataset. A People table is a `::dataset` block filtered to the repository's own personas, a page's `For` fact names the personas of its own level after its description in the facts grid, and a lens is a review viewpoint and never a persona.
 
-**A drift is a finding, and the check refuses it.** A row whose Names link reaches no promise, and a persona missing from the workspace list, are both refused.
+**A drift is a finding, and the check refuses it.** A row whose `Realizes` link reaches no promise, and a persona missing from the workspace list, are both refused.
 
 ### The pockets
 
@@ -394,7 +394,7 @@ and a repository that cannot run a tier today may ship a runner tomorrow (`RULE.
 | `README.md` | identity and orientation | what this repository is, and the map of what sits under it |
 | `01-purpose` | why the repository exists | explains and persuades. Carries **no rules** — normative language here is a defect. It answers four questions — the problem it ends, the payoff of solving that once, what you get, and who it is for — and the check reads for the four answers, never for a file count |
 | `02-constructs` | the model — one file per construct, under a folder per domain | contract terms: what a thing is, what it is made of, what it depends on, what it refuses. **A construct never appears before one it depends on**, and the face carries the order, generated from the declared dependencies and the concept's own sequence. **A construct declares the contract it names, as code copied from the contract** (`RULE.DEVEX.WORKSPACE.583` · MUST · skill:spn-devex/build): each closed list and shape a repository publishes, and each file a tool reads, is shown in the construct that owns it, one short comment on each, before the prose that argues it |
-| `03-behaviors` | what a person can do — **one file of rows per topic**, beside the construct of the same number, with `personas.md` | in the foundation a **promise**: `Id · Who · Does · Sees · Type`, `Type` reading `PROMISE`, and **no status at all**, because this book ships no code that could write one. In a built repository the row is **proven** and carries the same cells plus `Where`, `Tier`, `Status` and `Updated at`, with a `Names` cell naming the promise it fulfils. `Updated at` is the instant the run finished, in UTC, then ` · ` and the run's name — `2026-09-30T18:54:19Z · full-1001`. The run's name is a label, and nothing checks the row against that run's file. Written in the consumer's own words. **A behaviour belongs to the domain that would have to change if the behaviour changed**, which is what its id's prefix names |
+| `03-behaviors` | what a person can do — **one file of rows per topic**, beside the construct of the same number, with `personas.md` | one set of columns everywhere: `Id · Who · Does · Sees · Type · Tier · Status · Updated at`. In the foundation a row is a **promise**: `Type` reads `PROMISE`, and `Tier`, `Status` and `Updated at` read `—`, because this book ships no code that could write them. In a built repository the row is **proven** and fills all eight, and the table may add `Where`, and `Realizes` naming the promise the row fulfils. `Updated at` is the instant the run finished, in UTC, then ` · ` and the run's name — `2026-09-30T18:54:19Z · full-1001`. The run's name is a label, and nothing checks the row against that run's file. Written in the consumer's own words. **A behaviour belongs to the domain that would have to change if the behaviour changed**, which is what its id's prefix names |
 | `04-capabilities` | what must exist for that to be possible — in this book the standard for one topic; in a built repository **one chapter per construct per package that realizes it** | engineering content in the one voice (`RULE.DEVEX.WORKSPACE.106` · MUST · check:doc-check), and **normative wherever a consumer can violate the statement** — the sequence, the guard, the reason a rule exists (`RULE.DEVEX.WORKSPACE.098` · MUST · check:book-classes) (`RULE.DEVEX.WORKSPACE.133` · GUIDE); see the altitude note below |
 | `registers/` | the repository's own rules and decisions | lookup material, consulted rather than read start to end |
 
