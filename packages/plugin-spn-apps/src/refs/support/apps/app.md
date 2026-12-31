@@ -5,16 +5,16 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/04-apps/05-app.md",
-        "seen": "12372965"
+        "seen": "93fe557b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/05-app/",
-        "seen": "c736202f"
+        "seen": "f035b979"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/02-web/03-entry/01-pages.md",
         "section": "Screen addresses",
-        "seen": "104c7818"
+        "seen": "9cfef21f"
       }
     ]
   }
@@ -327,7 +327,7 @@ public/   copies verbatim → dist root     stable names — the author's chrome
 
 **A module links to a page only by asking the app's rows for its address** (`RULE.SUPPORT.APPS.312` · MUST · skill:spn-apps/implement): the app root provides the resolved rows, `useAppPageAddress(page, params)` returns the full address or `null` when the app does not list the page, and `prepareAppPageAddress(rows, page, params)` is the pure form. A link whose address is `null` is absent, not disabled; a param the page declares and the call omits is an error in development and draws no link; there is no global register of addresses. A page's own address stays the module's `<MOD>_WEB_UNITS` entry, and an address that changes answers with a redirect from the app's list.
 
-**A link names a record, and the app decides what opens** (`RULE.SUPPORT.APPS.293` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.294` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.295` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.296` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.297` · MUST · skill:spn-apps/implement). Open is `/link/<record-code>/<id>`; act is `/link/<record-code>/<id>/<verb>#token=…`, the token after `#` and sent in a body after one click, `values` for display only. `APP_LINKS` maps each record and verb of a mounted module to a page or declines it with `null`, and an app stops at start-up when one is neither. Codes, verbs and value names are never renamed or reused. A notification template writes `{{link.<name>}}`.
+**A link names a record, and the app decides what opens** (`RULE.SUPPORT.APPS.293` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.294` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.295` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.296` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.APPS.297` · MUST · skill:spn-apps/implement). Open is `/link/<record-code>/<id>`; act is `/link/<record-code>/<id>/<verb>#token=…`, the token after `#` and sent in a body after one click, `values` for display only. `APP_LINKS` maps the records an app opens and each verb of a mounted module to a page, or declines a verb with `null`, and an app stops at start-up when a verb is neither. A link to a declined verb, or to a record the app maps to no page, lands on home with a notice. Codes, verbs and value names are never renamed or reused. A notification template writes `{{link.<name>}}`.
 
 ### The public pages of a web app are its own pages
 
