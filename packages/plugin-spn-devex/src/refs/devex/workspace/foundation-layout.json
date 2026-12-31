@@ -1,6 +1,6 @@
 {
   "layout": "foundation",
-  "version": 3,
+  "version": 4,
   "restates": "spn-foundation docs/02-constructs/01-devex/01-lifecycle/00-bootstrap.md § The short bootstrap · docs/04-capabilities/01-devex/01-lifecycle/00-bootstrap.md § The foundation workstream · docs/02-constructs/01-devex/05-workspace/02-workstream.md § Written from a layout",
   "questions": [
     {
@@ -506,7 +506,7 @@
             {
               "id": "C.1",
               "title": "The apps and the web module",
-              "needed": "for each audience: its own app, pages in another app, a tenant's domain, or embedded; for each app, its surface category, MARKETING, RESOURCES, MARKETPLACE, DASHBOARD or PORTAL, read from the person the app is for; its menus and links",
+              "needed": "real units on the dataset, with no tree file beside them; for each audience: its own app, pages in another app, a tenant's domain, or embedded; for each app, its surface category, MARKETING, RESOURCES, MARKETPLACE, DASHBOARD or PORTAL, read from the person the app is for; its menus and links",
               "waitsOn": [
                 "B.4"
               ],
@@ -519,6 +519,18 @@
               "title": "A website draft and legal drafts",
               "needed": "whether there is a public site and its page list; the legal drafts, marked for counsel",
               "waitsOn": [
+                "C.1"
+              ],
+              "lands": [
+                "N001"
+              ]
+            },
+            {
+              "id": "C.4",
+              "title": "The gate",
+              "needed": "each journey finished by a person in the running units on the dataset, before any service is built",
+              "waitsOn": [
+                "B.5",
                 "C.1"
               ],
               "lands": [
@@ -546,7 +558,9 @@
               "id": "F.1",
               "title": "The service",
               "needed": "the modules, the services mounted or remote, and the workloads",
-              "waitsOn": [],
+              "waitsOn": [
+                "C.4"
+              ],
               "lands": [
                 "N002"
               ]
@@ -616,13 +630,14 @@
           "title": "The contract and the units",
           "subject": "contract-and-units",
           "landsIn": "the product repository",
-          "goal": "The repositories created from the product map, each concept written from the domains 001 decided, the contract package with its validators, API description and client, a dataset checked against the contract, the web module and each app with its surface category and theme, and a website draft and legal drafts marked for counsel, decided.",
+          "goal": "The repositories created from the product map, each concept written from the domains 001 decided, the contract package with its validators, API description and client, a dataset checked against the contract, the web module and each app in real units with its surface category and theme, a website draft and legal drafts marked for counsel, and the gate where each journey is finished in the running units, decided.",
           "tree": [
             "the product repository from its skeleton, CONCEPT.md from the domains",
             "the contract package: validators, the API description, the client",
             "the dataset, checked against the contract",
             "each web app: public pages under the site layout, signed-in pages under the app shell, its spn.surface.json and its theme for each surface category",
-            "the website draft and the legal drafts"
+            "the website draft and the legal drafts",
+            "the gate: each journey finished in the running units"
           ]
         },
         {

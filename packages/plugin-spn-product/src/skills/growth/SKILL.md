@@ -9,7 +9,7 @@ description: Ideate stage - shape an idea from the growth view before it is desi
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "d6afc946"
+        "seen": "2f05ff25"
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/01-product/08-goals.md",

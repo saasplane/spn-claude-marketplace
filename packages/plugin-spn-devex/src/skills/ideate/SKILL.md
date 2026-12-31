@@ -9,7 +9,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "d6afc946"
+        "seen": "2f05ff25"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
@@ -80,6 +80,8 @@ Name the register it belongs in: the workspace's own `docs/registers/decisions.m
 ### Hand off by naming the next skill
 
 `shape` and `design` → `new` where scaffolding is needed, otherwise `implement`. `decision` → done, or `review` where the ruling needs a second reading.
+
+**Each role is served by the skills of its own work, and you fill every role nobody holds** (`RULE.DEVEX.AGENT.249` · MUST · skill:spn-devex/ideate): the founder or product person is served by `spn-product:brief`, `spn-product:shape` and this skill; the architect by this skill, `build` and a provider's `implement` contract step; the designer by `spn-surface:language`, `spn-surface:design` and `implement`'s web steps; the engineer by a provider's `implement`, `run` and `verify` and the estate's `implement`. Never ask a person to switch a skill; say which role you are taking and leave its decisions with them.
 
 A page that the requirement holds → the `design` skill of the surface plugin, after the contract and before `implement` (`RULE.DEVEX.AGENT.194` · MUST · skill:spn-devex/ideate). It draws the real units that will ship, keeps no tree file beside them, and names in the page's header the person, the step of the journey and the facts of the data; Figma is an optional sync from those units. A section of figures that are already records is a data section that draws a known dataset's typed records, never figures typed into the page (`RULE.SUPPORT.SURFACE.711` · MUST · skill:spn-surface/language). The contract it follows is a translation of the construct's *Contract term* column (`RULE.DEVEX.AGENT.195` · MUST · skill:spn-devex/ideate), so every term the construct defines has its contract term and the contract holds nothing the construct did not decide.
 

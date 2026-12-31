@@ -15,7 +15,7 @@
 // for what the developer wants to see first, with the developer's words logged on it, and then the follow-up arc, with no rows. No numbered arc is opened.
 
 import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { DEVEX, WORKSTREAM_STATES, workstreamsDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { REGION_CLOSE, generatedOpen } from "../../../../../plugin-support-lib/src/lib/tags.ts";
@@ -109,7 +109,8 @@ function pageFrom(block: Block, number: string, workspace: string, blocker: stri
 }
 
 /** The lines a devex repository carries so two clones' appended lists merge by union: the dataset's file lists and every record's event log (F4.20). */
-export const UNION_LINES = ["data/**/files.jsonl merge=union", "data/datasets/spn-workstreams/records/**/events.jsonl merge=union", "data/datasets/spn-workstreams/records/**/findings.jsonl merge=union"];
+export const unionLinesOf = (dataset: string): string[] =>
+  ["data/**/files.jsonl merge=union", `data/datasets/${dataset}/records/**/events.jsonl merge=union`, `data/datasets/${dataset}/records/**/findings.jsonl merge=union`];
 
 /** Writes the missing union lines into the `.gitattributes` beside the dataset's `data/` folder, keeping every other line; returns the lines it added. */
 export function ensureUnion(records: string): string[] {
@@ -117,7 +118,7 @@ export function ensureUnion(records: string): string[] {
   const file = join(repo, ".gitattributes");
   const held = existsSync(file) ? readFileSync(file, "utf8") : "";
   const have = new Set(held.split("\n").map((line) => line.trim()));
-  const add = UNION_LINES.filter((line) => !have.has(line));
+  const add = unionLinesOf(basename(dirname(records))).filter((line) => !have.has(line));
   if (add.length) writeWhole(file, `${held}${held === "" || held.endsWith("\n") ? "" : "\n"}${add.join("\n")}\n`);
   return add;
 }

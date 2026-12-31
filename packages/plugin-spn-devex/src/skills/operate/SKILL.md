@@ -9,7 +9,7 @@ description: How a running platform is observed, responded to, and maintained - 
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "d6afc946"
+        "seen": "2f05ff25"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/07-operate.md",

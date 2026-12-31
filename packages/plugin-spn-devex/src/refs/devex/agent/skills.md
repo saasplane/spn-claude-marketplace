@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "d6afc946"
+        "seen": "2f05ff25"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/02-skills/01-skills.md",
@@ -69,6 +69,10 @@ packages/plugin-spn-infra/src/skills/implement/     →  INFRA_IMPLEMENT
 **A skill is mapped to a stage, never named after one** (`RULE.DEVEX.AGENT.014` · GUIDE). Proving a claim against the code is something every phase does, so a skill for it belongs to no single phase, and naming every skill after a phase would leave that one nowhere to sit. Each list changes on its own clock: adding a phase no longer implies adding a skill, and adding a skill no longer argues with the phase list.
 
 **The same holds where a skill reaches the deterministic tool.** A skill drives a command group, and the two vocabularies are mapped rather than matched: one skill may span two groups, and one group may serve several skills.
+
+## Skills and roles
+
+**Each role on a team is served by the skills of its own work, and the agent fills every role that nobody holds** (`RULE.DEVEX.AGENT.249` · MUST · skill:spn-devex/ideate). The founder or product person is served by `PRODUCT_BRIEF`, `PRODUCT_SHAPE` and `DEVEX_IDEATE`; the architect by `DEVEX_IDEATE`, `DEVEX_BUILD` and a provider's `IMPLEMENT` for its contract step; the designer by `SURFACE_LANGUAGE`, `SURFACE_DESIGN` and a provider's `IMPLEMENT` for its web steps; the engineer by a provider's `IMPLEMENT`, `RUN` and `VERIFY` and the estate's `IMPLEMENT`. A person is never asked to switch a skill. The agent says which role it is taking and leaves that role's decisions with the person.
 
 ## The set is 28, and the product skills are Ideate's
 

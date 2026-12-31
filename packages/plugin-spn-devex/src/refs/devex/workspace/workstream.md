@@ -15,11 +15,11 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "ee48b181"
+        "seen": "5272f349"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "83c60489"
+        "seen": "e9ce3259"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -59,7 +59,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Written from a layout",
-        "seen": "dc88cf46"
+        "seen": "01701414"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -1058,7 +1058,7 @@ which bootstrap writes — opens all its arcs at once, and none is empty.
   `startsWith`, `joinsWhen` and its `sections`: `id`, `title`, `needed`, `waitsOn`, `lands`) and its `arcs` (`id`, `title`,
   `subject`, `goal`, `landsIn`, `tree`). A workstream reads only its own part. Never add, drop or reorder one in a
   workstream; a struck part is struck by the founder's words.
-- **The workstream keeps the answers in `arcs/ideate/layout.json`**, written by `spn-devex workstream layout
+- **The workstream keeps the answers in `layout.json` beside its record** in the workstreams dataset, and each arc of the data is a custom page. It is written by `spn-devex workstream layout
   write <NNN> [--part <part>] [--known <section>=<words> …]` and changed only by the layout commands. A section is `PENDING`
   until answered, `PROPOSED` once its Known is filled, `DECIDED` on the founder's yes, or `STRUCK`.
 - **An answer is recorded once and cited where it lands** (`RULE.DEVEX.WORKSPACE.541` · MUST · skill:spn-devex/bootstrap):

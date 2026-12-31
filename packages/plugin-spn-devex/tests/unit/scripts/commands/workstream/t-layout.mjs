@@ -89,7 +89,7 @@ console.log("\n=== a workstream reads only its own part of the layout data (RULE
   ok("[MKT.SCRIPTS.622] the data holds the two short workstreams, 001 the organization and its first product, then 002 the first build", data.parts.map((one) => one.id).join() === "organization,first-build", data.parts.map((one) => one.id).join());
   ok("[MKT.SCRIPTS.622] every arc of a part is filled by a section of it, so none is empty (RULE.DEVEX.WORKSPACE.539)",
     data.parts.every((part) => part.arcs.every((arc) => part.rounds.some((round) => round.sections.some((one) => one.lands.includes(arc.id))))));
-  for (const [part, sections, arcs] of [["organization", 17, 5], ["first-build", 10, 3]]) {
+  for (const [part, sections, arcs] of [["organization", 17, 5], ["first-build", 11, 3]]) {
     const made = await dataWorkspace(`layout-${part}`);
     writeRoleArcs(made.ws);
     const wrote = cli(made.root, ["workstream", "layout", "write", "031", "--part", part]);
@@ -110,6 +110,12 @@ console.log("\n=== each app's design language row names its surface category (RU
   const kinds = JSON.parse(data).parts.find((one) => one.id === "first-build").rounds.flatMap((round) => round.sections).find((one) => one.id === "C.1").needed;
   ok("[MKT.SCRIPTS.622] the first build's section C.1 names every surface category", categories.every((one) => kinds.includes(one)), kinds);
   ok("[MKT.SCRIPTS.622] the layout data says the design language row names its category", data.includes("a row per app, each row naming its surface category") && !data.includes('"its theme setting, written from its row"'));
+}
+
+{
+  const sections = JSON.parse(readFileSync(new URL("../../../../../src/refs/devex/workspace/foundation-layout.json", import.meta.url), "utf8")).parts.find((one) => one.id === "first-build").rounds.flatMap((round) => round.sections);
+  const waits = (id) => sections.find((one) => one.id === id)?.waitsOn.join();
+  ok("[MKT.SCRIPTS.815] the service waits on the gate, and the gate on the units and the checked dataset", waits("F.1") === "C.4" && waits("C.4") === "B.5,C.1", `F.1 ${waits("F.1")} · C.4 ${waits("C.4")}`);
 }
 
 console.log(failed ? `\n  ${failed} of ${total} FAILED — workstream layout` : `\n  all ${total} passed — workstream layout`);

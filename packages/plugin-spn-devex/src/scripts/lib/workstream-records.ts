@@ -11,12 +11,13 @@
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { ensureUnion } from "./order-records.ts";
 import { topLineOnBranches, topOnBranches } from "./workstream-number.ts";
 
 /** The dataset every workstream record belongs to: its code, as `spnutils data record` takes it. */
-export const DATASET_CODE = "spn-workstreams";
+/** The code of the dataset a records folder stands in, `<repo>/data/datasets/<code>/records`. */
+export const datasetCodeOf = (records: string): string => basename(dirname(records));
 
 /** Each record type a workstream command writes or reads, and its code in the dataset (Support's `known-support.ts`). */
 export const CODES = {
@@ -94,7 +95,7 @@ export const repositoryOf = (records: string): string => dirname(dirname(dirname
  * `data record update <dataset> <CODE> <id> --set …`. A member is set as JSON (`title="Search"`, `order=2`, `deliverableIds=["3"]`), so a digit string stays a string;
  * a text member takes `@<file>` from `texts`, is cleared with `null` on an add that gives none, and is left as it stands on an update that gives none.
  */
-export function writeWords(type: RecordType, record: object & { id?: string }, isNew: boolean, texts: Record<string, string> = {}): string[] {
+export function writeWords(type: RecordType, record: object & { id?: string }, isNew: boolean, texts: Record<string, string> = {}, dataset = "spn-workstreams"): string[] {
   const id = String(record.id);
   const textMembers = TEXT_MEMBERS[type] ?? [];
   const sets: string[] = [];
@@ -106,7 +107,7 @@ export function writeWords(type: RecordType, record: object & { id?: string }, i
     if (texts[member] !== undefined) sets.push(`${member}=@${texts[member]}`);
     else if (isNew) sets.push(`${member}=null`);
   }
-  const head = isNew ? ["data", "record", "add", DATASET_CODE, CODES[type], "--id", id] : ["data", "record", "update", DATASET_CODE, CODES[type], id];
+  const head = isNew ? ["data", "record", "add", dataset, CODES[type], "--id", id] : ["data", "record", "update", dataset, CODES[type], id];
   return [...head, ...sets.flatMap((one) => ["--set", one])];
 }
 
@@ -130,7 +131,7 @@ const isRecordId = (type: RecordType, id: string): boolean => (type === "order" 
 export function save(records: string, type: RecordType, record: { id: string }, by: string, what: string, detail: Record<string, unknown> = {}, texts: Record<string, string> = {}): void {
   if (!isRecordId(type, record.id)) throw new UsageFault(`writes no ${CODES[type]}: \`${record.id}\` is no ${type === "order" ? "order id, `<workstream>-O<n>`" : "digit string, and every id of the dataset is one"}.`);
   const isNew = !existsSync(recordFile(records, type, record.id));
-  runDataset(records, writeWords(type, record, isNew, texts), `${CODES[type]} ${record.id}`);
+  runDataset(records, writeWords(type, record, isNew, texts, datasetCodeOf(records)), `${CODES[type]} ${record.id}`);
   const log = join(records, folderOf(type), record.id, "events.jsonl");
   mkdirSync(dirname(log), { recursive: true });
   appendFileSync(log, `${JSON.stringify({ at: new Date().toISOString(), by, what, ...detail })}\n`);
@@ -280,7 +281,7 @@ export function appendLog(records: string, type: "fact" | "correction" | "usage"
   const batch = mkdtempSync(join(tmpdir(), "spn-log-"));
   try {
     writeFileSync(join(batch, "lines.jsonl"), made.map((one) => `${JSON.stringify(one)}\n`).join(""));
-    runDataset(records, ["data", "record", "append", DATASET_CODE, CODES[type], "--file", join(batch, "lines.jsonl")], CODES[type]);
+    runDataset(records, ["data", "record", "append", datasetCodeOf(records), CODES[type], "--file", join(batch, "lines.jsonl")], CODES[type]);
   } finally { rmSync(batch, { recursive: true, force: true }); }
   ensureUnion(records);
   return made.map((one) => one.id);
