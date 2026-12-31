@@ -32,7 +32,7 @@ export const RULES: Rule[] = [
       if (!folderChild) {
         const directChild = DIRECT_CHILD.exec(path);
         if (directChild && directChild[1] !== "run.sh") {
-          return { deny: `Denied: ${path} sits directly under tests/, with no tier folder. A case belongs in contract/, unit/ or integration/ — see 02-tests.md § The folder is the tier, the extension is the engine.` };
+          return { deny: `Denied: ${path} sits directly under tests/, with no tier folder. A case belongs in contract/, unit/ or integration/ — see 02-tests.md § Folders and extensions.` };
         }
         return null; // run.sh, or deeper than one level (fixtures/<name>/… owns its own shape)
       }
@@ -43,7 +43,7 @@ export const RULES: Rule[] = [
       }
       const allowed = ALLOWED[folder];
       if (allowed && !allowed(file)) {
-        return { deny: `Denied: ${file} is the wrong engine for tests/${folder}/ — see 02-tests.md § The folder is the tier, the extension is the engine.` };
+        return { deny: `Denied: ${file} is the wrong engine for tests/${folder}/ — see 02-tests.md § Folders and extensions.` };
       }
       return null;
     },

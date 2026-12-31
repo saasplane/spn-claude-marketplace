@@ -20,7 +20,7 @@ export const RULES: Rule[] = [
     applies: (path) => IS_HARNESS.test(path),
     run: (_path, text): Verdict => {
       if (!EMBEDS_PYTHON.test(text) || !READS_A_MANIFEST.test(text)) return null;
-      return { note: "This run.sh looks like it re-checks a manifest inside the harness. `infra validate` already checks identity, a declaration's shape and the one-organization rule before run.sh starts — a repeated check here is a second answer that can drift from the first (02-tests.md § The build runs first and prints no case)." };
+      return { note: "This run.sh looks like it re-checks a manifest inside the harness. `infra validate` already checks identity, a declaration's shape and the one-organization rule before run.sh starts — a repeated check here is a second answer that can drift from the first (02-tests.md § Build before tiers)." };
     },
   },
 ];

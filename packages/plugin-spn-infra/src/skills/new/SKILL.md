@@ -13,7 +13,7 @@ description: Stand up a new estate node or a new estate repository with spnutils
       },
       {
         "path": "spn-foundation/docs/02-constructs/04-launchpad/01-control-plane.md",
-        "section": "Partner estate — Launchpad hosts no partner infrastructure",
+        "section": "Partner estate",
         "seen": "613bcc27"
       },
       {
