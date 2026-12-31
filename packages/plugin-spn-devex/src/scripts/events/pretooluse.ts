@@ -32,7 +32,7 @@ import { emit, eventWorkspace, readPayload, type Payload, type Verdict } from ".
 import { arcIdsOf, logEvent, readArc, readSheet, writeWhole } from "../lib/workstream.ts";
 import { changedEntries, goFileOf, readGo, type ScopeSheet } from "../lib/go-plan.ts";
 import { runbookNote } from "../lib/runbooks.ts";
-import { alreadyTold, commandWrites, fromWorkspace, addSteps, noteRead, noteReview, noteTemplateReview, patchOf, recordGoes, recordWrites, setWork, workOfOrder, noteProposal, PROPOSAL_FILE, PROPOSAL_COMMAND } from "../lib/window.ts";
+import { alreadyTold, commandWrites, fromWorkspace, addSteps, noteRead, noteReview, noteTemplateReview, patchOf, bindRecordCommand, recordGoes, recordWrites, setWork, workOfOrder, noteProposal, PROPOSAL_FILE, PROPOSAL_COMMAND } from "../lib/window.ts";
 import { checkSaasplaneEnv } from "../checks/saasplane-env.ts";
 import { checkDoc, bashWrites } from "../checks/doc-check.ts";
 import { gateDocumentsFirst, gateClose, moves } from "../checks/split-plan.ts";
@@ -711,6 +711,7 @@ export function dispatch(payload: Payload): Verdict {
     if (root && payload.session_id) {
       recordWrites(root, payload.session_id, cwd, bindingPaths(payload));
       if (supplied.command) recordGoes(root, payload.session_id, cwd, supplied.command);
+      if (supplied.command) bindRecordCommand(root, payload.session_id, supplied.command);
       // THE READ LEDGER AND THE WORK CONTEXT (RULE.DEVEX.AGENT.213): a path read is a cheap append to the window note, and an order file read or
       // written sets what the work is for. A commit is put on the patch ledger after it succeeds, at PostToolUse, in `events/closed.ts`.
       if (payload.tool_name === "Read" && supplied.file_path) {

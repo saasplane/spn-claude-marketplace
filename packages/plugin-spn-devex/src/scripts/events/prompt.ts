@@ -44,6 +44,8 @@
 // IT NEVER FAILS A PROMPT. Every error ends in exit 0 with nothing on stdout, and it starts no other
 // program.
 
+import { openRecordWorkstreams } from "../lib/record-gates.ts";
+import { HANDOVER_HEAD } from "../lib/handover-form.ts";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { eventWorkspace, isDir, readPayload, runAlone, type Payload } from "../lib/payload.ts";
@@ -164,6 +166,22 @@ function handoverName(next: string, root: string): SessionName | null {
 }
 
 /**
+ * The workstream of records a prompt names, or null: the one a handover block opens on (`handover · 51`), or, with no handover and no workstream folder named, the one
+ * open record the developer's words name as `workstream 51`. The label is its number, padded as a folder's is, and its subject.
+ */
+function recordNamed(prompt: string, root: string): { id: string; label: string; by: "prompt" | "handover" } | null {
+  const records = recordsOf(root);
+  if (records === null) return null;
+  const text = withoutDoNotTouch(prompt);
+  const handed = HANDOVER_HEAD.exec(text)?.[1];
+  if (!handed && (handoverLines(prompt).has("continue") || workstreamsNamed(prompt, root).length)) return null;
+  const said = handed ? [handed] : [...new Set([...text.matchAll(/\bworkstream\s+#?0*(\d+)\b/gi)].map((one) => one[1]))];
+  if (said.length !== 1) return null;
+  const one = openRecordWorkstreams(records).find((ws) => String(ws.id) === String(Number(said[0])));
+  return one ? { id: String(one.id), label: `${String(one.id).padStart(3, "0")}-${one.subject}`, by: handed ? "handover" : "prompt" } : null;
+}
+
+/**
  * The name a prompt gives a session in this workspace, or null where the prompt binds no workstream.
  *
  * A handover block is read first, by its `continue:` line. A prompt with no handover names the
@@ -171,6 +189,8 @@ function handoverName(next: string, root: string): SessionName | null {
  * about which of them the window works on, so they bind neither.
  */
 export function sessionName(prompt: string, root: string): SessionName | null {
+  const recorded = recordNamed(prompt, root);
+  if (recorded) return { name: recorded.label, form: "workstream" };
   const next = handoverLines(prompt).get("continue");
   const handed = next === undefined ? null : handoverName(next, root);
   if (handed) return handed;
@@ -189,6 +209,8 @@ export function sessionName(prompt: string, root: string): SessionName | null {
  * owns none yet: a later prompt often names a second workstream to compare it or cite it.
  */
 export function bindingsOf(prompt: string, root: string, session: string): Array<{ name: string; by: "prompt" | "handover" }> {
+  const recorded = recordNamed(prompt, root);
+  if (recorded && (recorded.by === "handover" || !Object.values(readWindow(root, session).workstreams).some((one) => one.tie === "owns"))) return [{ name: recorded.id, by: recorded.by }];
   const next = handoverLines(prompt).get("continue");
   if (next !== undefined) {
     const owned = ownedOf(continuedPart(next), root);

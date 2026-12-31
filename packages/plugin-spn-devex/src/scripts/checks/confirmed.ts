@@ -31,6 +31,9 @@
 // that names `spn-support-ts`, and a go on an arc that builds something else covers nothing here.
 // Where no arc of the window's workstreams names the repository, a go on any of them covers the write.
 //
+// A WORKSTREAM OF RECORDS HAS NO ARC: its go is the claimed order (RULE.DEVEX.WORKSPACE.782). A change opens only from answered decisions, and its orders are claimed
+// before a repository is written; a patch ideation keeps in the workstream's worktree, on a file an order's entry names, passes before the claim.
+//
 // IT REFUSES, ON EVERY SUCH WRITE. A refusal is an answer: the write waits until the go is recorded, so
 // nothing is built on an arc that is still PROPOSED.
 //
@@ -39,8 +42,11 @@
 // fires was discarded. The port returns a verdict rather than printing one, which is why the same
 // mistake cannot be made again — there is no round trip to lose it in. Finding F9 in this arc.
 
+import { recordsOf } from "../lib/order-records.ts";
+import { claimedOrderCovers, ordersIn, windowRecordWorkstreams } from "../lib/record-gates.ts";
+import { currentPerson } from "../lib/person.ts";
 import { readFileSync } from "node:fs";
-import { basename, isAbsolute, join, relative, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { windowWorkstreams } from "../lib/window.ts";
 import { arcIdsOf, arcRepos, logLinesOf, moveOf, readArc, readSheet } from "../lib/workstream.ts";
 import type { LogLine } from "../lib/workstream-schema.ts";
@@ -202,12 +208,27 @@ function goVerdict(root: string, target: string, payload: Payload, how: string):
   const own = new Set(windowWorkstreams(root, payload.session_id));
   const open = openWorkstreams(root);
   const workstreams = own.size ? open.filter((folder) => own.has(basename(folder))) : open;
-  if (!workstreams.length) return null;
+  // THE RECORDS: a write into the dataset is how the go is earned, as `.spndevex/` is in the old shape.
+  const records = recordsOf(root);
+  if (records !== null && !relative(dirname(records), resolve(target)).startsWith("..")) return null;
+  const recorded = records === null ? [] : windowRecordWorkstreams(records, own);
+  if (!workstreams.length && !recorded.length) return null;
   // A WORKTREE FILE A SHEET NAMES is written before the go: ideation keeps its change as a patch (MKT.HOOKS.498).
   // A main checkout, and a file no entry names, wait for the go as before (MKT.HOOKS.499).
   const inWorktree = worktreeWrite(root, target);
   if (inWorktree && workstreamNamingFile(root, payload.session_id, inWorktree)) return null;
   const repo = repoOfWrite(root, target);
+  if (records !== null && recorded.length) {
+    if (claimedOrderCovers(records, recorded, repo, currentPerson(root))) return null;
+    // AN ENTRY OF AN ORDER NAMES THE FILE: the patch ideation keeps in that workstream's worktree.
+    if (inWorktree && ordersIn(records, recorded.filter((id) => Number(id) === Number(/^\d+/.exec(inWorktree.workstream)?.[0] ?? NaN)))
+      .some((order) => (order.patch ?? []).some((entry) => (entry.repo ?? order.repo) === inWorktree.repo && entry.path === inWorktree.rel))) return null;
+    if (!workstreams.length) return { deny:
+      `This write${how ? ` by ${how}` : ""} goes into ${repo}, and no order you have claimed runs there. A workstream of records is written into only under a claimed order: ` +
+      `answer the decision (\`workstream decision answer\`), open the change (\`workstream change open\`), and claim its order for ${repo} (\`workstream order claim <order-id>\`). ` +
+      `The gate covers every way a file is written, a shell's included (RULE.DEVEX.WORKSPACE.782).` };
+  }
+  if (!workstreams.length) return null;
   const arcs = arcsOf(workstreams);
   const naming = arcs.filter((one) => one.repos.includes(repo));
   if ((naming.length ? naming : arcs).some((one) => arcHoldsGo(one.status, one.lines))) return null;
