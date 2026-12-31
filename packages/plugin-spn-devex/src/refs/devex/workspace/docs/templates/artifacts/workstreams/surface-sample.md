@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/surface-sample.md",
         "section": null,
-        "seen": "c47403db"
+        "seen": "4c25d5cd"
       }
     ]
   },
@@ -29,7 +29,7 @@ A school lead opens *Teachers* in the studio and sees one list, newest first. A 
 
 ### Teachers page
 
-The page is arranged by what the lead can do next, because they come with one question: who is still missing? People who are waiting stand first, then those whose time ran out, then those who joined. A list with a filter was the other choice. It was left aside because the lead would have to know the four states before the page could help them.
+The page is arranged by what the lead can do next, because they come with one question: who is still missing? People who are waiting stand first, then those whose time ran out, then those who joined, and last the withdrawn ones, folded. A list with a filter was the other choice. It was left aside because the lead would have to know the four states before the page could help them.
 
 #### Screen
 
@@ -74,18 +74,20 @@ The lead pastes the addresses into one large field and picks one role for all of
 ```dg
 { "kind": "flowchart",
   "title": "From a pasted list to invitations sent",
-  "caption": "Nothing is sent while one line is wrong. A corrected line is checked alone, so the lead never pastes twice.",
+  "caption": "Nothing is sent while one line is wrong. The lead corrects a line where it stands and never pastes twice.",
   "boxes": [{ "id": "paste", "label": "Paste the emails", "note": "up to 20", "shape": "terminator" },
             { "id": "check", "label": "Is every line ready?", "shape": "decision" },
             { "id": "fix", "label": "Correct it or take it out", "note": "the reason stands beside it" },
-            { "id": "sent", "label": "Back on the page, under Waiting", "shape": "terminator" }],
+            { "id": "send", "label": "Send" },
+            { "id": "sent", "label": "Everybody under Waiting", "shape": "terminator" }],
   "links": [{ "from": "paste", "to": "check" },
             { "from": "check", "to": "fix", "label": "no" },
             { "from": "fix", "to": "check" },
-            { "from": "check", "to": "sent", "label": "yes" }] }
+            { "from": "check", "to": "send", "label": "yes" },
+            { "from": "send", "to": "sent" }] }
 ```
 
-Closing the sheet with a list in it asks first, *Leave without sending?*, because the list is not kept. On a phone the sheet takes the whole screen and the button stays at the bottom.
+Closing the sheet with a list in it asks first, *Leave without sending?*, because the list is not kept once the sheet is closed. *See the plans* opens beside it, so the list stays. On a phone the sheet takes the whole screen and the button stays at the bottom.
 
 #### States
 
@@ -95,6 +97,7 @@ What a line reads after the check:
 - *This is not an email address.*
 - *Already one of your teachers.*
 - *Already invited, 4 days left.* The lead can take the line out; the first invitation still stands.
+- *No place left for this one.*
 
 Above the lines, when the list does not fit: *You have 2 places left and 5 names. Take out 3, or see the plans.* If sending fails: *Nothing was sent. Your list is still here.*, with *Try again*.
 
@@ -112,7 +115,7 @@ export interface ACDInvitationRowProps {
 
 #### States
 
-A waiting row reads *4 days left* and offers *Withdraw*. On its last day it reads *Ends today*, in words and not by colour alone. An expired one reads *Not answered* and offers *Send again*, which turns it into a waiting row with seven days. A withdrawn one names who withdrew it and offers nothing.
+A waiting row reads *4 days left* and offers *Withdraw*. On its last day it reads *Ends today*, in words and not by colour alone. An expired one reads *Not answered* and offers *Send again*. That makes a new invitation, which stands under Waiting with its own seven days, and the expired row leaves the page. With no place left, *Send again* is off and says so. A withdrawn one names who withdrew it and offers nothing.
 
 ## Where it lands
 

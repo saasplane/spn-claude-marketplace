@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/overview-sample.md",
         "section": null,
-        "seen": "794d7ecc"
+        "seen": "1a4ae3ff"
       }
     ]
   },
@@ -54,7 +54,7 @@ Today a lead invites one person and has to keep track of the rest. With this wor
 
 A waiting invitation now holds one of the plan's places. A school of 18 that pastes five names is told at once that two fit, before any teacher gets an email. An invitation that runs out or is withdrawn gives its place back.
 
-A teacher on the Pro plan may invite one person. Whether that plan gets the list at all is open. The proposal is yes, with room for one, so that there is one way to invite and not two.
+Two things are open. The Pro plan, for a teacher who works alone, has room for one colleague; whether it gets the list at all is not decided, and the proposal is yes, so that there is one way to invite and not two. How long a withdrawn invitation is kept is not decided either, and 30 days is proposed.
 
 ### Surface
 
@@ -62,7 +62,7 @@ The Teachers page is arranged by what the lead can do next, and gains a sheet fo
 
 #### Teachers page
 
-Today joined teachers and unanswered emails stand in one list, newest first, and look alike. The question a lead brings is *who is still missing*, so the page now opens on those who are waiting, then those whose time ran out, then the people who joined. Each group has the one action that helps: withdraw, send again, open the teacher.
+Today joined teachers and unanswered emails stand in one list, newest first, and look alike. The question a lead brings is *who is still missing*, so the page now opens on those who are waiting, then those whose time ran out, then the people who joined, with the withdrawn ones folded at the end. A group offers the one action that helps there: withdraw, send again, or open the teacher.
 
 *Invite teachers* opens a sheet over the page. The lead pastes the list there and corrects a line where it stands, with the reason beside it. If sending fails, the list stays as it was typed.
 
@@ -82,7 +82,7 @@ Something has to look at the invitations every day, so that a lead does not have
 
 #### Morning run
 
-A schedule starts a run at seven each morning, Mumbai time. The run reminds each teacher who has not answered after three days, once, and marks the invitations whose seven days are over. A teacher finds the reminder before the working day begins, and the lead finds the expired ones already in their own group.
+A schedule starts a run at seven each morning, Mumbai time. The run reminds each teacher who has not answered after three days, once, and marks the invitations whose seven days are over, so the lead's *Remind* button goes. A teacher finds the reminder before the working day begins, and the lead finds the expired ones already in their own group.
 
 If a run is missed, nothing is lost. A link past its last day is refused whether or not the run has marked it, and the next morning's run does both days' work.
 
@@ -98,7 +98,7 @@ Today nobody can say how many invitations are answered, so a school that is stuc
 
 - **The check** reads every address and the places left, and says line by line what can be sent.
 - **The invitation** stays the record it is today. A list makes several of them, each with its own link and its own seven days.
-- **The Teachers page** asks once for every group, and offers only the action that fits the group.
+- **The Teachers page** reads all its groups in one call, and offers only the action that fits each.
 - **The morning run** is the only part that acts with no person present. It reminds and it marks, and it never sends a new invitation.
 
 ```dg
@@ -120,7 +120,7 @@ atelier-studio-web/   changed · the grouped page, the sheet for a list, the rep
   docs/               changed · what a lead can do with a list
 atelier-platform/     changed · sending a list, the morning run, the figures
   src/                changed · the academies module
-  docs/               changed · the invitation and its calls
+  docs/               changed · the calls, and what they answer
 atelier-estate/       changed · when the morning run starts
   platforms/          changed · one schedule more
 ```
