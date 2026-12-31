@@ -107,7 +107,8 @@ export function eventWorkspace(cwd: string | null | undefined): string | null {
  * while a row runs, and `debug hooks show` judges them by the next Stop's span.
  */
 export const REPLY_CHECKS: ReadonlySet<string> =
-  new Set(["needs-you", "reply-shape", "handover", "how-it-runs", "partner-words", "page-path", "unfilled-page", "close-message", "card-case", "in-flight", "proposal-record", "reply-blocks", "welcome", "window", "hold"]);
+  new Set(["needs-you", "reply-shape", "handover", "how-it-runs", "partner-words", "page-path", "unfilled-page", "close-message", "card-case", "in-flight", "proposal-record", "reply-blocks", "welcome", "window", "hold",
+    "ready-open-steps", "ready-dropped-steps", "open-decisions"]);
 
 /** Visible entries of a folder, sorted, or nothing. */
 export function listdir(path: string): string[] {
