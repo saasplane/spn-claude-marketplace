@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/08-operate/",
-        "seen": "8b031eaa"
+        "seen": "10634309"
       }
     ]
   }

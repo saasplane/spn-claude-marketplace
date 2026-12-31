@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/02-architecture/05-layouts.md",
-        "seen": "68124118"
+        "seen": "b6c7715c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/05-layouts/",
@@ -38,7 +38,7 @@ Read this before you choose a layout for an app, or before you build or draw a l
 | Place | where a layout puts what a page gives it, named by where it stands: `startNode`, `endNode`, `actionsNode`, `notice`, `header` and `footer` |
 | Bar width | `barWidth` — how wide the bar's items stand in a top nav and a dock: the body's width where it is left out, and wider where it says so |
 | Place of a section | the element a section reaches the edges of, which the layout marks: the window, the header, the footer or the content part |
-| Entry kind | `SPSurfaceNavEntryLookType` — `SOLID` · `QUIET` · `SUBTLE` · `LINE` · `PLAIN` |
+| Entry kind | `SPSurfaceNavEntryLookType` — `FILL_SOLID` · `FILL_QUIET` · `FILL_SUBTLE` · `EDGE` · `TEXT` |
 
 The layout look of a theme reads the layout width, the entry kind and the opacity of the navigation, and nothing else. They are typed in the contract's theme state, so a theme can never hand a layout a pixel width or a blur: it picks a step, and the layout decides what the step measures.
 
@@ -76,7 +76,7 @@ A layout has three parts for its look, whatever its type. Each part owns one thi
 - **The page's fill is `page-fill`, and the colour of the body sets it** (`RULE.SUPPORT.APPS.160` · MUST · skill:spn-apps/implement) (`RULE.SUPPORT.SURFACE.200` · MUST · skill:spn-surface/design). The default theme's body colour is `BASE`, so the page is white in light and 0.22 in dark under a navigation of `DEFAULT` at `SUBTLE`. Nothing works the colour out from the containers. That no page and no story sets a fill of its own is advice.
 - **A navigation's colour stays in the navigation** (`RULE.SUPPORT.SURFACE.226` · MUST · skill:spn-surface/design). The bar, the rail, the dock's column and the phone's bar and drawer carry the navigation's surface; the body and the content each carry their own, `BASE` by default or the theme's colour, so a tile, a card or a text box in the page never takes the navigation's tint. A unit in the navigation, such as an item card in the rail, may take the navigation's tint; a unit in the content takes the content's.
 - **The content MUST fill from its own colour and strength**, `BASE` where the app left it out. Its `isBordered` and `isRaised` are its own: they follow neither the navigation's nor each other's.
-- **A layout MUST draw its three parts by the layout look of the theme, and the theme holds no setting for one layout type** (`RULE.SUPPORT.SURFACE.139` · MUST · skill:spn-surface/design). A field the app left out holds the default theme's value, so a layout keeps no fallback of its own (`RULE.SUPPORT.SURFACE.161` · MUST · skill:spn-surface/design). With no choice at all, `RAIL`, `DOCK` and `TOPNAV` draw a white page, a navigation of the neutral hue at `SUBTLE` with a line and a shadow that meets the window, the open entry `SUBTLE`, and the content flat, at the whole width.
+- **A layout MUST draw its three parts by the layout look of the theme, and the theme holds no setting for one layout type** (`RULE.SUPPORT.SURFACE.139` · MUST · skill:spn-surface/design). A field the app left out holds the default theme's value, so a layout keeps no fallback of its own (`RULE.SUPPORT.SURFACE.161` · MUST · skill:spn-surface/design). With no choice at all, `RAIL`, `DOCK` and `TOPNAV` draw a white page, a navigation of the neutral hue at `SUBTLE` with a line and a shadow that meets the window, the open entry `FILL_SUBTLE`, and the content flat, at the whole width.
 - **The three parts take one surface scale**: a colour and a strength give the same fill on every part, so contrast between parts is a choice of values. The default sets the navigation (`DEFAULT` at `SUBTLE`) apart from a `BASE` body and content; a body one step stronger than the parts on it makes floating parts stand out; the same pair on two parts makes them one; all at `BASE` with floating on reads only through borders and shadows.
 - **A look comes from the theme, and a page's config changes it field by field** (`RULE.SUPPORT.SURFACE.156` · MUST · skill:spn-surface/design). The layouts alone read the theme and hand each look down: the navigation goes to its bar as `look`, and the bar hands it to its list. A config gives `body`, and for `RAIL`, `DOCK` and `TOPNAV` also `navigation` and `content`; `CANVAS` takes the body alone and refuses the others by its `mtype`. What an app chooses once sits in the theme, and what the code supplies sits in the config.
 - **The navigation holds no colour of its own: each part of its look points at a token** (`RULE.SUPPORT.SURFACE.163` · MUST · skill:spn-surface/design).
@@ -208,8 +208,8 @@ An entry of the navigation is drawn by the kind its look names, `entry`. Each ki
 | `LINE` | a line in the brand colour, and no fill | its text stays full | no fill, and its text turns full |
 | `PLAIN` | stronger text, and no fill | its text stays full | no fill, and its text turns full |
 
-- **An open entry MUST never be mistaken for an entry under the pointer** (`RULE.SUPPORT.SURFACE.155` · MUST · skill:spn-surface/design). Under `SUBTLE`, `LINE` and `PLAIN` another entry draws no fill under the pointer, and only its text turns full.
-- **Under `LINE` and `PLAIN` an entry MUST keep no inset.** Its icon and its words start where the start of the bar starts.
+- **An open entry MUST never be mistaken for an entry under the pointer** (`RULE.SUPPORT.SURFACE.155` · MUST · skill:spn-surface/design). Under `FILL_SUBTLE`, `EDGE` and `TEXT` another entry draws no fill under the pointer, and only its text turns full.
+- **Under `EDGE` and `TEXT` an entry MUST keep no inset.** Its icon and its words start where the start of the bar starts.
 - **A list or a menu standing alone MUST pad its own fill as a bar does**, so an entry with no fill never stands on the edge of the fill.
 - **A group's child MUST line up with the group's words, under every entry kind**, in a list, a rail, a dock and a pop-up.
 - **A nested entry of a rail MUST follow the same kinds, one step quieter.**
@@ -260,7 +260,7 @@ This ref states what a layout owns, its types and its places, the units it is bu
 | `RULE.SUPPORT.SURFACE.418` | a top bar and a dock stand one size step above the app's size where the config gives none |
 | `RULE.SUPPORT.SURFACE.419` | the notice stands flush in its place, with no padding above it and no inset |
 | `RULE.SUPPORT.SURFACE.281` | `XWIDE` stands at most 1400 px, the widest step that still leaves a margin on a 1440 laptop |
-| `RULE.SUPPORT.SURFACE.300` | the default theme draws the open entry of the navigation as `SUBTLE` |
+| `RULE.SUPPORT.SURFACE.300` | the default theme draws the open entry of the navigation as `FILL_SUBTLE` |
 | `RULE.SUPPORT.SURFACE.200` | a layout has three parts, the body, the navigation and the content; attached and sticky, the one spacing, no overlay, and one drawer on a phone |
 | `RULE.SUPPORT.SURFACE.443` | the brand at the start of a bar and in a footer links to the home of what it names, and a sign-in step draws it without the link |
 | `RULE.SUPPORT.SURFACE.206` | a layout is chosen by the job of the app: an admin app, a profile, a website or a sign-in. It is advice |

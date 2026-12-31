@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/01-core/",
-        "seen": "35415f5b"
+        "seen": "a2a48d4a"
       }
     ]
   }

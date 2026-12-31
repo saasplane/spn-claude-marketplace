@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/02-components/",
-        "seen": "9f8c50fc"
+        "seen": "c256cdeb"
       }
     ]
   }
@@ -716,9 +716,9 @@ An entry is opened in an overlay by how much room it asks for, and the room is t
   | `color` `PRIMARY` | the open label and its line in the brand, `--primary-fg` | the bar in the brand's soft tint, `--primary-subtle`, except under a soft open tab, where in light it stays on the neutral track; the open tab's fill in the brand; a closed tab the brand's soft tint at half strength under the pointer and the focus | as the switch |
   | `color` `DEFAULT` | the open label and its line in the full text colour, `--fg` | the bar on the neutral track, `--surface-inset`; the open tab's fill in the neutral greys; a closed tab's label turns full under the pointer | the bar as the switch's; the open tab's fill in the neutral greys; a closed tab `--neutral-subtle` under the pointer and the focus |
   | `color` `BASE` | as `DEFAULT` | the bar on the base surface, `--surface`; the open tab and the closed tab as `DEFAULT` | the bar as the switch's; the open tab and the closed tab as `DEFAULT` |
-  | `entry` `SOLID` | no change | a strong fill: `--primary`, or `--fg` with the page's colour as its label | as the switch |
-  | `entry` `QUIET` · `SUBTLE` | no change | a soft fill: `--primary-subtle`, or `--neutral-quiet` | as the switch |
-  | `entry` `LINE` · `PLAIN` | no change | no fill: the label alone, stronger in colour and in weight | as the switch |
+  | `entry` `FILL_SOLID` | no change | a strong fill: `--primary`, or `--fg` with the page's colour as its label | as the switch |
+  | `entry` `FILL_QUIET` · `FILL_SUBTLE` | no change | a soft fill: `--primary-subtle`, or `--neutral-quiet` | as the switch |
+  | `entry` `EDGE` · `TEXT` | no change | no fill: the label alone, stronger in colour and in weight | as the switch |
 
   The theme's default navigation is `DEFAULT` at `QUIET`, so tabs are neutral, with a soft fill on the open tab, until the navigation is `PRIMARY`. `color` takes `SPSurfaceColorType` and `entry` takes `SPSurfaceNavEntryLookType`, the navigation's own types, mapped as its values are. A row names them only where it must differ from the navigation, such as a second row of tabs or the tabs of a busy card; unset, the navigation decides.
 
@@ -766,7 +766,7 @@ Tabs are chosen by where they stand: the level says their size and, where the pa
 | `pageLevel` | `PAGE` · `CONTAINER` · `WIDGET` · `GROUP` · `CONTENT` · `INLINE` | each by its case. `CONTENT` is the unit's own default |
 | `type` | `LINE` · `SWITCH` · `PILL` | left out, the level's; `PILL` on a site; `LINE` where an app keeps it at `PAGE` (`RULE.SUPPORT.SURFACE.209` · GUIDE) |
 | `color` | `BASE` · `DEFAULT` · `PRIMARY` | the navigation's (`RULE.SUPPORT.SURFACE.214` · MUST · skill:spn-surface/design); a row writes one only to match a surface it stands on |
-| `entry` | `SOLID` · `QUIET` · `SUBTLE` · `LINE` · `PLAIN` | the navigation's (`RULE.SUPPORT.SURFACE.214` · MUST · skill:spn-surface/design) |
+| `entry` | `FILL_SOLID` · `FILL_QUIET` · `FILL_SUBTLE` · `EDGE` · `TEXT` | the navigation's (`RULE.SUPPORT.SURFACE.214` · MUST · skill:spn-surface/design) |
 | `orientation` | `HORIZONTAL` | every row of tabs. It is the unit's own default |
 | `orientation` | `VERTICAL` | sections down a side (`RULE.SUPPORT.SURFACE.213` · MUST · skill:spn-surface/design) |
 | `size` | `XS` to `XL` | the place's; the level counts its steps from it (`RULE.SUPPORT.SURFACE.315` · MUST · skill:spn-surface/design) |
