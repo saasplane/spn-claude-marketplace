@@ -35,6 +35,7 @@ import { CHALLENGE_TEXT, challengeFault, isChallenge, owesChallenge } from "../.
 import { agentRan } from "../../lib/agent-runs.ts";
 import { mergedFiles, rangeFiles, trailerFiles } from "../../lib/branch-files.ts";
 import { coreFault } from "../../lib/core-release.ts";
+import { findingLines, planFindings } from "../../lib/plan-check.ts";
 import { appendLog, listFrom, read, workstreamOf, decisionId, decisionName } from "../../lib/workstream-records.ts";
 import { topOnBranches } from "../../lib/workstream-number.ts";
 import { setOf } from "../../lib/worktree-owner.ts";
@@ -91,6 +92,12 @@ export function nextOrder(records: string, workstream: string): number {
 }
 
 /** `order add`: one more order of a change that has not landed, for one repository, with the steps every order carries; its approved lines are added after by `order step add`. */
+/** What the plan's own check finds about one order, said as soon as it is added or moved; nothing is refused here, a start is. */
+function sayPlanFindings(records: string, workstream: string, order: string): void {
+  const check = planFindings(records, workstream);
+  for (const line of findingLines({ ...check, lines: [], faults: check.faults.filter((one) => one.includes(order)), warnings: check.warnings.filter((one) => one.includes(order)) })) console.log(line);
+}
+
 function addRun(args: string[]): number {
   const words = readWords(args, { repo: VALUE, title: VALUE, summary: VALUE, after: VALUE });
   const { records, login } = where();
@@ -110,6 +117,7 @@ function addRun(args: string[]): number {
     order.steps.unshift({ text: CHALLENGE_TEXT, kind: "PROVE", status: "TODO", by: null, at: null, proof: null, found: null, lens: null, decisionId: null });
   writeOrder(records, order, login, "created", { change: change.id });
   console.log(`ok · order ${order.id} · change ${change.id} · ${repo} · ${order.steps.length} steps`);
+  sayPlanFindings(records, change.workstreamId, order.id);
   const unchecked = challengeFault(order);
   if (unchecked) console.log(unchecked);
   return 0;
@@ -161,6 +169,7 @@ function afterRun(args: string[]): number {
     throw new UsageFault(`would leave no order to run: ${plan.fault}`);
   }
   console.log(`ok · ${order.id} waits on ${on.length ? on.join(", ") : "nothing"}`);
+  sayPlanFindings(records, workstream, order.id);
   return 0;
 }
 
