@@ -47,7 +47,7 @@ import { withOffset } from "../../lib/clock.ts";
 import { KPI_METRICS, checkRows, describeNotes, ledgerReachable, ledgerRoot, ledgerRows, provingRows, readLines, readReleaseTags, releaseRows } from "../../lib/work-ledger.ts";
 import { datasetDeliveryRows, datasetWorkReadings, machineWorkReadings } from "../../lib/usage-rows.ts";
 import { recordsOf } from "../../lib/order-records.ts";
-import { audienceOfSource, datasetDefining, kpiCollectors } from "../../lib/kpis.ts";
+import { audienceOfSource, datasetDefining, kpiCollectors, workspaceRecords } from "../../lib/kpis.ts";
 import { currentPerson } from "../../lib/person.ts";
 import { PROVED_BY_HAND, withManualProofs } from "../../lib/manual-proofs.ts";
 import { foundationAbsence as testsAbsence, measure as measureTests } from "../behaviours/coverage.ts";
@@ -679,19 +679,22 @@ function run(args: string[], write: boolean): number {
   const workspace = workspaceOf();
   const insights = insightsDataset(workspace);
   if (insights === null) { console.error("the workspace holds no insights dataset (a folder under `data/datasets/` that defines INSIGHTS_REPORT_RUN, `<org>-metrics`): make it with `spnutils data dataset add <org>-metrics --known insights`, then refresh"); return 1; }
-  // The organization model: the catalogue, the teams and each product's repositories sit in the records of the private
-  // workspace dataset (the one that defines WORKSPACE_REPO, `<org>-org`), beside the insights dataset.
+  // The organization model: the measures' catalogue, the teams, the products and each product's repositories are records
+  // of the workspace's datasets, each found by the record type it defines and read through Support's provider.
   const dataDir = dirname(insights.folder);
-  const datasetName = datasetDefining(dataDir, "WORKSPACE_REPO", "-workspace") ?? undefined;
-  const records = join(dataDir, datasetName ?? "-workspace", "records");
-  const catalogue = readJSON(join(records, "catalogue.json"));
-  const productsDir = join(records, "products");
-  const products = existsSync(productsDir)
-    ? readdirSync(productsDir).filter((name) => name.endsWith(".json") && !name.endsWith(".catalogue.json")).sort()
-        .map((name) => { const product = readJSON(join(productsDir, name)); return { code: product?.code ?? null, repos: product?.repos ?? [] }; })
-    : [];
+  const unread: string[] = [];
+  const recordsOfType = (type: string): any[] => {
+    const read = workspaceRecords(workspace, dirname(workspace), type);
+    if (read === null) unread.push(type);
+    return read ?? [];
+  };
+  const byId = (a: any, b: any): number => String(a.id).localeCompare(String(b.id));
+  const catalogue = { metrics: recordsOfType("WORKSPACE_CATALOGUE_METRIC") };
+  const repositories = recordsOfType("WORKSPACE_REPO").sort(byId);
+  const products = recordsOfType("WORKSPACE_PRODUCT").sort(byId)
+    .map((product) => ({ code: String(product.id), repos: repositories.filter((one) => one.productId === product.id).map((one) => String(one.id)) }));
   // A reading is read for the teams and products as they stood when it was measured; the digest says which.
-  const teamsDigest = digestOf({ teams: readJSON(join(records, "teams.json"))?.teams ?? [], products });
+  const teamsDigest = digestOf({ teams: recordsOfType("WORKSPACE_TEAM").sort(byId), products });
   const map = productRepos(workspace);
   const named = words.value("repo");
   if (named !== null && !map.includes(named)) { console.error(`${named}: no product page and no active company repo record names this repo`); return 1; }
@@ -708,6 +711,7 @@ function run(args: string[], write: boolean): number {
   const pending: Record<string, any[]> = Object.fromEntries(APPEND_ORDER.map((type) => [type, []]));
   const add = (type: string, ...more: any[]) => { const ids = heldIds(type); for (const one of more) if (!ids.has(one.id) && !pending[type].some((other) => other.id === one.id)) pending[type].push(one); };
   const notes: string[] = [];
+  if (unread.length > 0) notes.push(`! records: ${unread.join(", ")} could not be read from the workspace's datasets through Support's provider, so the readings are written without them`);
   const measured: string[] = [];
   const roots: string[] = [];
   const tagsOf = new Map<string, Tag[]>();
