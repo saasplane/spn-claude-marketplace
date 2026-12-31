@@ -33,6 +33,7 @@ import { BECAUSE, DECIDED_KIND, type LogLine } from "../../lib/workstream-schema
 import { windowWorkstreams } from "../../lib/window.ts";
 import { recordsOf } from "../../lib/order-records.ts";
 import { arcNamed } from "./_shared.ts";
+import { runningWorkFault } from "../../checks/questions.ts";
 import { DECISION_KINDS, all, deciderFault, listFrom, must, nextId, oneOf, parseTold, read, save, workstreamOf, writer, datasetFault, outsideFault, lensesOwed, decisionId, decisionIdsFrom, decisionName } from "../../lib/workstream-records.ts";
 import { contextFrom } from "../../lib/window.ts";
 import { reachLines, replacedLines } from "../../lib/decision-reach.ts";
@@ -122,13 +123,13 @@ const decisionRecord = (records: string, login: string, workstream: string, over
 });
 
 /** A card file's title and words for a workstream of records: its title, and its why, which is what the record holds of a card. */
-function cardOf(file: string): { title: string; words: string } {
-  let card: { title?: string; why?: string };
+function cardOf(file: string): { title: string; words: string; options?: string[] } {
+  let card: { title?: string; why?: string; options?: { does?: string }[] };
   try { card = JSON.parse(readFileSync(resolve(file), "utf8")); } catch { throw new UsageFault(`reads no JSON at \`${file}\`.`); }
   const title = typeof card.title === "string" ? card.title.trim() : "";
   const words = typeof card.why === "string" ? card.why.trim() : "";
   if (!title || !words) throw new UsageFault(`reads no \`title\` or no \`why\` in \`${file}\`.`);
-  return { title, words };
+  return { title, words, options: Array.isArray(card.options) ? card.options.map((option) => String(option?.does ?? "")) : [] };
 }
 
 /** THE ORDERS A REPLACED ANSWER REACHES, said by the command that replaces it, so they are not forgotten (RULE.DEVEX.WORKSPACE.459). It holds none of them. */
@@ -152,7 +153,7 @@ function raiseRecord(args: string[]): number {
   if (!workstream) throw new UsageFault("needs a workstream, as its dataset id.");
   const card = words.value("file") ? cardOf(words.value("file")!) : { title: words.value("title")?.trim() ?? "", words: words.value("words")?.trim() ?? "" };
   if (!card.title || !card.words) throw new UsageFault("needs `--title` and `--words`, or `--file <card.json>`: what the decision is called and the words it is raised in.");
-  const { records, login } = writer();
+  const { root, records, login } = writer();
   const retired = linesFault("decision", { title: card.title, words: card.words });
   if (retired) throw new UsageFault(retired);
   if (!words.value("kind")) throw new UsageFault(`needs \`--kind\`: ${DECISION_KINDS.join(", ")}.`);
@@ -166,6 +167,9 @@ function raiseRecord(args: string[]): number {
   const replaces = decisionIdsFrom(words.value("replaces"));
   const outside = outsideFault(records, workstream, "decision", replaces);
   if (outside) throw new UsageFault(outside);
+  // NO CARD ABOUT HOW THE WORK RUNS (RULE.DEVEX.WORKSPACE.468), unless an order of the workstream changes the agent in the builder's workspace.
+  const running = runningWorkFault(workstream, card.title, "options" in card ? card.options ?? [] : [], root);
+  if (running) { console.error(running); return 1; }
   const one = decisionRecord(records, login, workstream, { kind, title: card.title, words: card.words, deliverableIds: deliverables, decider: words.value("decider"), raisedBy: raisedBy ?? "agent", ...(replaces.length ? { replacesIds: replaces } : {}) });
   save(records, "decision", one, login, "raise", { workstream });
   console.log(`ok · ${kind[0]}${one.id} · ${kind} OPEN`);

@@ -18,6 +18,7 @@ import {
   approachOf, arcIdsOf, arcRepos, blockAt, cardHtml, fromWorkstream, isDataLayout, readArc, readQuestions, workspaceOf, workstreamAround,
 } from "../lib/workstream.ts";
 import { isBuilderWorkspace } from "../lib/builder.ts";
+import { ordersOf, readOrder, recordsOf } from "../lib/order-records.ts";
 import { runsTheWork } from "./how-it-runs.ts";
 import { ARC_ID, SIGNS, cardName, raisedCardFaults, type Card, type Question, type Suggestion } from "../lib/workstream-schema.ts";
 import { existsSync } from "node:fs";
@@ -106,13 +107,30 @@ export function cardsDiffer(ws: string, records: readonly Question[] = readQuest
   return out;
 }
 
-/** Whether the workstream changes the agent itself: the builder's workspace, and an arc that reaches the marketplace. */
-function agentIsTheSubject(ws: string): boolean {
-  const root = workspaceOf(ws);
+/** The repository whose work makes the agent the subject. */
+const AGENT_REPO = "spn-claude-marketplace";
+
+/** Whether an order of the workstream, in the records, is in the marketplace. The dataset's workstream id is the number alone. */
+function orderReaches(root: string, workstream: string): boolean {
+  const records = recordsOf(root);
+  const number = Number(/^\d+/.exec(workstream)?.[0] ?? NaN);
+  if (records === null || !Number.isFinite(number)) return false;
+  return ordersOf(records, String(number)).some((id) => {
+    const order = readOrder(records, id);
+    return order !== null && order.isActive !== false && order.status !== "STOPPED" && order.repo === AGENT_REPO;
+  });
+}
+
+/**
+ * Whether the workstream changes the agent itself: the builder's workspace, and work that reaches the marketplace through an order, or in the old shape through an arc
+ * that lists it (RULE.DEVEX.WORKSPACE.468). `ws` is the workstream's folder, or its id where it is a workstream of records, which has no folder.
+ */
+function agentIsTheSubject(ws: string, root: string | null = workspaceOf(ws)): boolean {
   if (!root || !isBuilderWorkspace(root)) return false;
+  if (orderReaches(root, basename(ws))) return true;
   return arcIdsOf(ws).some((arc) => {
     const data = readArc(ws, arc);
-    return !!data && arcRepos(data).includes("spn-claude-marketplace");
+    return !!data && arcRepos(data).includes(AGENT_REPO);
   });
 }
 
@@ -120,15 +138,16 @@ function agentIsTheSubject(ws: string): boolean {
  * The refusal for a card or suggestion that asks how the work runs, or null. It is refused when its title and every
  * option are acts of running the work (how-it-runs' list); a workstream that changes the agent passes whole.
  *
- * @param ws       the workstream the card or suggestion is raised in
+ * @param ws       the workstream the card or suggestion is raised in: its folder, or its id for a workstream of records
  * @param title    its title
  * @param options  what each option does, empty for a suggestion
+ * @param root     the workspace; given where `ws` is an id
  */
-export function runningWorkFault(ws: string, title: string, options: readonly string[] = []): string | null {
+export function runningWorkFault(ws: string, title: string, options: readonly string[] = [], root?: string): string | null {
   const kinds = [title, ...options].map((one) => runsTheWork(one));
-  if (kinds.some((one) => one === null) || agentIsTheSubject(ws)) return null;
+  if (kinds.some((one) => one === null) || agentIsTheSubject(ws, root)) return null;
   return `Refused: it asks how the work runs. Its question${options.length ? " and every option are" : " is"} acts the agent decides ` +
-    `(${[...new Set(kinds)].join(", ")}). Decide it, log it in the arc, and say the outcome in one line. ` +
+    `(${[...new Set(kinds)].join(", ")}). Decide it, record it on the work, and say the outcome in one line. ` +
     `A card is for a goal, a construct, a requirement or a boundary (RULE.DEVEX.WORKSPACE.468).`;
 }
 
