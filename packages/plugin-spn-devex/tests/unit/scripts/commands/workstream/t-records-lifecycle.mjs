@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { workspace } from "../../../../helpers/fixture.mjs";
 import { cli } from "../../../../helpers/workstream-fixture.mjs";
+import { standingDirectionLines } from "../../../../../src/scripts/events/orientation.ts";
 
 let failed = 0;
 let total = 0;
@@ -64,6 +65,25 @@ put("order", `${WS}-O2`, { changeId: "1", order: 2, title: "o2", repo: "spn-cont
 r = run("handover", WS, "--continue", "finish the review", "--do-not-touch", "nothing");
 ok("[MKT.SCRIPTS.773] the block names the running order, its runner and step, and the two lines", r.code === 0 && /O2 RUNNING by ana at step 2 of 2 \(REVIEW\)/.test(r.out) && /continue: finish the review/.test(r.out) && /do not touch: nothing/.test(r.out), r.out);
 ok("[MKT.SCRIPTS.773] and it is logged on the record", /"what":"handover"/.test(readFileSync(join(records, "workstreams-workstream", WS, "events.jsonl"), "utf8")));
+
+console.log("\n=== standing directions");
+const W2 = "52";
+put("workstream", W2, { subject: "y", owner: "ana", status: "OPEN" });
+put("decision", "20", { workstreamId: W2, kind: "QUESTION", status: "ANSWERED", title: "carried", words: "carried", answer: "build the list page", decidedAt: "2026-12-30T10:00:00Z" });
+put("change", "20", { workstreamId: W2, deliverableIds: [], decisionIds: ["20"], status: "PLANNED" });
+put("decision", "21", { workstreamId: W2, kind: "QUESTION", status: "ANSWERED", title: "pins", words: "pins", answer: "nothing is pushed while a pin is local", noWork: "it holds for the whole workstream", decidedAt: "2026-12-29T10:00:00Z" });
+let start = standingDirectionLines(root).join("\n");
+ok("[RULE.DEVEX.WORKSPACE.783] the session start prints the answered decision that needs no work, with its number, the words and the reason, and not the one a change carries", /Standing directions for 52/.test(start) && /Q21 "nothing is pushed while a pin is local" — it holds for the whole workstream/.test(start) && !/build the list page|Q20/.test(start), start);
+r = run("handover", W2);
+ok("[RULE.DEVEX.WORKSPACE.783] the handover carries the same list", /Standing directions:\n  - Q21 "nothing is pushed while a pin is local" — it holds for the whole workstream\n/.test(r.out), r.out);
+put("decision", "22", { workstreamId: W2, kind: "QUESTION", status: "ANSWERED", title: "pins again", words: "x", answer: "push nothing at all", noWork: "it replaces the pin direction", replacesIds: ["21"], decidedAt: "2026-12-31T10:00:00Z" });
+start = standingDirectionLines(root).join("\n");
+ok("[RULE.DEVEX.WORKSPACE.783] a replaced decision is left out", /Q22 /.test(start) && !/Q21 /.test(start), start);
+for (let n = 30; n < 41; n += 1) put("decision", String(n), { workstreamId: W2, kind: "QUESTION", status: "ANSWERED", title: "t", words: "w", answer: `direction ${n}`, noWork: "holds throughout the work", decidedAt: `2027-01-${n - 29 < 10 ? "0" : ""}${n - 29}T10:00:00Z` });
+const printed = standingDirectionLines(root);
+ok("[RULE.DEVEX.WORKSPACE.783] past ten it prints ten, newest first, says how many more and the command that lists them", printed.filter((line) => line.startsWith("  - ")).length === 10 && /Q40 /.test(printed[1]) && /and 2 more: `spn-devex workstream decision list 52 --state answered`/.test(printed.at(-1)), printed.join("\n"));
+put("workstream", W2, { subject: "y", owner: "ana", status: "PAUSED" });
+ok("[RULE.DEVEX.WORKSPACE.783] a workstream that is not open prints none", standingDirectionLines(root).length === 0);
 
 console.log(failed ? `\n${failed} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

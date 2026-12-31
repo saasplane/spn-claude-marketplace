@@ -63,6 +63,8 @@ import { isBuilderWorkspace } from "../lib/builder.ts";
 import { arcIdsOf, notesDirOf, workstreamsOf } from "../lib/workstream.ts";
 import { behindOrders } from "../lib/order-versions.ts";
 import { recordsOf } from "../lib/order-records.ts";
+import { standingLines } from "../lib/record-lifecycle.ts";
+import { all } from "../lib/workstream-records.ts";
 import { todoStartLines } from "../lib/todo-list.ts";
 import { installedVersion } from "../lib/plugin-version.ts";
 import { loadRunbooks } from "../lib/runbooks.ts";
@@ -941,14 +943,22 @@ export const STANDING_NAMED = 8;
 const STANDING_WIDTH = 180;
 
 /**
- * THE DEVELOPER'S STANDING DIRECTIONS, READ BEFORE ANYTHING ACTS (RULE.DEVEX.WORKSPACE.783). For each open workstream, the newest
+ * THE DEVELOPER'S STANDING DIRECTIONS, READ BEFORE ANYTHING ACTS (RULE.DEVEX.WORKSPACE.783). For each open workstream of the older format, the newest
  * handover under `notes/<arc>/work/handover*.md` is read for its section whose heading names the standing directions, and its bullets,
- * the developer's quoted words, are printed under one heading naming the file. None where no handover carries the section.
+ * the developer's quoted words, are printed under one heading naming the file. None where no handover carries the section. For each open
+ * workstream of records, its answered decisions that need no work are printed (`standingLines`).
  */
 export function standingDirectionLines(root: string, named: number = STANDING_NAMED): string[] {
   const out: string[] = [];
+  try {
+    const records = recordsOf(root);
+    for (const one of records ? (all(records, "workstream") as any[]).filter((ws) => ws.status === "OPEN" && ws.isActive !== false) : []) {
+      const lines = standingLines(records!, one.id);
+      if (lines.length) out.push(`Standing directions for ${one.id}, its answered decisions that need no work — read before acting (RULE.DEVEX.WORKSPACE.783):`, ...lines);
+    }
+  } catch { /* a dataset that cannot be read costs the session start nothing */ }
   let workstreams: string[] = [];
-  try { workstreams = workstreamsOf(root, ["open"]); } catch { return []; }
+  try { workstreams = workstreamsOf(root, ["open"]); } catch { return out; }
   for (const ws of workstreams) {
     const handovers: Array<{ file: string; at: number }> = [];
     for (const arc of arcIdsOf(ws)) {

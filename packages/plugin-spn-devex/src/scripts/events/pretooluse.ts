@@ -574,11 +574,18 @@ export const NOTE_BYTES = 1500;
 const LAYER_PATH = /\/(?:notes|src|contract|migrations|entry|app|ui|config)\//;
 const GIT_WORK = /(?:^|[\s;&|(])(?:git(?:\s+-C\s+\S+)?\s+commit|gh\s+pr\s+create|spnutils\s+repo\s+pr\s+open)\b/;
 
-/** What a call opens in the map: a skill opening, a file written (with the layers a preview names), or a commit or pull request. */
+/** A page of a workstream of records is written by command, so the command is what opens its row: the words name which. */
+const PAGE_COMMAND = /\bspn-devex\s+workstream\s+(overview|page)\s+(write|add)\b/;
+
+/** What a call opens in the map: a skill opening, a file written (with the layers a preview names), a page written by command, or a commit or pull request. */
 export function triggersOf(payload: Payload): Trigger[] {
   const supplied = (payload.tool_input ?? {}) as { skill?: unknown; file_path?: string; command?: string; content?: string; new_string?: string };
   if (payload.tool_name === "Skill") return typeof supplied.skill === "string" ? [{ skill: supplied.skill }] : [];
-  if (supplied.command) return GIT_WORK.test(supplied.command) ? [{ command: /gh\s+pr\s+create|spnutils\s+repo\s+pr\s+open/.test(supplied.command) ? "spnutils repo pr open" : "git commit" }] : [];
+  if (supplied.command) {
+    const page = PAGE_COMMAND.exec(supplied.command);
+    const written: Trigger[] = page ? [{ command: `spn-devex workstream ${page[1]} ${page[2]}` }] : [];
+    return GIT_WORK.test(supplied.command) ? [...written, { command: /gh\s+pr\s+create|spnutils\s+repo\s+pr\s+open/.test(supplied.command) ? "spnutils repo pr open" : "git commit" }] : written;
+  }
   const path = supplied.file_path ? resolve(payload.cwd ?? process.cwd(), supplied.file_path) : "";
   if (!path || !LAYER_PATH.test(path)) return [];
   const triggers: Trigger[] = [{ write: path }];

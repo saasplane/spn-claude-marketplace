@@ -4,6 +4,8 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { PLUGIN } from "../../../helpers/harness.mjs";
 
 const { parseMap, mapRows, rowsFor, rowOf, resolveRef, resolvedRow, globToRegExp } = await import("../../../../src/scripts/lib/work-map.ts");
@@ -101,5 +103,14 @@ console.log("\n=== the shipped map names a skill and references that exist");
   ok("[MKT.REFS.09] the built command reads the map from the bundle", /server-contract/.test(out.stdout), `${bundle} printed: ${out.stdout}${out.stderr}`.slice(0, 200));
 }
 
+{
+  // Driven through the hook's own entry, in a folder that is no workspace, so nothing is recorded and each note is told again.
+  const bare = mkdtempSync(join(tmpdir(), "work-map-pages-"));
+  const hook = fileURLToPath(new URL("../../../../src/scripts/events/pretooluse.ts", import.meta.url));
+  const told = (command) => execFileSync("node", [hook], { input: JSON.stringify({ tool_name: "Bash", cwd: bare, tool_input: { command } }), encoding: "utf8", cwd: bare });
+  ok("[RULE.DEVEX.AGENT.190] a page of a workstream of records, written by command, opens the preview row, and a command that only reads pages does not",
+    ["spn-devex workstream page write 7 --file body.md", "spn-devex workstream page add 51 --domain SURFACE --title x", "spn-devex workstream overview write 51 --goal x"].every((command) => /Work: [^.]*preview/.test(told(command)))
+    && !/Work: [^.]*preview/.test(told("spn-devex workstream page show 51")));
+}
 console.log(failed ? `\n  ${failed} of ${total} FAILED — work map` : `\n  all ${total} passed — work map`);
 process.exit(failed ? 1 : 0);
