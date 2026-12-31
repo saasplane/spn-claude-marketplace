@@ -86,7 +86,7 @@
 
 | Read | Gives |
 | --- | --- |
-| the release notes in `docs/06-releases/` it draws on | what shipped, and when |
+| the changelog's release records it draws on | what shipped, and when |
 | the workstream's approach page, its Why and its decisions | why it was done that way |
 | the brief the developer gave, word for word | the point the post makes |
 

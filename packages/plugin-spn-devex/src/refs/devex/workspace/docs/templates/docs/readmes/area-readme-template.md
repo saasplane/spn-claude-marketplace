@@ -23,7 +23,7 @@
       {
         "heading": "Overview",
         "required": true,
-        "note": "The intro and the promise: what the area is for, in the reader's words, and what the reader can do once the path is read. Nothing stands before it.",
+        "note": "The intro and the promise: what the domain is for, in the reader's words, and what the reader can do once the path is read. Nothing stands before it.",
         "depth": {
           "lines": 3
         }
@@ -35,13 +35,13 @@
         },
         "heading": {
           "pattern": null,
-          "from": "one domain of the area: its name alone, at most three words"
+          "from": "one subdomain of the domain: its name alone, at most three words"
         },
-        "note": "A lead sentence on what the domain holds, one paragraph on why it is its own domain, and a Read link to its README.",
+        "note": "A lead sentence on what the subdomain holds, one paragraph on why it is its own subdomain, and a Read link to its README.",
         "divide": {
-          "one": "one domain of the area",
-          "split": "never; a longer account is the domain's own README",
-          "merge": "two domains a newcomer takes as one idea share a heading",
+          "one": "one subdomain of the domain",
+          "split": "never; a longer account is the subdomain's own README",
+          "merge": "two subdomains a newcomer takes as one idea share a heading",
           "order": "the order a newcomer needs them"
         },
         "depth": {
@@ -51,7 +51,7 @@
       {
         "heading": "Shared rules",
         "required": false,
-        "note": "A table of the rules the domains decide and others rely on, with where each is decided and relied on.",
+        "note": "A table of the rules the subdomains decide and others rely on, with where each is decided and relied on.",
         "depth": {
           "items": 1,
           "block": "table"
@@ -63,9 +63,9 @@
     ]
   },
   "page": {
-    "id": "readme-{{area}}",
+    "id": "readme-{{domain}}",
     "title": "{{Name}}",
-    "description": "{{One sentence under the title: what the area is for.}}",
+    "description": "{{One sentence under the title: what the domain is for.}}",
     "summary": "{{One optional paragraph under the head facts: what it holds, why read on, how it is laid out.}}",
     "status": "{{status}}",
     "personaIds": [
@@ -79,7 +79,7 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- AN AREA README is the page of a folder of domains: each domain is one section, as short as its chapters allow. It lives at docs/<seat>/<NN-area>/README.md, where every folder under it holds a domain. The file opens on its first ##. -->
+<!-- AN AREA README is the page of a domain that divides into subdomains: each subdomain is one section, as short as its chapters allow. It lives at docs/<seat>/<NN-domain>/README.md, where every folder under it holds a subdomain. The file opens on its first ##. -->
 <!-- COLLECT: read these before writing.
      | Read | Gives |
      | --- | --- |
@@ -90,14 +90,14 @@
 
 ## Overview
 
-{{What the area is, why it divides as it does, and what you can do once you have read it.}}
+{{What the domain is, why it divides as it does, and what you can do once you have read it.}}
 
-## {{Domain}}
+## {{Subdomain}}
 
-{{A lead sentence on what the domain holds, and one paragraph on why it is its own domain.}} [{{Domain}}]({{link to its README}})
+{{A lead sentence on what the subdomain holds, and one paragraph on why it is its own subdomain.}} [{{Subdomain}}]({{link to its README}})
 
 ## Shared rules
 
 | Rule | Decided in | Relied on in |
 | --- | --- | --- |
-| {{rule}} | {{domain}} | {{domain}} |
+| {{rule}} | {{subdomain}} | {{subdomain}} |

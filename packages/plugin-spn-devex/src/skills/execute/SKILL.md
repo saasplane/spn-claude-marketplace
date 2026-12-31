@@ -1,6 +1,6 @@
 ---
 name: execute
-description: Carry out a go. Use the moment the developer gives the go on one arc or several - it derives the plan from the change sheets, briefs every helper from it, builds and releases locally while the developer reviews, then, after the last review, runs the affected full suites once per repository and releases to the registry in chain order.
+description: Carry out a go. Use the moment the developer gives the go - on a workstream of records, to run its changes and orders (claim an order, work its steps, record the review, land it, ship the release), or on one arc or several of an older workstream, where it derives the plan from the change sheets. It briefs every helper from that plan, builds and releases locally while the developer reviews, then, after the last review, runs the affected full suites once per repository and releases to the registry in chain order.
 ---
 <!-- spn:plugin
 {
