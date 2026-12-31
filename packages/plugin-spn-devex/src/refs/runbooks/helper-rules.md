@@ -5,7 +5,7 @@
   "title": "Helper Rules",
   "stage": "build",
   "owner": "spn-devex",
-  "version": 2,
+  "version": 3,
   "triggers": [
     "a helper is carrying out an order",
     "a helper's commits are checked"
@@ -61,7 +61,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/helper-rules.md",
         "section": null,
-        "seen": "fa504fb6"
+        "seen": "a38c2824"
       }
     ]
   }
@@ -70,7 +70,7 @@
 
 # Helper Rules
 
-`Runbook: build · spn-devex · v2`
+`Runbook: build · spn-devex · v3`
 
 The rules a helper works under while it carries out an order, and how the lead checks them.
 

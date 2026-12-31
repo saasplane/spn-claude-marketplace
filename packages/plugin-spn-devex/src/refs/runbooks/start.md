@@ -49,7 +49,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/start.md",
         "section": null,
-        "seen": "ddc95461"
+        "seen": "32939b8f"
       }
     ]
   }
@@ -68,7 +68,7 @@ You open a window in the workspace. Nothing you remember from before this window
 
 ## Steps
 
-1. Run `spnutils workspace status` and read it whole: the members, the law each carries, its wiring, what it owes, and the workstreams in backlog, open and closed.
+1. Run `spnutils workspace status` and read it whole: the members, the law each carries, its wiring, what it owes, and the workstreams by status: open, paused, backlog and closed.
 2. Read the worktree count from the same output. A worktree has an owner; one with none, or one whose branch is merged, is named now and swept before new work.
 3. Read what the workstream and the book have already decided on the ground you will touch, so the turn starts from the decisions and not from memory.
 4. Say in one line which workstream the window works in and what it does first.

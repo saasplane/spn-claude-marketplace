@@ -5,7 +5,7 @@
   "title": "Run a proof",
   "stage": "test",
   "owner": "spn-devex",
-  "version": 1,
+  "version": 2,
   "triggers": [
     "a change is ready to be proved",
     "a proof run is asked for"
@@ -55,7 +55,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/proof-run.md",
         "section": null,
-        "seen": "ee4056e5"
+        "seen": "f1704d02"
       }
     ]
   }
@@ -64,7 +64,7 @@
 
 # Run a proof
 
-`Runbook: test · spn-devex · v1`
+`Runbook: test · spn-devex · v2`
 
 A change is proved by one named run of each tier it owes.
 
