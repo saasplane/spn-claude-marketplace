@@ -15,7 +15,7 @@
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/06-modules.md",
         "section": "The rungs",
-        "seen": "10174c8d"
+        "seen": "88803e82"
       }
     ]
   }
@@ -80,7 +80,7 @@ custom domain      customer-owned               outside the zone, its own certif
 
 ## The published vocabulary — one format, in the shape the app opens (RULE.SUPPORT.INFRA.043)
 
-Written by blueprints into each **resource world's own seat**. **Every configuration rung ends in the same leaf segment, `vars`** (`RULE.SUPPORT.INFRA.054` · MUST · skill:spn-infra/implement) — the platform world at `/environments/{env}/vars`, a space at `/environments/{env}/spaces/{code}/vars`, a module's private seat at `/environments/{env}/modules/{code}/vars` (a platform-scope module's at `/platform/modules/{code}/vars`, an organization-scope one's at `/organization/modules/{code}/vars`), with `/organization/vars` and `/platform/vars` above them. **A deployment is given a module's seat only when its application's row names the module** (`RULE.SUPPORT.INFRA.157` · MUST · skill:spn-infra/implement), in the order organization, platform, environment, each after its own level's settings. The app plane — `/environments/{env}/apps/{app}/vars` and one seat per deployment beneath it at `/environments/{env}/apps/{app}/deployments/{deployment}/vars` — is dev-authored (`RULE.SUPPORT.INFRA.054` · MUST · skill:spn-infra/implement). Identity facts flat; resources as connection blocks the support shell reads directly. **Plus each installed module's purpose code** — `DMO_IDP_URL` names the purpose as the environment stands it, never the product that renders it.
+Written by blueprints into each **resource world's own seat**. **Every configuration rung ends in the same leaf segment, `vars`** (`RULE.SUPPORT.INFRA.054` · MUST · skill:spn-infra/implement) — the platform world at `/environments/{env}/vars`, a space at `/environments/{env}/spaces/{code}/vars`, a module's private seat at `/environments/{env}/modules/{code}/vars` (a platform-scope module's at `/platform/modules/{code}/vars`, an organization-scope one's at `/organization/modules/{code}/vars`), with `/organization/vars`, `/platform/vars` and the workload's `/shared/{workload}/vars` above them. **A deployment is given a module's seat only when its application's row names the module** (`RULE.SUPPORT.INFRA.157` · MUST · skill:spn-infra/implement), in the order organization, platform, environment, each after its own level's settings. The app plane — `/environments/{env}/apps/{app}/vars` and one seat per deployment beneath it at `/environments/{env}/apps/{app}/deployments/{deployment}/vars` — is dev-authored (`RULE.SUPPORT.INFRA.054` · MUST · skill:spn-infra/implement). Identity facts flat; resources as connection blocks the support shell reads directly. **Plus each installed module's purpose code** — `DMO_IDP_URL` names the purpose as the environment stands it, never the product that renders it.
 
 ```text
 {APP}_DEPLOYMENT_CODE                               which running shape of the app this is (`api`, `processor`, `web`), its row's deploymentCode: rendered, never authored in a seat; on a laptop the app's env file carries a copy, checked by `infra app up`. `{APP}_DEPLOYMENT_PLATFORM` is rendered beside it
