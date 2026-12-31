@@ -101,7 +101,7 @@ import { findWorkingDetail } from "../lib/working-detail.ts";
 import { checkCloseFormat } from "../checks/close-format.ts";
 import { checkDecidedAnchor } from "../checks/decided-anchor.ts";
 import { checkDirectionRecorded } from "../checks/direction-recorded.ts";
-import { recordsOf } from "../lib/order-records.ts";
+import { heldRecords } from "../lib/held-records.ts";
 import { checkDecidedInTodo } from "../lib/todo-list.ts";
 import { checkOpenDecisionsPut, checkOrdersLeftReady, checkReadyNamesSteps, orderRuns } from "../lib/record-reply.ts";
 import { checkChangedCommand } from "../checks/changed-command.ts";
@@ -346,7 +346,7 @@ export function runningRows(arc: string, now = Date.now(), out: Set<string> = or
  * @param mine  the workstreams this window works on; a row in any other is another window's work
  */
 export function workRuns(root: string, mine: Set<string>): boolean {
-  const records = recordsOf(root);
+  const records = heldRecords(root);
   if (records !== null && orderRuns(records, currentPerson(root))) return true;
   return openArcs(root, mine).some((arc) => {
     const data = dataOf(arc);
@@ -1863,7 +1863,7 @@ export function checkProposalRecorded(reply: string, root: string, mine: Set<str
   const folders = scoped(openWorkstreamFolders(root), mine);
   const held = new Set<string>();
   // A workstream of records holds its cards as decisions, each shown as its kind's letter and its digit id (`Q12`), as `decision raise` prints it.
-  const dataset = recordsOf(root);
+  const dataset = heldRecords(root);
   if (dataset !== null) {
     const decisions = allRecords<{ id: string; workstreamId: string; kind: string }>(dataset, "decision");
     for (const ws of folders) {
@@ -2449,7 +2449,7 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     // EVERY DIRECTION THE DEVELOPER GIVES IS A DECISION IN THE REPLY THAT QUOTES IT (F4.19): sent back once; a main window only.
     ...span({ group: "stop", action: "direction-recorded" }, () => {
       if (event.agent_id) return [];
-      const found = checkDirectionRecorded(reply, recordsOf(root));
+      const found = checkDirectionRecorded(reply, heldRecords(root));
       return found.length && alreadyTold(root, session, "direction-recorded", found[0].message) ? [] : found;
     }),
     // GATE 0, A FORM CHECK, AND GATE 2, A CLAIM OF DONE OR READY AFTER A COMMIT NO CHANGE REVIEW FOLLOWED (RULE.DEVEX.AGENT.202, .205, .206).
@@ -2504,7 +2504,7 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     ...span({ group: "stop", action: "decided-in-todo" }, () => {
       if (event.agent_id) return [];
       try {
-        const records = recordsOf(root);
+        const records = heldRecords(root);
         if (!records) return [];
         return checkDecidedInTodo(records, patchOf(root, session).turnAt).filter((one) => !alreadyTold(root, session, `once|${one.check}`, one.message));
       } catch { return []; }
@@ -2513,7 +2513,7 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     ...span({ group: "stop", action: "record-reply" }, () => {
       if (event.agent_id) return [];
       try {
-        const records = recordsOf(root);
+        const records = heldRecords(root);
         if (!records) return [];
         const promises = endsOnPromise(reply);
         const login = promises ? currentPerson(root) : null;

@@ -63,7 +63,7 @@ import { clockLine, deliveredPrompt, nextState, presenceWords, readNode, stampMe
 const ARC_NAME = new RegExp(`(?<![\\w-])(?:${ARC_PART})(?![\\w-])`);
 import { goStandings } from "./orientation.ts";
 import { recordGos, type RecordGo } from "../lib/record-lifecycle.ts";
-import { recordsOf } from "../lib/order-records.ts";
+import { heldRecords } from "../lib/held-records.ts";
 import { hearMachineFree } from "../lib/machine-free.ts";
 import { domainsFile, type DomainViews } from "../lib/domains.ts";
 
@@ -170,7 +170,7 @@ function handoverName(next: string, root: string): SessionName | null {
  * open record the developer's words name as `workstream 51`. The label is its number, padded as a folder's is, and its subject.
  */
 function recordNamed(prompt: string, root: string): { id: string; label: string; by: "prompt" | "handover" } | null {
-  const records = recordsOf(root);
+  const records = heldRecords(root);
   if (records === null) return null;
   const text = withoutDoNotTouch(prompt);
   const handed = HANDOVER_HEAD.exec(text)?.[1];
@@ -398,7 +398,7 @@ export function domainReminder(domains: DomainViews[]): string {
 export function midRunReminder(root: string, mine: Set<string>): string {
   let gos: ReturnType<typeof goStandings> = [];
   let recorded: RecordGo[] = [];
-  try { const records = recordsOf(root); recorded = records ? recordGos(records) : []; } catch { recorded = []; }
+  try { const records = heldRecords(root); recorded = records ? recordGos(records) : []; } catch { recorded = []; }
   try { if (mine.size) gos = goStandings(root, mine).filter((go) => go.running.length || go.ready.length); } catch { gos = []; }
   if (!gos.length) return recorded.length ? recordMidRun(recorded) : "";
   return `A go is running: ${gos.map((go) => `${go.workstream}/${go.lead} (${go.running.length} running, ${go.ready.length} ready)`).join(" · ")}. ` +
