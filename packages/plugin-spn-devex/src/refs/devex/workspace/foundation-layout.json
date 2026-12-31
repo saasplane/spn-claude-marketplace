@@ -302,7 +302,7 @@
             {
               "id": "B.1",
               "title": "Domains, boundaries and apps",
-              "needed": "each domain and its boundary, what comes from the platform's modules and what is the product's own, with the four-letter code of each module of its own; each thing a domain holds with its states, who moves it and what depends on it; where each value a person sees comes from; the apps by name and who each is for, as words, and which module, app and journey the first build holds",
+              "needed": "each domain and its boundary, what comes from the platform's modules and what is the product's own, with the four-letter code of each module of its own; each thing a domain holds with its states, who moves it and what depends on it; where each value a person sees comes from, and whether it is a figure or a chart; the apps by name and who each is for, as words, and which module, app and journey the first build holds, and who writes its example records",
               "waitsOn": [
                 "A.3"
               ],
