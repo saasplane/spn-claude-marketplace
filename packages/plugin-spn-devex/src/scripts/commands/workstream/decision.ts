@@ -170,6 +170,11 @@ function raiseRecord(args: string[]): number {
   // NO CARD ABOUT HOW THE WORK RUNS (RULE.DEVEX.WORKSPACE.468), unless an order of the workstream changes the agent in the builder's workspace.
   const running = runningWorkFault(workstream, card.title, "options" in card ? card.options ?? [] : [], root);
   if (running) { console.error(running); return 1; }
+  // AN IDEA OF THE AGENT'S IS ASKED ONCE (RULE.DEVEX.WORKSPACE.824): one already asked on this workstream, whatever became of it, is not raised again.
+  const plain = (text: unknown): string => String(text ?? "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const asked = kind === "SUGGESTION" && (raisedBy ?? "agent") === "agent" && !replaces.length
+    ? all<any>(records, "decision").find((one) => one.workstreamId === workstream && one.kind === "SUGGESTION" && one.raisedBy === "agent" && (plain(one.title) === plain(card.title) || plain(one.words) === plain(card.words))) : undefined;
+  if (asked) throw new UsageFault(`${decisionName(asked)} already asked this and is ${asked.status}; an idea of the agent's is asked once, and one not taken up is gone (rule 824).`);
   const one = decisionRecord(records, login, workstream, { kind, title: card.title, words: card.words, deliverableIds: deliverables, decider: words.value("decider"), raisedBy: raisedBy ?? "agent", ...(replaces.length ? { replacesIds: replaces } : {}) });
   save(records, "decision", one, login, "raise", { workstream });
   console.log(`ok · ${kind[0]}${one.id} · ${kind} OPEN`);

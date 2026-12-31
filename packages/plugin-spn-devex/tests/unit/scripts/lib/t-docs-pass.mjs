@@ -15,7 +15,7 @@ const ok = (label, condition, detail = "") => {
 
 const rows = domainTable();
 const code = rows.filter((row) => row.kind !== "docs" && row.kind !== "artifact site page");
-ok("[RULE.DEVEX.AGENT.258] every row of code owes the docs step, in the same words", code.length === 7 && code.every((row) => row.passes.includes(DOCS_PASS)), JSON.stringify(rows.map((row) => [row.kind, row.passes.includes(DOCS_PASS)])));
+ok("[RULE.DEVEX.AGENT.258] every row of code owes the docs step, in the same words", code.length === 8 && code.every((row) => row.passes.includes(DOCS_PASS)), JSON.stringify(rows.map((row) => [row.kind, row.passes.includes(DOCS_PASS)])));
 
 const backend = rowsOfFiles(["spn-x:apps/api-ts/src/modules/core/app/services/thing.service.ts"], rows);
 const both = rowsOfFiles(["spn-x:apps/api-ts/src/modules/core/app/services/thing.service.ts", "spn-x:apps/web-www-ts/src/modules/home/entry/ui/pages/Home.tsx"], rows);
@@ -41,5 +41,9 @@ ok("[RULE.DEVEX.AGENT.258] the step is dropped only with a reason", stepDrop(sec
 ok("[RULE.DEVEX.AGENT.257] a row is named by its domain, subdomain and kind", rowName(rows[0]) === "Support · Surface · website page" && rowName(rows.at(-1)) === "DevEx · docs", rows.map(rowName).join("; "));
 ok("[RULE.DEVEX.AGENT.257] a file no row holds is null, so no pass is owed for it", rowOfFile("spn-x:scripts/x.sh", rows) === null);
 
+for (const [file, row] of [["m:packages/plugin-spn-devex/src/scripts/lib/a.ts", "DevEx · agent code"], ["m:packages/plugin-spn-devex/src/refs/devex/a.md", "DevEx · agent code"], ["s:packages/support-server-ts/src/cache/a.ts", "Support · Apps · service"], ["i:blueprints/spinfrapkg.json", "Support · Infra · estate"]]) {
+  const found = rowOfFile(file);
+  ok(`[RULE.DEVEX.AGENT.258] green: ${file.split(":")[1]} falls in ${row}, and owes the docs step`, found !== null && rowName(found) === row && found.passes.includes(DOCS_PASS));
+}
 console.log(`\n${failed ? `${failed} failed` : `${total} passed`}`);
 process.exit(failed ? 1 : 0);

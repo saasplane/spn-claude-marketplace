@@ -314,6 +314,25 @@ function landedWhenDone(order: Order): { order: Order } | { fault: string } {
 }
 
 /** `order step drop`: the step is dropped with its reason as its proof; the code review and the landing are never dropped. */
+/**
+ * `order step done <id> <n> --reopen`: a step done or dropped is open again, on a reason. A review read the work as it was, so a later review that is done opens
+ * again with it. A landed or stopped order keeps its history.
+ */
+export function stepReopen(order: Order, n: number, reason: string): { order: Order; reopened: number[] } | { fault: string } {
+  if (order.status === "LANDED" || order.status === "STOPPED") return { fault: `${order.id} is ${order.status}; what is wrong goes on another order (\`change fix\`).` };
+  const step = order.steps[n - 1];
+  if (!step) return { fault: `${order.id} has no step ${n}.` };
+  if (step.status === "TODO") return { fault: `step ${n} of ${order.id} is already open.` };
+  if (!present(reason)) return { fault: "needs a `--reason`: why the step is open again." };
+  const reopened: number[] = [];
+  const steps = order.steps.map((one, i) => {
+    if (i !== n - 1 && !(i > n - 1 && one.kind === "REVIEW" && !one.text.startsWith("pass · ") && one.status === "DONE")) return one;
+    reopened.push(i + 1);
+    return { ...one, status: "TODO", by: null, at: null, proof: null, found: null };
+  });
+  return { order: { ...order, steps }, reopened };
+}
+
 export function stepDrop(order: Order, n: number, reason: string, by: string, at: string): { order: Order } | { fault: string } {
   const step = order.steps[n - 1];
   if (!step) return { fault: `${order.id} has no step ${n}.` };

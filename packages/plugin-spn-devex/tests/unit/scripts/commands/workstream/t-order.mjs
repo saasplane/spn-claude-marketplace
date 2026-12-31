@@ -5,7 +5,7 @@ import { branchRepo, workspace } from "../../../../helpers/fixture.mjs";
 import { cli } from "../../../../helpers/workstream-fixture.mjs";
 import { datasetWorkReadings, machineWorkReadings, datasetDeliveryRows } from "../../../../../src/scripts/lib/usage-rows.ts";
 import { changeStatusAfter } from "../../../../../src/scripts/lib/record-lifecycle.ts";
-import { claim, take, entryFaults, stepDone, usageLines, freshUsage, readUsage, allUsage, claimantFault, trailersFault, usageFile, briefText, briefFault, foldReport, stepDrop } from "../../../../../src/scripts/lib/order-records.ts";
+import { stepReopen, claim, take, entryFaults, stepDone, usageLines, freshUsage, readUsage, allUsage, claimantFault, trailersFault, usageFile, briefText, briefFault, foldReport, stepDrop } from "../../../../../src/scripts/lib/order-records.ts";
 
 let failed = 0;
 let total = 0;
@@ -31,6 +31,15 @@ ok("[MKT.SCRIPTS.756] green: a claim sets the runner for three days and starts t
 ok("[MKT.SCRIPTS.756] red: another's claim that holds refuses a second claim", "fault" in claim(held, "bo", now));
 ok("[MKT.SCRIPTS.756] red: a take with no reason is refused", "fault" in take(held, "bo", now, ""));
 ok("[MKT.SCRIPTS.756] green: a take with a reason moves the order", take(held, "bo", now, "ana is away").order.runner === "bo");
+
+console.log("\n=== a done step opens again with a reason");
+{
+  const done = (kind) => ({ ...step(kind), status: "DONE", by: "ana", at: "2026-12-30T00:00:00Z", proof: "ran it", found: "green" });
+  const order = { ...base, status: "RUNNING", steps: [done("WRITE"), done("REVIEW"), step("LAND")] };
+  const again = stepReopen(order, 1, "the file moved");
+  ok("[MKT.SCRIPTS.757] green: a done step is open again, and a done review after it with it", again.order.steps[0].status === "TODO" && again.order.steps[1].status === "TODO" && again.order.steps[0].proof === null && again.reopened.join() === "1,2");
+  ok("[MKT.SCRIPTS.757] red: with no reason, on an open step or on a landed order it is refused", "fault" in stepReopen(order, 1, " ") && "fault" in stepReopen(order, 3, "x") && "fault" in stepReopen({ ...order, status: "LANDED" }, 1, "x"));
+}
 
 console.log("\n=== only the claimant writes");
 ok("[MKT.SCRIPTS.756] red: an order nobody claimed takes no write", /claim it first/.test(claimantFault(base, "ana") ?? ""));
@@ -283,9 +292,18 @@ console.log("\n=== the branch is read, so no pass is missed");
   ok("[RULE.DEVEX.AGENT.258] green: with them settled the landing is recorded", landed.code === 0 && read("51-x-O1").mergeCommit === merge, landed.out);
 
   put("51-x-O2", { order: 2 });
+  const early = run("claim", "51-x-O2");
+  ok("[RULE.DEVEX.WORKSPACE.316] red: a second order of one repository is not claimed while the first runs, and the one that runs is named", early.code !== 0 && /51-x-O1 is running/.test(early.out), early.out);
+  run("hold", "51-x-O1", "--reason", "its test step waits");
   run("claim", "51-x-O2");
   const lied = (() => { repo.commit(["notes.txt"], "write\n\nOrder: 51-x-O2\n"); return review("51-x-O2", "--no-files"); })();
   ok("[RULE.DEVEX.AGENT.258] red: an order whose commits changed files cannot say it changed none", lied.code !== 0 && /notes\.txt/.test(lied.out), lied.out);
+  run("hold", "51-x-O2", "--reason", "its review was refused");
+  put("51-x-O3", { order: 3 });
+  const unasked = run("hold", "51-x-O3", "--reason", "not yet");
+  ok("[MKT.SCRIPTS.756] red: an order nobody claimed is not held without `--unclaimed`", unasked.code !== 0 && /claim it first/.test(unasked.out), unasked.out);
+  const free = run("hold", "51-x-O3", "--reason", "not yet", "--unclaimed");
+  ok("[MKT.SCRIPTS.756] green: `--unclaimed` holds it without a claim", free.code === 0 && read("51-x-O3").status === "HELD" && read("51-x-O3").runner === null, free.out);
   put("51-x-O3", { order: 3 });
   run("claim", "51-x-O3");
   const none = review("51-x-O3", "--no-files");

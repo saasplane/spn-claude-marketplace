@@ -10,6 +10,7 @@
 // are the page's `###` for it; it has no status, and its stage is counted from the change that names it and the release that ships it. A custom page holds none.
 
 import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { REVIEW_ONLY, opensToReview } from "./_shared.ts";
 import { linesFault } from "../../checks/workstream-shape.ts";
 import { DELIVERABLE_KINDS, all, nextId, oneOf, ownerFault, read, save, writer } from "../../lib/workstream-records.ts";
 
@@ -42,6 +43,7 @@ function add(args: string[]): number {
   const kind = oneOf(words.value("kind"), kindsOf(page.domain), `a ${page.domain} deliverable's kind`);
   const missing = ownerFault(records, page.workstreamId, login, "a deliverable");
   if (missing && /finds no/.test(missing)) throw new UsageFault(missing);
+  if (words.given("new") && opensToReview(records, page.workstreamId)) throw new UsageFault(`\`--new\` names a feature; ${REVIEW_ONLY}.`);
   const held = all<any>(records, "deliverable").filter((one) => one.pageId === page.id);
   const deliverable = {
     id: nextId(records, "deliverable"), isActive: true, pageId: page.id, order: held.length + 1, kind, title, isNew: words.given("new"),

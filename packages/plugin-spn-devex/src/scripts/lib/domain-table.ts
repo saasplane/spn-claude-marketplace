@@ -18,7 +18,8 @@ export type DomainRow = { domain: string; subdomain: string; kind: string; paths
 
 const spans = (cell: string): string[] => [...cell.matchAll(/`([^`]+)`/g)].map((one) => one[1]);
 const plain = (cell: string): string => cell.replace(/\*\*/g, "").trim();
-const asGlob = (path: string): string => `**/${path.replace(/\/$/, "")}/**`;
+/** A folder holds what is under it; a path whose last part has a dot and no closing slash names that file. */
+const asGlob = (path: string): string => (/\.[a-z0-9]+$/i.test(path) ? `**/${path}` : `**/${path.replace(/\/$/, "")}/**`);
 
 /** The rows of the table in a ref's text. */
 export function parseDomainTable(text: string): DomainRow[] {

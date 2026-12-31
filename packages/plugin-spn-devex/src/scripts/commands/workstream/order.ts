@@ -46,7 +46,8 @@ import { kindOf, kindsIn } from "../../lib/file-kinds.ts";
 import { entryLines, filesOf } from "../../lib/order-kinds.ts";
 import { eventWorkspace } from "../../lib/payload.ts";
 import {
-  type Entry, type Order, addEntry, briefFault, foldReport, claim, claimantFault, ensureUnion, orderDir, readOrder, readUsage, usageFile, freshUsage, recordsOf, stepDone, stepDrop, take, usageLines, usageStage, writeOrder, newOrder, ordersOf, stepAdd, withPasses, isCodeReview, saysNoFiles } from "../../lib/order-records.ts";
+  type Entry, type Order, addEntry, briefFault, foldReport, claim, claimantFault, ensureUnion, orderDir, readOrder, readUsage, usageFile, freshUsage, recordsOf, stepDone, stepDrop, take, usageLines, usageStage, writeOrder, newOrder, ordersOf, stepAdd, withPasses, isCodeReview, saysNoFiles, stepReopen,
+} from "../../lib/order-records.ts";
 
 const readJsonSafe = (path: string): any => { try { return JSON.parse(readFileSync(path, "utf8")); } catch { return null; } };
 
@@ -147,9 +148,17 @@ function stepAddRun(args: string[]): number {
   return 0;
 }
 
+/** Orders of one repository share one branch in one checkout, so they take turns (RULE.DEVEX.WORKSPACE.316): the one that runs is named. */
+function turnFault(records: string, order: Order): string | null {
+  const workstream = order.id.replace(/-O\d+$/, "");
+  const running = ordersOf(records, workstream).filter((id) => id !== order.id).map((id) => readOrder(records, id))
+    .find((other) => other !== null && other.isActive !== false && other.status === "RUNNING" && other.repo === order.repo);
+  return running ? `${order.id} changes ${order.repo}, where ${running.id} is running; orders of one repository take turns (RULE.DEVEX.WORKSPACE.316): land it, or \`order hold ${running.id}\`.` : null;
+}
+
 /** Refuses the start of an order whose turn has not come (RULE.DEVEX.WORKSPACE.813), or that is held for a decision (RULE.DEVEX.WORKSPACE.459). One already running keeps its claim. */
 const inTurn = (records: string, order: Order): Order => {
-  const fault = order.status === "PLANNED" || order.status === "HELD" ? decisionHoldFault(records, order) ?? waitFault(records, order) ?? coreFault(records, order) : null;
+  const fault = order.status === "PLANNED" || order.status === "HELD" ? decisionHoldFault(records, order) ?? waitFault(records, order) ?? coreFault(records, order) ?? turnFault(records, order) : null;
   if (fault) throw new UsageFault(fault);
   return order;
 };
@@ -198,11 +207,16 @@ function takeRun(args: string[]): number {
 }
 
 const stop = (status: "HELD" | "STOPPED") => (args: string[]): number => {
-  const words = readWords(args, { reason: VALUE });
+  const words = readWords(args, { reason: VALUE, unclaimed: FLAG });
   const { records, login } = where();
   const before = orderNamed(records, words.paths[0]);
   if (!words.value("reason")) throw new UsageFault("needs a `--reason`.");
-  claimedBy(before, login);
+  // AN ORDER NOBODY CLAIMED is held or stopped by the workstream's owner without claiming it first.
+  if (words.given("unclaimed")) {
+    if (before.runner !== null) throw new UsageFault(`${before.id} is ${before.runner}'s; leave \`--unclaimed\` out.`);
+    const owner = workstreamOf(records, before.id.replace(/-O\d+$/, ""))?.owner ?? null;
+    if (owner !== null && owner !== login) throw new UsageFault(`${before.id} is nobody's yet, and its workstream is ${owner}'s: only ${owner} ${status === "HELD" ? "holds" : "stops"} it unclaimed.`);
+  } else claimedBy(before, login);
   if (before.status === "LANDED" || before.status === "STOPPED") throw new UsageFault(`${before.id} is ${before.status}.`);
   const order = { ...before, status: status as string, claimedUntil: status === "STOPPED" ? null : before.claimedUntil };
   saved(records, order, login, status === "HELD" ? "hold" : "stop", { reason: words.value("reason") });
@@ -289,13 +303,22 @@ function branchGate(root: string, records: string, login: string, order: Order, 
 
 function stepRun(args: string[]): number {
   if (args[0] === "add") return stepAddRun(args);
-  const words = readWords(args, { proof: VALUE, reason: VALUE, lens: VALUE, by: VALUE, result: VALUE, branch: VALUE, base: VALUE, head: VALUE, merge: VALUE, commit: VALUE, review: VALUE, found: VALUE, "no-files": FLAG });
+  const words = readWords(args, { proof: VALUE, reason: VALUE, lens: VALUE, by: VALUE, result: VALUE, branch: VALUE, base: VALUE, head: VALUE, merge: VALUE, commit: VALUE, review: VALUE, found: VALUE, "no-files": FLAG, reopen: FLAG });
   const [verb, id, number] = words.paths;
   if (verb !== "done" && verb !== "drop") throw new UsageFault("takes `add <order-id>`, `done <order-id> <n>` or `drop <order-id> <n>`.");
   const n = Number(number);
   if (!Number.isInteger(n) || n < 1) throw new UsageFault("needs the step's number, counted from 1.");
   const { root, records, login } = where();
   const order = orderNamed(records, id);
+  if (words.given("reopen")) {
+    if (verb !== "done") throw new UsageFault("`--reopen` goes with `step done <order-id> <n> --reason <why>`.");
+    claimedBy(order, login);
+    const why = words.value("reason")?.trim();
+    const { order: next, reopened } = must(stepReopen(order, n, why ?? ""));
+    saved(records, next, login, "step reopen", { step: n, reason: why });
+    console.log(`ok · ${order.id} step ${reopened.join(", ")} open again`);
+    return 0;
+  }
   // A REVIEW IS READ BY SOMEONE WHO DID NOT DO THE WORK (RULE.DEVEX.WORKSPACE.812): another login records their own, or the claimant names the reader with `--by`.
   const reviewing = verb === "done" && order.steps[n - 1]?.kind === "REVIEW";
   if (words.given("by") && !reviewing) throw new UsageFault("`--by` names the reader of a REVIEW step; any other step is its claimant's.");
@@ -424,8 +447,8 @@ export const actions: Record<string, Action> = {
   after: { describe: "change what an order waits on, with the person's words that move it", usage: "<order-id> --on <order-id>,…|none --words <text>", run: afterRun },
   claim: { describe: "claim an order for three days; refused while an order it waits on has not landed", usage: "<order-id>", run: claimRun },
   take: { describe: "take an order another holds, with the reason", usage: "<order-id> --reason <why>", run: takeRun },
-  hold: { describe: "hold an order while an ask changes what it builds", usage: "<order-id> --reason <why>", run: stop("HELD") },
-  stop: { describe: "stop an order cut short", usage: "<order-id> --reason <why>", run: stop("STOPPED") },
+  hold: { describe: "hold an order while an ask changes what it builds", usage: "<order-id> --reason <why> [--unclaimed]", run: stop("HELD") },
+  stop: { describe: "stop an order cut short", usage: "<order-id> --reason <why> [--unclaimed]", run: stop("STOPPED") },
   entry: { describe: "add a patch entry (PLANNED, WRITTEN, TRANSFORM or GENERATE) with the line on why it took that form", usage: "add <order-id> --kind <kind> --form-reason <why> [--repo --path --operation --reason --deliverable --script --input --scope --dry-run-report --command]", run: entryRun },
   step: { describe: "add an approved line of a decision as a step, before the review; mark a step done with its proof (REVIEW records the review of a reader who did not do the work, LAND the merge commit), or drop it with its reason", usage: "add <order-id> --words <text> --decision <id> [--kind WRITE|GENERATE|TEST|PROVE] | done|drop <order-id> <n> --proof <how checked> --found <what was found> | --reason <text> [--lens --by <reader> --review <file> --branch --base --head --merge --commit <repo>=<sha>] [--no-files]", run: stepRun },
   brief: { describe: "write a helper's brief from the order's steps and patch entries, with its model and limits", usage: "<order-id> --model <model> --limits <text>", run: briefRun },

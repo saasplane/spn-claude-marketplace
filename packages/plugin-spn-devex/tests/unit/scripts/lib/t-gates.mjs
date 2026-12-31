@@ -22,7 +22,7 @@ const put = (type, id, body) => { mkdirSync(join(records, `workstreams-${type}`)
 
 console.log("\n=== the passes a file's row owes are steps");
 const rows = domainTable();
-ok("[RULE.DEVEX.AGENT.258] green: the table is read from the ref, each row with its passes", rows.length === 9 && rows.every((row) => row.passes.length), JSON.stringify(rows.map((one) => [one.kind, one.passes.length])));
+ok("[RULE.DEVEX.AGENT.258] green: the table is read from the ref, each row with its passes", rows.length === 10 && rows.every((row) => row.passes.length), JSON.stringify(rows.map((one) => [one.kind, one.passes.length])));
 const areas = rowsOfFiles(["spn-x:apps/web-www-ts/src/modules/home/entry/ui/pages/Home.tsx"]);
 ok("[RULE.DEVEX.AGENT.257] green: a website's page is the website row, not a general app screen", areas.map((one) => one.kind).join() === "website page", JSON.stringify(areas.map((one) => one.kind)));
 const base = { ...newOrder("1", "1", 1, { title: "t", repo: "spn-x" }), status: "RUNNING", runner: "ana" };
@@ -55,6 +55,8 @@ put("order", "1-O1", { ...base, order: 1, changeId: "1", steps: [{ kind: "WRITE"
 ok("[RULE.DEVEX.WORKSPACE.823] red: a turn that ends on a promise with a step waiting is sent back", checkOrdersLeftReady(records, "ana", true).length === 1);
 ok("[RULE.DEVEX.WORKSPACE.823] red: ready said with a step open, and a dropped step unnamed, are both said", checkReadyNamesSteps(records, "1-O1 is ready.").map((one) => one.check).join() === "ready-open-steps,ready-dropped-steps");
 ok("[RULE.DEVEX.WORKSPACE.823] green: a ready claim is said while work runs, never held for a later reply", splitFindings(checkReadyNamesSteps(records, "1-O1 is ready."), true).held.length === 0);
+ok("[RULE.DEVEX.WORKSPACE.823] red: `all of it is ready` is read against the window's workstream", checkReadyNamesSteps(records, "All of it is ready.", new Set(["1"])).some((one) => /1-O1 step 1/.test(one.message)));
+ok("[RULE.DEVEX.WORKSPACE.823] green: and against no workstream the window does not hold", checkReadyNamesSteps(records, "All of it is ready.").length === 0 && checkReadyNamesSteps(records, "All of it is not ready yet.", new Set(["1"])).length === 0);
 ok("[RULE.DEVEX.WORKSPACE.823] green: a reply that names no order is left alone", checkReadyNamesSteps(records, "The page is ready.").length === 0 && checkReadyNamesSteps(records, "1-O1 is not ready.").length === 0);
 for (const id of ["2", "3", "4", "5"]) put("decision", id, { workstreamId: "1", status: "OPEN", title: `q${id}` });
 ok("[RULE.DEVEX.WORKSPACE.544] red: four open decisions in a reply are sent back with the ones to hold", /hold Q5/.test(checkOpenDecisionsPut(records, "Answer Q2, Q3, Q4 and Q5.")[0]?.message ?? ""));

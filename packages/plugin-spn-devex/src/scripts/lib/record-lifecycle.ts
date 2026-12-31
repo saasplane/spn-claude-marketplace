@@ -307,7 +307,8 @@ export function moveOrders(records: string, workstream: string, from: "RUNNING" 
   for (const id of ordersOf(records, workstream)) {
     const order = readOrder(records, id);
     if (order === null || order.status !== from || !only(order)) continue;
-    writeOrder(records, { ...order, status: to }, by, to === "HELD" ? "hold" : "resume", { reason, from: "go" });
+    // An order held before anyone claimed it goes back to PLANNED.
+    writeOrder(records, { ...order, status: to === "RUNNING" && order.runner === null ? "PLANNED" : to }, by, to === "HELD" ? "hold" : "resume", { reason, from: "go" });
     moved.push(id);
   }
   return moved;
