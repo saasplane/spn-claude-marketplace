@@ -246,7 +246,7 @@ export function writeCatalogue(root, kpis, { org = `fixture${catalogues += 1}` }
   const dir = join(repo, "data", "datasets", `${org}-org`);
   mkdirSync(join(dir, "records", "workspace-kpi"), { recursive: true });
   writeFileSync(join(repo, "spn.devex.repo.json"), JSON.stringify({ mtype: "WORKSPACE" }));
-  writeFileSync(join(dir, "dataset.json"), `${JSON.stringify({ code: `${org}-org`, name: "Fixture workspace", description: "The fixture's KPI catalogue.", referenceDate: null, isActive: true }, null, 2)}\n`);
+  writeFileSync(join(dir, "dataset.json"), `${JSON.stringify({ code: `${org}-org`, name: "Fixture workspace", datasetType: "CONTRACT", version: "1.0.0", description: "The fixture's KPI catalogue.", referenceDate: null, owner: "FOUNDATION", isActive: true }, null, 2)}\n`);
   writeFileSync(join(dir, "definitions.json"), readFileSync(join(import.meta.dirname, "..", "fixtures", "workspace-dataset-definitions.json"), "utf8"));
   for (const one of kpis) {
     const word = one.code.split(".").pop().toLowerCase();

@@ -18,7 +18,8 @@ import {
   approachOf, arcIdsOf, arcRepos, blockAt, cardHtml, fromWorkstream, isDataLayout, readArc, readQuestions, workspaceOf, workstreamAround,
 } from "../lib/workstream.ts";
 import { isBuilderWorkspace } from "../lib/builder.ts";
-import { ordersOf, readOrder, recordsOf } from "../lib/order-records.ts";
+import { heldRecords } from "../lib/held-records.ts";
+import { ordersOf, readOrder } from "../lib/order-records.ts";
 import { runsTheWork } from "./how-it-runs.ts";
 import { ARC_ID, SIGNS, cardName, raisedCardFaults, type Card, type Question, type Suggestion } from "../lib/workstream-schema.ts";
 import { existsSync } from "node:fs";
@@ -110,9 +111,9 @@ export function cardsDiffer(ws: string, records: readonly Question[] = readQuest
 /** The repository whose work makes the agent the subject. */
 const AGENT_REPO = "spn-claude-marketplace";
 
-/** Whether an order of the workstream, in the records, is in the marketplace. The dataset's workstream id is the number alone. */
+/** Whether an order of the workstream, in the records of the branch that holds it, is in the marketplace. The dataset's workstream id is the number alone. */
 function orderReaches(root: string, workstream: string): boolean {
-  const records = recordsOf(root);
+  const records = heldRecords(root);
   const number = Number(/^\d+/.exec(workstream)?.[0] ?? NaN);
   if (records === null || !Number.isFinite(number)) return false;
   return ordersOf(records, String(number)).some((id) => {

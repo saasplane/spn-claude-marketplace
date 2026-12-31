@@ -4,6 +4,7 @@
     "name": "Person",
     "description": "A person of the workspace: their sign-in login and name. Read by: the seats of every function; a team's lead and members.",
     "isActive": true,
+    "definitionType": "FIELD",
     "item": {
       "titleFieldCode": "name",
       "descriptionFieldCode": null,
@@ -11,16 +12,63 @@
       "mediaFieldCode": null,
       "sortFieldCode": null
     },
-    "fields": [],
-    "mtype": "CONTRACT",
-    "contract": "SPDSTWorkspacePerson"
+    "fields": [
+      {
+        "field": {
+          "mtype": "TEXT",
+          "code": "login",
+          "label": "Login",
+          "shortLabel": null,
+          "info": null,
+          "description": null,
+          "isRequired": true,
+          "requiredMessage": null,
+          "placeholder": null,
+          "defaultValue": null,
+          "control": "INPUT",
+          "minLength": null,
+          "maxLength": null,
+          "pattern": null,
+          "patternMessage": null
+        },
+        "filter": null,
+        "isSortable": true,
+        "isDisplayed": true,
+        "groupName": null,
+        "isActive": true
+      },
+      {
+        "field": {
+          "mtype": "TEXT",
+          "code": "name",
+          "label": "Name",
+          "shortLabel": null,
+          "info": null,
+          "description": null,
+          "isRequired": true,
+          "requiredMessage": null,
+          "placeholder": null,
+          "defaultValue": null,
+          "control": "INPUT",
+          "minLength": null,
+          "maxLength": null,
+          "pattern": null,
+          "patternMessage": null
+        },
+        "filter": null,
+        "isSortable": true,
+        "isDisplayed": true,
+        "groupName": null,
+        "isActive": true
+      }
+    ]
   },
   {
     "code": "WORKSPACE_KPI",
     "name": "KPI",
     "description": "One measure a goal names, by its id, which is its code: `KPI.LEADTIME` for an organization KPI, the module code for a product's (`HIR.HIRETIME`). It holds its name, what it measures, its unit, which way is better, the function that owns it and where its figure is read from (the contract's `SPDSTWorkspaceKpi`). Its readings are in the insights dataset.",
     "isActive": true,
-    "mtype": "CONTRACT",
+    "definitionType": "CONTRACT",
     "contract": "SPDSTWorkspaceKpi",
     "layout": "PER_RECORD",
     "partitionBy": null,
