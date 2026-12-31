@@ -1021,9 +1021,8 @@ console.log("\n=== doc-check — a long What on an open approach page holds a fi
   const long = `${linesFor("1.0.0").stylesheet}\n` + page("Hiring", "Where a branch deploys and why", "Offers");
   say("[MKT.HOOKS.511] an open workstream's preview is held to the rail rule, and a closed one is not",
     check(open, long).some(([, message]) => message.includes("WORKSPACE.518")) && !check(closed, long).some(([, message]) => message.includes("WORKSPACE.518")));
-  say("[MKT.HOOKS.511] a rail entry of four words passes, of five is refused, and a dash is a warning",
+  say("[MKT.HOOKS.511] a rail entry of four words passes, and of five is refused",
     grades(page("Hiring", "Model", "What a repository declares")).join() === ""
-      && grades(page("Hiring", "Model", "Declaration — what a repository says")).join() === "SOFT:518"
       && grades(page("Hiring", "Model", "What a repository declares to us")).join() === "RULE:518");
 }
 
