@@ -316,6 +316,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **One `spn-devex check [<path>]` runs every check owed for the path and prints one list** (`RULE.DEVEX.WORKSPACE.795` · MUST · skill:spn-devex/build)
 - **A site appears when its facts exist, and the agent advises when to open one** (`RULE.DEVEX.WORKSPACE.815` · MUST · skill:spn-devex/build)
 - **A capability page names a type and never writes it out** (`RULE.DEVEX.WORKSPACE.816` · MUST · skill:spn-devex/build)
+- **You pick a domain's icon and hue by what the domain is about** (`RULE.DEVEX.WORKSPACE.817` · MUST · skill:spn-devex/build)
 - **Each standard measure has one word, and a lens file, a goal and a report use that word and no other for it** (`RULE.SUPPORT.ANALYTICS.020` · MUST · skill:spn-devex/build)
 - **A target lives in Product › Goals, as [RULE.SUPPORT.PRODUCT.021](../../01-product/08-goals/01-goals.md) says, and Lifecycle › Measure reads the measure against it; a budget, which is no target, is the catalogue's** (`RULE.SUPPORT.ANALYTICS.023` · MUST · skill:spn-devex/build)
 - **A dataset's labels, option names and record type names use the words an end user would use, never modelling words.** (`RULE.SUPPORT.APPS.355` · MUST · skill:spn-devex/build)
