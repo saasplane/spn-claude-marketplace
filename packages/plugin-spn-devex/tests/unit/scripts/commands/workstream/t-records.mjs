@@ -93,6 +93,8 @@ console.log("\n=== the commands write the dataset");
   const overview = ana("overview", "write", "51", "--goal", "Find a record fast", "--done-when", "p95 under 300 ms", "--kpis", "SRC.LATENCY", "--how", "SRC.LATENCY=A search reads one index so it answers fast", "--file", file("ov.md", body));
   ok("[MKT.SCRIPTS.760] green: overview write writes the Overview under the workstream's id, its body by reference, and one Measure", overview.code === 0
     && rec("workstreams-overview", "51").goal === "Find a record fast" && rec("workstreams-overview", "51").body === "file:body.md" && rec("workstreams-measure", "1").kpiId === "SRC.LATENCY", overview.out);
+  ok("[MKT.SCRIPTS.760] green: overview write names the products the workstream is for, and leaves the member out where none is given", !("productIds" in rec("workstreams-workstream", "51"))
+    && ana("overview", "write", "51", "--products", "atelier,studio").code === 0 && rec("workstreams-workstream", "51").productIds.join() === "atelier,studio");
   ok("[MKT.SCRIPTS.760] red: only the owner writes the Overview", bo("overview", "write", "51", "--goal", "g").code !== 0);
   ok("[MKT.SCRIPTS.760] red: a KPI the catalogue lacks is refused", ana("overview", "write", "51", "--kpis", "NOPE.X", "--how", "NOPE.X=A b so c").code !== 0);
 
@@ -158,8 +160,41 @@ console.log("\n=== the commands write the dataset");
   ok("[MKT.SCRIPTS.757] red: an order names its repository, a change the dataset holds and orders of its workstream", [ana("order", "add", changeId), ana("order", "add", "99", "--repo", "spn-y"), ana("order", "add", changeId, "--repo", "spn-y", "--after", "51-O9")].every((one) => one.code !== 0)
     && !existsSync(join(records, "workstreams-order", "51-O3.json")));
   const picked = /Q(\d+)/.exec(ana("decision", "raise", "51", "--kind", "QUESTION", "--title", "Index store", "--words", "Where does the index live?").out)?.[1];
-  ana("decision", "answer", picked, "--words", "keep it beside the records", "--choice", "Beside the records");
-  ok("[MKT.SCRIPTS.762] green: the option a person chose is written on its decision", rec("workstreams-decision", picked).choice === "Beside the records", JSON.stringify(rec("workstreams-decision", picked)));
+  ok("[RULE.DEVEX.WORKSPACE.792] red: a question in words alone takes no --choice, and stays open", ana("decision", "answer", picked, "--words", "keep it beside the records", "--choice", "A").code !== 0 && rec("workstreams-decision", picked).status === "OPEN");
+  {
+    const template = JSON.parse(ana("decision", "raise", "51", "--template").out);
+    const whole = { title: "Index store", what: "Where does the index live?", why: "A reader waits on it.", viewsLead: "Two roles were asked what breaks first.",
+      views: [{ lens: "server-dev", text: "One store is one thing to run." }, { lens: "INFRA", text: "A second store is a second bill." }],
+      options: [{ key: "A", does: "Beside the records", costs: "A larger database", leaveIt: true, code: "store: 'db'" }, { key: "B", title: "Its own engine", does: "An engine of its own holds it.", costs: "One more service" }],
+      recommended: { key: "A", reason: "it is enough for now", scope: "CORE" }, preview: { today: "store: null", reason: "only the store differs" } };
+    ok("[RULE.DEVEX.WORKSPACE.792] green: --template on a workstream of records prints the record's card, every part", ["title", "what", "why", "viewsLead", "views", "options", "recommended", "preview"].every((part) => part in template) && !("signs" in template));
+    const bare = ana("decision", "raise", "51", "--kind", "QUESTION", "--file", file("bare.json", JSON.stringify({ title: "Bare", what: "Which?", options: [{ key: "A", does: "x" }], views: [{ lens: "nobody", text: "y" }] })));
+    ok("[RULE.DEVEX.WORKSPACE.792] red: a card with parts missing is refused once, naming them all", bare.code !== 0 && ["`why`", "two `options`", "`costs`", "`recommended`", "lens", "`viewsLead`"].every((part) => bare.out.includes(part)), bare.out);
+    const raised = ana("decision", "raise", "51", "--kind", "QUESTION", "--file", file("card.json", JSON.stringify(whole)));
+    const id = /Q(\d+)/.exec(raised.out)?.[1];
+    const held = rec("workstreams-decision", id);
+    ok("[RULE.DEVEX.WORKSPACE.792] green: the card is written whole on the decision, its words the question", raised.code === 0 && held.words === whole.what && held.card.why === whole.why && held.card.viewsLead === whole.viewsLead
+      && held.card.views[0].lens === "SERVER_DEV" && held.card.options[0].title === "Beside the records" && held.card.options[0].isLeaveIt === true && held.card.options[1].code === null && held.card.preview.today === "store: null", JSON.stringify(held));
+    ok("[RULE.DEVEX.WORKSPACE.792] green: and printed, with its views, options, costs and recommendation", ["Two roles were asked", "SERVER_DEV: One store", "B · Its own engine", "Costs: One more service", "Recommended: A"].every((part) => raised.out.includes(part)), raised.out);
+    const wrong = ana("decision", "answer", id, "--words", "the third", "--choice", "C");
+    ok("[RULE.DEVEX.WORKSPACE.792] red: a --choice that is none of its options is refused, naming them", wrong.code !== 0 && /A, B/.test(wrong.out) && rec("workstreams-decision", id).status === "OPEN", wrong.out);
+    ok("[MKT.SCRIPTS.762] red: a page of another workstream, or none, is not where an answer is written", ana("decision", "answer", id, "--words", "beside", "--choice", "A", "--written-in", "999").code !== 0 && rec("workstreams-decision", id).status === "OPEN");
+    ok("[MKT.SCRIPTS.762] green: the option a person chose is written on its decision by its key, with the pages the answer is written into", ana("decision", "answer", id, "--words", "keep it beside the records", "--choice", "A", "--written-in", `51,${pageId}`).code === 0
+      && rec("workstreams-decision", id).choice === "A" && rec("workstreams-decision", id).writtenInIds.join() === `51,${pageId}`, JSON.stringify(rec("workstreams-decision", id)));
+    const later = ana("decision", "land", decId, "--in", "51");
+    ok("[MKT.SCRIPTS.762] green: a page written after the answer is named by `decision land --in`, once", later.code === 0 && ana("decision", "land", decId, "--in", "51").code === 0 && rec("workstreams-decision", decId).writtenInIds.join() === "51", later.out);
+    ok("[MKT.SCRIPTS.762] red: an open decision is written into no page", ana("decision", "land", picked, "--in", "51").code !== 0);
+    const choice = ana("decision", "raise", "51", "--kind", "QUESTION", "--title", "Where it runs", "--words", "Do we run it here or in the cloud?");
+    ok("[RULE.DEVEX.WORKSPACE.792] green: a question whose words offer a choice and hold no options is raised, and told so", choice.code === 0 && /no options/.test(choice.out) && !/no options/.test(ana("decision", "raise", "51", "--kind", "QUESTION", "--title", "Size", "--words", "How large is it today?").out), choice.out);
+    ok("[RULE.DEVEX.WORKSPACE.792] green: a record in words alone names no card member, which an older Support refuses", !("card" in rec("workstreams-decision", picked)) && !("writtenInIds" in rec("workstreams-decision", picked)));
+    const s1 = /S(\d+)/.exec(ana("decision", "raise", "51", "--kind", "SUGGESTION", "--title", "Fill from a file", "--words", "Read the index from a file.").out)?.[1];
+    const s2 = /S(\d+)/.exec(ana("decision", "raise", "51", "--kind", "SUGGESTION", "--title", "Exact variants", "--words", "Match one variant.").out)?.[1];
+    const none = ana("decision", "state", "set", `S${s1}`, "parked", "--words", "until a shop asks");
+    ok("[RULE.DEVEX.WORKSPACE.792] green: a suggestion parked with no deliverable is parked, and told Deferred lists it under Other", none.code === 0 && /Other/.test(none.out) && rec("workstreams-decision", s1).status === "PARKED", none.out);
+    const named = ana("decision", "state", "set", `S${s2}`, "parked", "--words", "until a shop asks", "--deliverable", delId);
+    ok("[RULE.DEVEX.WORKSPACE.792] green: one parked with its deliverable holds it", named.code === 0 && !/Other/.test(named.out) && rec("workstreams-decision", s2).deliverableIds.join() === delId, named.out);
+    ok("[RULE.DEVEX.WORKSPACE.792] red: --deliverable is taken only with parked", ana("decision", "state", "set", s2, "dropped", "--words", "x", "--deliverable", delId).code !== 0);
+  }
   const unwanted = idOf(ana("change", "add", "51", "--reach", "EVERYONE", "--words", "a nightly rebuild", "--impact", "ADDITIVE").out, "change");
   const droppedChange = ana("change", "drop", unwanted, "--reason", "the index builds on each write");
   ok("[MKT.SCRIPTS.762] green: a change says who it is for, and a dropped one is DROPPED with its reason", droppedChange.code === 0 && rec("workstreams-change", unwanted).reach === "EVERYONE"

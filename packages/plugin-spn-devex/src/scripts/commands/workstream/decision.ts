@@ -13,10 +13,12 @@
 //   spn-devex workstream decision raise <workstream>[/<arc>] --kind QUESTION|SUGGESTION --file <card.json> | --template | --words "…"
 //   spn-devex workstream decision add <workstream>[/<arc>] --kind QUESTION --answered --words "…" --binds Q<n>      what you told, a question recorded already answered
 //   spn-devex workstream decision add <workstream>[/<arc>] --file <file>                                            several at once: lines `quote | binds`
-//   spn-devex workstream decision answer <Q<n>|decision-id> --key A --words "…" [--entries E7,E9]
+//   spn-devex workstream decision answer <Q<n>> --key A --words "…" [--entries E7,E9]
+//   spn-devex workstream decision answer <decision-id> --words "…" [--choice A] [--written-in <page-id>,…]           a decision of the dataset, by the key of an option of its card
 //   spn-devex workstream decision drop <Q<n>|S<n>|decision-id> --words "…" [--by <new>]                              the one verb that removes
 //   spn-devex workstream decision state set <S<n>|decision-id> shaped|decided|parked|dropped [--words "…"]
 //   spn-devex workstream decision reach <decision-id>                     the orders of the dataset a decision reaches; a verb that replaces an answer prints it too
+//   spn-devex workstream decision land <decision-id> --in <page-id>,…      the pages an answer of the dataset is written into; the workstream's own id is its Overview
 //   spn-devex workstream decision land <Q<n>|S<n>> --in <doc>[#line]      cite · show · brief · edit · list
 //   spn-devex workstream decision write <workstream>/<arc> --said "…" --because rule|book|code|purpose --ref <file[:line]> --reverse "…"
 //   spn-devex workstream decision list <workstream>/<arc> --calls
@@ -35,6 +37,7 @@ import { recordsOf } from "../../lib/order-records.ts";
 import { arcNamed } from "./_shared.ts";
 import { runningWorkFault } from "../../checks/questions.ts";
 import { DECISION_KINDS, all, deciderFault, listFrom, must, nextId, oneOf, parseTold, read, save, workstreamOf, writer, datasetFault, outsideFault, lensesOwed, decisionId, decisionIdsFrom, decisionName } from "../../lib/workstream-records.ts";
+import { type DecisionCard, RECORD_CARD_TEMPLATE, cardLines, choiceFault, readsAsChoice, recordCardFrom } from "../../lib/decision-card.ts";
 import { contextFrom } from "../../lib/window.ts";
 import { reachLines, replacedLines } from "../../lib/decision-reach.ts";
 import { LIST_STATES, addAnswered, brief as briefQuestion, cite as citeQuestion, land as landQuestion, questionLines, raise as raiseQuestion, settle, show as showQuestion, recordNamed } from "./_question.ts";
@@ -122,14 +125,20 @@ export const decisionRecord = (records: string, login: string, workstream: strin
   raisedBy: login, deliverableIds: [], raisedAt: new Date().toISOString(), decidedAt: null, ...over,
 });
 
-/** A card file's title and words for a workstream of records: its title, and its why, which is what the record holds of a card. */
-function cardOf(file: string): { title: string; words: string; options?: string[] } {
-  let card: { title?: string; why?: string; options?: { does?: string }[] };
-  try { card = JSON.parse(readFileSync(resolve(file), "utf8")); } catch { throw new UsageFault(`reads no JSON at \`${file}\`.`); }
-  const title = typeof card.title === "string" ? card.title.trim() : "";
-  const words = typeof card.why === "string" ? card.why.trim() : "";
-  if (!title || !words) throw new UsageFault(`reads no \`title\` or no \`why\` in \`${file}\`.`);
-  return { title, words, options: Array.isArray(card.options) ? card.options.map((option) => String(option?.does ?? "")) : [] };
+/** A card file for a workstream of records: its title, its words and its card, or one refusal naming every part it is missing (RULE.DEVEX.WORKSPACE.792). */
+function cardOf(file: string): { title: string; words: string; card: DecisionCard | null } {
+  let value: unknown;
+  try { value = JSON.parse(readFileSync(resolve(file), "utf8")); } catch { throw new UsageFault(`reads no JSON at \`${file}\`.`); }
+  const read = recordCardFrom(value);
+  if ("faults" in read) throw new UsageFault(`refuses the card in \`${file}\`: ${read.faults.join("; ")}. \`decision raise <workstream> --template\` prints a complete one.`);
+  return read;
+}
+
+/** The pages an answer is written into, refusing one that is not the workstream's own: a page's id, or the workstream's own id for its Overview. */
+function pagesNamed(records: string, workstream: string, value: string | null): string[] {
+  const pages = [...new Set(listFrom(value))];
+  for (const page of pages) if (page !== workstream && read<any>(records, "page", page)?.workstreamId !== workstream) throw new UsageFault(`finds no page \`${page}\` on workstream ${workstream}: name a page by its id, or ${workstream} for the Overview.`);
+  return pages;
 }
 
 /** THE ORDERS A REPLACED ANSWER REACHES, said by the command that replaces it, so they are not forgotten (RULE.DEVEX.WORKSPACE.459). It holds none of them. */
@@ -151,7 +160,7 @@ function raiseRecord(args: string[]): number {
   const words = readWords(args, { kind: VALUE, title: VALUE, words: VALUE, file: VALUE, deliverable: VALUE, decider: VALUE, "raised-by": VALUE, replaces: VALUE, template: FLAG });
   const [workstream] = words.paths;
   if (!workstream) throw new UsageFault("needs a workstream, as its dataset id.");
-  const card = words.value("file") ? cardOf(words.value("file")!) : { title: words.value("title")?.trim() ?? "", words: words.value("words")?.trim() ?? "" };
+  const card = words.value("file") ? cardOf(words.value("file")!) : { title: words.value("title")?.trim() ?? "", words: words.value("words")?.trim() ?? "", card: null };
   if (!card.title || !card.words) throw new UsageFault("needs `--title` and `--words`, or `--file <card.json>`: what the decision is called and the words it is raised in.");
   const { root, records, login } = writer();
   const retired = linesFault("decision", { title: card.title, words: card.words });
@@ -168,16 +177,18 @@ function raiseRecord(args: string[]): number {
   const outside = outsideFault(records, workstream, "decision", replaces);
   if (outside) throw new UsageFault(outside);
   // NO CARD ABOUT HOW THE WORK RUNS (RULE.DEVEX.WORKSPACE.468), unless an order of the workstream changes the agent in the builder's workspace.
-  const running = runningWorkFault(workstream, card.title, "options" in card ? card.options ?? [] : [], root);
+  const running = runningWorkFault(workstream, card.title, card.card?.options.map((option) => option.does) ?? [], root);
   if (running) { console.error(running); return 1; }
   // AN IDEA OF THE AGENT'S IS ASKED ONCE (RULE.DEVEX.WORKSPACE.824): one already asked on this workstream, whatever became of it, is not raised again.
   const plain = (text: unknown): string => String(text ?? "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   const asked = kind === "SUGGESTION" && (raisedBy ?? "agent") === "agent" && !replaces.length
     ? all<any>(records, "decision").find((one) => one.workstreamId === workstream && one.kind === "SUGGESTION" && one.raisedBy === "agent" && (plain(one.title) === plain(card.title) || plain(one.words) === plain(card.words))) : undefined;
   if (asked) throw new UsageFault(`${decisionName(asked)} already asked this and is ${asked.status}; an idea of the agent's is asked once, and one not taken up is gone (rule 824).`);
-  const one = decisionRecord(records, login, workstream, { kind, title: card.title, words: card.words, deliverableIds: deliverables, decider: words.value("decider"), raisedBy: raisedBy ?? "agent", ...(replaces.length ? { replacesIds: replaces } : {}) });
+  const one = decisionRecord(records, login, workstream, { kind, title: card.title, words: card.words, deliverableIds: deliverables, decider: words.value("decider"), raisedBy: raisedBy ?? "agent", ...(card.card ? { card: card.card } : {}), ...(replaces.length ? { replacesIds: replaces } : {}) });
   save(records, "decision", one, login, "raise", { workstream });
   console.log(`ok · ${kind[0]}${one.id} · ${kind} OPEN`);
+  if (card.card) for (const line of cardLines(card.card)) console.log(line);
+  else if (kind === "QUESTION" && readsAsChoice(card.words)) console.log("Note: its words offer a choice and it holds no options, so its page shows no costs and no recommendation. Drop it and raise it with `--file <card.json>` (`--template` prints one).");
   sayReach(records, replaces);
   return 0;
 }
@@ -213,7 +224,7 @@ function decisionNamed(ref: string | undefined): { records: string; login: strin
 const replacing = (records: string, login: string, next: any, old: string): void =>
   save(records, "decision", { ...next, replacesIds: [...new Set([...(next.replacesIds ?? []), old])] }, login, "replaces", { old });
 
-function moveRecord(to: "ANSWERED" | "PARKED" | "DROPPED", ref: string | undefined, said: string | null, by: string | null = null, choice: string | null = null, changesWork = false): number {
+function moveRecord(to: "ANSWERED" | "PARKED" | "DROPPED", ref: string | undefined, said: string | null, by: string | null = null, choice: string | null = null, changesWork = false, writtenIn: string | null = null, deliverable: string | null = null): number {
   if (!said?.trim()) throw new UsageFault(`needs \`--words "…"\`: ${to === "ANSWERED" ? "the answer, in the decider's words" : "the reason, in your words"}.`);
   if (by && ref) {
     const who = writer(), old = read<any>(who.records, "decision", decisionId(ref)), next = read<any>(who.records, "decision", decisionId(by));
@@ -231,22 +242,40 @@ function moveRecord(to: "ANSWERED" | "PARKED" | "DROPPED", ref: string | undefin
   // A DECISION ABOUT A DELIVERABLE IS ANSWERED ONLY WITH ITS LENSES' FINDINGS RECORDED (RULE.DEVEX.AGENT.242).
   const owed = to === "ANSWERED" ? lensesOwed(records, one.id) : [];
   if (owed.length) throw new UsageFault(`answers ${decisionName(one)} only once its lenses have read it; still owed: ${owed.join(", ")}. Record each with \`workstream finding add ${decisionName(one)} --lens <lens> --words "…"\`.`);
+  // A CHOICE IS THE KEY OF AN OPTION THE CARD HOLDS, so its page can mark the one chosen.
+  const unoffered = choice ? choiceFault(one.card, choice) : null;
+  if (unoffered) throw new UsageFault(`answers ${decisionName(one)} with no such option: ${unoffered}.`);
+  const pages = pagesNamed(records, one.workstreamId, writtenIn);
+  const touched = [...new Set([...(one.deliverableIds ?? []), ...listFrom(deliverable)])];
+  const outside = outsideFault(records, one.workstreamId, "deliverable", listFrom(deliverable));
+  if (outside) throw new UsageFault(outside);
   // A decision that replaces this one must exist before anything is written.
   const next = by ? read<any>(records, "decision", decisionId(by)) : null;
   if (by && !next) throw new UsageFault(`finds no decision \`${by}\` for \`--by\`: it names the decision that replaces this one, of the dataset.`);
   // A decision still open that another replaces is taken out of use; the one that replaces it says so.
-  save(records, "decision", { ...one, status: to, answer: said.trim(), decidedAt: new Date().toISOString(), ...(by ? { isActive: false } : {}), ...(choice ? { choice } : {}) }, login, by ? "superseded" : to.toLowerCase(), { ...(by ? { by } : {}), ...(changesWork ? { changesWork: true } : {}) });
+  save(records, "decision", { ...one, status: to, answer: said.trim(), decidedAt: new Date().toISOString(), ...(by ? { isActive: false } : {}), ...(choice ? { choice } : {}), ...(pages.length ? { writtenInIds: pages } : {}), ...(deliverable ? { deliverableIds: touched } : {}) }, login, by ? "superseded" : to.toLowerCase(), { ...(by ? { by } : {}), ...(changesWork ? { changesWork: true } : {}) });
   if (next) replacing(records, login, next, one.id);
   // THE WORK CONTEXT IS THE ANSWER (RULE.DEVEX.AGENT.213): what the window does next rests on the card it answered.
   if (to === "ANSWERED") contextFrom({ purpose: String(one.title || one.words).slice(0, 200), anchors: [`decision ${decisionName(one)}`, said.trim().slice(0, 160)], scope: [], source: "card" });
   console.log(`ok · ${decisionName(one)} is ${to}${next ? ` · superseded by ${decisionName(next)}` : ""}`);
+  if (choice) console.log(`  chosen: ${choice} · ${one.card.options.find((option: { key: string }) => option.key === choice).title}`);
+  // PARKING ASKS WHICH PART OF THE WORK IT TOUCHES: Deferred lists a parked suggestion under the domain of its deliverables.
+  if (to === "PARKED" && !touched.length) console.log("Note: it names no deliverable, so the Overview's Deferred lists it under Other. Park it with `--deliverable <id>,…` where a part of the work is what it touches.");
   if (to === "ANSWERED") sayReach(records, one.replacesIds ?? []);
   return 0;
 }
 
-/** A decision of the dataset lands with the change that carries it: its record holds no `landedIn`, and the release it rides is read from that change. */
-function landRecord(ref: string | undefined): number {
-  throw new UsageFault(`lands no decision of the dataset${ref ? ` (${ref})` : ""}: a decision rides the change opened from it (\`change open --decision\`) and the release that ships that change.`);
+/** The pages an answered decision of the dataset is written into. The release it rides is read from the change opened from it, never told here. */
+function landRecord(ref: string | undefined, pages: string | null): number {
+  if (!listFrom(pages).length) throw new UsageFault(`needs \`--in <page-id>,…\`: the pages of the workstream the answer${ref ? ` of ${ref}` : ""} is written into, its own id for the Overview. A decision rides the change opened from it (\`change open --decision\`) and the release that ships that change.`);
+  const { records, login } = writer();
+  const one = read<any>(records, "decision", decisionId(ref ?? ""));
+  if (!one) throw new UsageFault("needs the id of a decision of the dataset.");
+  if (one.status !== "ANSWERED") throw new UsageFault(`${decisionName(one)} is ${one.status}; only an ANSWERED decision is written into a page.`);
+  const writtenInIds = [...new Set([...(one.writtenInIds ?? []), ...pagesNamed(records, one.workstreamId, pages)])];
+  save(records, "decision", { ...one, writtenInIds }, login, "written in", { pages: writtenInIds.join(",") });
+  console.log(`ok · ${decisionName(one)} is written into ${writtenInIds.map((page) => (page === one.workstreamId ? "the Overview" : `page ${page}`)).join(", ")}`);
+  return 0;
 }
 
 /** `decision list` for a workstream of records: its decisions, one line each. */
@@ -284,8 +313,9 @@ const toldFrom = (file: string): { words: string; binds: string | null }[] => mu
 
 function raise(args: string[]): number {
   const words = readWords(args, { kind: VALUE, file: VALUE, template: FLAG, words: VALUE, title: VALUE, preview: VALUE, about: VALUE, deliverable: VALUE, decider: VALUE, "raised-by": VALUE, replaces: VALUE });
-  if (words.given("template")) return raiseQuestion(args);
   const [ref] = words.paths;
+  if (words.given("template") && isRecordWorkstream(ref)) { console.log(JSON.stringify(RECORD_CARD_TEMPLATE, null, 2)); return 0; }
+  if (words.given("template")) return raiseQuestion(args);
   if (isRecordWorkstream(ref)) return raiseRecord(args);
   const kind = kindOf(words.value("kind"));
   return kind === "QUESTION" ? raiseQuestion(args) : raiseSuggestion(args);
@@ -306,9 +336,9 @@ function add(args: string[]): number {
 }
 
 function answer(args: string[]): number {
-  const words = readWords(args, { key: VALUE, words: VALUE, entries: VALUE, choice: VALUE });
+  const words = readWords(args, { key: VALUE, words: VALUE, entries: VALUE, choice: VALUE, "written-in": VALUE });
   const [ref] = words.paths;
-  return addressKind(ref) === "Q" ? settle(args, "answered") : addressKind(ref) === "D" ? moveRecord("ANSWERED", ref, words.value("words"), null, words.value("choice")?.trim() || null) : refuse("answer", "a question, `Q<n>`; a suggestion is moved with `decision state set`");
+  return addressKind(ref) === "Q" ? settle(args, "answered") : addressKind(ref) === "D" ? moveRecord("ANSWERED", ref, words.value("words"), null, words.value("choice")?.trim() || null, false, words.value("written-in")) : refuse("answer", "a question, `Q<n>`; a suggestion is moved with `decision state set`");
 }
 
 function drop(args: string[]): number {
@@ -321,7 +351,7 @@ function drop(args: string[]): number {
 }
 
 function stateSet(args: string[]): number {
-  const words = readWords(args, { words: VALUE, arc: VALUE, "changes-work": FLAG });
+  const words = readWords(args, { words: VALUE, arc: VALUE, "changes-work": FLAG, deliverable: VALUE });
   const [ref, to] = words.paths;
   const kind = addressKind(ref);
   if (kind === "Q") throw new UsageFault("moves a suggestion or a decision of the dataset: a question is answered with `decision answer` and dropped with `decision drop`.");
@@ -330,14 +360,15 @@ function stateSet(args: string[]): number {
   if (!to || !Object.hasOwn(moves, to)) throw new UsageFault(`moves a decision of the dataset to one of ${Object.keys(moves).join(" · ")}.`);
   // PARKING TAKES THE MARK HERE TOO (RULE.DEVEX.WORKSPACE.503): the record holds no member for it, so it stands on the event that parked the decision.
   if (words.given("changes-work") && moves[to] !== "PARKED") throw new UsageFault("takes `--changes-work` only with `parked`.");
-  return moveRecord(moves[to], ref, words.value("words"), null, null, words.given("changes-work"));
+  if (words.given("deliverable") && moves[to] !== "PARKED") throw new UsageFault("takes `--deliverable` only with `parked`: the part of the work a parked suggestion touches.");
+  return moveRecord(moves[to], ref, words.value("words"), null, null, words.given("changes-work"), null, words.value("deliverable"));
 }
 
 function land(args: string[]): number {
   const words = readWords(args, { in: VALUE });
   const [ref] = words.paths;
   const kind = addressKind(ref);
-  return kind === "Q" ? landQuestion(args) : kind === "S" ? landSuggestion(args) : landRecord(ref);
+  return kind === "Q" ? landQuestion(args) : kind === "S" ? landSuggestion(args) : landRecord(ref, words.value("in"));
 }
 
 function refuse(verb: string, what: string): number {
@@ -397,14 +428,14 @@ function list(args: string[]): number {
 }
 
 export const actions: Record<string, Action> = {
-  raise: { describe: "raise a QUESTION or a SUGGESTION: on a workstream of records an OPEN decision in its words, asked or discussed in chat, and no card is written on a page; on an arc the next number, the record and the card in the approach page's Open, where --template prints a complete card", usage: "<workstream>/<arc> --kind QUESTION|SUGGESTION --file card.json | --template   (a suggestion: \"<title>\" [--preview …] [--about CODE|FLOW|OTHER]; a workstream of records: <workstream> --kind QUESTION|SUGGESTION --title \"…\" --words \"…\" [--deliverable <id>,…] [--decider <login>] [--raised-by agent|<your login>] [--replaces <decision-id>,…])", run: raise },
+  raise: { describe: "raise a QUESTION or a SUGGESTION: on a workstream of records an OPEN decision, whose options, views and recommendation stand on its card and are drawn under the site's Questions; on an arc the next number, the record and the card in the approach page's Open, --template prints a complete card for the shape of the workstream named", usage: "<workstream>/<arc> --kind QUESTION|SUGGESTION --file card.json | --template   (a suggestion: \"<title>\" [--preview …] [--about CODE|FLOW|OTHER]; a workstream of records: <workstream> --kind QUESTION|SUGGESTION --file <card.json> | --title \"…\" --words \"…\" [--deliverable <id>,…] [--decider <login>] [--raised-by agent|<your login>] [--replaces <decision-id>,…])", run: raise },
   add: { describe: "record what you told as a question already answered, the words quoted and what they bind", usage: "<workstream>[/<arc>] --kind QUESTION --answered --words \"…\" --binds Q<n> | --file <file> (lines `quote | binds`)", run: add },
-  answer: { describe: "answer a question in your words; it leaves every Open; with --entries, folded into the What, cited, and the go written again", usage: "<Q<n>|decision-id> --key <option> --words \"…\" [--entries E7,E9]", run: answer },
+  answer: { describe: "answer a question in your words; it leaves every Open and the site's Questions; on an arc with --entries, folded into the What, cited, and the go written again; on a workstream of records with the option chosen and the pages it is written into", usage: "Q<n> --key <option> --words \"…\" [--entries E7,E9] | <decision-id> --words \"…\" [--choice <option key>] [--written-in <page-id>,…]", run: answer },
   "no-work": { describe: "say why an answered decision of the dataset needs no work, so it leaves the list", usage: "<decision-id> --reason <one line>", run: noWork },
   drop: { describe: "drop a card with your words, the one verb that removes; it leaves every Open", usage: "<Q<n>|S<n>|decision-id> --words \"…\" [--by <new-decision-id>]", run: drop },
-  "state set": { describe: "move a suggestion or a decision of the dataset on: shaped, decided, parked or dropped, with the words beside the move", usage: "<S<n>|decision-id> shaped|decided|parked|dropped [--words \"…\"] [--arc <arc>] [--changes-work]", run: stateSet },
+  "state set": { describe: "move a suggestion or a decision of the dataset on: shaped, decided, parked or dropped, with the words beside the move; one parked names the deliverables it touches, which place it in Deferred", usage: "<S<n>|decision-id> shaped|decided|parked|dropped [--words \"…\"] [--arc <arc>] [--changes-work] [--deliverable <id>,…]", run: stateSet },
   reach: { describe: "list the orders a decision of the dataset reaches: those with a step that carries it or one it replaces, and those that wait on them, each with its state and why; a landed one needs a new order; an order whose change rests on it while no step names it is listed as one to read; holds nothing (`go hold --decision` does)", usage: "<decision-id>", run: reach },
-  land: { describe: "record the document and line that took an answered question or a decided suggestion of an arc-shaped workstream (RULE.DEVEX.WORKSPACE.676); a decision of the dataset lands with its change", usage: "<Q<n>|S<n>> --in <doc>[#line]", run: land },
+  land: { describe: "record the document and line that took an answered question or a decided suggestion of an arc-shaped workstream (RULE.DEVEX.WORKSPACE.676), or the pages an answered decision of the dataset is written into, the workstream's own id for its Overview", usage: "<Q<n>|S<n>> --in <doc>[#line] | <decision-id> --in <page-id>,…", run: land },
   cite: { describe: "cite an answered question in entries of its arc's sheet, or record with none that it changes no repository file; the go written again", usage: "Q<n> --entries E7,E9|none", run: ofQuestion("cite", citeQuestion) },
   show: { describe: "show an open question on an arc's page, in its Open", usage: "Q<n> --in <notes/<arc>/arc.html>", run: ofQuestion("show", showQuestion) },
   brief: { describe: "print a fresh view's brief from the card: the problem and the constraints first, no options, the proposals to follow", usage: "<workstream>/Q<n>", run: ofQuestion("brief", briefQuestion) },

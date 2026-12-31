@@ -1,7 +1,7 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The commands · § The formats
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
-//   spn-devex workstream open --file <block.json> --note "<the developer's words>" [--done-when "<how we know>"] (--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "<why none>") [--backlog "<the blocker>"]
+//   spn-devex workstream open --file <block.json> --note "<the developer's words>" [--done-when "<how we know>"] (--kpis <CODE>,… --how <CODE>="A … so …" [--expected <CODE>=<n> | --expected-text <CODE>="…"] [--basis <CODE>="…"] | --no-kpi "<why none>") [--backlog "<the blocker>"] [--products <id>,…]
 //
 // A workstream says which KPIs it expects to move, from the workspace's catalogue, or why it moves none (never both): `value.json` is written when the arcs are.
 //
@@ -25,12 +25,12 @@ import { type KpiLine, assertKpis, writeValue } from "../../lib/workstream-value
 import { all, save, today, writer } from "../../lib/workstream-records.ts";
 import { recordsOf } from "../../lib/order-records.ts";
 import { nextNumber, numbersTaken } from "../../lib/workstream-number.ts";
-import { kpiLinesFrom, listOf } from "./_shared.ts";
+import { kpiLinesFrom, listOf, productFault } from "./_shared.ts";
 import { actions as arcActions } from "./arc.ts";
 import { writeOverview } from "./overview.ts";
 
 export const describe = "open a workstream from the six-things block: the next number, its record owned by you, and its Overview with its Measures (with no workstreams dataset, the folder of the old shape)";
-export const usage = "--file <block.json> --note \"<the developer's words>\" (--kpis <CODE>,… --how <CODE>=\"A … so …\" [--expected <CODE>=<n> | --expected-text <CODE>=\"…\"] [--basis <CODE>=\"…\"] | --no-kpi \"<why none>\") [--backlog \"<the blocker>\"] [--done-when \"<how we know>\"] [--description \"…\"] [--keywords a,b]";
+export const usage = "--file <block.json> --note \"<the developer's words>\" (--kpis <CODE>,… --how <CODE>=\"A … so …\" [--expected <CODE>=<n> | --expected-text <CODE>=\"…\"] [--basis <CODE>=\"…\"] | --no-kpi \"<why none>\") [--backlog \"<the blocker>\"] [--done-when \"<how we know>\"] [--description \"…\"] [--keywords a,b] [--products <id>,…]";
 
 /** The six things, in the order the block names them, and the words a refusal calls each. */
 const SIX = [
@@ -143,18 +143,18 @@ function openRecord(root: string, block: Block, words: ReturnType<typeof readWor
   return 0;
 }
 
-const OVERVIEW_WORDS = { description: VALUE, summary: VALUE, keywords: VALUE, goal: VALUE, "done-when": VALUE, kpis: VALUE, how: VALUE, expected: VALUE, "expected-text": VALUE, basis: VALUE, "no-kpi": VALUE } as const;
+const OVERVIEW_WORDS = { description: VALUE, summary: VALUE, keywords: VALUE, products: VALUE, goal: VALUE, "done-when": VALUE, kpis: VALUE, how: VALUE, expected: VALUE, "expected-text": VALUE, basis: VALUE, "no-kpi": VALUE } as const;
 
 /** The KPI words `open` was given, passed on to the Overview as they were typed. */
 function overviewArgs(words: ReturnType<typeof readWords>): string[] {
   const out: string[] = [];
-  for (const name of ["description", "keywords", "kpis", "how", "expected", "expected-text", "basis", "no-kpi"])
+  for (const name of ["description", "keywords", "products", "kpis", "how", "expected", "expected-text", "basis", "no-kpi"])
     if (words.given(name)) for (const one of words.values(name)) out.push(`--${name}`, one);
   return out;
 }
 
 export function run(args: string[]): number {
-  const words = readWords(args, { description: VALUE, keywords: VALUE, "done-when": VALUE, shape: VALUE, file: VALUE, note: VALUE, backlog: VALUE, kpis: VALUE, how: VALUE, expected: VALUE, "expected-text": VALUE, basis: VALUE, "no-kpi": VALUE });
+  const words = readWords(args, { description: VALUE, keywords: VALUE, products: VALUE, "done-when": VALUE, shape: VALUE, file: VALUE, note: VALUE, backlog: VALUE, kpis: VALUE, how: VALUE, expected: VALUE, "expected-text": VALUE, basis: VALUE, "no-kpi": VALUE });
   if (words.paths.length) throw new UsageFault("takes the block as `--file <block.json>`.");
   const file = words.value("file");
   const note = words.value("note")?.trim();
@@ -186,6 +186,9 @@ export function run(args: string[]): number {
   if (shape && shape !== "ARCS" && shape !== "DOMAINS") return refuse(`\`--shape ${shape}\` is ARCS or DOMAINS`);
   if (shape === "DOMAINS" && !recordsOf(root)) return refuse("finds no `spn-workstreams` dataset in the devex repository beside the workspace, which a DOMAINS workstream is written to");
   if (shape === "ARCS" && recordsOf(root)) return refuse("a workstream of the old shape is not opened beside the `spn-workstreams` dataset: leave `--shape` out and it opens as a record");
+  const unknownProduct = productFault(root, listOf(words, "products") ?? []);
+  if (unknownProduct) return refuse(unknownProduct);
+  if (words.given("products") && !recordsOf(root)) return refuse("`--products` is held on a workstream's record, and this workspace has no `spn-workstreams` dataset");
   if (recordsOf(root)) {
     const noHow = lines.filter((line) => !line.how.trim()).map((line) => line.kpi);
     if (noHow.length) return refuse(`${noHow[0]} has no \`how\`: \`--how ${noHow[0]}="A … so …"\``);

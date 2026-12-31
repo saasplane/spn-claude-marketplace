@@ -32,12 +32,13 @@ r = open("--no-kpi", "internal", "--domains", "PRODUCT");
 ok("[MKT.SCRIPTS.768] red: a workstream names no domains: its pages do", r.code !== 0 && !existsSync(rec("52")), r.out);
 r = open("--no-kpi", "internal", "--shape", "ARCS");
 ok("[MKT.SCRIPTS.768] red: a workstream of the old shape is not opened beside the dataset", r.code !== 0 && /old shape/.test(r.out) && !existsSync(join(root, ".spndevex", "workstreams", "open")), r.out);
-r = open("--kpis", "PLT.MODULES", "--how", "PLT.MODULES=A so B", "--done-when", "the page reads");
+r = open("--kpis", "PLT.MODULES", "--how", "PLT.MODULES=A so B", "--done-when", "the page reads", "--products", "atelier");
 const one = existsSync(rec("52")) ? JSON.parse(readFileSync(rec("52"), "utf8")) : {};
 const overview = (() => { try { return JSON.parse(readFileSync(join(records, "workstreams-overview", "52.json"), "utf8")); } catch { return {}; } })();
 ok("[MKT.SCRIPTS.768] green: the next number as a digit id, the subject, the owner and the status", r.code === 0 && one.id === "52" && one.number === 52 && one.subject === "layout-model" && one.owner === "ana" && one.status === "OPEN" && !("shape" in one) && !("domains" in one), r.out);
 ok("[MKT.SCRIPTS.768] green: its Overview holds the goal and Done when, and its Measure the KPI", overview.goal === "One layout" && overview.doneWhen === "the page reads" && existsSync(join(records, "workstreams-measure", "1.json")), r.out);
 
+ok("[MKT.SCRIPTS.768] green: the products it is for stand on its record", one.productIds?.join() === "atelier", r.out);
 const attributes = readFileSync(join(root, "devex", ".gitattributes"), "utf8");
 ok("[MKT.SCRIPTS.768] green: the devex repository merges event logs by union, each line once", /records\/\*\*\/events\.jsonl merge=union/.test(attributes) && attributes.split("events.jsonl merge=union").length === 2, attributes);
 
