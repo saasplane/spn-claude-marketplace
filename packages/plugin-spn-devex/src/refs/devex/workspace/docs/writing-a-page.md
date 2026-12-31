@@ -24,7 +24,7 @@
 
 ## The six steps
 
-1. **Pick.** The kind of page decides the template.
+1. **Pick.** The kind of page decides the template. [The map of every kind](templates/README.md) has a row for each page type of each site and for every other Markdown file, with its template, its sample, or the command that makes it. The table below adds the command that makes each page.
 
    | The page is | Its template | Made by | Lives |
    | --- | --- | --- | --- |
