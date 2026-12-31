@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
         "section": "The helper's report",
-        "seen": "06685708"
+        "seen": "49969945"
       }
     ]
   }
@@ -15,7 +15,7 @@
 
 # Reply: the helper report
 
-A helper's report is the order-lands shape of the closing moments, with its proof, what is left, and the facts it read (each recorded with workstream fact write). The whole report is kept with `report write` under the order (in the old shape, in the arc's work folder).
+A helper's report is the order-lands shape of the closing moments, with its proof, what is left, and the facts it read (each recorded with `workstream fact add`; in the old shape, `fact write`). The whole report is kept with `report write` under the order (in the old shape, in the arc's work folder).
 
 ```text
 ### ✅ <what landed>

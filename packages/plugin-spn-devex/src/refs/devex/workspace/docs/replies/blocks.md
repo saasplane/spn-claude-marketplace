@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
         "section": "Chat blocks",
-        "seen": "d61cede9"
+        "seen": "8e9b1831"
       }
     ]
   }

@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
         "section": "The ready",
-        "seen": "8dd25bd6"
+        "seen": "f8036778"
       }
     ]
   }
@@ -15,7 +15,7 @@
 
 # Reply: the ready
 
-A ready reply is a landed thing: it takes the row-lands icon. The build line comes first, which build and when it was made. Then one table of two columns, **What to look at** and **Where**, whose rows run in the order to review. The first column names the part to check in the developer's words, with its step number first and a *Try …* last (a device, a state or a button). The second column is last and holds the full clickable address: protocol, host, port and path, or a file path, never a short name. What is not ready goes apart, under the table.
+A ready reply is a landed thing: it takes the order-lands icon. The build line comes first, which build and when it was made. Then one table of two columns, **What to look at** and **Where**, whose rows run in the order to review. The first column names the part to check in the developer's words, with its step number first and a *Try …* last (a device, a state or a button). The second column is last and holds the full clickable address: protocol, host, port and path, or a file path, never a short name. What is not ready goes apart, under the table.
 
 ````markdown
 ### ✅ <what> is ready for your review

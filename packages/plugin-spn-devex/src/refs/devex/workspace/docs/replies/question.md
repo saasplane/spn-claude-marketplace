@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
         "section": "The question",
-        "seen": "6e6ec742"
+        "seen": "5285cd8e"
       }
     ]
   }
@@ -15,7 +15,7 @@
 
 # Reply: the question
 
-A question is a card, in two sizes. **Short**, four to six lines, for a card whose record or window note shows it was shown before, in this exchange or an earlier one: the number and the decision as a question; where it shows and when it was discussed, quoting the developer's words; each option on its own line with its effect in a few words; the recommendation with its reason; and what happens if it goes unanswered. It drops only the long why, the code, the previews and the views. **Full**, the whole card, for one not seen before, in the layout decision-cards.md states. A card shown whole again unasked is noted, and so is a short card that lacks its where, an option's effect or its unanswered line. **The recommended option's row carries ★ after its letter** (`A ★`), in a chat card's table and in the card the workstream page draws from the record's `recommended.key`; exactly one row is starred, the recommendation line with its reason stays under the table, and a card with none or two starred rows is noted. **At most three new cards in a reply** (`RULE.DEVEX.AGENT.229` · GUIDE), ordered by how much each blocks; the rest are recorded when found and raised when those are answered or the work reaches them, and a status or a closing says how many wait.
+A question is a card, in two sizes. **Short**, four to six lines, for a card whose record or window note shows it was shown before, in this exchange or an earlier one: the number and the decision as a question; where it shows and when it was discussed, quoting the developer's words; each option on its own line with its effect in a few words; the recommendation with its reason; and what happens if it goes unanswered. It drops only the long why, the code, the previews and the views. **Full**, the whole card, for one not seen before, in the layout decision-cards.md states. A card shown whole again unasked is noted, and so is a short card that lacks its where, an option's effect or its unanswered line. The options stand in the chat and on the question's record, so its page under *Questions* shows the same card while it is open; the answer recorded holds the developer's words and the letter of the option taken. **The recommended option's row carries ★ after its letter** (`A ★`), in a chat card's table; exactly one row is starred, the recommendation line with its reason stays under the table, and a card with none or two starred rows is noted. **At most three new cards in a reply** (`RULE.DEVEX.AGENT.229` · GUIDE), ordered by how much each blocks; the rest are recorded when found and raised when those are answered or the work reaches them, and a status or a closing says how many wait.
 
 ```text
 Short (Markdown, never fenced):

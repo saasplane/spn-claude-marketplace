@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
         "section": "The suggestion",
-        "seen": "8fee2343"
+        "seen": "87c83da8"
       }
     ]
   }
@@ -15,7 +15,7 @@
 
 # Reply: the suggestion
 
-A suggestion is light (`RULE.DEVEX.AGENT.245`): the idea, why, where it lands and when. It holds no options table, because a choice that would change the proposal is a question. It goes under its own 💡 Suggestions heading, apart from Needs you, and is recorded as an open suggestion until the developer decides it, parks it or drops it. A 💡 reply with an options table, or with no S number once recorded, is noted.
+A suggestion is light (`RULE.DEVEX.AGENT.245` · MUST · skill:spn-devex/ideate): the idea, why, where it lands and when. It holds no options table, because a choice that would change the proposal is a question. It goes under its own 💡 Suggestions heading, apart from Needs you, and is recorded as an open suggestion until the developer decides it, parks it or drops it. A 💡 reply with an options table, or with no S number once recorded, is noted.
 
 ```text
 ### 💡 S<n> · <the idea>
