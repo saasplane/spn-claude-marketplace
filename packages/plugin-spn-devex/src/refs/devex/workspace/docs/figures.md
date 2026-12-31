@@ -66,7 +66,7 @@
 | a running page as it is | `spn-surface page copy`, in a surface preview |
 | a small picture of an item in a list | `CATALOG` media |
 
-**A passage that walks through three or more steps, relations, states or layers keeps its words and gains a `dg` figure beside it** (rule RULE.DEVEX.WORKSPACE.548 · GUIDE). The kind is the one the passage's shape names:
+**A passage that walks through three or more steps, relations, states or layers keeps its words and gains a `dg` figure beside it** (rule RULE.DEVEX.WORKSPACE.833 · GUIDE). The kind is the one the passage's shape names:
 
 | The passage walks through | `kind` |
 | --- | --- |

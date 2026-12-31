@@ -1609,7 +1609,7 @@ export function check(path: string, text: string, fragment = false): Finding[] {
   // Where a paragraph, a list or a callout should have been a block: a page of a bounded kind, and a construct's seat file.
   const fit = isHtml ? fitKind(path) : (isSeatFile(path) ? "seat" : null);
   const judged = !(isHtml && (inClosedWorkstream(path) || exemptWorkstream(path)));
-  // The hook scores what it was handed, so a fragment gets the same block and figure hints as a whole page (RULE.DEVEX.WORKSPACE.548).
+  // The hook scores what it was handed, so a fragment gets the same block and figure hints as a whole page (RULE.DEVEX.WORKSPACE.833).
   if (fit && judged) out.push(...blockFit(text, isHtml, fit));
   // A mermaid fence is refused wherever a markdown page holds one, and a site's content page is read for its spellings as a seat file is (RULE.DEVEX.WORKSPACE.626, 628).
   if (!isHtml && path.endsWith(".md") && !fit) out.push(...spellingFindings(text, /(?:^|[\\/])content[\\/][^\\/]+[\\/]pages[\\/]/.test(path)));

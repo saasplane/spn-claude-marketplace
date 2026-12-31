@@ -1,4 +1,4 @@
-// Where a paragraph should have been a block (RULE.DEVEX.WORKSPACE.530 and .531, and the preview limits of .522): each finding is SOFT and names the block,
+// Where a paragraph should have been a block (RULE.DEVEX.WORKSPACE.831 and .531, and the preview limits of .522): each finding is SOFT and names the block,
 // and each has a known-good twin that is silent. Read through `blockFit` directly and through the doc-check hook on a seat file.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync } from "node:fs";
@@ -40,36 +40,36 @@ ok("[RULE.DEVEX.WORKSPACE.522] red: a list item of 30 words on a preview", sayHt
 ok("[RULE.DEVEX.WORKSPACE.522] red: a two-sentence callout on a preview", sayHtml(`<div class="sds-pull"><p>One rule here. And its reason here.</p></div>`).some((m) => m.includes("2 sentences")));
 ok("[RULE.DEVEX.WORKSPACE.522] green: a one-sentence callout", sayHtml(`<div class="sds-pull"><p>One rule, said once.</p></div>`).length === 0);
 ok("[RULE.DEVEX.WORKSPACE.531] green: a two-sentence callout on a seat, whose callouts run to three", say("> One rule here. And its reason here.").length === 0);
-ok("[RULE.DEVEX.WORKSPACE.531] red: a list of eleven items on a seat", say(Array.from({ length: 11 }, () => "- short item here").join("\n")).some((m) => m.includes("11 items")));
+ok("[RULE.DEVEX.WORKSPACE.530] [RULE.DEVEX.WORKSPACE.531] red: a list of eleven items on a seat", say(Array.from({ length: 11 }, () => "- short item here").join("\n")).some((m) => m.includes("11 items")));
 
-console.log("=== a paragraph that lists parallel items (RULE.DEVEX.WORKSPACE.530)");
-ok("[RULE.DEVEX.WORKSPACE.530] red: a colon and four short items is a list", say("A platform runs on backing services that hold state: a database, a cache, a queue and object storage.").some((m) => m.includes("4 parallel items")));
-ok("[RULE.DEVEX.WORKSPACE.530] green: the same four things as a list", say("- a database\n- a cache\n- a queue\n- object storage").length === 0);
-ok("[RULE.DEVEX.WORKSPACE.530] red: three clauses joined by semicolons", say("The checker reads the page headers each night; the writer renders every seat file on a save; the index lists each page that lands.").some((m) => m.includes("3 parallel items")));
-ok("[RULE.DEVEX.WORKSPACE.530] green: an ordinary sentence with a comma and an and", say("The checker reads the header, then the writer renders the page and the index lists it.").length === 0);
-ok("[RULE.DEVEX.WORKSPACE.530] green: a colon and a single clause is no list", say("There is one rule: a block is chosen by what the content is.").length === 0);
-ok("[RULE.DEVEX.WORKSPACE.530] red: first, second and third counted in one paragraph", say("The page opens with a title. First the masthead says who it is for, and why it was written. Second comes the rule, with its reason beside it. Third there is one example, in the reader's own words.").some((m) => m.includes("counts its items")));
+console.log("=== a paragraph that lists parallel items (RULE.DEVEX.WORKSPACE.831)");
+ok("[RULE.DEVEX.WORKSPACE.831] red: a colon and four short items is a list", say("A platform runs on backing services that hold state: a database, a cache, a queue and object storage.").some((m) => m.includes("4 parallel items")));
+ok("[RULE.DEVEX.WORKSPACE.831] green: the same four things as a list", say("- a database\n- a cache\n- a queue\n- object storage").length === 0);
+ok("[RULE.DEVEX.WORKSPACE.831] red: three clauses joined by semicolons", say("The checker reads the page headers each night; the writer renders every seat file on a save; the index lists each page that lands.").some((m) => m.includes("3 parallel items")));
+ok("[RULE.DEVEX.WORKSPACE.831] green: an ordinary sentence with a comma and an and", say("The checker reads the header, then the writer renders the page and the index lists it.").length === 0);
+ok("[RULE.DEVEX.WORKSPACE.831] green: a colon and a single clause is no list", say("There is one rule: a block is chosen by what the content is.").length === 0);
+ok("[RULE.DEVEX.WORKSPACE.831] red: first, second and third counted in one paragraph", say("The page opens with a title. First the masthead says who it is for, and why it was written. Second comes the rule, with its reason beside it. Third there is one example, in the reader's own words.").some((m) => m.includes("counts its items")));
 
-console.log("=== a paragraph that compares today and after (RULE.DEVEX.WORKSPACE.530)");
-ok("[RULE.DEVEX.WORKSPACE.530] red: today and proposed in one paragraph", say("Today the header holds six fields and a person reads them in a row. The proposed header holds three and the rest sit below.").some((m) => m.includes("compares today and after") && m.includes("Today and a Proposed")));
-ok("[RULE.DEVEX.WORKSPACE.530] green: the same comparison as a table", say("| | Today | Proposed |\n| --- | --- | --- |\n| Header | six fields | three fields |").length === 0);
-ok("[RULE.DEVEX.WORKSPACE.530] green: 'today' alone is no comparison", say("A person reads the header today and understands it at once.").length === 0);
+console.log("=== a paragraph that compares today and after (RULE.DEVEX.WORKSPACE.831)");
+ok("[RULE.DEVEX.WORKSPACE.831] red: today and proposed in one paragraph", say("Today the header holds six fields and a person reads them in a row. The proposed header holds three and the rest sit below.").some((m) => m.includes("compares today and after") && m.includes("Today and a Proposed")));
+ok("[RULE.DEVEX.WORKSPACE.831] green: the same comparison as a table", say("| | Today | Proposed |\n| --- | --- | --- |\n| Header | six fields | three fields |").length === 0);
+ok("[RULE.DEVEX.WORKSPACE.831] green: 'today' alone is no comparison", say("A person reads the header today and understands it at once.").length === 0);
 
-console.log("=== steps written as prose (RULE.DEVEX.WORKSPACE.530)");
-ok("[RULE.DEVEX.WORKSPACE.530] red: First, then Then", say("The writer works in a fixed order. First it reads the seat file and its metadata block. Then it renders each fenced block as the page draws it.").some((m) => m.includes("steps written as prose")));
-ok("[RULE.DEVEX.WORKSPACE.530] green: the same steps as a numbered list", say("1. Read the seat file.\n2. Render each block.").length === 0);
-ok("[RULE.DEVEX.WORKSPACE.530] green: a sentence that says 'first' once, with no step after it", say("The first thing a reader sees is the title, and nothing sits above it.").length === 0);
+console.log("=== steps written as prose (RULE.DEVEX.WORKSPACE.831)");
+ok("[RULE.DEVEX.WORKSPACE.831] red: First, then Then", say("The writer works in a fixed order. First it reads the seat file and its metadata block. Then it renders each fenced block as the page draws it.").some((m) => m.includes("steps written as prose")));
+ok("[RULE.DEVEX.WORKSPACE.831] green: the same steps as a numbered list", say("1. Read the seat file.\n2. Render each block.").length === 0);
+ok("[RULE.DEVEX.WORKSPACE.831] green: a sentence that says 'first' once, with no step after it", say("The first thing a reader sees is the title, and nothing sits above it.").length === 0);
 
-console.log("=== code names in a sentence (RULE.DEVEX.WORKSPACE.530)");
-ok("[RULE.DEVEX.WORKSPACE.530] red: a run of four code names joined by commas", say("The file names `a`, `b`, `c` and `d` in that order.").some((m) => m.includes("code names")));
-ok("[RULE.DEVEX.WORKSPACE.530] red: five code names in one sentence", say("A `a` reads `b` and `c`, then `d` writes the `e` file.").some((m) => m.includes("5 code names")));
-ok("[RULE.DEVEX.WORKSPACE.530] green: a run of three joined, and two more apart", say("It reads `FOUNDATION`, `INFRA` or `GENERAL` and writes `x` once.").length === 0);
-ok("[RULE.DEVEX.WORKSPACE.530] green: a code block is no sentence", say("```ts\nexport const a = `b`, c = `d`, e = `f`, g = `h`;\n```").length === 0);
+console.log("=== code names in a sentence (RULE.DEVEX.WORKSPACE.831)");
+ok("[RULE.DEVEX.WORKSPACE.831] red: a run of four code names joined by commas", say("The file names `a`, `b`, `c` and `d` in that order.").some((m) => m.includes("code names")));
+ok("[RULE.DEVEX.WORKSPACE.831] red: five code names in one sentence", say("A `a` reads `b` and `c`, then `d` writes the `e` file.").some((m) => m.includes("5 code names")));
+ok("[RULE.DEVEX.WORKSPACE.831] green: a run of three joined, and two more apart", say("It reads `FOUNDATION`, `INFRA` or `GENERAL` and writes `x` once.").length === 0);
+ok("[RULE.DEVEX.WORKSPACE.831] green: a code block is no sentence", say("```ts\nexport const a = `b`, c = `d`, e = `f`, g = `h`;\n```").length === 0);
 
 console.log("=== what the check reads, and what it leaves");
-ok("[RULE.DEVEX.WORKSPACE.530] every finding is SOFT", blockFit(md("A platform runs on state: a database, a cache, a queue and object storage."), false, "seat").every(([severity]) => severity === "SOFT"));
-ok("[RULE.DEVEX.WORKSPACE.530] a template's {{ }} paragraph is not read", sayHtml(`<p>{{${words(90)}}}</p>`).length === 0);
-ok("[RULE.DEVEX.WORKSPACE.530] a table cell and a code block are not paragraphs", sayHtml(`<table><tr><td>${words(90)}</td></tr></table><pre>${words(90)}</pre>`).length === 0);
+ok("[RULE.DEVEX.WORKSPACE.831] every finding is SOFT", blockFit(md("A platform runs on state: a database, a cache, a queue and object storage."), false, "seat").every(([severity]) => severity === "SOFT"));
+ok("[RULE.DEVEX.WORKSPACE.831] a template's {{ }} paragraph is not read", sayHtml(`<p>{{${words(90)}}}</p>`).length === 0);
+ok("[RULE.DEVEX.WORKSPACE.831] a table cell and a code block are not paragraphs", sayHtml(`<table><tr><td>${words(90)}</td></tr></table><pre>${words(90)}</pre>`).length === 0);
 ok("[RULE.DEVEX.WORKSPACE.531] a preview, an approach page and an overview have a kind; a produced construct page and a chapter have none",
   fitKind("/r/.spndevex/workstreams/open/041-x/notes/N001/preview.html") === "preview" && fitKind("/r/x/041-approach.html") === "approach"
   && fitKind("/r/docs/artifacts/docs/a-overview.html") === "overview" && fitKind("/r/docs/artifacts/docs/a-construct.html") === null && fitKind("/r/docs/04-capabilities/a.md") === null);
@@ -107,22 +107,22 @@ const run = (content) => {
   catch (e) { return String(e.stdout ?? e.message); }
 };
 const hooked = run("# Thing\n\nA platform runs on backing services that hold state: a database, a cache, a queue and object storage.\n");
-ok("[RULE.DEVEX.WORKSPACE.530] red: the doc-check hook names the paragraph that lists on a construct's seat file", hooked.includes("parallel items"), hooked.slice(0, 300));
+ok("[RULE.DEVEX.WORKSPACE.831] red: the doc-check hook names the paragraph that lists on a construct's seat file", hooked.includes("parallel items"), hooked.slice(0, 300));
 const clean = run("# Thing\n\n- a database\n- a cache\n- a queue\n- object storage\n");
-ok("[RULE.DEVEX.WORKSPACE.530] green: the known-good twin, as a list, is silent on that finding", !clean.includes("parallel items"), clean.slice(0, 300));
+ok("[RULE.DEVEX.WORKSPACE.831] green: the known-good twin, as a list, is silent on that finding", !clean.includes("parallel items"), clean.slice(0, 300));
 
-console.log("=== a tree on a hand-written page (RULE.DEVEX.WORKSPACE.238)");
+console.log("=== a tree on a hand-written page (RULE.DEVEX.WORKSPACE.830)");
 const TREE = "notes/\n  N018/\n    preview.html   the arc's preview\n    samples/\n      index.html";
-const BARE = "this block is a tree: mark it `<pre data-lang=\"tree\">` so the script colours it (rule 238)";
-ok("[RULE.DEVEX.WORKSPACE.238] red: a bare pre that reads as a tree is a soft finding with the exact message", blockFit(html(`<pre>${TREE}</pre>`), true, "preview").some(([sev, m]) => sev === "SOFT" && m === BARE));
-ok("[RULE.DEVEX.WORKSPACE.238] green: the same tree marked data-lang=\"tree\" is silent", sayHtml(`<pre data-lang="tree">${TREE}</pre>`).length === 0);
-ok("[RULE.DEVEX.WORKSPACE.238] green: a pre of code is no tree", sayHtml(`<pre>const a = 1;\nconst b = 2;</pre>`).length === 0);
+const BARE = "this block is a tree: mark it `<pre data-lang=\"tree\">` so the script colours it (rule 830)";
+ok("[RULE.DEVEX.WORKSPACE.830] red: a bare pre that reads as a tree is a soft finding with the exact message", blockFit(html(`<pre>${TREE}</pre>`), true, "preview").some(([sev, m]) => sev === "SOFT" && m === BARE));
+ok("[RULE.DEVEX.WORKSPACE.830] green: the same tree marked data-lang=\"tree\" is silent", sayHtml(`<pre data-lang="tree">${TREE}</pre>`).length === 0);
+ok("[RULE.DEVEX.WORKSPACE.830] green: a pre of code is no tree", sayHtml(`<pre>const a = 1;\nconst b = 2;</pre>`).length === 0);
 
 
-console.log("=== a figure beside the passage that calls for it, and matching it (RULE.DEVEX.WORKSPACE.548)");
+console.log("=== a figure beside the passage that calls for it, and matching it (RULE.DEVEX.WORKSPACE.833)");
 const FIG = (labels) => "```dg\n" + JSON.stringify({ kind: "chain", title: "t", caption: "c", boxes: labels.map((label, at) => ({ id: `b${at}`, label })) }) + "\n```";
 const STEPS = "A seat file is read by the page writer → drawn as a page → read by the check → listed by the index. The reader then opens it.";
-ok("[MKT.HOOKS.530] red: a paragraph with three arrows and no dg figure says what kind of figure to add", say(STEPS).some((m) => m.includes("a learner would see this faster as a chain: add a dg figure beside it") && m.includes("548")), JSON.stringify(say(STEPS)));
+ok("[MKT.HOOKS.530] red: a paragraph with three arrows and no dg figure says what kind of figure to add", say(STEPS).some((m) => m.includes("a learner would see this faster as a chain: add a dg figure beside it") && m.includes("833")), JSON.stringify(say(STEPS)));
 ok("[MKT.HOOKS.530] green: the same paragraph with a dg fence in its section is silent on that", !say(`${STEPS}\n\n${FIG(["Seat file", "Page writer", "Page", "Check", "Index"])}`).some((m) => m.includes("add a dg figure")));
 ok("[MKT.HOOKS.530] red: a numbered list of three steps and no figure is flagged", say("1. Write the contract.\n2. Regenerate the validators.\n3. Write the service.").some((m) => m.includes("add a dg figure")));
 ok("[MKT.HOOKS.530] green: a paragraph of two steps is silent", !say("The writer draws the page, then the check reads it.").some((m) => m.includes("add a dg figure")));

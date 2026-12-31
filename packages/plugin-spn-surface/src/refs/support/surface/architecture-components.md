@@ -3252,14 +3252,14 @@ These are the rules of the units that draw the contract's data, as the book stat
 | `RULE.SUPPORT.SURFACE.682` | a page of analytics is drawn by `DSAnalyticsPage`, which passes the stored page and fetches nothing | GUIDE |
 | `RULE.SUPPORT.SURFACE.683` | a value that holds a `unitCode` is written through `DSFormatNumberUnit` | GUIDE |
 | `RULE.SUPPORT.SURFACE.687` | `titleFacts` stand on the title's line after its words, take every fact kind, and a fact is in one list, never both | MUST |
-| `RULE.SUPPORT.SURFACE.688` | a feature's `mediaStage` is a fill behind its picture with an image of the site's own over it, never drawn behind a sign | GUIDE |
-| `RULE.SUPPORT.SURFACE.689` | `lookParts` frames one part of a feature, and a frame round the whole feature is `DSFeatureCard`'s | MUST |
+| `RULE.SUPPORT.SURFACE.749` | a feature's `mediaStage` is a fill behind its picture with an image of the site's own over it, never drawn behind a sign | GUIDE |
+| `RULE.SUPPORT.SURFACE.750` | `lookParts` frames one part of a feature, and a frame round the whole feature is `DSFeatureCard`'s | MUST |
 | `RULE.SUPPORT.SURFACE.716` | a feature's items stand as a `GRID` where no picture is beside them, and by whether they open something: an item with an `anchor` is a door, boxed and raised, with a `MARK` and an arrow at its end, and one with none is a plain point, unboxed, with a bare `ICON` and no arrow, a door's facts coming after its description | MUST |
-| `RULE.SUPPORT.SURFACE.690` | `DSItemCard` and `DSFeatureCard` pad nothing and set `isFramed`, so the framed unit's words take the padding of the card's own size at every level; only the card units write `isFramed` | MUST |
+| `RULE.SUPPORT.SURFACE.751` | `DSItemCard` and `DSFeatureCard` pad nothing and set `isFramed`, so the framed unit's words take the padding of the card's own size at every level; only the card units write `isFramed` | MUST |
 | `RULE.SUPPORT.SURFACE.691` | the level says who frames a record: the section or container at `PAGE` and `CONTAINER`, the card unit at `WIDGET`, the host's row below, and padding comes only from a frame or a row | MUST |
 | `RULE.SUPPORT.SURFACE.717` | the head of a group, in a form, a card, a popover or a builder, is a `DSItem` at `GROUP`, its title and the line on what the group holds as its description |
 | `RULE.SUPPORT.SURFACE.718` | a web module declares its units in `<MOD>_WEB_UNITS` by layer at fixed paths, takes variants from the code's enum with the level in its comment, and keeps options under review in a `packs/_sandbox/` that is never exported, never published and never merged |
-| `RULE.SUPPORT.SURFACE.692` | a record's controls belong to the host that holds it, and the Base units never draw them | MUST |
+| `RULE.SUPPORT.SURFACE.752` | a record's controls belong to the host that holds it, and the Base units never draw them | MUST |
 | `RULE.SUPPORT.SURFACE.694` | the density of the area decides Item or Feature, never the kind of app, and a record with actions or items is a Feature | GUIDE |
 | `RULE.SUPPORT.SURFACE.695` | the theme's card look says card or flat for every record at `WIDGET`, once for the app | MUST |
 | `RULE.SUPPORT.SURFACE.696` | a record type's `<State>Item` and `<State>Feature` take the record and a variant named `<JOB>_<FORM>`, a `_<USE>` suffix only for a journey, and the page writes no look | MUST |

@@ -33,6 +33,7 @@
 - **A contribution for an owner held in another service travels on a route of the framework's own, and is never a contract method** (`RULE.SUPPORT.APPS.256` · MUST · skill:spn-apps/implement)
 - **A route names a state and an operation on it, and never who calls it** (`RULE.SUPPORT.APPS.261` · MUST · skill:spn-apps/implement)
 - **The API entry honours `x-spn-simulate-at` only where the deployment is non-production and trusts it** (`RULE.SUPPORT.APPS.268` · MUST · skill:spn-apps/implement)
+- **A breaker for each remote module opens after five unanswered calls in thirty seconds, and stays open for fifteen** (`RULE.SUPPORT.APPS.381` · MUST · skill:spn-apps/implement)
 
 Entries parse transport input into a Command, execute the contract service method, render the State. **Zero business logic** — an entry that cannot be rewritten for a new transport without touching a service is a defect. Follow the route grammar below as the standard; its provenance is the foundation book's information-architecture chapter. Controllers and queue listeners are **classes**, thin and delegating — never free functions.
 

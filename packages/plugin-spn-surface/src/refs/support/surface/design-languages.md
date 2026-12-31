@@ -249,7 +249,7 @@ So one language can serve many apps that each wear their own colours.
 - **A language is written as one spec file, `spdl.json`, and its page draws the whole spec as one generated section** (`RULE.SUPPORT.SURFACE.578` · MUST · skill:spn-surface/language). The people who read the page and the render that draws its samples read one answer. The page is written from the file and never by hand, and the spec template shows the form.
 - **A web app names its language in `spn.surface.json` and keeps its theme in `src/spn.surface.app.json`; the scaffold writes both** (`RULE.SUPPORT.SURFACE.586` · MUST · skill:spn-surface/language). `spn.surface.json` is `{ "mtype", "language", "shippedLanguages" }`, `mtype` being `APP_WEB`, `MODULE_WEB` or `SUPPORT_WEB`. `language` is required and never null for an APP_WEB and a MODULE_WEB, and null for a SUPPORT_WEB that draws no pages; `shippedLanguages` is a list, empty by default, and refused on an APP_WEB. The file is required for an APP_WEB and a published MODULE_WEB, and stands in a SUPPORT_WEB only where it draws pages or ships a language; an app-owned module takes its app's language and has none. One app may serve several categories: saasplane.ai serves `MARKETING` pages and a `RESOURCES` docs section, and a console serves `DASHBOARD` pages and a person's own `PORTAL` pages. A category's family follows from the category, so no file names a family. The shape is the contract's `SPSurfaceNodeData`, and the design system reads the themes as `IDSAppThemes`. A partner's design language starts on day 0 from the blank template, and the app's colours are asked in the same round and written into its `src/spn.surface.app.json`.
 - **A page that shows a render links the design system's stylesheet, and the render carries the theme it was drawn in** (`RULE.SUPPORT.SURFACE.595` · MUST · skill:spn-surface/design). A render drawn with `--app` wears that app's theme for the tree's category, one drawn with `--theme` wears the theme file given, and one drawn with neither wears the design system's default. A page links `design-system.css`, and an app's own stylesheet only where the app gives one. Nothing writes a stylesheet from a design language, so a language never adds a token.
-- **Layout type is the app's layout setting and never a theme value** (`RULE.SUPPORT.SURFACE.139` · MUST · skill:spn-surface/design). A language's Layouts part points at the app's layout setting and never copies it into a theme.
+- **Layout type is the app's layout setting and never a theme value** (`RULE.SUPPORT.SURFACE.747` · MUST · skill:spn-surface/design). A language's Layouts part points at the app's layout setting and never copies it into a theme.
 
 ## The language file and its dataset — 🔮
 
@@ -359,7 +359,7 @@ This ref states what a design language is, its parts by surface category, how a 
 | `RULE.SUPPORT.SURFACE.578` | a language is one spec file, `spdl.json`, and its page draws the whole spec as one generated section |
 | `RULE.SUPPORT.SURFACE.586` | a web app names its language in `spn.surface.json` and keeps its theme in `src/spn.surface.app.json`; the scaffold writes both |
 | `RULE.SUPPORT.SURFACE.595` | a page that shows a render links the design system's stylesheet, the render carries the theme it was drawn in, and an app's own stylesheet is linked only where the app gives one |
-| `RULE.SUPPORT.SURFACE.139` | layout type is the app's layout setting and never a theme value |
+| `RULE.SUPPORT.SURFACE.747` | layout type is the app's layout setting and never a theme value |
 
 ## Proof
 

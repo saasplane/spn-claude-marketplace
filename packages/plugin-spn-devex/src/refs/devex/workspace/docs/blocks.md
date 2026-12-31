@@ -241,7 +241,7 @@ A page's own sections come from its `##` headings, and a site's one marketing se
 - **Order decides between a list and a figure:** steps in turn are a numbered list; a flow between named things is a `chain`; layers inside a boundary are a `system`; anything else that connects things is a `map`. A tree is for a hierarchy; flat paths stay a list or a table.
 - **A command a page shows is a form the command line accepts today** (`RULE.DEVEX.WORKSPACE.557` · MUST · check:doc-check), held to `refs/spnutils-commands.json` and the plugin tables.
 
-**When a block is in doubt, read its row: when to use it, what it is not for and what to take instead, and its limit** (`RULE.DEVEX.WORKSPACE.532` · GUIDE). The name is the contract's `SPContentBlockType`; the spelling of each is in the table above.
+**When a block is in doubt, read its row: when to use it, what it is not for and what to take instead, and its limit** (`RULE.DEVEX.WORKSPACE.832` · GUIDE). The name is the contract's `SPContentBlockType`; the spelling of each is in the table above.
 
 | Block type | Use when | Not for | Its limit |
 | --- | --- | --- | --- |

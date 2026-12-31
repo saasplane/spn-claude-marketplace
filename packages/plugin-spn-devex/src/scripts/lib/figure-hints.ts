@@ -1,7 +1,7 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md § Closed figure set
 // The chapter is the source of truth. A rule change is edited there first, then here, in the same change.
 //
-// Figures beside the passages that call for them, and matching them (rule RULE.DEVEX.WORKSPACE.548). Both hints are SOFT and read a seat file's markdown:
+// Figures beside the passages that call for them, and matching them (rule RULE.DEVEX.WORKSPACE.833). Both hints are SOFT and read a seat file's markdown:
 //
 //   a passage that walks through three or more steps, relations, states or layers, with no `dg` fence in its section
 //                                                    "a learner would see this faster as a <kind>: add a dg figure beside it (rule 548)"
@@ -135,7 +135,7 @@ export function figureHints(text: string): Finding[] {
       ];
       const hit = passages.find(([passage, ordered, items]) => callsForFigure(passage, ordered, items));
       if (hit)
-        out.push(["SOFT", `${section.name ? `"${section.name}": ` : ""}a learner would see this faster as a ${kindFor(hit[0])}: add a dg figure beside it (rule RULE.DEVEX.WORKSPACE.548) — "${plain(hit[0]).split(/\s+/).slice(0, 10).join(" ")}…" walks through three or more steps, relations, states or layers`]);
+        out.push(["SOFT", `${section.name ? `"${section.name}": ` : ""}a learner would see this faster as a ${kindFor(hit[0])}: add a dg figure beside it (rule RULE.DEVEX.WORKSPACE.833) — "${plain(hit[0]).split(/\s+/).slice(0, 10).join(" ")}…" walks through three or more steps, relations, states or layers`]);
     }
     // A figure is read against its section's prose and the prose and names of the sections above it, which introduce what it draws.
     let parent = "";
@@ -145,7 +145,7 @@ export function figureHints(text: string): Finding[] {
       if (!labels) continue;
       for (const label of labels)
         if (!named(label, `${own} ${parent} ${section.name}`))
-          out.push(["SOFT", `the figure names ${label}, which the passage does not (rule RULE.DEVEX.WORKSPACE.548) — every box is a thing the passage names, in its words`]);
+          out.push(["SOFT", `the figure names ${label}, which the passage does not (rule RULE.DEVEX.WORKSPACE.833) — every box is a thing the passage names, in its words`]);
     }
   }
   return out;

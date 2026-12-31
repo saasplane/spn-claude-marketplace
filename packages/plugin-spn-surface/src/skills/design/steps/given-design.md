@@ -23,7 +23,6 @@
 - **An app page kind is built from units that exist** (`RULE.SUPPORT.SURFACE.048` · MUST · skill:spn-surface/design)
 - **An app page kind does not depend on a count** (`RULE.SUPPORT.SURFACE.050` · MUST · skill:spn-surface/design)
 - **The levels are the surface's own: the layout, the page level, the containers, the widgets and cards, and the components** (`RULE.SUPPORT.SURFACE.202` · MUST · skill:spn-surface/design)
-- **On the web an entry in a dialog or a sheet is an address** (`RULE.SUPPORT.SURFACE.366` · MUST · skill:spn-surface/design)
 - **A page is shaped from how people use it and from the nature of its data, through the UX lens, before it is built** (`RULE.SUPPORT.SURFACE.396` · MUST · skill:spn-surface/design)
 - **The floor holds `COMMON_SERVER_ERROR` and `COMMON_MAINTENANCE`, beside `COMMON_NOT_FOUND` and `COMMON_NO_ACCESS`, for every surface category** (`RULE.SUPPORT.SURFACE.605` · MUST · skill:spn-surface/design)
 - **Each app page kind has a template, and the agent walks it from the facts of a page to its blocks** (`RULE.SUPPORT.SURFACE.735` · MUST · skill:spn-surface/design)

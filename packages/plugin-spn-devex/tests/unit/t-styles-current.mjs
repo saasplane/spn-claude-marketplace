@@ -59,7 +59,7 @@ console.log("=== styles on the design system — the docs classes read the produ
     /copied whole by `spn-devex docs styles cut` from support-web-ds-ts (?:v\d+\.\d+\.\d+|[0-9a-f]{7,})/.test(tokens) && /@import "\.\/design-system-tokens\.css";/.test(source));
   ok("[MKT.SCRIPTS.588] the docs names read the design system's: --sds-paper is --surface, --sds-ink is --fg, --sds-rule is --border",
     /--sds-paper: var\(--surface\)/.test(built) && /--sds-ink: var\(--fg\)/.test(built) && /--sds-rule: var\(--border\)/.test(built));
-  ok("[MKT.SCRIPTS.588] the fonts are declared under the design system's names, DSDefaultText and DSDefaultCode, on the same two Geist files, and SDSText and SDSCode are gone",
+  ok("[RULE.DEVEX.WORKSPACE.834] [MKT.SCRIPTS.588] the fonts are declared under the design system's names, DSDefaultText and DSDefaultCode, on the same two Geist files, and SDSText and SDSCode are gone",
     /font-family: DSDefaultText;[^}]*Geist-Variable\.woff2/.test(built) && /font-family: DSDefaultCode;[^}]*GeistMono-Variable\.woff2/.test(built) && !/SDSText|SDSCode/.test(built));
   ok("[MKT.SCRIPTS.589] the page script sets data-mode where a page names none", /setAttribute\('data-mode'/.test(readFileSync(join(STYLES, "docs-page.js"), "utf8")));
   const script = readFileSync(join(STYLES, "docs-page.js"), "utf8");
