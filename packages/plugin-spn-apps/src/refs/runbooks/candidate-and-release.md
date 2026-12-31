@@ -2,7 +2,7 @@
 {
   "id": "candidate-and-release",
   "type": "RUNBOOK",
-  "title": "Cut a candidate and release with consumer proof",
+  "title": "Candidate and Release",
   "stage": "deliver",
   "owner": "spn-apps",
   "version": 11,
@@ -137,14 +137,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/candidate-and-release.md",
         "section": null,
-        "seen": "0e96065b"
+        "seen": "5861a2c4"
       }
     ]
   }
 }
 -->
 
-# Cut a candidate and release with consumer proof
+# Candidate and Release
 
 `Runbook: deliver · spn-apps · v11`
 
