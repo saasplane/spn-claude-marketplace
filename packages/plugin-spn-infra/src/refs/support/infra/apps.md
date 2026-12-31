@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/05-apps.md",
-        "seen": "18515c07"
+        "seen": "13a4d270"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/05-apps/",
@@ -57,7 +57,7 @@ export interface SPInfraEstateAppSource {
 - **A shared or an environment app binds `{spd}`**, the platform's own domain by its code (`"domain": "dmo"`), **unless its row's `domain` names another of the organization's domains**, such as a marketing app on the company domain.
 - A code the organization never registered in `providers.domains` is refused.
 
-**An app with `isLocalOnly` true stands on a laptop and nowhere else.** An environment does not choose its apps, so this is a yes or no for the whole cloud, and not a list per environment. It is for what is not part of the product, such as a sample. The cloud plan and the deploy workflow leave the row out, and a row that stands in the cloud cannot bind a space that is `localOnly`. `null` reads as false.
+**An app with `isLocalOnly` true stands on a laptop and nowhere else.** An environment does not choose its apps, so this is a yes or no for the whole cloud, and not a list per environment. It is for what is not part of the product, such as a sample. The cloud plan and the deploy workflow leave the row out, and a row that stands in the cloud cannot bind a space that is `isLocalOnly`. `null` reads as false.
 
 ## An app runs at the level that declares it
 
