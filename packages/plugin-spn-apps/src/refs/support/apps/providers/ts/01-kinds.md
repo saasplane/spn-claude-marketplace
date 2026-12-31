@@ -50,10 +50,10 @@
 
 ```json
 // spn.apps.kind.json — the single declaration, at the node's root
-{ "kind": "MODULE_SERVER", "config": { "mtype": "MODULE_SERVER", "code": "IAM" } }
+{ "mtype": "MODULE_SERVER", "name": "Identity", "code": "IAM" }
 ```
 
-- **Write `config` as `null` where a kind adds nothing** — `TOOLCHAIN`, every `SUPPORT_*` kind and `CLIENT_API`. Never an empty object. A `CONTRACT` carries `{ "mtype": "CONTRACT", "code": "<MOD>" | null }`: the module's mnemonic, or `null` for a shared contract.
+- **Write `mtype` and `name` alone where a kind adds nothing** — `TOOLCHAIN` and every `SUPPORT_*` kind. There is no `config` block. A `CONTRACT` adds `code`: the module's mnemonic, or `null` for a shared contract. A `CLIENT_API` adds `service`.
 - **A module kind carries its mnemonic; an app kind carries its app code.** Declare nothing else, because nothing else is underivable — not the runtime, the folder, the publish shape, the barrel, the tiers or the stack.
 - **A web node names its design language in `spn.surface.json`, and a web app keeps its themes in `src/spn.surface.app.json`** (`RULE.SUPPORT.SURFACE.586` · MUST · skill:spn-surface/language). The kind profile requires both of an `APP_WEB` and `spn.surface.json` of a `MODULE_WEB`, and `apps validate` refuses a missing one or an `mtype` that differs from `spn.apps.kind.json`'s. An app-owned module has neither.
 - **The manifest replaces any `saasplane` key in `package.json`.** Two places declaring one fact will drift, and a module living inside an app has no package file at all.

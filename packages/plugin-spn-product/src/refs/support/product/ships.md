@@ -24,7 +24,7 @@ The Product domain ships no package. It ships a repository of pages that a team 
 
 | Term | Contract term | What it means |
 | --- | --- | --- |
-| Workspace repository | `SPDevExRepoConfigWorkspace` | holds the org's code; who decides each area is its organization model |
+| Workspace repository | `SPDevExRepoWorkspace` | holds the org's code; who decides each area is its organization model |
 | Starting files | — | the files a new workspace repository begins with |
 | Approved page | — | a page the review accepted |
 

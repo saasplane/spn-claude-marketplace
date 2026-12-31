@@ -40,15 +40,15 @@ Every estate node is a package. **Find its root by `spn.infra.package.json`; rea
 
 ```jsonc
 // src/spn.infra.estate.json — declares a node, publishes nothing; mirrors the kind manifest's shape
-{ "type": "PLATFORM", "config": { "mtype": "PLATFORM", … } }
+{ "mtype": "PLATFORM", "name": "…", … }
 ```
 
-- **`type` opens the file; `config` is discriminated by its `mtype`.** `spn.devex.repo.json` (`type` · `config`) and `spn.apps.kind.json` (`kind` · `config`) carry the same two-key shape, one naming what it declares and one carrying that declaration's own fields; the `spn:doc` block opens on `id`.
+- **`mtype` opens the file, and that type's own fields sit beside it.** `spn.devex.repo.json` and `spn.apps.kind.json` carry the same shape, a root `mtype` with no `config` block; the `spn:doc` block opens on `id`.
 - Keep the declaration under `src/` because **what publishes is source**; a declaration node's `src/` is the manifest alone.
 
 ## The four types
 
-| Type | Package name | `config` | `src/` |
+| Type | Package name | What it declares | `src/` |
 | --- | --- | --- | --- |
 | `SUPPORT` | `@saasplane/infra-<group>` — `infra-blueprints` first | `mtype` · `name` — a readable name and nothing else; it builds estates and declares none (`RULE.SUPPORT.INFRA.099` · MUST · skill:spn-infra/release) | `spn.infra.estate.json` + renderings, **seam, then provider, then layer, then step** (`RULE.SUPPORT.INFRA.101` · MUST · skill:spn-infra/release) |
 | `ORGANIZATION` | `@{org}/infra-organization` — at most one per repo | `name` · `org` · `blueprint` pin · `packages` · `legal` (`SPOrgLegal`) · `regions` · `providers` (with `domains` and `email`) · the `organization` level of `resources` · `apps` · `modules` · `artifacts` | the manifest alone |

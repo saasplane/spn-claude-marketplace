@@ -45,15 +45,15 @@
 **A module's pages as data** live in the Support web kit, `@saasplane/support-web-ts`, with no router inside (`RULE.SUPPORT.APPS.186` · MUST · skill:spn-apps/implement). The kit holds a function, so these types are the kit's and not the contract's.
 
 ```ts
-SPWebPage  { load: SPWebPageLoad | null; needs: { authz: CDTString | null; enablements: CDTString[] }; params: CDTString[]; surface: SPSurfacePage }
-SPWebPages { code: CDTString; pages: { [pageKey: string]: SPWebPage } }
+SPWebPage  { key: CDTString; load: SPWebPageLoad | null; needs: { authz: CDTString | null; enablements: CDTString[] }; params: CDTString[]; surface: SPSurfacePage }
+SPWebUnits { code: CDTString; pages: SPWebPage[]; containers?; widgets?; components? }
 SPSurfacePage { description; page: SPSurfacePageKindType; records: CDTString[]; suggested: { kind; path; label; icon: CDTString | null } }
 ```
 
 | What | TypeScript |
 | --- | --- |
-| A module's pages | `<MOD>_WEB_PAGES`, an `SPWebPages`, its keys the enum `<Mod>PageType` |
-| The app's mounts | `APP_MOUNTS = [{ mount: IAM_WEB_PAGES, path: 'people' }]` |
+| A module's pages | `<MOD>_WEB_UNITS`, an `SPWebUnits`, its page keys the enum `<Mod>PageType` |
+| The app's mounts | `APP_MOUNTS = [{ mount: IAM_WEB_UNITS, path: 'people' }]` |
 | The app's rows and menu | `prepareAppPages(translate)` and `prepareAppNav(translate)`; a row is `{ page, path, label, icon, load? }` |
 | The app's links | `APP_LINKS = { [recordCode]: { page?, actions?: { [verb]: pageKey \| null } } }` |
 | A universal link | `SPLinkType { RECORD, RECORD_ACTION }`, `SPLink { mtype; record; id }`, `SPRecordLink` and `SPRecordActionLink { mtype: RECORD_ACTION; action; token; values }`, and the one builder `getLinkAddress(host, link)` |

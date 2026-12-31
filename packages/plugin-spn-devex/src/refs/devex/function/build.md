@@ -70,19 +70,16 @@ Three files carry identity, each read by exactly one system: `spn.devex.repo.jso
 
 ### What an apps repository claims, and what it is coupled to
 
-Only an `APPS` repository carries a non-null `config`. Every other world writes `config: null`, because there is nothing there for a claim to be about.
+Only an `APPS` repository carries claims, `stack` and `infra`, at the root of its manifest. A `WORKSPACE` repository adds `org`, and every other world writes `mtype` and `name` alone, because there is nothing there for a claim to be about.
 
 ```jsonc
 {
-  "type": "APPS",
+  "mtype": "APPS",
   "name": "Platform",
-  "config": {
-    "mtype": "APPS",
-    "stack": "TS",
-    "infra": {
-      "organization": { "package": "@spn/infra-organization", "version": "1.2.0" },
-      "platform":     { "package": "@spn/infra-platform-dmo", "version": "0.3.0" }
-    }
+  "stack": "TS",
+  "infra": {
+    "organization": { "package": "@spn/infra-organization", "version": "1.2.0" },
+    "platform":     { "package": "@spn/infra-platform-dmo", "version": "0.3.0" }
   }
 }
 ```
@@ -165,7 +162,7 @@ Reads `spn.devex.repo.json` and converges the agent wiring that world implies: m
 | merge while a required check is red | the checks ruleset refuses it for every caller — fix the finding, never ask for a bypass |
 | pin an action by its tag | the code a reviewer approved can be swapped under the same name — pin it by its commit |
 | rebuild an artifact per environment | the new artifact invalidates every test the old one passed, and "what is running in production" stops tracing to one build |
-| write a config claim in a `FOUNDATION`, `INFRA` or `GENERAL` repository | there is nothing for the claim to be about — write `null` instead |
+| write a config claim in a `FOUNDATION`, `INFRA` or `GENERAL` repository | there is nothing for the claim to be about — declare `mtype` and `name` alone |
 | reconstruct a repo task's steps instead of invoking it | you bypass every gate inside it |
 | promote a task that reads a product's own paths or vocabulary | the CLI now knows one product's addresses, which is exactly the boundary the shared tool exists to hold |
 | create a repo task on your own initiative | it has no owner's decision behind it — propose it first |

@@ -128,7 +128,7 @@
 
 **A suffix names where a unit is placed: `App`, `Layout`, `Page`, `Container`, `Widget`.** A widget stands beside others or in a sidebar, inside a container or not. A block built for one task and placed nowhere in particular is a component and carries none, as the design system's `DSDataTable` does. **The list of pattern words is not closed.** A module that follows a pattern the stack already names uses that name. A plain component is raw: it has no layer to say. The props interface follows the unit's name, as `IRoleListContainerProps`.
 
-**A module's page keys are one enum, `<Mod>PageType`, and its pages are one constant, `<MOD>_WEB_PAGES`** (`RULE.SUPPORT.APPS.203` · MUST · skill:spn-apps/implement). Each key is in capitals and matches its value, as `IAMPageType.PRINCIPAL_LIST`, and the constant is typed `SPWebPages`.
+**A module's page keys are one enum, `<Mod>PageType`, and its pages are one constant, `<MOD>_WEB_UNITS`** (`RULE.SUPPORT.APPS.203` · MUST · skill:spn-apps/implement). Each key is in capitals and matches its value, as `IAMPageType.PRINCIPAL_LIST`, and the constant is typed `SPWebUnits`.
 
 ### Support classes and seams
 

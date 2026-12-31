@@ -59,15 +59,15 @@ Nodes sit under `packages/`, one folder each, and the family-first folder name i
 Two files per node, and no `package.json` anywhere in an estate tree (`RULE.SUPPORT.INFRA.066` · MUST · skill:spn-infra/implement) — one appearing is a defect, not metadata.
 
 - **`spn.infra.package.json`** names the publishable artifact: `name` (authoritative; its scope routes the publish) · `version` (the artifact's semver) · `description` · `author` · `license`.
-- **`src/spn.infra.estate.json`** declares the node: `type` opens the file, and `config` is discriminated by its `mtype`. Keep it under `src/`, because what publishes is source.
+- **`src/spn.infra.estate.json`** declares the node: `mtype` opens the file, and that type's own fields sit beside it. Keep it under `src/`, because what publishes is source.
 
-What each type's `config` owes:
+What each type's declaration owes:
 
-| Type | `config` carries |
+| Type | Beside `mtype` it carries |
 | --- | --- |
 | `ORGANIZATION` | `name` · `org` · the `blueprint` pin · `packages` · `emailDomain` · `legal` (`SPOrgLegal`) · `regions` · `providers` · the `organization` level of `resources` · `apps` · `modules` · `artifacts` |
 | `PLATFORM` | `org` · `spc` · `name` · `domains` · `owner` · `network` — then the declaration at its `shared` and `environment` levels (`resources` · `apps` · `modules` · `artifacts`) and the realization (`providers`); no `region` |
-| `MODULE` | `mtype` · `name` — **identity only**. Usage stays on the referencing `modules.{level}` row; nothing about a consumer ever enters the module |
+| `MODULE` | `name` — **identity only**. Usage stays on the referencing `modules.{level}` row; nothing about a consumer ever enters the module |
 
 **The scaffold writes every level's four lists and its `static` block** (`RULE.SUPPORT.INFRA.176` · MUST · skill:spn-infra/implement): the organization gets `resources.organization.static` and empty `apps.organization`, `modules.organization` and `artifacts.organization.{sites,datasets}`; a platform gets `resources.shared.static`, `resources.environment` with its engines, `static` and `spaces`, and empty `shared` and `environment` levels of `apps`, `modules` and `artifacts`. `infra validate` refuses a level with no `static` block. A database at the organization or shared level, an app, a module or an artifact row is added later, only for a need.
 

@@ -24,7 +24,7 @@ description: Scaffold SaaS Plane TS artifacts. Use when the user wants to create
 
 **Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
 
-Every node declares exactly **one kind**, in `spn.apps.kind.json` at its root — `{ "kind": "<kind>", "config": null }`. The `config` field carries the mnemonic for module kinds and the app code for app kinds. Everything derivable from the kind (runtime, toolchain profile, structure profile) is never declared again. Scaffolds write the kind automatically; a project without it is unfinished.
+Every node declares exactly **one kind**, in `spn.apps.kind.json` at its root — `{ "mtype": "<kind>", "name": "<name>" }`. A kind's own fields sit beside `mtype`: `code` carries the mnemonic for module kinds and the app code for app kinds. Everything derivable from the kind (runtime, toolchain profile, structure profile) is never declared again. Scaffolds write the kind automatically; a project without it is unfinished.
 
 **Read the repository's `CONCEPT.md` first** (a concept belongs to the repository root), because the scaffold writes into the shape it decided and a kind it does not name is a question to settle before anything is created. **Never invent layout.** `spnutils apps scaffold` writes the structure the kind requires, and `spnutils apps validate` reports where a project disagrees with its own kind. Run the scaffold, then the validator, rather than hand-building a folder tree. The stack is never typed: it comes from the repo's claim in `spn.devex.repo.json`. Where a workspace already holds a project of the same kind, match it; where it does not, the kind registry's structure profile is the authority. Keep tests under `tests/`, always — never in `src/`.
 
@@ -63,7 +63,7 @@ Then:
 | --- | --- | --- | --- | --- |
 | `repo` | `spn.devex.repo.json` `{ type: APPS }` — a repo type, not a kind | — | The workspace root — see **Target: repo** above | — |
 | `toolchain` | `TOOLCHAIN` | universal | `packages/toolchain-ts` — the tsconfig bases, flat lint config, test presets, bundler factory, release bins. Publishes **files consumed by path**, so no barrel and no symbol index. Singleton, one per stack | — |
-| `contract` | `CONTRACT` | universal | `packages/support-contract{-usecase}-ts` or `packages/module-contract-<mod>-ts` — a contract as a package of its own: `spn.apps.kind.json` (`config.code` the module's code, or `null` for Support's or a shared contract), the barrel and an `openapi/` folder, with `src/contract/{constants.ts, states/, services/}` written by hand and `methods/`, `validators/`, `openapi/openapi.json` and, where a method carries `@cli`, `cli/commands.json` produced. Pure: no function, imports only `CONTRACT` packages. Run `spnutils apps scaffold kind contract -c <CODE>` | `spnutils apps gen validators <pkg>` · `gen barrel <pkg>` |
+| `contract` | `CONTRACT` | universal | `packages/support-contract{-usecase}-ts` or `packages/module-contract-<mod>-ts` — a contract as a package of its own: `spn.apps.kind.json` (`code` the module's code, or `null` for Support's or a shared contract), the barrel and an `openapi/` folder, with `src/contract/{constants.ts, states/, services/}` written by hand and `methods/`, `validators/`, `openapi/openapi.json` and, where a method carries `@cli`, `cli/commands.json` produced. Pure: no function, imports only `CONTRACT` packages. Run `spnutils apps scaffold kind contract -c <CODE>` | `spnutils apps gen validators <pkg>` · `gen barrel <pkg>` |
 | `support-universal` | `SUPPORT_UNIVERSAL` | universal | Capability-group package under `packages/`, runtime-agnostic (`src/<group>/…`, root barrel) | `spnutils apps gen barrel <pkg>` |
 | `support-server` | `SUPPORT_SERVER` | server | Same shape, server-only | `spnutils apps gen barrel <pkg>` |
 | `support-web` | `SUPPORT_WEB` | web | Same shape, browser-only; `ui/` sits at the **source root**, because there it is the published surface rather than a module's adapter to it | `spnutils apps gen barrel <pkg>` |
@@ -77,7 +77,7 @@ Then:
 
 **Targets are kebab-case, and derived rather than tabled**: a target is its kind lowercased with `_` → `-`, so `MODULE_SERVER` is `module-server`. A superseded spelling is an **unknown** target, never a mapped one (`RULE.SUPPORT.APPS.027` · MUST · skill:spn-apps/implement) — it fails at the door.
 
-**Two arguments, and they are different facts.** `--usecase` builds the *name*; `--code` is the value `spn.apps.kind.json`'s config carries. They coincide for modules and diverge for apps — `utility-ts` carries the code `utilities`.
+**Two arguments, and they are different facts.** `--usecase` builds the *name*; `--code` is the value `spn.apps.kind.json` carries as `code`. They coincide for modules and diverge for apps — `utility-ts` carries the code `utilities`.
 
 ```bash
 spnutils apps scaffold kind module-server -u ord            # code defaults to ORD
@@ -88,7 +88,7 @@ spnutils apps scaffold kind support-server -u service       # → support-server
 spnutils apps scaffold kind client-api     -u sample        # → client-sample-api-ts
 ```
 
-A kind whose `config` is `null` — `TOOLCHAIN`, `SUPPORT_*`, `CLIENT_API` — **refuses `--code` by name** rather than ignoring it; so does the `repo` target, which is not a kind at all.
+A kind that carries no `code` — `TOOLCHAIN`, `SUPPORT_*`, `CLIENT_API` — **refuses `--code` by name** rather than ignoring it; so does the `repo` target, which is not a kind at all.
 
 **A new module never takes a code SaaS Plane's own modules hold.** A module's code is 3 to 8 of A–Z and 0–9, starting with a letter, with no underscore, and `IAM`, `ORG`, `MDM`, `NTF`, `CMP`, `DOC`, `LNG`, `JOB` and `ENT` are reserved. When the code you are asked for is one of the nine, refuse it and say it is held by a SaaS Plane module, then ask for another. The code names the module's whole surface (its tables, permissions, labels, env keys, API path and CLI namespace), so two modules on one code would collide everywhere at once.
 
