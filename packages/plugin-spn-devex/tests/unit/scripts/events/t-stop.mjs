@@ -666,7 +666,7 @@ console.log("\n=== handover — the template's fields, and a fence that quotes t
     const template = readFileSync(resolve(PLUGIN, "src", "refs", "devex", "workspace", "docs", "templates", "workstream", "handover-template.md"), "utf8");
     const own = /```text\n(continue:[\s\S]*?)\n```/.exec(template)?.[1] ?? "";
     // Its placeholders filled in as the writer would, every value left where the template puts it.
-    const filled = own.replace(/\{\{next NNN-subject\}\}/g, "032-next").replace(/\{\{NNN-subject\}\}/g, "031-probe").replace(/N\{\{nnn\}\}|\{\{arc\}\}/g, "N001").replace(/\{\{[^}]*\}\}/g, "x");
+    const filled = own.replace(/\{next NNN-subject\}/g, "032-next").replace(/\{NNN-subject\}/g, "031-probe").replace(/\{arc\}/g, "N001").replace(/\{[^{}]*\}/g, "x");
     const labelsOf = filled.split("\n").filter((line) => /^[a-z ]+:/.test(line)).map((line) => line.split(":")[0]);
     const passes = checkHandover(inShape(`\`\`\`text\n${filled}\n\`\`\``), ROOT, everyone(ROOT));
     const whole = labelsOf.join("|") === "continue|model|read first|pins|state|live now|done when|do not touch|open" && passes.length === 0;
