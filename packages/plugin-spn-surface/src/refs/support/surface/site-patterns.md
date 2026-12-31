@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/04-site-container-kinds.md",
-        "seen": "c994d8ab"
+        "seen": "bb011877"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/02-web/02-site-container-kinds.md",
@@ -156,6 +156,14 @@ Every container kind answers the same questions about its look, in this order (`
 - **Media is framed by its kind** (`RULE.SUPPORT.SURFACE.293` · MUST · skill:spn-surface/design): the product (`VIEW_PRODUCT`) framed and raised, an illustration or a diagram (`ART_ILLUSTRATION`, `ART_DRAWING`) flat, a photo (`ART_PHOTO`) flush and rounded, code (`VIEW_CODE`) in its code frame and flat.
 - **Points stand flat, and doors stand boxed and raised** (`RULE.SUPPORT.SURFACE.293` · MUST · skill:spn-surface/design). A point is read and a door is pressed, so the look says which before a reader tries.
 - **Where a section's picture is its bottom, `mediaPlacement` `BOTTOM`, the section's items stand in a grid and never in a list** (`RULE.SUPPORT.SURFACE.746` · MUST · skill:spn-surface/design). A list across a full width leaves most of each row empty and pushes the picture down.
+- **A section of a group's page that opens a child page has a picture of its own.** It shows the section's one claim in three or four parts, made for the place beside the words. The child page's hero drawing tells that page's whole story and is never used again in the section.
+- **What the picture holds decides where it stands.** A scene goes behind the words, `BACKDROP`. One simple picture goes beside them, `END`. A crowd of people, a long flow or a wide screen goes under them at full width, `BOTTOM`.
+- **A grid leaves no item alone on its last row where another count of columns fills it.** Four items stand four across, and three stand three across, on a tablet as well.
+- **Every picture beside words or items takes one width on the whole site.** Its height follows, and a picture drawn narrower stands in the centre of that width.
+- **A picture under the words is drawn for the full width.** It is never a small drawing made larger, and its boxes stand apart with clear room, because the width is there.
+- **Stages in a close row are arrow-shaped boxes, each pointing at the next, never boxes with small arrows between them.** An arrow needs room to read as one. Where the gap is under 24 px, the box itself carries the direction.
+- **A section's buttons stand in one order: solid, outline, then plain text.** Plain text stands only beside a stronger button. Alone, the action is an outline.
+- **A marketing page shows a picture and never code.** Only the page that gets a reader started holds code, because its reader types it.
 - **A grid section is for items that are each a thing of their own** (`RULE.SUPPORT.SURFACE.259` · MUST · skill:spn-surface/design). The parts or points of one subject are a feature's items, because the data decides which, and media alone decides neither.
 - **Every section with items stands at the start, and words are centred only where there is nothing to scan** (`RULE.SUPPORT.SURFACE.346` · GUIDE). `INTRO_STATEMENT`, `ACTION_CLOSING` and an `INTRO_HERO` with no picture are centred. `EXPLAIN_FEATURES`, `EXPLAIN_STEPS`, `EXPLAIN_DOORS`, `EXPLAIN_CATEGORIES` and `COMMON_FAQ` stand at `START`, also where they state the problem the page ends: the fill already says so.
 - **A site's bands follow the design system's three screen classes and no widths of their own** (`RULE.SUPPORT.SURFACE.588` · MUST · skill:spn-surface/design). A phone is under 768 px, a tablet from 768 to 1023 px, and a section stands side by side from 1024 px; under 1024 px every band stacks, the words first. A drawing beside the words stays legible at its column at 1024 px (`RULE.SUPPORT.SURFACE.589` · MUST · skill:spn-surface/language).
