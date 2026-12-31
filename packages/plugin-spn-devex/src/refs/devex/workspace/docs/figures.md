@@ -29,7 +29,7 @@
 
 **You write a spec, never a drawing.** A figure is a fence the page writer draws from a spec, so it has the look of every other figure in both themes, and none is drawn by hand. Every box is a thing the passage names, in its words. **Every figure has a sentence before it saying what you are looking at, and a caption after it saying what to notice**; a figure with neither is decoration. Before drawing one, read the work map's row for a figure, which names the references to read and a page of the same kind that already carries one.
 
-**A graph drawn from data is not a figure.** The design system's `DSGraph` draws an entity map, a tree, a flow or a mind map from the data it is given, and places the boxes itself. A contract's shapes on a page are a `contract` fence whose Model view draws that graph from the symbol index (see the blocks ref); a graph in a product is a `DSGraph` on its own page. Neither is a spec you draw.
+**A graph drawn from data is not a figure.** The design system's `DSGraph` draws an entity map, a tree, a flow or a mind map from the data it is given, and places the boxes itself. A contract's shapes on a page are a `ts view=model` fence, whose view draws that graph from the declarations in its body (see the blocks ref); a graph in a product is a `DSGraph` on its own page. Neither is a spec you draw.
 
 **Code on a docs page is an excerpt read from its file, not a figure** (`RULE.DEVEX.WORKSPACE.573` · GUIDE): `file=<path> lines=a-b`, see `refs/devex/workspace/docs/blocks.md`, *Code on a page is read from a file*.
 
@@ -60,7 +60,7 @@
 | a built unit made of parts a reader places (a composite, a widget, a container, a layout, a page), on a docs page | a skeleton of its parts, each in its design-system name, and a line naming its showcase page (`RULE.DEVEX.WORKSPACE.571` · GUIDE) |
 | a single built component, on a docs page | no figure: its words, its props and a line naming its showcase page |
 | a unit, variant or page shape not built yet | a skeleton, marked planned |
-| a contract's shapes and what holds what, from the code | a `contract` fence, which draws the entity graph from the symbol index |
+| a contract's shapes and what holds what, from the code | a `ts view=model` fence, which draws the entity graph from the declarations in its body |
 | one whole page of a product, for review | the surface preview |
 | several such pages | a samples index: the index template, each entry a surface preview |
 | a running page as it is | `spn-surface page copy`, in a surface preview |
