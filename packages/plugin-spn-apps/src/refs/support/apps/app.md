@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/04-apps/05-app.md",
-        "seen": "93fe557b"
+        "seen": "1afdd2df"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/05-app/",
@@ -129,7 +129,7 @@ Plug a module into the application through a manager class. **A module offers tw
 - **The line names no service.** A remote module reads its address under its own prefix, and the service's settings write that key as a reference to the address the estate publishes, so moving a module to another service is a change of one settings line and no code.
 - **A service that has more than one address for a remote module refuses to boot**, and names the key.
 - **A breaker stands in front of each remote module**: after five unanswered calls in thirty seconds a call fails at once for fifteen seconds, then one trial call goes through, and a refusal the other service sent never counts. The settings are `{APP}_REMOTE_BREAKER_FAILURES`, `{APP}_REMOTE_BREAKER_WINDOW_SECONDS` and `{APP}_REMOTE_BREAKER_OPEN_SECONDS`.
-- **A service names itself and the callers it accepts.** `{APP}_DEPLOYMENT_KIND_CODE` is the app row's kind code, which the estate renders and without which boot refuses to start, and `{APP}_REMOTE_CREDENTIAL_SERVICES` lists the kind codes of the platform's server apps, so a call from any other service is refused.
+- **A service names itself and the callers it accepts.** `{APP}_DEPLOYMENT_CODE` is the app row's kind code, which the estate renders and without which boot refuses to start, and `{APP}_DEPLOYMENT_REMOTE_CREDENTIAL_SERVICES` lists the kind codes of the platform's server apps, so a call from any other service is refused.
 
 What every manager answers:
 

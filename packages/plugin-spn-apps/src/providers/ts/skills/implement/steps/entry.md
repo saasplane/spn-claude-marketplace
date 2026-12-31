@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/03-entry/01-api.md",
-        "seen": "8357c300"
+        "seen": "2e004918"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/03-entry/02-queue.md",
@@ -13,7 +13,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/03-entry/03-cli.md",
-        "seen": "a1e4b13c"
+        "seen": "5ccfe554"
       }
     ],
     "decisions": [],
@@ -71,7 +71,7 @@ A `run mode` that executes commands rather than serving traffic still goes throu
 
 - A public route declares its own defenses in the serving options: a rate limit and a proof-of-person dial. The framework counts (in the service's shared cache) and never verifies; the app answers the challenge, and a route that asks while the app cannot answer refuses to boot.
 - The API entry also serves the module's contract services to the platform's other services on the **remote route** (`POST /remote`, on its own port). It checks the calling service's credential before the body is read, finds the service and method only among those registered and listed in the methods data, validates the command and the result, and builds the context from the passport. It keeps no list of who may call what: authorization stays on the service method. A method with no route tag is reached through this route only. A call that gets no answer fails after `{APP}_REMOTE_TIMEOUT_MS` and is never sent twice, and a breaker for each remote module opens after five unanswered calls in thirty seconds and stays open for fifteen.
-- `x-spn-simulate-at` is honoured only where `{APP}_PLATFORM_WORKLOAD` is `NP` and `{APP}_API_SIMULATION_TRUSTED` is `true`; elsewhere it is ignored, and a value the entry cannot use is refused before any service runs. Between services and on queued events a value that cannot be used is treated as absent, never an error.
+- `x-spn-simulate-at` is honoured only where `{SPC}_PLATFORM_WORKLOAD` is `NP` and `{APP}_API_SIMULATION_TRUSTED` is `true`; elsewhere it is ignored, and a value the entry cannot use is refused before any service runs. Between services and on queued events a value that cannot be used is treated as absent, never an error.
 
 ## GET/POST binding
 
