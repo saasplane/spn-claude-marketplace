@@ -10,6 +10,7 @@
 
 import { type Action, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { DOMAINS, all, nextId, oneOf, ownerFault, read, save, today, writer } from "../../lib/workstream-records.ts";
+import { missingNote, whereItLandsFaults } from "../../lib/workstream-trees.ts";
 import { bodyFile, headingFaults } from "./overview.ts";
 
 export const describe = "a page of a workstream, one for each domain or a custom one, written to the workstreams dataset";
@@ -17,9 +18,9 @@ export const describe = "a page of a workstream, one for each domain or a custom
 /** The three headings of a domain page's body, in the order the template names them; a custom page's are its writer's own. */
 export const DOMAIN_PAGE_HEADINGS = ["Today", "Proposed", "Where it lands"] as const;
 
-/** What refuses a page's body: a domain page's three headings checked as the Overview's are; a custom page needs only one heading of its own. */
+/** What refuses a page's body: a domain page's three headings checked as the Overview's are, and a folder tree in a plain fence under Where it lands; a custom page needs only one heading of its own. */
 export function pageFaults(domain: string, text: string): string[] {
-  if (domain !== "CUSTOM") return headingFaults(text, DOMAIN_PAGE_HEADINGS);
+  if (domain !== "CUSTOM") return [...headingFaults(text, DOMAIN_PAGE_HEADINGS), ...whereItLandsFaults(text)];
   return /^##\s+\S/m.test(text) ? [] : ["has no `##` heading of its own"];
 }
 
@@ -44,7 +45,7 @@ function add(args: string[]): number {
     order: held.length + 1, owner: login, openedAt: today(), updatedAt: today(),
   };
   save(records, "page", page, login, "add", { workstream }, body ? { body } : {});
-  console.log(`ok · page ${page.id} · ${domain} · ${title}`);
+  console.log(`ok · page ${page.id} · ${domain} · ${title}${body ? missingNote(records, workstream) : ""}`);
   return 0;
 }
 
@@ -61,7 +62,7 @@ function write(args: string[]): number {
   const { body: _kept, ...rest } = page;
   const next = { ...rest, title: words.value("title")?.trim() || page.title, description: textOf(words, "description", page.description), summary: textOf(words, "summary", page.summary), updatedAt: today() };
   save(records, "page", next, login, "write", {}, body ? { body } : {});
-  console.log(`ok · page ${page.id} written${body ? " with its body" : ""}`);
+  console.log(`ok · page ${page.id} written${body ? ` with its body${missingNote(records, page.workstreamId)}` : ""}`);
   return 0;
 }
 

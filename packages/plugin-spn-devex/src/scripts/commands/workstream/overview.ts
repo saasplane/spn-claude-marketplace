@@ -6,7 +6,8 @@
 //
 // The one writer of a workstream's Overview (`WORKSTREAMS_OVERVIEW`, under the workstream's own id) and of its Measures (`WORKSTREAMS_MEASURE`, one for each KPI it
 // expects to move, its code checked against the workspace's catalogue). The workstream's owner writes it, through the dataset command; its body is written under
-// Why, What, How and Risks, in that order, each with words under it. A KPI the Overview no longer names keeps its Measure, taken out of use.
+// Why, What, How and Risks, in that order, each with words under it; the tree How may hold under `### What changes where` is a `tree` fence of folders only
+// (`lib/workstream-trees.ts`), and a repository the pages name and it misses is a note. A KPI the Overview no longer names keeps its Measure, taken out of use.
 
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -14,6 +15,7 @@ import { type Action, VALUE, UsageFault, readWords } from "../../../../../plugin
 import { shapeFault } from "../../checks/workstream-shape.ts";
 import { assertKpis } from "../../lib/workstream-value.ts";
 import { all, nextId, ownerFault, read, save, today, workstreamOf, writer } from "../../lib/workstream-records.ts";
+import { missingNote, whatChangesWhereFaults } from "../../lib/workstream-trees.ts";
 import { kpiLinesFrom, listOf } from "./_shared.ts";
 
 export const describe = "a workstream's Overview: its goal, done when, the KPIs it moves or why none, and its body under Why, What, How and Risks";
@@ -42,7 +44,7 @@ export function headingFaults(text: string, headings: readonly string[]): string
   return faults;
 }
 
-export const overviewFaults = (text: string): string[] => headingFaults(text, OVERVIEW_HEADINGS);
+export const overviewFaults = (text: string): string[] => [...headingFaults(text, OVERVIEW_HEADINGS), ...whatChangesWhereFaults(text)];
 
 /** A Markdown body read from `--file` and checked against its headings; its absolute path, which the dataset command takes as `@<path>`. */
 export function bodyFile(file: string, label: string, faultsOf: (text: string) => string[]): string {
@@ -94,7 +96,7 @@ export function writeOverview(records: string, root: string, login: string, work
   const head = { ...(words.given("description") ? { description: words.value("description")?.trim() || null } : {}), ...(words.given("summary") ? { summary: words.value("summary")?.trim() || null } : {}),
     ...(words.given("keywords") ? { keywords: listOf(words, "keywords") ?? [] } : {}) };
   if (one && (held || Object.keys(head).length)) save(records, "workstream", { ...one, ...head, updatedAt: today() }, login, "overview write");
-  return `ok · ${workstream} Overview written${body ? " with its body" : ""} · ${lines !== null ? (lines.length ? lines.map((line) => line.kpi).join(", ") : "no measure") : overview.noKpi ? `no KPI: ${overview.noKpi}` : "measures kept"}`;
+  return `ok · ${workstream} Overview written${body ? " with its body" : ""} · ${lines !== null ? (lines.length ? lines.map((line) => line.kpi).join(", ") : "no measure") : overview.noKpi ? `no KPI: ${overview.noKpi}` : "measures kept"}${body ? missingNote(records, workstream) : ""}`;
 }
 
 function write(args: string[]): number {

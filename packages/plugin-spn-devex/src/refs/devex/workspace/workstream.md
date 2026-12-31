@@ -138,11 +138,13 @@ The workstream records of the new shape live in the `<org>-workstreams` dataset.
 | Page | Template | Sections, in order |
 | --- | --- | --- |
 | Home | `home-template.md` | Head · Workstreams (known) |
-| Overview | `workstream-template.md` | Head (known) · Why · What · How · Risks (written) · Goals · Open questions · Deferred (known) |
+| Overview | `workstream-template.md` | Head (known) · Why · What · How, with `### What changes where` inside it · Risks (written) · Goals · Open questions · Deferred (known) |
 | Product, Apps, Infra, Analytics page | `domain-template.md` | Head (known) · Today · Proposed · Where it lands (written) · Open questions (known) |
 | Surface page | `domain-template.md` | the same, with On the Surface site (known) before Open questions |
 | Custom page | `custom-template.md` | Head (known) · the writer's own headings (written) |
 | Delivery | `delivery-template.md` | Head · Waiting for you · Changes · Releases (known), and each release's note, written |
+
+**In `How`, write three to five lines, each a part in bold and what it is responsible for, never steps.** Under them, `### What changes where` holds one `tree` fence, folders only. Name every repository the pages' `Where it lands` names, in the order a reader understands them, with one level of main folders under it. Go one level deeper only for a new package, module or app, or where two folders under one parent change for different reasons. Open each note with `new`, `changed` or `removed`, which the site colours. Keep it to about 20 lines: merge folders before you drop a repository. Leave the heading out where no repository changes. When a page's `Where it lands` changes, bring the tree in step in the same change. The commands refuse a folder tree in a `text` fence, and a file or a third level in this tree, and they note a repository it misses.
 
 **A `###` under Proposed is one deliverable, a noun** (`RULE.DEVEX.WORKSPACE.801` · MUST · check:doc-check): what it becomes and why, the shape a decision needs, and a link to where it is written in its repository. The domains run Product · Surface · Apps · Infra · Analytics, and a custom page never holds a deliverable's content.
 
@@ -1564,10 +1566,10 @@ skeleton it is a review copy of.
 reviewer understands a change by browsing folders, and a path in a table cell has to be put together in
 the head. So never write the section as a table of file paths. Group it by repository, in the order the
 work runs. For each repository write one line that names it and says what happens there, and then one
-`TREE` block:
+`TREE` block, in Markdown a `tree` fence and never a `text` one:
 
 - one folder or file on each line, and never two columns of entries
-- a note in one column on the right: `new` or `changed`, then what the change is
+- a note in one column on the right: `new`, `changed` or `removed`, then what the change is
 - a folder with no note only holds what is under it
 - a deep path drawn as folders on their own lines, so the note column stays near the names
 - in a preview that is still proposed, the folders and the files that are certain, with a sentence that

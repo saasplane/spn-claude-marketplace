@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/domain-template.md",
         "section": null,
-        "seen": "b308d6f6"
+        "seen": "34926e56"
       }
     ]
   },
@@ -61,7 +61,7 @@
         "heading": "Where it lands",
         "required": true,
         "source": "WRITTEN",
-        "note": "One line a repository and what happens there, then its tree: a file a line, `new` or `changed` and what; its docs inside its tree.",
+        "note": "One line a repository and what happens there, then its tree, a `tree` fence and never a `text` one: a folder or file a line, each folder of a deep path on its own line, `new`, `changed` or `removed` and what; its docs inside its tree.",
         "blocks": [
           "PARAGRAPH",
           "TREE",
@@ -170,7 +170,7 @@
 
 ## Where it lands
 
-<!-- WRITTEN · PARAGRAPH, TREE, LIST. One line a repository and what happens there, then its tree: a file a line, `new` or `changed` and what; its docs inside its tree. -->
+<!-- WRITTEN · PARAGRAPH, TREE, LIST. One line a repository and what happens there, then its tree, a `tree` fence and never a `text` one: a folder or file a line, each folder of a deep path on its own line, `new`, `changed` or `removed` and what; its docs inside its tree. -->
 
 ## On the Surface site
 
