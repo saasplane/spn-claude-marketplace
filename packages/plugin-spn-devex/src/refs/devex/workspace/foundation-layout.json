@@ -254,7 +254,7 @@
             {
               "id": "A.1",
               "title": "Purpose and people",
-              "needed": "what the product is for, what it will never do, and who uses it, each person in their own words",
+              "needed": "what the product is for, what it will never do, and who uses it, each person in their own words; the launch country, its currency and the languages",
               "waitsOn": [],
               "lands": [
                 "product"
@@ -302,7 +302,7 @@
             {
               "id": "B.1",
               "title": "Domains, boundaries and apps",
-              "needed": "each domain and its boundary, what comes from the platform's modules and what is the product's own, with the four-letter code of each module of its own; the apps by name and who each is for, as words",
+              "needed": "each domain and its boundary, what comes from the platform's modules and what is the product's own, with the four-letter code of each module of its own; each thing a domain holds with its states, who moves it and what depends on it; where each value a person sees comes from; the apps by name and who each is for, as words, and which module, app and journey the first build holds",
               "waitsOn": [
                 "A.3"
               ],
