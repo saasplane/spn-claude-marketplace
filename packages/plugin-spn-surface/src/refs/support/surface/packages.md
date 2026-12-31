@@ -9,12 +9,12 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/03-packages/",
-        "seen": "52e8438b"
+        "seen": "ca1b0800"
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/01-standards/05-names.md",
         "section": "Unit families",
-        "seen": "db667851"
+        "seen": "6d4db1bf"
       }
     ]
   }
@@ -43,7 +43,7 @@ Read this before you look for a unit, or before you decide where a new one belon
 | Base | `support-web-ds-ts` | the component groups from Typography to Utility, `DSCardWidget`, the containers that frame a part of a page, the layouts, the app | none |
 | Data | `support-web-ds-data-ts` | the form of a record and of its fields, and the builders of a field, a field definition, a record schema and a filter; components only | Base |
 | Analytics | `support-web-ds-analytics-ts` | a figure with its change, a widget and a container that ask for their own answers, the analytics blocks and the page of blocks | Data, Base |
-| Content | `support-web-ds-content-ts` | a page-body block and its drawers, the registry of an app's own drawers, the rail beside the text, the page and the doors between pages | Analytics, Base |
+| Content | `support-web-ds-content-ts` | a page-body block and its drawers, the registry of an app's own drawers, the rail beside the text and the page | Analytics, Base |
 | Artifacts | `support-web-ds-artifacts-ts` | the units that draw a repository's own sites: Shared, then a pack for each site type | Analytics, Content, Data, Base |
 
 **A package uses only the packages before it, and Base never uses a package.** A content page may draw an analytics block, and an artifact page may draw a content page; nothing flows the other way. The surface tree is Base's, so an app hands it a package's units through `DSSurfaceUnits`.
