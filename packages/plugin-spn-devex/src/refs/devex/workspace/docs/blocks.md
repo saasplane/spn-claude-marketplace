@@ -6,27 +6,27 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Masthead and opening",
-        "seen": "787679c7"
+        "seen": "016a0f07"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Blocks over prose",
-        "seen": "151e4338"
+        "seen": "a4183072"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "One dialect",
-        "seen": "ecd1779d"
+        "seen": "128e8be6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Each block, once",
-        "seen": "643288f1"
+        "seen": "00652811"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Block type guidance",
-        "seen": "431a9172"
+        "seen": "a4438853"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -61,7 +61,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Domain README",
-        "seen": "994b7aed"
+        "seen": "e6112dbf"
       }
     ]
   }
@@ -157,7 +157,7 @@ A container opens on a line of three or more colons and closes on a line of the 
 
 ## Which block a content takes
 
-A page's own sections come from its `##` headings, and a site's one marketing section is set in `site.json`; the layout blocks below are the only layouts a body writes. A whole file of the work is a link into `samples/`, never framed in the page.
+A page's own sections come from its `##` headings, and a site's one marketing section is set in `site.json`; the layout blocks below are the only layouts a body writes. A whole file of the work is a link to it where it lives, never framed in the page.
 
 **A fenced block with no language is never coloured**, so tag it. **Every figure has a sentence before it** saying what you are looking at and **a caption after it** saying what to notice.
 
@@ -253,7 +253,7 @@ A word the reader does not know stops the build and is named in the error. A vie
 
 ## A domain README is the overview
 
-**A domain's README is its overview: one hand-written section for each chapter, kept current with every chapter change as `CONCEPT.md` is** (`RULE.DEVEX.WORKSPACE.631` · GUIDE). In order: `## Overview`, the intro and the promise, in the reader's words (the readers are the page's `For` fact and no section of their own, and no *first session* section stands on any page); a map, a `map` or `chain` figure of the chapters in reading order; one section for each chapter, headed by the chapter's name alone (at most four words, with no dash, and never `Name: sentence`), 120 to 180 words: a lead sentence, one paragraph on what the chapter decides and why, one figure where it has a model or a flow, then `**Helps you decide:**` for what the reader settles there, written to the reader in the active voice, and the link; shared rules as a table (rule, where decided, where relied on), where the overview ends. A README opens on its first `##` and writes no `# Title` line, no lead paragraph and no `For:` or `Status:` line: the head block carries them. Where the chapters fall into reading paths, a `##` heading names each path and its chapters stand beneath it as `###`, each with two to four paragraphs, its `**Helps you decide:**` line and its door. A generated block of constructs may stand under the intro; the sections are written by hand and never generated. A chapter that changes moves its section in the same arc.
+**A domain's README is its overview: one hand-written section for each chapter, kept current with every chapter change as `CONCEPT.md` is** (`RULE.DEVEX.WORKSPACE.631` · GUIDE). In order: `## Overview`, the intro and the promise, in the reader's words (the readers are the page's `For` fact and no section of their own, and no *first session* section stands on any page); a map, a `map` or `chain` figure of the chapters in reading order; one section for each chapter, headed by the chapter's name alone (at most four words, with no dash, and never `Name: sentence`), 120 to 180 words: a lead sentence, one paragraph on what the chapter decides and why, one figure where it has a model or a flow, then `**Helps you decide:**` for what the reader settles there, written to the reader in the active voice, and the link; shared rules as a table (rule, where decided, where relied on), where the overview ends. A README opens on its first `##` and writes no `# Title` line, no lead paragraph and no `For:` or `Status:` line: the head block carries them. Where the chapters fall into reading paths, a `##` heading names each path and its chapters stand beneath it as `###`, each with two to four paragraphs, its `**Helps you decide:**` line and its door. A generated block of constructs may stand under the intro; the sections are written by hand and never generated. A change that touches a chapter moves its section with it.
 
 ## Generated surface blocks
 
@@ -261,7 +261,9 @@ A word the reader does not know stops the build and is named in the error. A vie
 
 ## The blocks, one by one
 
-Each entry has the same parts: when to use the block, what to take instead, its limit, its options, the pages that draw it, the Markdown to copy and a filled example. Open the one you need by its name (`RULE.DEVEX.WORKSPACE.832` · GUIDE · `RULE.DEVEX.WORKSPACE.836` · GUIDE). A name is the contract's `SPContentBlockType`. `DATASET` is the one that is not a type of its own: it fills a table, items or facts with a dataset's records.
+Each entry has the same parts: when to use the block, what to take instead, its limit, its options, the pages that draw it, the Markdown to copy and a filled example. Open the one you need by its name (`RULE.DEVEX.WORKSPACE.832` · GUIDE) (`RULE.DEVEX.WORKSPACE.836` · GUIDE). A name is the contract's `SPContentBlockType`. `DATASET` is the one that is not a type of its own: it fills a table, items or facts with a dataset's records.
+
+**Every block is open to every page, and the content picks it by purpose.** A page refuses one only where it cannot draw it or must not hold it: beyond each entry's *Drawn on*, a Surface site's home takes only the hero and the doors, a construct's *Terms* takes only a table, and a drawn section such as *Questions* or *Goals* takes no written block.
 
 **`EXTENSION` has no entry, because nobody writes one by hand.** It draws a block of an app's own kind, and that app's page says how its `ext` fence is filled.
 
@@ -1212,5 +1214,5 @@ second an explaining page's.
 | **Panel** | a named set with a head, or a box that leads somewhere | `:::panel[Name]{…}` over one `tabs` or `items`; `frame=card href` for a door | one block in its body, never nested (565) | the page writer (565) |
 | **Doors** | pages a reader might go to next | a link, its title and its line | one grid for a subsection | the page writer (532) |
 | **Pager** | the two pages either side | a title and a direction | two doors, no paragraph | the page writer (532) |
-| **Sample link** | a whole file of the work | a link into `samples/` | never framed in the page | read at review |
+| **Sample link** | a whole file of the work | a link to the file where it lives | never framed in the page | read at review |
 | **Card** | a decision still open | options side by side, and the card | the card section of the book | `doc-check` |

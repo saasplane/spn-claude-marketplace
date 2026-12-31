@@ -6,17 +6,17 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Approach document",
-        "seen": "d499ff70"
+        "seen": "4d320eaf"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "When cards apply",
-        "seen": "b4e0b3dc"
+        "seen": "ad97d5b1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Progress replies",
-        "seen": "2d4252c1"
+        "seen": "55ebb4ec"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -43,7 +43,7 @@ several of its clauses are **MUST**. This file exists because the plugins ship w
 book beside them. It restates the grammar for an agent that cannot open that chapter, and it
 must be kept in step with it. **When the two disagree, the book wins.** The book states that section for the approach page of the old workstream shape: a workstream of the new shape has no approach document, and its first page is the Overview, followed by a page for each domain it uses and by Delivery. The card's grammar is the same wherever the card is drawn.
 
-**Where this file says an arc or a row, a workstream of records says a change or an order.** There a decision is recorded and answered on the workstream (`workstream decision raise`, `decision answer`), and the arc's log, its preview and the approach page are the old shape's. The card is held on the decision (`decision raise <workstream> --kind QUESTION --file card.json`; `decision raise <workstream> --template` prints one), and the site draws it under *Questions* while it is open. An answered one is drawn on no page: write the answer into the page it settles, then name that page with `decision land <decision-id> --in <page-id>`.
+**A card is held on its decision, in the workstream's records.** `workstream decision raise` writes it, the site draws it under *Questions* while it is open, and an answered one is drawn on no page: its answer is written into the pages it settles. What only the older shape of arcs needs (the approach page, the arc's log and preview, the page markup) stands under [the last heading](#the-old-shape-until-042-closes).
 
 ## It governs conversation, not just documents
 
@@ -60,7 +60,7 @@ outstanding is this question.** None is a lighter version of another, and none e
 answer. Each gets the full shape, every part, for every item, exactly as a document's `Open`
 section does.
 
-**Read the cards with `spn-devex workstream decision list`, never by opening `questions.jsonl`.** With no workstream named it lists only the workstreams this window owns, because a window speaks of its own workstreams and no other (`RULE.DEVEX.WORKSPACE.236` · MUST · short). Another workstream's cards are read only when the developer names it, and every workstream's only with `--every`.
+**Read the cards with `spn-devex workstream decision list`, never by opening a record's file.** With no workstream named it lists only the workstreams this window owns, because a window speaks of its own workstreams and no other (`RULE.DEVEX.WORKSPACE.236` · MUST · short). Another workstream's cards are read only when the developer names it, and every workstream's only with `--every`.
 
 The phrasing does not choose the shape; **what the person must do** chooses it:
 
@@ -79,25 +79,25 @@ attention and teaches the reader to skim the ones that matter.
 
 **Decide what the book, the plugin references and the lenses settle, and put a card only for what
 they leave open** (`RULE.DEVEX.WORKSPACE.193` · MUST · short). Before raising a card, read what exists: the
-code, the book, the plugin references, the lenses and the arcs. What they settle, you decide: log the
-decision and its reason in the arc, and name it to the developer in one line. A question the book
+code, the book, the plugin references, the lenses and the decisions already recorded. What they settle, you decide: record the
+decision and its reason, and name it to the developer in one line. A question the book
 already answers costs the developer's attention for nothing.
 
-**An answered card binds every later workstream** (`RULE.DEVEX.WORKSPACE.498` · MUST · short). Before settling a doubt, or amending a register row to match what the code does, search the closed workstreams' `questions.jsonl` for the question. An answer found there stands: code that drifted from it goes back to it, or comes to the developer as a card that cites it. A card answered once is never asked again and never quietly undone.
+**An answered card binds every later workstream** (`RULE.DEVEX.WORKSPACE.498` · MUST · short). Before settling a doubt, or amending a register row to match what the code does, search the decisions already answered, in this workstream and in the closed ones (`decision list <workstream> --state answered`). An answer found there stands: code that drifted from it goes back to it, or comes to the developer as a card that cites it. A card answered once is never asked again and never quietly undone.
 
-**Before recommending an option, say whether the subject is core or periphery** (`RULE.DEVEX.WORKSPACE.479` · MUST · short). Core is what is used many times: the book, the constructs, the shared libraries, the plugins and their commands. Periphery is one feature, one page, one workstream's own files. For core, recommend the option that leaves it right, because a mistake in core is paid for at every use, so its cost decides nothing; an option that only moves the problem to a later arc or release is named a deferral. For periphery the cheaper option may win, and the card says why. The views the agent brings for the decision make the call, and the developer is never asked to bring a lens.
+**Before recommending an option, say whether the subject is core or periphery** (`RULE.DEVEX.WORKSPACE.479` · MUST · short). Core is what is used many times: the book, the constructs, the shared libraries, the plugins and their commands. Periphery is one feature, one page, one workstream's own files. For core, recommend the option that leaves it right, because a mistake in core is paid for at every use, so its cost decides nothing; an option that only moves the problem to a later change or release is named a deferral. For periphery the cheaper option may win, and the card says why. The views the agent brings for the decision make the call, and the developer is never asked to bring a lens.
 
 **Get the construct right, not every feature** (`RULE.DEVEX.WORKSPACE.194` · MUST · short). While you shape a
 change, propose the constructs the ask needs and their patterns, correct on their own, and stop there.
 What they make possible later is one line, *later, not now*, never a construct or an option of its own.
 
-**A proposal starts from the construct that already exists for its kind of problem** (`RULE.DEVEX.WORKSPACE.491` · MUST · check:questions). Before options are drafted, the agent names the kind of problem, finds the nearest existing construct of that kind by path, and drafts from it: the existing pattern and *leave it* are among the options, or the card says why one does not apply. The agent also searches this workstream's answers, suggestions and arc logs for an answer already given. A card or a suggestion records what this took: its nearest construct by a path that exists (or *none*, which in the builder's workspace links the suggestion that fills the gap), its signs of complexity, the options considered and set aside on an *Others:* line, and *core* or *periphery* on its recommendation. `decision raise` and `decision raise --kind SUGGESTION` refuse a new card that leaves one out; a card raised before this rule reads them as optional.
+**A proposal starts from the construct that already exists for its kind of problem** (`RULE.DEVEX.WORKSPACE.491` · MUST · check:questions). Before options are drafted, the agent names the kind of problem, finds the nearest existing construct of that kind by path, and drafts from it: the existing pattern and *leave it* are among the options, or the card says why one does not apply. The agent also searches this workstream's answers and suggestions for an answer already given. A card or a suggestion records what this took: its nearest construct by a path that exists (or *none*, which in the builder's workspace links the suggestion that fills the gap), its signs of complexity, the options considered and set aside on an *Others:* line, and *core* or *periphery* on its recommendation. `decision raise` and `decision raise --kind SUGGESTION` refuse a new card that leaves one out; a card raised before this rule reads them as optional.
 
-**The views a card carries are the ones its signs call for, made fresh and on record** (`RULE.DEVEX.WORKSPACE.492` · MUST · check:questions). The repository sign is worked out from the paths the card cites, never taken from the agent. Two signs or more need that many fresh views, and the partner sign a Partner view among them. A view counts as fresh only when its whole words are in the arc's `work/` folder and a panel's launch for that lens is on record. A fresh view's brief is written from the card's why, what, nearest construct and signs, so it reads the problem before any proposal, and it is shown the proposals only after it has answered.
+**The views a card carries are the ones its signs call for, made fresh and on record** (`RULE.DEVEX.WORKSPACE.492` · MUST · check:questions). The repository sign is worked out from the paths the card cites, never taken from the agent. Two signs or more need that many fresh views, and the partner sign a Partner view among them. A view counts as fresh only when its whole words are on record and a panel's launch for that lens is too. A fresh view's brief is written from the card's why, what, nearest construct and signs, so it reads the problem before any proposal, and it is shown the proposals only after it has answered. `decision brief <decision>` prints the brief.
 
-**A proposal in chat ends as a card or a suggestion, or carries its cards in full in its Open questions section** (`RULE.DEVEX.WORKSPACE.493` · MUST · check:stop). A suggestion may be put in chat with its `S<n>`. A question put to the developer is a card, raised on the approach page before the reply ends, and the reply names its `Q<n>`: in full, or, when the reply shows a proposal and the question is the developer's or a partner's to decide, in full in the proposal's Open questions section at its end (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). The turn-end check sends back a reply that puts a choice to the developer without an open `Q<n>` or a recorded `S<n>`, a choice being lettered options or a question between ways, and one that names a number no record holds.
+**A proposal in chat ends as a card or a suggestion, or carries its cards in full in its Open questions section** (`RULE.DEVEX.WORKSPACE.493` · MUST · check:stop). A suggestion may be put in chat with its `S<n>`. A question put to the developer is recorded before the reply ends, and the reply names its `Q<n>`: in full, or, when the reply shows a proposal and the question is the developer's or a partner's to decide, in full in the proposal's Open questions section at its end (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). The turn-end check sends back a reply that puts a choice to the developer without an open `Q<n>` or a recorded `S<n>`, a choice being lettered options or a question between ways, and one that names a number no record holds. So never write a number before the record exists: while the shape still moves, ask in chat with no number.
 
-**A proposal shown to the developer carries the choices the agent settled, and ends with the open questions only the developer or a partner must decide** (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). How the work runs, its timing, its gates, how often it is reviewed, and whether a thing is backfilled or built now, is decided inside the proposal: write each as *decided in this proposal: X, because …*, with what was weighed in one line. The **Open questions** section holds only what is theirs to decide, a goal, the scope, a product or brand choice, or a cost they carry, each card in full: its `Q<n>`, why, the views, two or three lettered options with what each does and costs, and the recommendation with its reason. A proposal with nothing of theirs to decide has no Open questions section, and no lettered question stands beside a proposal that already decides it: approving the proposal is the decision. Keep one copy of the proposal current in the notes and show it updated, each round showing only what changed, and the whole only when it is asked for. Each card is still recorded as `Q<n>` by `workstream decision raise` first, and answered with the developer's words. A card with no proposal beside it keeps its full form under **Needs you** at the top. The turn-end check passes a reply when every raised card is in full (its `Q<n>`, lettered options and a recommendation) under an **Open questions** heading near its end. The developer, 30 December 2026: *"so you think how agent need to behave like those persona and just show proposal that coveres why showing open questions separatelty rather agent should cover this as proposal and only ask question that dev or partner need to decide for chnage preparing proposal"*.
+**A proposal shown to the developer carries the choices the agent settled, and ends with the open questions only the developer or a partner must decide** (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). How the work runs, its timing, its gates, how often it is reviewed, and whether a thing is backfilled or built now, is decided inside the proposal: write each as *decided in this proposal: X, because …*, with what was weighed in one line. The **Open questions** section holds only what is theirs to decide, a goal, the scope, a product or brand choice, or a cost they carry, each card in full: its `Q<n>`, why, the views, two or three lettered options with what each does and costs, and the recommendation with its reason. A proposal with nothing of theirs to decide has no Open questions section, and no lettered question stands beside a proposal that already decides it: approving the proposal is the decision. Keep one copy of the proposal current and show it updated, each round showing only what changed, and the whole only when it is asked for. Each card is still recorded as `Q<n>` by `workstream decision raise` first, and answered with the developer's words. A card with no proposal beside it keeps its full form under **Needs you** at the top. The turn-end check passes a reply when every raised card is in full (its `Q<n>`, lettered options and a recommendation) under an **Open questions** heading near its end. The developer, 30 December 2026: *"so you think how agent need to behave like those persona and just show proposal that coveres why showing open questions separatelty rather agent should cover this as proposal and only ask question that dev or partner need to decide for chnage preparing proposal"*.
 
 **One kind of decision is taken out of that: a decision that sets a shape, a name, a member, a check
 or the direction of a dependency** (`RULE.DEVEX.WORKSPACE.383` · MUST · skill:spn-devex/ideate) (decision `RULE.DEVEX.WORKSPACE.239`). Decide it alone where a rule
@@ -105,27 +105,26 @@ settles it, or where the purpose the book states for the construct settles it an
 boundary, adds cost or is a matter of taste; name the rule or the purpose, log the decision, and the
 developer can overrule it. Otherwise put it to the developer before it is built, with what the views
 said, as a suggestion or as a card. Where a rule gives a result its own purpose would not, say the
-rule is wrong and propose its change in the arc in hand.
+rule is wrong and propose its change in the work in hand.
 
-**Suggestion or question** (`RULE.DEVEX.WORKSPACE.199` · MUST · check:stop) (`RULE.DEVEX.WORKSPACE.252` · MUST · short). While no arc row
+**Suggestion or question** (`RULE.DEVEX.WORKSPACE.199` · MUST · check:stop) (`RULE.DEVEX.WORKSPACE.252` · MUST · short). While no change
 owns the subject, put a suggestion, `S<n>`, in chat, and record it the moment it is raised with
-`spn-devex workstream decision raise --kind SUGGESTION <workstream> "<title>"`, which gives it its number in the
-workstream's `suggestions.jsonl`. It is never written on the approach page. A
+`spn-devex workstream decision raise <workstream> --kind SUGGESTION --title "…" --words "…"`, which gives it its number. A
 suggestion is light (`RULE.DEVEX.AGENT.245` · MUST · skill:spn-devex/ideate): the idea, why, where it lands and when, with no options table. A choice
-that would change the proposal is a question. The old shape put a suggestion as a whole card with options; one
-already recorded that way is still read, and no new one is written so. When one reply holds both, the questions and the suggestions sit in two
-sections. Once the answer settles the shape, the arc row
-is written, and anything still open becomes the page's next `Q<n>` card, in the shape below.
+that would change the proposal is a question, and a question is a whole card. When one reply holds both, the questions and the suggestions sit in two
+sections. Once the answer settles the shape, a change opens on it, and anything still open becomes a question, `Q<n>`, drawn under *Questions*.
+
+**A question is put when its answer is next, and at most three stand in one reply.** The answer to one often settles another, so order them by what waits on them. The rest stay `OPEN` in the records until their turn.
 
 **A question reaches the developer for one of three reasons, and for no other** (`RULE.DEVEX.WORKSPACE.384` · MUST · skill:spn-devex/ideate):
 
 | Reason | What it covers |
 | --- | --- |
-| **a boundary shifts** | the scope of an arc or a workstream, a published contract or interface, the security or trust posture, deleting the product's data or a person's, cost or infrastructure, what a user sees. The agent's own measurements, notes and logs are not data in this sense |
+| **a boundary shifts** | the scope of a change or a workstream, a published contract or interface, the security or trust posture, deleting the product's data or a person's, cost or infrastructure, what a user sees. The agent's own measurements, notes and logs are not data in this sense |
 | **information is missing** | a fact that no reading and no measurement can supply |
 | **the choice is people's** | priority, taste, business direction |
 
-**Before a card or a suggestion is raised, three questions are asked and their answers are held in the record.** Is it already answered, in the book, a reference, a register, a closed card or the code? Is the premise true, and what would make the question unnecessary? Does the answer change what a person sees or pays for, a boundary, a promise, or a real trade-off nothing settles? `decision raise` and `decision raise --kind SUGGESTION` run the lookup (`spn-devex precedent find`) themselves, show what it finds, and refuse a record whose `settled` block is empty: `answered` says what was found and why it does not settle the question, `premise` says what would make it unnecessary and where in the code it was checked, and `changes` is `PRODUCT`, `BOUNDARY`, `PROMISE` or `TRADE_OFF`. **An engineering call with a clear recommendation is the agent's.** It decides it, logs it with `workstream decision write` and the one line that reverses it, and reports it in one line. A card or a suggestion already stored is never judged again. A panel is asked the premise question before it weighs the options (`refs/devex/agent/lenses.md`).
+**Before a card or a suggestion is raised, three questions are asked and their answers are held in the record.** Is it already answered, in the book, a reference, a register, a closed card or the code? Is the premise true, and what would make the question unnecessary? Does the answer change what a person sees or pays for, a boundary, a promise, or a real trade-off nothing settles? `decision raise` and `decision raise --kind SUGGESTION` run the lookup (`spn-devex precedent find`) themselves, show what it finds, and refuse a record whose `settled` block is empty: `answered` says what was found and why it does not settle the question, `premise` says what would make it unnecessary and where in the code it was checked, and `changes` is `PRODUCT`, `BOUNDARY`, `PROMISE` or `TRADE_OFF`. **An engineering call with a clear recommendation is the agent's.** It decides it, logs it with `workstream decision write` and the one line that reverses it, and reports it in one line. In a workstream of records `decision write` does not log it: write the call and its reason on the page it changes, or in the step's `--found`. A panel is asked the premise question before it weighs the options (`refs/devex/agent/lenses.md`).
 
 **No `Needs you` line, no ask a reply ends on, and no card or suggestion puts to the developer how the work runs**
 (`RULE.DEVEX.WORKSPACE.467` · MUST · check:stop) and in no card or suggestion (`RULE.DEVEX.WORKSPACE.468` · MUST · check:questions). What the agent
@@ -142,60 +141,31 @@ workspace, a workstream that changes the agent may raise one, because there the 
 | **Number + summary** | Numbered **`Q<n>`**, and the numbering is **stable across the whole exchange** — Q3 is Q3 in the question, the discussion, the answer and the page that later states it. One prefix, because a corpus that has used `O1`, `D1`, bare `1` and a trailing `card D58` costs the reader a guess before they can reply. An `S<n>` suggestion put in chat is no card: it takes the light form, and never reaches a page. The summary names the **choice**, not the topic |
 | **Why** | Comes first and stands by itself. The problem in plain words, and what it costs to leave as is: the failure it causes. It does not lean on a detail that What has not given yet. It names which of the three reasons makes the choice the developer's. A why gets its reason first: the proposal changes only on the developer's word to change it or when the reason does not hold. Never *"for consistency"*. On the page its label is `Why it matters` |
 | **What** | The facts that back the Why, concretely: the file, the rule, what is there today, the before → after, in names and counts, not adjectives. It starts from what exists, with the file and the line. It cites what the agent read, and `decision raise` refuses a card that cites nothing |
-| **Views** | Short. One line says who spoke, why those views, and how each was made. Then each view has its name in bold and its reason in one or two plain sentences that a developer can follow without opening the code. A view says only what Why and What do not already say. It names no option by its letter, because the options come after it. A harder question may take a sentence or two more. Views with nothing to add are named together in one line. Two views that disagree still stand as two lines. Such as: **Views** — four fresh views: the architect, the server developer, the partner and product. **Architect:** The job module finds a schedule only by its exact key. If the version is in the key, the module must remember every key it has used. **Product:** A person never sees the request key, so a version kept there tells them nothing. **Server developer and Partner:** No objection. You shorten a view's words for the card, and keep its name and its meaning. Keep what a fresh view wrote in full in the arc's notes, `notes/N<nnn>/work/`, and do not link it from the card. The voice is unchanged: a colleague speaking, in short full sentences, never a slogan, and never a summary of what "the views" thought (`RULE.DEVEX.AGENT.090` · MUST · skill:spn-devex/ideate). The agent picks the views from what is being decided and their number from the signs of complexity (`refs/devex/agent/lenses.md`). On the page the part is required: the check that runs when the page is written reports a card in `Open` without it. A card in chat carries it too, and no check reads it there |
+| **Views** | Short. One line says who spoke, why those views, and how each was made. Then each view has its name in bold and its reason in one or two plain sentences that a developer can follow without opening the code. A view says only what Why and What do not already say. It names no option by its letter, because the options come after it. A harder question may take a sentence or two more. Views with nothing to add are named together in one line. Two views that disagree still stand as two lines. Such as: **Views** — four fresh views: the architect, the server developer, the partner and product. **Architect:** The job module finds a schedule only by its exact key. If the version is in the key, the module must remember every key it has used. **Product:** A person never sees the request key, so a version kept there tells them nothing. **Server developer and Partner:** No objection. You shorten a view's words for the card, and keep its name and its meaning. Keep what a fresh view wrote in full on record, and do not link it from the card. The voice is unchanged: a colleague speaking, in short full sentences, never a slogan, and never a summary of what "the views" thought (`RULE.DEVEX.AGENT.090` · MUST · skill:spn-devex/ideate). The agent picks the views from what is being decided and their number from the signs of complexity (`refs/devex/agent/lenses.md`). The part is required, on the card and in chat |
 | **Options** | A **table**: lettered, trade-off in its own column. *"Leave it"* is a real option wherever viable, with its cost stated |
 | **→ Recommendation** | One option, carrying the reason it wins, and citing what decides it. It names the subject's place, core or periphery, and calls an option that only moves the problem a deferral. It may name the views it rests on, in a clause |
-| **Preview** | Where the decision is a shape — an outline, a tree, a sample row, a code fragment — inline. A reader who must ask *"show me"* was handed an undecidable card. Where a page shows the options, the card links that preview page; the question is asked and answered in the card on the approach page; the preview may show the questions it raises in its own `Open`, which is the same card rendered from the same record (`decision show`). A code fragment is written to its stack's own naming and code standards (`RULE.DEVEX.WORKSPACE.235` · MUST · short). Its shape is stated once, in *The preview of a choice* below |
+| **Preview** | Where the decision is a shape — an outline, a tree, a sample row, a code fragment — inline. A reader who must ask *"show me"* was handed an undecidable card. Where a page shows the options, the card links it, and the question is still asked and answered on the card. A code fragment is written to its stack's own naming and code standards (`RULE.DEVEX.WORKSPACE.235` · MUST · short). Its shape is stated once, in *The preview of a choice* below |
 
-**The preview of a choice has one shape in the three places a choice is put to the developer.** A card carries what it is about, `CODE`, `FLOW` or `OTHER`, and each option's code with the recommended option marked. It carries a Today block only where real code exists and an option changes it, and then only the lines that differ; a flow's card shows the journey in steps, before and after. A suggestion's preview carries the same block, or a link only where a page already shows it. A recommendation in chat or in a report carries the same short block, at most about 15 lines, with real names and a name not yet defined marked as proposed. **Agent mechanics are the exception:** they show as a journey and an outcome, never as line-by-line plugin code. **A code card or a code suggestion with no preview is refused** at `decision raise` and `decision raise --kind SUGGESTION`; a card whose nearest construct is a `.ts`, `.tsx` or `.sql` file or a path under `/src/` is a `CODE` card whatever it says, and a card already stored is never judged again. The preview is the smallest fragment that shows the idea and how the options differ: a few lines for each option, only what differs, elided with `...`, never the whole change the option would make. The full change lives on the arc's preview and its sheet. The card record carries `about`, `preview` (`today` and `reason`, the reason the recommended option is shown as it is) and `settled`. A question reaches the developer only if it changes what a person sees or pays for, a boundary or a promise, or a real trade-off nothing settles.
+**The preview of a choice has one shape in the three places a choice is put to the developer.** A card carries what it is about, `CODE`, `FLOW` or `OTHER`, and each option's code with the recommended option marked. It carries a Today block only where real code exists and an option changes it, and then only the lines that differ; a flow's card shows the journey in steps, before and after. A suggestion's preview carries the same block, or a link only where a page already shows it. A recommendation in chat or in a report carries the same short block, at most about 15 lines, with real names and a name not yet defined marked as proposed. **Agent mechanics are the exception:** they show as a journey and an outcome, never as line-by-line plugin code. **A code card or a code suggestion with no preview is refused** at `decision raise` and `decision raise --kind SUGGESTION`; a card whose nearest construct is a `.ts`, `.tsx` or `.sql` file or a path under `/src/` is a `CODE` card whatever it says, and a card already stored is never judged again. The preview is the smallest fragment that shows the idea and how the options differ: a few lines for each option, only what differs, elided with `...`, never the whole change the option would make. The full change lives in the workstream's worktree and its pages. The card record carries `about`, `preview` (`today` and `reason`, the reason the recommended option is shown as it is) and `settled`. A question reaches the developer only if it changes what a person sees or pays for, a boundary or a promise, or a real trade-off nothing settles.
 
 **The parts come in that order** (`RULE.DEVEX.WORKSPACE.242` · MUST · check:doc-check): the number and summary, Why, What,
-Views, Options, the recommendation, and the preview. Every page already runs Why, What, Plan, How, so a card
-that opens with Why reads as the page around it does. On the page, *Plan*, *How* and *Deferred* are drawn from the records and never rewritten when a part moves, and no stamp is kept on a *Plan* row (`RULE.DEVEX.WORKSPACE.698` · MUST · check:doc-check); only *Why* and *What* are the agent's to keep true. The views come before the options, so the
+Views, Options, the recommendation, and the preview. Every page already runs Why, What, How, so a card
+that opens with Why reads as the page around it does. The views come before the options, so the
 developer knows what each role saw before weighing the choices.
 
 **A card put in chat follows the same order and the same shortness.** In an ordinary
 reply that is not a card, a view may still say what it objects to at the length the point needs.
 
-**A card on the page is an open card, so it carries a recommendation and no `Decision` field.** A
-field saying the card is open says nothing, and a field left empty is a blank somebody feels they
-should fill. An answered card leaves the page: its answer folds into the section that then states it.
+**A card drawn on a page is an open one, so it carries a recommendation and no `Decision` field.** An answered card leaves the page: its answer is written into the pages it settles.
 
-**A card is raised, never typed** (`RULE.DEVEX.WORKSPACE.253` · MUST · check:split-plan). Every question is one record in the
-workstream's `questions.jsonl`, and the `open` block of a page renders it, so the card is the same
-wherever it stands. The `workstream decision` commands are the record's only writers:
+**A card is raised, never typed** (`RULE.DEVEX.WORKSPACE.253` · MUST · check:split-plan). Every question is one record, and only the `workstream decision` commands write it:
 
 | Command | What it does |
 | --- | --- |
-| `decision raise <arc> --kind QUESTION --file card.json` | takes the next number from the record, writes the record, and puts the card in the approach page's `Open`. `card.json` is the card with its title, and a card with a part missing is refused, and so is a card whose What cites nothing it read: add the file and line, or a fact id, for what the card says about today, for example `scripts/commands/workstream/question.ts:68` or `f9` |
-| `decision show <qN> --in notes/<arc>/arc.html` | shows the card in that preview's `Open`, with a line back to the approach page |
-| `decision answer <qN> --key A --words "…"` | records the answer in the developer's words, and takes the card off every page |
-| `decision drop <qN> --words "…"` | records the withdrawal, and takes the card off every page |
-
-**What an answer means stays yours to write.** After `decision answer`, write the decision into the
-page's `What`, with the `q<n>` anchor on the statement and no Q number on view, and into the preview
-section it settles; then write the arc's log line through `workstream arc edit <arc> --note "…"`.
-`decision answer` names both in its own line. The PreToolUse hook refuses a card written by hand and
-an edit inside an `open` block, and `workstream state check` fails an open record whose card is not on
-the approach page, or a preview's card that differs from its record.
-
-**On the page, a card is a `div.sds-open` wrapping an `h4` whose `id` is its number, and that is the
-one shape** (`RULE.DEVEX.WORKSPACE.147` · MUST · check:split-plan) (`RULE.DEVEX.WORKSPACE.216` · GUIDE). The markup is
-`<div class="sds-open"><h4 id="q<n>">`. The number is lower case in the `id`, and it is written
-`Q<n>` for a reader. Each part's label is a `span.sds-key`, the options are a table inside the card,
-the views are one more labelled block after What and before the options table, and the
-recommendation is a `div.sds-recommended`. The labels come in the order `Why it matters`, `What`,
-`Views`, `Options`. The views block is the label, one paragraph on who spoke, why those and how each
-was made, and then one short paragraph for each view, opening with its name in `<strong>`:
-`<p><strong>Architect:</strong> …</p>`. Views with nothing to add share one paragraph:
-`<p><strong>Server developer and Partner:</strong> No objection.</p>`. A decided card is a `div.sds-card`. The renderer
-writes this markup from the record, and the checks
-find an open card by this shape and by nothing else. So a card written in another shape makes a page
-look as if it has no questions.
-
-**A page that has not moved to the shared stylesheet still holds the earlier names**, `div.open` and
-`div.card`, with no prefix. The checks read the shared names only, so move the page before you add a
-card to it: a check names a page that links no shared stylesheet, and says how to move it.
+| `decision raise <workstream> --kind QUESTION --file card.json` | writes the card on the decision and prints it; `--template` prints a complete card. A card with a part missing is refused, and so is one whose What cites nothing it read: add the file and line, or a fact id. A question in words alone takes `--title` and `--words`, and its page shows no options |
+| `decision answer <decision-id> --words "…" [--choice <letter>] [--written-in <page-id>,…]` | records the answer in the developer's words; `--choice` takes only the letter of an option the card holds |
+| `decision land <decision-id> --in <page-id>,…` | names the pages the answer was written into, where they are written later; the workstream's own id stands for its Overview |
+| `decision drop <decision-id> --words "…"` | records the withdrawal |
 
 **Each option on a card is one decision** (`RULE.DEVEX.WORKSPACE.442` · MUST · skill:spn-devex/ideate). An option never bundles an extra deliverable, such as a preview nobody asked for, because a bundled option makes the developer accept a second thing to get the first.
 
@@ -240,38 +210,30 @@ those numbers, so the page uses them rather than starting a second run.
 
 ## While a card is open
 
-**A row that only waits on a card's answer, with nothing half-done, is held rather than stopped.**
-It carries `⏸ held on Q<n>`, because nothing in it is unsafe to touch and the answer alone frees it
-(`RULE.DEVEX.WORKSPACE.188` · MUST · short). A row that began and then met the question is `◐ stopped`, and its `→`
-names the card. Rows the answer cannot change keep running.
+**An order that waits on a card's answer is held, and no other** (`RULE.DEVEX.WORKSPACE.188` · MUST · short): `order hold <order> --reason "…"`, naming the question. Orders the answer cannot change keep running.
 
 **A card is shown in full once, at the top of the reply that raises it — MUST**
 (`RULE.DEVEX.AGENT.115` · MUST · check:stop) (`RULE.DEVEX.WORKSPACE.189` · MUST · check:orientation). It goes under **Needs you** at the start of that reply, in markdown, and
 never again in the body of the same reply. A reply opens with **Needs you** only when a new question
 arrives in it, or when the work is done or blocked and you now wait. Then each open card is named in
 one line — its number, its question, and where it is — and that line is complete, also when it names
-the letter you recommend. A progress reply, sent while a row of this window's arcs is in progress,
-carries no such part and repeats no open card. The full card stays on the approach page. A reply that shows a proposal puts each card the developer or a partner must decide in full in the proposal's Open questions section at its end, and has no such section when nothing is theirs to decide (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop).
+the letter you recommend. A progress reply, sent while an order of this window is `RUNNING`,
+carries no such part and repeats no open card. The full card stays in the question's record. A reply that shows a proposal puts each card the developer or a partner must decide in full in the proposal's Open questions section at its end, and has no such section when nothing is theirs to decide (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop).
 `refs/devex/workspace/workstream.md` § *The reply while work runs shows what needs you, then what
 moved* holds that shape.
 
 **The cards named there are those of the workstream you are working on — MUST**
-(`RULE.DEVEX.WORKSPACE.197` · MUST · check:orientation). A card on another workstream's page belongs to the window that works
+(`RULE.DEVEX.WORKSPACE.197` · MUST · check:orientation). A card of another workstream belongs to the window that works
 there, so the reply does not name it, even to say it is set aside, unless your prompt asked about that card or that workstream. A handover's `open:` line holds only this workstream's cards. A workstream you open while you help shape an idea is yours from then on. A workstream is
-yours when this window wrote a file inside its folder or ran a `workstream` command that writes an arc
-there, or its first prompt or a handover named it (`RULE.DEVEX.WORKSPACE.236` · MUST · short); a window that works on
+yours by the record commands the window runs on it, or because its first prompt or a handover named it (`RULE.DEVEX.WORKSPACE.236` · MUST · short); a window that works on
 none asks no card.
 
-**An answer lands in the card and the arc in the same turn, and in a preview only where the preview
-shows that card** (`RULE.DEVEX.WORKSPACE.385` · MUST · check:stop): in the card, answered and folded; in the arc, as a
-log line and a change to every row it affects; and in a preview only where the card's `shownIn` names
-it, because then the preview shows as open a choice that is now made. At the end of the turn the Stop
-hook reads the `answered` lines this window's write added to the arc's `log.jsonl`, and where the
-answered card has a preview in its `shownIn` and the arc's notes did not move, it leaves a note naming
-the card and the preview, once; the note is not a refusal. A `PROPOSED` arc never carries a review
-point to a later row of itself, and the hook names a log line that does.
+**An answer lands in the record and in the page that states it in the same turn, and in a sample only where
+the sample shows that card** (`RULE.DEVEX.WORKSPACE.385` · MUST · check:stop): recorded before the turn ends,
+folded into the page, and carried by a step of every order it affects. A change nobody has started takes a
+review point now, never in a later order of itself.
 
-**Everything else the discussion adds is tracked and executed, not asked about.** A row the agent can name, a row that re-aligns, a clause a chapter turns out to need, a check whose message is wrong: each becomes a row in the running arc or a new arc, and work continues in the same turn. Asking *shall I add this row?* hands back the one part of the work the agent could finish alone. A go is asked for only once the arc's rows are written, because the rows are the execution checklist.
+**Everything else the discussion adds is tracked and executed, not asked about.** A step the agent can name, an order that moves, a clause a chapter turns out to need, a check whose message is wrong: each becomes a step of a running order, a new order, or a new change on an answered decision, and work continues in the same turn. Asking *shall I add this step?* hands back the one part of the work the agent could finish alone. A go is asked for only once the orders and their steps are written, because the steps are the execution checklist.
 
 ## Deferred
 
@@ -289,3 +251,45 @@ A reply reads as one person talking to another: full sentences, everyday words, 
 
 **Never close your own question.** Draft options and recommend; a person decides. A question the
 rules settle never becomes a card in the first place: you decide it and log why.
+
+## The old shape, until 042 closes
+
+This holds for 042 alone and is removed whole when it closes. There a row stands for an order and an arc for a change.
+
+On the page, *Plan*, *How* and *Deferred* are drawn from the records and never rewritten when a part moves, and no stamp is kept on a *Plan* row (`RULE.DEVEX.WORKSPACE.698` · MUST · check:doc-check); only *Why* and *What* are the agent's to keep true. A decided card folds into the section that then states it.
+
+**In this shape the card is an arc's.** The record is the workstream's `questions.jsonl` (a suggestion's, `suggestions.jsonl`), the `open` block of the approach page renders it, and a card is never written there by hand. A suggestion is never written on the approach page; one already recorded as a whole card with options is still read, and no new one is written so.
+
+| Command | What it does |
+| --- | --- |
+| `decision raise <arc> --kind QUESTION --file card.json` | takes the next number from the record, writes the record, and puts the card in the approach page's `Open`. `card.json` is the card with its title, and a card with a part missing is refused, and so is a card whose What cites nothing it read: add the file and line, or a fact id, for what the card says about today, for example `scripts/commands/workstream/question.ts:68` or `f9` |
+| `decision show <qN> --in notes/<arc>/arc.html` | shows the card in that preview's `Open`, with a line back to the approach page |
+| `decision answer <qN> --key A --words "…"` | records the answer in the developer's words, and takes the card off every page |
+| `decision drop <qN> --words "…"` | records the withdrawal, and takes the card off every page |
+
+**What an answer means stays yours to write.** After `decision answer`, write the decision into the
+page's `What`, with the `q<n>` anchor on the statement and no Q number on view, and into the preview
+section it settles; then write the arc's log line through `workstream arc edit <arc> --note "…"`.
+`decision answer` names both in its own line. The PreToolUse hook refuses a card written by hand and
+an edit inside an `open` block, and `workstream state check` fails an open record whose card is not on
+the approach page, or a preview's card that differs from its record.
+
+**On the page, a card is a `div.sds-open` wrapping an `h4` whose `id` is its number, and that is the
+one shape** (`RULE.DEVEX.WORKSPACE.147` · MUST · check:split-plan) (`RULE.DEVEX.WORKSPACE.216` · GUIDE). The markup is
+`<div class="sds-open"><h4 id="q<n>">`. The number is lower case in the `id`, and it is written
+`Q<n>` for a reader. Each part's label is a `span.sds-key`, the options are a table inside the card,
+the views are one more labelled block after What and before the options table, and the
+recommendation is a `div.sds-recommended`. The labels come in the order `Why it matters`, `What`,
+`Views`, `Options`. The views block is the label, one paragraph on who spoke, why those and how each
+was made, and then one short paragraph for each view, opening with its name in `<strong>`:
+`<p><strong>Architect:</strong> …</p>`. Views with nothing to add share one paragraph:
+`<p><strong>Server developer and Partner:</strong> No objection.</p>`. A decided card is a `div.sds-card`. The renderer
+writes this markup from the record, and the checks
+find an open card by this shape and by nothing else. So a card written in another shape makes a page
+look as if it has no questions.
+
+**A page that has not moved to the shared stylesheet still holds the earlier names**, `div.open` and
+`div.card`, with no prefix. The checks read the shared names only, so move the page before you add a
+card to it: a check names a page that links no shared stylesheet, and says how to move it.
+
+**While a card is open there**, a row that only waits on its answer, with nothing half-done, carries `⏸ held on Q<n>`; a row that began and then met the question is `◐ stopped`, and its `→` names the card. **An answer lands in the card and the arc in the same turn**: a log line, a change to every row it affects, and the preview only where the card's `shownIn` names it. At the end of the turn the Stop hook reads the `answered` lines this window added to the arc's `log.jsonl`, and where such a card has a preview in `shownIn` and the arc's notes did not move, it leaves a note, which is no refusal. A `PROPOSED` arc never carries a review point to a later row of itself.
