@@ -9,7 +9,7 @@ description: Stand up a new estate node or a new estate repository with spnutils
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/02-constructs/04-launchpad/01-control-plane.md",
@@ -18,7 +18,7 @@ description: Stand up a new estate node or a new estate repository with spnutils
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "55314b43"
+        "seen": "6c692a6a"
       }
     ]
   }
@@ -27,7 +27,7 @@ description: Stand up a new estate node or a new estate repository with spnutils
 
 # new — scaffold the node, then let the validator judge it
 
-**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
+**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does while work runs, and how a reply closes.
 
 **Never hand-build an estate tree.** `spnutils infra scaffold` writes the tree each type prescribes, and `spnutils infra validate` reports where a tree disagrees with its own type. Scaffold, then validate — that pair is the whole of standing a node up. Read `refs/support/infra/packages.md`, in this plugin, for the four types and the two manifest files; read `refs/support/infra/naming.md` for the name grammar.
 

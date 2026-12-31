@@ -9,7 +9,7 @@ description: THE requirement router for SaaS Plane TS repos. Use whenever the us
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/07-comments/README.md",
@@ -17,7 +17,7 @@ description: THE requirement router for SaaS Plane TS repos. Use whenever the us
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "79fee9f9"
+        "seen": "0b26ea5f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/",
@@ -43,7 +43,7 @@ description: THE requirement router for SaaS Plane TS repos. Use whenever the us
 
 # implement — classify, then walk the steps in order
 
-**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
+**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does while work runs, and how a reply closes.
 
 If the `ideate` skill ran, the design is already in the owning module's docs as `🔮 planned` rows (behaviors + capabilities) — read those rows back as the spec. Otherwise classify from the request directly.
 

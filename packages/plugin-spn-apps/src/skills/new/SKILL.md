@@ -9,11 +9,11 @@ description: Scaffold SaaS Plane TS artifacts. Use when the user wants to create
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "55314b43"
+        "seen": "6c692a6a"
       }
     ]
   }
@@ -22,7 +22,7 @@ description: Scaffold SaaS Plane TS artifacts. Use when the user wants to create
 
 # new — scaffold by target
 
-**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
+**Read `refs/devex/workspace/workstream.md` (spn-devex) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does while work runs, and how a reply closes.
 
 Every node declares exactly **one kind**, in `spn.apps.kind.json` at its root — `{ "mtype": "<kind>", "name": "<name>" }`. A kind's own fields sit beside `mtype`: `code` carries the mnemonic for module kinds and the app code for app kinds. Everything derivable from the kind (runtime, toolchain profile, structure profile) is never declared again. Scaffolds write the kind automatically; a project without it is unfinished.
 
@@ -101,7 +101,7 @@ A kind that carries no `code` — `TOOLCHAIN`, `SUPPORT_*`, `CLIENT_API` — **r
 **A repository has ONE docs tree, at the repository root — never one per node** (foundation
 decision DEC.DEVEX.WORKSPACE.070). The `repo` target above writes it once, at scaffold time. Every kind
 scaffolded afterwards — an app, a package, an app-module — carries **`README.md` and no seats of
-its own** (`RULE.DEVEX.WORKSPACE.088` · GUIDE): about twenty-five lines saying what the node is, what it is for,
+its own** (`RULE.DEVEX.WORKSPACE.088` · MUST · skill:spn-devex/build): about twenty-five lines saying what the node is, what it is for,
 and linking into the seats it realizes. Read `refs/devex/workspace/docs/doc-sets.md` in the **spn-devex** plugin before
 writing a word into either.
 
@@ -141,7 +141,7 @@ A module owned by one app, such as `WSP` — a scaffold target rather than a wor
 
 - **Backend**: `apps/<service-app>/src/modules/<code>/` mirroring the module skeleton — `spn.apps.kind.json`, `interface.ts`, `<code>Module.ts`, `<CODE>RuntimeModuleManager.ts`, `constants.ts`, `app/` (entities, repositories, services, utils), `entry/api/controllers/` (and `entry/queue/listeners/` where it consumes a queue), `migrations/`, and a `remote/` folder, with the app's `tests/unit/<folder>/` beside it. **The module folder holds no `contract/`**: the scaffold writes the contract as a package of its own, `packages/module-contract-<code>-ts`, and adds it to the app's dependencies. Add **one line** to the app's module list to register it.
 - **Frontend** (if it has a surface): `apps/<web-app>/src/modules/<code>/entry/ui/` with `components/`, `hooks/`, `utils/`, `setup.tsx` and `surface/pages.ts`, which holds the module's pages as data (`<CODE>_WEB_UNITS`), and its own vite `manualChunks` claim. The app writes each page's address, label and menu entry, as for any module.
-- **Docs**: the module carries **`README.md` and no docs tree** (`RULE.DEVEX.WORKSPACE.088` · GUIDE). About twenty-five lines — what it is, what it is for, and links into the seats it realizes — using **none of the house words** (`RULE.DEVEX.WORKSPACE.125` · GUIDE). What it contributes sits in **the repository's one tree**, under the domain it belongs to: the domain's constructs in `02-constructs/<domain>/`, the rows for what a person can do in `03-behaviors/<domain>/`, and one mirror per source folder that earns one in `04-capabilities/<domain>/<layer>/`, with `data-model.md` and `schema.sql` where the module owns storage. A behaviour row belongs to the domain that would have to change, never to the package that happens to serve it.
+- **Docs**: the module carries **`README.md` and no docs tree** (`RULE.DEVEX.WORKSPACE.088` · MUST · skill:spn-devex/build). About twenty-five lines — what it is, what it is for, and links into the seats it realizes — using **none of the house words** (`RULE.DEVEX.WORKSPACE.125` · GUIDE). What it contributes sits in **the repository's one tree**, under the domain it belongs to: the domain's constructs in `02-constructs/<domain>/`, the rows for what a person can do in `03-behaviors/<domain>/`, and one mirror per source folder that earns one in `04-capabilities/<domain>/<layer>/`, with `data-model.md` and `schema.sql` where the module owns storage. A behaviour row belongs to the domain that would have to change, never to the package that happens to serve it.
 - Commands: `spnutils apps gen validators module-contract-<code>-ts` after writing its `contract/states/**`; do **not** run `gen barrel` on apps (their `index.ts` is a bootstrap, not a barrel).
 
 **The scaffold writes the gate table; it cannot answer the question behind it.** Every new module gets an `app/utils/authz.ts`, and its permissions travel in its migration contributions. Before you fill either, decide what varies the answer: a person, an org category or a plan. `refs/platform/core/tenancy/permission-vs-enablement.md` in this plugin carries that question, the `{MOD}_MANAGE_{NOUN}` grammar, `{MOD}_LIMIT_{NOUN}` for a limit, and the selection key a module adds to another module's question. This plugin's `providers/ts/scripts/checks/_src/enablement-grammar.ts` refuses the checkable mistakes as you write them.
