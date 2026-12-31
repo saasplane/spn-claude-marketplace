@@ -1720,5 +1720,17 @@ console.log("\n=== a sample inside a longer fence, or inside a code span, is not
   one("[MKT.SCRIPTS.833] a link of the page's own prose is still read", out, has("names `absent.md`"));
 }
 
+console.log("\n=== a workspace's product page takes its further sections, each in its place");
+{
+  const product = (names) => block({ id: "shop", title: "Shop", type: "DOMAIN_CONSTRUCT", description: "What Shop is.", lenses: ["PRODUCT"], dependsOn: [] })
+    + "\n" + names.map((name) => `## ${name}\n\nProse.\n`).join("\n");
+  const whole = ["Overview", "Terms", "Where it stands", "Run", "Realized by", "Domains", "Sites", "Team and deciders", "Goals and KPIs", "Key decisions", "How it relates", "Boundary", "Binds"];
+  const read = (names) => run(repo({ "CONCEPT.md": "# c\n", "docs/02-constructs/01-products/01-shop.md": product(names) }, { type: "WORKSPACE" }), ["audit", "check", "docs"]);
+  const full = read(whole);
+  one("[MKT.SCRIPTS.834] a product page with all of them in their places is refused for none", full, (g) => !/section `(Terms|Where it stands|Team and deciders|Goals and KPIs|Key decisions|How it relates)`|missing section|out of order/.test(g));
+  one("[MKT.SCRIPTS.834] a product page with the six it always carries misses none", read(["Overview", "Realized by", "Domains", "Sites", "Boundary", "Binds"]), lacks("missing section"));
+  one("[MKT.SCRIPTS.834] one out of its place is named", read(["Overview", "Realized by", "Domains", "Sites", "Terms", "Boundary", "Binds"]), has("Terms"));
+}
+
 console.log(failed ? `\n  ${failed} of ${n} FAILED` : `\n  all ${n} passed`);
 process.exit(failed ? 1 : 0);
