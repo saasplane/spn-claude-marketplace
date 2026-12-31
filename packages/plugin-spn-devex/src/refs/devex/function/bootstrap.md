@@ -101,7 +101,7 @@ The orientation ends with a telemetry line, printed only while the `debug` node'
 | # | Step | Where | Runs | Status |
 | --- | --- | --- | --- | --- |
 | 9 | Read the product's repository, ask nothing it answers, and name each gap once | Claude in VS Code | the `bootstrap` skill | 🚧 |
-| 10 | Declare the platform in the infra repository, and name it in the product's `spn.devex.repo.json` as `infra.platform` | Terminal, led by the agent | `spnutils infra scaffold platform <spc> --name "<Platform>" --ports <first>` | 🚧 |
+| 10 | Declare the platform in the infra repository; `--product` also writes it as `infra.platform` in the product's `spn.devex.repo.json` | Terminal, led by the agent | `spnutils infra scaffold platform <spc> --name "<Platform>" --ports <first> --product ../<org>-<product>-ts` | 🚧 |
 | 11 | Scaffold the first module with its contract, its web module, then each web app the concept names, on a dataset checked against the contract | Claude in VS Code (asks) · Terminal (runs) | the `new` skill → `spnutils apps scaffold kind <kind>` · `spnutils data dataset add <code>` | 🚧 |
 | 12 | Finish each journey in the running pages, which is the gate, then scaffold the service that mounts the module | Claude in VS Code | `spnutils apps scaffold kind app-server` | 🚧 |
 | 13 | Fill what the estate needs, the legal name and country, the cloud and its home region, the platform's domain and its owner, then validate | Claude in VS Code · Terminal | `spnutils infra validate` | ✅ |

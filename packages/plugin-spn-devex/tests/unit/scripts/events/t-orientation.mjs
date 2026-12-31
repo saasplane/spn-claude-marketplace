@@ -900,12 +900,15 @@ console.log("\n=== orientation — a pending plugin migration is the agent's fir
   const recorded = hook(old).context;
   says("green: once the ledger records 001, the window's start says nothing of it", !/\*\*001\*\*|- 001[:,]/.test(recorded), recorded.slice(recorded.indexOf(HEADING), recorded.indexOf(HEADING) + 300));
   const current = hook(fixture("migration-nothing", { ...ground, [`.spndevex/${WORKSTREAMS}/open/042-widget-pricing/arcs/N1/state.json`]: "{}\n" }));
+  says("kept as data and no ledger — a new workspace is told of no migration", !current.context.includes(HEADING));
+  const begun = hook(fixture("migration-begun", { ...ground, ".spndevex/migrations.jsonl": `${JSON.stringify({ plugin: "spn-devex", id: "001", version: "0.40.0", at: "2026-10-18T10:20+05:30", by: "t", how: "nothing to do" })}\n`,
+    [`.spndevex/${WORKSTREAMS}/open/042-widget-pricing/arcs/N1/state.json`]: "{}\n" }));
   // THE IDS ARE THE REGISTRY'S OWN, so a migration added later never leaves this case reading a list that was true once.
   const { MIGRATIONS } = await import("../../../../src/scripts/lib/migrations/index.ts");
-  const ids = MIGRATIONS.map((one) => one.id);
-  says("kept as data and nothing recorded — one line says every migration has nothing to do, and the command that records them",
-    current.context.includes(HEADING) && current.context.includes(`- ${ids.join(", ")}: the check finds nothing in the old shape — \`spn-devex plugin migration write ${ids.join(" ")}\``),
-    current.context.slice(current.context.indexOf(HEADING), current.context.indexOf(HEADING) + 500));
+  const ids = MIGRATIONS.map((one) => one.id).slice(1);
+  says("kept as data and the ledger begun — one line says every other migration has nothing to do, and the command that records them",
+    begun.context.includes(HEADING) && begun.context.includes(`- ${ids.join(", ")}: the check finds nothing in the old shape — \`spn-devex plugin migration write ${ids.join(" ")}\``),
+    begun.context.slice(begun.context.indexOf(HEADING), begun.context.indexOf(HEADING) + 500));
 }
 
 
@@ -1031,6 +1034,7 @@ console.log("\n=== orientation — the fetch, the behind-develop clause and the 
     says(`the session-start output stays inline, under ${SESSION_START_CEILING} characters (${real.context.length})`, sized("this workspace's", real.context));
   }
   const big = hookIn(fixture("size-ordinary", {
+    ".spndevex/migrations.jsonl": `${JSON.stringify({ plugin: "spn-devex", id: "001", version: "0.40.0", at: "2026-10-18T10:20+05:30", by: "t", how: "nothing to do" })}\n`,
     "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
     "spn-app-ts/CONCEPT.md": "# concept\n",
     [`.spndevex/${WORKSTREAMS}/open/042-widget-pricing/arcs/N1/state.json`]: "{}\n",

@@ -295,7 +295,8 @@ The plugin keeps its migrations in `scripts/lib/migrations/`, one file each, lis
 | old shapes; the migration has a script | `spn-devex plugin migration write <id>` runs it, checks again and records it |
 | old shapes; the migration has steps | the steps are the first task; `migration write <id> --steps-done` records it once the check is clean |
 | old shapes; the rewrite needs the developer's look | a needs-you that opens the reply; applied after the look |
-| nothing | `migration write <id>` records it with nothing to do |
+| nothing, and the ledger has begun | `migration write <id>` records it with nothing to do |
+| nothing, and there is no ledger yet | the hook says nothing: a new workspace starts in the current shapes |
 
 **The Stop hook holds the turn while a migration the ledger lacks still finds old shapes**, in any window, because the files are the workspace's. `write` applies in id order and refuses a later id while an earlier one is pending.
 
