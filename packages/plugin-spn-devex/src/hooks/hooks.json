@@ -20,6 +20,16 @@
             "timeout": 20
           }
         ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}\"/dist/events/orientation.mjs --after-compact",
+            "timeout": 20
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [

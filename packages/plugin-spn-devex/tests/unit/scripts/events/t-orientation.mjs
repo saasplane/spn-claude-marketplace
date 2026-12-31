@@ -30,7 +30,8 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { PLUGIN } from "../../../helpers/harness.mjs";
 import { WORKSTREAMS } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
-import { SESSION_START_CEILING, SESSION_START_NOTE, SHORT_LEAD, WELCOME_LEAD, fitSessionStart, orient, shortRules, workstreams } from "../../../../src/scripts/events/orientation.ts";
+import { bindNamed } from "../../../../src/scripts/lib/window.ts";
+import { AFTER_COMPACT_CEILING, SESSION_START_CEILING, SESSION_START_NOTE, SHORT_LEAD, WELCOME_LEAD, fitSessionStart, orient, shortRules, workstreams } from "../../../../src/scripts/events/orientation.ts";
 
 // A THROWAWAY ROOT, MADE FRESH EACH RUN. This named a session scratchpad that no longer
 // exists on any other machine, so the suite passed only where it was written.
@@ -1127,6 +1128,44 @@ console.log("\n=== orientation — the chat blocks, at every start and after a c
   says("[RULE.DEVEX.AGENT.260] what lands is the list of blocks", hookEventName === "SessionStart" && additionalContext.startsWith("# Chat blocks")
     && ["`tree` fence", "`diff` tree", "checklist", "text mockup", "card:", "`shell` fence", "Contract, inline (chat only"].every((word) => additionalContext.includes(word)), additionalContext);
   says("it stays short and far under one hook's ceiling", additionalContext.split("\n").length <= 45 && additionalContext.length < 3_500, `${additionalContext.split("\n").length} lines, ${additionalContext.length}`);
+}
+
+// ── after a compaction the window is told where it stands (RULE.DEVEX.WORKSPACE.813, .814) ──
+console.log("\n=== orientation — after a compaction, where the window stands");
+{
+  const says = (label, ok, detail = "") => { n += 1; if (!ok) failed += 1; console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok || !detail ? "" : `\n        ${String(detail).slice(0, 900)}`}`); };
+  const entry = JSON.parse(readFileSync(`${HOOKS}/src/hooks/hooks.json`, "utf8")).hooks.SessionStart.find((one) => one.hooks.some((hook) => hook.command.includes("--after-compact")));
+  says("[RULE.DEVEX.WORKSPACE.813] it runs after a compaction and on no other start", !!entry && entry.matcher === "compact");
+  const run = (root, session) => {
+    const out = execFileSync("node", [`${HOOKS}/src/scripts/events/orientation.ts`, "--after-compact"], { input: JSON.stringify({ cwd: root, session_id: session, source: "compact" }), encoding: "utf8", cwd: root, env: { ...process.env, SPN_TELEMETRY: "off" } });
+    return out.trim() ? JSON.parse(out).hookSpecificOutput.additionalContext : "";
+  };
+  const quiet = (text) => !/👋|Welcome|status line|Your first reply|what are we building/i.test(text) && text.length <= AFTER_COMPACT_CEILING;
+
+  const record = (type, one) => [`devex/data/datasets/spn-workstreams/records/workstreams-${type}/${one.id}.json`, JSON.stringify({ isActive: true, ...one })];
+  const decision = (id, over) => record("decision", { id, workstreamId: "54", kind: "QUESTION", status: "ANSWERED", title: `decision ${id}`, words: "w", answer: "w", decidedAt: "2026-12-31T10:00:00Z", deliverableIds: [], noWork: null, ...over });
+  const records = fixture("compact-records", Object.fromEntries([
+    ["devex/spn.devex.repo.json", JSON.stringify({ mtype: "DEVEX" })],
+    record("workstream", { id: "54", number: 54, name: "Apps review", status: "OPEN", owner: "ana" }),
+    record("order", { id: "54-O1", changeId: "1", order: 1, title: "fix the menu", repo: "r", status: "PLANNED", dependsOn: [], steps: [{ text: "write it", kind: "WRITE", status: "TODO" }], ledger: [] }),
+    decision("1", { status: "OPEN", title: "which menu", answer: null }),
+    ...Array.from({ length: 14 }, (_, at) => decision(String(at + 2), { noWork: "a way of working", answer: `keep it short, direction ${at + 2}, ${"word ".repeat(30)}` })),
+  ]));
+  const fromRecords = run(records, "c1");
+  says("[RULE.DEVEX.WORKSPACE.813] records: the workstream, the todo list, the rule to read it, the open question and the standing directions", ["54 Apps review", "54-O1", "RULE.DEVEX.WORKSPACE.813", "which menu", "Standing directions for 54"].every((word) => fromRecords.includes(word)), fromRecords);
+  says("records: no greeting, and under its ceiling", quiet(fromRecords), `${fromRecords.length}\n${fromRecords}`);
+
+  const ws = `.spndevex/${WORKSTREAMS}/open/050-probe`;
+  const old = fixture("compact-old", {
+    "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
+    [`${ws}/arcs/N001/state.json`]: "{}\n",
+    [`${ws}/questions.jsonl`]: `${JSON.stringify({ id: "q7", status: "OPEN", title: "which port" })}\n`,
+    [`${ws}/notes/N001/work/handover.md`]: "## Standing directions\n\n- \"run at full speed\"\n",
+  });
+  bindNamed(old, "c2", "050-probe", "prompt");
+  const fromOld = run(old, "c2");
+  says("[RULE.DEVEX.WORKSPACE.783] the older format: the workstream this window works on, its question and its standing direction", ["050-probe", "Q7 which port", "run at full speed"].every((word) => fromOld.includes(word)) && quiet(fromOld), fromOld);
+  says("a window with no workstream is told nothing", run(old, "c3") === "");
 }
 
 // ── the whole welcome for every new window; a compaction or a resume is the status line and the one Go line (036 N011, N018) ──
