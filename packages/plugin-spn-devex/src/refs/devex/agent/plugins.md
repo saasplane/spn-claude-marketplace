@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/04-plugins.md",
-        "seen": "2a5e7d51"
+        "seen": "403323f2"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md",
-        "seen": "aae10096"
+        "seen": "2ab86a35"
       }
     ]
   }
@@ -146,7 +146,7 @@ Plugins are named `spn-devex` plus `spn-<domain>`, one per domain, and a plugin 
 
 **A domain earns a plugin when the agent does a different act in it, and so needs different instructions.** Writing TypeScript and writing Python are one act in two languages, so a stack is a `providers/<name>/` folder inside its domain's plugin (`spn-apps`'s `providers/ts/`), with its own parser and its own steps checking the rule stated once beside them. Authoring an estate declaration is the same act on every cloud, because the declaration is provider-agnostic, so a cloud is a blueprint library and a provider folder (`spn-infra`'s `providers/aws/`) with no skill of its own. A cloud's rendering is read by a parser under the estate plugin's `providers/<cloud>/`, and a blueprint library is selected at apply time, so the install never chooses a cloud. Neither earns a plugin. **A plugin per stack would put one rule in as many homes as there are stacks**, and the copies drift one at a time, which is the defect the whole restatement discipline exists to stop.
 
-**Surface is a domain of its own, so it has a plugin of its own.** Designing, drawing and judging what a person sees is a different act from building, proving and releasing a kind. It reaches a designer who may never open a code file, and a mock of a page comes before any app code exists. The book holds Surface as one of Support's three domains, stated once and realized by every stack.
+**Surface is a domain of its own, so it has a plugin of its own.** Designing, drawing and judging what a person sees is a different act from building, proving and releasing a kind. It reaches a designer who may never open a code file, and a mock of a page comes before any app code exists. The book holds Surface as one of Support's domains, stated once and realized by every stack.
 
 ### The pointer from apps into Surface, and the rule that keeps it safe
 
@@ -176,7 +176,7 @@ The listing is the only file that knows all five plugins exist, and nothing gene
 
 **A version names what is published, never what you are working on — MUST.** The number moves only when a release begins, written by the marketplace's release command, and stays put while work lands between releases. **That is what makes a stale cache findable** — a cache directory is keyed by name and version, so a plugin edited without moving the number installs over its own published bytes, and nothing tells you which copy you are running.
 
-**The five plugins carry one version, and release together** (`RULE.DEVEX.AGENT.110` · MUST · check:plugin-landed). They share code compiled into every one of them, one test run proves them together, and one tag ships them, so a number that moved for one plugin and not another would claim a difference nobody built. The current number is the one the five manifests carry; the released number is the marketplace's newest `vX.Y.Z` tag, and only the release command writes either.
+**The five plugins carry one version, and release together** (`RULE.DEVEX.AGENT.110` · MUST · check:plugin-landed). They share code compiled into every one of them, one test run proves them together, and one tag ships them, so a number that moved for one plugin and not another would claim a difference nobody built. The current number is the one every manifest carries; the released number is the marketplace's newest `vX.Y.Z` tag, and only the release command writes either.
 
 ## Two install modes, and the place you are standing decides
 
@@ -195,7 +195,7 @@ The listing is the only file that knows all five plugins exist, and nothing gene
 
 | Step | What it does |
 | --- | --- |
-| `npm run release:plugins -- prepare <version>` | on a branch from `develop`: refuses a dirty tree, a version that is not `X.Y.Z` and one not above the newest `vX.Y.Z` tag; writes the version into the five manifests, builds and tests the plugins, and commits `chore(release): plugins <version>`. It pushes nothing |
+| `npm run release:plugins -- prepare <version>` | on a branch from `develop`: refuses a dirty tree, a version that is not `X.Y.Z` and one not above the newest `vX.Y.Z` tag; writes the version into every manifest, builds and tests the plugins, and commits `chore(release): plugins <version>`. It pushes nothing |
 | the PRs | the commit goes to `develop`, then `develop` goes to `main` |
 | `npm run release:plugins -- tag` | on `main`, once `HEAD` is `origin/main`: prints the tags and their messages, and cuts nothing |
 | `npm run release:plugins -- tag --push` | cuts the tags annotated, pushes those refs only, and reads them back from `origin`, failing by name on any that did not land |
