@@ -85,6 +85,8 @@ Name the register it belongs in: the workspace's own `docs/registers/decisions.m
 
 A page that the requirement holds → the `design` skill of the surface plugin, after the contract and before `implement` (`RULE.DEVEX.AGENT.194` · MUST · skill:spn-devex/ideate). It draws the real units that will ship, keeps no tree file beside them, and names in the page's header the person, the step of the journey and the facts of the data; Figma is an optional sync from those units. A section of figures that are already records is a data section that draws a known dataset's typed records, never figures typed into the page (`RULE.SUPPORT.SURFACE.711` · MUST · skill:spn-surface/language). The contract it follows is a translation of the construct's *Contract term* column (`RULE.DEVEX.AGENT.195` · MUST · skill:spn-devex/ideate), so every term the construct defines has its contract term and the contract holds nothing the construct did not decide.
 
+**Every ask is read for who it is for before it is shaped** (`RULE.DEVEX.AGENT.223`). It is about one product, or about how everyone should work. Where that is unclear, take the narrower reading, say which you took, and offer the wider one. A workstream's change records it as its `reach`, `PRODUCT` or `EVERYONE`.
+
 ## Two directions, and the source decides which
 
 | The node has | You are | Where the words come from |
@@ -378,7 +380,6 @@ Read `refs/devex/workspace/workstream.md` for where the page lives and how the a
 - **Each arc state says what a new piece of work does, so no fix lands outside an arc** (`RULE.DEVEX.WORKSPACE.516` · MUST · skill:spn-devex/ideate)
 - **While the shape is discussed, a find stays on the ideate arc, and no build arc opens until the ideate arc proposes it** (`RULE.DEVEX.WORKSPACE.519` · MUST · skill:spn-devex/ideate)
 - **A page of every kind is written in two passes, the text first and the blocks second** (`RULE.DEVEX.WORKSPACE.533` · MUST · skill:spn-devex/ideate)
-- **Every direction becomes a recorded question already answered, and a landed change is never reopened** (`RULE.DEVEX.WORKSPACE.544` · MUST · skill:spn-devex/ideate)
 - **A sample follows what it depends on: an edit checks it against the current standard for its kind first, and a standard that lands under it puts a row on the arc to re-cut it** (`RULE.DEVEX.WORKSPACE.546` · MUST · skill:spn-devex/ideate)
 - **A design-language construct page holds its spec in a fold** (`RULE.DEVEX.WORKSPACE.551` · MUST · skill:spn-devex/ideate)
 - **A docs page has four regions, and each one behaves the same on every page** (`RULE.DEVEX.WORKSPACE.553` · MUST · skill:spn-devex/ideate)
@@ -390,6 +391,8 @@ Read `refs/devex/workspace/workstream.md` for where the page lives and how the a
 - **A deliverable's stage is counted from the records, and the workstream's stage is the earliest of its deliverables'** (`RULE.DEVEX.WORKSPACE.798` · MUST · skill:spn-devex/ideate)
 - **Each thing a workstream produces is written once, in the repository that owns it, and reviewed on that repository's own site from the workstream's worktree** (`RULE.DEVEX.WORKSPACE.799` · MUST · skill:spn-devex/ideate)
 - **A model agreed in chat lands in the book, the page kinds and the commands in the same turn** (`RULE.DEVEX.WORKSPACE.810` · MUST · skill:spn-devex/ideate)
+- **A feature is built only when you asked for it in your own words** (`RULE.DEVEX.WORKSPACE.824` · MUST · skill:spn-devex/ideate)
+- **A workstream opened to review holds the review only** (`RULE.DEVEX.WORKSPACE.825` · MUST · skill:spn-devex/ideate)
 - **Registering is optional, and the chain is complete without it.** (`RULE.LAUNCHPAD.CONTROL_PLANE.001` · MUST · skill:spn-devex/ideate)
 - **Launchpad is built at the partner stage, on the same backbone and with the same stack every adopter gets. It consumes the published packages rather than reading around them.** (`RULE.LAUNCHPAD.CONTROL_PLANE.002` · MUST · skill:spn-devex/ideate)
 - **Launchpad is a stage, not a sixth domain.** (`RULE.LAUNCHPAD.CONTROL_PLANE.003` · MUST · skill:spn-devex/ideate)

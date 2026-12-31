@@ -53,10 +53,10 @@ APP_ENV / APP_MODE / NODE_ENV                 ← bootstrap, unprefixed
 
 ## The `envs/` convention
 
-**An application carries an `envs/` folder with one file per `APP_ENV` value**, loaded if it exists. The entry reads `APP_ENV` through `getEnvGeneric`, like every bootstrap variable, and never through `process.env` (`RULE.SUPPORT.APPS.136` · MUST · skill:spn-apps/implement). The file is optional by design, because a cloud deployment reads real environment variables from the parameter store.
+**An application carries an `envs/` folder with one file for the local run, `envs/local.env`, and one key list for each cloud environment, `envs/<env>.keys`.** The local file is loaded if it exists. The entry reads `APP_ENV` through `getEnvGeneric`, like every bootstrap variable, and never through `process.env` (`RULE.SUPPORT.APPS.136` · MUST · skill:spn-apps/implement). The file is optional by design, because a cloud deployment reads real environment variables from the parameter store.
 
 - **The local file is generated against the application's local infrastructure registration**, and its ports come from the five hundred local ports the platform declares (`RULE.SUPPORT.INFRA.062` · MUST · skill:spn-infra/implement): the service's own port at `+100`–`149` from the range's first port, its health port at that port plus 50 (`+150`–`199`), its remote port at that port plus 100 (`+200`–`249`), and the engines of its world in that world's ten of the first hundred — the platform's at `+000`–`009`, a space's at `+010`–`099`.
-- **The cloud file is the reference**: the same variable set with cloud-shaped values, documenting what a deployment must provide. It may declare reserved slots the loader does not read yet — treat those as names, not live configuration.
+- **`envs/<env>.keys` is what a cloud environment needs**: the key names, one a line, with no value. No loader reads it. `spnutils infra config check <spc> <env> <code>` checks each listed key against the cloud's parameter and secret stores and says set or unset, never a value.
 - **A comment carries the rationale for every non-obvious value.**
 
 ## Reading
@@ -143,16 +143,12 @@ APP_ENV / APP_MODE / NODE_ENV                 ← bootstrap, unprefixed
 
 **Module configuration is contributed at boot by the module itself.** The shell never enumerates module variables, and which variables a module reads is that module's own documentation.
 
-**A module's key whose value the estate publishes is written as a reference in `envs/cloud.env`** (`RULE.SUPPORT.INFRA.111` · MUST · check:subjects). The estate's key carries no module's name, the module reads its own key, and the app's cloud settings join the two. One comment above the block says who publishes the facts:
+**A module's key whose value the estate publishes is listed under the module's own name in `envs/<env>.keys`** (`RULE.SUPPORT.INFRA.111` · MUST · check:subjects). The estate's key carries no module's name, the module reads its own key, and the two are joined where the value is decided, in the estate and the cloud's stores. One comment above the block says who publishes the facts:
 
-```
+```text
 # The estate publishes the six facts of the tenant edge. The identity module reads its own keys.
-PLATS_IAM_EDGE_TYPE=${DMO_PLATFORM_EDGE_TYPE}
-PLATS_IAM_EDGE_ROUTE_STORE_ARN=${DMO_PLATFORM_EDGE_ROUTE_STORE_ARN}
-PLATS_IAM_EDGE_TARGET=${DMO_PLATFORM_EDGE_TARGET}
-PLATS_IAM_EDGE_DISTRIBUTION_ID=${DMO_PLATFORM_EDGE_DISTRIBUTION_ID}
-PLATS_IAM_EDGE_CERTIFICATE_REGION=${DMO_PLATFORM_EDGE_CERTIFICATE_REGION}
-PLATS_IAM_EDGE_CUSTOM_DOMAINS=${DMO_PLATFORM_EDGE_CUSTOM_DOMAINS}
+PLATS_IAM_EDGE_TYPE
+PLATS_IAM_EDGE_TARGET
 ```
 
 `envs/local.env` carries the module's own keys as literals, because no estate publishes an edge on a machine. The module's code reads `{APP}_IAM_EDGE_*` in both files and never the published key.

@@ -16,7 +16,7 @@
     {
       "id": "stamp",
       "do": "Stamp the orders, changes and releases the milestone moved",
-      "command": "spn-devex workstream order step done <order-id> <n> --proof \"…\"",
+      "command": "spn-devex workstream order step done <order-id> <n> --proof \"…\" --found \"…\"",
       "rule": "RULE.DEVEX.WORKSPACE.275"
     },
     {
@@ -76,7 +76,7 @@ A pull request has merged, a release has shipped, an order has landed or a works
 
 ## Steps
 
-1. Stamp the orders, changes and releases the moment moved: `spn-devex workstream order step done <order> <n> --proof …` for a step, `spn-devex workstream release ship <release-id> --version <repo>=<version> [--pr <repo>=<url>]` for a release.
+1. Stamp the orders, changes and releases the moment moved: `spn-devex workstream order step done <order> <n> --proof "…" --found "…"` for a step, `spn-devex workstream release ship <release-id> --version <repo>=<version> [--pr <repo>=<url>]` for a release.
 2. Write the milestone as an event line on the workstream; the command that moved the record writes it.
 3. Delivery redraws from the records at build, so no progress line is typed.
 4. Say it to the developer in one warm line.

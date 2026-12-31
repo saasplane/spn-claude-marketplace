@@ -140,7 +140,7 @@ Delete the rows of the kinds this order does not use. Every other file belongs t
 
 ## Steps
 
-<!-- Seeded from the runbooks the order runs; a step is done with `order step done <order> <n> --proof …`. -->
+<!-- Seeded from the runbooks the order runs; a step is done with `order step done <order> <n> --proof "…" --found "…"`. -->
 
 - {{WRITE — the entries above, on the branch}}
 - {{REVIEW — the change reviewer reads the patch and the entries' forms; its findings are the step's proof, and the branch is pushed here}}

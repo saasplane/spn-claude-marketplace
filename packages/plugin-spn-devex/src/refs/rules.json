@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "4c75c9ed"
+    "commit": "281e5a6b"
   },
   "rules": [
     {
@@ -2325,7 +2325,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/agent/lenses.md",
-          "heading": "Which views speak, and how many"
+          "heading": "Planning by area"
         }
       ]
     },
@@ -3216,15 +3216,20 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A correction is recorded in two parts: the change with its owner, and the reason with its scope and strength",
+      "sentence": "Every ask is read for how far it reaches before the work starts, and where it is unclear the narrower reading is taken",
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
-      "heading": "Corrections",
+      "heading": "How far an ask reaches",
       "decision": null,
       "restated": [
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "Hand off by naming the next skill"
         }
       ]
     },
@@ -3832,6 +3837,68 @@
           "plugin": "spn-devex",
           "path": "refs/devex/agent/review-gates.md",
           "heading": "An order reads each file's row"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.257",
+      "level": "MUST",
+      "params": {
+        "check": "workstream-state"
+      },
+      "class": "checked",
+      "sentence": "Work is planned by the areas its files fall in: for each, the plan says what the area's row asks, and a helper's order carries the rows of its files",
+      "chapter": "04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+      "heading": "Planning by area",
+      "decision": "DEC.DEVEX.AGENT.257",
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses.md",
+          "heading": "Planning by area"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.258",
+      "level": "MUST",
+      "params": {
+        "check": "workstream-state"
+      },
+      "class": "checked",
+      "sentence": "Work is not called ready while a pass its areas owe is missing",
+      "chapter": "04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+      "heading": "Planning by area",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses.md",
+          "heading": "Planning by area"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.259",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "A page a person approved is changed only where they ask",
+      "chapter": "04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
+      "heading": "Planning by area",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses.md",
+          "heading": "Planning by area"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -5911,6 +5978,30 @@
         {
           "plugin": "spn-devex",
           "path": "skills/bootstrap/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.148",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A feature with a page is built in this order: docs, contract, the pages on sample data, the service behind the same client, then the join of the two and the tests",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/03-build.md",
+      "heading": "A feature with a page",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "1. Classify"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -14692,7 +14783,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "A heading below a section's, and an arc's title, is a topic name of at most five words, with no comma",
+      "sentence": "A heading below a section's, and an arc's title, is a topic name of at most four words, with no comma",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "Approach document",
       "decision": null,
@@ -16572,9 +16663,9 @@
       "id": "RULE.DEVEX.WORKSPACE.544",
       "level": "MUST",
       "params": {
-        "skill": "spn-devex/ideate"
+        "check": "stop"
       },
-      "class": "stated in a skill",
+      "class": "checked",
       "sentence": "Every direction becomes a recorded question already answered, and a landed change is never reopened",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Two workstream shapes",
@@ -16587,13 +16678,13 @@
         },
         {
           "plugin": "spn-devex",
-          "path": "skills/ideate/SKILL.md",
-          "heading": "While the shape is discussed, a find stays on the ideate arc"
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
         },
         {
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
-          "heading": "The rules this step holds"
+          "heading": "While the shape is discussed, a find stays on the ideate arc"
         }
       ]
     },
@@ -17720,7 +17811,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "`releases/` holds two folders, `versions/` and `moves/`, and nothing in either is numbered",
+      "sentence": "A release is a record, never a docs folder",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
       "heading": "The pockets",
       "decision": null,
@@ -22112,6 +22203,135 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "The seven states"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.821",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/execute"
+      },
+      "class": "stated in a skill",
+      "sentence": "For SaaS Plane's own builders, an agreed change to how the agent works ships first, in a release of its own, and the other work waits for it",
+      "chapter": "02-constructs/01-devex/05-workspace/02-workstream.md",
+      "heading": "Core first",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.822",
+      "level": "MUST",
+      "params": {
+        "check": "workstream-state"
+      },
+      "class": "checked",
+      "sentence": "A done step says how it was checked and what was found",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "Two workstream shapes",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.823",
+      "level": "MUST",
+      "params": {
+        "check": "stop"
+      },
+      "class": "checked",
+      "sentence": "The reply check holds a turn to the list",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "Workstream todo list",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.824",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "A feature is built only when you asked for it in your own words",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "Two workstream shapes",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.825",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "A workstream opened to review holds the review only",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "Two workstream shapes",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.826",
+      "level": "MUST",
+      "params": {
+        "check": "workstream-state"
+      },
+      "class": "checked",
+      "sentence": "The records say who a change is for, what was dropped or replaced, and what a release shipped",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "Workstream dataset records",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
         }
       ]
     },
@@ -30698,7 +30918,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "`APP_LINKS` maps each record and each verb of a mounted module to a page, or declines it with `null`, and an app stops at start-up when one is neither",
+      "sentence": "`APP_LINKS` maps the records an app opens and each verb of a mounted module to a page, or declines a verb with `null`, and an app stops at start-up when a verb is neither",
       "chapter": "04-capabilities/02-support/04-apps/05-app/02-web/05-universal-links.md",
       "heading": "Link mapping",
       "decision": null,
@@ -32706,6 +32926,25 @@
       ]
     },
     {
+      "id": "RULE.SUPPORT.APPS.376",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-apps/implement"
+      },
+      "class": "stated in a skill",
+      "sentence": "Every string a person reads on a surface is a translate call, written with its key and its message where it is drawn",
+      "chapter": "04-capabilities/02-support/04-apps/08-agent-surface/02-labels.md",
+      "heading": "One capability, three arguments",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
       "id": "RULE.SUPPORT.DATA.001",
       "level": "MUST",
       "params": {
@@ -32760,9 +32999,9 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A value groups fields one level deep or repeats one field, and anything deeper or with a life of its own is its own record type linked by id.",
+      "sentence": "A value stays inline in its record at any depth, and anything with a life of its own is its own record type linked by id.",
       "chapter": "04-capabilities/02-support/02-data/01-values/01-values.md",
-      "heading": "One-level nesting",
+      "heading": "Nesting",
       "decision": null,
       "restated": [
         {
@@ -38018,7 +38257,7 @@
         "skill": "spn-product/review"
       },
       "class": "stated in a skill",
-      "sentence": "No measure, tile or dashboard is split by person",
+      "sentence": "No measure, tile or dashboard is split by person, with one exception on a team's dashboard",
       "chapter": "04-capabilities/02-support/01-product/03-people/01-people.md",
       "heading": "No per-person split",
       "decision": null,
@@ -55909,6 +56148,25 @@
         {
           "plugin": "spn-surface",
           "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.746",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/design"
+      },
+      "class": "stated in a skill",
+      "sentence": "Where a section's picture is its bottom, `MEDIA_BOTTOM`, the section's items stand in a grid and never in a list",
+      "chapter": "04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/04-site-container-kinds.md",
+      "heading": "The head across",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]

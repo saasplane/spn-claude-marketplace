@@ -106,7 +106,6 @@
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
 <!-- A RELEASE: one version, what changed, for whom, and what to do. Read this outline, collect, then write
-     the record docs/releases/versions/<version>.md and its page
      the `CHANGELOG_RELEASE` record for <version> in the changelog items dataset, with its body file. The viewer draws it from the record
      and the feed lists it, newest first.
      Placeholders: {{PRODUCT}} the product or repository · {{VERSION}} the version released ·
