@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/05-delivery/01-library.md",
-        "seen": "02691a28"
+        "seen": "980a80b0"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/01-library/",
-        "seen": "30b400e5"
+        "seen": "c86dd60d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/03-providers/01-figma/",
-        "seen": "b161c364"
+        "seen": "b1ce96ac"
       }
     ]
   }
@@ -59,7 +59,7 @@ A file can use only what another file has published. SaaS Plane's own library is
 | File | Its pages |
 | --- | --- |
 | DS 1-Core | Colour · Type · Scale · Icons · States, the pages of the showcase's Core entries that show tokens |
-| DS 2-Components | one page for each group of the showcase, in its order, a page's name being the group's name read from the showcase's title without `Components/`: Typography · Media · Actions · Data entry · Fields · Data entry · Pickers · Data entry · Compound fields · Composites · Data display · Navigation · Structure · Feedback · Overlays · Popovers · Utility. Each set sits in its unit's section on its group's page |
+| DS 2-Components | one page for each group of the showcase, in its order, a page's name being the group's name read from the showcase's title without `Components/`: Typography · Media · Actions · Entry · Fields · Entry · Pickers · Entry · Forms · Composites · Data display · Navigation · Structure · Feedback · Overlays · Popovers · Utility. Each set sits in its unit's section on its group's page |
 | DS 3-Widgets | Widgets: `DSDataTable`, then `DSDataFilters` |
 | DS 4-Containers | Containers |
 | DS 5-Layouts | Layouts |

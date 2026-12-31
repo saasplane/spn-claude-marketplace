@@ -5,27 +5,27 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/05-delivery/03-providers.md",
-        "seen": "a411e56a"
+        "seen": "91b254aa"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/03-providers/",
-        "seen": "13f3b9b8"
+        "seen": "f493f934"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/03-providers/02-ts/01-design-system.md",
-        "seen": "0c613ed9"
+        "seen": "0fe837fa"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/04-patterns/",
-        "seen": "3d3762cc"
+        "seen": "650cae1a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/03-widgets/",
-        "seen": "651b498c"
+        "seen": "156804ba"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/04-containers/",
-        "seen": "53c15af8"
+        "seen": "e03f87b4"
       }
     ]
   }
