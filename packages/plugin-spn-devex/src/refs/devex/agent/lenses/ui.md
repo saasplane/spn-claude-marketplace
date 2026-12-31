@@ -6,11 +6,11 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
         "section": "Consumer and share",
-        "seen": "8bfe1687"
+        "seen": "0a6008b6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "04dc4857"
+        "seen": "d558eee8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/01-library/01-common/01-library.md",
@@ -20,17 +20,17 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/04-containers/01-common/01-container.md",
         "section": "Single frame",
-        "seen": "96757d5d"
+        "seen": "16273268"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/06-app/01-common/02-settings-and-theme.md",
         "section": "The theme",
-        "seen": "52920476"
+        "seen": "903b9960"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/04-patterns/01-common/01-task-patterns.md",
         "section": "Interrupt",
-        "seen": "ef24b321"
+        "seen": "2bf07e9b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/03-packages/01-base/01-common/18-layouts.md",
@@ -105,6 +105,7 @@ The question it holds: *is every unit the right one, built as the library draws 
   - **The theme styles the layout in three parts — body, navigation, content — in every layout type.** A look a page or one layout type writes is a finding; nothing stands over the content; an entry is drawn by the entry kind its look names; the layouts alone read the theme and hand the look down; a panel of navigation entries takes the navigation's look and a menu of actions does not; the defaults live once, in the default theme (`RULE.SUPPORT.SURFACE.139` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.140` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.155` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.156` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.161` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.200` · MUST · skill:spn-surface/design).
   - **A theme holds a brand and an app's looks, and no layout type.** The theme is the app's own, and a design language holds none of it. The brand is `app.primary`, `app.neutralTemperature` and the typefaces; the looks are `app.mode`, `app.size`, `app.motionSpeed`, `app.radius`, the layout look, and the panel, card and table looks. Both are set by the app, in the theme of each surface category it serves, in `src/spn.surface.app.json`. The layout type is the app's layout setting and is never copied into a theme (`RULE.SUPPORT.SURFACE.139` · MUST · skill:spn-surface/design).
   - **The theme's typefaces are `TEXT`, `DISPLAY` and `CODE`, named by their job, and a page brings no font.** `DISPLAY` is for display steps on a site's page (`DSSitePage` sets it), `CODE` for a block that shows code, `TEXT` for everything else; a text naming a font, or a face set for a part of the text, is a finding (`RULE.SUPPORT.SURFACE.196` · MUST · skill:spn-surface/design).
+  - **A change to the design system, a unit, a token or a design language opens with a plan that names every reader of it**, and each reader is then changed, checked as it now draws, or named as unaffected with the reason (`RULE.SUPPORT.SURFACE.744` · MUST · skill:spn-surface/design).
   - **A frame is drawn once.** Two borders round one table is the finding; a `bordered` block in a `flush` part, and a table, list, code block, accordion or empty state drawing its own border in a `flush` part, are findings (`RULE.SUPPORT.APPS.149` · MUST · skill:spn-surface/design).
   - **A line is chosen by what it parts**: `surface-divider` between rows, `surface-border` at the edge of a card, panel, popover or the shell, `surface-border-strong` at the edge of a control. A partner paints one card, card widget or panel with a class that sets the three paint tokens and nothing else, and a block reads only the tokens set on its own root (`RULE.SUPPORT.SURFACE.163` · MUST · skill:spn-surface/design) (`RULE.SUPPORT.SURFACE.192` · MUST · skill:spn-surface/design).
   - **A token has one name, the book's, in small letters with dashes**; a slash spelling is a finding (`RULE.SUPPORT.SURFACE.298` · MUST · skill:spn-surface/design).
