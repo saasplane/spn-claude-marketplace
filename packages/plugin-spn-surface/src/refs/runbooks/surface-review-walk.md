@@ -62,7 +62,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/surface-review-walk.md",
         "section": null,
-        "seen": "f17c3cbb"
+        "seen": "413ca07b"
       }
     ]
   }
@@ -83,7 +83,7 @@ A site or an app is running and its pages are to be reviewed against their desig
 
 1. Build the site or app once as a static build; long passes never run on hot reload.
 2. Review every page of the list with `spnutils apps surface review [urls...] [--site <code>]`: each page at 390, 1440 and 2560 pixels, and dark at 1440, with its console and its failed requests read. For a site drawn from data, `--site` takes the home, one page of each type and the edge cases, since pages of one type are drawn alike.
-3. A reader who did not build the pages then looks at the captures and at the running pages, signed in where the app asks for it. After a fix, look at the fixed page and at a second page of its type.
+3. A reader who did not build the pages then looks at the captures and at the running pages, signed in where the app asks for it. After a fix, look at the fixed page and at a second page of its type. On a marketing site, a reader who knows nothing of the product also walks every drawn page, pictures included, and says what they would get, which words meant nothing to them, and which sections repeat another.
 4. Write each finding with its page and the rule it breaks.
 5. Report the findings. A review cuts, moves and rewrites nothing on a page the developer has seen: the developer decides which findings are fixed.
 6. Fix the findings the developer accepts, rebuild and walk again until each is closed.

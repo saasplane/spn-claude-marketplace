@@ -10,7 +10,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "3ad0d83d"
+        "seen": "8bc7ebdb"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/03-packages/01-base/01-common/18-layouts.md",
@@ -128,6 +128,8 @@ Read the page itself, never a description of it — the frame, the preview, the 
   - **The brand at the start of a bar, and in a footer, opens the home of what it names; a sign-in step draws it without the link** (`RULE.SUPPORT.SURFACE.443` · GUIDE). A brand that is only a picture is a finding: a person who has gone deep into a site expects it to take them back to where it begins.
   - **A highlight never reads as a door.** A highlighted section is one raised frame in the fill that stands off its band, flat inside, with no arrow and no press; a door is boxed, raised and pressed whole (`RULE.SUPPORT.SURFACE.293` · MUST · skill:spn-surface/design). A highlight a visitor tries to press is a finding.
   - **Items under a bottom picture stand in a grid, never a list**: where a section's picture is `mediaPlacement` `BOTTOM` (`RULE.SUPPORT.SURFACE.746` · MUST · skill:spn-surface/design).
+  - **A grid leaves no item alone on its last row** where another count of columns fills it: four stand four across, three stand three across.
+  - **A section says something no neighbour says.** One that repeats a claim of its own page or of the page it leads to, or that tells how the maker works and not what the reader gets, is a finding.
   - **A fix made on one site or page of a type is made on every one of that type, samples included**; a page the developer has approved is reported on and changed only on their decision (`RULE.SUPPORT.SURFACE.745` · MUST · skill:spn-surface/review).
 - **Interaction** — held by this lens worn beside `WEB_DEV`.
   - **A block drawn from data shows every task state**: idle, working, done, failed, empty and denied, each with its own picture (interaction § The task states).

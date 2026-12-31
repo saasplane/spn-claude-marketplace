@@ -17,7 +17,7 @@ description: Review the pages of a site or an app that exist. Use when the user 
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "3ad0d83d"
+        "seen": "8bc7ebdb"
       }
     ]
   }
@@ -66,7 +66,7 @@ A review has two halves, and one is not the other: a copy shows what a section w
 6. **Look**: 1440, 1800 and 390, light and dark: no sideways scroll, no clipped or overlapping text, and a page with no sidebar stands in the content width, never the full window.
 7. **The same everywhere**: a fault found on one site is checked and fixed on every site of its type.
 
-Convene the `ux` and `ui` lenses over what was reviewed, through the `spn-panel` subagent, and on a marketing page `marketing` with `voice` beside it: one reads whether the page wins its reader, the other whether its words are plain and true. The context that made a page does not review it. Report each finding with its page, width and mode, and put each one the developer accepts into the work as a step of an order (`workstream order step add`), or a row of an arc-shaped workstream, in the reply that agrees it.
+Convene the `ux` and `ui` lenses over what was reviewed, through the `spn-panel` subagent, and on a marketing page `marketing` with `voice` beside it: one reads whether the page wins its reader, the other whether its words are plain and true. The context that made a page does not review it. **Before a site is called ready, a reader who knows nothing of the product also walks every drawn page, pictures included**, and says in their own words what they would get, what a word meant nothing to them, and which section said what another already had. Report each finding with its page, width and mode, and put each one the developer accepts into the work as a step of an order (`workstream order step add`), or a row of an arc-shaped workstream, in the reply that agrees it.
 
 **Hand off by name.** A finding that changes a page goes back to the `design` skill; one that changes the language goes to the `language` skill.
 

@@ -26,7 +26,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/04-site-container-kinds.md",
         "section": "What holds across",
-        "seen": "b4b45363"
+        "seen": "1ea31f79"
       },
       {
         "path": "spn-foundation/docs/01-purpose/04-what.md",
@@ -54,7 +54,7 @@
 - **Jobs to be Done** — the progress the buyer is trying to make.
 - **A message hierarchy for each persona** — one outcome each, then its proof.
 - **The purpose part's headline and its AI-native claim.** The book's headline is *Launch and scale SaaS products on one foundation, with AI agents*, and AI-native has two halves: AI-native engineering, by the devex agent, which reads, discusses, writes and proves every change, and the AI-native platform (planned), by the operating agent. A page claims the first as built and the second as planned (`01-purpose/04-what.md`).
-- **Developer marketing** — working code and real numbers persuade a builder; adjectives do not.
+- **Developer marketing** — the product at work and real numbers persuade a builder; adjectives do not. A marketing page shows a picture and never code; only the page that gets a reader started holds code.
 - **Evidence, consulted live and never copied into the plugin**: Mobbin's website sections (hero, pricing, proof, sign-up) through its MCP where the workspace holds a plan and its site otherwise; Nielsen Norman Group on how people read a web page; Page Flows for sign-up and onboarding; the product sites of the developer tools a buyer weighs us against. **A finding lands mapped onto the book's rule for the words of a marketing page and its Surface patterns**, citing its source and the date it was read.
 
 ## Industry bridge
