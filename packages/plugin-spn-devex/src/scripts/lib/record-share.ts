@@ -67,7 +67,9 @@ const rootOf = (records: string): string | null => attempt(dirname(records), ["r
 
 /** Every file of the dataset, and the union lines beside it, that is changed or new and not yet committed, as paths under the repository root. */
 function changed(root: string, records: string): string[] {
-  const out = attempt(root, ["status", "--porcelain", "--untracked-files=all", "--", relative(root, realpathSync(dirname(records))), ...[join(root, ".gitattributes"), join(dirname(dirname(realpathSync(records))), ".gitattributes")].map((one) => relative(root, one))]);
+  // The dataset's own folder is resolved, never `records/`: a dataset just made has no `records/` until its first record.
+  const dataset = realpathSync(dirname(records));
+  const out = attempt(root, ["status", "--porcelain", "--untracked-files=all", "--", relative(root, dataset), ...[join(root, ".gitattributes"), join(dirname(dataset), ".gitattributes")].map((one) => relative(root, one))]);
   return (out ?? "").split("\n").filter(Boolean).map((line) => line.slice(3).replace(/^"|"$/g, ""));
 }
 

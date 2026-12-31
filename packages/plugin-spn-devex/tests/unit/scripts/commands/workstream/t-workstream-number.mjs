@@ -45,5 +45,16 @@ ok("[MKT.SCRIPTS.777] green: files and ids inside carry the new number, none the
 ok("[MKT.SCRIPTS.777] green: origin holds feat/053-second and no feat/052-second", git(recordsB, "ls-remote", "--heads", "origin", "feat/053-second") !== "" && git(recordsB, "ls-remote", "--heads", "origin", "feat/052-second") === "");
 const again = shareRecords(recordsB, "bo", "workstream open");
 ok("[MKT.SCRIPTS.777] green: nothing taken, nothing renumbered on the next write", again.length === 0);
+console.log("\n=== the first workstream of an organization");
+// `workspace init` makes the dataset with no record, so `records/` is not there until the first `workstream open` writes one.
+const fresh = join(base, "fresh");
+mkdirSync(join(fresh, "data/datasets/acme-workstreams"), { recursive: true });
+execFileSync("git", ["init", "-q", fresh]); git(fresh, "config", "user.email", "ana@example.com"); git(fresh, "config", "user.name", "ana");
+writeFileSync(join(fresh, "data/datasets/acme-workstreams/dataset.json"), "{}\n");
+git(fresh, "add", "."); git(fresh, "commit", "-qm", "init");
+const freshRecords = join(fresh, "data/datasets/acme-workstreams/records");
+let first = null, why = "";
+try { first = nextNumber(numbersTaken(freshRecords, [])); shareRecords(freshRecords, "ana", "workstream open"); } catch (error) { why = String(error); }
+ok("[MKT.SCRIPTS.777] green: a dataset with no records folder yet gives number 1, and sharing it does not stop", first === 1 && why === "", why);
 console.log(failed ? `\n${failed} FAILED` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);
