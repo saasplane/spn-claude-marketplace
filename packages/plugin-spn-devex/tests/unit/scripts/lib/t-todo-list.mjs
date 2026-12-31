@@ -20,7 +20,7 @@ const order = (n, over = {}) => ({ id: `54-O${n}`, changeId: "1", order: n, titl
 put("workstream", { id: "54", number: 54, subject: "apps-review", name: "Apps review", status: "OPEN", owner: "ana" });
 put("workstream", { id: "55", number: 55, subject: "search", name: "Search", status: "BACKLOG", owner: "ana" });
 put("change", { id: "1", workstreamId: "54", words: "fix the menu", status: "PLANNED", decisionIds: ["1"], deliverableIds: [], isFix: false });
-const decided = (id, over = {}) => ({ id, workstreamId: "54", kind: "DIRECTION", status: "ANSWERED", title: `decision ${id}`, words: "w", answer: "w", decidedAt: "2026-12-31T10:00:00Z", deliverableIds: [], ...over });
+const decided = (id, over = {}) => ({ id, workstreamId: "54", kind: "QUESTION", status: "ANSWERED", title: `decision ${id}`, words: "w", answer: "w", decidedAt: "2026-12-31T10:00:00Z", deliverableIds: [], ...over });
 put("decision", decided("1"));
 put("order", order(1, { steps: [step("WRITE", "install first · decision 1"), step("REVIEW", "read it")] }));
 put("order", order(2, { dependsOn: ["54-O1"] }));

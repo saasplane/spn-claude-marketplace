@@ -51,7 +51,7 @@ export const DELIVERABLE_KINDS: Record<string, readonly string[]> = {
   ANALYTICS: ["DASHBOARD", "REPORT", "SOURCE"],
   CUSTOM: [],
 };
-export const DECISION_KINDS = ["QUESTION", "SUGGESTION", "DIRECTION"] as const;
+export const DECISION_KINDS = ["QUESTION", "SUGGESTION"] as const;
 export const DECISION_STATUS = ["OPEN", "ANSWERED", "PARKED", "DROPPED"] as const;
 export const CHANGE_IMPACTS = ["ADDITIVE", "BREAKING"] as const;
 export const WORKSTREAM_STATUS = ["BACKLOG", "OPEN", "PAUSED", "CLOSED"] as const;
