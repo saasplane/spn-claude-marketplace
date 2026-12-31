@@ -9,7 +9,12 @@ let failed = 0;
 let total = 0;
 const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
-const RUNS = { title: "Delete the merged branches now?", why: "Delete them now.", options: [{ does: "Delete the branches now." }, { does: "Delete the branches after the release." }] };
+const RUNS = {
+  title: "Delete the merged branches now?", why: "Three merged branches are still listed.", what: "When the merged branches go.",
+  viewsLead: "One role was asked", views: [{ lens: "INFRA", text: "A merged branch holds nothing the main one lacks." }],
+  options: [{ key: "A", title: "Now", does: "Delete the branches now.", costs: "None can be looked at again by its name" }, { key: "B", title: "Later", does: "Delete the branches after the release.", costs: "The list stays long until then" }],
+  recommended: { key: "A", reason: "nothing is lost", scope: "CORE" },
+};
 
 const fixture = (name, repo) => {
   const root = workspace(name, { "devex/spn.devex.repo.json": JSON.stringify({ mtype: "DEVEX" }) });
