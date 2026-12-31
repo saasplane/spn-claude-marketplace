@@ -118,6 +118,23 @@ mkdirSync(join(root, ".spndevex", ".debug", "telemetry"), { recursive: true });
 writeFileSync(join(root, ".spndevex", ".debug", "telemetry", "usage.jsonl"), `${JSON.stringify({ v: 1, mtype: "TURN", id: "t1", at: "2026-12-20T10:00:00Z", session: "s1", workstream: "001-search", deliverable: order, stage: "BUILD", model: "claude-sonnet-5-6", ms: 60000, tokens: { in: 100, cacheRead: 10, cacheWrite: 5, out: 50 } })}\n`);
 good("[MKT.SCRIPTS.758] green: the day's usage is a line of the record's own workstream", ana("order", "usage"), () => JSON.parse(readFileSync(join(records, "workstreams-usage", "ana.jsonl"), "utf8").trim().split("\n")[0]).workstreamId === ws);
 
+console.log("\n=== an idea is asked once, and a review workstream holds a review only");
+const idea = ana("decision", "raise", ws, "--kind", "SUGGESTION", "--title", "Search by voice", "--words", "search by voice too");
+const ideaId = /S(\d+)/.exec(idea.out)?.[1];
+ana("decision", "drop", ideaId, "--words", "no");
+const again = ana("decision", "raise", ws, "--kind", "SUGGESTION", "--title", "search by voice", "--words", "a voice box");
+ok("[RULE.DEVEX.WORKSPACE.824] red: an idea of the agent's that was dropped is not raised again", idea.code === 0 && again.code !== 0 && /asked once/.test(again.out), again.out);
+const reviewing = file("review.json", JSON.stringify({ subject: "apps-review", goal: "Read the apps", whyNow: "Before a partner does", reaches: "every app", seeFirst: "the list of faults", limits: "no features" }));
+good("[RULE.DEVEX.WORKSPACE.825] green: a review workstream opens", ana("open", "--file", reviewing, "--note", "review the apps", "--no-kpi", "a review", "--description", "The apps read.", "--keywords", "review"));
+const two = "2";
+const screen = idOf(ana("page", "add", two, "--domain", "APPS", "--title", "Module").out, "page");
+const feature = ana("deliverable", "add", screen, "--kind", "MODULE", "--title", "A new filter", "--new");
+ok("[RULE.DEVEX.WORKSPACE.825] red: it takes no new deliverable", feature.code !== 0 && /review only/.test(feature.out), feature.out);
+const unfounded = ana("change", "add", two, "--reach", "PRODUCT", "--words", "add a filter", "--impact", "ADDITIVE");
+ok("[RULE.DEVEX.WORKSPACE.825] red: an ask that names no review finding is refused", unfounded.code !== 0 && /review finding/.test(unfounded.out), unfounded.out);
+const finding = /Q(\d+)/.exec(ana("decision", "add", two, "--kind", "QUESTION", "--answered", "--words", "the list loses its page on back").out)?.[1];
+good("[RULE.DEVEX.WORKSPACE.825] green: an ask that names its finding is written", ana("change", "add", two, "--reach", "PRODUCT", "--words", "keep the page on back", "--impact", "ADDITIVE", "--decision", finding));
+
 console.log("\n=== the close, and the whole dataset");
 // The other person closes from the same checkout, so nothing of theirs is shared: their branch is their own.
 const foreign = cli(root, ["workstream", "close", ws], { GIT_CONFIG_GLOBAL: join(root, "gitconfig-bo"), PATH, SPN_DEVEX_NO_SHARE: "1" });

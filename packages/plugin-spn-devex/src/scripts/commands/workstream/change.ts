@@ -20,6 +20,7 @@ import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../
 import { type Order, newOrder, ordersOf, readOrder, writeOrder } from "../../lib/order-records.ts";
 import { CHANGE_IMPACTS, all, datasetFault, listFrom, nextId, oneOf, outsideFault, read, save, writer, decisionIdsFrom, decisionName } from "../../lib/workstream-records.ts";
 import { nextOrder } from "./order.ts";
+import { REVIEW_ONLY, opensToReview } from "./_shared.ts";
 
 export const describe = "a change a workstream's answered decisions ask for, and the fix change with its order, written to the workstreams dataset";
 
@@ -65,6 +66,8 @@ export function changeFault(records: string, workstream: string, decisions: stri
   }
   const fault = agentOnlyFault(decisions.map((id) => read<any>(records, "decision", id)));
   if (fault) return fault;
+  const added = opensToReview(records, workstream) ? deliverables.filter((id) => read<any>(records, "deliverable", id)?.isNew) : [];
+  if (added.length) return `deliverable ${added.join(", ")} is new; ${REVIEW_ONLY}.`;
   const measured = all<any>(records, "measure").filter((one) => one.workstreamId === workstream && one.isActive !== false).map((one) => one.kpiId);
   const unmeasured = kpis.filter((kpi) => !measured.includes(kpi));
   if (unmeasured.length) return `${unmeasured.join(", ")} ${unmeasured.length === 1 ? "is" : "are"} no Measure of ${workstream}; a change's KPIs are among its workstream's (\`overview write --kpis\`).`;
@@ -91,15 +94,18 @@ function open(args: string[]): number {
 
 /** `change add`: the person's ask in their words, ASKED, before the decisions it rests on are answered; `state set` then plans it. */
 function add(args: string[]): number {
-  const words = readWords(args, { words: VALUE, deliverable: VALUE, impact: VALUE, reach: VALUE });
+  const words = readWords(args, { words: VALUE, decision: VALUE, deliverable: VALUE, impact: VALUE, reach: VALUE });
   const [workstream] = words.paths;
   if (!workstream) throw new UsageFault("needs a workstream, as its dataset id.");
   if (!words.value("words")?.trim()) throw new UsageFault("needs `--words`: the ask, in the person's words.");
   const { records, login } = writer();
   const impact = oneOf(words.value("impact"), CHANGE_IMPACTS, "`--impact`"), deliverables = listFrom(words.value("deliverable")), reach = reachOf(words.value("reach"));
-  const fault = changeFault(records, workstream, [], deliverables, []);
+  const ids = decisionIdsFrom(words.value("decision"));
+  const fault = changeFault(records, workstream, ids, deliverables, []);
   if (fault) throw new UsageFault(fault);
-  const change = changeRecord(nextId(records, "change"), workstream, { words: words.value("words")!.trim(), impact, reach, decisionIds: [], deliverableIds: deliverables, kpis: [], status: "ASKED" });
+  // ON A REVIEW WORKSTREAM AN ASK NAMES THE FINDING IT COMES FROM: the answered decision that quotes it.
+  if (!ids.length && opensToReview(records, workstream)) throw new UsageFault(`needs \`--decision\`, the review finding the ask comes from: ${REVIEW_ONLY}.`);
+  const change = changeRecord(nextId(records, "change"), workstream, { words: words.value("words")!.trim(), impact, reach, decisionIds: ids, deliverableIds: deliverables, kpis: [], status: "ASKED" });
   save(records, "change", change, login, "add", { workstream });
   console.log(`ok · change ${change.id} · ASKED · ${impact} · for ${reach}`);
   return 0;
@@ -238,7 +244,7 @@ export const actions: Record<string, Action> = {
   drop: { describe: "drop a change with the reason; its orders not yet started stop", usage: "<change-id> --reason <text>", run: drop },
   pr: { describe: "write the pull request a change opened", usage: "<change-id> --repo <repo> --url <url>", run: pullRequest },
   open: { describe: "open a change from ANSWERED decisions, additive or breaking", usage: "<workstream> --words <text> --impact ADDITIVE|BREAKING --reach PRODUCT|EVERYONE --decision <id>[,<id>] [--deliverable <id>,…] [--kpis <code>,…]", run: open },
-  add: { describe: "write an ask in the person's words, before its decisions are answered (ASKED)", usage: "<workstream> --words <text> --impact ADDITIVE|BREAKING --reach PRODUCT|EVERYONE [--deliverable <id>,…]", run: add },
+  add: { describe: "write an ask in the person's words, before its decisions are answered (ASKED)", usage: "<workstream> --words <text> --impact ADDITIVE|BREAKING --reach PRODUCT|EVERYONE [--decision <id>,…] [--deliverable <id>,…]", run: add },
   "state set": { describe: "plan an ask on its ANSWERED decisions", usage: "<change-id> PLANNED --decision <id>[,<id>] [--deliverable <id>,…] [--kpis <code>,…]", run: stateSet },
   batch: { describe: "open one change for each line of a file, in one write", usage: "<workstream> <file> [--dry-run]", run: batch },
   fix: { describe: "write a fix change for a deliverable that does not meet its page, with its order", usage: "<workstream> --deliverable <id> --words <text> --impact ADDITIVE|BREAKING [--found-in <release-id>] [--repo <repo>] [--reach PRODUCT|EVERYONE]", run: fix },

@@ -4,6 +4,7 @@
 // lines the agent reads.
 
 import { basename } from "node:path";
+import { workstreamOf } from "../../lib/workstream-records.ts";
 import { UsageFault, type Words } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { type KpiLine, kpiLineFaults } from "../../lib/workstream-value.ts";
 import { checkWorkstream } from "../../checks/workstream-state.ts";
@@ -127,3 +128,9 @@ export function refuseFlags(args: string[], names: readonly string[], say: (name
     if (names.includes(name)) throw new UsageFault(say(name));
   }
 }
+
+/** A workstream opened to review is one whose subject is `review` or ends in `-review`, `apps-review` (RULE.DEVEX.WORKSPACE.825). */
+export const opensToReview = (records: string, workstream: string): boolean => /(^|-)review$/.test(String(workstreamOf(records, workstream)?.subject ?? ""));
+
+/** What a review workstream refuses a feature with: where the fault and the feature each go. */
+export const REVIEW_ONLY = "a workstream opened to review holds the review only (RULE.DEVEX.WORKSPACE.825): a fault goes with `change fix`, and a feature it raises is recorded as a suggestion and parked (`decision state set <id> parked`) for a later workstream";

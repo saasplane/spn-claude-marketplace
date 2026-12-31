@@ -2500,7 +2500,7 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     }),
     // WHAT THE TURN DECIDED STANDS IN THE TODO LIST (RULE.DEVEX.WORKSPACE.814): a main window only, each decision sent back once.
     ...span({ group: "stop", action: "decided-in-todo" }, () => {
-      if (event.agent_id || !gatesOn(root)) return [];
+      if (event.agent_id) return [];
       try {
         const records = recordsOf(root);
         if (!records) return [];
@@ -2509,13 +2509,13 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
     }),
     // WHAT A REPLY SAYS OF A WORKSTREAM OF RECORDS IS CHECKED AGAINST ITS RECORDS (RULE.DEVEX.WORKSPACE.823, .544): a main window only, each sent back once.
     ...span({ group: "stop", action: "record-reply" }, () => {
-      if (event.agent_id || !gatesOn(root)) return [];
+      if (event.agent_id) return [];
       try {
         const records = recordsOf(root);
         if (!records) return [];
         const promises = endsOnPromise(reply);
         const login = promises ? currentPerson(root) : null;
-        return [...checkOrdersLeftReady(records, login ?? "", promises && login !== null), ...checkReadyNamesSteps(records, reply), ...(deskOpen ? [] : checkOpenDecisionsPut(records, reply))]
+        return [...checkOrdersLeftReady(records, login ?? "", promises && login !== null), ...checkReadyNamesSteps(records, reply, mine), ...(deskOpen ? [] : checkOpenDecisionsPut(records, reply))]
           .filter((one) => !alreadyTold(root, session, `once|${one.check}`, one.message));
       } catch { return []; }
     }),

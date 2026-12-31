@@ -5,7 +5,8 @@
 // - a turn that ends on a promise while a step of a running order waits, with no decision open;
 // - a "ready" or "done" said of a workstream or an order while a step is open, or with a dropped step it does not name with its reason;
 // - more than three open decisions put to the reader.
-// Each reads only what the reply names in the new format's own words, so a reply that names no order, workstream or decision is left alone.
+// Each reads what the reply names in the new format's own words; a reply that says the whole of the work is ready is read against the window's own workstreams.
+// All three run in every workspace with a workstreams dataset.
 //
 //   called by: events/stop.ts
 
@@ -19,6 +20,8 @@ export const MOST_OPEN = 3;
 
 const unfenced = (reply: string): string => reply.replace(/```[\s\S]*?```/g, "");
 const DONE_SAID = /\b(?:ready|done|finished|complete|completed)\b/i;
+/** Words that say the whole of the work, naming no order or workstream. */
+const WHOLE_SAID = /\b(?:everything|all of (?:it|this|that)|(?:it|this)(?:'s| is) all|all (?:is |of the work is )?(?:ready|done|finished|complete)|the (?:whole )?(?:work|workstream))\b/i;
 const NOT_SAID = /\b(?:not|never|no|until|before|once|when|if|should|must|will|would|needs?|waits?|awaiting)\b|n't\b/i;
 
 const ordersIn = (records: string, workstream: string): Order[] =>
@@ -46,11 +49,14 @@ export function checkOrdersLeftReady(records: string, login: string, promises: b
 }
 
 /** "Ready" or "done" of a workstream or an order names its open steps, and every dropped step with its reason. */
-export function checkReadyNamesSteps(records: string, reply: string): Warning[] {
+export function checkReadyNamesSteps(records: string, reply: string, mine: ReadonlySet<string> = new Set()): Warning[] {
   const text = unfenced(reply);
   const named = new Set<string>();
   for (const sentence of text.split(/(?<=[.!?])\s+|\n+/)) {
     if (!DONE_SAID.test(sentence) || NOT_SAID.test(sentence)) continue;
+    // "ALL OF IT IS READY" NAMES NO NUMBER, so it is read against the workstreams this window is bound to.
+    if (!/\b\d+-O\d+\b|\bworkstream\s+\d+\b/i.test(sentence) && WHOLE_SAID.test(sentence))
+      for (const ws of openWorkstreams(records).filter((one) => mine.has(String(one.id)))) for (const order of ordersIn(records, ws.id)) named.add(order.id);
     for (const one of sentence.matchAll(/\b(\d+-O\d+)\b/g)) named.add(one[1]);
     for (const one of sentence.matchAll(/\bworkstream\s+(\d+)\b/gi)) for (const order of ordersIn(records, one[1])) named.add(order.id);
   }
