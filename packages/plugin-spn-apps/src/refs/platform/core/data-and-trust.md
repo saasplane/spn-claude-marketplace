@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
-        "seen": "e5b325ec"
+        "seen": "5213e941"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/",
-        "seen": "6c647bb1"
+        "seen": "617b24c6"
       }
     ]
   }
