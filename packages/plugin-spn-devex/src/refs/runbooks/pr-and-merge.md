@@ -2,10 +2,10 @@
 {
   "id": "pr-and-merge",
   "type": "RUNBOOK",
-  "title": "Open a pull request and merge it",
+  "title": "Pull Request Merge",
   "stage": "deliver",
   "owner": "spn-devex",
-  "version": 10,
+  "version": 11,
   "changedIn": "0.187.0-local.4",
   "triggers": [
     "a pushed branch needs a pull request",
@@ -28,6 +28,12 @@
       "id": "open",
       "do": "Open the pull request of the branch checked out, for each repository of the release: the command pushes the branch and names the repository from origin and the head explicitly, never the working folder's guess, and returns one already open; it is listed on the release's pullRequests",
       "command": "spnutils repo pr open [--base develop] [--title \"…\"] [--body \"…\"]",
+      "rule": "RULE.DEVEX.FUNCTION.146"
+    },
+    {
+      "id": "read-files",
+      "do": "Read the files the pull request changes; the merge compares them with the tested commit and says a mismatch on its ledger line",
+      "command": null,
       "rule": "RULE.DEVEX.FUNCTION.146"
     },
     {
@@ -74,16 +80,16 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/pr-and-merge.md",
         "section": null,
-        "seen": "976198e2"
+        "seen": "18238af0"
       }
     ]
   }
 }
 -->
 
-# Open a pull request and merge it
+# Pull Request Merge
 
-`Runbook: deliver · spn-devex · v10`
+`Runbook: deliver · spn-devex · v11`
 
 A pull request carries exactly the commit that was tested, into the branch the ladder names, and is merged once. These are the ship steps of a release: one pull request for each repository, compared, merged when green, then swept and marked as a milestone.
 
