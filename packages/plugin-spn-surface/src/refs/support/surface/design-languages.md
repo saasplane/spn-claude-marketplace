@@ -170,7 +170,7 @@ Each kind's record states its frame for each placement and the parts of the scal
 | A small picture, through the item's media | the item |
 
 - **A medium is placed on the section, the feature or the item that its size fits, and its colours are the design system's tokens** (`RULE.SUPPORT.SURFACE.526` · MUST · skill:spn-surface/language).
-- **A hero form is the one its media calls for**: a scene is `BACKDROP`, one picture `SPLIT_END`, and a wide picture or two panes `MEDIA_BOTTOM`.
+- **A hero form is the one its media calls for**: a scene is `BACKDROP`, one picture `END`, and a wide picture or two panes `BOTTOM`.
 - **A drawing takes its colours from the design system's tokens and mixes of them, never a raw colour**, so any brand's theme recolours it. An icon comes from the app's own lucide set only.
 - **A web module keeps an `assets/` folder beside `entry/`.** It holds folders only, grouped by kind, such as `drawings/<page>/`. Captures of the live product sit in `public/assets/images/captures/<page>/`, and only where a section is about the live product.
 

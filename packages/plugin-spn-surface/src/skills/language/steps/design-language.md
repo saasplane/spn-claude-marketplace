@@ -173,6 +173,6 @@ Read two subsections of the construct for each section: Media size by placement 
 
 A hero scene is the section's background, through its `mediaNode`, edge to edge, drawn at 1:1 with its land running past the content box and its subjects inside it. A close-up or a sheet goes through the feature's media, and a small picture through the item's.
 
-A scene is a hero's BACKDROP, one picture is SPLIT_END, and a wide picture or two panes are MEDIA_BOTTOM. 
+A scene is a hero's BACKDROP, one picture is END, and a wide picture or two panes are BOTTOM. 
 
 A web module keeps an `assets/` folder beside `entry/`. It holds folders only, grouped by kind, such as `drawings/<page>/`; captures of the live product sit in `public/assets/images/captures/<page>/`, and only where a section is about the live product.
