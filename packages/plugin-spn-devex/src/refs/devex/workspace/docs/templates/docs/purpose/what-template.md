@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/purpose/what-template.md",
         "section": null,
-        "seen": "89f98f54"
+        "seen": "169edc2f"
       }
     ]
   },

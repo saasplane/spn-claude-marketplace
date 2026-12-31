@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/purpose/who-template.md",
         "section": null,
-        "seen": "b0160aac"
+        "seen": "30948c28"
       }
     ]
   },
