@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "55314b43"
+        "seen": "6c692a6a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "56f6ca8f"
+        "seen": "e7f4264e"
       }
     ]
   }
@@ -256,7 +256,7 @@ The moments that deliver a change are runbooks, the construct Operate states, sh
 | Helper order | `refs/runbooks/helper-order.md` | build | the brief from a plan part, its template and limits, the report folded |
 | Challenge round | `refs/runbooks/challenge-round.md` | ideate | the problem first, fresh lenses, then the draft cut |
 
-The moments of a window, a handover and a close among them, are in the workspace chapter. Other stages hold moments that are named and not yet written as pages: in bootstrap the door, the organization workstream and the first product kickoff; in ideate the proposal reply and recording a decision; in build the helper's own rules and folding a report; in test the proof run and stamping rows; in measure the report refresh. Site regeneration and publishing is a delivery moment of the same kind. Each is written as a page when its turn comes, and until then its steps stay in the skill and the rules they live in today.
+The moments of a window, a handover and a close among them, are in the workspace chapter. The other stages' moments are pages too, each in the `refs/runbooks/` of the plugin that fills it: ideate at the door (`door`, `organization`, `first-product-kickoff`); ideate (`proposal-reply`, `challenge-round`, `recording-a-decision`, `industry-brief`, `offer-and-readings`, `review-before-build`, `design-language-round`, `surface-review-walk`); build (`read-and-record`, `new-module-or-app`, `contract-step`, `helper-rules`, `folding-a-report`, `correction`); test (`proof-run`, `stamping-rows`); measure (`report-refresh`); deliver (`site-refresh-deploy`); operate (`incident-response`). `spn-devex runbook show <id>` prints one.
 
 A raw `gh pr create`, a bare `git push` or a publish is a step taken outside its runbook. The checks that read the typed call refuse some of them; a call inside a script is not read, so a script that ships a change follows the same runbook step for step.
 

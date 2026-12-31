@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "79fee9f9"
+        "seen": "0b26ea5f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-        "seen": "613d62a0"
+        "seen": "0590da32"
       }
     ]
   }
@@ -53,7 +53,7 @@
 
 A repository carries exactly one manifest at its root, `spn.devex.repo.json`, and nothing else identifies it. Everything beneath the root is a node — a package, an application, an estate declaration — and every node declares what it is in its own manifest. **Roots are never nodes.** You never find a second `spn.devex.repo.json` further down.
 
-The manifest names the repository's **world**, and a world is defined by what it grants, never by what it lacks: that is what lets a command refuse by name (`GENERAL` is refused the `apps` commands on purpose) and not by accident. The world also fixes what the root carries: `apps/`, `packages/`, `tasks/`, `tests/` and `docs/` for `APPS`; `packages/` of self-declaring estate nodes, `tasks/` and `docs/` for `INFRA`, with no workspace manifest or lockfile; `docs/` and `providers/` for `FOUNDATION`; `docs/` and whatever its own work takes for `GENERAL`. The set of worlds grows by a decision that names a new grant.
+The manifest names the repository's **world**, and a world is defined by what it grants, never by what it lacks: that is what lets a command refuse by name (`GENERAL` is refused the `apps` commands on purpose) and not by accident. The world also fixes what the root carries: `apps/`, `packages/`, `tasks/`, `tests/` and `docs/` for `APPS`; `packages/` of self-declaring estate nodes, `tasks/` and `docs/` for `INFRA`, with no workspace manifest or lockfile; `docs/` and `providers/` for `FOUNDATION`; `docs/` and whatever its own work takes for `GENERAL`. Every root shares the manifest and one docs tree, as large as the world needs: a `DEVEX` root keeps its purpose and guides alone, since its work is records. The set of worlds grows by a decision that names a new grant.
 
 | World | What it is | What its nodes declare |
 | --- | --- | --- |
@@ -138,13 +138,13 @@ Reads `spn.devex.repo.json` and converges the agent wiring that world implies: m
 
 **The two commands never meet, and the order between them matters.** `repo create` works through the host's API and never opens the checkout; `repo agent-sync` writes the checkout and never calls the host. Merge the delivery path's files first, then let `repo create` require their checks — the other order blocks every pull request on a check that does not exist yet.
 
-**The `repo` command group means repository-level change, never the content of code, tests or documents — MUST.** That includes both provider-side things (branches, teams, protection rules) and working-tree-side things (skeletons, settings, agent wiring). The stage is named `SCM`; the command group is named `repo`, and the group is wider than the stage on purpose.
+**The `repo` command group means repository-level change, never the content of code, tests or documents — MUST.** That includes both provider-side things (branches, teams, protection rules) and working-tree-side things (skeletons, settings, agent wiring). The group is named `repo`, not for source control, because creating a repository and wiring an agent are not source-control operations.
 
 ## The rules that carry the weight
 
 **A change is finished when three things hold together:** its derived artifacts are fresh (regenerate and find no diff), its behaviour is proven at a tier that means something, and the seat it touched says what is now true in the same change.
 
-**A gate runs at exactly one placement**, by how long it takes against how much it costs to find the problem later: formatting, lint and generated-file protection on save and pre-commit; freshness, conformance and types pre-commit where fast, otherwise the pull request; the unit, component and integration suites of touched nodes before the push, read from verdicts for the keys of the content pushed; contract tiers on the pull request; journeys after the branch is deployed to its rung; release gates inside the release. A pre-commit gate never reaches the network, and no gate is inferred from another.
+**A gate's answer is made once and read wherever it is asked**, never run twice for the same content; where it is made goes by how long it takes against how much it costs to find the problem later: formatting, lint and generated-file protection on save and pre-commit; freshness, conformance and types pre-commit where fast, otherwise the pull request; the unit, component and integration suites of touched nodes before the push, read from verdicts for the keys of the content pushed (a commit runs no test); contract tiers on the pull request; journeys after the branch is deployed to its rung; release gates inside the release. A pre-commit gate never reaches the network, and no gate is inferred from another.
 
 **A renamed or removed name or field is removed in the same change, with no deprecated alias** (`RULE.DEVEX.FUNCTION.129` · MUST · skill:spn-devex/build). Every use goes in the same change; stored data is reset, never migrated.
 
