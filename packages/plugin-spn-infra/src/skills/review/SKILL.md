@@ -9,11 +9,11 @@ description: Read an estate plan or a declaration diff back before anything appl
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "2f05ff25"
+        "seen": "24100fd8"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "e3b82f42"
+        "seen": "79fee9f9"
       }
     ]
   }
@@ -61,7 +61,7 @@ Never present a raw JSON dump as the review, and never bury a choice inside a re
 - **A bare hostname** — the grammar is uniform; PROD keeps `{env}` like every environment.
 - **A provider hostname in a published fact** — facts use the engine-record names; the provider endpoint stays behind the record.
 - **A secret, an ARN, an account id, or any identifier a person typed** — identifiers are discovered at apply and land in resolved state, never in a plan's inputs.
-- **A write to the app plane** — `/environments/{env}/{kindcode}` is dev-authored; blueprints and modules write globals only.
+- **A write to the app plane** — `/environments/{env}/apps/{app}` and the deployment seats beneath it are dev-authored; blueprints and modules write globals only.
 - **An off-grammar or untagged resource** — including anything a module minted outside its own purpose-coded space.
 - **An `{env}` in an organization or shared name** — that level's state would go with one environment.
 - **An external image by tag, or a `PUBLIC` deployment in `vnd`** — a module pins its image by digest and is `PRIVATE` or `INTERNAL`.

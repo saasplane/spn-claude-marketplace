@@ -9,16 +9,16 @@ description: Stand up a new estate node or a new estate repository with spnutils
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "2f05ff25"
+        "seen": "24100fd8"
       },
       {
         "path": "spn-foundation/docs/02-constructs/04-launchpad/01-control-plane.md",
         "section": "Partner estate",
-        "seen": "613bcc27"
+        "seen": "be0b45bf"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "2b7f3c19"
+        "seen": "55314b43"
       }
     ]
   }
@@ -37,10 +37,12 @@ description: Stand up a new estate node or a new estate repository with spnutils
 | --- | --- | --- |
 | the repository | the checkout itself, as the organization's estate repo | `spnutils infra scaffold repo --name "<readable name>"` |
 | `ORGANIZATION` | the org node — **at most one per repo** | `spnutils infra scaffold organization <org> --name "<readable name>"` |
-| `PLATFORM` | a platform node | `spnutils infra scaffold platform <spc> --name "<readable name>"` |
+| `PLATFORM` | a platform node | `spnutils infra scaffold platform <spc> --name "<readable name>" --ports <first>` |
 | `MODULE` | a lifecycle plug-in attached at a layer step | `spnutils infra scaffold module <code> --name "<readable name>"` |
 
 `--name` is what a person calls it — "SaaS Plane", "SPN Demo", "Identity". The positional argument is the token the grammar composes from, and the two are different things: `<org>` and `<spc>` are codes, never sentences.
+
+**`--ports` is required:** the first of the five hundred local ports the platform owns, a multiple of 500 that overlaps no platform the repository declares (`RULE.SUPPORT.INFRA.062` · MUST · skill:spn-infra/implement).
 
 **`SUPPORT` is the fourth type and has no scaffold.** `@saasplane/infra-blueprints` is what SaaS Plane ships; an organization pins it, and nobody mints one here.
 
@@ -65,8 +67,8 @@ What each type's declaration owes:
 
 | Type | Beside `mtype` it carries |
 | --- | --- |
-| `ORGANIZATION` | `name` · `org` · the `blueprint` pin · `packages` · `emailDomain` · `legal` (`SPOrgLegal`) · `regions` · `providers` · the `organization` level of `resources` · `apps` · `modules` · `artifacts` |
-| `PLATFORM` | `org` · `spc` · `name` · `domains` · `owner` · `network` — then the declaration at its `shared` and `environment` levels (`resources` · `apps` · `modules` · `artifacts`) and the realization (`providers`); no `region` |
+| `ORGANIZATION` | `name` · `org` · the `blueprint` pin · `packages` · `legal` (`SPOrgLegal`) · `regions` · `providers` (with `domains` and `email`) · the `organization` level of `resources` · `apps` · `modules` · `artifacts` |
+| `PLATFORM` | `org` · `spc` · `name` · `domain` (a code from the organization's `providers.domains`) · `owner` · `network` — then the declaration at its `shared` and `environment` levels (`resources` · `apps` · `modules` · `artifacts`) and the realization (`providers`); no `region` |
 | `MODULE` | `name` — **identity only**. Usage stays on the referencing `modules.{level}` row; nothing about a consumer ever enters the module |
 
 **The scaffold writes every level's four lists and its `static` block** (`RULE.SUPPORT.INFRA.176` · MUST · skill:spn-infra/implement): the organization gets `resources.organization.static` and empty `apps.organization`, `modules.organization` and `artifacts.organization.{sites,datasets}`; a platform gets `resources.shared.static`, `resources.environment` with its engines, `static` and `spaces`, and empty `shared` and `environment` levels of `apps`, `modules` and `artifacts`. `infra validate` refuses a level with no `static` block. A database at the organization or shared level, an app, a module or an artifact row is added later, only for a need.
