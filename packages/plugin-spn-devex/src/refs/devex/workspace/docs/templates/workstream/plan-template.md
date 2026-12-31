@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/workstream/plan-template.md",
         "section": null,
-        "seen": "4f3ac4ac"
+        "seen": "29b6feeb"
       }
     ]
   },
@@ -48,6 +48,9 @@
      This file carries rules it does not own. The chapters above are the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
+<!-- THE OLD SHAPE. A plan file belongs to a workstream of the old shape, an arc with its rows, and goes when the last one closes.
+     A workstream kept as records writes none: its orders in their turn are the plan, `workstream go show` prints it, and a
+     trap or a command goes in the brief of the order that meets it. -->
 <!-- A PLAN IS OPTIONAL, AND WRITTEN AT THE GO. It keeps the traps and the commands only: the specification, the sets and
      moves, and what a change reaches live in the arc's change sheet, which `workstream sheet show` prints. An arc keeps a plan
      only when it has traps or commands to hold, and never while it is PROPOSED; the rows are the work,

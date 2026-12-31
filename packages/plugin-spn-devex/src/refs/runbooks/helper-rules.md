@@ -37,7 +37,7 @@
     },
     {
       "id": "load",
-      "do": "Run only the unit tests of the projects a patch touches, never two heavy runs at once",
+      "do": "Run only the unit tests of the projects a patch touches, one heavy run at a time unless the brief says the machine is free",
       "command": null,
       "rule": null
     },
@@ -84,7 +84,7 @@ A helper works in a worktree on the order's branch while you coordinate. These a
 2. It commits by path with `git commit -F <file> -- <paths>`, the form the [commit runbook](commit-and-push.md) writes, one commit for each patch, with the trailer the session names; it never adds everything and never stashes.
 3. It never commits a file that holds a secret, such as an `.env` or a credentials file.
 4. Before a pull request, it checks that every pull request this one depends on has landed.
-5. It runs only the unit tests of the projects the patch touches, never two heavy runs at once.
+5. It runs only the unit tests of the projects the patch touches, one heavy run at a time unless the brief says the machine is free.
 6. It reports each patch in a line, with the check it ran and the result.
 
 ## Done when

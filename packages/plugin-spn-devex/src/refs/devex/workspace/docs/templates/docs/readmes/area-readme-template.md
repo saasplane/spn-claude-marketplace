@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/readmes/area-readme-template.md",
         "section": null,
-        "seen": "677aa3dc"
+        "seen": "a10f9df7"
       }
     ]
   },
@@ -79,7 +79,7 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- AN AREA README is the page of a domain that divides into subdomains: each subdomain is one section, as short as its chapters allow. It lives at docs/<seat>/<NN-domain>/README.md, where every folder under it holds a subdomain. The file opens on its first ##. -->
+<!-- THE README OF A DOMAIN THAT DIVIDES is the page of a domain that divides into subdomains: each subdomain is one section, as short as its chapters allow. It lives at docs/<seat>/<NN-domain>/README.md, where every folder under it holds a subdomain. The file opens on its first ##. -->
 <!-- COLLECT: read these before writing.
      | Read | Gives |
      | --- | --- |

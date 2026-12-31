@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/registers/register-template.md",
         "section": null,
-        "seen": "e599c504"
+        "seen": "afe9d93a"
       }
     ]
   },
@@ -69,8 +69,8 @@
      ONE DECISIONS REGISTER: `docs/registers/decisions.md` on a governing node. It keeps only what a chapter cannot hold: a
      choice weighed against another, a reversal, and a conflict between the book and the code. A person decides a row; the
      agent drafts it. Naming and conformance registers are not covered here.
-     Placeholders: {{NODE}} the node the register governs · {{AREA}} and {{DOMAIN}} the place, in capitals and without
-     numbers (in a repository that is not the foundation, `{{DOMAIN}}` and its group) · {{NNN}} the zero-padded number
+     Placeholders: {{NODE}} the node the register governs · {{DOMAIN}} and {{SUBDOMAIN}} the place, in capitals and without
+     numbers (in a repository that is not the foundation, the domain it declares and the group) · {{NNN}} the zero-padded number
      from `spn-devex docs id take` · {{YYYY-MM}} the month it was decided. -->
 
 ## Overview
@@ -81,13 +81,13 @@
      real options and a recommendation. The chapter names no heading for that section, so none is written here. A card
      compresses to a row the moment it is decided. -->
 
-## {{AREA}}.{{DOMAIN}}
+## {{DOMAIN}}.{{SUBDOMAIN}}
 <!-- One section per place, in the order of the construct tree, rows in number order. A place with no rows has no section.
      The id is the row's first cell. The decision is the ruling and nothing else, one ruling to a row. Why is the reason it
      was needed. A row states present truth and names no surface. -->
 | # | Decision | Why | Date |
 | --- | --- | --- | --- |
-| DEC.{{AREA}}.{{DOMAIN}}.{{NNN}} | {{the ruling, in bold: what is now true}} | {{the reason it was needed}} | {{YYYY-MM}} |
+| DEC.{{DOMAIN}}.{{SUBDOMAIN}}.{{NNN}} | {{the ruling, in bold: what is now true}} | {{the reason it was needed}} | {{YYYY-MM}} |
 
 <!-- Parked items come last, in a section of their own, each holding a position and the trigger that reopens it. The
      chapter names no heading for that section, so none is written here. -->

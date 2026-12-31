@@ -260,7 +260,7 @@ While a row is in progress, only a finding about the reply sends the agent back.
 
 **Why** — *a handover block is written once, in the reply that passes the work on* (the book's RULE.DEVEX.WORKSPACE.189 and RULE.DEVEX.WORKSPACE.198). The check had no memory of a block. Any later reply that named the next window was told to write the block again, and so was the reply that answered another finding on the handover reply. A pass-on over an open card was told to put the card in full.
 **What** — the finding reads every text message of the turn from the transcript, not only the last: a block written in an earlier message counts as given, so no second one is asked for, and a turn with two blocks is told which was extra. Before a tool call, when a text message of the current turn holds a handover block, the agent is told once that the handover is the turn's last message; the tool still runs. When a reply holds a whole block, the baseline keeps a hash of the step rows of this window's arcs. While those rows have not moved, a pass-on with no block draws no finding. Once they move, the old block no longer says where to start, and a block is owed again. A block printed a second time is still read. A pass-on while a card is open is asked to name each open card in one line, on the block's `open:` line, and never to put it in full.
-**How** — `givesHandover` reads a filled-in block with all nine labels. `stepsMark` hashes the step-row hashes of the arcs in the window's workstreams. `checkHandover` takes the answer as its fourth argument. A reply that puts a whole card is still left alone, because it asks a question and hands nothing over. `packages/plugin-spn-devex/src/scripts/events/stop.ts`, proven in `packages/plugin-spn-devex/tests/unit/scripts/events/t-stop.mjs`.
+**How** — `givesHandover` reads a filled-in block: the one the command writes from the records, or the nine labels of an arc. `stepsMark` hashes the step-row hashes of the arcs in the window's workstreams. `checkHandover` takes the answer as its fourth argument. A reply that puts a whole card is still left alone, because it asks a question and hands nothing over. `packages/plugin-spn-devex/src/scripts/events/stop.ts`, proven in `packages/plugin-spn-devex/tests/unit/scripts/events/t-stop.mjs`.
 
 ### Stale pages
 
@@ -280,9 +280,9 @@ An arc that lands is given the close gate's report.
 
 ### Handover labels
 
-**Why** — *the labels form one column, so a missing line is visible* (the book's workstream chapter, § Mid-work handover). A block with every label present passed whatever column its values started in, and the next window read a block it could not scan.
-**What** — once every label is present, each value must start in the column that `do not touch:` sets. A block whose values start in different columns gets one `[handover]` warning that names the column. A continuation line is not read as a label, so a wrapped value passes.
-**How** — the labels are `continue:`, `model:`, `read first:`, `pins:`, `state:`, `live now:`, `done when:`, `do not touch:` and `open:`. The longest is `do not touch:` and one space follows it, so a value starts at column 14, counted from 0. `checkHandover` in `packages/plugin-spn-devex/src/scripts/events/stop.ts`, proven in `packages/plugin-spn-devex/tests/unit/scripts/events/t-stop.mjs`.
+**Why** — *the labels form one column, so a missing line is visible* (the book's workstream chapter, § Mid-work handover). A block with every label present passed whatever column its values started in, and the next window read a block it could not scan. A workstream kept as records has a block of its own, written by the command, so the two are read apart.
+**What** — a block that opens on `handover · <number>` is the records' own: each line the command writes must be there, and `continue:` and `do not touch:` must say something, or the finding names the command and what is owed. Its values follow their labels, in no column. In an arc's block, once every label is present, each value must start in the column that `do not touch:` sets. A block whose values start in different columns gets one `[handover]` warning that names the column. A continuation line is not read as a label, so a wrapped value passes.
+**How** — the records' labels are in `packages/plugin-spn-devex/src/scripts/lib/handover-form.ts`, which the command writes by and the check reads by. An arc's are `continue:`, `model:`, `read first:`, `pins:`, `state:`, `live now:`, `done when:`, `do not touch:` and `open:`. The longest is `do not touch:` and one space follows it, so a value starts at column 14, counted from 0. `checkHandover` in `packages/plugin-spn-devex/src/scripts/events/stop.ts`, proven in `packages/plugin-spn-devex/tests/unit/scripts/events/t-stop.mjs`.
 
 ### Plain command form
 
@@ -377,10 +377,10 @@ A runbook step is run in the form its runbook writes.
 
 ### Heavy runs
 
-There is one heavy run at a time on a machine.
+There is one heavy run at a time on a machine, unless you have said the machine is free.
 
 **Why** — *two proofs side by side starve each other, and two against one repository read each other's result files (RULE.DEVEX.FUNCTION.082 · MUST)*.
-**What** — a whole proof, a release, a test run or a showcase build is refused while another runs, in whatever repository, naming its process. It reads the machine's processes, so nothing is left to clean up. A run narrowed to a suite, a node or what changed, a plan, a dry run and a command that waits for the machine's lock pass, and so does a machine whose processes cannot be read.
+**What** — a whole proof, a release, a test run or a showcase build is refused while another runs, in whatever repository, naming its process. Once you write that the machine is free, a run in another repository passes, and a second one in the same repository never does; your next message ends it, unless you are watching from elsewhere. It reads the machine's processes, so nothing is left to clean up. A run narrowed to a suite, a node or what changed, a plan, a dry run and a command that waits for the machine's lock pass, and so does a machine whose processes cannot be read.
 **How** — `packages/plugin-spn-devex/src/scripts/checks/heavy-run.ts`.
 
 ### Fan-out cost
