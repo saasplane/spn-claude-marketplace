@@ -10,6 +10,7 @@
 // are the page's `###` for it; it has no status, and its stage is counted from the change that names it and the release that ships it. A custom page holds none.
 
 import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { linesFault } from "../../checks/workstream-shape.ts";
 import { DELIVERABLE_KINDS, all, nextId, oneOf, ownerFault, read, save, writer } from "../../lib/workstream-records.ts";
 
 export const describe = "a deliverable of a page: one construct, screen, module or node of its domain's list, written to the workstreams dataset";
@@ -36,6 +37,8 @@ function add(args: string[]): number {
   const page = pageNamed(records, words.paths[0]);
   const title = words.value("title")?.trim();
   if (!title) throw new UsageFault("needs `--title`: the thing, a noun.");
+  const retired = linesFault("deliverable", { title, nearest: words.value("nearest") });
+  if (retired) throw new UsageFault(retired);
   const kind = oneOf(words.value("kind"), kindsOf(page.domain), `a ${page.domain} deliverable's kind`);
   const missing = ownerFault(records, page.workstreamId, login, "a deliverable");
   if (missing && /finds no/.test(missing)) throw new UsageFault(missing);
@@ -55,6 +58,8 @@ function write(args: string[]): number {
   const one = read<any>(records, "deliverable", words.paths[0] ?? "");
   if (!one) throw new UsageFault("needs the id of a deliverable of the dataset.");
   if (!["title", "nearest", "link"].some((name) => words.given(name))) throw new UsageFault("needs `--title`, `--nearest` or `--link`.");
+  const retired = linesFault("deliverable", { title: words.value("title"), nearest: words.value("nearest") });
+  if (retired) throw new UsageFault(retired);
   const next = { ...one, title: words.value("title")?.trim() || one.title, nearest: optional(words, "nearest", one.nearest), link: optional(words, "link", one.link) };
   save(records, "deliverable", next, login, "write");
   console.log(`ok · deliverable ${one.id} written`);

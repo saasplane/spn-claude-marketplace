@@ -1,5 +1,5 @@
 // The verbs of a DOMAINS workstream that name their own outcome: `decision state set|drop|add --file`, and `order hold`, each run through the command line.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { workspace } from "../../../../helpers/fixture.mjs";
 import { cli } from "../../../../helpers/workstream-fixture.mjs";
@@ -36,6 +36,14 @@ console.log("\n=== a decision is parked, dropped or superseded with its reason, 
   ok("[MKT.SCRIPTS.761] red: supersede by a decision the dataset lacks is refused", ana("decision", "drop", old, "--words", "replaced", "--by", "999").code !== 0 && read("decision", old).status === "OPEN");
   ok("[MKT.SCRIPTS.761] red: another login cannot supersede it", bo("decision", "drop", old, "--words", "replaced", "--by", next).code !== 0);
   ok("[MKT.SCRIPTS.761] green: supersede drops the old and names it on the new", ana("decision", "drop", old, "--words", "replaced", "--by", next).code === 0 && read("decision", old).status === "DROPPED" && read("decision", old).isActive === false && events("decision", old).at(-1).by === next && events("decision", next).at(-1).old === old);
+}
+
+console.log("\n=== a card in the arc shape's words is refused, and a table's rows are not");
+{
+  const held = () => { try { return readdirSync(join(records, "workstreams-decision")).filter((name) => name.endsWith(".json")).length; } catch { return 0; } };
+  const before = held(), refused = ana("decision", "raise", "51", "--kind", "QUESTION", "--title", "Which arc first", "--words", "x");
+  ok("[MKT.SCRIPTS.813] red: a card naming an arc is refused, and nothing is written", refused.code !== 0 && held() === before);
+  ok("[MKT.SCRIPTS.813] green: a card about a table's rows is raised", ana("decision", "raise", "51", "--kind", "QUESTION", "--title", "Rows behind a figure", "--words", "one row for each reading").code === 0 && held() === before + 1);
 }
 
 console.log("\n=== what the developer told is recorded as questions already answered, or none");
