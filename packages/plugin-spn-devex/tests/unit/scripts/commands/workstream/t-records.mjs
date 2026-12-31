@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { workspace } from "../../../../helpers/fixture.mjs";
+import { branchRepo, workspace } from "../../../../helpers/fixture.mjs";
 import { STAND_IN_BIN, cli, writeCatalogue } from "../../../../helpers/workstream-fixture.mjs";
 import { DELIVERABLE_KINDS, deciderFault, parseTold, nextId, supportAtLeast, writeWords, folderOf, isDigitId, SUPPORT_PIN } from "../../../../../src/scripts/lib/workstream-records.ts";
 import { overviewFaults } from "../../../../../src/scripts/commands/workstream/overview.ts";
@@ -100,6 +100,15 @@ console.log("\n=== the commands write the dataset");
   const foreignId = /Q(\d+)/.exec(ana("decision", "add", "52", "--kind", "QUESTION", "--answered", "--words", "of the other workstream").out)?.[1];
   const other = ana("change", "open", "51", "--reach", "PRODUCT", "--words", "w", "--impact", "ADDITIVE", "--decision", foreignId, "--deliverable", delId);
   ok("[MKT.SCRIPTS.762] red: a change takes no decision, deliverable or release of another workstream", other.code !== 0 && /not 51's/.test(other.out), other.out);
+  {
+    const gapId = /[QS](\d+)/.exec(ana("decision", "raise", "51", "--kind", "SUGGESTION", "--title", "Add a cache", "--words", "A cache in front of the search.").out)?.[1];
+    ana("decision", "answer", gapId, "--words", "ok, go ahead");
+    const refusedOwn = ana("change", "open", "51", "--reach", "PRODUCT", "--words", "a cache", "--impact", "ADDITIVE", "--decision", gapId);
+    ok("[RULE.DEVEX.WORKSPACE.824] red: a change resting only on the agent's own suggestion answered by a bare assent is refused", rec("workstreams-decision", gapId).raisedBy === "agent" && refusedOwn.code !== 0 && /own words/.test(refusedOwn.out), refusedOwn.out);
+    const loose = /S(\d+)/.exec(ana("decision", "raise", "51", "--kind", "SUGGESTION", "--title", "Trim the log", "--words", "Keep one week of the log.").out)?.[1];
+    const inForm = ana("decision", "drop", `S${loose}`, "--words", "not wanted");
+    ok("[MKT.SCRIPTS.762] green: a decision of the dataset is named by the number every message shows, `S<n>`", inForm.code === 0 && rec("workstreams-decision", loose).status === "DROPPED" && inForm.out.includes(`S${loose} `), inForm.out);
+  }
   const opened = ana("change", "open", "51", "--reach", "PRODUCT", "--words", "add the search module", "--impact", "ADDITIVE", "--decision", decId, "--deliverable", delId, "--kpis", "SRC.LATENCY");
   const changeId = idOf(opened.out, "change");
   ok("[MKT.SCRIPTS.762] green: a change opens from an ANSWERED decision with its impact, no proof and no pull request yet", opened.code === 0
@@ -128,7 +137,7 @@ console.log("\n=== the commands write the dataset");
   ok("[RULE.DEVEX.WORKSPACE.814] green: an order freed from the one before it is claimed", ana("order", "after", "51-O2", "--on", "none", "--words", "the index does not wait").code === 0 && ana("order", "claim", "51-O2").code === 0);
   ok("[RULE.DEVEX.WORKSPACE.811] red: a held order takes a line from its claimant only", bo("order", "step", "add", "51-O2", "--words", "y", "--decision", decId).code !== 0);
   for (const n of [1, 2]) ana("order", "step", "done", "51-O2", String(n), "--proof", "wrote and read it", "--found", "nothing wrong");
-  bo("order", "step", "done", "51-O2", "3", "--proof", "read the branch", "--found", "nothing found", "--lens", "qa");
+  bo("order", "step", "done", "51-O2", "3", "--proof", "read the branch", "--found", "nothing found", "--lens", "qa", "--no-files");
   const late = ana("order", "step", "add", "51-O2", "--words", "late", "--decision", decId);
   ok("[RULE.DEVEX.WORKSPACE.811] red: a reviewed order takes no new line, since its review did not read it", late.code !== 0 && /reviewed/.test(late.out), late.out);
 
@@ -143,14 +152,12 @@ console.log("\n=== the commands write the dataset");
   ok("[MKT.SCRIPTS.762] red: a change, a fix and a release name a workstream the dataset holds, never an old-shape folder",
     [ana("change", "open", "042-old", "--reach", "PRODUCT", "--words", "w", "--impact", "ADDITIVE", "--decision", decId), ana("change", "fix", "042-old", "--deliverable", delId, "--words", "w", "--impact", "ADDITIVE"), ana("release", "plan", "042-old", "--change", changeId)]
       .every((one) => one.code !== 0 && /old shape/.test(one.out)));
-  const merged = join(root, "spn-x");
-  mkdirSync(merged, { recursive: true });
-  execFileSync("git", ["-C", merged, "init", "-q"]);
-  execFileSync("git", ["-C", merged, "-c", "user.email=a@b.c", "-c", "user.name=a", "commit", "-q", "--allow-empty", "-m", `merge\n\nChange: ${fixId}\nOrder: 51-O1`]);
-  const merge = execFileSync("git", ["-C", merged, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  const repo = branchRepo(root, "spn-x", "fix/051-x");
+  const head = repo.commit(["src/search.ts"]);
+  const merge = repo.merge(`merge\n\nChange: ${fixId}\nOrder: 51-O1`);
   const done = (n, ...more) => ana("order", "step", "done", "51-O1", String(n), "--proof", "wrote and read it", "--found", "nothing wrong", ...more);
   ana("order", "claim", "51-O1");
-  done(1); done(2, "--by", "spn-change-reviewer", "--lens", "qa", "--found", "nothing found");
+  done(1); done(2, "--by", "spn-change-reviewer", "--lens", "qa", "--found", "nothing found", "--branch", "fix/051-x", "--base", repo.base, "--head", head);
   const midway = done(4, "--merge", merge);
   ok("[MKT.SCRIPTS.757] red: a change is not LANDED while a step of its order is open", midway.code === 0 && rec("workstreams-order", "51-O1").status === "RUNNING" && rec("workstreams-change", fixId).status === "RUNNING", midway.out);
   const last = done(3);

@@ -8,7 +8,7 @@
 import { type Order, ordersOf, readOrder } from "./order-records.ts";
 import { CORE_REPOS, notInstalled } from "./core-release.ts";
 import { releasePlan, uncarried } from "./record-lifecycle.ts";
-import { all } from "./workstream-records.ts";
+import { all, decisionName } from "./workstream-records.ts";
 
 const CLOSED = new Set(["LANDED", "STOPPED"]);
 
@@ -63,7 +63,7 @@ const standing = (records: string, order: Order): string => {
   return order.status === "RUNNING" ? `running · ${order.runner ?? "no one"}` : "next";
 };
 
-const decisionLine = (one: any): string => `- [ ] ${one.id} · ${one.title || one.words}`;
+const decisionLine = (one: any): string => `- [ ] ${decisionName(one)} · ${one.title || one.words}`;
 
 /** The whole list as lines: each order with every step, then the decisions nothing carries. */
 export function todoLines(records: string, workstream: string): string[] {
@@ -93,7 +93,7 @@ export function todoStartLines(records: string, named: number = TODO_NAMED): str
       out.push(`- [ ] ${order.id} · ${order.title} · ${standing(records, order)}${step >= 0 ? ` · step ${step + 1}: ${order.steps[step].text}` : ""}`);
     }
     if (open.length > named) out.push(`- and ${open.length - named} more`);
-    if (left.length) out.push(`- decided, and in no step yet: ${left.slice(0, named).map((each) => `${each.id} (${each.title || each.words})`).join(", ")}${left.length > named ? ` and ${left.length - named} more` : ""}`);
+    if (left.length) out.push(`- decided, and in no step yet: ${left.slice(0, named).map((each) => `${decisionName(each)} (${each.title || each.words})`).join(", ")}${left.length > named ? ` and ${left.length - named} more` : ""}`);
     out.push("");
   }
   return out;
@@ -108,6 +108,6 @@ export function checkDecidedInTodo(records: string, since: number | undefined): 
   const open = (all(records, "workstream") as any[]).filter((ws) => ws.status === "OPEN" && live(ws));
   const left = open.flatMap((ws) => uncarried(records, ws.id)).filter((one) => one.decidedAt && new Date(one.decidedAt).getTime() >= since);
   if (!left.length) return [];
-  return [{ check: "decided-in-todo", message: `This turn decided ${left.map((one) => `${one.id} (${one.title || one.words})`).join(", ")}, and no step carries it. ` +
+  return [{ check: "decided-in-todo", message: `This turn decided ${left.map((one) => `${decisionName(one)} (${one.title || one.words})`).join(", ")}, and no step carries it. ` +
     "Open its change with `change open`, add its line with `order step add`, and show the changed lines of the list; or record why it needs no work with `decision no-work` (RULE.DEVEX.WORKSPACE.814)." }];
 }

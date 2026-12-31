@@ -42,7 +42,7 @@ function placeOf(ref: string | undefined): { ws: string; arc: string | null } {
 }
 
 /** The suggestion an address names (`S<n>` or `<workstream>/S<n>`), with its workstream's records. */
-function locate(ref: string | undefined): { file: string; records: Suggestion[]; record: Suggestion; ws: string } {
+export function locate(ref: string | undefined): { file: string; records: Suggestion[]; record: Suggestion; ws: string } {
   if (!ref) throw new UsageFault("needs a suggestion, as `S<n>` or `<workstream>/S<n>`.");
   const address = readAddress(cardId(ref));
   const { ws, id } = typed(() => resolveRef(address.workstream ? `${address.workstream}/${address.id}` : address.id, (folder, one) => readJsonl(suggestionsFileOf(folder)).some((line) => (line as Suggestion | undefined)?.id === one)));

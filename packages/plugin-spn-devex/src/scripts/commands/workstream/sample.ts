@@ -10,7 +10,7 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { type Action, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
-import { all, listFrom, nextId, oneOf, read, save, writer } from "../../lib/workstream-records.ts";
+import { all, listFrom, nextId, oneOf, read, save, writer, decisionIdsFrom, nameOfDecision } from "../../lib/workstream-records.ts";
 
 export const describe = "a sample of a deliverable: review material drawn as the page it proposes, written to the workstreams dataset";
 
@@ -19,12 +19,12 @@ export const SAMPLE_STATUS = ["DRAFT", "DECIDED", "LANDED"] as const;
 type Words = ReturnType<typeof readWords>;
 
 /** A fault, or null: a DECIDED sample shows a decision and each is ANSWERED; a LANDED one names where it landed, `<repo>:<path>`, and no other names it. */
-export function sampleFault(sample: { status: string; decisionIds: string[]; landedIn: string | null }, statusOf: (decisionId: string) => string | null): string | null {
+export function sampleFault(sample: { status: string; decisionIds: string[]; landedIn: string | null }, statusOf: (decisionId: string) => string | null, nameOf: (decisionId: string) => string = (id) => id): string | null {
   const unknown = sample.decisionIds.filter((id) => statusOf(id) === null);
   if (unknown.length) return `finds no decision ${unknown.join(", ")} of the workstream.`;
   if (sample.status === "DRAFT") return sample.landedIn ? "a DRAFT sample has landed nowhere: `--landed-in` goes with `--status LANDED`." : null;
   const open = sample.decisionIds.filter((id) => statusOf(id) !== "ANSWERED");
-  if (!sample.decisionIds.length || open.length) return `a ${sample.status} sample needs \`--decision\`, each ANSWERED${open.length ? `; ${open.join(", ")} ${open.length === 1 ? "is" : "are"} not` : ""}.`;
+  if (!sample.decisionIds.length || open.length) return `a ${sample.status} sample needs \`--decision\`, each ANSWERED${open.length ? `; ${open.map(nameOf).join(", ")} ${open.length === 1 ? "is" : "are"} not` : ""}.`;
   if (sample.status === "LANDED") return /^[^\s:]+:\S+$/.test(sample.landedIn ?? "") ? null : "a LANDED sample needs `--landed-in <repo>:<path>`.";
   return sample.landedIn ? "`--landed-in` goes with `--status LANDED`." : null;
 }
@@ -56,7 +56,7 @@ const fieldsOf = (words: Words, held: Record<string, unknown>): Record<string, u
 /** Refuses a sample its decisions do not carry; a decision is read only among the deliverable's workstream's. */
 const checked = <T extends { status: string; decisionIds: string[]; landedIn: string | null }>(records: string, deliverable: any, sample: T): T => {
   const workstream = read<any>(records, "page", deliverable.pageId)?.workstreamId;
-  const fault = sampleFault(sample, (id) => { const one = read<any>(records, "decision", id); return one && one.workstreamId === workstream ? one.status : null; });
+  const fault = sampleFault(sample, (id) => { const one = read<any>(records, "decision", id); return one && one.workstreamId === workstream ? one.status : null; }, (id) => nameOfDecision(records, id));
   if (fault) throw new UsageFault(fault);
   return sample;
 };
@@ -74,7 +74,7 @@ function add(args: string[]): number {
   const group = needed(words, "group", "the set it stands in, such as `screens`");
   const held = all<any>(records, "sample").filter((one) => one.deliverableId === deliverable.id && one.group === group);
   const sample = checked(records, deliverable, {
-    id: nextId(records, "sample"), isActive: true, deliverableId: deliverable.id, decisionIds: listFrom(words.value("decision")), status: "DRAFT", landedIn: null, group,
+    id: nextId(records, "sample"), isActive: true, deliverableId: deliverable.id, decisionIds: decisionIdsFrom(words.value("decision")), status: "DRAFT", landedIn: null, group,
     order: Math.max(0, ...held.map((one) => Number(one.order) || 0)) + 1, title: needed(words, "title", "what it shows"), description: words.value("description")?.trim() || null,
     keywords: listFrom(words.value("keywords")), siteType: needed(words, "site-type", "the site type it is drawn as").toUpperCase(),
     pageType: needed(words, "page-type", "the page type it is drawn as within that site type").toUpperCase(), fields: fieldsOf(words, {}), 
@@ -95,7 +95,7 @@ function write(args: string[]): number {
   const next = checked(records, deliverableNamed(records, one.deliverableId), {
     ...one, title: words.value("title")?.trim() || one.title, description: words.given("description") ? words.value("description")?.trim() || null : one.description,
     keywords: words.given("keywords") ? listFrom(words.value("keywords")) : one.keywords, fields: fieldsOf(words, one.fields),
-    decisionIds: words.given("decision") ? listFrom(words.value("decision")) : one.decisionIds ?? [],
+    decisionIds: words.given("decision") ? decisionIdsFrom(words.value("decision")) : one.decisionIds ?? [],
     status: words.given("status") ? oneOf(words.value("status"), SAMPLE_STATUS, "`--status`") : one.status ?? "DRAFT",
     landedIn: words.given("landed-in") ? words.value("landed-in")?.trim() || null : one.landedIn ?? null,
   });

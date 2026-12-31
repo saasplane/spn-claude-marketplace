@@ -32,10 +32,10 @@ import { BECAUSE, DECIDED_KIND, type LogLine } from "../../lib/workstream-schema
 import { windowWorkstreams } from "../../lib/window.ts";
 import { recordsOf } from "../../lib/order-records.ts";
 import { arcNamed } from "./_shared.ts";
-import { DECISION_KINDS, all, deciderFault, listFrom, must, nextId, oneOf, parseTold, read, save, workstreamOf, writer, datasetFault, outsideFault, lensesOwed } from "../../lib/workstream-records.ts";
+import { DECISION_KINDS, all, deciderFault, listFrom, must, nextId, oneOf, parseTold, read, save, workstreamOf, writer, datasetFault, outsideFault, lensesOwed, decisionId, decisionIdsFrom, decisionName } from "../../lib/workstream-records.ts";
 import { contextFrom } from "../../lib/window.ts";
-import { LIST_STATES, addAnswered, brief as briefQuestion, cite as citeQuestion, land as landQuestion, questionLines, raise as raiseQuestion, settle, show as showQuestion } from "./_question.ts";
-import { edit as editSuggestion, land as landSuggestion, raiseSuggestion, stateSet as stateSetSuggestion, suggestionLines } from "./_suggestion.ts";
+import { LIST_STATES, addAnswered, brief as briefQuestion, cite as citeQuestion, land as landQuestion, questionLines, raise as raiseQuestion, settle, show as showQuestion, recordNamed } from "./_question.ts";
+import { edit as editSuggestion, land as landSuggestion, raiseSuggestion, stateSet as stateSetSuggestion, suggestionLines, locate } from "./_suggestion.ts";
 import { ARC_ID, SUGGESTION_STATES } from "../../lib/workstream-schema.ts";
 
 export const describe = "a card of a workstream, a QUESTION or a SUGGESTION, from raised to answered, decided or dropped; and an engineering call the agent decided, logged with what settles it";
@@ -73,12 +73,21 @@ function calls(words: ReturnType<typeof readWords>): number {
 
 // ---------------------------------------------------------------------------- which shape a name belongs to
 
-/** The kind of card an address names: `Q<n>` and `S<n>` (with or without `<workstream>/`) are arc-shaped records, anything else a decision id of the dataset. */
+/** The kind of card an address names. `Q<n>` and `S<n>` (with or without `<workstream>/`) are an arc-shaped card where one answers to the name; where none does and the
+ * dataset holds decision <n>, they are that decision, the form every message shows it in. Anything else is a decision id of the dataset. */
 function addressKind(ref: string | undefined): "Q" | "S" | "D" {
   const id = (ref ?? "").slice((ref ?? "").lastIndexOf("/") + 1);
-  if (/^[Qq]\d+$/.test(id)) return "Q";
-  if (/^[Ss]\d+$/.test(id)) return "S";
-  return "D";
+  const kind = /^[Qq]\d+$/.test(id) ? "Q" : /^[Ss]\d+$/.test(id) ? "S" : "D";
+  if (kind === "D" || id !== ref) return kind;
+  return datasetHolds(ref) && !arcCardNamed(ref, kind) ? "D" : kind;
+}
+
+function datasetHolds(ref: string): boolean {
+  try { return !!read<any>(writer().records, "decision", decisionId(ref)); } catch { return false; }
+}
+
+function arcCardNamed(ref: string, kind: "Q" | "S"): boolean {
+  try { return !!(kind === "Q" ? recordNamed(ref).record : locate(ref).record); } catch { return false; }
 }
 
 /** The folder of an arc-shaped workstream a name gives, or null: a workstream of records has no `arcs/` folder. */
@@ -135,11 +144,12 @@ function raiseRecord(args: string[]): number {
   const missing = datasetFault(records, workstream) ?? outsideFault(records, workstream, "deliverable", deliverables);
   if (missing) throw new UsageFault(missing);
   const raisedBy = words.value("raised-by");
-  if (raisedBy !== null && raisedBy !== "agent") throw new UsageFault("`--raised-by` is `agent` for a gap the agent found; a person's own is the signed-in login.");
-  const replaces = listFrom(words.value("replaces"));
+  // A card raised by command is the agent's unless it is named as the person's own: what a person tells is recorded as answered (`add --answered`).
+  if (raisedBy !== null && raisedBy !== "agent" && raisedBy !== login) throw new UsageFault(`\`--raised-by\` is \`agent\`, the default, or \`${login}\` where the person raised it in their own words.`);
+  const replaces = decisionIdsFrom(words.value("replaces"));
   const outside = outsideFault(records, workstream, "decision", replaces);
   if (outside) throw new UsageFault(outside);
-  const one = decisionRecord(records, login, workstream, { kind, title: card.title, words: card.words, deliverableIds: deliverables, decider: words.value("decider"), raisedBy: raisedBy ?? login, ...(replaces.length ? { replacesIds: replaces } : {}) });
+  const one = decisionRecord(records, login, workstream, { kind, title: card.title, words: card.words, deliverableIds: deliverables, decider: words.value("decider"), raisedBy: raisedBy ?? "agent", ...(replaces.length ? { replacesIds: replaces } : {}) });
   save(records, "decision", one, login, "raise", { workstream });
   console.log(`ok · ${kind[0]}${one.id} · ${kind} OPEN`);
   return 0;
@@ -164,7 +174,7 @@ function addRecords(workstream: string, told: readonly { words: string; binds: s
 /** The decision a record id names, with the writer's own login, refusing a person who is not its decider. */
 function decisionNamed(ref: string | undefined): { records: string; login: string; one: any } {
   const { records, login } = writer();
-  const one = read<any>(records, "decision", ref ?? "");
+  const one = read<any>(records, "decision", decisionId(ref ?? ""));
   if (!one) throw new UsageFault("needs the id of a decision of the dataset, or `Q<n>` or `S<n>` of an arc-shaped workstream.");
   const fault = deciderFault(one, ownerOf(records, one.workstreamId), login);
   if (fault) throw new UsageFault(fault);
@@ -178,29 +188,29 @@ const replacing = (records: string, login: string, next: any, old: string): void
 function moveRecord(to: "ANSWERED" | "PARKED" | "DROPPED", ref: string | undefined, said: string | null, by: string | null = null, choice: string | null = null): number {
   if (!said?.trim()) throw new UsageFault(`needs \`--words "…"\`: ${to === "ANSWERED" ? "the answer, in the decider's words" : "the reason, in your words"}.`);
   if (by && ref) {
-    const who = writer(), old = read<any>(who.records, "decision", ref), next = read<any>(who.records, "decision", by);
+    const who = writer(), old = read<any>(who.records, "decision", decisionId(ref)), next = read<any>(who.records, "decision", decisionId(by));
     if (old?.status === "ANSWERED") {
       if (!next) throw new UsageFault(`finds no decision \`${by}\` for \`--by\`: it names the decision that replaces this one, of the dataset.`);
       const decides = old.decider ?? ownerOf(who.records, old.workstreamId);
-      if (decides !== null && decides !== who.login) throw new UsageFault(`${old.id} is ${decides}'s to decide, not ${who.login}'s.`);
+      if (decides !== null && decides !== who.login) throw new UsageFault(`${decisionName(old)} is ${decides}'s to decide, not ${who.login}'s.`);
       replacing(who.records, who.login, next, old.id);
-      console.log(`ok · ${next.id} replaces ${old.id}; ${old.id} keeps its answer and owes no work`);
+      console.log(`ok · ${decisionName(next)} replaces ${decisionName(old)}; ${decisionName(old)} keeps its answer and owes no work`);
       return 0;
     }
   }
   const { records, login, one } = decisionNamed(ref);
   // A DECISION ABOUT A DELIVERABLE IS ANSWERED ONLY WITH ITS LENSES' FINDINGS RECORDED (RULE.DEVEX.AGENT.242).
   const owed = to === "ANSWERED" ? lensesOwed(records, one.id) : [];
-  if (owed.length) throw new UsageFault(`answers ${one.id} only once its lenses have read it; still owed: ${owed.join(", ")}. Record each with \`workstream finding add ${one.id} --lens <lens> --words "…"\`.`);
+  if (owed.length) throw new UsageFault(`answers ${decisionName(one)} only once its lenses have read it; still owed: ${owed.join(", ")}. Record each with \`workstream finding add ${decisionName(one)} --lens <lens> --words "…"\`.`);
   // A decision that replaces this one must exist before anything is written.
-  const next = by ? read<any>(records, "decision", by) : null;
+  const next = by ? read<any>(records, "decision", decisionId(by)) : null;
   if (by && !next) throw new UsageFault(`finds no decision \`${by}\` for \`--by\`: it names the decision that replaces this one, of the dataset.`);
   // A decision still open that another replaces is taken out of use; the one that replaces it says so.
   save(records, "decision", { ...one, status: to, answer: said.trim(), decidedAt: new Date().toISOString(), ...(by ? { isActive: false } : {}), ...(choice ? { choice } : {}) }, login, by ? "superseded" : to.toLowerCase(), by ? { by } : {});
   if (next) replacing(records, login, next, one.id);
   // THE WORK CONTEXT IS THE ANSWER (RULE.DEVEX.AGENT.213): what the window does next rests on the card it answered.
-  if (to === "ANSWERED") contextFrom({ purpose: String(one.title || one.words).slice(0, 200), anchors: [`decision ${one.id}`, said.trim().slice(0, 160)], scope: [], source: "card" });
-  console.log(`ok · ${one.id} is ${to}${by ? ` · superseded by ${by}` : ""}`);
+  if (to === "ANSWERED") contextFrom({ purpose: String(one.title || one.words).slice(0, 200), anchors: [`decision ${decisionName(one)}`, said.trim().slice(0, 160)], scope: [], source: "card" });
+  console.log(`ok · ${decisionName(one)} is ${to}${next ? ` · superseded by ${decisionName(next)}` : ""}`);
   return 0;
 }
 
@@ -230,13 +240,13 @@ function noWork(args: string[]): number {
   if (!reason || reason.split(/\s+/).length < 3) throw new UsageFault("needs `--reason`: one line that says why it needs no work.");
   // An answered decision is no longer anyone's to answer, so `decisionNamed` refuses it: who may say this is read here.
   const { records, login } = writer();
-  const one = read<any>(records, "decision", words.paths[0] ?? "");
+  const one = read<any>(records, "decision", decisionId(words.paths[0] ?? ""));
   if (!one) throw new UsageFault("needs the id of a decision of the dataset.");
-  if (one.status !== "ANSWERED") throw new UsageFault(`${one.id} is ${one.status}; only an ANSWERED decision is said to need no work.`);
+  if (one.status !== "ANSWERED") throw new UsageFault(`${decisionName(one)} is ${one.status}; only an ANSWERED decision is said to need no work.`);
   const decides = one.decider ?? ownerOf(records, one.workstreamId);
-  if (decides !== null && decides !== login) throw new UsageFault(`${one.id} is ${decides}'s to decide, not ${login}'s.`);
+  if (decides !== null && decides !== login) throw new UsageFault(`${decisionName(one)} is ${decides}'s to decide, not ${login}'s.`);
   save(records, "decision", { ...one, noWork: reason }, login, "no work", { reason });
-  console.log(`ok · ${one.id} needs no work: ${reason}`);
+  console.log(`ok · ${decisionName(one)} needs no work: ${reason}`);
   return 0;
 }
 
@@ -262,7 +272,7 @@ function add(args: string[]): number {
       throw new UsageFault("adds what you told, a question recorded already answered: `--kind QUESTION --answered --words \"…\" [--binds Q<n>]`. A card to be answered is raised, with `decision raise`.");
     if (!told[0].words) throw new UsageFault("needs `--words \"…\"`: the developer's words, quoted.");
   }
-  return isRecordWorkstream(ref) ? addRecords(ref, told, listFrom(words.value("replaces"))) : addAnswered(ref, told);
+  return isRecordWorkstream(ref) ? addRecords(ref, told, decisionIdsFrom(words.value("replaces"))) : addAnswered(ref, told);
 }
 
 function answer(args: string[]): number {
@@ -355,7 +365,7 @@ function list(args: string[]): number {
 }
 
 export const actions: Record<string, Action> = {
-  raise: { describe: "raise a card of kind QUESTION or SUGGESTION: the next number, the record, the card in the approach page's Open; --template prints a complete card", usage: "<workstream>/<arc> --kind QUESTION|SUGGESTION --file card.json | --template   (a suggestion: \"<title>\" [--preview …] [--about CODE|FLOW|OTHER]; a workstream of records: <workstream> --kind QUESTION|SUGGESTION --title \"…\" --words \"…\" [--deliverable <id>,…] [--decider <login>] [--raised-by agent] [--replaces <decision-id>,…])", run: raise },
+  raise: { describe: "raise a card of kind QUESTION or SUGGESTION: the next number, the record, the card in the approach page's Open; --template prints a complete card", usage: "<workstream>/<arc> --kind QUESTION|SUGGESTION --file card.json | --template   (a suggestion: \"<title>\" [--preview …] [--about CODE|FLOW|OTHER]; a workstream of records: <workstream> --kind QUESTION|SUGGESTION --title \"…\" --words \"…\" [--deliverable <id>,…] [--decider <login>] [--raised-by agent|<your login>] [--replaces <decision-id>,…])", run: raise },
   add: { describe: "record what you told as a question already answered, the words quoted and what they bind", usage: "<workstream>[/<arc>] --kind QUESTION --answered --words \"…\" --binds Q<n> | --file <file> (lines `quote | binds`)", run: add },
   answer: { describe: "answer a question in your words; it leaves every Open; with --entries, folded into the What, cited, and the go written again", usage: "<Q<n>|decision-id> --key <option> --words \"…\" [--entries E7,E9]", run: answer },
   "no-work": { describe: "say why an answered decision of the dataset needs no work, so it leaves the list", usage: "<decision-id> --reason <one line>", run: noWork },

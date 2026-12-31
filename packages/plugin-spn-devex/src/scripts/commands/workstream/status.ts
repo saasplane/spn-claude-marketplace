@@ -11,7 +11,7 @@
 // changes not yet shipped), and the decisions made since a day.
 
 import { FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
-import { all, writer } from "../../lib/workstream-records.ts";
+import { all, writer, decisionName } from "../../lib/workstream-records.ts";
 import { fetchRecords } from "../../lib/record-share.ts";
 import { ordersOf, readOrder } from "../../lib/order-records.ts";
 import { showStandings } from "./state.ts";
@@ -52,7 +52,7 @@ export function run(args: string[]): number {
   if (mine) {
     const asks = needsYou(decisions, owner, login);
     console.log(`needs you, ${login}: ${asks.length}`);
-    for (const one of asks.slice(0, SHOWN)) console.log(`  ${one.id} · ${one.kind} · ${one.workstreamId} · ${one.title || one.words}`);
+    for (const one of asks.slice(0, SHOWN)) console.log(`  ${decisionName(one)} · ${one.kind} · ${one.workstreamId} · ${one.title || one.words}`);
     if (asks.length > SHOWN) console.log(`  and ${asks.length - SHOWN} more`);
   }
   const running = workstreams.flatMap((ws) => ordersOf(records, ws.id)).map((id) => readOrder(records, id)).filter((one): one is NonNullable<typeof one> => one !== null && one.status === "RUNNING");

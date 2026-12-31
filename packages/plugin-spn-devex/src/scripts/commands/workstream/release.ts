@@ -16,7 +16,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
-import { all, datasetFault, listFrom, nextId, outsideFault, ownerFault, read, save, writer } from "../../lib/workstream-records.ts";
+import { all, datasetFault, listFrom, nextId, outsideFault, ownerFault, read, save, writer, decisionName } from "../../lib/workstream-records.ts";
 import { decisionOfStep, ordersOf, readOrder } from "../../lib/order-records.ts";
 
 export const describe = "a release of a workstream's landed changes: planned, approved by the owner and shipped, written to the workstreams dataset";
@@ -46,7 +46,7 @@ export function auditFaults(changes: any[], decisions: any[], every: { changes: 
   const builds = new Set(changes.flatMap((one) => one.deliverableIds ?? []));
   const covered = decisions.filter((one) => one.isActive !== false && (rests.has(one.id) || (one.deliverableIds ?? []).some((id: string) => builds.has(id))));
   return covered.flatMap((one) => {
-    const name = `${String(one.kind ?? "D")[0]}${one.id} (${one.title || one.words})`;
+    const name = `${decisionName(one)} (${one.title || one.words})`;
     if (one.status === "OPEN") return [`${name} is still OPEN`];
     if (one.status !== "ANSWERED") return [];
     const carriers = every.changes.filter((change) => change.isActive !== false && (change.decisionIds ?? []).includes(one.id)).map((change) => change.id);
@@ -56,7 +56,7 @@ export function auditFaults(changes: any[], decisions: any[], every: { changes: 
     if (!here.length) return [];
     const steps = every.orders.filter((order) => here.includes(order.changeId)).flatMap((order) => (order.steps ?? []).map((step: any, at: number) => ({ step, at: at + 1, order: order.id })))
       .filter(({ step }) => decisionOfStep(step) === one.id);
-    if (!steps.length) return [`${name} is answered, and no step of an order carries it (\`order step add --decision ${one.id}\`)`];
+    if (!steps.length) return [`${name} is answered, and no step of an order carries it (\`order step add --decision ${decisionName(one)}\`)`];
     const open = steps.filter(({ step }) => step.status === "TODO");
     return open.length ? [`${name} is not built: ${open.map(({ order, at }) => `step ${at} of ${order}`).join(", ")} still open`] : [];
   });

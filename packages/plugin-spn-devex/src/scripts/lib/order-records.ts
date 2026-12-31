@@ -147,10 +147,13 @@ export const newOrder = (workstream: string, changeId: string, at: number, over:
   dependsOn: over.dependsOn ?? [], steps: SEEDED_STEPS.map((one) => ({ ...one })), ledger: [], brief: null, report: null, summary: over.summary ?? null,
 });
 
+/** The lenses a step's text names, in its own order. A pass by two views names both, and the step's one `lens` field holds the first. */
+export const lensesNamed = (text: string): string[] => [...text.matchAll(/`([A-Z_]+)`/g)].map((one) => one[1]).filter((one) => (LENSES as readonly string[]).includes(one));
+
 /** An order with a step for each pass it does not hold yet, placed before its landing (RULE.DEVEX.AGENT.258). */
 export function withPasses(order: Order, texts: readonly string[]): { order: Order; added: string[] } {
   // A pass that names a lens is that lens's review; any other is a check of the agent's own choosing.
-  const lensIn = (text: string): string | null => [...text.matchAll(/`([A-Z_]+)`/g)].map((one) => one[1]).find((one) => (LENSES as readonly string[]).includes(one)) ?? null;
+  const lensIn = (text: string): string | null => lensesNamed(text)[0] ?? null;
   const added = texts.filter((text) => !order.steps.some((one) => one.text === text));
   if (!added.length) return { order, added };
   const land = order.steps.findIndex((one) => one.kind === "LAND");
@@ -164,6 +167,9 @@ export const decisionOfStep = (step: Pick<Step, "decisionId">): string | null =>
 /** The review every order carries, of the code: the REVIEW step that is no area's pass. */
 export const isCodeReview = (step: Pick<Step, "kind" | "text">): boolean => step.kind === "REVIEW" && !step.text.startsWith(PASS_MARK);
 export const codeReviewed = (order: Pick<Order, "steps">): boolean => order.steps.some((one) => isCodeReview(one) && one.status === "DONE");
+/** What the code review's finding says where the order changes no file of its repository, so its landing has no merge commit to read. */
+export const NO_FILES = "changes no repository file";
+export const saysNoFiles = (order: Pick<Order, "steps" | "headCommit">): boolean => !order.headCommit && order.steps.some((one) => isCodeReview(one) && one.status === "DONE" && (one.found ?? "").endsWith(NO_FILES));
 
 /**
  * `order step add`: an approved line becomes a step of the order (RULE.DEVEX.WORKSPACE.811), placed before its REVIEW step so the review reads it; with no REVIEW step it is last.
@@ -218,7 +224,7 @@ export function take(order: Order, login: string, now: Date, reason: string): { 
   return { order: { ...order, runner: login, claimedUntil: until(now), status: order.status === "PLANNED" || order.status === "HELD" ? "RUNNING" : order.status } };
 }
 
-export type Done = { /** The text of the `--review` file: each file's answers. */ answers?: string; message?: string; /** How it was checked. */ proof: string; /** What was found. */ found?: string; by: string; at: string; lens?: string; branch?: string; base?: string; head?: string; merge?: string; commits?: { repo: string; commit: string }[] };
+export type Done = { /** The text of the `--review` file: each file's answers. */ answers?: string; message?: string; /** How it was checked. */ proof: string; /** What was found. */ found?: string; by: string; at: string; lens?: string; branch?: string; base?: string; head?: string; noFiles?: boolean; merge?: string; commits?: { repo: string; commit: string }[] };
 
 /**
  * `order step done <id> <n>`: the step is DONE with how it was checked (`proof`) and what was found (`found`). Three kinds carry what they must:
@@ -260,8 +266,11 @@ export function stepDone(order: Order, n: number, done: Done): { order: Order } 
       found = [found, `${files.length} file(s) answered`, ...findings].join(" · ");
     }
     const branch = done.branch ?? order.branch, base = done.base ?? order.baseCommit, head = done.head ?? order.headCommit;
-    if ((order.patch ?? []).some((entry) => entry.kind === "WRITTEN") && (!present(branch) || !present(base) || !present(head)))
-      return { fault: "the order holds WRITTEN entries, so the review needs `--branch`, `--base` and `--head`." };
+    if (done.noFiles) {
+      if ((order.patch ?? []).some((entry) => entry.kind !== "PLANNED")) return { fault: "refuses `--no-files`: the order holds patch entries, so it changes files." };
+      found = `${found} · ${NO_FILES}`;
+    } else if (!present(branch) || !present(base) || !present(head))
+      return { fault: "the review needs `--branch`, `--base` and `--head`, so the files the branch changed are read; an order that changes no repository file says so with `--no-files`." };
     if (present(branch) && !/^(feat|fix)\/\d{3}-\S+/.test(branch)) return { fault: "names a branch other than `feat/<nnn>-<subject>` or `fix/<nnn>-<subject>`." };
     for (const [name, sha] of [["--base", base], ["--head", head]] as const) if (present(sha) && !SHA.test(sha)) return { fault: `\`${name}\` is no commit id.` };
     next = { ...next, branch: branch ?? null, baseCommit: base ?? null, headCommit: head ?? null };
@@ -269,11 +278,14 @@ export function stepDone(order: Order, n: number, done: Done): { order: Order } 
     if (!codeReviewed(order)) return { fault: "cannot land with the code review undone (F4.16): its REVIEW step records it." };
     const owed = order.steps.flatMap((one, i) => (i !== at && one.status === "TODO" && one.text.startsWith(PASS_MARK) ? [`${i + 1}. ${one.text}`] : []));
     if (owed.length) return { fault: `cannot land with a pass still owed (rule 258): ${owed.join("; ")}. Mark each done with how it was checked, or drop it with its reason.` };
-    if (!present(done.merge) || !SHA.test(done.merge)) return { fault: "needs `--merge <commit>`, the merge commit with its `Change:` and `Order:` trailers." };
+    if (saysNoFiles(order)) { next = { ...next, ledger: [...order.ledger, ...(done.commits ?? [])] }; }
+    else if (!present(done.merge) || !SHA.test(done.merge)) return { fault: "needs `--merge <commit>`, the merge commit with its `Change:` and `Order:` trailers." };
+    else {
     if (done.message === undefined) return { fault: "cannot read the merge commit's message to check its trailers: name the repository's checkout." };
     const missing = trailersFault(order, done.message);
     if (missing) return { fault: missing };
     next = { ...next, mergeCommit: done.merge, ledger: [...order.ledger, ...(done.commits ?? [])] };
+    }
   }
   next.steps = order.steps.map((one, i) => (i === at ? { ...one, status: "DONE", by: done.by, at: done.at, proof: done.proof, found, lens } : one));
   return landedWhenDone(next);
@@ -310,13 +322,19 @@ const entryLine = (entry: Entry, at: number): string => {
   return `${at + 1}. ${entry.kind} · ${what} · form: ${entry.formReason}`;
 };
 
+/** The views a step is owed by, as the brief names them: every one its text names where its lens is among them, else its lens. */
+const lensesOfStep = (step: Step): string => {
+  const named = lensesNamed(step.text);
+  return step.lens && named.includes(step.lens) ? named.join(" and ") : step.lens ?? "";
+};
+
 /**
  * The brief of a helper's piece of an order, written from the order alone: its title and repository, what it depends on, its steps and its patch entries with the line on why each
  * took its form, the limits and the model, and how the report comes back. A helper has no other context, so the brief names everything it must do and not do.
  * A TODO step is the work; a done one is what stands behind it.
  */
-export function briefText(order: Order, opts: { model: string; limits: string; rows?: readonly string[] }): string {
-  const steps = order.steps.map((one, i) => `${i + 1}. ${one.kind}${one.lens ? ` ${one.lens}` : ""} · ${one.text}${one.decisionId ? ` · decision ${one.decisionId}` : ""} · ${one.status}${one.proof ? ` · ${one.proof}` : ""}${one.found ? ` · found ${one.found}` : ""}`);
+export function briefText(order: Order, opts: { model: string; limits: string; rows?: readonly string[]; nameOf?: (id: string) => string }): string {
+  const steps = order.steps.map((one, i) => `${i + 1}. ${one.kind}${one.lens ? ` ${lensesOfStep(one)}` : ""} · ${one.text}${one.decisionId ? ` · decision ${opts.nameOf?.(one.decisionId) ?? one.decisionId}` : ""} · ${one.status}${one.proof ? ` · ${one.proof}` : ""}${one.found ? ` · found ${one.found}` : ""}`);
   const entries = (order.patch ?? []).map(entryLine);
   return [
     `# Brief for ${order.id} — ${order.title}`,

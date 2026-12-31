@@ -4,7 +4,7 @@
 // What `go`, `close` and `handover` read of a DOMAINS workstream: its orders, changes, decisions and releases, one file each of the `spn-workstreams` dataset
 // (F4.18, F4.16), and the one write a change takes from its orders, `moveChange`. The functions take the dataset's `records` folder.
 
-import { all, read, save } from "./workstream-records.ts";
+import { all, decisionName, nameOfDecision, read, save } from "./workstream-records.ts";
 import { type Order, briefFault, briefText, decisionOfStep, ordersOf, readOrder, writeOrder } from "./order-records.ts";
 import { areaBriefRows, areasOfFiles } from "./area-table.ts";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -95,7 +95,7 @@ export function closeFaults(records: string, workstream: string): string[] {
   const faults: string[] = [];
   const decisions = all<any>(records, "decision").filter((one) => one.workstreamId === workstream && one.isActive !== false);
   for (const one of decisions) {
-    if (one.status === "OPEN") faults.push(`${one.id} is still OPEN`);
+    if (one.status === "OPEN") faults.push(`${decisionName(one)} is still OPEN`);
   }
   const releases = all<any>(records, "release").filter((one) => one.workstreamId === workstream);
   for (const one of all<any>(records, "change").filter((c) => c.workstreamId === workstream && c.isActive !== false)) {
@@ -105,7 +105,7 @@ export function closeFaults(records: string, workstream: string): string[] {
   }
   for (const one of ordersOf(records, workstream).map((id) => readOrder(records, id)))
     if (one !== null && one.isActive !== false && one.status !== "LANDED" && one.status !== "STOPPED") faults.push(`order ${one.id} is still ${one.status}`);
-  for (const one of uncarried(records, workstream)) faults.push(`${one.id} is ANSWERED and no step carries it: add it with \`order step add\`, or record why it needs no work with \`decision no-work\``);
+  for (const one of uncarried(records, workstream)) faults.push(`${decisionName(one)} is ANSWERED and no step carries it: add it with \`order step add\`, or record why it needs no work with \`decision no-work\``);
   const overview = read<any>(records, "overview", workstream);
   const measures = all<any>(records, "measure").filter((one) => one.workstreamId === workstream && one.isActive !== false);
   if (overview === null) faults.push("it has no Overview: `workstream overview write` says its goal, its done when and the KPIs it moves, or why none");
@@ -129,10 +129,10 @@ export function handoverText(records: string, workstream: string, since: string 
   return [
     `handover · ${workstream}`,
     `open orders: ${still.length ? still.map((one) => `${one.id} ${one.status} ${one.title} (${todo(one)})`).join("; ") : "none"}`,
-    `open decisions: ${asked.length ? asked.map((one) => `${one.id} ${one.title || one.words}`).join("; ") : "none"}`,
-    `decided, and in no step: ${left.length ? left.map((one) => `${one.id} ${one.title || one.words}`).join("; ") : "none"}`,
+    `open decisions: ${asked.length ? asked.map((one) => `${decisionName(one)} ${one.title || one.words}`).join("; ") : "none"}`,
+    `decided, and in no step: ${left.length ? left.map((one) => `${decisionName(one)} ${one.title || one.words}`).join("; ") : "none"}`,
     `running: ${running.length ? running.map((one) => `${one.id} ${one.status}${one.runner ? ` by ${one.runner}` : ""} ${todo(one)}`).join("; ") : "no order"}`,
-    `decisions since ${since ?? "the start"}: ${decisions.length ? decisions.map((one) => `${one.id} ${one.status} ${one.answer ?? one.words}`).join("; ") : "none"}`,
+    `decisions since ${since ?? "the start"}: ${decisions.length ? decisions.map((one) => `${decisionName(one)} ${one.status} ${one.answer ?? one.words}`).join("; ") : "none"}`,
     `continue: ${said.continue ?? "(yours to add: `--continue \"…\"`)"}`,
     `do not touch: ${said.doNotTouch ?? "(yours to add: `--do-not-touch \"…\"`, or `nothing`)"}`,
   ].join("\n");
@@ -156,7 +156,7 @@ export function writeBrief(records: string, order: Order, opts: { model: string;
   const folder = mkdtempSync(join(tmpdir(), "spn-brief-"));
   try {
     const files = filesOf(order.patch ?? []);
-    writeFileSync(join(folder, "brief.md"), briefText(order, { ...opts, rows: [...areaBriefRows(areasOfFiles(files)), ...briefRows(files, kindsIn(eventWorkspace(process.cwd())))] }));
+    writeFileSync(join(folder, "brief.md"), briefText(order, { ...opts, nameOf: (id: string) => nameOfDecision(records, id), rows: [...areaBriefRows(areasOfFiles(files)), ...briefRows(files, kindsIn(eventWorkspace(process.cwd())))] }));
     writeOrder(records, order, by, "brief", { model: opts.model, ...detail }, { brief: join(folder, "brief.md") });
   } finally { rmSync(folder, { recursive: true, force: true }); }
 }
