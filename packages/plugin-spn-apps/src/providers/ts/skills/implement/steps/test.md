@@ -138,7 +138,7 @@ Two traps here, and both cost real time. Neither shows up as a normal test failu
 ## The contract tier (backend)
 
 - The BE contract suite lives with the **API client package**, in `tests/contract/<mod>/*.contract.spec.ts` (`jest.config.contract.cjs`), and drives the **running** service through the generated client — the same surface every real client uses. Run: service up, then `npx nx run <client>:test:contract`. It fails when the service is unreachable, and its message names the command that starts it.
-- If the contract changed, regenerate the client from the live service **before** the suite — a stale API client tests the old surface.
+- If the contract changed, regenerate the client **before** the suite, with `spnutils apps gen client <client>`, which emits the service's document and reads no running service — a stale API client tests the old surface.
 - **GET array commands have two wire forms** — test both `?ids=a` and `?ids=a&ids=b`.
 
 ## State hygiene — the suite is shared and non-hermetic

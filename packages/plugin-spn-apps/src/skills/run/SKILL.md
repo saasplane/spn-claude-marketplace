@@ -92,17 +92,17 @@ below is what it produces today, and a kind added later needs no row of its own.
 | Command | Carried by | The variant, as an argument |
 | --- | --- | --- |
 | `build` | every kind | `pnpm build test` — the bundle a browser tier drives, in development mode |
-| `check` · `format` | every kind | — |
+| `lint` · `format` | every kind | — |
 | `test` | every kind | `pnpm test unit` · `contract` · `journey` · `component` · `integration` |
 | `clean` | every kind | — |
 | `release` | what publishes | **the repository's, never a node's** — `-p` is refused (`DEC.SUPPORT.APPS.034`) |
 | `dev` · `start` · `stop` | what publishes nothing | `pnpm dev --mode API` on a kind that declares modes |
 | `migrate` | what owns a schema | `pnpm migrate up` · `down` · `list` · `pending` · `status` · `generate` |
-| `gen` | `CLIENT_API` | `pnpm gen` |
+| `gen` | `CLIENT_API` | `pnpm gen api-client` |
 
-**As `package.json` scripts, `lint`, `prettier`, `test:<tier>`, `build:test`, `preview` and
+**As `package.json` scripts, `check`, `prettier`, `test:<tier>`, `build:test`, `preview` and
 `release:verified` are retired spellings.** `test:<tier>` remains only as the inferred nx target
-above, which no node declares. `lint` and `prettier` were second names for `check` and `format`; `preview` was `start`
+above, which no node declares. `check` and `prettier` were second names for `lint` and `format`; `preview` was `start`
 under another name; the rest spelled a variant as a command. A node still carrying one has not been
 swept yet — read it as drift, not as a target to use.
 
@@ -138,9 +138,9 @@ development bundle from a production one instead of guessing.
 | stop what dev or start left running | `spnutils apps stop <package>` |
 | unit tests, one project | `npx nx run <p>:test:unit` |
 | unit tests, everywhere | `npx nx run-many -t test:unit --all` |
-| check everything | `npx nx run-many -t check --all` |
+| lint everything | `npx nx run-many -t lint --all` |
 | the contract suite | `npx nx run <client>:test:contract` |
-| rebuild after a contract change | `pnpm --filter <client> gen` then `npx nx run-many -t build --all` |
+| rebuild after a contract change | `spnutils apps gen client <client>` then `npx nx run-many -t build --all` |
 
 ## The four things nx does not own
 
@@ -223,7 +223,7 @@ carries, across the repository, every tier under that one run name.
 
 ## Three rules that cost a session each
 
-**`dev` and `preview` are alternatives, never concurrent.** `dev` compiles a route inside the
+**`dev` and `start` are alternatives, never concurrent.** `dev` compiles a route inside the
 request, which a browser suite reads as a 45-second timeout rather than as a compile. Journeys run
 against `start`, which serves the built bundle.
 
@@ -275,7 +275,7 @@ npx nx run-many -t test:unit --all --run <run>   # every unit suite, under one r
 **BE contract** (drives the running service through the API client):
 
 1. Service up with migrations applied (mode local, steps 1-5).
-2. If the contract changed since the client was generated: regenerate the client from the live service first.
+2. If the contract changed since the client was generated: regenerate the client first, with `spnutils apps gen client <client>`. It emits the service's document itself and reads no running service.
 3. `npx nx run <client>:test:contract --run <run>` — the target already carries `jest.config.contract.cjs` and `--runInBand`, and it fails when the service is unreachable, naming the command that starts it.
 
 **FE journeys**: `pnpm build test` → `pnpm start` → `spnutils apps test journey <run> <node>`, then `--phase serialized` and `--phase window` under the same run name where the node carries those cases — after the BE suite, on a quiesced stack (no concurrent resets/builds), with the stack seeded.
