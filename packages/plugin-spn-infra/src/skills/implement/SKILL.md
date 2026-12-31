@@ -9,11 +9,11 @@ description: Author an estate node - locate it, write the choices a person actua
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "2f05ff25"
+        "seen": "24100fd8"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "e3b82f42"
+        "seen": "79fee9f9"
       }
     ]
   }
@@ -50,7 +50,7 @@ Something every environment of one workload reads alike (a product-wide bundle, 
 - **`networkIndex` is append-only, forever** — a freed index is never reused. An index places its region, platform or environment in the cloud address plan and says nothing about local ports.
 - **Every local port sits inside the five hundred the platform declares in `providers.local.ports: { first, last }`, in the part of it that holds its kind of listener** (`RULE.SUPPORT.INFRA.062` · MUST · skill:spn-infra/implement) — engines `+000`–`099` (the platform at `+000`, each space ten more), services `+100`–`149`, health at the service's port plus 50, remote at plus 100, web apps `+300`–`399`, modules and vendors `+400`–`449`. Module and space ports derive, so type one only as an override. `infra validate` refuses a port outside the range or in the wrong part of it.
 - **The organization and shared levels take ports by the same parts.** Organization apps and modules take the organization's range, `9500`–`9999`: services from `9600`, web apps from `9800`, modules from `9900`. Shared apps and modules take the platform's range, each port declared on its `apps.shared` or `modules.shared` row. A shared or an organization database is a database on the local Postgres, with no new port.
-- A module row's `source` is a locator: a path while iterating (`version: null`), a scoped package + semver once published. Keep `hosting` `null` unless there is a real pin to make.
+- A module row's `source` is a `{ package, version }` locator: a path while iterating (`version: null`), a scoped package + semver once published. Keep `hosting` `null` unless there is a real pin to make.
 - **The `apps.{level}` rows are the cloud grant list** — deploy requires claim (`code` in `spn.apps.kind.json`) ∧ grant (`kindCode`). Granting an app is a declaration change here, never anything in the app's own repo. One row shape at every level: `kindCode`, its source, `domain`, `grants`, `deployments`. `domain` is required: an organization app binds the company domain, and a shared or an environment app binds `{spd}` unless its `domain` names another of the organization's domains (`refs/support/infra/apps.md` § *The row*).
 - **A row names its source one way, never both** (`RULE.SUPPORT.INFRA.179` · MUST · skill:spn-infra/implement): `repo`, one of the organization's own repositories, built by its pipeline; or `source: { package, version }`, an app SaaS Plane ships (`DSETS`, `DSETW`, `ARTFW`, `SMPLS`), pulled by version. `source` is the partner's form; SaaS Plane's own estate names these apps by `repo`, since it builds them. `infra validate` checks a `source` row against the shipped app's manifest (deployment types, the schema its level must declare, its settings keys). Shipped kinds are reserved to the repository that defines them. The renderer is an `apps.environment` row for `ARTFW` with `source`; there is no `artifacts.renderer`.
 - **SaaS Plane's signer is derived, never written.** The organization layer's admission always trusts the organization's own pipeline and SaaS Plane's release signer, whose public key ships with the blueprints package version the organization pins (`RULE.SUPPORT.INFRA.183` · MUST · skill:spn-infra/implement). Nothing about either is written in the estate and bootstrap sets nothing, so a `source` row needs no trust edit.
@@ -99,7 +99,7 @@ You never pass a key or a name — the library composes them. A module's workloa
 
 ## 7 · Wire the consuming row — path locator while iterating
 
-On the consuming level's list — `modules.environment` (or `modules.shared`, or the organization's `modules.organization`): `code` · `layer` · `after` (a named step that publishes outputs) · `source: ./packages/infra-module-<code>` · `version: null` · `hosting: null` unless a real pin · `config` values. That edit is §1 and §2 above.
+On the consuming level's list — `modules.environment` (or `modules.shared`, or the organization's `modules.organization`): `code` · `layer` · `after` (a named step that publishes outputs) · `source: { package: "./packages/infra-module-<code>", version: null }` · `hosting: null` unless a real pin · `config` values. That edit is §1 and §2 above.
 
 **An image you do not build** follows the same steps: the package pins it by digest, never `latest`; its renderings map the module's variables to the image's own names (compose `environment:` locally, the deployment's environment in the cloud), so the image never reads the stores; its release copies, scans and attests the image so admission accepts it.
 
@@ -118,7 +118,7 @@ spnutils infra platform up <spc> --plan   # the shared and environment levels, l
 
 ## 9 · Release, then flip the pin
 
-Use the `release` skill (bump `version` in `spn.infra.package.json` → `spnutils infra release <package>`, to the org's registry pair). Then flip the consuming row: `source: "@{org}/infra-module-<code>"`, `version` a semver — and run `spnutils infra platform up <spc> --plan --cloud` to see the gate open. Refs flip at each consumer's own pace.
+Use the `release` skill (bump `version` in `spn.infra.package.json` → `spnutils infra release <package>`, to the org's registry pair). Then flip the consuming row: `source: { package: "@{org}/infra-module-<code>", version }`, the version a semver — and run `spnutils infra platform up <spc> --plan --cloud` to see the gate open. Refs flip at each consumer's own pace.
 
 ## Hand-off
 

@@ -9,11 +9,11 @@ description: Realize the estate - bring a layer up, take it down, read its statu
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "2f05ff25"
+        "seen": "24100fd8"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "e3b82f42"
+        "seen": "79fee9f9"
       }
     ]
   }
@@ -42,8 +42,8 @@ spnutils infra organization down [--cloud] --plan|--apply [--approve] [--clean]
 spnutils infra organization status [--cloud] [--json]
 spnutils infra organization trust-ca
 
-spnutils infra platform up   <spc> [--cloud] --plan|--apply [--approve] [--json]
-spnutils infra platform down <spc> [--cloud] --plan|--apply [--approve] [--clean]
+spnutils infra platform up   <spc> [--cloud] --plan|--apply [--approve] [--json] [--space <code>|--module <code>]
+spnutils infra platform down <spc> [--cloud] --plan|--apply [--approve] [--clean] [--space <code>|--module <code> [--force]]
 spnutils infra platform status <spc> [--cloud] [--json]
 
 spnutils infra environment up   <spc> <env> --cloud --plan|--apply [--approve] [--json]
