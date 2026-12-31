@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/local/06-organization.md",
-        "seen": "2d3eccab"
+        "seen": "1ac5f3d9"
       }
     ]
   }
@@ -23,7 +23,7 @@
 | Thing | What it is |
 | --- | --- |
 | the certificate authority pair | one trust root per machine, deliberately unscoped, trusted once |
-| the trust prompt | the single act that puts that root in the machine trust store; `spnutils infra trust-ca` performs it on its own |
+| the trust prompt | the single act that puts that root in the machine trust store; `spnutils infra organization trust-ca` performs it on its own |
 | the local resolver | answers `*.{lc-domain}` for every local domain the platforms on the machine declare, and `*.lc-test`, with `127.0.0.1` — `*.lc-spndemo.app` for SaaS Plane Demo — from one configuration written with one privileged prompt and asked again only when it changes, so no host needs an `/etc/hosts` line (macOS: `dnsmasq` plus a file under `/etc/resolver/`) |
 | the shared ingress | the proxy that binds the one secure port and reads one directory of vhost files whole |
 
