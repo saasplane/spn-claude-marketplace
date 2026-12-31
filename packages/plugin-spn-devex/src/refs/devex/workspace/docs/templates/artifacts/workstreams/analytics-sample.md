@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/analytics-sample.md",
         "section": null,
-        "seen": "61775584"
+        "seen": "616a7431"
       }
     ]
   },
@@ -38,8 +38,8 @@ It is a report and not a figure on the lead's own page. A lead already sees each
 | Figure | What is counted | What is not counted | Good news |
 | --- | --- | --- | --- |
 | Accepted within seven days | of the invitations sent in the dates picked, the share a teacher said yes to | one still waiting, and one the lead withdrew, because nobody refused it | higher |
-| Invitations sent | every invitation in the dates picked, one for each email | nothing; a second invitation to the same person counts again, since the first was not answered | neither way |
-| Accepted, expired, withdrawn | how many of those ended in each way | one still waiting stands only under sent | more accepted, fewer expired |
+| Invitations sent | every invitation in the dates picked, one for each email | nothing is left out; the same person asked again counts twice, since the first was not answered | neither: it says how busy a school is |
+| Accepted, expired, withdrawn | how many of those ended in each way | one that is still waiting | more accepted, fewer expired |
 
 An invitation belongs to the day it was sent, and stays there however it ends. So the share for a week can still move for seven days after the week is over. The report marks those days as *not known yet* and leaves them out of the share.
 
@@ -51,11 +51,11 @@ The share accepted stands first, as one number beside the month before. A line u
 
 Below it is a table with a row for each school: its name, then its invitations sent, accepted, expired and withdrawn, and the share. The lowest share stands first, because the reader wants the schools to call. A school that sent fewer than five invitations stands at the end, with its counts and no share, since one answer more or less would move it from last to first.
 
-The page opens on the last full month and every school. A reader can pick other dates, or one school. Where a school has sent nothing, the share reads *No invitations*, and never 0%, which would say that everybody refused.
+The page opens on every school, for the thirty days that ended a week ago, so every invitation it shows has had its seven days. A reader can pick other dates, or one school. Where a school has sent nothing, the share reads *No invitations*, and never 0%, which would say that everybody refused.
 
 #### Source
 
-The academies module answers the report from its own invitations and members. No copy is kept anywhere else, so the figures are as fresh as the page: an answer given a minute ago is counted. History goes back to the first invitation, except for withdrawn ones: they are proposed to be kept for 30 days, and that column then looks back no further.
+The academies module answers the report from its own invitations and members. No copy is kept anywhere else, so the figures are as fresh as the page: an answer given a minute ago is counted. History goes back to the first invitation, except for withdrawn ones: they are proposed to be kept for 30 days, and then neither that column nor *sent* knows of them any more.
 
 ```ts
 export enum AcademyInvitationMetricType {

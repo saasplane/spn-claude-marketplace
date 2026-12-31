@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/cases-sample.md",
         "section": null,
-        "seen": "bb5dba9d"
+        "seen": "cae0ff3b"
       }
     ]
   },
@@ -68,7 +68,7 @@ What the row does when the data is hard.
 | `invitation.expiresAt` | Waiting, Ends today | *4 days left*, then *Ends today* |
 | `invitation.email` | Longest email | one line at 390 pixels wide |
 | `onWithdraw` | Waiting | asks once before it acts |
-| `onSendAgain` | Expired | the row turns to Waiting with seven days |
+| `onSendAgain` | Expired | a new invitation stands under Waiting with seven days |
 | `isBusy` | the Playground | the action waits and keeps its width |
 
 **Left out, with the reason.** Loading and an empty list belong to the list and not to a row. Light and dark are the frame's switch and not a case. The `ADMIN` role draws nothing in this row.

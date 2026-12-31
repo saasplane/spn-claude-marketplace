@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/infra-sample.md",
         "section": null,
-        "seen": "1eff5257"
+        "seen": "89d0a6ed"
       }
     ]
   },
@@ -33,11 +33,11 @@ A schedule starts the academies module's invitation run every morning. The run r
 
 A schedule was chosen over a timer for each invitation. A timer would remind to the hour, but a withdrawn invitation would have to cancel its own, and nobody needs an email to arrive at an exact minute.
 
-When the schedule is down, nothing breaks for a teacher: an invitation can still be accepted, and one past its last day is still refused. Reminders wait, and the lead sees yesterday's groups until the next run.
+When the schedule is down, nothing breaks for a teacher: an invitation can still be accepted, and one past its last day is still refused. Reminders wait, and the lead sees yesterday's groups until the next run. Operations is told of a failed run the same way as of a failed payout run.
 
 #### Manifest
 
-The platform declares one schedule more, beside the payout run:
+The platform declares one schedule more, beside the payout run, in `platforms/atelier/schedules.json`:
 
 ```diff lang=json
  "schedules": [
@@ -61,9 +61,9 @@ Both can be changed at any time with an apply, and no app has to be built again.
 
 On a laptop an apply changes nothing that runs. A developer starts the run by hand to see a reminder.
 
-In an environment an apply adds one schedule and touches nothing that stands, so nothing stops while it runs. The first run after it finds every invitation that ever passed its seven days and marks them all, so leads will see their *Expired* group fill at once. It reminds only invitations that are still waiting, so no old email goes out.
+In an environment an apply adds one schedule and touches nothing that stands, so nothing stops while it runs. The first run after it finds every invitation that ever passed its seven days and marks them all, so leads will see their *Expired* group fill at once. It also reminds everybody who has been waiting for more than three days. Some of them were already reminded by hand, and get a second email this once, because nobody kept a record of those.
 
-What one more schedule costs each month is not known yet. The payout schedule's line on the bill is the figure to read before production.
+What one more schedule costs each month is not known yet. The payout schedule's line on the bill is the figure to read, and operations reads it before this goes to production.
 
 To go back, take the line out and apply again. No invitation is lost. Reminders stop, and an invitation past its seven days waits to be marked until the schedule returns.
 
@@ -77,6 +77,5 @@ The order matters once: the academies module has to be released before the sched
 atelier-estate/
   platforms/
     atelier/
-      schedules/
-        invitations.json  new · the invitation run, beside payouts.json
+      schedules.json  changed · the invitation run, beside the payout run
 ```

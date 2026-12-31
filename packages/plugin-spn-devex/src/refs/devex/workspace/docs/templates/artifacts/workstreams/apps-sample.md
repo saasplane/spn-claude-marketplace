@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/apps-sample.md",
         "section": null,
-        "seen": "8afed147"
+        "seen": "541d4828"
       }
     ]
   },
@@ -56,6 +56,7 @@ export interface SendInvitationsResult {
 export interface InvitationRefusal {
   email: string;
   reason: InvitationRefusalType;
+  waitingUntil?: string; // with ALREADY_INVITED: the last day of the one that waits
 }
 
 export enum InvitationRefusalType {
@@ -66,7 +67,7 @@ export enum InvitationRefusalType {
 }
 ```
 
-The answer comes for each address, since the lead's next step is to correct one. A refused list is an answer and not an error: the call worked, and it says what to change. When the list is too long for the plan, every address past the places left carries `OVER_PLAN_LIMIT`, in the order they were given.
+The answer comes for each address, since the lead's next step is to correct one. A refused list is an answer and not an error: the call worked, and it says what to change. When the list is too long for the plan, every address past the places left carries `OVER_PLAN_LIMIT`, in the order they were given. An address given twice counts once.
 
 The sheet's *Check the list* needs the same answer with nothing sent, so the service has a second method that takes the same command:
 
@@ -80,27 +81,39 @@ The sheet's *Check the list* needs the same answer with nothing sent, so the ser
  }
 ```
 
-`AcademyTeachers` holds the four groups and the places left, so a screen needs one call.
+`AcademyTeachers` holds the four groups, waiting, expired, joined and withdrawn, and the places left, so a screen needs one call. *Send again* needs no method of its own: it is `sendInvitations` with one address, and takes a place like any other. `withdrawInvitation` stays as it is.
 
-**What stops working.** A caller of `inviteTeacher` has to send a list of one, and read the reason beside the address instead of an error. A caller of `listInvitations` reads the groups. All three methods ask for the permission to manage members, as the old ones did.
+An invitation gains one field, so that nobody is reminded twice:
+
+```diff lang=ts
+ export interface Invitation {
+   sentAt: string;
+   expiresAt: string;
++  remindedAt?: string; // empty until the reminder is sent
+ }
+```
+
+**What stops working.** A caller of `inviteTeacher` has to send a list of one, and read the reason beside the address instead of an error. A caller of `listInvitations` reads the groups. Checking and sending ask for the permission to manage members, as the old call did. `getTeachers` answers any teacher of the school, and gives one without that permission the joined group alone.
 
 #### Server
 
 `sendInvitations` works in this order:
 
-1. It checks every address, and stops at the end of the list and not at the first fault, so the lead sees them all.
-2. It locks the school's count, then takes the members and the waiting invitations from the plan's number.
+1. It locks the school's invitations, so a second list for the same school waits.
+2. It checks every address, and does not stop at the first fault, so the lead sees them all. Then it takes the members and the waiting invitations from the plan's number.
 3. With no refusal, it writes all the invitations in one transaction. With one, it writes nothing and answers the refusals.
 4. After the write has gone through, it asks for one email for each invitation.
 
-The lock is there for two leads who send at the same moment. The second waits, counts again and is told what is left. If an email fails, the invitation stands and the notifications module tries again; the lead sees the invitation as waiting. If the same list is sent twice, the second is refused with `ALREADY_INVITED` on every line, so nobody gets two emails.
+The lock is there for two leads who send at the same moment. The second waits, counts again and is told what is left. If an email fails, the invitation stands and the notifications module tries again; the lead sees the invitation as waiting. If the same list is sent twice, the second is refused with `ALREADY_INVITED` on every line, so nobody gets two emails. Whether twenty emails should be spaced out is open; the proposal is to ask for them together.
 
 The count changes in one line:
 
 ```diff lang=ts
 -const used = members.length;
-+const used = members.length + invitations.filter((one) => one.state === InvitationState.SENT).length;
++const used = members.length + invitations.filter((one) => one.state === InvitationState.SENT && one.expiresAt > now).length;
 ```
+
+The date is in it because an invitation gives its place back the moment its seven days are over, and not when the next morning's run marks it. Accepting an invitation no longer checks the plan: its place is already held, and a check would count the teacher against themselves.
 
 A school that is already over its number when this arrives keeps its waiting invitations. It cannot send more until places are free.
 
@@ -109,15 +122,15 @@ The morning run is one method that the schedule calls:
 ```dg
 { "kind": "sequence",
   "title": "What the morning run does",
-  "caption": "Each invitation is marked before its email is asked for, so a run that stops half way never reminds the same teacher twice.",
+  "caption": "The mark and the request for the email are written together, so a run that stops half way neither reminds a teacher twice nor forgets one.",
   "boxes": [{ "id": "clock", "label": "Schedule" },
             { "id": "run", "label": "Invitation run", "em": true },
             { "id": "store", "label": "Invitations" },
             { "id": "mail", "label": "Notifications" }],
   "links": [{ "from": "clock", "to": "run", "label": "seven in the morning" },
             { "from": "run", "to": "store", "label": "mark those past seven days EXPIRED" },
-            { "from": "run", "to": "store", "label": "mark those past three days reminded" },
-            { "from": "run", "to": "mail", "label": "one reminder for each" }] }
+            { "from": "run", "to": "store", "label": "set remindedAt on those past three days, and ask for the email" },
+            { "from": "store", "to": "mail", "label": "one reminder for each" }] }
 ```
 
 #### Web
@@ -131,11 +144,12 @@ The studio gets the Teachers page, the sheet for a list and the row, all drawn f
 With the service and its store:
 
 - a list with one bad address writes no invitation and asks for no email;
+- the twentieth teacher of a school can say yes when every other place is taken;
 - a school of 18 that sends five names is refused before any email goes, and two leads who send at the same moment never pass the plan together;
 - a lead of one school cannot see, send or withdraw another school's invitations;
 - a run that is stopped and started again reminds each teacher once.
 
-The rule for the days left, and *Ends today* on the last one, is proved alone, with the time zone of the school. In a browser, one path is walked whole: a lead pastes three addresses, corrects one, sends, and sees all three under Waiting.
+The rule for the days left, and *Ends today* on the last one, is proved alone, in Mumbai time, which every school uses today. In a browser, one path is walked whole: a lead pastes three addresses, corrects one, sends, and sees all three under Waiting.
 
 ## Where it lands
 
