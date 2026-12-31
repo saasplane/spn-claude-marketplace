@@ -1,6 +1,6 @@
 ---
 name: shape
-description: Ideate stage - write a product's purpose, people, domains, journeys, requirements and goals as pages, a product's own in its lead repository and the organization's and the map of its products in the org's workspace repository, one agreed page at a time. Use when a product or a new part of one is being decided, when a requirement needs a new domain or a moved boundary, when a requirement needs to become planned rows, when the domain map begins from an idea, a reference or a migration, or when the developer asks what the product is, who it serves or what its journeys are.
+description: Ideate stage - write a product's purpose, people, domains, journeys, requirements and goals as pages, a product's own in its lead repository and the organization's and the map of its products in the org's workspace repository, one agreed page at a time. Use when a product or a new part of one is being decided, when a requirement needs a new domain or a moved boundary, when a requirement needs to become planned rows, when the domain map begins from an idea, a reference or a migration, when the developer asks what the product is, who it serves or what its journeys are, or asks to prepare demo or sample data for their product.
 ---
 <!-- spn:plugin
 {
@@ -49,6 +49,16 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 **Write each journey's demo scenario and its cast at shape, before any record.** A scenario is a happy path and one blocked or empty path, from the partner's own domain; the dataset is sized by the scenarios it plays and never by a row count (`RULE.SUPPORT.APPS.356` · MUST · skill:spn-devex/build). The cast and the scenarios are what the dataset steps below, and the Surface site's samples, are written from.
 
 **Sample data for the partner is written in the partner's own domain, as a dataset with a timeline.** Set its `referenceDate`; write each story date as a `ref` stamp (`ref-24d`, `ref+2d@10:00`) and keep real days fixed; write history with a script; give every record its `id` and `isActive`; and finish with `spnutils data validate`. The dataset's form and commands are the Data refs' (`refs/support/data/datasets.md`, spn-apps).
+
+## Preparing demo data
+
+**"Prepare demo data" is this skill's work, and the records come from the partner's own domain** (`RULE.SUPPORT.APPS.356` · MUST · skill:spn-devex/build). The partner may be in any industry, so nothing is copied from a SaaS Plane or Atelier sample.
+
+1. **Read first what is written:** the industry brief in the purpose part, the people page, each journey in the Behaviors pages, the contract's record types and any dataset under `data/datasets/`.
+2. **Ask only for what is missing, in this order:** the business and its industry (with no brief, run the `brief` skill first); who uses the product, so each role has a login; the journeys the demo plays, each with its happy path and one blocked or empty path; and the timeline's `referenceDate`.
+3. **Show the cast and the scenarios** as a short list, one line a scenario, and let the partner correct them before any record is written.
+4. **Write the dataset** by the paragraphs above and `refs/support/data/datasets.md` (spn-apps): a named scenario layer for each story, names, amounts, places and dates the partner's customers would recognise, and every state the journeys show.
+5. **Check it** with `spnutils data validate`, then say which journey each layer plays and which state has no record yet.
 
 ## The website and its legal pages
 

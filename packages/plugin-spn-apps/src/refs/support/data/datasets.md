@@ -143,6 +143,8 @@ One source holds two layers. A small fixed **base layer** serves the tests, and 
 
 **`gen` reports a state with no record, a dangling reference, a record nothing reads and a scenario layer with no named story, and never gates on them** (`RULE.SUPPORT.APPS.357` · GUIDE). A dataset refuses a minimum row count, filler rows, tests that read demo rows, and records that change between runs.
 
+**Asked to prepare demo data, use the `shape` skill of spn-product.** It reads the industry brief, the people page and the journeys, asks only for what is missing (the business and industry, who uses the product, the journeys the demo plays with their happy and blocked paths, and the `referenceDate`), and writes records from the partner's own domain covering what those journeys show.
+
 ## Sites are datasets; a long text is a file
 
 **A dataset, a site type, an artifact site and its release are four constructs, each with its own contract and door** (`RULE.SUPPORT.APPS.350` · MUST · skill:spn-apps/implement). A dataset names no site, and a site type names no store. A site is never built: its datasets are released by version and copied by deploy, and the one viewer reads them live.
