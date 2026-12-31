@@ -9,7 +9,10 @@
 //   screen height  900 px, the height of a laptop window at the design system's desktop band (1024 px and wider)
 //   measured on    the written Markdown, one section being the lines between two `##` headings; a row counts 48 px in a table, 72 in rows,
 //                  40 in facts and 80 in a grid, a prose line 28 px and a heading 48 px
-// A section with no cap, pager or search is refused; one over three screens (2700 px) is a note, never a refusal.
+// A section with no cap, pager or search is refused; one over three screens (2700 px) is a note, never a refusal. A Write is judged whole;
+// an Edit is judged on the file with its replacement made, and only for what the edit adds, so an old page takes an unrelated edit.
+
+import { existsSync, readFileSync } from "node:fs";
 
 import { emit, readPayload, runAlone, type Payload, type Verdict } from "../lib/payload.ts";
 
@@ -77,22 +80,52 @@ export function judge(section: { lines: string[] }): { uncapped: string[]; px: n
   return { uncapped, px };
 }
 
-/** The verdict for a write of a site page or a sample page, from the text the write supplies. */
-export function checkDatasetCap(payload: Payload): Verdict {
-  const tool = payload.tool_name ?? "";
-  if (tool !== "Write") return null;
-  const supplied = payload.tool_input ?? {};
-  const path = supplied.file_path ?? "";
-  if (!applies(path) || typeof supplied.content !== "string") return null;
-
-  const refused: string[] = [];
-  const tall: string[] = [];
-  for (const section of sectionsOf(supplied.content)) {
+/** Each uncapped set and each tall section of a page, keyed by its section and what it maps, so two states of a page can be compared. */
+function faultsOf(text: string): { refused: { key: string; says: string }[]; tall: { key: string; says: string }[] } {
+  const refused: { key: string; says: string }[] = [];
+  const tall: { key: string; says: string }[] = [];
+  for (const section of sectionsOf(text)) {
     const { uncapped, px } = judge(section);
     for (const source of uncapped)
-      refused.push(`line ${section.line}: the section "${section.title}" maps ${source} with no cap, pager or search`);
-    if (px > SCREEN * SCREENS) tall.push(`line ${section.line}: the section "${section.title}" is about ${Math.round(px / SCREEN * 10) / 10} screens tall`);
+      refused.push({ key: `${section.title}|${source}`, says: `line ${section.line}: the section "${section.title}" maps ${source} with no cap, pager or search` });
+    if (px > SCREEN * SCREENS)
+      tall.push({ key: section.title, says: `line ${section.line}: the section "${section.title}" is about ${Math.round(px / SCREEN * 10) / 10} screens tall` });
   }
+  return { refused: refused, tall: tall };
+}
+
+/** The entries of `after` that `before` does not already hold, one for one. */
+function added(after: { key: string; says: string }[], before: { key: string }[]): string[] {
+  const held = before.map((one) => one.key);
+  return after.filter((one) => {
+    const at = held.indexOf(one.key);
+    if (at < 0) return true;
+    held.splice(at, 1);
+    return false;
+  }).map((one) => one.says);
+}
+
+/** The page before and after the call: a Write's content, or the file on disk with an Edit's replacement made. */
+function statesOf(payload: Payload, path: string): { before: string; after: string } | null {
+  const input = payload.tool_input ?? {};
+  if (payload.tool_name === "Write") return typeof input.content === "string" ? { before: "", after: input.content } : null;
+  if (payload.tool_name !== "Edit" || input.old_string === undefined || input.new_string === undefined || !existsSync(path)) return null;
+  const disk = readFileSync(path, "utf8");
+  const next = input.new_string;
+  return { before: disk, after: input.replace_all ? disk.split(input.old_string).join(next) : disk.replace(input.old_string, () => next) };
+}
+
+/** The verdict for a write or an edit of a site page or a sample page. */
+export function checkDatasetCap(payload: Payload): Verdict {
+  const path = payload.tool_input?.file_path ?? "";
+  if (!applies(path)) return null;
+  const states = statesOf(payload, path);
+  if (states === null) return null;
+
+  const before = faultsOf(states.before);
+  const after = faultsOf(states.after);
+  const refused = added(after.refused, before.refused);
+  const tall = added(after.tall, before.tall);
   if (refused.length)
     return { deny:
       `A page draws a set of records in a bounded section. ${refused.join("; ")}.\n` +
