@@ -22,7 +22,7 @@ description: How a change reaches a running setup - the delivery path and the br
 
 # deliver — what must be true before it ships
 
-**Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
+**Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does while work runs, and how a reply closes.
 
 **When a release ships and the repository lists a changelog site, read [`refs/devex/workspace/artifacts.md`](../../refs/devex/workspace/artifacts.md).** Its CHANGELOG step holds the release page this release adds.
 
@@ -44,7 +44,7 @@ Run the gates cheapest-first so a failure stops the run early. **Never report a 
 
 ## What the version means
 
-- **The agent names the version from the change and writes it, with the reason, in the arc's log before the go.** The preview shows the same line, and the developer reads it there and may overrule it. The log line carries the version and the reason. A constraint tightened, a removed or renamed export or asset entry, a required member or config key added, or a discriminator's meaning changed is major. An optional member, a vocabulary extended or a new export is minor. A fix behind an unchanged surface is patch.
+- **The agent names the version from the change and writes it, with the reason, on the release before its approval** (`workstream release plan`; in the old shape, in the arc's log before the go)**.** The Delivery page shows the same line, and the developer reads it there and may overrule it. That line carries the version and the reason. A constraint tightened, a removed or renamed export or asset entry, a required member or config key added, or a discriminator's meaning changed is major. An optional member, a vocabulary extended or a new export is minor. A fix behind an unchanged surface is patch.
 - **Additive changes are additive.** New optional fields, new enum values, new methods — these do not break a consumer and are versioned accordingly.
 - **A breaking change is a planned, versioned event with a migration path.** It is never a silent edit, and it is the headline of the release rather than a line in it.
 - **A surface reduction is breaking even when nothing in the estate imports it.** Publishing puts the surface outside the estate's knowledge, so "no internal consumer" is not evidence of no consumer. What is not published (behind the underscore marker, or outside a declared asset entry) carries no version obligation and may change in a patch.

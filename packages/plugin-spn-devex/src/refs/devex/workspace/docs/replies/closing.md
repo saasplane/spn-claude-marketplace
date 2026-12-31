@@ -15,7 +15,7 @@
 
 # Reply: the closing
 
-A closing is one of the construct's six closing moments (a row lands, a release ships, an arc lands, a handover, a window's handover is done, a workstream closes), each with its icon, title size, sections and retire line. Take the shape from § Closing moments.
+A closing is one of the construct's six closing moments (an order lands, a release ships, a change lands, a handover, a window's handover is done, a workstream closes), each with its icon, title size, sections and retire line. Take the shape from § Closing moments.
 
 ```text
 ### ✅ <what landed>

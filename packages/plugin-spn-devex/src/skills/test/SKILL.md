@@ -72,7 +72,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
 
 # test — proof, at the tier that means something
 
-**Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does to a running arc, and how a reply closes.
+**Read [`refs/devex/workspace/workstream.md`](../../refs/devex/workspace/workstream.md) before acting.** It holds the loop this skill runs inside: how a prompt is read, where a new ask goes, what a prompt does while work runs, and how a reply closes.
 
 **Read the repository's *Test and verify* guide first — the `*-test-and-verify` `GUIDE_TASK` record of the guides items dataset (`data/datasets/<code>/records/guide-task/*-test-and-verify/body.md`) — and never `CLAUDE.md` for how to run anything** (`RULE.DEVEX.WORKSPACE.181` · MUST · skill:spn-devex/test). A repository that can run owes that guide: the keys the run reads, the numbered steps with their commands, what you should see, and what to do when a step fails. `CLAUDE.md` is generated and states nothing about running. The repository's `.claude/saasplane/rules.md` § How this repository is tested names the guide's path, or says there is none. Where there is none, say so in your report rather than guessing a sequence.
 
@@ -158,7 +158,7 @@ A **double** stands in for a collaborator and belongs to the unit tier only; a *
 
 ## Which case carries an id
 
-**A case carries the id of the row it proves, and the tier decides which cases do** (`RULE.DEVEX.FUNCTION.064` · MUST · skill:spn-apps/implement). The id opens the case's title and the sentence follows it — `IAM.LOGIN.01 a person signs in with a password` — because a person reading a failed run in cloud needs both what broke and what it means.
+**The tier decides which cases bind an id** (`RULE.DEVEX.FUNCTION.064` · MUST · skill:spn-apps/implement). The id opens the case's title and the sentence follows it — `IAM.LOGIN.01 a person signs in with a password` — because a person reading a failed run in cloud needs both what broke and what it means.
 
 | Tier | Which cases carry an id | What a case with no id names instead |
 | --- | --- | --- |

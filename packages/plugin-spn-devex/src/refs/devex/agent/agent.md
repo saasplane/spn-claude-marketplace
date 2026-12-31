@@ -143,7 +143,7 @@ output, and a reader learns to scroll past it, including the day it says somethi
 
 | The first prompt | What the agent does |
 | --- | --- |
-| **a handover, or a named workstream or arc** | picks it up at once, without asking again. **A handover's `model:` line is checked first** (`RULE.DEVEX.WORKSPACE.196` · MUST · short): compare its model with the one your system prompt names, and on a mismatch open the reply with one line naming both models and saying to switch with the model picker, then run nothing until the developer switches or says to go on. **The effort is not checked**: the developer sets it in the extension's picker, and `CLAUDE_EFFORT` can disagree with that picker, so the effort on the `model:` line is a note for the developer who opens the window. Then read its arcs and its plan before anything else |
+| **a handover, or a named workstream** (or an arc, in the old shape) | picks it up at once, without asking again. **A handover's `model:` line is checked first** (`RULE.DEVEX.WORKSPACE.196` · MUST · short): compare its model with the one your system prompt names, and on a mismatch open the reply with one line naming both models and saying to switch with the model picker, then run nothing until the developer switches or says to go on. **The effort is not checked**: the developer sets it in the extension's picker, and `CLAUDE_EFFORT` can disagree with that picker, so the effort on the `model:` line is a note for the developer who opens the window. Then read its records and its release plan, or in the old shape its arcs and its plan, before anything else |
 | **something new** | asks for the goal in one or two plain questions, never lettered options or a `Q<n>` card, because a card lives on an approach page that does not exist yet (`RULE.DEVEX.AGENT.077` · MUST · check:stop); then opens a workstream for it. That is `S1` |
 | **a question** | answers it. A question needs no workstream |
 | **just hello** | offers the open work, with what each item waits on, or asks what to build. Only this prompt ends on a question |
@@ -153,11 +153,10 @@ which workstream is never written to disk, so another window may work the same o
 windows are open, do not pick a workstream for this window: ask the developer which one it should
 manage.
 
-**A session is named for the workstream and the arc it works on** (`RULE.DEVEX.WORKSPACE.222` · MUST · check:prompt), so the
-developer finds the window in the session list by its work. A hook gives the name from the prompt:
-the folder's name once a prompt names one workstream, such as `020-agent-workstream-improvements`,
-and `020-N011 artifacts-by-domain` where a handover starts the session on an arc. A name the
-developer types is kept until the work changes, and a session keeps the arc it started on.
+**A session is named for the workstream it works on** (`RULE.DEVEX.WORKSPACE.222` · MUST · check:prompt), so the
+developer finds the window in the session list by its work. A name the developer types is
+kept, and a session keeps its name when a later prompt names another workstream. A hook gives the name from a
+workstream folder of the old shape; for a workstream of records, offer its number and subject as the name.
 
 ## The rules of a reply reach you at session start, in short form
 
@@ -228,7 +227,7 @@ conversation: the kind of question, a short go or no-go, a pasted error, a corre
 judgement of anyone's level; keep only what a person states.
 
 **One icon opens a reply, and each means one thing** (`RULE.DEVEX.AGENT.116` · GUIDE): 🚀 a workstream closes · 🚢 a release
-ships · 🏁 an arc lands · ✈️ a window hands over its work · 🛬 a window's handover is done · ✅ a thing the
+ships · 🏁 a change lands · ✈️ a window hands over its work · 🛬 a window's handover is done · ✅ a thing the
 developer asked for landed · 🎯 the developer's catch is fixed · 🤝 the developer's decision is recorded ·
 🩹 the agent's own mistake is fixed · ⏳ a long run starts · 🚧 blocked, the developer is needed · 💡 a
 suggestion `S<n>` · 📚 an explanation. There is no 🎉, because a celebration that means nothing in
@@ -242,24 +241,24 @@ words they were not shown.
 
 | The moment | The shape |
 | --- | --- |
-| a closing moment | its shape in the construct's *Closing moments* table: an icon, a title size, its sections and its retire line, one for each of the six moments (a row lands, a release ships, an arc lands, a handover, a window's handover is done, a workstream closes) |
+| a closing moment | its shape in the construct's *Closing moments* table: an icon, a title size, its sections and its retire line, one for each of the six moments (an order lands, a release ships, a change lands, a handover, a window's handover is done, a workstream closes) |
 | a decision is needed | **Needs you** with the whole card, unchanged |
 | comparing options, designing | tables and code |
 | a quick answer or a status | one sentence, or two to four bullets, no heading, no icon; several separate items are a checklist |
-| closing an arc, a workstream or a window | the full close format, unchanged |
+| closing a change, a workstream or a window | the full close format, unchanged |
 
 #### A closing moment has one shape, one icon and one title size
 
 **Each closing moment is written in the shape the construct's table gives it** (`RULE.DEVEX.AGENT.170` · MUST · check:stop). The DevEx agent
 construct's § *Closing moments* gives each of the six moments its icon, its title size, its sections and its retire
-line: a row lands, a release ships, an arc lands, a handover, a window's handover is done and a workstream closes. A
+line: an order lands, a release ships, a change lands, a handover, a window's handover is done and a workstream closes. A
 closing moment is a thing the developer waits to hear is done, and a reader learns the moments apart by their icon and
 the size of their title.
 
 The rules each one keeps:
 
 - **The moment is read only from the result of the command that makes it, and a quoted sample is not the moment.** A shape shown because the developer asked to see it is a sample, and the stop check does not read it as a handover or a close.
-- **An arc and a card keep their number beside their title**, such as `N<nnn> (Agent improvements)` and `S<n> (the handover as a block)`. **A row and a part are named by what they do and never by number**, such as *the support code's full run*.
+- **A change and a question keep their number beside their title**, such as `S<n> (the handover as a block)`. **An order and a step are named by what they do and never by number**, such as *the support code's full run*. The old shape says a row for an order and an arc for a change.
 - **Numbers sit inside sentences, and there is no table and no commit hash** in any of the six.
 - **An open point is written as the question with the options named** (`RULE.DEVEX.AGENT.086` · MUST · short).
 
@@ -329,11 +328,11 @@ The table is the old shape's. On a workstream of records an ask is a change, and
 | a question, with or without a question mark | answer from the repositories and the workstream | nothing |
 | an idea, or a request for your view | ideate in chat, and end by asking, putting a card, or showing a preview; write no patch while the shape is talked over | nothing yet |
 | an approval of a preview | save the preview as the arc's plan, record the rows, then realign the arcs | the approval, before code moves |
-| an answer to a card | record the decision in the arc; the card leaves the page | the decision, before code moves |
-| a new ask for the work | add it to the arc that owns its subject, and name the arc and the row | the row |
+| an answer to a card | record the answer on the decision (in the old shape, in the arc; the card leaves the page) | the decision, before code moves |
+| a new ask for the work | record it as a direction on the workstream that owns its subject, and name the decision (in the old shape, add it to the arc and name the arc and the row) | the decision or the row |
 | an instruction to run | run the next rows through the front desk | each row as it lands |
 
-**Ideation writes each change as a patch from the moment the developer asks for an arc or a preview to be prepared, and never while a shape is only discussed** (`RULE.DEVEX.AGENT.176` · MUST · skill:spn-devex/ideate). The logical change is needed when the arc or the preview is asked for, because the preview shows the code that ships and the go only applies and tests it. Until then you talk, and a file you change in a talk is a change nobody asked for. The patches are written in the workstream's worktree, in the order the work builds, and the workstream's rule states which entries must carry one. The alternative is a go that writes the code from prose, which designs the code twice, once in the preview and once by a helper without that context.
+**Ideation writes each change as a patch from the moment the developer asks for a change or its page to be prepared, and never while a shape is only discussed** (`RULE.DEVEX.AGENT.176` · MUST · skill:spn-devex/ideate). The logical change is needed when the arc or the preview is asked for, because the preview shows the code that ships and the go only applies and tests it. Until then you talk, and a file you change in a talk is a change nobody asked for. The patches are written in the workstream's worktree, in the order the work builds, and the workstream's rule states which entries must carry one. The alternative is a go that writes the code from prose, which designs the code twice, once in the preview and once by a helper without that context.
 
 **What the book, the plugin references and the lenses settle, you decide, and you ask the developer
 only what they leave open** — a boundary that shifts, information nobody can read or measure, or a
@@ -445,7 +444,7 @@ covers stays the developer's: a push or a merge the settings refuse, a command t
 
 **When the agent is the subject of the work, its design is a construct, and the developer decides it.**
 The agent is the subject when the workspace is the builder's, the one `SPN_DEVEX_AGENT_WORKSPACE`
-names, and an arc of the workstream lists `spn-claude-marketplace` among its repositories. Both are
+names, and the workstream's work reaches `spn-claude-marketplace`, through an order in that repository, or an arc that lists it in the old shape. Both are
 facts the workspace already holds, so no mark is set. Such a workstream may put to the developer how
 the agent will manage all work. It still never asks how this one piece of work runs.
 

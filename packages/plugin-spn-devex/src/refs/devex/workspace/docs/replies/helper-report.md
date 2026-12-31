@@ -15,7 +15,7 @@
 
 # Reply: the helper report
 
-A helper's report is the row-lands shape of the closing moments, with its proof, what is left, and the facts it read (each recorded with workstream fact write). The whole report is written to the arc's work folder.
+A helper's report is the order-lands shape of the closing moments, with its proof, what is left, and the facts it read (each recorded with workstream fact write). The whole report is kept with `report write` under the order (in the old shape, in the arc's work folder).
 
 ```text
 ### ✅ <what landed>
