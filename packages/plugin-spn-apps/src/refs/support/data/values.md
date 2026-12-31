@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/02-data/01-values.md",
-        "seen": "1f9cce6b"
+        "seen": "765f88c7"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/02-data/01-values/",
-        "seen": "f7c09f7a"
+        "seen": "d18e5f0d"
       }
     ]
   }
@@ -28,7 +28,7 @@ A value is what one field of one record holds. A screen wants a price with its c
 
 The mapping lives in `support-ts`'s data-value utilities. A tenant keeps each value typed, with the server's copies, because only its service writes the database. A dataset keeps values raw and copies none, because people and the agent edit it, and a renamed label should change one definition and no record.
 
-A typed value is its own shape for each field type.
+A typed value is its own shape for each field type: the field type as `mtype`, and the members that type needs.
 
 ## The raw form of each field type
 
@@ -48,6 +48,10 @@ A typed value is its own shape for each field type.
 | OBJECT | `{ member: raw, … }` | the members' typed values together |
 
 The base types under every value are the contract's `CDT` types: a date is `YYYY-MM-DD`, a time `HH:mm:ss`, a date and time an ISO string with a zone, and `CDTJSON` an object. A contract never holds a list of nullable items, so a column that can have gaps carries the gaps beside it.
+
+## Moments
+
+A reading of something that happened, and the date a page shows, is a moment written in UTC, such as `2026-12-31T09:30:00.000Z`. The reader's own clock turns it into a day and a time.
 
 ## Dates relative to a reference day
 
@@ -78,7 +82,7 @@ A value carries hints so every reader paints it the same way: a **colour** by pa
 
 ## Nesting
 
-**A value groups fields one level deep or repeats one field, and anything deeper or with a life of its own is its own record type linked by id** (`RULE.SUPPORT.DATA.003` · MUST · skill:spn-apps/implement). An OBJECT is stored as `{ member: raw, … }`. A repeated field (MANY) is never a repeat, an option, a file or an image, and is stored as a list. A repeating group is a MANY of OBJECT.
+**A value stays inline in its record at any depth, and anything with a life of its own is its own record type linked by id** (`RULE.SUPPORT.DATA.003` · MUST · skill:spn-apps/implement). Among the field types, an OBJECT groups fields and is stored as `{ member: raw, … }`; a repeated field (MANY) is never a repeat, an option, a file or an image, and is stored as a list; a repeating group is a MANY of OBJECT. What must be filtered, sorted or linked on its own is a record type.
 
 ## Boundary
 

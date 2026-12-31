@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/02-data/05-shaped-data/",
-        "seen": "5944c8c9"
+        "seen": "c1998454"
       }
     ]
   }
