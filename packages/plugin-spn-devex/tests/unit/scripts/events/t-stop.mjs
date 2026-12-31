@@ -642,7 +642,7 @@ console.log("\n=== handover — the template's fields, and a fence that quotes t
   n += 1;
   const unfilled = checkHandover("Pick this up in a new window.\n\n" +
     FILLED.replace("`N116`", "`N{{n}}`"), ROOT);
-  const told = unfilled.length === 1 && /\{\{…\}\}` placeholders/.test(unfilled[0].message) && /pins:/.test(unfilled[0].message);
+  const told = unfilled.length === 1 && /`\{…\}` placeholders/.test(unfilled[0].message) && /pins:/.test(unfilled[0].message);
   if (!told) failed += 1;
   console.log(`  ${told ? "PASS" : "FAIL"}  a block with a {{…}} left is refused, and told to fill in every label`);
 
@@ -667,6 +667,11 @@ console.log("\n=== handover — the template's fields, and a fence that quotes t
     const own = /```text\n(continue:[\s\S]*?)\n```/.exec(template)?.[1] ?? "";
     // Its placeholders filled in as the writer would, every value left where the template puts it.
     const filled = own.replace(/\{next NNN-subject\}/g, "032-next").replace(/\{NNN-subject\}/g, "031-probe").replace(/\{arc\}/g, "N001").replace(/\{[^{}]*\}/g, "x");
+    n += 1;
+    const raw = checkHandover(inShape(`\`\`\`text\n${own}\n\`\`\``), ROOT, everyone(ROOT));
+    const caught = raw.length === 1 && /placeholders/.test(raw[0].message);
+    if (!caught) failed += 1;
+    console.log(`  ${caught ? "PASS" : "FAIL"}  [MKT.HOOKS.438] known-bad: the template's own block sent with its placeholders is sent back${caught ? "" : ` — got ${JSON.stringify(raw)}`}`);
     const labelsOf = filled.split("\n").filter((line) => /^[a-z ]+:/.test(line)).map((line) => line.split(":")[0]);
     const passes = checkHandover(inShape(`\`\`\`text\n${filled}\n\`\`\``), ROOT, everyone(ROOT));
     const whole = labelsOf.join("|") === "continue|model|read first|pins|state|live now|done when|do not touch|open" && passes.length === 0;

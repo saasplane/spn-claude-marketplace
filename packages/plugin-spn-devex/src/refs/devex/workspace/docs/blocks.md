@@ -142,7 +142,7 @@ second an explaining page's.
 | **Skeleton of a built unit** | a unit made of parts a reader places, on a docs page | a `dg` skeleton, each part in its design-system name, and a line naming its showcase page | composites, widgets, containers, layouts and a page only; a single component has none | the page writer (571) |
 | `TREE` | a hierarchy easier read than drawn | a fence tagged `tree`, one path a line, a folder ending in `/`, its note after two spaces | paths and short notes, never sentences | `doc-check` (233, 238) |
 | `COMMAND` | something the reader runs, in a terminal or asks of the agent | a fence tagged `sh` (or `bash`), one command a line, `run=claude` after the tag for a step asked of the agent; in a guide, a step's command. Drawn in a frame: where it runs with a copy button, a quiet `$` never selected or copied, the step's What you see below | one command a line, never a script (a script stays `CODE`); its result is a line, not pasted output | the page script and `doc-check` |
-| `diff` fence | what a file says today and will say | a `diff` fence, `lang=ts` for its lines; the path stands in the sentence above it | a workstream's domain page, under *Proposed*, or a release's *For developers*; in the old shape an arc page, an approach page or a preview | the page writer (532) |
+| `diff` fence | what a file says today and will say | a `diff` fence, `lang=ts` for its lines; the path stands in the sentence above it | a workstream's domain page, under *Proposed*, its custom page, or a release's *For developers*; in the old shape an arc page, an approach page or a preview | the page writer (532) |
 | **Figure** | a shape: parts, a path, participants, data | a sentence before, the drawing, a caption after | drawn from a `dg` spec, or an authored asset (629) | `docs figure check` |
 | **Items** | a set of named things, no order | an item: name, line, facts | one line an item | the page writer (532) |
 | **Dataset** | the records of a dataset, kept by somebody else | `::dataset{source=… view=…}`, no body | not for a set of named things you write by hand (use items) | `doc-check` (733) |
@@ -199,7 +199,7 @@ A container opens on a line of three or more colons and closes on a line of the 
 | Code | a literal | a fence tagged with its language (`ts` · `json` · `yaml` · `sql` · `sh` · `diff` · `md` are coloured) |
 | File | code that is one file, or part of one | `ts file=<path>`, with `lines=a-b`, `mark=a-b`, `fold` |
 | Command | something the reader runs | a `sh` fence, one `$ command` a line, the result in the line under it, `run=claude` for a step asked of the agent |
-| Diff | today and proposed, on a workstream's domain page, or a release's *For developers* | a `diff` fence, `lang=md` for the lines' language; it takes no `file=`, so the sentence above names the path |
+| Diff | today and proposed, on a workstream's domain page or its custom page, or a release's *For developers* | a `diff` fence, `lang=md` for the lines' language; it takes no `file=`, so the sentence above names the path |
 | Tree | a hierarchy easier read than drawn | a `tree` fence, one path a line, a folder ending in `/`, a note after two spaces |
 | JSON | a data sample the reader may open | a `json inspect` fence |
 | Image | one picture | `![alt](assets/images/file.png "caption")` |
@@ -252,7 +252,7 @@ A page's own sections come from its `##` headings, and a site's one marketing se
 | `CALLOUT` | one thing must not be skimmed past: a rule, a warning or a note | ordinary explanation (use PARAGRAPH) or a decision still open (use CARD) | one sentence; a longer page kind allows three |
 | `FACTS` | a record needs a few labelled values read in one line, such as its status, owner and date | things compared down a column (use TABLE) or things with a title and a line each (use ITEMS) | a handful of pairs; a table cell's own facts stay on the cell |
 | `CODE` | the reader needs a literal read character by character: a contract, a manifest, a command's output | something the reader runs (use COMMAND) or what a file will become (use DIFF) | declarations only for a public shape; past 20 lines it folds with its first 10 showing |
-| `DIFF` | a file says one thing today and will say another, under *Proposed* on a workstream's domain page or in a release's *For developers* | a construct page or any page that states current truth (use CODE) | one file for each block |
+| `DIFF` | a file says one thing today and will say another, under *Proposed* on a workstream's domain page, on its custom page where a study compares, or in a release's *For developers* | a construct page or any page that states current truth (use CODE) | one file for each block |
 | `COMMAND` | the reader runs something in a terminal or asks the agent to | a script (use CODE) | one command a line, its result the line under it, never the whole output pasted |
 | `TREE` | a hierarchy of files and folders is easier read than drawn | the parts of something you build (use DIAGRAM) | paths and short notes, never sentences |
 | `JSON` | the reader may open a data sample that is too long to read inline | a public shape (use CODE) or a short value (use FACTS) | one document |
@@ -286,9 +286,9 @@ A page's own sections come from its `##` headings, and a site's one marketing se
 
 | Block | Where it is not taken | Why |
 | --- | --- | --- |
-| `DIFF` | any page but a workstream's domain page, a release, and the pages of an old workstream | every other page states what is true now |
+| `DIFF` | any page but a workstream's domain page and custom page, a release, and the pages of an old workstream | every other page states what is true now |
 | `SURFACE_UNIT` · `SURFACE_SCREEN` | a site of any repository but the one that builds the unit or the screen | the site draws the built code, and it holds only its own |
-| `SURFACE_UNIT` · `SURFACE_SCREEN` · `SURFACE_TREE` | a workstream's custom page | a design is a deliverable, so it stands on its domain's page |
+| `SURFACE_UNIT` · `SURFACE_SCREEN` | a workstream's custom page | a built unit or screen is a deliverable's, so it stands on its domain's page; a study may still draw a design with `SURFACE_TREE` |
 | `DATASET` · `ANALYTICS` | a page with no data behind it | there is nothing to draw |
 | `EXTENSION` | a site whose app does not have that kind | there is nothing that draws it |
 | any block but the hero and the doors | the home page of a Surface site | what the site holds is told on the pages behind the doors |

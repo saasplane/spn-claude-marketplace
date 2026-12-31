@@ -2431,7 +2431,7 @@ Nothing above is enforced by good intentions. Every transition that can be check
 | an answered card shown on a preview (its `shownIn`) whose arc's notes did not move is named once, as a note and not a refusal, and a proposed arc carries no review point to a later row of itself | `stop.ts`, when a turn ends |
 | a page published without being asked is met by a reminder, never a refusal | `pretooluse.ts`, on a publish |
 | a page that links its stylesheet from outside is refused on a publish, and the refusal names `docs styles bundle` | `pretooluse.ts`, on a publish |
-| a reply that passes work on carries a handover block with all nine labels and no `{{…}}` left, once while the rows have not moved, and names each open card | `stop.ts`, when a turn ends |
+| a reply that passes work on carries a handover block with all nine labels and no `{…}` of the template left, once while the rows have not moved, and names each open card | `stop.ts`, when a turn ends |
 | while a row is in progress, only a finding about the reply sends the agent back, and the rest is found again when it waits | `stop.ts`, when a turn ends |
 | the short rules are in the agent's context from the first turn | `orientation.ts`, at session start |
 | what landed, said out loud | `closed.ts`, after the folder moves |

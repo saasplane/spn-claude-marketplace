@@ -577,11 +577,10 @@ number or a release name, such as *N116* or *R2*, that the same sentence does no
 workstream's number that opens its `h1` comes from the folder's name, and it is not part of the
 Title: the Title is the page's name, the same words as the rail title.
 
-**A page template holds only its structure** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check).
-Its sections in order with their ids, the slots an author fills (`{{…}}`), the blocks it may reach
-for, the two lines that load the shared stylesheet and script, and one comment at the top naming the
-chapter sections that govern it. **The
-rules for filling it are stated here and in the chapter, never in the template** — what each level
+**A page template is one head and the clean page below it** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check).
+The head's `agentInstructions` says how this page is prepared; the body holds its headings and its
+`{placeholders}`, and one comment above the head names the chapter sections that govern it. **The
+rules of every page are stated here and in the chapter, never in the template** — what each level
 holds, the approved mastheads, the poor examples and the check before saving. A rule written into a
 template is a second copy that a reader takes for that kind's rule alone.
 
