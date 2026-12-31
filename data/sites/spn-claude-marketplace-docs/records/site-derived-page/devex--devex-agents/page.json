@@ -2,8 +2,8 @@
   "code": "DEVEX_AGENTS",
   "slug": "agents",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-31T06:03:24.000Z",
+  "updatedAt": "2026-12-31T06:03:24.000Z",
   "name": "Agents",
   "mtype": "SEAT",
   "categoryCode": "DEVEX",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/01-devex/03-agents.md",
-      "seen": "eca8b75d66b57b4aba330368e470ebf9541cc4de"
+      "seen": "ce4d9c57c3b8adb00663ab85639b6b0ca1103325"
     },
     {
       "path": "docs/03-behaviors/01-devex/03-agents.md",
@@ -464,9 +464,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "read-only-promise-where-a-read-only-promise-is-actually-bound",
+        "id": "read-only-promise",
         "level": 3,
-        "text": "Read-only promise — Where a read-only promise is actually bound"
+        "text": "Read-only promise"
       },
       {
         "mtype": "PARAGRAPH",
@@ -537,9 +537,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "lens-file-what-one-lens-file-says",
+        "id": "lens-file",
         "level": 3,
-        "text": "Lens file — What one lens file says"
+        "text": "Lens file"
       },
       {
         "mtype": "PARAGRAPH",
@@ -547,9 +547,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "wearing-and-convening-wearing-and-convening-are-different-acts",
+        "id": "wearing-and-convening",
         "level": 3,
-        "text": "Wearing and convening — Wearing and convening are different acts"
+        "text": "Wearing and convening"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Wearing and convening are different acts."
       },
       {
         "mtype": "PARAGRAPH",
@@ -557,9 +561,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "audience-names-the-lens-names-are-also-the-audience-a-document-declares",
+        "id": "audience-names",
         "level": 3,
-        "text": "Audience names — The lens names are also the audience a document declares"
+        "text": "Audience names"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The lens names are also the audience a document declares."
       },
       {
         "mtype": "PARAGRAPH",
@@ -567,9 +575,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "lens-regeneration-a-lens-is-regenerated-never-argued-with",
+        "id": "lens-regeneration",
         "level": 3,
-        "text": "Lens regeneration — A lens is regenerated, never argued with"
+        "text": "Lens regeneration"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A lens is regenerated, never argued with."
       },
       {
         "mtype": "PARAGRAPH",
@@ -577,9 +589,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "reviewer-never-edits-a-reviewer-that-edits-has-stopped-reviewing",
+        "id": "reviewer-never-edits",
         "level": 3,
-        "text": "Reviewer never edits — A reviewer that edits has stopped reviewing"
+        "text": "Reviewer never edits"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A reviewer that edits has stopped reviewing."
       },
       {
         "mtype": "PARAGRAPH",
@@ -587,9 +603,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "briefs-a-brief-points-at-a-rule-and-never-invents-one",
+        "id": "briefs",
         "level": 3,
-        "text": "Briefs — A brief points at a rule and never invents one"
+        "text": "Briefs"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A brief points at a rule and never invents one."
       },
       {
         "mtype": "PARAGRAPH",
@@ -772,7 +792,7 @@
                 },
                 {
                   "mtype": "TEXT",
-                  "text": " § When an edit becomes behaviour"
+                  "text": " § When edits apply"
                 }
               ],
               "facts": [],
@@ -811,8 +831,8 @@
               "textParts": [
                 {
                   "mtype": "LINK",
-                  "text": "Agents · Where a read-only promise is actually bound",
-                  "href": "/devex/agents#read-only-promise-where-a-read-only-promise-is-actually-bound"
+                  "text": "Agents · Read-only promise",
+                  "href": "/devex/agents#read-only-promise"
                 }
               ],
               "facts": [],

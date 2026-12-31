@@ -2,8 +2,8 @@
   "code": "APPS_HOOKS",
   "slug": "hooks",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-30T13:55:29.000Z",
-  "updatedAt": "2026-12-30T13:55:29.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "Hooks",
   "mtype": "SEAT",
   "categoryCode": "APPS",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/03-apps/02-hooks.md",
-      "seen": "562480519ceb102e3e52ce3e68cdfa60cb232b24"
+      "seen": "a8c486a43b54fd831b01d391d4da54256b3a2640"
     },
     {
       "path": "docs/03-behaviors/03-apps/02-hooks.md",
@@ -315,9 +315,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "one-moment-one-moment-and-why-the-others-are-not-claimed",
+        "id": "one-moment",
         "level": 3,
-        "text": "One moment — One moment, and why the others are not claimed"
+        "text": "One moment"
       },
       {
         "mtype": "PARAGRAPH",
@@ -325,9 +325,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "matcher-the-matcher-is-the-first-and-cheapest-filter",
+        "id": "matcher",
         "level": 3,
-        "text": "Matcher — The matcher is the first and cheapest filter"
+        "text": "Matcher"
       },
       {
         "mtype": "PARAGRAPH",
@@ -335,9 +335,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "one-entry-one-entry-and-the-saving-that-comes-from-it",
+        "id": "one-entry",
         "level": 3,
-        "text": "One entry — One entry, and the saving that comes from it"
+        "text": "One entry"
       },
       {
         "mtype": "PARAGRAPH",
@@ -345,9 +345,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "timeout-the-timeout-is-the-plugin-s-promise-back-to-the-session",
+        "id": "timeout",
         "level": 3,
-        "text": "Timeout — The timeout is the plugin's promise back to the session"
+        "text": "Timeout"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The timeout is the plugin's promise back to the session."
       },
       {
         "mtype": "PARAGRAPH",
@@ -355,9 +359,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "per-write-resolution-what-runs-is-resolved-per-write-never-listed",
+        "id": "per-write-resolution",
         "level": 3,
-        "text": "Per-write resolution — What runs is resolved per write, never listed"
+        "text": "Per-write resolution"
       },
       {
         "mtype": "PARAGRAPH",
@@ -378,9 +382,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "plugin-root-the-wiring-names-the-plugin-root-never-a-checkout",
+        "id": "plugin-root",
         "level": 3,
-        "text": "Plugin root — The wiring names the plugin root, never a checkout"
+        "text": "Plugin root"
       },
       {
         "mtype": "PARAGRAPH",
@@ -555,7 +559,7 @@
                 },
                 {
                   "mtype": "TEXT",
-                  "text": " § When an edit becomes behaviour"
+                  "text": " § When edits apply"
                 }
               ],
               "facts": [],

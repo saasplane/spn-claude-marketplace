@@ -2,8 +2,8 @@
   "code": "DEVEX_HOOKS",
   "slug": "hooks",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-31T06:03:24.000Z",
+  "updatedAt": "2026-12-31T06:03:24.000Z",
   "name": "Hooks",
   "mtype": "SEAT",
   "categoryCode": "DEVEX",
@@ -33,11 +33,11 @@
   "restates": [
     {
       "path": "docs/02-constructs/01-devex/02-hooks.md",
-      "seen": "9f59c49859bda6eb65e4e3b8228472c7a6cb63b8"
+      "seen": "449dfe2f85197e4535ff24ec46f9539f3ccc57a1"
     },
     {
       "path": "docs/03-behaviors/01-devex/02-hooks.md",
-      "seen": "74fa44d549c7f16b7714eda805f78f000cbceb83"
+      "seen": "17fb655283a205fc2d00963e684c00c357786f1e"
     }
   ],
   "body": {
@@ -682,9 +682,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "before-a-call-a-call-about-to-run",
+        "id": "before-a-call",
         "level": 3,
-        "text": "Before a call — A call about to run"
+        "text": "Before a call"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A call is about to run."
       },
       {
         "mtype": "PARAGRAPH",
@@ -692,9 +696,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "after-a-command-a-shell-command-that-finished",
+        "id": "after-a-command",
         "level": 3,
-        "text": "After a command — A shell command that finished"
+        "text": "After a command"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A shell command has finished."
       },
       {
         "mtype": "PARAGRAPH",
@@ -702,9 +710,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "before-a-stop-a-turn-about-to-end",
+        "id": "before-a-stop",
         "level": 3,
-        "text": "Before a stop — A turn about to end"
+        "text": "Before a stop"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A turn is about to end."
       },
       {
         "mtype": "PARAGRAPH",
@@ -813,9 +825,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "payload-the-payload-and-what-a-hook-reads-from-it",
+        "id": "payload",
         "level": 3,
-        "text": "Payload — The payload, and what a hook reads from it"
+        "text": "Payload"
       },
       {
         "mtype": "PARAGRAPH",
@@ -836,9 +848,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "verdict-the-verdict-is-a-return-value",
+        "id": "verdict",
         "level": 3,
-        "text": "Verdict — The verdict is a return value"
+        "text": "Verdict"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The verdict is a return value."
       },
       {
         "mtype": "PARAGRAPH",
@@ -885,9 +901,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "one-process-one-process-and-the-order-inside-it",
+        "id": "one-process",
         "level": 3,
-        "text": "One process — One process, and the order inside it"
+        "text": "One process"
       },
       {
         "mtype": "PARAGRAPH",
@@ -971,9 +987,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "dispatcher-refusal-the-dispatcher-s-own-refusal",
+        "id": "dispatcher-refusal",
         "level": 3,
-        "text": "Dispatcher refusal — The dispatcher's own refusal"
+        "text": "Dispatcher refusal"
       },
       {
         "mtype": "PARAGRAPH",
@@ -981,9 +997,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "run-cost-measuring-what-a-run-cost",
+        "id": "run-cost",
         "level": 3,
-        "text": "Run cost — Measuring what a run cost"
+        "text": "Run cost"
       },
       {
         "mtype": "PARAGRAPH",
@@ -991,9 +1007,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "exit-zero-every-moment-exits-zero",
+        "id": "exit-zero",
         "level": 3,
-        "text": "Exit zero — Every moment exits zero"
+        "text": "Exit zero"
       },
       {
         "mtype": "PARAGRAPH",
@@ -1155,7 +1171,7 @@
                 },
                 {
                   "mtype": "TEXT",
-                  "text": " § When an edit becomes behaviour"
+                  "text": " § When edits apply"
                 }
               ],
               "facts": [],
@@ -1208,7 +1224,7 @@
           ],
           [
             {
-              "text": "Hooks in spn-devex · The short rules are printed once, at session start",
+              "text": "Hooks in spn-devex · Short rules",
               "facts": [],
               "blocks": []
             },
@@ -1225,7 +1241,7 @@
           ],
           [
             {
-              "text": "Hooks in spn-devex · A verdict is a return value",
+              "text": "Hooks in spn-devex · Returned verdicts",
               "facts": [],
               "blocks": []
             },
@@ -1242,7 +1258,7 @@
           ],
           [
             {
-              "text": "Hooks in spn-devex · A handover block is asked for once",
+              "text": "Hooks in spn-devex · Handover block",
               "facts": [],
               "blocks": []
             },
@@ -1277,7 +1293,7 @@
           ],
           [
             {
-              "text": "Hooks in spn-devex · While a row is in progress, only a finding about the reply sends the agent back",
+              "text": "Hooks in spn-devex · Findings during work",
               "facts": [],
               "blocks": []
             },
@@ -1297,8 +1313,8 @@
               "textParts": [
                 {
                   "mtype": "LINK",
-                  "text": "Hooks · The dispatcher's own refusal",
-                  "href": "/devex/hooks#dispatcher-refusal-the-dispatcher-s-own-refusal"
+                  "text": "Hooks · Dispatcher refusal",
+                  "href": "/devex/hooks#dispatcher-refusal"
                 }
               ],
               "facts": [],

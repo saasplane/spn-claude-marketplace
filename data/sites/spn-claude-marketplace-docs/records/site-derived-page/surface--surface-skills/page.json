@@ -2,8 +2,8 @@
   "code": "SURFACE_SKILLS",
   "slug": "skills",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-27T12:38:58.000Z",
-  "updatedAt": "2026-12-27T12:38:58.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "Skills",
   "mtype": "SEAT",
   "categoryCode": "SURFACE",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/02-surface/03-skills.md",
-      "seen": "feeb08b2c11682d236abe1cab515ad41b5036b94"
+      "seen": "8cd0291626d6ce6c7ea9de76c6e9c9e40f603fab"
     },
     {
       "path": "docs/03-behaviors/02-surface/03-skills.md",
@@ -379,9 +379,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "page-first-the-skill-states-a-page-before-its-code-is-written",
+        "id": "page-first",
         "level": 3,
-        "text": "Page first — the skill states a page before its code is written"
+        "text": "Page first"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The skill states a page before its code is written."
       },
       {
         "mtype": "PARAGRAPH",
@@ -402,9 +406,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "stackless-steps-a-step-that-names-no-stack-stays-in-the-skill-s-own-folder",
+        "id": "stackless-steps",
         "level": 3,
-        "text": "Stackless steps — a step that names no stack stays in the skill's own folder"
+        "text": "Stackless steps"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A step that names no stack stays in the skill's own folder."
       },
       {
         "mtype": "PARAGRAPH",
@@ -425,9 +433,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "ideate-stage-the-skill-serves-the-ideate-stage",
+        "id": "ideate-stage",
         "level": 3,
-        "text": "Ideate stage — the skill serves the ideate stage"
+        "text": "Ideate stage"
       },
       {
         "mtype": "PARAGRAPH",
@@ -453,9 +461,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "builder-and-partner-one-skill-serves-the-builder-and-a-partner-alike",
+        "id": "builder-and-partner",
         "level": 3,
-        "text": "Builder and partner — one skill serves the builder and a partner alike"
+        "text": "Builder and partner"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "One skill serves the builder and a partner alike."
       },
       {
         "mtype": "PARAGRAPH",
@@ -463,9 +475,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "skill-stamp-a-skill-carries-a-stamp-so-a-chapter-it-fell-behind-can-say-so",
+        "id": "skill-stamp",
         "level": 3,
-        "text": "Skill stamp — a skill carries a stamp, so a chapter it fell behind can say so"
+        "text": "Skill stamp"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A skill carries a stamp, so a chapter it fell behind can say so."
       },
       {
         "mtype": "PARAGRAPH",
@@ -716,7 +732,7 @@
                 },
                 {
                   "mtype": "TEXT",
-                  "text": " § When an edit becomes behaviour"
+                  "text": " § When edits apply"
                 }
               ],
               "facts": [],

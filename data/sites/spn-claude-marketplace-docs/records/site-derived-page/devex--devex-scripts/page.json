@@ -2,8 +2,8 @@
   "code": "DEVEX_SCRIPTS",
   "slug": "scripts",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-31T06:28:22.000Z",
+  "updatedAt": "2026-12-31T06:28:22.000Z",
   "name": "Scripts",
   "mtype": "SEAT",
   "categoryCode": "DEVEX",
@@ -33,11 +33,11 @@
   "restates": [
     {
       "path": "docs/02-constructs/01-devex/05-scripts.md",
-      "seen": "9f9180daa8ee368861be4c83630549f5000959b4"
+      "seen": "0f6256426f98b903b0cb00e47bdd267241e1e714"
     },
     {
       "path": "docs/03-behaviors/01-devex/05-scripts.md",
-      "seen": "d6b089cea63d7b7598e14965d5df3663f8c74772"
+      "seen": "93fef97e5cf55f0a7e0677100f9b2b82c8d593c2"
     }
   ],
   "body": {
@@ -581,9 +581,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "four-folders-the-four-folders-and-what-reaches-each",
+        "id": "four-folders",
         "level": 3,
-        "text": "Four folders — The four folders, and what reaches each"
+        "text": "Four folders"
       },
       {
         "mtype": "PARAGRAPH",
@@ -641,9 +641,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "check-header-a-check-is-a-file-and-its-header-names-its-source",
+        "id": "check-header",
         "level": 3,
-        "text": "Check header — A check is a file, and its header names its source"
+        "text": "Check header"
       },
       {
         "mtype": "PARAGRAPH",
@@ -664,9 +664,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "route-refusal-refusing-a-whole-route-beats-listing-the-safe-ones",
+        "id": "route-refusal",
         "level": 3,
-        "text": "Route refusal — Refusing a whole route beats listing the safe ones"
+        "text": "Route refusal"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Refusing a whole route beats listing the safe ones."
       },
       {
         "mtype": "PARAGRAPH",
@@ -674,9 +678,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "speaking-checks-some-checks-speak-and-never-refuse",
+        "id": "speaking-checks",
         "level": 3,
-        "text": "Speaking checks — Some checks speak and never refuse"
+        "text": "Speaking checks"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Some checks speak and never refuse."
       },
       {
         "mtype": "PARAGRAPH",
@@ -684,9 +692,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "fragments-a-fragment-cannot-answer-a-question-about-a-tree",
+        "id": "fragments",
         "level": 3,
-        "text": "Fragments — A fragment cannot answer a question about a tree"
+        "text": "Fragments"
       },
       {
         "mtype": "PARAGRAPH",
@@ -707,9 +715,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "workspace-gates-the-workspace-gates-ask-for-accounting-not-completion",
+        "id": "workspace-gates",
         "level": 3,
-        "text": "Workspace gates — The workspace gates ask for accounting, not completion"
+        "text": "Workspace gates"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The workspace gates ask for accounting, not completion."
       },
       {
         "mtype": "PARAGRAPH",
@@ -717,9 +729,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "check-bars-the-bars-a-check-measures-come-from-a-rule-never-from-the-corpus",
+        "id": "check-bars",
         "level": 3,
-        "text": "Check bars — The bars a check measures come from a rule, never from the corpus"
+        "text": "Check bars"
       },
       {
         "mtype": "PARAGRAPH",
@@ -727,9 +739,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "tools-by-name-a-tool-is-reached-by-name-and-grades-what-it-finds",
+        "id": "tools-by-name",
         "level": 3,
-        "text": "Tools by name — A tool is reached by name, and grades what it finds"
+        "text": "Tools by name"
       },
       {
         "mtype": "PARAGRAPH",
@@ -737,9 +749,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "shared-check-one-file-serves-the-write-time-check-and-the-sweep",
+        "id": "shared-check",
         "level": 3,
-        "text": "Shared check — One file serves the write-time check and the sweep"
+        "text": "Shared check"
       },
       {
         "mtype": "PARAGRAPH",
@@ -747,9 +759,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "jobs-a-job-not-a-flag",
+        "id": "jobs",
         "level": 3,
-        "text": "Jobs — A job, not a flag"
+        "text": "Jobs"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A tool takes a job, not a flag."
       },
       {
         "mtype": "PARAGRAPH",
@@ -757,9 +773,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "lookalike-questions-two-questions-that-look-alike-and-are-not",
+        "id": "lookalike-questions",
         "level": 3,
-        "text": "Lookalike questions — Two questions that look alike and are not"
+        "text": "Lookalike questions"
       },
       {
         "mtype": "PARAGRAPH",
@@ -767,9 +783,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "silent-absence-silence-where-the-input-is-absent",
+        "id": "silent-absence",
         "level": 3,
-        "text": "Silent absence — Silence where the input is absent"
+        "text": "Silent absence"
       },
       {
         "mtype": "PARAGRAPH",
@@ -777,9 +793,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "script-prover-a-tool-that-proves-the-other-scripts",
+        "id": "script-prover",
         "level": 3,
-        "text": "Script prover — A tool that proves the other scripts"
+        "text": "Script prover"
       },
       {
         "mtype": "PARAGRAPH",
@@ -787,9 +803,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "candidate-reporter-a-tool-that-reports-candidates-rather-than-verdicts",
+        "id": "candidate-reporter",
         "level": 3,
-        "text": "Candidate reporter — A tool that reports candidates rather than verdicts"
+        "text": "Candidate reporter"
       },
       {
         "mtype": "PARAGRAPH",
@@ -797,9 +813,304 @@
       },
       {
         "mtype": "HEADING",
-        "id": "writing-tool-a-tool-that-writes-rather-than-reports",
+        "id": "workstream-commands",
         "level": 3,
-        "text": "Writing tool — A tool that writes rather than reports"
+        "text": "Workstream commands"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The commands under "
+          },
+          {
+            "mtype": "CODE",
+            "text": "commands/workstream/"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " are the one writer of a workstream's records, so you never edit a record by hand. A command refuses what the records do not allow, such as an order that lands with its review undone, and it writes nothing when it refuses. You type each one as "
+          },
+          {
+            "mtype": "CODE",
+            "text": "spn-devex workstream <group> <action>"
+          },
+          {
+            "mtype": "TEXT",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "mtype": "TABLE",
+        "columns": [
+          {
+            "code": "group",
+            "title": "Group"
+          },
+          {
+            "code": "what-you-do-with-it",
+            "title": "What you do with it"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "open"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "state"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "close"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "status"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "open a workstream, move it between open, paused and backlog, close it, and read where everything stands",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "overview"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "page"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "deliverable"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "sample"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "write what the workstream is for, its domain pages, what each page delivers, and the samples of a deliverable",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "decision"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "finding"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "correction"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "fact"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "record a question and its answer, a lens's finding, a correction of yours and a fact read from a source",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "change"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "open a change from answered decisions, or record an ask before they are answered",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "order"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "add a repository's order to a change, claim it, carry its steps, write the helper's brief and fold the report",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "release"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "plan a release of landed changes, approve it with each change's proof, and ship it",
+              "facts": [],
+              "blocks": []
+            }
+          ],
+          [
+            {
+              "textParts": [
+                {
+                  "mtype": "CODE",
+                  "text": "go"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "todo"
+                },
+                {
+                  "mtype": "TEXT",
+                  "text": " · "
+                },
+                {
+                  "mtype": "CODE",
+                  "text": "handover"
+                }
+              ],
+              "facts": [],
+              "blocks": []
+            },
+            {
+              "text": "print the release plan, hold and resume running orders, list what is left and write the handover",
+              "facts": [],
+              "blocks": []
+            }
+          ]
+        ],
+        "foot": []
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "The commands "
+          },
+          {
+            "mtype": "CODE",
+            "text": "arc"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", "
+          },
+          {
+            "mtype": "CODE",
+            "text": "row"
+          },
+          {
+            "mtype": "TEXT",
+            "text": ", "
+          },
+          {
+            "mtype": "CODE",
+            "text": "rows"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " and "
+          },
+          {
+            "mtype": "CODE",
+            "text": "sheet"
+          },
+          {
+            "mtype": "TEXT",
+            "text": " serve a workstream of the old shape, which is kept until it is archived."
+          }
+        ]
+      },
+      {
+        "mtype": "HEADING",
+        "id": "writing-tool",
+        "level": 3,
+        "text": "Writing tool"
       },
       {
         "mtype": "PARAGRAPH",
@@ -807,9 +1118,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "page-producer-a-tool-produces-the-pages-and-the-page-s-own-shape-belongs-to-the-book",
+        "id": "page-producer",
         "level": 3,
-        "text": "Page producer — A tool produces the pages, and the page's own shape belongs to the book"
+        "text": "Page producer"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The page's own shape belongs to the book."
       },
       {
         "mtype": "PARAGRAPH",

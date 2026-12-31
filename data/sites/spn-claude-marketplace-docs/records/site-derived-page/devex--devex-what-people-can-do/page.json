@@ -9,12 +9,12 @@
   "categoryCode": "DEVEX",
   "language": "en-US",
   "title": "Behaviors in spn-devex",
-  "description": "What you can count on from spn-devex: 856 behaviors, 9 proven, 847 planned.",
+  "description": "What you can count on from spn-devex: 885 behaviors, 10 proven, 875 planned.",
   "tagCodes": [],
   "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
-  "readingMinutes": 61,
+  "readingMinutes": 63,
   "keywords": [],
   "lenses": [
     "ARCHITECT",
@@ -32,7 +32,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/02-hooks.md",
-      "seen": "74fa44d549c7f16b7714eda805f78f000cbceb83"
+      "seen": "17fb655283a205fc2d00963e684c00c357786f1e"
     },
     {
       "path": "docs/03-behaviors/01-devex/03-agents.md",
@@ -40,11 +40,11 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/04-skills.md",
-      "seen": "a4fe781344cbbd0b6d10b2f67fbceb91113d6ab1"
+      "seen": "888793f111be7b4a2d806a57d60f48c2609dee1d"
     },
     {
       "path": "docs/03-behaviors/01-devex/05-scripts.md",
-      "seen": "d6b089cea63d7b7598e14965d5df3663f8c74772"
+      "seen": "93fef97e5cf55f0a7e0677100f9b2b82c8d593c2"
     },
     {
       "path": "docs/03-behaviors/01-devex/06-refs.md",
@@ -66,7 +66,7 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "9 proven, 843 planned, 4 pending; the newest stamp is 2026-12-20."
+            "text": "10 proven, 870 planned, 5 pending; the newest stamp is 2026-12-31."
           }
         ]
       },
@@ -700,16 +700,16 @@
         "size": "MD",
         "items": [
           {
-            "title": "Backend Developer · 157 promises",
+            "title": "Backend Developer · 158 promises",
             "isOpen": true,
             "facts": [
               {
                 "mtype": "PROGRESS",
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
-                "value": 2,
-                "max": 157,
-                "text": "2/157",
+                "value": 3,
+                "max": 158,
+                "text": "3/158",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -4190,7 +4190,7 @@
                     {
                       "text": "Be refused a long subsection heading",
                       "id": "MKT.HOOKS.137",
-                      "description": "Page-title refuses an h3 or h4, or a markdown ### heading, past five words or holding a comma; an h2 and a short topic name are not judged",
+                      "description": "Page-title refuses an h3 or h4, or a markdown ### heading, past four words or holding a comma; an h2 and a short topic name are not judged",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -8677,6 +8677,54 @@
                       "facts": [],
                       "blocks": []
                     }
+                  ],
+                  [
+                    {
+                      "text": "Open the first window after workspace init and be asked where to start",
+                      "id": "MKT.HOOKS.535",
+                      "description": "The start offers three choices, a new platform, an existing one or a look around, while the workspace holds only the organization's own repositories and no workstream; with the organization's workstream open it says so and goes on from the first unanswered section; once a product has a repository it is an ordinary session, and the workstreams kept as records are counted and named",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.535"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Success",
+                          "color": "SUCCESS",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "2026-12-31",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
                   ]
                 ],
                 "foot": []
@@ -8684,7 +8732,7 @@
             ]
           },
           {
-            "title": "Engineering Leader · 127 promises",
+            "title": "Engineering Leader · 132 promises",
             "isOpen": false,
             "facts": [
               {
@@ -8692,8 +8740,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 0,
-                "max": 127,
-                "text": "0/127",
+                "max": 132,
+                "text": "0/132",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -9117,7 +9165,7 @@
                   ],
                   [
                     {
-                      "text": "Be warned about a handover whose values start in different columns",
+                      "text": "Be warned about a handover of an arc whose values start in different columns",
                       "id": "MKT.HOOKS.37",
                       "description": "The [handover] warning names the column that do not touch: sets, and a wrapped value indented to that column passes",
                       "titleFacts": [
@@ -14925,7 +14973,7 @@
                     {
                       "text": "Never have two heavy runs starve my machine",
                       "id": "MKT.HOOKS.661",
-                      "description": "Heavy-run reads the machine's processes before a proof, a release, a whole test run or a showcase build, and refuses it while another runs in any repository, naming the process; a narrowed run, a plan and a command that waits for the machine's lock pass",
+                      "description": "Heavy-run reads the machine's processes before a proof, a release, a whole test run or a showcase build, and refuses it while another runs in any repository, naming the process; while I have said the machine is free, one in another repository passes and a second in the same repository is still refused; a narrowed run, a plan and a command that waits for the machine's lock pass",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -15037,6 +15085,256 @@
                           "mtype": "CODE",
                           "label": "",
                           "text": "MKT.HOOKS.663"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Have the agent start from the todo list, and never from memory",
+                      "id": "MKT.HOOKS.664",
+                      "description": "The session start, and so the start after a compaction, prints for each OPEN workstream of the dataset how many orders are done, the next ones with what each waits on and its first open step, and the decisions no step carries, five of each and then a count",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.664"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Start a window that never lists a closed workstream as open",
+                      "id": "MKT.HOOKS.666",
+                      "description": "The session start, and the start after a compaction, read each workstream from the branch that holds it, or from develop once merged, with the reader workstream status uses, so an older copy beside another workstream is never what they say",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.666"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Never have a closed workstream decide what my prompt binds or how a turn ends",
+                      "id": "MKT.HOOKS.667",
+                      "description": "The prompt and the turn's end read the records the session start reads: a prompt binds no window to a workstream closed on develop, tells of no go of it, and at the turn's end none of its orders runs and none of its decisions is open, whatever the older copy in the checkout says",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.667"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Never have a closed workstream let a write or a full test run through",
+                      "id": "MKT.HOOKS.668",
+                      "description": "The checks before a write and before a full test run read the records the session start reads: an older copy in the checkout, whose order still runs or whose release is still approved, opens no repository and admits no full run, while a write into the dataset itself still passes",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.668"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Find what I decided in the list",
+                      "id": "MKT.HOOKS.665",
+                      "description": "The stop hook sends back, once, a reply whose turn answered a decision of an OPEN workstream that no change and step carries, to add it or to say why it needs no work",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.665"
                         },
                         {
                           "mtype": "BADGE",
@@ -15690,7 +15988,7 @@
                     {
                       "text": "Be told when a rail entry reads as a sentence",
                       "id": "MKT.HOOKS.511",
-                      "description": "Doc-check reads each heading a page's rail shows, a section's first h2 and every h3 with an id, by its words before the dash, and warns at four words and refuses at five; Name —  passes",
+                      "description": "Doc-check reads each heading a page's rail shows, a section's first h2 and every h3 with an id, and refuses one past four words before a dash",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -15743,7 +16041,7 @@
                     {
                       "text": "Be told of a long heading in a page a shell wrote",
                       "id": "MKT.HOOKS.512",
-                      "description": "Page-title is one rule for the Write and Edit hook and for a page read from disk: a heading past five words, or holding a comma, is named with its rule and the way out; the refusal prints as it did before the rule was shared; a topic name passes, a template slot is not a heading, and a page that is not there has nothing to find",
+                      "description": "Page-title is one rule for the Write and Edit hook and for a page read from disk: a heading past four words, or holding a comma, is named with its rule and the way out; the refusal prints as it did before the rule was shared; a topic name passes, a template slot is not a heading, and a page that is not there has nothing to find",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -15900,9 +16198,9 @@
                   ],
                   [
                     {
-                      "text": "Be told when a rail heading runs past three words",
+                      "text": "Be told when a rail heading runs past four words",
                       "id": "MKT.HOOKS.515",
-                      "description": "The state check names a page's rail heading past three words, with its rule",
+                      "description": "The state check names a page's rail heading past four words, with its rule",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -16099,7 +16397,7 @@
                     {
                       "text": "Be refused a site or sample page section that maps a set of records with no bound",
                       "id": "MKT.HOOKS.534",
-                      "description": "Dataset-cap refuses a write of a site page or a sample page whose section holds a ::dataset leaf, or an :::items block given a source, with no limit= of 24 or fewer, no filter= and no view=pager in the section, and tells a section taller than three screens of 900 px to split, as a note",
+                      "description": "Dataset-cap refuses a write of a site page or a sample page, or an edit that adds such a section to one, where a section holds a ::dataset leaf, or an :::items block given a source, with no limit= of 24 or fewer, no filter= and no view=pager in the section, and tells a section taller than three screens of 900 px to split, as a note",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -18695,6 +18993,155 @@
             ]
           },
           {
+            "title": "Partner Integrator · 2 promises",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "TOOLTIP",
+                "value": 0,
+                "max": 2,
+                "text": "0/2",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "factsPlacement": "END",
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Be asked at most three shape questions with their reasons and have the repositories recommended from the answers before any is made",
+                      "id": "MKT.SKILLS.29",
+                      "description": "The bootstrap skill asks how many teams will build, whether any team keeps its own repository, and whether infra material sits beside the estate, one at a time with the reason, and reads the recommendation back before any repository is made; 001 then makes the first product's repository with its concept and docs and no code, and the first build reads it before it asks anything",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SKILLS.29"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Have the skills write one design, assign every role and propose defaults",
+                      "id": "MKT.SKILLS.35",
+                      "description": "The design and implement skills write a page in real units once the contract exists, with no tree file; the ideate and bootstrap skills name the skills of each role and fill one nobody holds; the brief proposes defaults with their sources; the build skill makes a site only when its facts exist and opens it on a yes",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SKILLS.35"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
             "title": "Backend Developer · 1 promise",
             "isOpen": false,
             "facts": [
@@ -18895,107 +19342,6 @@
                 "foot": []
               }
             ]
-          },
-          {
-            "title": "Partner Integrator · 1 promise",
-            "isOpen": false,
-            "facts": [
-              {
-                "mtype": "PROGRESS",
-                "label": "Proven",
-                "labelDisplay": "TOOLTIP",
-                "value": 0,
-                "max": 1,
-                "text": "0/1",
-                "grading": {
-                  "better": "UP",
-                  "basis": "SHARE"
-                }
-              }
-            ],
-            "factsPlacement": "END",
-            "blocks": [
-              {
-                "mtype": "TABLE",
-                "columns": [
-                  {
-                    "code": "promise",
-                    "title": "Promise"
-                  },
-                  {
-                    "code": "tier",
-                    "title": "Tier",
-                    "wrap": false
-                  },
-                  {
-                    "code": "status",
-                    "title": "Status",
-                    "wrap": false
-                  },
-                  {
-                    "code": "stamped",
-                    "title": "Stamped",
-                    "width": {
-                      "value": 120,
-                      "unit": "PX",
-                      "min": 120
-                    },
-                    "wrap": false
-                  }
-                ],
-                "rows": [
-                  [
-                    {
-                      "text": "Be asked at most three shape questions with their reasons and have the repositories recommended from the answers before any is made",
-                      "id": "MKT.SKILLS.29",
-                      "description": "The bootstrap skill asks how many teams will build, whether any team keeps its own repository, and whether infra material sits beside the estate, one at a time with the reason, and reads the recommendation back before any repository is made",
-                      "titleFacts": [
-                        {
-                          "mtype": "CODE",
-                          "label": "",
-                          "text": "MKT.SKILLS.29"
-                        }
-                      ],
-                      "facts": [],
-                      "blocks": []
-                    },
-                    {
-                      "text": "",
-                      "titleFacts": [],
-                      "facts": [
-                        {
-                          "mtype": "CODE",
-                          "label": "",
-                          "text": "UNIT"
-                        }
-                      ],
-                      "blocks": []
-                    },
-                    {
-                      "text": "",
-                      "titleFacts": [],
-                      "facts": [
-                        {
-                          "mtype": "BADGE",
-                          "label": "Status",
-                          "text": "Planned",
-                          "color": "DEFAULT",
-                          "variant": "SUBTLE"
-                        }
-                      ],
-                      "blocks": []
-                    },
-                    {
-                      "text": "",
-                      "titleFacts": [],
-                      "facts": [],
-                      "blocks": []
-                    }
-                  ]
-                ],
-                "foot": []
-              }
-            ]
           }
         ]
       },
@@ -19030,7 +19376,7 @@
         "size": "MD",
         "items": [
           {
-            "title": "Engineering Leader · 238 promises",
+            "title": "Engineering Leader · 253 promises",
             "isOpen": true,
             "facts": [
               {
@@ -19038,8 +19384,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 1,
-                "max": 238,
-                "text": "1/238",
+                "max": 253,
+                "text": "1/253",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -19677,7 +20023,7 @@
                     {
                       "text": "Record which line of the docs took a decision",
                       "id": "MKT.SCRIPTS.748",
-                      "description": "Workstream decision answer --landed-in, decision land, decision state set … decided --landed-in and decision land store landedIn, and workstream close and go check refuse an answered question or a decided suggestion with none",
+                      "description": "Workstream decision land and decision state set … decided --landed-in store landedIn, and workstream close and go check refuse an answered question or a decided suggestion with none",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -19730,7 +20076,7 @@
                     {
                       "text": "Have a workstream's KPIs named from the workspace's one catalogue",
                       "id": "MKT.SCRIPTS.750",
-                      "description": "The KPI catalogue is read from the workspace repository's dataset folder through Support's file provider: the codes of both record types, a retired code marked retired, and a second read of the same dataset is the same catalogue; no workspace repository, no dataset or no provider package gives no catalogue",
+                      "description": "The KPI catalogue is read from the WORKSPACE_KPI records of the workspace repository's dataset through Support's file provider: one code for each record, a retired code marked retired, and a second read of the same dataset is the same catalogue; no workspace repository, no dataset or no provider package gives no catalogue, and the command that needs one says which it was",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -20362,9 +20708,9 @@
                   ],
                   [
                     {
-                      "text": "Be refused a close while a worktree of the workstream still stands",
+                      "text": "Be refused a close while a worktree of the workstream holds work no permanent branch has",
                       "id": "MKT.SCRIPTS.754",
-                      "description": "Workstream close refuses while a worktree stands in .worktrees//, whether it holds uncommitted changes, holds commits no remote branch has, or is merged and clean; the refusal names each worktree and spnutils workspace worktree remove , and nothing is removed or forced by the close",
+                      "description": "Workstream close refuses while a worktree in .worktrees// holds uncommitted changes, commits no remote branch has, or commits no permanent branch holds; the refusal names each worktree and spnutils workspace worktree remove , and nothing is removed or forced. A clean and merged set does not hold the close, and a refused close removes none",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -20524,6 +20870,208 @@
                           "mtype": "BADGE",
                           "label": "Promise",
                           "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "See one todo list of a workstream",
+                      "id": "MKT.SCRIPTS.811",
+                      "description": "Workstream todo  prints its orders in the order they run, each with its steps ticked or open, what each waits on, and the answered decisions no step carries, read from the records and writing nothing",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.811"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Have work start in its turn, and change the order by my words",
+                      "id": "MKT.SCRIPTS.812",
+                      "description": "Order claim and order take refuse an order while one it waits on has not landed; order after  --on |none --words changes what it waits on, keeps the words in the order's log, and refuses a change that leaves the orders waiting on each other",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.812"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be refused the arc shape's words in a record's own title or words",
+                      "id": "MKT.SCRIPTS.813",
+                      "description": "Workstream deliverable add|write, decision raise, order add and order step add refuse, writing nothing, a title, a summary or words that name an arc, a go part, function bands or a numbered row, naming the field and the word to use; a table's rows are an ordinary word, and a person's quoted words are never read",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.813"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Have no service asked about before my journey is finished in running pages",
+                      "id": "MKT.SCRIPTS.815",
+                      "description": "The layout data's service section waits on the gate, and the gate waits on the units and the checked dataset",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.815"
                         }
                       ],
                       "facts": [],
@@ -20768,7 +21316,7 @@
                     {
                       "text": "Open a change only from what was answered",
                       "id": "MKT.SCRIPTS.762",
-                      "description": "Workstream change open --impact ADDITIVE|BREAKING refuses a workstream the dataset does not hold (an old-shape folder too), a decision that is not ANSWERED, a decision or a deliverable of another workstream, a missing impact and a KPI that is none of the workstream's Measures; change add writes an ask before its decisions are answered and change state set plans it on them; and change fix writes a fix change with its one order and the committing steps (WRITE, REVIEW, TEST, LAND)",
+                      "description": "Workstream change open --impact ADDITIVE|BREAKING refuses a workstream the dataset does not hold (an old-shape folder too), a decision that is not ANSWERED, a decision or a deliverable of another workstream, a missing impact, a missing --reach and a KPI that is none of the workstream's Measures; change add writes an ask before its decisions are answered and change state set plans it on them; and change fix writes a fix change with its one order and the committing steps (WRITE, REVIEW, TEST, LAND)",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -21129,7 +21677,7 @@
                     {
                       "text": "Write a record workstream whole from bootstrap's layout",
                       "id": "MKT.SCRIPTS.769",
-                      "description": "Workstream layout write|answer|change|decide|strike|check|show on a record workstream keep layout.json and its events beside the record, answer for answer as an arc-shaped workstream does, and print page add lines in place of arc edit lines",
+                      "description": "Workstream layout write|answer|change|decide|drop|check|show on a record workstream keep layout.json and its events beside the record, and print a page add line for each page of the part",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -21331,7 +21879,7 @@
                     {
                       "text": "Hand over from the records without a transcript",
                       "id": "MKT.SCRIPTS.773",
-                      "description": "Workstream handover  on a record prints and logs the orders running with their runners and the step each stands at, the decisions since the last handover, and the continue: and do not touch: lines the agent gives",
+                      "description": "Workstream handover  on a record prints and logs the open orders in the turn they run, the open decisions, the decisions in no step, the orders running with their runners and the step each stands at, the decisions since the last handover, the standing directions, the pins, the servers that are up, and the continue: and do not touch: lines the agent gives",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -21619,7 +22167,7 @@
                     {
                       "text": "Be refused the arc shape's words in a record workstream's text",
                       "id": "MKT.SCRIPTS.780",
-                      "description": "Workstream overview write and page add|write refuse, writing nothing, a body that uses arc, row, ideate arc, follow-ups arc, go part or function bands, or a Plan, Topic, Area, Lens or Progress heading, naming each by file and line with the word to use; words in a code block are not read",
+                      "description": "Workstream overview write and page add|write refuse, writing nothing, a body that uses arc, row, ideate arc, follow-ups arc, go part or function bands, or a Plan, Topic, Area, Lens or Progress heading, naming each by file and line with the word to use; #### Plan under Proposed stands on an Infra page alone, where it says what an apply does; words in a code block are not read",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -21976,6 +22524,554 @@
                           "mtype": "CODE",
                           "label": "",
                           "text": "MKT.SCRIPTS.790"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be refused a close while a tree still points into a local build of the workstream",
+                      "id": "MKT.SCRIPTS.819",
+                      "description": "Workstream close reads the builds from spnutils store show, takes those of this workstream and workspace, and refuses a pinned one naming the build, the tree and spnutils apps pins switch --to registry; a store it cannot read refuses too",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.819"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Have the close remove the workstream's local builds and no others",
+                      "id": "MKT.SCRIPTS.820",
+                      "description": "After the folder moves, workstream close lists the workstream's builds and runs spnutils store sweep --workstream ; with none it runs nothing, and an spnutils without the option leaves them and is never run without it",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.820"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Have the close remove what the workstream left on the machine",
+                      "id": "MKT.SCRIPTS.821",
+                      "description": "After the folder moves, workstream close runs spnutils workspace worktree remove  for a clean and merged set, and removes the workstream's folders under ~/.saasplane/cache/, those named for its folder or -review",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.821"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Keep what the close cannot be sure is the workstream's",
+                      "id": "MKT.SCRIPTS.822",
+                      "description": "A shared cache, another workstream's folder, a folder or set a running program uses, and a folder whose name says no workstream stay, as does everything where the running programs cannot be read; one line names what stayed and why, and no size is shown",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.822"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Have every pass an area owes stand as a step of the order",
+                      "id": "MKT.SCRIPTS.823",
+                      "description": "Order entry add adds a step for each pass owed by the area a file first falls in, read from the plugin's area table, the order cannot land while one is TODO, dropping one needs a reason, and a fix owes none",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.823"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be refused a done step that says nothing",
+                      "id": "MKT.SCRIPTS.824",
+                      "description": "Order step done refuses an empty or bare answer and a run or commit that does not exist, and records how it was checked and what was found",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.824"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Have a reply that claims more than the records hold sent back",
+                      "id": "MKT.SCRIPTS.825",
+                      "description": "The turn-end check sends a reply back once when it stops on a promise while a step waits, says ready or done without naming the open and dropped steps, or names more than three open decisions",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.825"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Leave an answered decision that needs no work out of the list",
+                      "id": "MKT.SCRIPTS.826",
+                      "description": "Decision no-work records a reason, a replaced decision owes nothing, and the close refuses any other answered decision that no step carries",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.826"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Drop a change or move it to another release by command",
+                      "id": "MKT.SCRIPTS.827",
+                      "description": "Change drop records the reason and stops its planned orders, refusing while one runs, and release move moves a change between planned releases",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.827"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Work on two open workstreams from one checkout",
+                      "id": "MKT.SCRIPTS.828",
+                      "description": "A command that names a workstream kept on another branch moves a clean devex checkout there and says so in one line; with uncommitted files a writing command changes nothing and names the branch and the command, and a reading one answers from the copy at hand and says so; a worktree set's checkout never moves",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.828"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Find a closed workstream on develop, and never an older copy of it",
+                      "id": "MKT.SCRIPTS.829",
+                      "description": "With no remote a close merges the branch into develop with a merge commit and keeps it, a conflict undoes only that merge and names the files, and with a remote the close merges nothing and names the pull request; a new workstream's branch starts from develop; workstream status reads each workstream from its own branch, or from develop once merged, and counts no dropped change as unshipped",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.829"
                         }
                       ],
                       "facts": [],
@@ -30482,7 +31578,7 @@
                     {
                       "text": "See every section of the foundation workstream before answering any",
                       "id": "MKT.SCRIPTS.622",
-                      "description": "Workstream layout write writes every section of bootstrap's layout data PENDING with what it needs and what it waits on, takes what the chat questions told as cited decisions, and prints the arc edit line for each arc",
+                      "description": "Workstream layout write writes every section of bootstrap's layout data PENDING with what it needs and what it waits on, takes what the chat questions told as cited decisions, and prints the page add line for each page, on the domain it belongs to",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -30777,7 +31873,7 @@
             ]
           },
           {
-            "title": "Editor · 88 promises",
+            "title": "Editor · 91 promises",
             "isOpen": false,
             "facts": [
               {
@@ -30785,8 +31881,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 3,
-                "max": 88,
-                "text": "3/88",
+                "max": 91,
+                "text": "3/91",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -33796,6 +34892,155 @@
                   ],
                   [
                     {
+                      "text": "Not be asked for a head on the front page of a repository or a package",
+                      "id": "MKT.SCRIPTS.832",
+                      "description": "Docs audit check leaves out a README.md or CONCEPT.md outside docs/ that carries no spn:doc head; one in docs/, one whose head is broken, and any other document are read as before",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.832"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Show a Markdown sample on a page without it being read as the page",
+                      "id": "MKT.SCRIPTS.833",
+                      "description": "Docs audit check closes a fence only on a run of its own mark at least as long as the one that opened it, and reads no title or link inside a longer fence, or a link inside a code span; a link of the page's own prose is still read",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.833"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Be told when a capability page writes out a type the code already has",
+                      "id": "MKT.SCRIPTS.818",
+                      "description": "Docs audit check names the line and the type, on a capability page only; naming the type, using it, or declaring one the code lacks passes",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.818"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
                       "text": "Read the approach page's status bar on one line",
                       "id": "MKT.SCRIPTS.554",
                       "description": "An arc's count stays on the line of its title, and the bar's cells fill the row, so no cell sits lower than another and no blank stretch stands before Overall",
@@ -35624,7 +36869,7 @@
                     {
                       "text": "Be stopped from releasing a book with a fault",
                       "id": "MKT.SCRIPTS.211",
-                      "description": "The release stops, naming each fault, when the book check finds a mark it cannot read or a holder it does not know",
+                      "description": "The release stops, naming each fault, when the book check finds a mark it cannot read or a holder it does not know, or a plugin out of step with the book at origin/develop",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -38048,7 +39293,7 @@
             ]
           },
           {
-            "title": "Quality Engineer · 43 promises",
+            "title": "Quality Engineer · 44 promises",
             "isOpen": false,
             "facts": [
               {
@@ -38056,8 +39301,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 0,
-                "max": 43,
-                "text": "0/43",
+                "max": 44,
+                "text": "0/44",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -39131,6 +40376,54 @@
                           "label": "Status",
                           "text": "Planned",
                           "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Have a refresh read the organization from its records",
+                      "id": "MKT.SCRIPTS.817",
+                      "description": "Report refresh write reads the measures' catalogue, the teams, the products and each product's repositories from the workspace's records (WORKSPACE_CATALOGUE_METRIC, WORKSPACE_TEAM, WORKSPACE_PRODUCT, WORKSPACE_REPO), each in whichever dataset defines it, through Support's provider. A record type it cannot read is named in the run's notes, and no older file is read",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.817"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Pending",
+                          "color": "WARNING",
                           "variant": "SUBTLE"
                         }
                       ],
@@ -42331,7 +43624,7 @@
             ]
           },
           {
-            "title": "Partner Integrator · 8 promises",
+            "title": "Partner Integrator · 9 promises",
             "isOpen": false,
             "facts": [
               {
@@ -42339,8 +43632,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 0,
-                "max": 8,
-                "text": "0/8",
+                "max": 9,
+                "text": "0/9",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -42726,6 +44019,54 @@
                   ],
                   [
                     {
+                      "text": "Start in the record shape with my own organization's workstreams dataset",
+                      "id": "MKT.SCRIPTS.814",
+                      "description": "Workstream open in a workspace whose devex repository holds -workstreams, just made and with no record, writes a record of it and no old folder",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.814"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
                       "text": "Have my idea unfolded in the order my own words lead",
                       "id": "MKT.SCRIPTS.437",
                       "description": "The ideate and bootstrap skills each carry the seven steps of the day-zero order, in order, citing, and the ideate ref restates them",
@@ -42941,6 +44282,155 @@
                           "mtype": "CODE",
                           "label": "",
                           "text": "MKT.SCRIPTS.380"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ]
+                ],
+                "foot": []
+              }
+            ]
+          },
+          {
+            "title": "Delivery Engineer · 2 promises",
+            "isOpen": false,
+            "facts": [
+              {
+                "mtype": "PROGRESS",
+                "label": "Proven",
+                "labelDisplay": "TOOLTIP",
+                "value": 0,
+                "max": 2,
+                "text": "0/2",
+                "grading": {
+                  "better": "UP",
+                  "basis": "SHARE"
+                }
+              }
+            ],
+            "factsPlacement": "END",
+            "blocks": [
+              {
+                "mtype": "TABLE",
+                "columns": [
+                  {
+                    "code": "promise",
+                    "title": "Promise"
+                  },
+                  {
+                    "code": "tier",
+                    "title": "Tier",
+                    "wrap": false
+                  },
+                  {
+                    "code": "status",
+                    "title": "Status",
+                    "wrap": false
+                  },
+                  {
+                    "code": "stamped",
+                    "title": "Stamped",
+                    "width": {
+                      "value": 120,
+                      "unit": "PX",
+                      "min": 120
+                    },
+                    "wrap": false
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "text": "Write a fix's records on one branch, and never lose one between two",
+                      "id": "MKT.SCRIPTS.830",
+                      "description": "While a fix change is under way, every record of its workstream is written and committed on fix/-, and a command from the workstream's own branch moves there; once the fix has shipped or been dropped, the workstream's own branch first moves up to the fix branch and is the one again, with one line that says so",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.830"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Read every workstream from its branch and not wait for it before each tool call",
+                      "id": "MKT.SCRIPTS.831",
+                      "description": "What the branches hold is copied once for each state of them and of the uncommitted records, and kept in the git directory; the next read takes that copy, and an uncommitted record or a commit on another branch is read at once and never an older copy",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.831"
                         }
                       ],
                       "facts": [],

@@ -9,12 +9,12 @@
   "categoryCode": "SURFACE",
   "language": "en-US",
   "title": "Behaviors in spn-surface",
-  "description": "What you can count on from spn-surface: 86 behaviors, 0 proven, 86 planned.",
+  "description": "What you can count on from spn-surface: 87 behaviors, 0 proven, 87 planned.",
   "tagCodes": [],
   "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
-  "readingMinutes": 7,
+  "readingMinutes": 8,
   "keywords": [],
   "lenses": [
     "ARCHITECT",
@@ -39,7 +39,7 @@
     },
     {
       "path": "docs/03-behaviors/02-surface/04-scripts.md",
-      "seen": "33e9ec42f576f91ed1054c39b66e7dfcc374db8a"
+      "seen": "2cb93d86646a904c57990a0104e23dd8c74b6472"
     },
     {
       "path": "docs/03-behaviors/02-surface/05-refs.md",
@@ -57,7 +57,7 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "0 proven, 86 planned, 0 pending."
+            "text": "0 proven, 87 planned, 0 pending."
           }
         ]
       },
@@ -1174,7 +1174,7 @@
         "size": "MD",
         "items": [
           {
-            "title": "Web Developer · 66 promises",
+            "title": "Web Developer · 67 promises",
             "isOpen": true,
             "facts": [
               {
@@ -1182,8 +1182,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 0,
-                "max": 66,
-                "text": "0/66",
+                "max": 67,
+                "text": "0/67",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -4466,6 +4466,54 @@
                           "mtype": "CODE",
                           "label": "",
                           "text": "MKT.SCRIPTS.810"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Start a page's code from the plan I checked",
+                      "id": "MKT.SCRIPTS.816",
+                      "description": "Spn-surface plan write  --page  --out  --tests  writes the skeleton with each section in the plan's order and words, a hook with one reader for each name the plan reads, and the test the node's kind owes; a plan with a finding writes nothing, and no file that exists is overwritten",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.816"
                         }
                       ],
                       "facts": [],

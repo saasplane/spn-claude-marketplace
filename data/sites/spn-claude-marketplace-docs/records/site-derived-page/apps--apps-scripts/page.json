@@ -2,8 +2,8 @@
   "code": "APPS_SCRIPTS",
   "slug": "scripts",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-30T13:55:29.000Z",
-  "updatedAt": "2026-12-30T13:55:29.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "Scripts",
   "mtype": "SEAT",
   "categoryCode": "APPS",
@@ -14,7 +14,7 @@
   "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
-  "readingMinutes": 10,
+  "readingMinutes": 9,
   "keywords": [
     "gate",
     "subject",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/03-apps/04-scripts.md",
-      "seen": "53ad409f50393b01cec92d52e2aa535bea7461df"
+      "seen": "aa211f33735839946c175adf7fd1bb31802efa2c"
     },
     {
       "path": "docs/03-behaviors/03-apps/04-scripts.md",
@@ -443,9 +443,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "stackless-gate-the-gate-names-no-stack-and-that-is-what-it-is-for",
+        "id": "stackless-gate",
         "level": 3,
-        "text": "Stackless gate — The gate names no stack, and that is what it is for"
+        "text": "Stackless gate"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The gate names no stack, and that is what it is for."
       },
       {
         "mtype": "PARAGRAPH",
@@ -466,9 +470,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "unprovided-repository-a-repository-the-plugin-has-no-provider-for-is-left-alone",
+        "id": "unprovided-repository",
         "level": 3,
-        "text": "Unprovided repository — A repository the plugin has no provider for is left alone"
+        "text": "Unprovided repository"
       },
       {
         "mtype": "PARAGRAPH",
@@ -476,9 +480,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "subject-order-the-subjects-are-ordered-by-what-they-cost",
+        "id": "subject-order",
         "level": 3,
-        "text": "Subject order — The subjects are ordered by what they cost"
+        "text": "Subject order"
       },
       {
         "mtype": "PARAGRAPH",
@@ -486,9 +490,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "one-process-one-process-behind-the-entry",
+        "id": "one-process",
         "level": 3,
-        "text": "One process — One process behind the entry"
+        "text": "One process"
       },
       {
         "mtype": "PARAGRAPH",
@@ -496,9 +500,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "payload-shape-the-payload-shape-is-copied-never-imported",
+        "id": "payload-shape",
         "level": 3,
-        "text": "Payload shape — The payload shape is copied, never imported"
+        "text": "Payload shape"
       },
       {
         "mtype": "PARAGRAPH",
@@ -506,9 +510,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "applied-writes-a-source-file-is-read-with-the-write-already-applied",
+        "id": "applied-writes",
         "level": 3,
-        "text": "Applied writes — A source file is read with the write already applied"
+        "text": "Applied writes"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A source file is read with the write already applied."
       },
       {
         "mtype": "PARAGRAPH",
@@ -516,9 +524,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "stamp-the-stamp-is-computed-here-and-must-agree-with-the-other-copy-byte-for-byte",
+        "id": "stamp",
         "level": 3,
-        "text": "Stamp — The stamp is computed here, and must agree with the other copy byte for byte"
+        "text": "Stamp"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The stamp is computed here, and must agree with the other copy byte for byte."
       },
       {
         "mtype": "PARAGRAPH",
@@ -539,9 +551,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "register-header-a-register-is-found-by-its-header-never-by-a-path",
+        "id": "register-header",
         "level": 3,
-        "text": "Register header — A register is found by its header, never by a path"
+        "text": "Register header"
       },
       {
         "mtype": "PARAGRAPH",
@@ -549,9 +561,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "run-cells-two-cells-are-the-run-s-and-the-rest-are-a-person-s",
+        "id": "run-cells",
         "level": 3,
-        "text": "Run cells — Two cells are the run's and the rest are a person's"
+        "text": "Run cells"
       },
       {
         "mtype": "PARAGRAPH",
@@ -559,9 +571,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "tiers-run-a-run-speaks-only-for-the-tiers-it-ran",
+        "id": "tiers-run",
         "level": 3,
-        "text": "Tiers run — A run speaks only for the tiers it ran"
+        "text": "Tiers run"
       },
       {
         "mtype": "PARAGRAPH",
@@ -569,9 +581,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "run-artifact-it-reads-the-run-s-own-artifact-never-a-specification",
+        "id": "run-artifact",
         "level": 3,
-        "text": "Run artifact — It reads the run's own artifact, never a specification"
+        "text": "Run artifact"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "It reads the run's own artifact, never a specification."
       },
       {
         "mtype": "PARAGRAPH",
@@ -711,9 +727,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "closing-a-gap-a-row-s-gap-is-closed-by-the-chain-not-by-a-tool",
+        "id": "closing-a-gap",
         "level": 3,
-        "text": "Closing a gap — A row's gap is closed by the chain, not by a tool"
+        "text": "Closing a gap"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A row's gap is closed by the chain, not by a tool."
       },
       {
         "mtype": "PARAGRAPH",
@@ -721,9 +741,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "generators-a-generator-writes-a-list-nobody-could-keep-by-hand",
+        "id": "generators",
         "level": 3,
-        "text": "Generators — A generator writes a list nobody could keep by hand"
+        "text": "Generators"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A generator writes a list nobody could keep by hand."
       },
       {
         "mtype": "PARAGRAPH",
@@ -972,7 +996,7 @@
                 },
                 {
                   "mtype": "TEXT",
-                  "text": " § When an edit becomes behaviour"
+                  "text": " § When edits apply"
                 }
               ],
               "facts": [],

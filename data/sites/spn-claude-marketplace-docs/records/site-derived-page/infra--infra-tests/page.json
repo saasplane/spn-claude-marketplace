@@ -2,8 +2,8 @@
   "code": "INFRA_TESTS",
   "slug": "tests",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "Tests",
   "mtype": "SEAT",
   "categoryCode": "INFRA",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/04-infra/07-tests.md",
-      "seen": "a0e5268218a9c6b03bc137695adec21a119bec87"
+      "seen": "e8a7f058e94b3b5caf1094e6f9c20b87b61c548c"
     },
     {
       "path": "docs/03-behaviors/04-infra/07-tests.md",
@@ -477,9 +477,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "what-is-proven-what-is-proven-and-both-sides-of-every-rule",
+        "id": "what-is-proven",
         "level": 3,
-        "text": "What is proven — what is proven, and both sides of every rule"
+        "text": "What is proven"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Both sides of every rule are proven."
       },
       {
         "mtype": "PARAGRAPH",
@@ -505,9 +509,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "load-bearing-suite-the-suite-is-proven-load-bearing-not-merely-green",
+        "id": "load-bearing-suite",
         "level": 3,
-        "text": "Load-bearing suite — the suite is proven load-bearing, not merely green"
+        "text": "Load-bearing suite"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The suite is proven load-bearing, not merely green."
       },
       {
         "mtype": "PARAGRAPH",
@@ -515,9 +523,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "runner-the-runner-walks-and-it-judges-on-the-exit-code",
+        "id": "runner",
         "level": 3,
-        "text": "Runner — the runner walks, and it judges on the exit code"
+        "text": "Runner"
       },
       {
         "mtype": "PARAGRAPH",
@@ -534,9 +542,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "folder-counting-nothing-counts-folders-to-find-the-code",
+        "id": "folder-counting",
         "level": 3,
-        "text": "Folder counting — nothing counts folders to find the code"
+        "text": "Folder counting"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Nothing counts folders to find the code."
       },
       {
         "mtype": "PARAGRAPH",
@@ -580,9 +592,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "real-verdict-a-case-runs-the-real-process-and-reads-the-real-verdict",
+        "id": "real-verdict",
         "level": 3,
-        "text": "Real verdict — a case runs the real process and reads the real verdict"
+        "text": "Real verdict"
       },
       {
         "mtype": "PARAGRAPH",
@@ -590,9 +602,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "absences-what-is-absent-and-the-absence-is-the-statement",
+        "id": "absences",
         "level": 3,
-        "text": "Absences — what is absent, and the absence is the statement"
+        "text": "Absences"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The absence is the statement."
       },
       {
         "mtype": "PARAGRAPH",
@@ -634,9 +650,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "replayed-payloads-the-payload-a-case-replays-sits-beside-the-suites-once-per-event",
+        "id": "replayed-payloads",
         "level": 3,
-        "text": "Replayed payloads — the payload a case replays sits beside the suites, once per event"
+        "text": "Replayed payloads"
       },
       {
         "mtype": "PARAGRAPH",
@@ -653,9 +669,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "bundle-cases-two-more-cases-prove-the-bundle-not-one-file",
+        "id": "bundle-cases",
         "level": 3,
-        "text": "Bundle cases — two more cases prove the bundle, not one file"
+        "text": "Bundle cases"
       },
       {
         "mtype": "PARAGRAPH",

@@ -2,8 +2,8 @@
   "code": "PURPOSE_WHAT",
   "slug": "what",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-30T13:55:29.000Z",
-  "updatedAt": "2026-12-30T13:55:29.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "What",
   "mtype": "SEAT",
   "categoryCode": "PURPOSE",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/01-purpose/04-what.md",
-      "seen": "6c96d23d351da90c10634d527ddd1428825da9dd"
+      "seen": "62f6860e8147c3a9844c682ecd9978dd6bf45e4c"
     }
   ],
   "body": {
@@ -158,9 +158,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "plugins-five",
+        "id": "plugins",
         "level": 3,
-        "text": "Plugins — five"
+        "text": "Plugins"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "This plugin table holds five plugins."
       },
       {
         "mtype": "TABLE",
@@ -371,9 +375,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "instruments-five-kinds",
+        "id": "instruments",
         "level": 3,
-        "text": "Instruments — five kinds"
+        "text": "Instruments"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Instruments come in five kinds."
       },
       {
         "mtype": "PARAGRAPH",

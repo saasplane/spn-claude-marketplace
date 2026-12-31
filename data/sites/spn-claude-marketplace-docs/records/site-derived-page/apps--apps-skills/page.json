@@ -2,8 +2,8 @@
   "code": "APPS_SKILLS",
   "slug": "skills",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-30T13:55:29.000Z",
-  "updatedAt": "2026-12-30T13:55:29.000Z",
+  "publishedAt": "2026-12-31T06:03:25.000Z",
+  "updatedAt": "2026-12-31T06:03:25.000Z",
   "name": "Skills",
   "mtype": "SEAT",
   "categoryCode": "APPS",
@@ -14,7 +14,7 @@
   "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
-  "readingMinutes": 7,
+  "readingMinutes": 6,
   "keywords": [
     "skill",
     "steps",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/03-apps/03-skills.md",
-      "seen": "4334a21800ec3296c4468b7aec80ecbfedeb95bf"
+      "seen": "a2bdb13e752fe7f921f5df8c8c97bbb94986ff05"
     },
     {
       "path": "docs/03-behaviors/03-apps/03-skills.md",
@@ -407,9 +407,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "steps-one-skill-divides-into-steps-and-the-order-is-the-rule",
+        "id": "steps",
         "level": 3,
-        "text": "Steps — One skill divides into steps, and the order is the rule"
+        "text": "Steps"
       },
       {
         "mtype": "PARAGRAPH",
@@ -417,9 +417,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "provider-steps-the-skill-names-the-step-the-provider-holds-it",
+        "id": "provider-steps",
         "level": 3,
-        "text": "Provider steps — The skill names the step; the provider holds it"
+        "text": "Provider steps"
       },
       {
         "mtype": "PARAGRAPH",
@@ -448,9 +448,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "router-the-router-classifies-before-it-sequences",
+        "id": "router",
         "level": 3,
-        "text": "Router — The router classifies before it sequences"
+        "text": "Router"
       },
       {
         "mtype": "PARAGRAPH",
@@ -458,9 +458,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "modes-a-mode-is-an-argument-not-a-second-folder",
+        "id": "modes",
         "level": 3,
-        "text": "Modes — A mode is an argument, not a second folder"
+        "text": "Modes"
       },
       {
         "mtype": "PARAGRAPH",
@@ -468,9 +468,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "stage-each-skill-declares-the-one-stage-it-serves",
+        "id": "stage",
         "level": 3,
-        "text": "Stage — Each skill declares the one stage it serves"
+        "text": "Stage"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "Each skill declares the one stage it serves."
       },
       {
         "mtype": "PARAGRAPH",
@@ -496,9 +500,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "skill-stamp-a-skill-carries-a-stamp-so-a-chapter-it-fell-behind-can-say-so",
+        "id": "skill-stamp",
         "level": 3,
-        "text": "Skill stamp — A skill carries a stamp, so a chapter it fell behind can say so"
+        "text": "Skill stamp"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "A skill carries a stamp, so a chapter it fell behind can say so."
       },
       {
         "mtype": "PARAGRAPH",
@@ -506,9 +514,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "closing-gate-the-closing-gate-belongs-to-the-skill",
+        "id": "closing-gate",
         "level": 3,
-        "text": "Closing gate — The closing gate belongs to the skill"
+        "text": "Closing gate"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The closing gate belongs to the skill."
       },
       {
         "mtype": "PARAGRAPH",
@@ -516,9 +528,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "absent-skills-the-absent-skills-and-where-their-material-lives",
+        "id": "absent-skills",
         "level": 3,
-        "text": "Absent skills — The absent skills, and where their material lives"
+        "text": "Absent skills"
       },
       {
         "mtype": "PARAGRAPH",
@@ -808,7 +820,7 @@
                 },
                 {
                   "mtype": "TEXT",
-                  "text": " § When an edit becomes behaviour"
+                  "text": " § When edits apply"
                 }
               ],
               "facts": [],

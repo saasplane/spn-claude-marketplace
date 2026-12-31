@@ -2,8 +2,8 @@
   "code": "DEVEX_TESTS",
   "slug": "tests",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-31T06:03:24.000Z",
+  "updatedAt": "2026-12-31T06:03:24.000Z",
   "name": "Tests",
   "mtype": "SEAT",
   "categoryCode": "DEVEX",
@@ -14,7 +14,7 @@
   "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
-  "readingMinutes": 8,
+  "readingMinutes": 7,
   "keywords": [
     "test",
     "suite",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/01-devex/08-tests.md",
-      "seen": "e8e01e9861aeb8c381afc3c7f99d0ba74feebcfa"
+      "seen": "8d32a0e6d0761da8568c24c535fa40cac8dcb908"
     },
     {
       "path": "docs/03-behaviors/01-devex/08-tests.md",
@@ -383,9 +383,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "folder-contents-what-the-folder-holds-and-the-two-tiers-that-are-absent",
+        "id": "folder-contents",
         "level": 3,
-        "text": "Folder contents — What the folder holds, and the two tiers that are absent"
+        "text": "Folder contents"
       },
       {
         "mtype": "PARAGRAPH",
@@ -464,9 +464,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "mirror-path-the-mirror-repeats-the-source-s-own-path",
+        "id": "mirror-path",
         "level": 3,
-        "text": "Mirror path — The mirror repeats the source's own path"
+        "text": "Mirror path"
       },
       {
         "mtype": "PARAGRAPH",
@@ -558,9 +558,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "folders-and-framework-the-folders-are-the-convention-the-framework-is-not",
+        "id": "folders-and-framework",
         "level": 3,
-        "text": "Folders and framework — The folders are the convention; the framework is not"
+        "text": "Folders and framework"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The folders are the convention, and the framework is not."
       },
       {
         "mtype": "PARAGRAPH",
@@ -599,9 +603,26 @@
       },
       {
         "mtype": "HEADING",
-        "id": "hop-counting-nothing-counts-a-hop",
+        "id": "hop-counting",
         "level": 3,
-        "text": "Hop counting — Nothing counts a .. hop"
+        "text": "Hop counting"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "textParts": [
+          {
+            "mtype": "TEXT",
+            "text": "Nothing counts a "
+          },
+          {
+            "mtype": "CODE",
+            "text": ".."
+          },
+          {
+            "mtype": "TEXT",
+            "text": " hop."
+          }
+        ]
       },
       {
         "mtype": "PARAGRAPH",
@@ -644,9 +665,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "suite-walk-a-suite-is-found-by-a-walk-never-by-a-list",
+        "id": "suite-walk",
         "level": 3,
-        "text": "Suite walk — A suite is found by a walk, never by a list"
+        "text": "Suite walk"
       },
       {
         "mtype": "PARAGRAPH",
@@ -654,9 +675,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "behaviour-ids-a-case-that-carries-a-behaviour-id-becomes-that-row-s-result",
+        "id": "behaviour-ids",
         "level": 3,
-        "text": "Behaviour ids — A case that carries a behaviour id becomes that row's result"
+        "text": "Behaviour ids"
       },
       {
         "mtype": "PARAGRAPH",
@@ -699,9 +720,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "shipping-shape-what-a-suite-proves-is-the-shipping-shape",
+        "id": "shipping-shape",
         "level": 3,
-        "text": "Shipping shape — What a suite proves is the shipping shape"
+        "text": "Shipping shape"
       },
       {
         "mtype": "PARAGRAPH",
@@ -709,9 +730,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "replayed-payloads-the-payload-a-case-replays-sits-beside-the-suites-once-per-event",
+        "id": "replayed-payloads",
         "level": 3,
-        "text": "Replayed payloads — The payload a case replays sits beside the suites, once per event"
+        "text": "Replayed payloads"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The payload a case replays sits beside the suites."
       },
       {
         "mtype": "PARAGRAPH",
@@ -774,9 +799,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "bundle-cases-two-more-cases-prove-the-bundle-not-one-file",
+        "id": "bundle-cases",
         "level": 3,
-        "text": "Bundle cases — Two more cases prove the bundle, not one file"
+        "text": "Bundle cases"
       },
       {
         "mtype": "PARAGRAPH",

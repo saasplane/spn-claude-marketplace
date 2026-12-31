@@ -2,8 +2,8 @@
   "code": "DEVEX_PLUGIN",
   "slug": "plugin",
   "status": "PUBLISHED",
-  "publishedAt": "2026-12-25T12:17:23.000Z",
-  "updatedAt": "2026-12-25T12:17:23.000Z",
+  "publishedAt": "2026-12-31T06:03:24.000Z",
+  "updatedAt": "2026-12-31T06:03:24.000Z",
   "name": "The Plugin",
   "mtype": "SEAT",
   "categoryCode": "DEVEX",
@@ -33,7 +33,7 @@
   "restates": [
     {
       "path": "docs/02-constructs/01-devex/01-plugin.md",
-      "seen": "e0e2a06ce70fe504e9dac609837cf99e096c3586"
+      "seen": "e5293e2f5282f923b83ce607be79315546253d3c"
     },
     {
       "path": "docs/03-behaviors/01-devex/01-plugin.md",
@@ -499,9 +499,13 @@
       },
       {
         "mtype": "HEADING",
-        "id": "version-the-version-names-what-is-published",
+        "id": "version",
         "level": 3,
-        "text": "Version — The version names what is published"
+        "text": "Version"
+      },
+      {
+        "mtype": "PARAGRAPH",
+        "text": "The version names what is published."
       },
       {
         "mtype": "PARAGRAPH",
@@ -579,9 +583,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "installed-copy-the-installed-copy-and-what-a-wired-path-names",
+        "id": "installed-copy",
         "level": 3,
-        "text": "Installed copy — The installed copy, and what a wired path names"
+        "text": "Installed copy"
       },
       {
         "mtype": "PARAGRAPH",
@@ -618,9 +622,9 @@
       },
       {
         "mtype": "HEADING",
-        "id": "contents-what-a-plugin-may-hold-and-what-it-owes",
+        "id": "contents",
         "level": 3,
-        "text": "Contents — What a plugin may hold, and what it owes"
+        "text": "Contents"
       },
       {
         "mtype": "PARAGRAPH",
@@ -833,7 +837,7 @@
                 },
                 {
                   "mtype": "TEXT",
-                  "text": " § The set a repo gets is derived from its own claim"
+                  "text": " § Derived plugin set"
                 }
               ],
               "facts": [],
