@@ -153,6 +153,38 @@ ok("[MKT.SCRIPTS.764] green: a landed order takes no brief", /landed/.test(brief
 ok("[MKT.SCRIPTS.764] green: a pure report fold needs the brief, an outcome and a proof", "fault" in foldReport(base, { outcome: "landed", proof: "p" }) && "fault" in foldReport({ ...base, brief: "b" }, { outcome: "landed" }) && !("fault" in foldReport({ ...base, brief: "b" }, { outcome: "landed", proof: "p" })));
 ok("[MKT.SCRIPTS.764] green: the brief text carries the order's title and repository", /51-x-O1/.test(briefText(base, { model: "haiku", limits: "l" })) && /`r`/.test(briefText(base, { model: "haiku", limits: "l" })));
 
+console.log("\n=== an order reads each file's row");
+{
+  const root = workspace("order-rows", { "devex/spn.devex.repo.json": JSON.stringify({ mtype: "DEVEX" }) });
+  const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
+  mkdirSync(join(records, "workstreams-order"), { recursive: true });
+  writeFileSync(join(records, "workstreams-order", "51-x-O1.json"), JSON.stringify(base));
+  const gitconfig = join(root, "gitconfig");
+  writeFileSync(gitconfig, "[user]\n\temail = ana@example.com\n");
+  const run = (...args) => cli(root, ["workstream", "order", ...args], { GIT_CONFIG_GLOBAL: gitconfig });
+  const read = () => JSON.parse(readFileSync(join(records, "workstreams-order", "51-x-O1.json"), "utf8"));
+  run("claim", "51-x-O1");
+  const PAGE = "packages/module-web-ord-ts/src/entry/ui/pages/OrderListPage.tsx";
+  const added = run("entry", "add", "51-x-O1", "--kind", "WRITTEN", "--repo", "shop", "--path", PAGE, "--branch", "feat/051-x", "--base", "abcdef1", "--head", "abcdef2", "--form-reason", "one page");
+  console.log(added.out);
+  ok("[RULE.DEVEX.AGENT.254] entry add prints the file's kind, its reader and a companion the order does not hold", added.code === 0 && /kind · web-module-page · checks: /.test(added.out) && /goes with, not in this order: .*test-spec/.test(added.out), added.out);
+  run("brief", "51-x-O1", "--model", "sonnet", "--limits", "this repo only");
+  const brief = readFileSync(join(records, "workstreams-order", "51-x-O1", "brief.md"), "utf8");
+  console.log(brief);
+  ok("[RULE.DEVEX.AGENT.254] the brief carries the file's row and the questions", /## Files and their rows/.test(brief) && /OrderListPage\.tsx`: web-module-page/.test(brief) && /- words: do its words suit their reader\?/.test(brief), brief);
+  const review = ["step", "done", "51-x-O1", "2", "--proof", "read", "--lens", "qa", "--by", "spn-change-reviewer", "--result", "one finding"];
+  const none = run(...review);
+  ok("[RULE.DEVEX.AGENT.254] red: a REVIEW step with no answers is refused and shows the form", none.code !== 0 && /--review/.test(none.out) && /## shop:/.test(none.out) && read().steps[1].status === "TODO", none.out);
+  const file = join(root, "review.md");
+  writeFileSync(file, `## shop:${PAGE}\n- place: ok\n- rules: ok\n- words: "Entity persisted" speaks to a builder\n- related: n/a\n`);
+  const open = run(...review, "--review", file);
+  console.log(open.out);
+  ok("[RULE.DEVEX.AGENT.254] red: a finding with no answer keeps the step open", open.code !== 0 && /finding with no answer/.test(open.out) && read().steps[1].status === "TODO", open.out);
+  writeFileSync(file, `## shop:${PAGE}\n- place: ok\n- rules: ok\n- words: "Entity persisted" speaks to a builder → now "Order saved"\n- related: n/a\n`);
+  const done = run(...review, "--review", file, "--branch", "feat/051-x", "--base", "abcdef1", "--head", "abcdef2");
+  ok("[RULE.DEVEX.AGENT.254] green: answered findings close the step and stay in the review's result", done.code === 0 && read().steps[1].status === "DONE" && /Order saved/.test(read().review.result), done.out + JSON.stringify(read().review));
+}
+
 console.log("\n=== the readings come from the shared records");
 {
   const root = workspace("order-readings");
