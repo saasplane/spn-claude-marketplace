@@ -17,7 +17,7 @@ description: Ideate stage - shape an idea from the growth view before it is desi
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/05-measures.md",
-        "seen": "f83c7181"
+        "seen": "7b60db43"
       }
     ]
   }
@@ -35,7 +35,7 @@ description: Ideate stage - shape an idea from the growth view before it is desi
 1. **Name the person and the moment.** One persona, and one of four moments: they find the product, they reach first value, they come back, or their account takes more seats, usage or a plan. An idea that touches two is asked twice.
 2. **Write the path to that moment as it is today**, step by step, from the journey (`journeys.md`). Mark each step that asks for something the person does not have yet, and where people leave where a reading says so. With no reading, say *not measured yet*.
 3. **Tie it to a goal.** Read the product's Goals page. The idea serves a goal that is there, or it proposes one, which starts from the set for the form the product ships in (`RULE.SUPPORT.PRODUCT.061` · MUST · skill:spn-product/shape). An idea that serves no goal is told to the partner as that.
-4. **Pick the KPI by its standard word**, from `measures.md` and the organization's catalogue. One idea moves one KPI, two at most. Where none fits, the KPI is proposed with what it counts, which way is better and its source; it is never named in passing.
+4. **Pick the KPI by its standard word**, from `measures.md` and the organization's catalogue. One idea moves one KPI, two at most. Activation, use, retention and growth need the product's own first result and main action, so agree both before one is named. Where none fits, the KPI is proposed with what it counts, which way is better and its source; it is never named in passing.
 5. **Say the change expected, and on what basis.** *A* the change, *so* the effect: "A job seeker applies without an account, so more visits end in an application." Beside it the number or the direction, and one of the four marks for what it rests on: a dated source, you said, an estimate from these inputs, or not measured yet. A number with no basis is never written.
 6. **Say how a miss is read back.** The reading's source, the day it is read, what counts as a miss, and what is then asked: was the step reached, was it used, did it move the KPI? The answer is a question on the workstream, never a silent change of target.
 7. **Compare two ways where there are two**, by the step each removes and what each costs to try. The smaller one that would show the effect goes first.

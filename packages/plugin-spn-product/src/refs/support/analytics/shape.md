@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/01-shape.md",
-        "seen": "54c4ae0b"
+        "seen": "7e42af0f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/01-shape/",
@@ -66,6 +66,8 @@ A metric names what it is counted in (a unit, a currency or a duration unit), wh
 ## Charts and stats
 
 A **stat** is one metric's figure with its change against the comparison, a target, bands and an optional sparkline, under a slim head; with no head it is the figure alone, so it can stand in a table cell. A chart is a PLOT (LINE, AREA, BAR, POINT, BAND and CANDLE marks), PIE, FUNNEL, HEATMAP, TREEMAP, SUNBURST, BREAKDOWN, LIST, PIVOT or CUSTOM. A plot layer says whether its line joins across a gap or breaks there (`isGapJoined`).
+
+A FUNNEL reads a journey's drop-off: its steps are the journey's own, in its order, and the biggest fall between two steps is where the team looks first. Over one record type's stages it works on a live source today; across record types it waits for the Analytics module (ANL), and how a query follows one customer from step to step is not decided yet.
 
 ## Blocks, from small to large
 
