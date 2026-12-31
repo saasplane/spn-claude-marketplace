@@ -21,12 +21,12 @@
     {
       "id": "mint",
       "do": "For a new platform, mint the folder as a workspace",
-      "command": "spnutils workspace init <code>",
+      "command": "spnutils workspace init <code> --name \"<Name>\"",
       "rule": null
     },
     {
       "id": "questions",
-      "do": "Ask the few questions in chat: the path, the workspace's name, who the platform is for, and the product in one sentence",
+      "do": "Ask the few questions in chat: the path, who the platform is for and the product in one sentence, and the organization's code and name where `workspace init` has not run",
       "command": null,
       "rule": "RULE.DEVEX.AGENT.193"
     },
@@ -56,7 +56,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/door.md",
         "section": null,
-        "seen": "27b24b6c"
+        "seen": "025fdd80"
       }
     ]
   }
@@ -76,7 +76,7 @@ A person opens a window in a folder that holds no workspace. They may be startin
 ## Steps
 
 1. Offer the three paths and take the one the person names; the [bootstrap skill](../00-bootstrap.md#the-first-workstream) holds the questions of each.
-2. For a new platform run `spnutils workspace init <code>` from the folder, which mints the floor and the working state and makes or clones the organization's infra, workspace and devex repositories.
+2. For a new platform run `spnutils workspace init <code> --name "<Name>"` from the folder, unless it has run already. It mints the floor and the working state, makes or clones the organization's infra, workspace and devex repositories, and makes the empty dataset of its workstreams.
 3. Ask only the few questions that decide the first workstream, in chat, one at a time.
 4. Write the organization workstream from the layout data and the answers, as the [organization runbook](organization.md) orders.
 5. Read the answers back, and name what is still open. Every answer may be *not yet*.

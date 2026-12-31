@@ -7,10 +7,16 @@
   "owner": "spn-devex",
   "version": 1,
   "triggers": [
-    "the partner takes the first product",
+    "the partner takes the first build",
     "a product's first build is about to start"
   ],
   "steps": [
+    {
+      "id": "read",
+      "do": "Read the product's repository, its concept, purpose, domains and planned behaviours, and name each gap once",
+      "command": null,
+      "rule": "RULE.DEVEX.AGENT.193"
+    },
     {
       "id": "shape",
       "do": "Decide the product at a high level: its contract and its real units, with no tree file beside them",
@@ -37,8 +43,8 @@
     },
     {
       "id": "open",
-      "do": "Open the first-build workstream",
-      "command": null,
+      "do": "Open the first-build workstream and write its pages from the layout data",
+      "command": "spn-devex workstream open --file <block.json> --note \"<the founder's words>\" --no-kpi \"<why none>\"",
       "rule": null
     }
   ],
@@ -55,7 +61,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/first-product-kickoff.md",
         "section": null,
-        "seen": "65379fcd"
+        "seen": "cb125d73"
       }
     ]
   }
@@ -70,15 +76,16 @@ The first product's decided domains, and then its first build.
 
 ## Trigger
 
-The first product's purpose, journeys and domains are decided in the organization's first conversation. The first build is where Docker and the keys are checked.
+The first product's purpose, journeys and domains are decided in the organization's first conversation, and they stand in the product's repository. The first build is where Docker and the keys are checked.
 
 ## Steps
 
-1. Decide the product at a high level with the partner: its contract and its real units. Design is done in real units after the contract.
-2. Give every construct term its contract term; the contract holds nothing a construct did not decide.
-3. Name each web app's surface category from the person the app is for, never only *site* or *app*.
-4. Before the build, check that Docker runs and run `spnutils workspace env show`, which reports each key as set or not.
-5. Open the first-build workstream, and leave each module's inside to when that module is built.
+1. Read the product's repository: its concept, purpose pages, domains and planned behaviours. Ask nothing they answer, and name each gap once.
+2. Decide the product at a high level with the partner: its contract and its real units. Design is done in real units after the contract.
+3. Give every construct term its contract term; the contract holds nothing a construct did not decide.
+4. Name each web app's surface category from the person the app is for, never only *site* or *app*.
+5. Before the build, check that Docker runs and run `spnutils workspace env show`, which reports each key as set or not.
+6. Open the first-build workstream, write its pages from the layout data, and leave each module's inside to when that module is built.
 
 ## Done when
 

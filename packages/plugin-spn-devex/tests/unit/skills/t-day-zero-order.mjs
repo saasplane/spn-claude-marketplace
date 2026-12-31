@@ -55,8 +55,11 @@ console.log("=== the bootstrap asks the three shape questions before any reposit
       && readBack.includes("before any repository is made"), readBack.slice(0, 400));
   const goActs = bootstrap.slice(bootstrap.indexOf("## The first build's acts"));
   const acts = goActs.split("\n").filter((one) => /^\| \d+ \|/.test(one)).map((one) => one.split(" | ")[0].slice(2).trim());
-  ok("[MKT.SKILLS.29] the first build's acts stay 5 to 13 in order, after the shape questions and the read-back", acts.join(",") === "5,6,7,8,9,10,11,12,13"
-    && bootstrap.indexOf("| 3.1 |") < bootstrap.indexOf("## The read-back") && bootstrap.indexOf("## The read-back") < bootstrap.indexOf("## The first build's acts"), acts.join(","));
+  ok("[MKT.SKILLS.29] the first build's acts run 1 to 12 in order, after the shape questions, the read-back and 001's last act", acts.join(",") === "1,2,3,4,5,6,7,8,9,10,11,12"
+    && bootstrap.indexOf("| 3.1 |") < bootstrap.indexOf("## The read-back") && bootstrap.indexOf("## The read-back") < bootstrap.indexOf("## 001's last act") && bootstrap.indexOf("## 001's last act") < bootstrap.indexOf("## The first build's acts"), acts.join(","));
+  const last = bootstrap.slice(bootstrap.indexOf("## 001's last act"), bootstrap.indexOf("## The first build's acts"));
+  ok("[MKT.SKILLS.29] 001's last act makes the product's repository with its concept and docs, and scaffolds no package or app", last.includes("apps scaffold repo") && last.includes("repo docs concept") && !/scaffold (kind|app-module)/.test(last));
+  ok("[MKT.SKILLS.29] the first build reads that repository before it asks anything", /\*\*Read that repository first\*\*/.test(goActs));
 }
 
 console.log(failed ? `\n  ${failed} of ${total} FAILED` : `\n  all ${total} passed`);
