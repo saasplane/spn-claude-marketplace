@@ -1,9 +1,11 @@
 // The docs audit's contract-view check (a `ts` fence that shows a contract names its view) and reader-words check
 // (RULE.DEVEX.WORKSPACE.677: a reader's document names no workstream, arc, card or patch number).
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { SCRIPTS } from "../../../../helpers/harness.mjs";
 
-const { checkContractViews, checkReaderWords, VARIANTS } = await import(join(SCRIPTS, "commands", "docs", "_lib.ts"));
+const { checkContractViews, checkDeclaredTypes, checkReaderWords, VARIANTS } = await import(join(SCRIPTS, "commands", "docs", "_lib.ts"));
 
 let total = 0, failed = 0;
 const ok = (label, condition, detail = "") => {
@@ -26,6 +28,20 @@ ok("[RULE.DEVEX.WORKSPACE.638] an `env` fence of keys with no view is a finding,
 ok("[RULE.DEVEX.WORKSPACE.638] a `sql` fence of `CREATE TABLE` with no view is a finding, and with `view=model` passes",
   checkContractViews("a.md", other("sql", "", "CREATE TABLE orders (id TEXT);")).length === 1 && checkContractViews("a.md", other("sql", " view=model", "CREATE TABLE orders (id TEXT);")).length === 0);
 ok("[RULE.DEVEX.WORKSPACE.638] an `env` fence with no key and a `sql` fence with no table are not read", checkContractViews("a.md", other("env", "", "# only a note")).length === 0 && checkContractViews("a.md", other("sql", "", "select 1;")).length === 0);
+
+console.log("\n=== a type the code already has");
+const repo = mkdtempSync(join(tmpdir(), "declared-type-"));
+mkdirSync(join(repo, "packages", "one", "src"), { recursive: true });
+writeFileSync(join(repo, "spn.devex.repo.json"), "{}");
+writeFileSync(join(repo, "packages", "one", "src", "page.ts"), "export interface SPWebPage {\n  key: string;\n}\n");
+const capability = join(repo, "docs", "04-capabilities", "one.md");
+ok("a capability page that declares a type the code has is a finding, at its line",
+  /line 4: .*SPWebPage/.test(checkDeclaredTypes(capability, fence(" view=model root=SPWebPage", "export interface SPWebPage {\n  key: string;\n}"))[0]?.message ?? ""));
+ok("naming the type, using it, or declaring one the code lacks passes",
+  checkDeclaredTypes(capability, `A page is an \`SPWebPage\`.\n\n${fence("", "export const pages: SPWebPage[] = [];\ninterface Sample { a: string }")}`).length === 0);
+ok("a page outside the capabilities, such as a standard's teaching example, is not read",
+  checkDeclaredTypes(join(repo, "docs", "02-constructs", "one.md"), fence(" view=model root=SPWebPage", "export interface SPWebPage {}")).length === 0);
+rmSync(repo, { recursive: true, force: true });
 
 console.log("\n=== a reader's words");
 const words = (text, file = "docs/02-constructs/x.md") => checkReaderWords(file, text);
