@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/README.md",
-        "seen": "af386b4a"
+        "seen": "f70155d3"
       }
     ]
   }
@@ -27,7 +27,7 @@ Read this before you write a goal, name a measure or ask what may be counted. An
 | [`shape.md`](shape.md) | a catalogue, a query, an answer in columns, and the chart, stat and blocks that draw it |
 | [`events.md`](events.md) | what a module reports when one of its records changes |
 | [`consent.md`](consent.md) | what may be counted about a person, and what is not decided |
-| [`measures.md`](measures.md) | the standard measures, one word each, which a goal names |
+| [`measures.md`](measures.md) | the standard measures, one word each with what it counts, which a goal names; the two readers, the team and the product's users; and how a team reads whether a change worked |
 
 **Not carried here:** the sources' two hooks, what a module ships, and the warehouse provider. They concern a module being built, and the apps plugin holds them, in its `refs/support/analytics/README.md`. Analytics does not run a product analytics tool and does not watch servers: observability belongs to Infra, and billing's usage to billing's module.
 
