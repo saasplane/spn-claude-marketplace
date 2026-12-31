@@ -36,11 +36,10 @@ ok("every entry has the same parts in the same order", shapeless.length === 0, s
 const filled = (body) => /\n(`{3,})markdown\n([\s\S]*?)\n\1/.exec(body.slice(body.indexOf("Filled:")))?.[2] ?? "";
 const wrong = [];
 for (const [name, body] of entries) {
-  if (name === FILLS) continue;
   const errors = [];
   const read = readMarkdownBlocks(filled(body), { label: name, errors, warnings: [], ids: prepareIds([]), figure: (data) => ({ mtype: "DIAGRAM", data }), resolve: (href) => href, file: (src) => src, preview: () => null });
   const drawn = [...(read.before ?? []), ...(read.sections ?? []).flatMap((one) => [{ mtype: "HEADING" }, ...one.blocks])].map((one) => one.mtype);
-  if (errors.length || !drawn.includes(name)) wrong.push(`${name}: drew ${drawn.join(", ") || "nothing"} ${errors.join("; ")}`);
+  if (errors.length || !(name === FILLS ? drawn.some((one) => one === "TABLE" || one === FILLS) : drawn.includes(name))) wrong.push(`${name}: drew ${drawn.join(", ") || "nothing"} ${errors.join("; ")}`);
 }
 ok("every filled example is read as its own block, with no error", wrong.length === 0, wrong.join("\n        "));
 const kept = [...entries].filter(([, body]) => /\{[A-Z][^{}\n="]*\}/.test(filled(body))).map(([name]) => name);
