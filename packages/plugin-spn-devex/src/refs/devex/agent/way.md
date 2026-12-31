@@ -5,12 +5,12 @@
     "docs": [
       {
         "path": "spn-foundation/docs/01-purpose/05-how.md",
-        "seen": "b148465e"
+        "seen": "aff28b89"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
         "section": "The ask router",
-        "seen": "5862952d"
+        "seen": "1c7d4f65"
       }
     ]
   }
