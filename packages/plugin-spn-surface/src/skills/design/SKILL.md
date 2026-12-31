@@ -91,6 +91,15 @@ The same list is built one way for a trained team that works in it all day, and 
 - **The records a screen is filled with are a dataset written as a timeline** (`refs/support/data/datasets.md`, spn-apps). Set the dataset's `referenceDate`; write each story date as a `ref` stamp (`ref-24d`, `ref+2d@10:00`) and keep a real day fixed; write history, such as months of readings or rows, with a script; give every record its `id` and `isActive`; and finish with `spnutils data validate`. A screen that asks for what the dataset cannot answer adds a record or a definition to it, and a timeline moves with `spnutils data dataset update <code> --reference-date <date>`. A partner's dataset is drafted from the partner's own domain, never from another brand's records.
 - **The site's pages are written from the templates home, group, flow and page** (`refs/devex/workspace/docs/templates/artifacts/surface/` in spn-devex). A screen page is a surface page that names the page key and the app; its kind, records and frame come from the app's symbol file (`APP_MOUNTS`, `prepareAppPages`, `prepareAppNav` and `APP_LINKS` as written) and the module's `PAGE` entry, so nothing is copied.
 
+## A change to a shared thing opens with its readers
+
+**A change to the design system, a unit, a token or a design language opens with a plan that names every reader of it** (`RULE.SUPPORT.SURFACE.744` · MUST · skill:spn-surface/design). The change can start at any layer, so read the list before the first edit:
+
+1. **Name the thing** as the code names it: the unit, the token or the language.
+2. **Read the symbol index** (`.claude/saasplane/spn-symbols.json`) of every repository of the workspace that uses it, and search their sources for its name: the units that compose it, and the screens and sites that draw those units.
+3. **Read the catalogue**, one part at a time with `spn-surface catalogue show`, and the templates of `refs/specs/surface/templates/`: the page kinds, container kinds, patterns and templates that name it. For a language, `spn-surface language resolve <name>` shows what each node takes, and name every site and app that resolves it and every language built on it.
+4. **Write the list in the plan**, and give each reader what happens to it: changed, checked as it now draws, or unaffected with the reason.
+
 ## Before the first layout — say what the page is for
 
 - **Name the purpose in one sentence**: the main intent, and the main action. A page has one purpose. If the sentence needs *and*, design two pages.
