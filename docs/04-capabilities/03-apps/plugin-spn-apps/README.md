@@ -7,8 +7,8 @@
     "WEB_DEV"
   ],
   "status": "DONE",
-  "description": "The four constructs of the TypeScript stack domain, one chapter each: the write-time checks, the two register tools, the five skills.",
-  "summary": "The four constructs of the TypeScript stack domain, one chapter each: the write-time checks, the two register tools, the five skills, and the single planning layer a stack-agnostic skill loads.",
+  "description": "The four constructs of the TypeScript stack domain, one chapter each: the write-time checks, the two register tools, the six skills.",
+  "summary": "The four constructs of the TypeScript stack domain, one chapter each: the write-time checks, the two register tools, the six skills, and the single planning layer a stack-agnostic skill loads.",
   "keywords": [
     "spn-apps",
     "capabilities",
@@ -24,7 +24,7 @@
 
 `For: Backend developer · Web developer` · `Status: ✅ DONE`
 
-`spn-apps` is the apps world made concrete for TypeScript. It carries no agent briefs and no lenses, because a persona and a reviewing viewpoint are stack-agnostic and live once in `spn-devex`. What it does carry is everything that can only be said about this stack: the patterns its contract, service and test layers must hold to, the tools that read its behaviour registers, the five skills that build in it, and the one planning layer the stack-agnostic planning skill reads. The absence that shapes the set is planning itself, which is a `spn-devex` skill and never duplicated here.
+`spn-apps` is the apps world made concrete for TypeScript. It carries no agent briefs and no lenses, because a persona and a reviewing viewpoint are stack-agnostic and live once in `spn-devex`. What it does carry is everything that can only be said about this stack: the patterns its contract, service and test layers must hold to, the tools that read its behaviour registers, the six skills that build in it, and the one planning layer the stack-agnostic planning skill reads. The absence that shapes the set is planning itself, which is a `spn-devex` skill and never duplicated here.
 
 | Chapter | What it carries |
 | --- | --- |
