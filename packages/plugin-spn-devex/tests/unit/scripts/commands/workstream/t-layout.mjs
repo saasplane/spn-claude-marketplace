@@ -30,7 +30,7 @@ console.log("=== the workstream is written whole, every section Pending");
   ok("[MKT.SCRIPTS.622] layout write writes every section of the layout data, Pending but for what the chat told", wrote.code === 0 && layout.part === "organization" && layout.sections.length === 17 && pending.length === layout.sections.length - 1, wrote.out);
   ok("[MKT.SCRIPTS.622] each Pending section carries what it needs and what it waits on", section("1.3").needed.length > 0 && section("1.3").waitsOn.includes("1.2") && section("R.1").waitsOn.length === 7);
   ok("[MKT.SCRIPTS.622] what the chat questions told is Known, as a decision the section cites", section("1.1").state === "PROPOSED" && section("1.1").known.includes("retail investors") && layout.decisions.length === 1 && "D001" in section("1.1").cites);
-  ok("[MKT.SCRIPTS.622] and it prints the arc edit line for each arc the layout opens", (wrote.out.match(/workstream arc edit <workstream>\/N00\d/g) ?? []).length === 5 && wrote.out.includes("--subject purpose-and-products"), wrote.out);
+  ok("[MKT.SCRIPTS.622] and it prints the page add line for each page, on its own domain", (wrote.out.match(/workstream page add 031 --domain (PRODUCT|SURFACE|INFRA) /g) ?? []).length === 5 && wrote.out.includes('--domain SURFACE --title "Design language"'), wrote.out);
   const again = cli(root, ["workstream", "layout", "write", "031"]);
   ok("[MKT.SCRIPTS.622] red: a second write is refused, because the sections hold answers", again.code !== 0 && again.out.includes("already written"), again.out);
 }
@@ -87,15 +87,16 @@ console.log("\n=== a workstream reads only its own part of the layout data (RULE
 {
   const data = JSON.parse(readFileSync(new URL("../../../../../src/refs/devex/workspace/foundation-layout.json", import.meta.url), "utf8"));
   ok("[MKT.SCRIPTS.622] the data holds the two short workstreams, 001 the organization and its first product, then 002 the first build", data.parts.map((one) => one.id).join() === "organization,first-build", data.parts.map((one) => one.id).join());
-  ok("[MKT.SCRIPTS.622] every arc of a part is filled by a section of it, so none is empty (RULE.DEVEX.WORKSPACE.539)",
-    data.parts.every((part) => part.arcs.every((arc) => part.rounds.some((round) => round.sections.some((one) => one.lands.includes(arc.id))))));
-  for (const [part, sections, arcs] of [["organization", 17, 5], ["first-build", 11, 3]]) {
+  ok("[MKT.SCRIPTS.622] every page of a part is filled by a section of it, and every section lands on a page of it, so none is empty (RULE.DEVEX.WORKSPACE.539)",
+    data.parts.every((part) => part.pages.every((page) => part.rounds.some((round) => round.sections.some((one) => one.lands.includes(page.id)))) && part.rounds.every((round) => round.sections.every((one) => one.lands.length && one.lands.every((id) => part.pages.some((page) => page.id === id))))));
+  ok("[MKT.SCRIPTS.622] a page stands under the domain it belongs to, 001 under Product, Surface and Infra and 002 under Apps, Surface and Infra", data.parts.map((part) => [...new Set(part.pages.map((page) => page.domain))].sort().join("+")).join() === "INFRA+PRODUCT+SURFACE,APPS+INFRA+SURFACE");
+  for (const [part, sections, pages] of [["organization", 17, 5], ["first-build", 12, 3]]) {
     const made = await dataWorkspace(`layout-${part}`);
     writeRoleArcs(made.ws);
     const wrote = cli(made.root, ["workstream", "layout", "write", "031", "--part", part]);
     const layout = JSON.parse(readFileSync(join(made.ws, "arcs", "ideate", "layout.json"), "utf8"));
-    ok(`[MKT.SCRIPTS.622] layout write --part ${part} writes that part alone, every section Pending, and its ${arcs} arcs to open`,
-      wrote.code === 0 && layout.part === part && layout.sections.length === sections && layout.sections.every((one) => one.state === "PENDING") && (wrote.out.match(/workstream arc edit <workstream>\/N00\d/g) ?? []).length === arcs, wrote.out);
+    ok(`[MKT.SCRIPTS.622] layout write --part ${part} writes that part alone, every section Pending, and its ${pages} pages to add`,
+      wrote.code === 0 && layout.part === part && layout.sections.length === sections && layout.sections.every((one) => one.state === "PENDING") && (wrote.out.match(/workstream page add 031 --domain [A-Z]+ /g) ?? []).length === pages, wrote.out);
   }
   const fresh = await dataWorkspace("layout-unknown");
   writeRoleArcs(fresh.ws);
