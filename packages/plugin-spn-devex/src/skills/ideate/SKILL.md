@@ -9,21 +9,21 @@ description: Decide what a node IS, and design a requirement inside that shape -
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "2f05ff25"
+        "seen": "24100fd8"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "e670df76"
+        "seen": "0d24a1da"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
         "section": "The challenge round",
-        "seen": "66dd6f81"
+        "seen": "c7e927f8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Masthead and opening",
-        "seen": "4c902a0f"
+        "seen": "7e989125"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
@@ -33,7 +33,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Two writing passes",
-        "seen": "f07278bf"
+        "seen": "7d369bd2"
       }
     ]
   }
@@ -163,7 +163,7 @@ Every unanswered question is a card with **real options and a recommendation**. 
   | --- | --- | --- | --- |
   | approach | the page's name | the decision it plans | what changes · why read it · how the page runs |
   | preview | the preview's name | what you are asked to decide from the page | what the page shows · why look at it · how the page runs |
-  | concept overview | the area's benefit line | the area's what line | what this area covers · why read on · what the pages below cover |
+  | concept overview | the domain's benefit line | the domain's what line | what this domain covers · why read on · what the pages below cover |
 
   Plain means everyday words, one idea a sentence, no numbers, no slogan, no figure of speech, and no book word the same sentence does not explain. The argument starts in the first section: for an approach page that is `Why`, then `What`, `How`, `Open` and `Deferred`, with no `Terms` section. **Write the Title and the Description yourself, from the kind's row and its approved example, and keep them current as the page grows** (`RULE.DEVEX.WORKSPACE.205` · MUST · check:doc-check); do not ask the developer to approve one. The foundation Concept page's Title and Description are the one exemption, fixed by `DEC.DEVEX.WORKSPACE.143`.
 - **A page of every kind is written in two passes, the text first and the blocks second.** The first pass writes the page kind's sections, and under each subsection a topic name, its claim and its content in plain sentences, with no block chosen. The second pass takes each subsection in turn, reads what its content is, and picks the block that shows it best. A page shown to the developer holds no placeholder and no empty section. A page of the Docs site is the exception to the masthead above: its head is its own (eyebrow, title, one-sentence description, head facts, summary, facts grid), read from the page's head block, and its body opens on `## Overview` with nothing between the head and that heading.
