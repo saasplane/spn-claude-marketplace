@@ -30,7 +30,7 @@ Before you touch a node's folders, find its kind. A node declares one fact about
 | Runtime | `SPAppsKindRuntimeType` | where code runs — `SERVER` · `WEB` · `UNIVERSAL` — implied by the kind, never declared on its own |
 | Stack | `SPAppsKindStackType` | the language ecosystem a node is built in; a stack declares which runtimes it joins, and kinds exist only for the runtimes it covers |
 | Kind manifest | `SPAppsKind` | the file `spn.apps.kind.json` at a node's root, the only file the kind system reads |
-| Kind config | `SPAppsKindConfig` | the per-kind extra the manifest carries — `null` where a kind needs none |
+| Kind fields | — | the fields a kind adds beside `mtype` and `name`, at the root of the manifest; a kind that needs none adds none |
 | Mnemonic | `code` | the 2–4 letter word a module declares, inherited by every class, permission and configuration key it owns |
 | App code | `code` | the word an application declares, naming the code the estate's own rows grant a place to run |
 | Layer | — | one of `contract`, `app`, `entry` — the three standard folders a contract-publishing node is built from |
@@ -115,23 +115,27 @@ Look for `spn.apps.kind.json` at a node's own root — it is the only file the k
 
 ```ts
 export interface SPAppsKind {
-  kind: SPAppsKindType;              // the declared value; everything else derives from it
+  mtype: SPAppsKindType;             // the declared kind; everything else derives from it
   name: CDTString;                // what a person calls this node — declared, never derived from the folder
-  config: SPAppsKindConfig | null;    // the per-kind extra; null where a kind adds nothing
+  description?: CDTString | null;
 }
+
+export interface SPAppsKindContract extends SPAppsKind { mtype: SPAppsKindType.CONTRACT; code: CDTString | null; }
+export interface SPAppsKindClientApi extends SPAppsKind { mtype: SPAppsKindType.CLIENT_API; service: CDTString | null; }
+export interface SPAppsKindAppUtility extends SPAppsKind { mtype: SPAppsKindType.APP_UTILITY; standards: CDTString | null; }
 ```
 
-Write `config` as `null` for `TOOLCHAIN`, every `SUPPORT_*` kind and `CLIENT_API` — never as an empty object. Add the mnemonic for a module; add the app code for an application; for `APP_UTILITY` add a second fact, the standards version range it implements — write it as `null` while none is published yet, never simply omit it.
+A kind that adds nothing, such as `TOOLCHAIN` and every `SUPPORT_*` kind, writes `mtype` and `name` alone, and no `config` block. A module or an application adds its mnemonic or app code as `code`; a `CONTRACT` adds `code`, or `null` for a shared contract; a `CLIENT_API` adds `service`; an `APP_UTILITY` adds `code` and `standards`, the standards version range it implements, written as `null` while none is published yet.
 
 ```jsonc
 // an app-owned module — apps/service-sample-ts/src/modules/order/spn.apps.kind.json
-{ "kind": "MODULE_SERVER", "name": "Orders", "config": { "mtype": "MODULE_SERVER", "code": "ORD" } }
+{ "mtype": "MODULE_SERVER", "name": "Orders", "code": "ORD" }
 
 // a support package — packages/support-contract-ts/spn.apps.kind.json
-{ "kind": "SUPPORT_UNIVERSAL", "name": "Contract", "config": null }
+{ "mtype": "SUPPORT_UNIVERSAL", "name": "Contract" }
 ```
 
-**Never write into the manifest what you can derive.** Not the runtime, the folders, the publish shape, the barrel, or the test tiers — read those off `kind` instead. Not the stack — the node's own toolchain answers that. Not dependencies — the package manager owns them. And no estate configuration: leave ports, entry declarations, and resource sizing in `spn.infra.estate.json`, owned by the operator and changing on infrastructure's own clock rather than the node's identity clock. `spn.apps.kind.json` **replaces** any kind key a stack's own project file might otherwise carry, so if you find one duplicated there, remove it — two places declaring one fact is drift waiting to happen.
+**Never write into the manifest what you can derive.** Not the runtime, the folders, the publish shape, the barrel, or the test tiers — read those off `mtype` instead. Not the stack — the node's own toolchain answers that. Not dependencies — the package manager owns them. And no estate configuration: leave ports, entry declarations, and resource sizing in `spn.infra.estate.json`, owned by the operator and changing on infrastructure's own clock rather than the node's identity clock. `spn.apps.kind.json` **replaces** any kind key a stack's own project file might otherwise carry, so if you find one duplicated there, remove it — two places declaring one fact is drift waiting to happen.
 
 **Treat the authored manifest as what makes a folder a node at all.** A folder carrying `spn.apps.kind.json` (or `spn.infra.estate.json`) is a node you can act on; a folder with neither is only a folder, whatever it contains. A repository's own root carries neither — it declares its world once in `spn.devex.repo.json`, and you never treat a root as a node.
 

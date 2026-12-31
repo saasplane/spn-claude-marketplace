@@ -29,18 +29,20 @@ export enum SPDevExRepoType {
   FOUNDATION = 'FOUNDATION',  // states the standards — the book and the providers, no runtime
   APPS = 'APPS',              // realizes them — its nodes declare a kind, and `apps` commands act
   INFRA = 'INFRA',            // provisions for them — its nodes declare an estate type
-  WORKSPACE = 'WORKSPACE',    // an organization's own documents; its config names the organization alone
+  WORKSPACE = 'WORKSPACE',    // an organization's own documents; it names the organization in `org`
   DEVEX = 'DEVEX',            // an organization's workstreams and the review site built from them; no docs tree
   CLAUDE_MARKETPLACE = 'CLAUDE_MARKETPLACE',        // no nodes and one docs tree; `apps` and `infra` refuse it by name
-  GENERAL = 'GENERAL',        // datasets, sites and docs with no SaaS Plane role; config null, no nodes
+  GENERAL = 'GENERAL',        // datasets, sites and docs with no SaaS Plane role; no claims, no nodes
 }
 
 export interface SPDevExRepo {
-  type: SPDevExRepoType;             // the world, and the whole of what a tool dispatches on
+  mtype: SPDevExRepoType;            // the world, and the whole of what a tool dispatches on
   name: CDTString;              // what a person calls this repository — declared, never taken
                                  //   from the folder a checkout happens to sit in
-  config: SPDevExRepoConfig | null;  // the claims; only APPS carries claims, WORKSPACE carries its organization, every other world null
 }
+
+export interface SPDevExRepoApps extends SPDevExRepo { mtype: SPDevExRepoType.APPS; stack: SPAppsKindStackType; infra: SPDevExRepoAppsInfra; }
+export interface SPDevExRepoWorkspace extends SPDevExRepo { mtype: SPDevExRepoType.WORKSPACE; org: CDTString; }
 ```
 
 **Each world is defined by what it grants, never by what it withholds.** A world defined by what it lacks cannot tell two repositories apart when both lack the same thing for different reasons — it is an absent decision wearing a value's clothes. Defining a world by its grants gives every command a by-name answer instead of a fallback.
@@ -54,12 +56,12 @@ export interface SPDevExRepo {
 | `FOUNDATION` | **states** the standards — the book, and the providers that realize it | nothing; the root itself is the corpus |
 | `APPS` | **realizes** them as one repository holding a stack's projects | an apps node manifest, naming one of the declared kinds |
 | `INFRA` | **provisions** for the stacks — an estate, or the shared material behind one | an estate node manifest, naming one of the estate types |
-| `WORKSPACE` | **holds** an organization's own documents: its purpose, product docs, domain maps, journeys and decisions | nothing; the root is one docs tree, and its config names the organization and who decides |
+| `WORKSPACE` | **holds** an organization's own documents: its purpose, product docs, domain maps, journeys and decisions | nothing; the root is one docs tree, and its manifest names the organization in `org` |
 | `DEVEX` | **keeps** an organization's workstreams and the review site built from them; it carries no docs tree | nothing; the root holds `workstreams/`, the site's `data/sites/` and `data/datasets/`, and its built `artifacts/` |
 | `CLAUDE_MARKETPLACE` | is a plugin marketplace: it grants **no nodes and one docs tree**, loads spn-devex and spn-product and no stack plugin, and answers to no stack | nothing beneath it declares a kind |
-| `GENERAL` | **holds** datasets, sites and docs and has no SaaS Plane role; a sample repository is one | nothing; its config is `null`, and it grants no nodes |
+| `GENERAL` | **holds** datasets, sites and docs and has no SaaS Plane role; a sample repository is one | nothing; it declares `mtype` and `name` alone, and it grants no nodes |
 
-**The worlds that grant no nodes are worth reading twice.** The `apps` and `infra` command families refuse each of them by name rather than failing through to a default. What you manage there is the repository's own files and, in the workspace repository, its docs tree. `GENERAL` is the world of a repository that holds datasets, sites and docs and nothing a stack could claim, such as a sample workspace: it has no SaaS Plane role and its config is `null`. A tool that looks for the workspace by the `WORKSPACE` type never takes a `GENERAL` repository for it. A world is admitted only when its nodes need a law no existing world dispatches, and it arrives as a decision, never as a folder that appeared.
+**The worlds that grant no nodes are worth reading twice.** The `apps` and `infra` command families refuse each of them by name rather than failing through to a default. What you manage there is the repository's own files and, in the workspace repository, its docs tree. `GENERAL` is the world of a repository that holds datasets, sites and docs and nothing a stack could claim, such as a sample workspace: it has no SaaS Plane role and it claims nothing. A tool that looks for the workspace by the `WORKSPACE` `mtype` never takes a `GENERAL` repository for it. A world is admitted only when its nodes need a law no existing world dispatches, and it arrives as a decision, never as a folder that appeared.
 
 ## A world is a value, never an absence
 
@@ -87,27 +89,25 @@ export interface SPDevExRepo {
 
 ## What an apps repository claims, and what it is coupled to
 
-Only an apps repository carries claims. A `WORKSPACE` repository's config holds its organization alone, and every other world writes its configuration as `null` — the key present and empty, because there is nothing there for a claim to be about.
+Only an apps repository carries claims. A `WORKSPACE` repository adds its organization as `org`, and every other world writes `mtype` and `name` alone, because there is nothing there for a claim to be about.
 
 ```jsonc
 // an apps repository that deploys
-{ "type": "APPS", "name": "Platform",
-  "config": { "mtype": "APPS", "stack": "TS",
-    "infra": { "organization": { "package": "@spn/infra-organization",  "version": "1.2.0" },
-               "platform":     { "package": "@spn/infra-platform-dmo", "version": "0.3.0" } } } }
+{ "mtype": "APPS", "name": "Platform", "stack": "TS",
+  "infra": { "organization": { "package": "@spn/infra-organization",  "version": "1.2.0" },
+             "platform":     { "package": "@spn/infra-platform-dmo", "version": "0.3.0" } } }
 
 // an apps repository that only builds — the organization coupling is never optional
-{ "type": "APPS", "name": "Support",
-  "config": { "mtype": "APPS", "stack": "TS",
-    "infra": { "organization": { "package": "@spn/infra-organization", "version": "1.2.0" },
-               "platform": null } } }
+{ "mtype": "APPS", "name": "Support", "stack": "TS",
+  "infra": { "organization": { "package": "@spn/infra-organization", "version": "1.2.0" },
+             "platform": null } }
 
 // the estate repositories and the foundation
-{ "type": "INFRA",      "name": "Estate",     "config": null }
-{ "type": "FOUNDATION", "name": "Foundation", "config": null }
+{ "mtype": "INFRA",      "name": "Estate" }
+{ "mtype": "FOUNDATION", "name": "Foundation" }
 ```
 
-Two different things sit in that configuration, and confusing them is the common mistake. The **stack claim** says which language ecosystem this repository builds in, and the organization's own declaration is what grants it. The **couplings** are package references. The organization reference is always required, because the stack's grant and the registry wiring both resolve through it. The platform reference is a coupling and **never a grant** — naming a platform gains no right to deploy. Writing it as `null` states exactly that nothing here deploys.
+Two different things sit in those claims, and confusing them is the common mistake. The **stack claim** says which language ecosystem this repository builds in, and the organization's own declaration is what grants it. The **couplings** are package references. The organization reference is always required, because the stack's grant and the registry wiring both resolve through it. The platform reference is a coupling and **never a grant** — naming a platform gains no right to deploy. Writing it as `null` states exactly that nothing here deploys.
 
 **There is no demand file.** Nowhere in a code repository do you write what the estate must give you, because a grant belongs where it is reviewed. The join a deployable node depends on is three-sided: the node claims its code, the repository claims its platform, and the estate row grants the pair.
 
@@ -185,7 +185,7 @@ A team's workspace then holds its own service, and usually the organization's bo
 
 | If you… | Then |
 | --- | --- |
-| write a config claim in a `FOUNDATION`, `DEVEX`, `INFRA`, `CLAUDE_MARKETPLACE` or `GENERAL` repository | there is nothing for the claim to be about — write `null` instead |
+| write a config claim in a `FOUNDATION`, `DEVEX`, `INFRA`, `CLAUDE_MARKETPLACE` or `GENERAL` repository | there is nothing for the claim to be about — declare `mtype` and `name` alone |
 | infer a repository's world from what you find inside it | you have replaced a declared fact with a guess, and the guess disagrees with the next reader's guess |
 | add a second `spn.devex.repo.json` beneath the root | roots are never nodes — no system expects to find one there, and nothing reads it |
 | write a "demand" file naming what the estate must grant | there is no such file — a grant belongs where it is reviewed, in the estate's own row |

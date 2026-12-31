@@ -25,7 +25,7 @@ This construct realizes the book's `01-devex/02-agent/04-plugins`.
 | Term | Contract term | What it means |
 | --- | --- | --- |
 | an instance | `providers/<instance>/` | one realization this plugin serves, which in this domain is a stack |
-| the claim | `config.stack` | what a repository declares about its own stack, and the only place a gate reads one from |
+| the claim | `stack` | what a repository declares about its own stack, and the only place a gate reads one from |
 | the skills half | `providers/<stack>/skills/<skill>/` | the procedure a skill loads once it has resolved which stack it is standing in |
 | the scripts half | `providers/<stack>/scripts/checks/` | the parse a gate resolves into, and the rules that read what the parse produced |
 | a door | `src.ts` · `tests.ts` | the file a gate imports for one subject: it parses once, orders the verdicts, and isolates a rule that throws |

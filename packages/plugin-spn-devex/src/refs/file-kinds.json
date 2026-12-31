@@ -645,7 +645,7 @@
         "pattern": "spn.devex.repo.json",
         "text": "fixed names `spn.devex.repo.json`, `spn.apps.kind.json` and `spn.surface.json`."
       },
-      "header": "JSON. A repository declares its world as a value, one of FOUNDATION, WORKSPACE, DEVEX, APPS, INFRA, CLAUDE_MARKETPLACE or GENERAL; a world with nothing to claim writes its config empty. A node's `spn.apps.kind.json` is `{ \"kind\": …, \"config\": … }`: a module kind carries its mnemonic, an app kind its app code, and every kind that adds nothing has `config` null, never an empty object. It declares nothing derivable: not the runtime, the folder, the publish shape or the stack. Name and folder are checked against it, never used to infer it. A package reference uses one grammar.",
+      "header": "JSON. A repository declares its world as a value, one of FOUNDATION, WORKSPACE, DEVEX, APPS, INFRA, CLAUDE_MARKETPLACE or GENERAL; a world with nothing to claim writes `mtype` and `name` alone. A node's `spn.apps.kind.json` is `{ \"mtype\": …, \"name\": … }` with that kind's own fields beside them: a module kind carries its mnemonic as `code`, an app kind its app code, and a kind that adds nothing has no other field and no `config` block. It declares nothing derivable: not the runtime, the folder, the publish shape or the stack. Name and folder are checked against it, never used to infer it. A package reference uses one grammar.",
       "template": "",
       "rules": [
         "RULE.DEVEX.WORKSPACE.464",

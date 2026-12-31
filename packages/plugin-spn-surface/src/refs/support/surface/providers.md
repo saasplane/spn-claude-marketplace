@@ -59,7 +59,7 @@ A provider holds one library or design-system package and one showcase. Figma dr
 
 ## The claim that picks a provider — 🔮
 
-**One claim picks a provider: the stack claim of the repository the code stands in, `config.stack` in its `spn.devex.repo.json`** (`RULE.SUPPORT.SURFACE.383` · MUST · skill:spn-surface/design). It is the same claim the Apps domain reads to pick its provider, so one fact answers both. A repository that claims the `TS` stack builds its surface with the `ts` provider. An agent, a check or a command reads a provider's folder, in the book or in a plugin, only where the claim names its stack, and reads no other folder to decide.
+**One claim picks a provider: the stack claim of the repository the code stands in, `stack` in its `spn.devex.repo.json`** (`RULE.SUPPORT.SURFACE.383` · MUST · skill:spn-surface/design). It is the same claim the Apps domain reads to pick its provider, so one fact answers both. A repository that claims the `TS` stack builds its surface with the `ts` provider. An agent, a check or a command reads a provider's folder, in the book or in a plugin, only where the claim names its stack, and reads no other folder to decide.
 
 **The platform, `WEB` or `NATIVE`, is what a provider realizes, and never what picks it.** A native provider joins as the one a claim names, with a folder of its own and no second key. No value of the claim names a native stack today, so nothing reads a native folder yet.
 

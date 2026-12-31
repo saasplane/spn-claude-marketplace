@@ -257,7 +257,7 @@ A language is one spec file, `docs/specs/surface/languages/<name>/spdl.json`, ho
 
 **A dataset sits beside the language, and a Surface site reads it through `dataset:` links.** A language reads none of it. The dataset's states, its seam and its folder form are the Data refs of the spn-apps plugin (`support/data/datasets.md`), and this plugin restates none of them:
 
-| File of `data/<code>/` | Holds |
+| File of `data/datasets/<code>/` | Holds |
 | --- | --- |
 | `dataset.json` | the dataset's code, name, `referenceDate` and `isActive` |
 | `definitions.json` | each record type's definition: its code, fields and line view; a type a module's State shapes takes that State's record type code and member names |
