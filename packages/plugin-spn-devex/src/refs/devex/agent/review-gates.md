@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
-        "seen": "e5903620"
+        "seen": "a2178e5e"
       },
       {
-        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md",
-        "seen": "8b0276c4"
+        "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds/README.md",
+        "seen": "e83a600b"
       }
     ]
   }
@@ -61,7 +61,11 @@ An order that writes page code carries a REVIEW step for the same lenses. An est
 
 ## The map: where a file may stand
 
-Read the map before you write, not only at the write. Levels: the workspace (repositories, `.spndevex`, `.worktrees`, `spndesk`, `.claude`), a repository (its fixed top folders, from `spn.devex.repo.json`), a node (its internals by kind, from `spn.apps.kind.json`), a workstream (`arcs/` by commands, `notes/` by you), the machine (`~/.saasplane`). Every file is one kind in one of four families: **hand-written** (a card), **command-written** (never by hand: run the command; a hand edit is refused and names it), **built** (never edited or committed: rebuild) and **never touched** (secrets, signing files, personal settings). `spn-devex rules show --path <file>` says what a path is and who writes it; `spn-devex rules place <kind> [--for <subject>]` says where a new file goes; `spn-devex rules show --unknown [<repository>]` lists tracked files no kind names. Every kind has a full card today. `rules place` answers a real path in this workspace for the kinds a new file most often is (contract state, service, entry, web module page, record unit, test spec, docs seat page, dataset record, site page, order and report, work note): its folders are derived from the workspace's repositories (`spn.devex.repo.json`) and nodes (`spn.apps.kind.json`), never typed, and the file's own name is `--for <subject>`. A kind with several files names each (`rules place workstreams-order:report`).
+Read the map before you write, not only at the write. Levels: the workspace (repositories, `.spndevex`, `.worktrees`, `spndesk`, `.claude`), a repository (its fixed top folders, from `spn.devex.repo.json`), a node (its internals by kind, from `spn.apps.kind.json`), a workstream (`arcs/` by commands, `notes/` by you), the machine (`~/.saasplane`). Every file is one kind in one of four families: **hand-written** (a card), **command-written** (never by hand: run the command; a hand edit is refused and names it), **built** (never edited or committed: rebuild) and **never touched** (secrets, signing files, personal settings). `spn-devex rules show --path <file>` says what a path is and who writes it; `spn-devex rules place <kind> [--for <subject>]` says where a new file goes; `spn-devex rules show --unknown [<repository>]` lists tracked files no kind names. A card names the file's reader, where its facts are kept, the files that change with it, its check groups and its owner; a row for code with no row of its own says it holds the general rules only. A folder deeper than a row names has that row. A new file in a folder no row names is told once, never refused (`RULE.DEVEX.AGENT.251` · MUST · skill:spn-devex/build). A partner gives it a row in `spn.devex.kinds.json` at the workspace root (`RULE.DEVEX.AGENT.253` · MUST · skill:spn-devex/build), and of the rows that hold a path the one with the strongest claim is read (`RULE.DEVEX.AGENT.250` · MUST · skill:spn-devex/build). `rules place` answers a real path in this workspace for the kinds a new file most often is (contract state, service, entry, web module page, record unit, test spec, docs seat page, dataset record, site page, order and report, work note): its folders are derived from the workspace's repositories (`spn.devex.repo.json`) and nodes (`spn.apps.kind.json`), never typed, and the file's own name is `--for <subject>`. A kind with several files names each (`rules place workstreams-order:report`).
+
+## An order reads each file's row
+
+`order entry add` prints the file's kind, its reader and a file that changes with it and is not in the order, and the brief carries each file's row (`RULE.DEVEX.AGENT.254` · MUST · skill:spn-devex/execute). The REVIEW step asks of each file whether it is in the right place, keeps its kind's rules, has words that suit their reader and changed with its related files; `order step done … --review <file>` holds the answers, and a finding with no answer keeps the step open. The change reviewer reads each file's card first and judges against its reader, facts and related files (`RULE.DEVEX.AGENT.255` · MUST · skill:spn-devex/execute).
 
 ## The work context
 
@@ -83,7 +87,7 @@ A proposal that adds, changes or removes files shows them as a **tree**, never a
 
 ## Write: the kind's card, three notes, one reader
 
-The first write of a kind in a window gets the kind's card (place, name, header and comments, template, up to five rule ids) and the work's purpose; a later write says nothing unless a note fires. The index is `refs/file-kinds.json`, written from the book's file-kinds chapter, and each kind names the work-map row it belongs to. `spn-devex rules show --path <file>` prints the whole entry. A path no kind names gets nothing. The three notes: a file name that departs from its pattern, an exported declaration with no doc comment (contract states and web module pages), and a comment that names a symbol your edit removed. A fourth, for a NEW file whose name only one kind can have (`JOBFooService.ts`) and whose path no kind names: the right place, from `rules place`. A built or never-touched path gets one line, and the loop stream counts it. None refuses; the one refusal of the families is a hand edit of a command-written file.
+The first write of a kind in a window gets the kind's card (place, name, header and comments, template, up to five rule ids) and the work's purpose; a later write says nothing unless a note fires. The index is `refs/file-kinds.json`, written from the book's file-kinds chapter, and each kind names the work-map row it belongs to. `spn-devex rules show --path <file>` prints the whole entry. A new file in a folder no row names gets one line for the folder. The three notes: a file name that departs from its pattern or from the export that names it, an exported declaration with no doc comment (contract states and web module pages), and a comment that names a symbol your edit removed. A fourth, for a NEW file whose name only one kind can have (`JOBFooService.ts`) and whose path no kind names: the right place, from `rules place`. A built or never-touched path gets one line, and the loop stream counts it. None refuses; the one refusal of the families is a hand edit of a command-written file.
 
 After a commit, start `spn-devex:spn-change-reviewer` in the background with the patch's files and the work context, and go on. It reports to the order's work folder, which the order's REVIEW step reads, and hands back at most 300 words. It runs on `sonnet` for every patch; after twenty reviews compare cost (`debug cost show`) with escapes (`debug loop show`), and move docs-only patches to a smaller model only if their escape rate holds. One runs at a time; a commit made meanwhile joins the next patch.
 
