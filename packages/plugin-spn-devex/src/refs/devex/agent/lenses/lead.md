@@ -14,7 +14,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
-        "seen": "10d2e54c"
+        "seen": "9db9e4fd"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/03-surfaces/03-service-namespaces.md",
@@ -22,7 +22,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-        "seen": "613d62a0"
+        "seen": "0590da32"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
@@ -60,7 +60,7 @@
 
 ## Industry bridge
 
-- What changes in scope for this industry: its usual workflow, its seasons and its deadlines → the plan, the order of the arcs and what is deferred.
+- What changes in scope for this industry: its usual workflow, its seasons and its deadlines → the plan, the order of the changes and what is deferred.
 
 ## Mentoring
 
@@ -101,7 +101,7 @@
 
 ## Gates
 
-- Advises, never blocks. Its findings are decision cards (`refs/devex/workspace/docs/decision-cards.md`), each with the ladder rung, the smaller design, or the measure that moved.
+- Advises, never blocks. Its findings are questions on a card (`refs/devex/workspace/docs/decision-cards.md`), each with the ladder rung, the smaller design, or the measure that moved.
 - At each judgment gate it picks which lenses are convened, from what is being decided (`refs/devex/agent/lenses.md`).
 
 ## Sweeps

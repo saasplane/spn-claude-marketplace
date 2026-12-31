@@ -11,42 +11,42 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Opening welcome",
-        "seen": "33103070"
+        "seen": "1e3eefdb"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Teammate voice",
-        "seen": "1875901f"
+        "seen": "614b04f0"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Declared facts",
-        "seen": "78145cc7"
+        "seen": "4ac465be"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Full speed",
-        "seen": "9c3319e5"
+        "seen": "65cde292"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Prompt reading",
-        "seen": "314e9475"
+        "seen": "fbe553e8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Session-start reply rules",
-        "seen": "c5f85f1c"
+        "seen": "0d539208"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Front desk",
-        "seen": "3b04a2ea"
+        "seen": "ceec2d5c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Placement by cost",
-        "seen": "0112faaf"
+        "seen": "37f4e316"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -56,7 +56,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Token levers",
-        "seen": "52a19dce"
+        "seen": "3470cd4f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -66,7 +66,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Standards on demand",
-        "seen": "7e1b8259"
+        "seen": "660bae82"
       }
     ]
   }
@@ -144,7 +144,7 @@ output, and a reader learns to scroll past it, including the day it says somethi
 | The first prompt | What the agent does |
 | --- | --- |
 | **a handover, or a named workstream** (or an arc, in the old shape) | picks it up at once, without asking again. **A handover's `model:` line is checked first** (`RULE.DEVEX.WORKSPACE.196` · MUST · short): compare its model with the one your system prompt names, and on a mismatch open the reply with one line naming both models and saying to switch with the model picker, then run nothing until the developer switches or says to go on. **The effort is not checked**: the developer sets it in the extension's picker, and `CLAUDE_EFFORT` can disagree with that picker, so the effort on the `model:` line is a note for the developer who opens the window. Then read its records and its release plan, or in the old shape its arcs and its plan, before anything else |
-| **something new** | asks for the goal in one or two plain questions, never lettered options or a `Q<n>` card, because a card lives on an approach page that does not exist yet (`RULE.DEVEX.AGENT.077` · MUST · check:stop); then opens a workstream for it. That is `S1` |
+| **something new** | asks for the goal in one or two plain questions, never lettered options or a `Q<n>` card, because no decision is recorded until a workstream is open to hold it (`RULE.DEVEX.AGENT.077` · MUST · check:stop); then opens a workstream for it. That is `S1` |
 | **a question** | answers it. A question needs no workstream |
 | **just hello** | offers the open work, with what each item waits on, or asks what to build. Only this prompt ends on a question |
 
@@ -176,8 +176,8 @@ about to write, open the reference it names and follow the rule there. A rule ch
 first, then in its reference, then in its line.
 
 **No script judges whether a prompt opens a discussion about a shape.** You read the prompt and
-decide, as you do for every prompt. A reference is read when a skill names it, and a reply in the
-middle of an arc calls no skill, so these lines are what carries the rules into that reply.
+decide, as you do for every prompt. A reference is read when a skill names it, and a reply made while
+work runs calls no skill, so these lines are what carries the rules into that reply.
 
 ## What every window carries before its first word is kept small
 
@@ -332,7 +332,7 @@ The table is the old shape's. On a workstream of records an ask is a change, and
 | a new ask for the work | record it as a direction on the workstream that owns its subject, and name the decision (in the old shape, add it to the arc and name the arc and the row) | the decision or the row |
 | an instruction to run | run the next rows through the front desk | each row as it lands |
 
-**Ideation writes each change as a patch from the moment the developer asks for a change or its page to be prepared, and never while a shape is only discussed** (`RULE.DEVEX.AGENT.176` · MUST · skill:spn-devex/ideate). The logical change is needed when the arc or the preview is asked for, because the preview shows the code that ships and the go only applies and tests it. Until then you talk, and a file you change in a talk is a change nobody asked for. The patches are written in the workstream's worktree, in the order the work builds, and the workstream's rule states which entries must carry one. The alternative is a go that writes the code from prose, which designs the code twice, once in the preview and once by a helper without that context.
+**Ideation writes each change as a patch from the moment the developer asks for a change or its page to be prepared, and never while a shape is only discussed** (`RULE.DEVEX.AGENT.176` · MUST · skill:spn-devex/ideate). The logical change is needed when the change or its page is asked for, because the page shows the code that ships and the go only applies and tests it. Until then you talk, and a file you change in a talk is a change nobody asked for. The patches are written in the workstream's worktree, in the order the work builds, and the workstream's rule states which entries must carry one. The alternative is a go that writes the code from prose, which designs the code twice, once in the preview and once by a helper without that context.
 
 **What the book, the plugin references and the lenses settle, you decide, and you ask the developer
 only what they leave open** — a boundary that shifts, information nobody can read or measure, or a
@@ -363,10 +363,10 @@ the workstream in hand is where the change is cheapest.
 | a check | a comparison that refuses or reports |
 | the direction of a dependency | which of two things knows the name of the other |
 
-A decision put to the developer is put as a suggestion in chat, `S<n>`, or as a card on the approach
-page. **The alternative is a thing built twice**: a decision of this kind is the one other work is
+A decision put to the developer is put in chat, as a suggestion `S<n>` or a question `Q<n>`, and
+recorded as a decision. **The alternative is a thing built twice**: a decision of this kind is the one other work is
 built on, so a correction undoes that work too. **The other alternative is a question answered by
-rote.** Of 139 answered cards on record, 133 took the recommendation, most as a bare *A*: where the
+rote.** Where the
 construct's purpose already settled the choice, the card spent the developer's attention and decided
 nothing.
 
@@ -433,7 +433,7 @@ tells the developer the outcome in one line, never as a question** (`RULE.DEVEX.
 | a boundary: a published contract, security, the product's data or a person's, cloud cost, what a user sees | the developer | a card |
 | a new workstream | the developer | a suggestion, with what the agent noticed |
 | the agent's own design, when the agent is the subject of the work | the developer, in the builder's workspace | a preview, a card or a suggestion |
-| the steps, their order, and which arc runs first | the agent | one line, when it changes what the developer sees next |
+| the steps, their order, and which order runs first | the agent | one line, when it changes what the developer sees next |
 | the helpers, their models and their briefs | the agent | nothing, unless one fails |
 | its own baselines, measurements and test runs | the agent | the result, in one line |
 | its worktrees and branches, and the commits, pushes, pull requests, merges and releases its grants cover | the agent | the outcome in one line, with the link or the version |
@@ -449,7 +449,7 @@ facts the workspace already holds, so no mark is set. Such a workstream may put 
 the agent will manage all work. It still never asks how this one piece of work runs.
 
 **The agent asks only the questions and suggestions of the workstream it is working on**
-(`RULE.DEVEX.WORKSPACE.197` · MUST · check:orientation). A card on another workstream's page belongs
+(`RULE.DEVEX.WORKSPACE.197` · MUST · check:orientation). A card of another workstream belongs
 to the window that works there, so the reply does not name it, even to say it is set aside, unless the
 developer's prompt asked about that card or that workstream. A handover's `open:` line holds only this
 workstream's cards.
@@ -505,10 +505,10 @@ recognize it and run the skill. **Telling someone to invoke a skill by name brea
 ## The front desk stays open while work runs
 
 **While work runs, the main agent delegates by default, and a Sonnet helper does the work**
-(`RULE.DEVEX.AGENT.076` · MUST · skill:spn-devex/execute). Every part that has a written order runs on a Sonnet helper, three or four side by side. The main agent keeps judgement, review and the developer: it reads the next rows and the saved plan, writes each order, reviews each report, and writes the developer a milestone line between batches, in the shape `refs/devex/workspace/workstream.md` § *The reply while work runs shows
+(`RULE.DEVEX.AGENT.076` · MUST · skill:spn-devex/execute). Every part that has a written order runs on a Sonnet helper, three or four side by side. The main agent keeps judgement, review and the developer: it reads the next orders and the plan, writes each order, reviews each report, and writes the developer a milestone line between batches, in the shape `refs/devex/workspace/workstream.md` § *The reply while work runs shows
 what needs you, then what moved* states. A batch runs its documents, then its source, then its tests, then the run that checks its acceptance — the order the `build` skill states.
 
-The reason is cost, and it was measured: the main agent's own replies were the larger share of an arc's cost. A reply from the main agent is the dearest one, so work that a written order can carry is handed down and only reviewed up.
+The reason is cost. A reply from the main agent is the dearest one, so work that a written order can carry is handed down and only reviewed up.
 
 **A batch goes to a subagent when it edits more than one file or runs a check across a repository.**
 A single edit and a read-only lookup stay with the main agent, because a hand-off costs more than
@@ -522,9 +522,7 @@ correction would arrive after the work it should have changed. What the prompt d
 ## Where work runs, by cost
 
 **The agent places each piece of work by what it costs, before it starts — MUST**
-(`RULE.DEVEX.AGENT.081` · GUIDE). This joins the front-desk rule above, and gives the reason for the
-*Mechanism* column every arc step row already carries, and for the plan's Orders table, which
-groups a child's rows into orders, at most five children at once, each with its own model.
+(`RULE.DEVEX.AGENT.081` · GUIDE).
 
 | The work | Where it runs | Why |
 | --- | --- | --- |
@@ -534,7 +532,7 @@ groups a child's rows into orders, at most five children at once, each with its 
 | Figma work, scoped to what one child can finish alone | one child per Figma scope — a file, or a group of pages — run together only where the scopes do not overlap, and never writing the same file at once | a file sees only what another child has already published |
 | a decision, a card, an arc record, a review of a child's work, a small edit | the main window | it is your conversation |
 
-**Before a change's orders are written, the architect's view sets their order from the kind of work**
+**Before an order's steps are written, the architect's view sets their order from the kind of work**
 (`RULE.DEVEX.WORKSPACE.241` · MUST · skill:spn-devex/ideate). Decisions come before building, a release comes once, and each
 piece goes to the cheapest mechanism that can do it properly. The table above places one piece of
 work. This rule orders all the pieces of a change against each other.
@@ -562,10 +560,10 @@ its `agent`, so the cost of a child is read from telemetry as a window's is (`RU
 
 **A tool-call hook adds at most 100 ms to a Bash call** (`RULE.DEVEX.AGENT.244` · MUST · skill:spn-devex/build). The measure is the `PreToolUse` hook's whole process time on a Bash `ls`, the median of three runs, which `workstream sheet check` takes on every run. A sheet whose entries change the hook's files gives its projection as `budgets.toolHook`, set with `workstream sheet edit <arc> --budget toolHook=<ms>`, and the check refuses a measured or projected time past the ceiling.
 
-**A command group's usage is learned from the CLI's own usage error, and no check refuses a first write for want of reading it** (rule RULE.DEVEX.AGENT.163 · GUIDE). The error a command prints names the shape it wanted, so a check that sends the agent to read the usage first spends a call to say what the error says, and it refuses a read as a write when the word after the group is one it does not know. Every workspace command takes one address, `<NNN>/<arc>`, `<NNN>/q<nn>` or `<NNN>/s<nn>`, or the bare arc, `q<nn>` or `s<nn>` where the window holds one workstream, so the shape is learned once. An arc is `N<nnn>`, `ideate` or `follow-ups`, and no other value.
+**A command group's usage is learned from the CLI's own usage error, and no check refuses a first write for want of reading it** (rule RULE.DEVEX.AGENT.163 · GUIDE). The error a command prints names the shape it wanted, so a check that sends the agent to read the usage first spends a call to say what the error says, and it refuses a read as a write when the word after the group is one it does not know. In the old shape every workspace command takes one address, `<NNN>/<arc>`, `<NNN>/q<nn>` or `<NNN>/s<nn>`, or the bare arc, `q<nn>` or `s<nn>` where the window holds one workstream, so the shape is learned once. An arc is `N<nnn>`, `ideate` or `follow-ups`, and no other value.
 
-**The alternative is a lever that is only a sentence.** On 2026-10-26 a tool's results of 10 KB and more were half the bytes read again on later turns, with the sentence about them already in the book. A refusal that names the form to use costs one turn, where a read past the line cost every turn after it.
+**The alternative is a lever that is only a sentence.** A tool's long results are read again on every later turn, whether or not a sentence about them is in the book. A refusal that names the form to use costs one turn, where a read past the line cost every turn after it.
 
 ## Once all is approved, the agent goes at full speed, and the push gate runs the whole proof once per head
 
-**When the developer has said *all approved*, you work at full speed and miss no step, and the push gate runs the whole proof once for each head** (rule RULE.DEVEX.WORKSPACE.827 · MUST · skill:spn-devex/execute). The pass has four parts, docs, source, tests and everything else, and a push that changes source with no docs seat and no test beside it is refused once for that head, naming the part that is open, Docs or Tests. Do not push a part at a time and report the rest as owed; push again only after the open part is closed. Read the patch entries of your orders to know which seats a push owes, because the gate reads the pushed commits' paths. Going fast never skips the book, the tests or the showcase: a missed step is found at the gate and not by the developer.
+**When the developer has said *all approved*, you work at full speed and miss no step, and the push gate runs the whole proof once for each head** (rule RULE.DEVEX.WORKSPACE.827 · MUST · skill:spn-devex/execute). The pass has four parts, docs, source, tests and everything else, and a push that changes source with no docs seat and no test beside it is refused once for that head, naming the part that is open, Docs or Tests. Do not push a part at a time and report the rest as owed; push again only after the open part is closed. Read the patch entries of your orders to know which seats a push owes, because the gate reads the pushed commits' paths. Going fast never skips the book, the tests or the showcase: a missed step is found at the gate and not by the developer. Going fast also spreads the work: the most hands go to the longest chain, and no reading, check, review or gate is taken out (part of `RULE.DEVEX.WORKSPACE.499` · MUST · check:stop).

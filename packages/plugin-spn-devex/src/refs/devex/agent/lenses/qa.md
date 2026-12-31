@@ -10,7 +10,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
-        "seen": "c5e6f187"
+        "seen": "50880e01"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
@@ -47,7 +47,7 @@
 ## Asks it owns
 
 - *How do I test this, and is it proven?* — the tier, where the case lives, the selection, the ids proven.
-- *What counts as proved, and who decides the QA area?* — the area's priorities, and the decision of the QA area where the workspace names no one else.
+- *What counts as proved, and who decides for QA?* — the function's priorities, and its decisions where the workspace names no one else.
 - *Is this release proved?* — the sign-off a release's proof owes: which claims have a case behind them and which do not.
 
 ## Mastery

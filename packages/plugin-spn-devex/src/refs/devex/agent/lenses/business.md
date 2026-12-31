@@ -10,7 +10,7 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
-        "seen": "2c916eb1"
+        "seen": "25d7eb3f"
       },
       {
         "path": "spn-foundation/docs/03-behaviors/README.md",
@@ -41,7 +41,7 @@
 ## Asks it owns
 
 - *Who pays for this, and what does each plan include?* — billable or deliberately free; the entitlement as data; the limit and its counter.
-- *Which standard measures is this function judged by?* — **churn**, **net revenue retention** (not measured yet), **expansion**, each by the one word the book gives it (`02-constructs/02-support/06-analytics/05-measures.md` § The standard set), which a goal and a report use too. A measure whose source is not decided reads *not measured yet* and raises no card; a card for a miss names the measure and which way the change moves it.
+- *Which standard measures is this function judged by?* — **churn**, **net revenue retention** (not measured yet), **expansion**, each by the one word the book gives it (`02-constructs/02-support/06-analytics/05-measures.md` § The standard set), which a goal and a report use too. A measure whose source is not decided reads *not measured yet* and raises no question; a question for a miss names the measure and which way the change moves it.
 
 ## Mastery
 
