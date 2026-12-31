@@ -134,6 +134,22 @@ One tool builds a repository carrying only what a partner has, runs every wired 
 
 Handing a whole corpus to a rewriting pass is the expensive way to improve it, and most of the corpus needs no change. So the prose triage reports the paragraphs a pattern can recognise, with a ledger of what it has already scored so a long sweep can resume, and it leaves the faults no pattern can tell from good prose to a reader.
 
+### Workstream commands
+
+The commands under `commands/workstream/` are the one writer of a workstream's records, so you never edit a record by hand. A command refuses what the records do not allow, such as an order that lands with its review undone, and it writes nothing when it refuses. You type each one as `spn-devex workstream <group> <action>`.
+
+| Group | What you do with it |
+| --- | --- |
+| `open` · `state` · `close` · `status` | open a workstream, move it between open, paused and backlog, close it, and read where everything stands |
+| `overview` · `page` · `deliverable` · `sample` | write what the workstream is for, its domain pages, what each page delivers, and the samples of a deliverable |
+| `decision` · `finding` · `correction` · `fact` | record a question and its answer, a lens's finding, a correction of yours and a fact read from a source |
+| `change` | open a change from answered decisions, or record an ask before they are answered |
+| `order` | add a repository's order to a change, claim it, carry its steps, write the helper's brief and fold the report |
+| `release` | plan a release of landed changes, approve it with each change's proof, and ship it |
+| `go` · `todo` · `handover` | print the release plan, hold and resume running orders, list what is left and write the handover |
+
+The commands `arc`, `row`, `rows` and `sheet` serve a workstream of the old shape, which is kept until it is archived.
+
 ### Writing tool
 
 One tool here writes. It reads the files of the one run it is told to read and puts what the run found into the cells a run owns, leaving every other cell exactly as it was. It exists because this repository declares no stack, so no stack runner writes its rows, and only the plugins' own suites know.
