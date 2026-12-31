@@ -9,11 +9,11 @@ description: What proves a behaviour, at which tier, and what a passing suite do
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "2f05ff25"
+        "seen": "24100fd8"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-        "seen": "44c26697"
+        "seen": "d344775d"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
@@ -28,7 +28,7 @@ description: What proves a behaviour, at which tier, and what a passing suite do
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "Case titles",
-        "seen": "dfedbd0f"
+        "seen": "0b6056ff"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
@@ -38,17 +38,17 @@ description: What proves a behaviour, at which tier, and what a passing suite do
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "The selective loop",
-        "seen": "117117c5"
+        "seen": "64cb39f3"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/13-tests.md",
         "section": "Coverage rendering",
-        "seen": "53abf69c"
+        "seen": "e2871b6c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/02-packages/02-tests.md",
         "section": "Entry and printer",
-        "seen": "d697a45a"
+        "seen": "156313e2"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
@@ -58,12 +58,12 @@ description: What proves a behaviour, at which tier, and what a passing suite do
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Order rules",
-        "seen": "a256980a"
+        "seen": "fab56e23"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "Whole tier runs",
-        "seen": "75262a88"
+        "seen": "4fb0755c"
       }
     ]
   }
@@ -249,6 +249,8 @@ A path given to the runner is allowed here, because the node's own configuration
 
 **The five cases that used to force a whole run are the key's work.** A changed test configuration, a global setup or a runner file, a renamed, moved or deleted file, a new version of a dependency and a changed export of a package other nodes import each change the key of every file they reach, so those files lose their verdict and run, and no list of cases has to name them. Two cases remain outside any key: a cold run, and the developer's word.
 
+- **What already passed on the same code is not run again** (`RULE.DEVEX.WORKSPACE.761` · MUST · skill:spn-devex/execute). Between steps only the touched spec file and a type check run, no test runs during a desk review until it stops, and a failure that also fails on the baseline is recorded and not fixed.
+- **`TOOLCHAIN` and `APP_UTILITY` also owe the package tier** (`RULE.SUPPORT.APPS.287` · MUST · skill:spn-apps/implement): it scaffolds a node the way a consumer does, builds it against the packed packages, and loads each package's entry point.
 - **A failure that points outside the touched area is your judgement.** Say what you saw, and say that the choice to widen the run was yours.
 - **A flake stays a finding until it is proven environmental.** A wider run is never the way to set one aside.
 - **For a partner, a whole tier means a whole tier of their own nodes.** A failure that points into a published package is a report to the platform, and not a wider run. A version move of the platform or of the toolchain changes every key and so reruns the files of every node, under one run name.
