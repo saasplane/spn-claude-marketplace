@@ -5,20 +5,20 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/01-workspace.md",
-        "seen": "43ed877c"
+        "seen": "83732bae"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "5272f349"
+        "seen": "ed5beae5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "60f5c735"
+        "seen": "f7087ecc"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Agent update first",
-        "seen": "76fa33f5"
+        "seen": "f928fc27"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -33,22 +33,22 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "Two dot-homes",
-        "seen": "5174ca4b"
+        "seen": "84687fcc"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "State file nodes",
-        "seen": "22362e31"
+        "seen": "d95b0f25"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "The worktree set",
-        "seen": "1a7c5012"
+        "seen": "fd08172a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
         "section": "When edits apply",
-        "seen": "6eb0cc3d"
+        "seen": "984e2ce3"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
@@ -58,12 +58,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
         "section": "Restatement discipline",
-        "seen": "1c22602a"
+        "seen": "768bbb62"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "DevEx Workspace",
-        "seen": "61cb04dc"
+        "seen": "6559e1cd"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -105,16 +105,16 @@ The order is not a preference. Read a file top to bottom and this is what you fi
 | # | Region | Writer | What you may do |
 | --- | --- | --- | --- |
 | 1 | `spnutils:producer` | derived | read it. It holds `SPN_DEVEX_AGENT_WORKSPACE`. **A partner's file does not have it** |
-| 2 | `spnutils:devex` | `spnutils` writes each key once, when it is missing; the developer writes the value | test whether a token is set. It holds `SPN_DEVEX_AGENT_GITHUB_TOKEN` (`repo create`) and `SPN_DEVEX_AGENT_FIGMA_TOKEN` (`surface library --figma`) |
+| 2 | `spnutils:devex` | `spnutils` writes each key once, when it is missing; the developer writes the value | see whether it is set. It holds `SPN_DEVEX_AGENT_FIGMA_TOKEN` (`apps surface library --figma`) |
 | 3 | `spnutils:managed` | derived | read it. A run rewrites it whole, so nothing typed inside survives |
 | 4 | `spnutils:dev` | **the developer, entirely** | **nothing.** Never read between these markers, never write, never reorder |
 | 5 | `spnutils:keep` | you write the key; the developer writes the value | add a key here |
 
 **`producer` leads so a partner's file is a truncation.** Theirs starts at `devex` and runs `devex` → `managed` → `dev` → `keep`. A missing `producer` region in a partner's file is correct, never a fault to repair.
 
-**The saasplane env holds only what a partner or a builder configures.** The `devex` region is in every file, because a partner signs in to GitHub and Figma too. A variable only a test sets is not configuration: never add one to the saasplane env or name it in a doc. The tool reads each token through the saasplane env's reader: a value exported for the run wins, as a pipeline exports its own, and the saasplane env answers otherwise. `GITHUB_ACCESS_TOKEN` is read by nothing, so an old one exported in a shell no longer reaches `repo create`.
+**The saasplane env holds only what a partner or a builder configures.** The `devex` region is in every file, because a partner uses Figma as a builder does. A variable only a test sets is not configuration: never add one to the saasplane env or name it in a doc. The tool reads the token through the saasplane env's reader: a value exported for the run wins, as a pipeline exports its own, and the saasplane env answers otherwise. GitHub holds no key here: `repo create`, `repo promote` and `repo backmerge` use the person's own `gh auth login`. `SPN_DEVEX_AGENT_GITHUB_TOKEN` and `GITHUB_ACCESS_TOKEN` are read by nothing, and `workspace status` names a value left behind.
 
-**The agent reads the saasplane env through `spnutils workspace env show`, and writes a value that is not secret through `env set`, never by opening the file** (`RULE.DEVEX.UTILS.088` · MUST · check:saasplane-env). A value nobody typed, from the `producer` or `managed` region, prints whole, and a `${VAR}` reference prints as written. Every typed value shows as set or unset, whatever its key is called. `env set` writes only the `keep` region and refuses a key that `producer`, `managed`, `devex` or `dev` holds. You type a secret in your own editor, and no command prompts for one.
+**The agent reads the saasplane env through `spnutils workspace env show`, and writes a value that is not secret through `env set`, never by opening the file** (`RULE.DEVEX.UTILS.088` · MUST · check:saasplane-env). A value nobody typed, from the `producer` or `managed` region, prints whole, and a `${VAR}` reference prints as written. Every typed value shows as set or unset, whatever its key is called. `env set` writes only the `keep` region and refuses a key that `producer`, `managed`, `devex` or `dev` holds. `env rename` moves a `keep` key, or every key under a prefix, and carries the value without reading it out. You type a secret in your own editor, and no command prompts for one.
 
 **When `spnutils` first writes the `devex` region, it carries a token's value from wherever the key already sits**, the `dev` region included. That is the one time a run reads inside `dev`, and it writes nothing there; it reports the old line by key name, and deleting it is the developer's.
 
@@ -122,34 +122,18 @@ The order is not a preference. Read a file top to bottom and this is what you fi
 
 ### You add the key. You never invent the value
 
-**`spnutils` derives no key from a declaration.** It provisions the file's shape — the markers, the producer region, the devex region's missing keys, the managed region's default setup — and lays the keep region out. Which keys the keep region holds is yours.
+**The one set of keys `spnutils` derives is each picked provider's**, which `init` and `agent-sync` add empty to the keep region under a note line. Beyond those it provisions the file's shape — the markers, the producer region, the devex region's missing keys, the managed region's default setup — and orders the keep region. Every other key is yours.
 
 So the loop is:
 
 1. You build what needs the key — an app gains config, a module publishes a fact.
-2. You add the key to `spnutils:keep`, in the right subsection, with an empty value.
-3. **You ask the developer for the value.** You never write one, never guess one, and never copy one from another key.
+2. You add the key with `spnutils workspace env set <KEY>`, which writes it empty to `spnutils:keep`. A value that is not secret you may set with `--value`.
+3. **You ask the developer for a secret, and they type it in their own editor.** You never write one, never guess one, and never copy one from another key.
 
 **A key nobody needed is worse than a missing one.** It leaves a prompt for a value nobody will supply, and an empty key reads as a gap somebody has to investigate.
 
-### Where a key goes, and what its heading is
-
-Group by the key's own shape: the segments between the platform code and the trailing role name. A subsection is a `# Heading`, its keys, then a blank line.
-
-```text
-# Resource DB App Postgresql
-DMO_RESOURCE_DB_APP_POSTGRESQL_PASSWORD_MIGRATION=
-DMO_RESOURCE_DB_APP_POSTGRESQL_PASSWORD_RO=
-DMO_RESOURCE_DB_APP_POSTGRESQL_PASSWORD_RW=
-
-# Platform Owner
-DMO_PLATFORM_SEED_OWNER_EMAIL=
-```
-
-**A note about a key goes on the line above it, never beside it.** A trailing comment is part of the value's line, and a parser reading the value has to strip it. A comment above travels with the key when the region is re-rendered.
-
-**You group only what you wrote.** A key the developer typed keeps its place, its order and its own comments. Never sort it into a heading you derived — the name you invent is a guess, and it ages badly the day the key stops meaning what its prefix suggested.
-
+### Where a key goes
+**The keep region is written in one order, by names alone, and you manage it with `env` commands that never print a value** (`RULE.DEVEX.UTILS.541` · MUST · skill:spn-devex/bootstrap). The workspace's own section comes first (the organization heading), then one block for each platform (`# Platform - <CODE> (<name>)`), then one for each app (`# App - <CODE>`), then `# Kept - keys no declaration names`. You never place a key by hand: `env set`, `rename` and `delete` end by ordering the region. `env layout` shows it with no value, and `env order`, `env comment`, `env uncomment` and `env copy <from> <to>` change it. A note above a key inside a platform or an app block is dropped, because the heading already says what the key is.
 ### A reference is `${VAR}`, and nothing executes
 
 A value may reference another by name. The grammar is **shared with the cloud secret store**, so read one and you know both:
@@ -164,14 +148,8 @@ A value may reference another by name. The grammar is **shared with the cloud se
 | `$(...)`, backticks and `${VAR:-x}` | left literal |
 | an unresolvable reference | **reported**, never left in the value as text |
 
-### Never render a region
-
-**You may read this file. You may not print one.**
-
-That distinction is the whole rule, and it is narrower than the one this reference used to state. The tool's own command reads every value in the file on every `sync`, because preserving the developer's regions requires reading them. So *do not read it* was never true, and stating it did not stop the thing it was written to stop.
-
-**What actually protects the developer is the output.** Read the file through `spnutils workspace env show`, which prints **key names and set-state** and never a typed value, or render a diff of key names. A value reaches a terminal only when the developer asks for that one value by name.
-
+### Never open it, never print it
+**You reach the saasplane env through `spnutils workspace env`, never by opening the file** (`RULE.DEVEX.UTILS.088` · MUST · check:saasplane-env). The tool itself reads every value on a `sync`, because preserving the developer's regions requires it. What protects the developer is the output: `env show` prints **key names and set-state** and never a typed value. A value reaches a terminal only when the developer asks for that one value by name.
 ```bash
 # wrong — expands to the value when set
 printf '%s\n' "${v:-MISSING}"
@@ -189,8 +167,7 @@ Here is why it is absolute. A transcript outlives the session that wrote it. A p
 
 Keys carry the platform code as their prefix — `DMO_`, `LPD_`, `SAS_` — and a module fact reads `{SPC}_{MODULE}_{FACT}`. **That prefix is the whole anti-overlap mechanism**, and it is why one machine-wide file is the right shape.
 
-**So you answer a collision with the prefix, never with a file or a region per workspace.** Segmenting by workspace is the obvious fix and it is the wrong one — two people reached for it in a single day. The same platform turns up under more than one workspace.
-
+**So you answer a collision with the prefix, never with a file or a region per workspace.** The `keep` region carries an organization heading above each organization's platforms, and a command or an app run passes on only the current organization's keys and the global ones. Several organizations on one machine are kept apart by the workspace each command runs in, never by a flag, and `init` refuses a platform code or a port band another workspace already holds (`RULE.DEVEX.WORKSPACE.587` · MUST · skill:spn-devex/build).
 A developer's own key keeps its prefix too. `DMO_MY_THING` belongs to DMO because of its name, never because of where it sits — which is why living in `spnutils:dev` costs it nothing.
 
 ### Two cautions before you run a workspace command
@@ -227,9 +204,9 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 - **The set needs no new permission.** The workspace's settings already allow reads and edits under the root, and a set outside it would ask on every file.
 - **The main checkouts stay on `develop`, fetched, and the agent never commits in one — MUST.** A release is cut from the set's release checkout, so a main checkout is never switched for it.
 - **A release is cut from `<repo>-release`, the set's own release checkout** (`RULE.DEVEX.WORKSPACE.780` · MUST · skill:spn-devex/deliver). `spnutils workspace worktree add <NNN> --release <repo> [--on develop]` adds it to the open set on a detached HEAD at a fresh `origin/main` or `origin/develop`; it is owned and counted with the set and removed with it.
-- **`spnutils workspace worktree remove <NNN>` removes the set and refuses work that is not on origin — MUST.** It refuses while any worktree holds a commit that is not on origin or a change that is not committed. Once the repository's pull requests are merged, it deletes the branch on origin too.
+- **`spnutils workspace worktree remove <NNN>` removes the set and refuses work that is not on origin — MUST.** It refuses while any worktree holds a commit that is not on origin or a change that is not committed. Once the repository's pull requests are merged, it deletes the branch on origin too, and it never deletes a permanent branch (`develop`, `qa`, `uat`, `main`).
 - **A worktree has an owner, is counted at the start of a window, and goes when its work lands** (`RULE.DEVEX.WORKSPACE.673` · MUST · skill:spn-devex/execute). `spnutils workspace worktree add` records the workstream as the owner and the branch `feat/<nnn>-<subject>`, and a hook refuses a raw `git worktree add`. `workspace status` lists every copy as merged, unpushed or dirty and shows the count at the start of a window, and the close gate refuses a workstream whose merged worktrees still stand. A copy is merged as of the last fetch, so a branch that no commit has left yet is never swept as merged. `spnutils workspace worktree` is the group, with `worktrees` as an alias; its `list` shows the copies and its `sweep` removes the clean, merged and unused ones.
-- **Repositories in one workspace work together without a release** (`RULE.DEVEX.WORKSPACE.674` · MUST · skill:spn-devex/deliver). In a consumer, `spnutils workspace local on <repo>` links each package of a sibling checkout, or of one of its worktrees, that the consumer depends on to that package's built `dist/`, marked unreleased; while it is on, commit, push, release and CI are refused. A test run made while linked is stamped as not whole, so the push gate refuses it too, and the Support packages that both sides pin are one copy while linked, so both sides must pin one version of them.
+- **Repositories in one workspace work together without a release** (`RULE.DEVEX.WORKSPACE.674` · MUST · skill:spn-devex/deliver). A consumer takes a sibling's unreleased change through a local release and a local pin: `spnutils apps pins switch --to local <repo>`, and `--to registry` puts the files back. The older live link, `spnutils workspace local on <repo>`, links a sibling's built `dist/`, and commit, push, release and CI are refused while it is on; the book removes it once `apps pins switch` lands. A test run made while linked is stamped as not whole, and the Support packages both sides pin must be one version.
 - **The set goes when its workstream closes, and a set left behind is named at session start** (`RULE.DEVEX.WORKSPACE.325` · MUST · check:split-plan). `workstream close` refuses while a worktree in the set holds uncommitted or unmerged work, and removes a clean, merged set itself. The session's status line names each set whose workstream is in `closed/`, or whose name no workstream folder carries, with the command that removes it.
 - **A close sweeps what the workstream left on the machine** (`RULE.DEVEX.WORKSPACE.819` · MUST · skill:spn-devex/build): its local builds, its clean and merged worktrees, and its folders under `~/.saasplane/cache/`. So name a review copy or a temporary folder for the workstream: `cache/<workstream folder>-<purpose>/` or `cache/<NNN>-review/`. Never uncommitted or unmerged work, a build a tree points into, a folder a running program uses, another workstream's, or a shared cache. In doubt it stays, and one line names it and why.
 
@@ -241,7 +218,7 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 
 ```
 .spndevex/
-  state.json                              what the commands record, a node for each owner: workspace, workstreams, debug, developer, presence
+  state.json                              what the commands record, a node for each owner: workspace, debug, developer, presence
   workstreams/
     backlog/
       {NNN}-{subject}/                    prepared, blocked, or not picked up yet
@@ -277,7 +254,9 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 
 **`workstreams/` and `.debug/` are the only two containers, and `state.json` sits beside them.** `workstreams/` holds one folder per scope of work, `.debug/` holds what the machinery keeps and costs: its notes about each window and its logs, and `state.json` holds what the commands record that the tree cannot show. A leading dot hides `.debug/` from every reader of the workstreams, by a rule the corpus already carries. **`.debug/` holds three containers, and each has one lifetime rule — MUST.** `sessions/<session-id>/` is one folder for each Claude Code window, holding its notes (`name.json`, `window.json` for its bound workstreams, `stop.json` for the Stop baseline and `stop.<agent>.json` for each child's own, so a child and its window never write one file, `confirmed.json`, `mirror` for the mirrors already named to this window, one per line, `tags.json`, `usage-offsets.json` and `pending/`); it is swept whole, 14 days after the folder's newest write, at session start and by `debug window sweep`, and no store prunes on its own. `workspace/` is kept and holds what spans windows, `filter.json`. `telemetry/` holds `hooks.jsonl` and `usage.jsonl`; a log past 20 MB is renamed `<name>.1.jsonl`, replacing the previous one, and starts anew, a reader reads both, and `debug cost show` says the earliest time it covers. **The plugin is the only writer of `.debug/`.** The switch that starts the recording is not there: it is the `debug` node of `state.json`. Read it with `spn-devex debug cost show`, `debug hooks show`, `debug window show`, `debug window sweep`, `debug switch show|on|off` and `debug store show`. Beside them sits one file, `migrations.jsonl`: the ledger of the plugin migrations applied here, appended to only by `spn-devex plugin migration write` (`refs/devex/agent/plugins.md` § A release carries its migration, and a window applies what is pending first).
 
-**A telemetry row holds ids, times, counts and the names of things, never what was typed, and a field off its pattern is written as null** (`RULE.DEVEX.WORKSPACE.185` · MUST · skill:spn-devex/build). Every line of `hooks.jsonl` and `usage.jsonl` is one `SPDevExWorkspaceTelemetryRow`, in the variant its `mtype` names: `TURN` (a model turn, in `usage.jsonl`, with its `model` and `tokens`), `CHECK` (a hook check's run, with `check`, `verdict`, `out` and `pluginVersion`), `COMMAND` (`call`, `exit` and `refusal`, the first line a non-zero exit printed, `null` on a zero exit), `FILE` (a file read or edited, with its `tool`, its `file` as `<repo>:<path>` and the `entry` of the change sheet it serves, never what was read or written), `TEST` (a test run, in place of its command's row, with `call`, `test` and `status`) or `PANEL` (`lens` and `verdict`). Every row holds the fourteen fields of the base: `v` (the one value `1`), `mtype`, `id`, `at`, `ms`, `session`, `agent`, then the tags `workstream`, `arc`, `part`, `skill`, `stage`, `work` and `retryOf`; the variant adds its `event`. `arc` holds `N<nnn>`, `ideate` or `follow-ups` and nothing else, and `stage` is a value of `SPDevExStageType` or `null`. A command is written as its program, group and action and its exit, never its arguments. A reader skips a row whose `v` is not `1`, and the writer moves a log whose first line has no `v` to `<name>.1.jsonl` before it appends. A send-back is a `CHECK` row whose verdict is `DENY`, and no log of its own holds it.
+**A telemetry row holds ids, times, counts and the names of things, never what was typed, and a field off its pattern is written as null** (`RULE.DEVEX.WORKSPACE.185` · MUST · skill:spn-devex/build). Every line of `hooks.jsonl` and `usage.jsonl` is one `SPDevExWorkspaceTelemetryRow`, in the variant its `mtype` names: `TURN` (a model turn, in `usage.jsonl`, with its `model` and `tokens`), `CHECK` (a hook check's run, with `check`, `verdict`, `out` and `pluginVersion`), `COMMAND` (`call`, `exit` and `refusal`, the first line a non-zero exit printed, `null` on a zero exit), `FILE` (a file read or edited, with its `tool`, its `file` as `<repo>:<path>` and the `entry` of the change sheet it serves, never what was read or written), `TEST` (a test run, in place of its command's row, with `call`, `test` and `status`) or `PANEL` (`lens` and `verdict`). Every row holds the fifteen fields of the base: `v` (the one value `1`), `mtype`, `id`, `at`, `ms`, `session`, `agent`, then the tags `workstream` (its id, a digit string), `arcType`, `arc` (a build arc's number), `deliverable`, `skill`, `stage`, `work` and `retryOf`; the variant adds its `event`. `arcType` is `IDEATE`, `BUILD` or `FOLLOW_UPS`, both are `null` outside an arc, and `stage` is a value of `SPDevExStageType` or `null`. A command is written as its program, group and action and its exit, never its arguments. A reader skips a row whose `v` is not `1`, and the writer moves a log whose first line has no `v` to `<name>.1.jsonl` before it appends. A send-back is a `CHECK` row whose verdict is `DENY`, and no log of its own holds it.
+
+**Never list processes with `pgrep -f`, `ps -f` or `ps -ww`** (`RULE.DEVEX.WORKSPACE.436` · GUIDE): they print each process's environment, secrets included. Use `pgrep -l`, `ps -o pid,comm` or `lsof`.
 
 **Workspace plumbing is the agent's own to resolve, and never a card** (`RULE.DEVEX.WORKSPACE.481` · MUST · skill:spn-devex/ideate). A stale checkout, tool output left uncommitted and a stash the agent names are the agent's to fix, and it says in one line what it did. A helper never stashes: the window that coordinates does.
 
@@ -305,7 +284,7 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 }
 ```
 
-A node joins the file only when the folder tree cannot show its fact — MUST; a new node, or a new key in one, comes with the reason the tree cannot hold it. **Each node has one writer, and a program changes only the nodes in its own column — MUST.** `workspace` (`code`, `name` and `github`, which is null for a workspace on this machine only) is spnutils's, written by `workspace init` and read by `workspace status`'s first line and by every command that reads the organization. There is no `workstreams` node: the next number is read from the `<org>-workstreams` dataset on origin. `debug.telemetry` is the plugin's, written by `debug switch on|off` and read by the plugin's hooks and by `workspace status`'s recording line. `developer` is spnutils's, written by `workspace clock set --timezone <iana> --hours <from>-<to>` and read by the plugin's hooks and by `workspace clock show`, which prints the local time and whether it is inside the usual hours. `presence` is the plugin's, written by `spn-devex presence set present|away|watching` and by its prompt hook from the developer's words, and read by the plugin's hooks. spnutils never writes `debug` or `presence`, and the plugin never writes `workspace` or `developer`. The two new nodes hold what no folder shows, a timezone, usual hours and what was said about being away or watching, and **`lastPromptAt` is never kept**: the time of the last message is read from the newest write under `.debug/sessions/`, which the prompt hook makes on every prompt. A name is lower-case letters, digits and hyphens, starting with a letter, at most 40 characters — MUST.
+A node joins the file only when the folder tree cannot show its fact — MUST; a new node, or a new key in one, comes with the reason the tree cannot hold it. **Each node has one writer, and a program changes only the nodes in its own column — MUST.** `workspace` (`code`, `name` and `github`, which is null for a workspace on this machine only) is spnutils's, written by `workspace init` and read by `workspace status`'s first line and by every command that reads the organization. There is no `workstreams` node: the next number is read from the `<org>-workstreams` dataset on origin. `debug.telemetry` is the plugin's, written by `debug switch on|off` and read by the plugin's hooks and by `workspace status`'s recording line. `developer` is spnutils's, written by `workspace clock set --timezone <iana> --hours <from>-<to>` and read by the plugin's hooks and by `workspace clock show`, which prints the local time and whether it is inside the usual hours. `presence` is the plugin's, written by `spn-devex presence set present|away|watching` and by its prompt hook from the developer's words, and read by the plugin's hooks. spnutils never writes `debug` or `presence`, and the plugin never writes `workspace` or `developer`. The two new nodes hold what no folder shows, a timezone, usual hours and what was said about being away or watching, and **`lastPromptAt` is never kept**: the time of the last message is read from the newest write under `.debug/sessions/`, which the prompt hook makes on every prompt. A workspace's code is three to eight lower-case letters, the repositories' prefix, and its name is how people read it: `spnutils workspace init <code> --name "<Name>"`, with `--github <org>` to share.
 
 **A write follows the same five steps in both programs — MUST.** (1) Take the lock: make the folder `.spndevex/.state.lock/`; making a folder either succeeds or fails at once, so only one writer holds it, and a lock older than 30 seconds was left by a program that died and is taken over with one line saying so. (2) Read the whole file again, under the lock. (3) Change its own node and nothing else: every other top-level node is written back exactly as it was read, including one this program does not know, so an older spnutils never drops a `debug` node a newer plugin wrote. (4) Write the result to a temporary file beside it, `.spndevex/.state.json.<pid>.tmp`. (5) Rename the temporary file over `state.json`, and remove the lock. **A read takes no lock**: the rename replaces the file in one step, so a hook reading `debug.telemetry` mid-write sees the old file or the new one, never half of either. A read that fails still answers *off*: a tool never fails because a switch could not be read.
 
@@ -417,7 +396,7 @@ When a window opens, surface what is stale — a subject untouched across sittin
 
 ### The loop belongs to the devex agent, and both modes run it
 
-**Every agent runs this loop. Only the AUTHORING steps are a builder's.** Your mode decides which steps you perform, never whether the loop applies to you. A pass that edits a chapter and stops has changed the book and changed nobody's session. So the seven steps above are also the answer to *what else must change*, entered wherever your change belongs.
+**Every agent runs this loop. Only the AUTHORING steps are a builder's.** Your mode decides which steps you perform, never whether the loop applies to you. A pass that edits a chapter and stops has changed the book and changed nobody's session. So the seven steps below are also the answer to *what else must change*, entered wherever your change belongs.
 
 **A partner's half is short, and skipping it leaves you working from last month's rules.** You take the published update, install it, sync each repository, and then check that a fresh window really loads it. Where a standard is wrong or missing, you report it upward. You never edit the plugin you installed.
 
@@ -430,7 +409,9 @@ When a window opens, surface what is stale — a subject untouched across sittin
 
 **The book is not loaded in a session, and that is why step 4 exists.** You read the installed plugins, so a rule living only in a chapter reaches nobody at all. Carry it into the core plugin where it is stack-agnostic, and into the stack's plugin where it is not — as a skill, a reference card, or a lens bullet.
 
-**A restatement citing a chapter carries a stamp, and that stamp moves when the chapter moves.** Restatement discipline makes a rule change N declared edits: the owning document, plus every registered restatement, in one change. **The owning document changes first, and every restatement follows it** (`RULE.DEVEX.WORKSPACE.229` · MUST · check:doc-check): every reference a plugin ships restates the book, whatever it holds, so a builder edits the book, then runs `restates docs write` for a prose reference or `restates files write` for a folder restated as files. A restatement edited ahead of its source is undone by the next write from that source. Run `spn-devex restates check` to see which stamps your edit moved: it reads one book, the path it is given or else `spn-foundation` in the workspace it runs in (the nearest folder up that holds `.spndevex`), names that book on its first line and refuses by name when there is none, so a worktree set is judged against its own book and never a neighbour's. An instruction in a restatement names the file it means by its path. **It reports and writes nothing for a `docs` or `files` citation**, so you correct each of those `seen` values yourself once you have re-read the source and corrected any disagreement; `restates decisions write <ref>` restamps a `decisions` citation the same way, after the same re-read.
+**A restatement citing a chapter carries a stamp, and that stamp moves when the chapter moves.** Restatement discipline makes a rule change N declared edits: the owning document, plus every registered restatement, in one change. **The owning document changes first, and every restatement follows it** (`RULE.DEVEX.WORKSPACE.229` · MUST · check:doc-check): every reference a plugin ships restates the book, whatever it holds, so a builder edits the book, then runs `restates docs write` for a prose reference or `restates files write` for a folder restated as files. A restatement edited ahead of its source is undone by the next write from that source. Run `spn-devex restates check` to see which stamps your edit moved: it reads one book, the path it is given or else `spn-foundation` in the workspace it runs in (the nearest folder up that holds `.spndevex`), names that book on its first line and refuses by name when there is none, so a worktree set is judged against its own book and never a neighbour's. An instruction in a restatement names the file it means by its path. **`restates check` writes nothing.** After you have re-read each source and corrected any disagreement, `restates docs write <ref>` restamps a prose reference's `docs` citations, `restates decisions write <ref>` its `decisions` citations, and `restates files write` copies the templates again.
+
+**A capability page names a type and never writes it out** (`RULE.DEVEX.WORKSPACE.816` · MUST · skill:spn-devex/build). A copied contract type, enum or props list goes stale with nothing to say so.
 
 **A plugin stamp's citation (`restates`, on a `spn:plugin` head) names a file, a section of a file, or a whole folder** (`RULE.DEVEX.AGENT.072` · MUST · skill:spn-devex/build). The first two answer *did this rule move*. A folder answers the one they cannot — *did the set change* — because a stamp per file reports every edit and says nothing about a file nobody cited. Use it wherever what is restated is **all of them**: the clearest case is what the plugins carry for a partner, who never gets the book, where *the book grew a shape a partner does not have* is the failure the copy exists to prevent.
 
@@ -462,6 +443,8 @@ When a window opens, surface what is stale — a subject untouched across sittin
 **Step 6 is one verb and not two.** `workspace agent-sync` refreshes every plugin whose installed copy differs from the marketplace checkout — uninstall and install at project scope, in the right order — and then re-mints each repo's generated rules, its managed `CLAUDE.md` block, and the floor's permission tiers. It reports one line per plugin: `installed`, `refreshed`, `current`, `unverified` or `unpublished`. A plugin the marketplace does not list yet is `unpublished`, with a note to sync again once it is published, and the rest still install.
 
 **Do not run `claude plugin uninstall` and `install` by hand first.** It is not merely the same thing twice. The installer compares the installed copy against the checkout **before** replacing it, because at that moment the installed copy is what the live window actually loaded — which is the only way to answer *did this window's hooks, agents and skills change*. Uninstalling by hand throws that moment away, and the sync that follows can then only report `current`: true, and useless. Reach for the raw CLI only where `spnutils` itself cannot run.
+
+**A release can be cut at any time: check only that the planned version is free, then release the marketplace, the CLI and the plugins in that order** (`RULE.DEVEX.UTILS.086` · GUIDE). Before a consumer moves onto a support release, read its pins and the changelog from the version it pins (`RULE.DEVEX.UTILS.087` · GUIDE).
 
 **Step 6 comes before step 7, and reversing them costs you a second reload.** All of it is read at session start, so a window opened before them loads the previous generation.
 
@@ -557,7 +540,7 @@ it carries the developer's words**: `arc edit <ws>/<arc> --status DECIDED --note
 logged beside the move. A stored `PROPOSED` wins over the rows: a changed goal stops what was building until
 the next go. The review-fixes arc reads `RUNNING` until the word to close stores its `LANDED`.
 
-**Every workstream opens with its ideate arc and its follow-up arc, and the numbered build arcs sit between them** (`RULE.DEVEX.WORKSPACE.494` · MUST · check:arc-status). The ideate arc is first and holds the read, the fresh views, one preview of the whole shape and its cards, and it proposes the build arcs, each opened from its decided preview and given its own go. The follow-up arc is last. The shape is settled when an existing construct fits the kind of problem and the change shows fewer than two signs of complexity, and a settled shape proposes the one build arc. The ideate arc has no rows, because reading and drafting are planning jobs, so its status is worked out another way: it reads `LANDED` once its preview is decided and every build arc it proposed is opened. An arc's address is closed to three values, `N<nnn>`, `ideate` and `follow-ups`, and the same three values are what a telemetry row's `arc` holds.
+**Every workstream opens with its ideate arc and its follow-up arc, and the numbered build arcs sit between them** (`RULE.DEVEX.WORKSPACE.494` · MUST · check:arc-status). The ideate arc is first and holds the read, the fresh views, one preview of the whole shape and its cards, and it proposes the build arcs, each opened from its decided preview and given its own go. The follow-up arc is last. The shape is settled when an existing construct fits the kind of problem and the change shows fewer than two signs of complexity, and a settled shape proposes the one build arc. The ideate arc has no rows, because reading and drafting are planning jobs, so its status is worked out another way: it reads `LANDED` once its preview is decided and every build arc it proposed is opened. An arc's address is closed to three values, `N<nnn>`, `ideate` and `follow-ups`. A telemetry row holds the arc as its `arcType` and a build arc's number.
 
 **The status decides none of these three.** It does not carry **ordering**, which is the plan's
 business. It does not describe a **workstream**, whose state is the folder it sits in. It does not
@@ -596,7 +579,6 @@ runs for this window's workstreams.
 | Never | Instead |
 | --- | --- |
 | point at a path inside a sibling checkout — the book's repo included | **cite the book by name**, because a path resolves only for someone holding both checkouts |
-| nothing — `repo agent-sync` reads the mode and wires the checkout | nothing — the same command reads the mode and wires the published source |
 | name a marketplace PATH as a value to set | name `SPN_DEVEX_AGENT_WORKSPACE`, which names a place rather than a source. Set, and the repos inside it are a **builder**'s; unset — what every partner has — and the marketplace is the published one. Nothing may set it for somebody |
 
 **No variable asks for a rehearsal, and none ever should.** A provisioning run names its own mode on
