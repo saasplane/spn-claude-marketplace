@@ -2,7 +2,7 @@
 {
   "id": "new-window-offer",
   "type": "RUNBOOK",
-  "title": "Offer a new window as the conversation grows",
+  "title": "New window offer",
   "stage": "window",
   "owner": "spn-devex",
   "version": 3,
@@ -55,14 +55,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/new-window-offer.md",
         "section": null,
-        "seen": "77fc1853"
+        "seen": "e2d653b9"
       }
     ]
   }
 }
 -->
 
-# Offer a new window as the conversation grows
+# New window offer
 
 `Runbook: window · spn-devex · v3`
 

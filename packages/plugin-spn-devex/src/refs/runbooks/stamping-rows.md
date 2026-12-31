@@ -2,7 +2,7 @@
 {
   "id": "stamping-rows",
   "type": "RUNBOOK",
-  "title": "Stamp the rows a run proved",
+  "title": "Row Stamping",
   "stage": "test",
   "owner": "spn-devex",
   "version": 1,
@@ -43,14 +43,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/stamping-rows.md",
         "section": null,
-        "seen": "79eb636e"
+        "seen": "edd80666"
       }
     ]
   }
 }
 -->
 
-# Stamp the rows a run proved
+# Row Stamping
 
 `Runbook: test · spn-devex · v1`
 

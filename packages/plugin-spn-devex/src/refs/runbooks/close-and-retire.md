@@ -2,7 +2,7 @@
 {
   "id": "close-and-retire",
   "type": "RUNBOOK",
-  "title": "Close or retire a window",
+  "title": "Close or retire",
   "stage": "window",
   "owner": "spn-devex",
   "version": 6,
@@ -68,14 +68,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/close-and-retire.md",
         "section": null,
-        "seen": "f20cc729"
+        "seen": "19638723"
       }
     ]
   }
 }
 -->
 
-# Close or retire a window
+# Close or retire
 
 `Runbook: window · spn-devex · v6`
 

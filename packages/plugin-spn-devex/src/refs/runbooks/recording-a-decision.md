@@ -49,7 +49,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/recording-a-decision.md",
         "section": null,
-        "seen": "a5a212ca"
+        "seen": "858dd569"
       }
     ]
   }
