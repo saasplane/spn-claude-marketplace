@@ -9,11 +9,11 @@ description: Ideate stage - read a product's shape back against the book before 
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/09-ships/",
-        "seen": "7050f594"
+        "seen": "8997bf19"
       }
     ]
   }
@@ -24,7 +24,7 @@ description: Ideate stage - read a product's shape back against the book before 
 
 **Read `refs/devex/workspace/workstream.md` (spn-devex) before acting,** then `refs/support/product/ships.md` and the ref of each page you read back. The review is the last part of Ideate.
 
-**Build starts from approved pages, and never from a page still being written** (`RULE.SUPPORT.PRODUCT.024` · MUST · skill:spn-product/review). **A page is reviewed in the workspace repository by the deciders the organization model seats for its area** (`RULE.SUPPORT.PRODUCT.025` · MUST · skill:spn-product/review), and **a decision reaches its register by pull request** (`RULE.SUPPORT.PRODUCT.009` · MUST · skill:spn-product/review). **Only an approved design tree enters the build** (`RULE.SUPPORT.PRODUCT.019` · MUST · skill:spn-product/review).
+**Build starts from approved pages, and never from a page still being written** (`RULE.SUPPORT.PRODUCT.024` · MUST · skill:spn-product/review). **A page is reviewed in the workspace repository by the deciders the organization model seats for its function** (`RULE.SUPPORT.PRODUCT.025` · MUST · skill:spn-product/review), and **a decision reaches its register by pull request** (`RULE.SUPPORT.PRODUCT.009` · MUST · skill:spn-product/review). **Only an approved design tree enters the build** (`RULE.SUPPORT.PRODUCT.019` · MUST · skill:spn-product/review).
 
 ## What you read, page by page
 
