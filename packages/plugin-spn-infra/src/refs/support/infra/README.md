@@ -16,7 +16,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/02-packages/01-manifests.md",
         "section": "Providers at both scopes",
-        "seen": "3dda9756"
+        "seen": "65d9b15d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/02-packages/01-manifests.md",

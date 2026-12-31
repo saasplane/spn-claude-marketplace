@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/04-resources.md",
-        "seen": "c1ff47ae"
+        "seen": "ac4ca68d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/04-resources/",
-        "seen": "f01e45df"
+        "seen": "d822c20a"
       }
     ]
   }
@@ -63,7 +63,7 @@ A resource is a backing service that holds state: a database, a cache, a queue, 
 
 **A platform declares which engine fills each family, and at what version — that is the whole ask.** The four engine families are the **platform baseline, total by contract**: every family is present, and no application selects among them (decision `DEC.SUPPORT.INFRA.050`). Declaring an engine buys its **baseline interior** — the invariant SaaS Plane ships with the blueprint: the role architecture and its per-application factory, the access model, the disabled default users, the naming policy. That interior versions with the blueprint pin and is identical on a laptop and in the cloud.
 
-| Type (`SPEstateResourceType`, one family per key on `SPInfraEstateResourcesEnvironment`) | The estate supplies | The app's derived share |
+| Type (one family per key on `SPInfraEstateResourcesEnvironment`) | The estate supplies | The app's derived share |
 | --- | --- | --- |
 | `DATABASE` | the server; the platform, product and migration schemas; the default role groups | a role set at its own coordinate; its migrations own its DDL |
 | `CACHE` | one instance, one logical database, read-write and read-only groups | a key prefix at its own coordinate |
@@ -96,11 +96,11 @@ Roles come from the baseline's factory in four purposes and only four. **Grants 
 ```ts
 export interface SPInfraEstateResourceSchemaSpec {
   name: CDTString;        // recorded exactly as written — the migrations own this identifier
-  dedicated: CDTBoolean;  // always written, never inferred from an absent key
+  isDedicated: CDTBoolean;  // always written, never inferred from an absent key
 }
 ```
 
-A shared schema joins the default group. **A `dedicated` schema mints its own set of purpose roles and withholds the default group from it — an isolation posture inherited from an absent key is one nobody reviewed, which is why the flag is stated on every row rather than defaulted** (`DEC.SUPPORT.INFRA.077`). Both fields are always written; a declared schema or group adds to the baseline and never replaces it.
+A shared schema joins the default group. **An `isDedicated` schema mints its own set of purpose roles and withholds the default group from it — an isolation posture inherited from an absent key is one nobody reviewed, which is why the flag is stated on every row rather than defaulted** (`DEC.SUPPORT.INFRA.077`). Both fields are always written; a declared schema or group adds to the baseline and never replaces it.
 
 ## Resource spaces — the second extension axis
 
@@ -113,6 +113,7 @@ export interface SPInfraEstateSpace {
   cache: SPInfraEstateResourceCache | null;
   queue: SPInfraEstateResourceQueue | null;
   storage: SPInfraEstateResourceStorage | null;
+  isLocalOnly: CDTBoolean | null;                  // true stands the space on a laptop only; the cloud leaves it out; absent is false
 }
 ```
 
@@ -157,7 +158,7 @@ A module's resources are its own engine instances, in its own world, under the m
 
 **Each family gives a world one default engine, named `app` and never written — as a database gets its baseline schemas** (`RULE.SUPPORT.INFRA.124` · MUST · skill:spn-infra/implement), amending (`RULE.SUPPORT.INFRA.122` · MUST · skill:spn-infra/implement). A declaration lists only what goes beyond it: named engines with a reason, lifecycle rules for storage, and access groups beyond the application's own. **`app` is the one reserved name.**
 
-| Family | Default (`app`) | Named entries | `dedicated` gives | `need`, a closed set | Created by code |
+| Family | Default (`app`) | Named entries | `isDedicated` gives | `need`, a closed set | Created by code |
 | --- | --- | --- | --- | --- | --- |
 | database | the baseline schemas | `schemas` | its own role group | none | tables |
 | storage | the bucket `{code}-storage` | `stores` | its own access pair | `PUBLIC` · `OBJECT_LOCK` · `REGION` | folders |
@@ -166,7 +167,7 @@ A module's resources are its own engine instances, in its own world, under the m
 
 **The default store takes the two roots `private/` and `public/`, and so does a named store** (`RULE.SUPPORT.INFRA.125` · MUST · skill:spn-infra/implement). A module's area in the default store sits under a root (`private/<module>/…`) and is formed only by Support's `prepareStorageModuleAreaKey(root, moduleCode, areaKey)` over `prepareStorageKey(root, segments)`; a module writes only in its own area and composes no key in another's. The default store's `public/` root is served through the store host, so serving it moves no data. The platform's default `STORAGE` provider row is seeded from its own keys, and the document module reaches the default store through it, writing `{root}/doc/…` with the app's credentials like every module; it has no store of its own.
 
-**A named engine is the same four fields in every family:** `name` (lowercase, never `app`, unique in its family); `dedicated` (always written — true gives its own credentials the default group cannot reach, false shares the app's pair); `need` (from the family's set); `region` (an organization `regions[]` code, only with `REGION`, else null). Storage adds `lifecycle`. A named engine is added only for what the default cannot give — a need an area, a key prefix or a topic can meet gets no engine.
+**A named engine is the same four fields in every family:** `name` (lowercase, never `app`, unique in its family); `isDedicated` (always written — true gives its own credentials the default group cannot reach, false shares the app's pair); `need` (from the family's set); `region` (an organization `regions[]` code, only with `REGION`, else null). Storage adds `lifecycle`. A named engine is added only for what the default cannot give — a need an area, a key prefix or a topic can meet gets no engine.
 
 **A lifecycle rule** covers one key prefix and is off unless written: `prefix` (written with its root and ending in `/`, as `private/iam/privacy/exports/`), `expiryDays` (null never expires), `isDeleteRefused` (binds every group, the app's included), `isAccessRecorded` (reads and writes go to the estate's trail). The storage block carries the default store's rules at its root; each named store carries its own. A prefix not named keeps every object.
 

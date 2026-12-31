@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/06-modules.md",
-        "seen": "a7eac68d"
+        "seen": "0459a501"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/06-modules/",
-        "seen": "3ba44d9e"
+        "seen": "959967a0"
       }
     ]
   }
@@ -31,7 +31,8 @@ export interface SPInfraEstateModule {
   after: CDTString | null;               // the named step whose outputs it reads
   source: SPDevExRepoPackageRef;              // the package, by version or by path while it is being written
   hosting: SPInfraEstateHostingType | null;   // null follows the environment; a pin needs both renderings
-  config: Record<CDTString, unknown>;    // the module defines its variables; this row values them
+  config: CDTJSON;                       // the module defines its variables; this row values them
+  isLocalOnly: CDTBoolean | null;        // true stands it on a laptop only; the cloud plan leaves it out
 }
 ```
 
@@ -46,7 +47,7 @@ export interface SPInfraEstateModule {
 | a platform's `modules.environment` | `PLATFORM` | one for the platform | `/platform/modules/{code}/vars` |
 | a platform's `modules.environment` | `ENVIRONMENT`, `DEPLOYMENTS` | one in each environment | `/environments/{env}/modules/{code}/vars` |
 
-The three lists are one grammar (`RULE.SUPPORT.INFRA.176` · MUST · skill:spn-infra/implement): a row keeps `code`, `layer`, `after`, `source`, `hosting` and `config` at every level, and the list it sits in says which level stands it. A module gets its database at its level, `{spc}_{module}`, and at the organization `{org}_{module}`.
+The three lists are one grammar (`RULE.SUPPORT.INFRA.176` · MUST · skill:spn-infra/implement): a row keeps `code`, `layer`, `after`, `source`, `hosting`, `config` and `isLocalOnly` at every level, and the list it sits in says which level stands it. A module gets its database at its level, `{spc}_{module}`, and at the organization `{org}_{module}`.
 
 **An application is given a module's settings only when its row names the module — MUST** (`RULE.SUPPORT.INFRA.157` · MUST · skill:spn-infra/implement). A row lists the modules it is given, `"modules": ["mail", "idp"]`, and nothing else reaches it, because a module's settings may hold credentials. Refused by name: a row that names a module no level declares, a module whose layer does not match the file that declares it, two modules with one code in one scope, and a product's name used as a code.
 
@@ -191,7 +192,7 @@ That is an environment app's composition: its environment's workload's shared fa
 
 **A local environment is the same composition against a different source** — the compose tree stands in for the ledger, so an environment behaves the same on a laptop without a second mechanism, and a missing key is found on a laptop instead of in a pipeline.
 
-Which world rungs a deployment is given follows from its application's row (`RULE.SUPPORT.INFRA.113` · MUST · skill:spn-infra/implement). The row's `platform` key is written only as `true`, on a row that names a space; the estate's rules refuse it on a row with no `space`, on a web application, and written as `false`.
+Which world rungs a deployment is given follows from its application's row (`RULE.SUPPORT.INFRA.113` · MUST · skill:spn-infra/implement). The row's `hasPlatformSettings` key is written only as `true`, on a row that names a space; the estate's rules refuse it on a row with no `space`, on a web application, and written as `false`.
 
 | Path | On the platform | Space only | The platform and a space |
 | --- | --- | --- | --- |
@@ -240,10 +241,10 @@ Every resource key follows one shape, and the middle token names the **connectio
 
 - **`{NAME}` is the application's `kindCode`.** An application has at most one deployment that declares a remote port, so the name is one address.
 - **In a cloud the address is `https://{env}-{app}-remote.internal.{spd}`**, with its scheme. `{app}` is the same `kindCode`, and the host is a route on the private gateway. A pod and an operator's machine read the same value.
-- **The estate publishes two proxy counts beside a deployment's ports.** `{SPC}_API_TRUSTED_PROXIES` is `2` for a deployment that has a route (the load balancer, then the gateway) and `0` for an `INTERNAL` one. `{SPC}_API_REMOTE_TRUSTED_PROXIES` is `3`: the calling service, the internal load balancer, then the private gateway. A value a team authors for either key wins.
+- **The estate publishes two proxy counts beside a deployment's ports.** `{APP}_DEPLOYMENT_API_TRUSTED_PROXIES` is `2` for a deployment that has a route (the load balancer, then the gateway) and `0` for an `INTERNAL` one. `{APP}_DEPLOYMENT_API_REMOTE_TRUSTED_PROXIES` is `3`: the calling service, the internal load balancer, then the private gateway. A value a team authors for either key wins.
 - **A module held remotely reads the address under the calling app's code and its own**, `{APP}_{MODULE}_REMOTE_ENDPOINTS`, and the service's own settings write that key as a reference: `SMPLS_IAM_REMOTE_ENDPOINTS=${DMO_REMOTE_SERVICE_API_ENDPOINTS}`. So moving a module to another service is a change of one settings line.
 - **The namespaces are `prd,plt,vnd`**, and the token's audience is `spn-remote`, so a token issued for anything else is refused.
-- **Locally the provider is `LOCAL`**, and the service goes by `{SPC}_DEPLOYMENT_KIND_CODE` from its own environment file. `infra config render` writes each remote address as plain HTTP on the service's local host and remote port: `http://api.lc-spndemo.app:9200`. It writes `{SPC}_REMOTE_CREDENTIAL_SERVICES` too, and a service whose row declares a `remotePort` carries a copy in its `envs/local.env`. The observer needs none.
+- **Locally the provider is `LOCAL`**, and the service goes by its app code (its row's `kindCode`). `infra config render` writes each remote address as plain HTTP on the service's local host and remote port: `http://api.lc-spndemo.app:9200`. It writes `{SPC}_REMOTE_CREDENTIAL_SERVICES` too, and a service whose row declares a `remotePort` carries the same list in its `envs/local.env`, as `{APP}_DEPLOYMENT_REMOTE_CREDENTIAL_SERVICES`, the key the service reads.
 
 **The gateway's rate limit store is published beside them** (`RULE.SUPPORT.INFRA.120` · MUST · skill:spn-infra/implement). A gateway counts a deployment's rate limit once across all its proxy pods, in the environment's own cache. The platform's world publishes three keys in the secret half of `/environments/{env}/vars`: `{SPC}_GATEWAY_RATE_LIMIT_STORE_URL` (the cache's address), `{SPC}_GATEWAY_RATE_LIMIT_STORE_AUTH` (the cache user the gateway counts as, with its password) and `{SPC}_GATEWAY_RATE_LIMIT_STORE_TLS` (whether the connection is encrypted). The gateway reads them and no service does. A deployment given the environment's settings receives them with the rest.
 
