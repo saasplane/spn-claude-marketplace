@@ -6,31 +6,31 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
         "section": "Consumer and share",
-        "seen": "8bfe1687"
+        "seen": "0a6008b6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/01-core/01-common/01-standards.md",
         "section": "Words by purpose",
-        "seen": "f1c261fb"
+        "seen": "42560512"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/01-surface-types.md",
         "section": "App audience",
-        "seen": "64494889"
+        "seen": "c8fd59af"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/02-site-page-kinds.md",
         "section": "Page kinds by level",
-        "seen": "0ec4ae72"
+        "seen": "020fbce3"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/04-site-container-kinds.md",
         "section": "What holds across",
-        "seen": "b900905b"
+        "seen": "6f512d9e"
       },
       {
         "path": "spn-foundation/docs/01-purpose/04-what.md",
-        "seen": "0195a49d"
+        "seen": "313db7a8"
       }
     ]
   }

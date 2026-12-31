@@ -6,11 +6,11 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
         "section": "Consumer and share",
-        "seen": "8bfe1687"
+        "seen": "0a6008b6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
-        "seen": "d8bec7e5"
+        "seen": "56920ff0"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
@@ -20,17 +20,17 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "Coverage denominator",
-        "seen": "a998b228"
+        "seen": "65992474"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "What a run owes",
-        "seen": "a8f2bd95"
+        "seen": "5aa2057a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
         "section": "Run scope",
-        "seen": "dd119739"
+        "seen": "9b657ed2"
       }
     ]
   }
