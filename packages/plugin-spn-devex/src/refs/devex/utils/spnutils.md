@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "35f07025"
+        "seen": "0e1fd6f6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -136,7 +136,7 @@ ship, and `validate` is the half that names what you still owe.
 needs no repository, so its commands are the one group a repository's `rules.md` does not list:
 `spnutils help --json` names them. It does not turn the agent's own recording on or off, and it writes
 nothing under `.spndevex/.debug/`: that folder is the plugin's. It writes the `workspace`
-and `developer` nodes of `.spndevex/state.json` and never the plugin's `debug` or `presence`
+and `developer` nodes of `.spndevex/state.json` (and, 🔮 until it goes, the old shape's `workstreams` node) and never the plugin's `debug` or `presence`
 nodes, and `workspace status` reads `debug.telemetry` for its recording line, or `.debug/switches.json`
 where the file has no `debug` node yet, and writes nothing to the file.
 
@@ -215,7 +215,7 @@ spnutils repo prove seed --from <run> [--commit <sha>]    seeds the store from a
 spnutils repo prove prune [--keep <count>]    removes this machine's run reports past the newest 50; never verdicts or notes
 ```
 
-`--tier`, `--node`, `--id` and `--suite` each pick whole files, so a file that passed counts later; `-t` filters by case, proves no file and writes no verdict. `--plan` prints what would run and what would be reused, and runs nothing. `--report` also keeps the run's two files on the machine, the last 50. `--runner --env` is the cloud runner's own way in, naming the environment it proves. The cloud's store is 🔮 planned, and with it `show --cloud`, which reads that store; `prune` dropping the notes of commits no branch reaches is 🔮 planned too. `--cold` runs every owed file, reuses nothing and compares each outcome with the verdict held for the same key; a different outcome is a key fault, which stops releases until the key holds the missing input. A package and tier is reported as one of **ran**, **reused (unchanged inputs)**, **not affected** or **skipped (why)**.
+`--tier`, `--node`, `--id` and `--suite` each pick whole files, so a file that passed counts later; `-t` filters by case, proves no file and writes no verdict. `--plan` prints what would run and what would be reused, and runs nothing. `--report` also keeps the run's two files on the machine, the last 50. `--runner --env` is the cloud runner's own way in, naming the environment it proves. Today it conducts `apps test` alone: 🔮 planned are `infra test`, the plugin suites and the book, dataset and artifacts checks. The cloud's store is 🔮 planned, and with it `show --cloud`, which reads that store; `prune` dropping the notes of commits no branch reaches is 🔮 planned too. `--cold` runs every owed file, reuses nothing and compares each outcome with the verdict held for the same key; a different outcome is a key fault, which stops releases until the key holds the missing input. A package and tier is reported as one of **ran**, **reused (unchanged inputs)**, **not affected** or **skipped (why)**.
 
 **For tests, the contract, the stack's toolchain, spnutils and the plugins each have one job, and none does another's** (`RULE.DEVEX.UTILS.543` · MUST · skill:spn-devex/test). The contract holds the shape of a verdict and of a run record; the toolchain answers the four questions and writes the run's detail; spnutils recomputes keys, decides what to reuse, signs and stores the verdicts, writes a report when asked, and runs the push gate, the release check, `show`, `prune` and `seed`; the plugins' skills tell the agent to prove with `repo prove`, their hooks run the write loop and refuse a push that the gate refuses, and they store, sign and decide nothing.
 
