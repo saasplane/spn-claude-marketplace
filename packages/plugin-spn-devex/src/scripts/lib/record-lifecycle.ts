@@ -71,6 +71,24 @@ export function planLines(waves: readonly Wave[]): string[] {
 export const replacedDecisions = (records: string): Set<string> =>
   new Set((all(records, "decision") as any[]).filter((one) => one.isActive !== false).flatMap((one) => one.replacesIds ?? []));
 
+/** How many standing directions of one workstream of records are printed; the rest are counted and the command that lists them named. */
+export const STANDING_PRINTED = 10;
+
+/**
+ * THE STANDING DIRECTIONS OF A WORKSTREAM OF RECORDS: each ANSWERED decision that says it needs no work (`decision no-work`), newest first, one line each with its number, the
+ * developer's answer in their words and the reason. One another decision replaces is left out. No new record holds them. [] where the workstream has none.
+ */
+export function standingLines(records: string, workstream: string): string[] {
+  const replaced = replacedDecisions(records);
+  const held = (all(records, "decision") as any[])
+    .filter((one) => one.workstreamId === workstream && one.isActive !== false && one.status === "ANSWERED" && one.noWork && !replaced.has(one.id))
+    .sort((a, b) => String(b.decidedAt ?? "").localeCompare(String(a.decidedAt ?? "")) || Number(b.id) - Number(a.id));
+  const flat = (words: unknown, width: number): string => { const text = String(words ?? "").replace(/\s+/g, " ").trim(); return text.length > width ? `${text.slice(0, width - 1)}…` : text; };
+  const lines = held.slice(0, STANDING_PRINTED).map((one) => `  - ${decisionName(one)} "${flat(one.answer ?? one.words, 180)}" — ${flat(one.noWork, 120)}`);
+  if (held.length > STANDING_PRINTED) lines.push(`  and ${held.length - STANDING_PRINTED} more: \`spn-devex workstream decision list ${workstream} --state answered\``);
+  return lines;
+}
+
 /**
  * The ANSWERED decisions of a workstream that nothing carries: no change rests on them, or a change does and none of its orders holds a step of them once it has orders.
  * One that needs no work says why on its own record (`decision no-work`) and is not listed,
@@ -126,6 +144,7 @@ export function handoverText(records: string, workstream: string, since: string 
   const still = orders.filter((one) => one.status === "PLANNED" || one.status === "RUNNING" || one.status === "HELD");
   const asked = all<any>(records, "decision").filter((one) => one.workstreamId === workstream && one.isActive !== false && one.status === "OPEN");
   const left = uncarried(records, workstream);
+  const standing = standingLines(records, workstream);
   return [
     `handover · ${workstream}`,
     `open orders: ${still.length ? still.map((one) => `${one.id} ${one.status} ${one.title} (${todo(one)})`).join("; ") : "none"}`,
@@ -133,6 +152,7 @@ export function handoverText(records: string, workstream: string, since: string 
     `decided, and in no step: ${left.length ? left.map((one) => `${decisionName(one)} ${one.title || one.words}`).join("; ") : "none"}`,
     `running: ${running.length ? running.map((one) => `${one.id} ${one.status}${one.runner ? ` by ${one.runner}` : ""} ${todo(one)}`).join("; ") : "no order"}`,
     `decisions since ${since ?? "the start"}: ${decisions.length ? decisions.map((one) => `${decisionName(one)} ${one.status} ${one.answer ?? one.words}`).join("; ") : "none"}`,
+    standing.length ? ["Standing directions:", ...standing].join("\n") : "Standing directions: none",
     `continue: ${said.continue ?? "(yours to add: `--continue \"…\"`)"}`,
     `do not touch: ${said.doNotTouch ?? "(yours to add: `--do-not-touch \"…\"`, or `nothing`)"}`,
   ].join("\n");
