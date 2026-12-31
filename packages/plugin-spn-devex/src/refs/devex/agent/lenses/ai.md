@@ -6,11 +6,11 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
         "section": "Consumer and share",
-        "seen": "8bfe1687"
+        "seen": "0a6008b6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/08-agent-surface/README.md",
-        "seen": "0ecdb565"
+        "seen": "b2adcb80"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/02-trust.md",

@@ -6,15 +6,15 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
         "section": "Consumer and share",
-        "seen": "8bfe1687"
+        "seen": "0a6008b6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/aws/05-tagging.md",
-        "seen": "b0a786e9"
+        "seen": "11c192df"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/02-organizations.md",
-        "seen": "e7dd4b2c"
+        "seen": "79c8ac59"
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/05-measures.md",

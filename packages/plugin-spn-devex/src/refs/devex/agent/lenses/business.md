@@ -6,19 +6,19 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
         "section": "Consumer and share",
-        "seen": "8bfe1687"
+        "seen": "0a6008b6"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
-        "seen": "989d7a94"
+        "seen": "2c916eb1"
       },
       {
         "path": "spn-foundation/docs/03-behaviors/README.md",
-        "seen": "94631614"
+        "seen": "17346e06"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/02-organizations.md",
-        "seen": "e7dd4b2c"
+        "seen": "79c8ac59"
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/05-measures.md",

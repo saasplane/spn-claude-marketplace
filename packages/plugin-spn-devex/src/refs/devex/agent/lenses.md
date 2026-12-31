@@ -5,16 +5,16 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
-        "seen": "989d7a94"
+        "seen": "2c916eb1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-        "seen": "a53f4a27"
+        "seen": "b74e54dc"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Standards on demand",
-        "seen": "b2dcc05e"
+        "seen": "7e1b8259"
       }
     ]
   }
@@ -66,7 +66,7 @@
 | docs and words | `VOICE`, worn while writing | the doc hooks at write time |
 | a release | `LEAD` · `INFRA` · `PARTNER` | convened at the release gate |
 
-**A panel is asked first whether the card's premise is true and what would make the question unnecessary, checked against the code, before it weighs the options.** An option chosen well over a false premise is still wrong, so the premise question comes first and the options second (the agent chapter's section *The agent loads what the work needs*).
+**A panel is asked first whether the card's premise is true and what would make the question unnecessary, checked against the code, before it weighs the options.** An option chosen well over a false premise is still wrong, so the premise question comes first and the options second (the agent chapter's section *Standards on demand*).
 
 **A proposal with one sign of complexity or more goes to one fresh panel before the developer sees it** (`RULE.DEVEX.FUNCTION.115` · MUST · skill:spn-devex/ideate). The panel is given the problem and the nearest constructs, and it answers first. Then it reads the draft and tries to reject it, starting from the cut test: *which layer could go with nothing failing?* It is never told the agent's goal, because a reviewer who knows the goal reads the draft to confirm it. A second round runs only if the first round changed the shape.
 
