@@ -24,6 +24,7 @@ import { subjectFault } from "../../lib/workstream-schema.ts";
 import { type KpiLine, assertKpis, writeValue } from "../../lib/workstream-value.ts";
 import { all, save, today, writer } from "../../lib/workstream-records.ts";
 import { recordsOf } from "../../lib/order-records.ts";
+import { standOnDevelop } from "../../lib/record-branch.ts";
 import { nextNumber, numbersTaken } from "../../lib/workstream-number.ts";
 import { kpiLinesFrom, listOf, productFault } from "./_shared.ts";
 import { actions as arcActions } from "./arc.ts";
@@ -126,6 +127,7 @@ export function ensureUnion(records: string): string[] {
 /** Opens a workstream of the dataset: its record, owned by the signed-in person, then its Overview and Measures; the record is taken out of use if the Overview is refused. */
 function openRecord(root: string, block: Block, words: ReturnType<typeof readWords>, note: string, blocker: string | null): number {
   const { records, login } = writer();
+  standOnDevelop(records);
   // THE NUMBER COMES FROM THE SHARED DATASET (F4.1, F4.20): the records here and on every branch of origin, and the pre-043 folders; no counter is kept on the machine.
   const held = all<{ number: number }>(records, "workstream").map((one) => Number(one.number) || 0);
   const next = nextNumber(numbersTaken(records, [...held, highestFolder(root)]));

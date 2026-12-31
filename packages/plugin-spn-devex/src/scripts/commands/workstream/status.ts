@@ -12,6 +12,7 @@
 
 import { FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { all, writer, decisionName } from "../../lib/workstream-records.ts";
+import { everyWorkstream } from "../../lib/record-branch.ts";
 import { fetchRecords } from "../../lib/record-share.ts";
 import { ordersOf, readOrder } from "../../lib/order-records.ts";
 import { showStandings } from "./state.ts";
@@ -42,9 +43,11 @@ export function run(args: string[]): number {
   // A workspace with no dataset beside it has only the arcs' standing, already printed.
   let held: ReturnType<typeof writer>;
   try { held = writer(); } catch (thrown) { if (!datasetOnly && thrown instanceof UsageFault) return 0; throw thrown; }
-  const { records, login } = held;
-  const stale = fetchRecords(records);
+  const { login } = held;
+  const stale = fetchRecords(held.records);
   if (stale !== null) console.log(`note: ${stale}`);
+  // EACH WORKSTREAM IS READ WHERE IT IS HELD (RULE.DEVEX.WORKSPACE.314): on its own branch, or on `develop` once merged, never from an older copy beside another's.
+  const records = everyWorkstream(held.records, login);
   const workstreams = all(records, "workstream") as any[];
   const owner = (id: string): string | null => workstreams.find((one) => one.id === id)?.owner ?? null;
   const decisions = all(records, "decision");
@@ -58,7 +61,7 @@ export function run(args: string[]): number {
   const running = workstreams.flatMap((ws) => ordersOf(records, ws.id)).map((id) => readOrder(records, id)).filter((one): one is NonNullable<typeof one> => one !== null && one.status === "RUNNING");
   console.log(`in flight: ${running.length} order(s) running`);
   for (const one of running) console.log(`  ${one.id} · ${one.title} · ${one.runner ?? "no one"}${one.claimedUntil ? ` until ${one.claimedUntil.slice(0, 10)}` : ""}`);
-  const open = (all(records, "change") as any[]).filter((one) => one.status !== "SHIPPED");
+  const open = (all(records, "change") as any[]).filter((one) => one.status !== "SHIPPED" && one.status !== "DROPPED");
   console.log(`  ${open.length} change(s) not yet shipped`);
   if (since !== null) {
     const made = decisions.filter((one: any) => one.status === "ANSWERED" && one.decidedAt && String(one.decidedAt).slice(0, 10) >= since)
