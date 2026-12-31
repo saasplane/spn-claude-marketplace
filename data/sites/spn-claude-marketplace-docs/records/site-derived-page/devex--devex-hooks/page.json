@@ -11,7 +11,7 @@
   "title": "Hooks",
   "description": "A hook is how a rule gets asked again, every single time, instead of trusted from memory.",
   "tagCodes": [],
-  "personaCodes": [],
+  "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
   "readingMinutes": 12,

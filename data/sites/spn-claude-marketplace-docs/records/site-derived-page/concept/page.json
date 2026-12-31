@@ -11,7 +11,7 @@
   "title": "Your agent session loads the SaaS Plane standards, instead of waiting for you to read them.",
   "description": "The public Claude plugins that carry the SaaS Plane rules into your workspace.",
   "tagCodes": [],
-  "personaCodes": [],
+  "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
   "readingMinutes": 2,

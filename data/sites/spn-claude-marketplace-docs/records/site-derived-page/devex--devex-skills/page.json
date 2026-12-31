@@ -11,7 +11,7 @@
   "title": "Skills",
   "description": "A skill only loads when the work in front of you actually matches it.",
   "tagCodes": [],
-  "personaCodes": [],
+  "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
   "readingMinutes": 6,

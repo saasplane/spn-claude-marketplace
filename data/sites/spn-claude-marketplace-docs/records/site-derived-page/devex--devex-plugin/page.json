@@ -11,7 +11,7 @@
   "title": "The Plugin",
   "description": "One folder holds everything a rule needs to reach a running session.",
   "tagCodes": [],
-  "personaCodes": [],
+  "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
   "readingMinutes": 6,

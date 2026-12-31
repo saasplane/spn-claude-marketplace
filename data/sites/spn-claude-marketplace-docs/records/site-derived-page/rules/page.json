@@ -9,7 +9,7 @@
   "title": "Rules",
   "description": "51 rules the book states, each with its weight, one line and the page that states it.",
   "tagCodes": [],
-  "personaCodes": [],
+  "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
   "readingMinutes": 1,

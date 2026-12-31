@@ -11,7 +11,7 @@
   "title": "The Plugin",
   "description": "The one folder that makes spn-surface its own plugin, separate from every other.",
   "tagCodes": [],
-  "personaCodes": [],
+  "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
   "readingMinutes": 4,

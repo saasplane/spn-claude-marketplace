@@ -1,11 +1,13 @@
 {
   "code": "spn-claude-marketplace-docs",
   "name": "spn-claude-marketplace docs",
+  "datasetType": "CONTRACT",
   "version": "1.0.0",
   "description": "The docs site of spn-claude-marketplace: its settings and its own pages.",
   "referenceDate": null,
   "owner": "FOUNDATION",
   "isActive": true,
+  "createdAt": "2026-12-23T16:38:50.000Z",
   "updatedAt": "2026-12-30T19:44:41.000Z",
   "sources": [
     {

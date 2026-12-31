@@ -1,7 +1,8 @@
 {
   "id": "home",
   "isActive": true,
-  "mtype": "HOME",
+  "pageType": "HOME",
+  "config": null,
   "slug": "",
   "title": "docs",
   "description": null,
