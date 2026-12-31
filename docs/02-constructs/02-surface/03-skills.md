@@ -73,23 +73,31 @@ The ask is matched to the skill, the skill orders the decisions and reads the re
 
 ## Parts
 
-### Page first — the skill states a page before its code is written
+### Page first
+
+The skill states a page before its code is written.
 
 You ask it to design, lay out or draw a page, a screen or a flow of pages. It picks the layout, decides the containers, chooses the pattern for each task, and then names the blocks. Its result is one tree for each page: every block by the name the book gives it, with its props. Deciding what a feature is stays with the core plugin's `ideate`, and writing the screen stays with the build skill of the apps plugin.
 
-### Stackless steps — a step that names no stack stays in the skill's own folder
+### Stackless steps
+
+A step that names no stack stays in the skill's own folder.
 
 The skill has the step `draw`, which draws the page in Figma from the published libraries. It names no language, so no provider holds it. The skill reads them only where the window holds the Figma connector and the work reaches them. A window with no connector never loads them, and the design is complete without them.
 
-### Ideate stage — the skill serves the ideate stage
+### Ideate stage
 
 A skill and a stage are separate closed sets mapped many to one, and the mapping is what makes *which standards apply to this request* derivable from the skill that was invoked. A page is designed before its code is written, so this skill answers to the ideate stage.
 
-### Builder and partner — one skill serves the builder and a partner alike
+### Builder and partner
+
+One skill serves the builder and a partner alike.
 
 Both design from the refs and the specs this plugin carries, and neither needs the book open. The skill is the same for both.
 
-### Skill stamp — a skill carries a stamp, so a chapter it fell behind can say so
+### Skill stamp
+
+A skill carries a stamp, so a chapter it fell behind can say so.
 
 A skill is prose the agent loads, and prose drifts from the book silently because nothing compares it. The skill opens with a block naming the chapters it restates and the hash last read from each, so a drift run reads it exactly as it reads a ref.
 
@@ -111,7 +119,7 @@ This page answers which skill this domain ships and how it is shaped. It does no
 | `RULE.DEVEX.AGENT.017` | each skill declares the one stage it serves, so the standards that apply are derivable from the skill | MUST |
 | `RULE.DEVEX.AGENT.080` | the set holds `design`, which serves the ideate stage and gives a page as a tree of named blocks | MUST |
 | `RULE.DEVEX.WORKSPACE.118` | a skill that carries a rule it does not own is a restatement, and says so under a stamp | MUST |
-| the foundation's `02-delivery.md` § When an edit becomes behaviour | a skill edit is loadable only after an install and a fresh window | MUST |
+| the foundation's `02-delivery.md` § When edits apply | a skill edit is loadable only after an install and a fresh window | MUST |
 
 Try it:
 

@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
-        "section": "A design a partner brings, and a page they point at",
+        "section": "Partner designs",
         "seen": "ce49c188"
       }
     ]
@@ -30,7 +30,7 @@
 
 Read this step when an ask brings a design of the page or points at a page to follow. **It is the same skill, with the same steps and the same tree.** The mode adds one read and two lists, and each of steps 1 to 5 starts from the partner's version instead of from nothing. With nothing brought, the skill runs as written and proposes from the cases.
 
-Its provenance is the foundation book's app page kinds chapter, under *A design a partner brings, and a page they point at*, which holds the rule (`RULE.SUPPORT.SURFACE.393` · GUIDE) and sits beside *Choosing a page kind* in the surface catalogue construct. `refs/support/surface/standards-patterns.md` restates the rule. Apply this step; the chapters are provenance, and not files to open.
+Its provenance is the foundation book's app page kinds chapter, under *Partner designs*, which holds the rule (`RULE.SUPPORT.SURFACE.393` · GUIDE) and sits beside *Choosing a page kind* in the surface catalogue construct. `refs/support/surface/standards-patterns.md` restates the rule. Apply this step; the chapters are provenance, and not files to open.
 
 **This is guidance.** The cases guide the design and no check forces one. A case is never a reason to refuse a partner's choice: the partner's choice stands wherever they keep it (`RULE.SUPPORT.SURFACE.394` · MUST · skill:spn-surface/design).
 

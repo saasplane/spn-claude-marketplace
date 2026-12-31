@@ -49,23 +49,25 @@ One moment, narrowed to one tool name, behind one command. A connector call abou
 
 ## Parts
 
-### One moment — one moment, and why the others are not claimed
+### One moment
 
 The moment a call is about to run is the only one that can still stop it, and a rule about a script's text has nothing to say at any other. A moment claimed for the sake of symmetry is an interpreter start-up on every call in a session, paid for an answer nobody asked for.
 
-### Matcher — the matcher is the first and cheapest filter
+### Matcher
 
 The entry narrows to the connector's script runner. Every other call a session makes never reaches this plugin at all, which is a filter the harness applies before any process of this plugin's starts.
 
-### Text refusal — the check refuses only what the text shows
+### Text refusal
+
+The check refuses only what the text shows.
 
 The connector check blanks comment and string bodies, then refuses a script that calls an API the connector does not support or one that throws there. It notes, and lets the call go, what the text cannot settle: a second page switch, and a call that passes no `skillNames`. It reads no file, calls no network and runs no command.
 
-### Throwing checks — a check that throws is skipped, never fatal
+### Throwing checks
 
 A gate that crashes the chain removes every other gate with it, which is worse than any single miss. The dispatcher treats a check that throws as silence.
 
-### Plugin root — the wiring names the plugin root, never a checkout
+### Plugin root
 
 The command is written against the installed folder rather than against a path in this repository, so the entry works wherever the plugin was installed.
 
@@ -83,7 +85,7 @@ This page answers what this plugin wires and why it wires one moment. It does no
 | Rule | What it decides | Weight |
 | --- | --- | --- |
 | `DEC.DEVEX.FUNCTION.035` | a rule reaches a write-time hook only where review would be too late | MUST |
-| the foundation's `02-delivery.md` § When an edit becomes behaviour | a hook script is live on its next run, and the wiring file is not | MUST |
+| the foundation's `02-delivery.md` § When edits apply | a hook script is live on its next run, and the wiring file is not | MUST |
 | the foundation's plugins construct § The shape of a plugin, and its `04-plugins/02-shape.md` | a hook is the Event kind of script, run from a committed bundle a staleness test keeps current | MUST |
 
 Try it:

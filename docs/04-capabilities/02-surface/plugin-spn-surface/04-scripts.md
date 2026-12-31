@@ -56,25 +56,29 @@ Today the plugin runs two checks, one on a connector script and one on Surface c
 
 ## Special handling
 
-### The shared helpers have one copy
+### Shared helpers
 
 **Why** — *a helper two plugins copy is two helpers able to drift*, and a plugin may not read a neighbour's file.
 **What** — the masker, the resulting text and the stack read are proven once in the shared folder's own suites, and each plugin imports them by relative path.
 **How** — the build copies what a plugin imports into its own bundle, so an installed plugin needs nothing outside its `src/`. `packages/plugin-support-lib/src/lib/`.
 
-### The unit lookup reads only the plugin's own copy
+### Unit lookup
+
+The unit lookup reads only the plugin's own copy.
 
 **Why** — *a partner holds the plugin and not the book*, so a lookup that opened the book, a sibling checkout or the machine's home folder would work for a builder and fail for a partner.
 **What** — the props, the usage, the index and the units their place sizes come from the snapshot the plugin carries, and the cases from the restated table beside it, because the snapshot keeps only the cases that draw the unit.
 **How** — the source in `scripts/commands/unit/` and the bundle in `dist/commands/unit/` both sit three folders under `src/`, so one relative path finds `refs/support/surface/` from either; a test names a fixture folder through `SPN_SURFACE_UNIT_ROOT`, and the shipped use sets nothing. The bundle-parity suite runs it from an installed copy with an empty home.
 
-### The read advice tests the path and reads nothing
+### Read advice
+
+The read advice tests the path and reads nothing.
 
 **Why** — *the skill's words did not reach a window at the moment it opened a unit's source*, and three rounds of asks found a module's unit by reading its file, many times the size of what `unit show` prints and with no case in it.
 **What** — a unit's file is named for the unit, so a `Read` of it is advised to run `unit show` on that name first; the Read goes ahead, because a window may need what the index does not carry. A search gets no note: its words name a task, and `unit find` answers those.
 **How** — the dispatcher sends a `Read` to the check before the Surface check's own test, and the check decides from the path's text alone, so the call costs one process start and opens no file. `hooks.json` adds `Read` to the matcher.
 
-### A lookup reads every member at the root, or the one `--repo` names
+### Member lookup
 
 **Why** — *the root installs every member's plugins so one window can work across them* (`RULE.DEVEX.AGENT.112`), and a fresh window starts there.
 **What** — with no `--repo`, a lookup reads the repository it runs in, or each member from the root, and a name several members carry prints from one with a line naming the rest. `--repo` takes a path inside a repository, else a member's name in the workspace above.

@@ -52,19 +52,23 @@ A repository's claim declares a world, and then:
 
 ## Parts
 
-### Plugin identity — the identity is this plugin's own
+### Plugin identity
+
+The identity is this plugin's own.
 
 The manifest names this folder `spn-surface` and describes the Surface domain before any stack is chosen: the standards of content, interaction, patterns and names, the architecture of the design system, and the one skill, `design`, that states a page as a tree of named blocks. The description is long deliberately, because it is matched against the work at hand rather than browsed by a person, and material nothing matches is material nothing reaches.
 
-### Who gets it — the world decides who gets it
+### Who gets it
+
+The world decides who gets this plugin.
 
 A workspace never types a plugin name. Each repository declares its world in its own manifest, and the set of plugins it is entitled to load is derived from that declaration. The derivation is the foundation's, and this page only says which side of it this plugin sits on: a repository that builds a page loads this plugin beside the apps plugin.
 
-### Version number — the version is the number of what is published
+### Version number
 
 The manifest reads `0.1.0`, the version this plugin's first release publishes. The field names what is published rather than what somebody is working on, and a cache directory is keyed by version, so a plugin edited without an increment installs over its own published bytes and nothing tells a reader which of the two is running.
 
-### Plugin contents — what this plugin holds, and what it does not
+### Plugin contents
 
 This folder ships wiring, a skill, scripts, refs and tests. It ships no agents, because a persona and a reviewing viewpoint answer to no stack and live once in the core plugin, where the UX and UI lenses are. It ships no providers folder, because it holds no file that names a stack. Each folder it does ship has its own page, and none of them is described here.
 
@@ -84,7 +88,7 @@ This page answers what this plugin claims about itself and what its version mean
 | --- | --- | --- |
 | `RULE.DEVEX.UTILS.019` | the plugins are authored and delivered in one public repository, and publishing is pushing it | MUST |
 | `RULE.DEVEX.WORKSPACE.176` | a repository answers to the world it declares, which is what the plugin set is derived from | MUST |
-| the foundation's `02-delivery.md` § The set a repo gets is derived from its own claim | a workspace never types a plugin name | MUST |
+| the foundation's `02-delivery.md` § Derived plugin set | a workspace never types a plugin name | MUST |
 | the foundation's plugins construct § The shape of a plugin, and its `04-plugins/02-shape.md` | source beside a committed build, one command entry, a shared folder never installed on its own | MUST |
 
 Try it:

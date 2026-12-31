@@ -21,7 +21,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
-        "section": "`SKELETON` — a mock of a layout",
+        "section": "`SKELETON` layout mock",
         "seen": "26be0de2"
       }
     ]
@@ -70,7 +70,7 @@ Task and flow patterns hold on every surface category. A page kind is chosen by 
 
 ## The person, in every pattern — 🔮
 
-**Every pattern, in every group, MUST name the persons it serves, and one line says how it runs differently for one of them** (`RULE.SUPPORT.SURFACE.332` · MUST · skill:spn-surface/design). Each section opens with its **For** line. The kinds are one closed set, Team, Individual, Visitor and Learner, read once for the app before any pattern is chosen, as `standards-core.md` states under *Who an app is for*. Where a section names no difference, the pattern runs as written for every kind it serves.
+**Every pattern, in every group, MUST name the persons it serves, and one line says how it runs differently for one of them** (`RULE.SUPPORT.SURFACE.332` · MUST · skill:spn-surface/design). Each section opens with its **For** line. The kinds are one closed set, Team, Individual, Visitor and Learner, read once for the app before any pattern is chosen, as `standards-core.md` states under *App audience*. Where a section names no difference, the pattern runs as written for every kind it serves.
 
 - **Where two page kinds fit a page's data, the person MUST decide between them** (`RULE.SUPPORT.SURFACE.333` · MUST · skill:spn-surface/design). A Team takes the one that keeps the person in place and fast, an Individual the one that asks one thing at a time. `standards-core.md` gives the table of what each kind changes.
 - **A person changes only what an app already sets, and the lines its page kinds carry** (`RULE.SUPPORT.SURFACE.334` · MUST · skill:spn-surface/design). It never brings a second version of a page, or a unit of its own.

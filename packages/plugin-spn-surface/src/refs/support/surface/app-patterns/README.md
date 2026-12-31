@@ -7,7 +7,7 @@
     "files": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/app-page-kinds",
-        "seen": "89e43981"
+        "seen": "36566a4d"
       }
     ]
   }

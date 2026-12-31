@@ -47,13 +47,15 @@
 
 ## Special handling
 
-### The build wiring lists this plugin
+### Build wiring
 
 **Why** — *the one build command bundles every plugin, and one that is missing from its list is never built*
 **What** — `scripts/build-plugins.mjs` names `plugin-spn-surface` in its list of plugins, so `node scripts/build-plugins.mjs` builds all four and `node scripts/build-plugins.mjs plugin-spn-surface` builds this one alone.
 **How** — the bundle lands in `src/dist/`, committed, and a staleness case refuses a bundle older than its sources. `scripts/build-plugins.mjs`.
 
-### This plugin ships no agents, and the absence is deliberate
+### No agents
+
+This plugin ships no agents, and the absence is deliberate.
 
 **Why** — *a persona and a reviewing viewpoint answer to no stack*. Duplicating them per domain would put the same brief in four folders able to disagree.
 **What** — the agent briefs and the lenses they are handed live once, in the core plugin, where the UX and UI lenses are.

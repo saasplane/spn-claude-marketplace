@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md § How the agent learns it
+// RESTATES: spn-foundation docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md § Agent learning habits
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // `spn-surface check facts` — a dashboard or portal page's facts line, read against its page kind's template and the catalogue's rows

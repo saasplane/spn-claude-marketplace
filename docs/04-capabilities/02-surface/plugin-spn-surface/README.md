@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "spn-surface-capabilities",
-  "title": "Capabilities — spn-surface",
+  "title": "spn-surface Capabilities",
   "lenses": [
     "UX",
     "WEB_DEV"
@@ -18,13 +18,13 @@
 }
 -->
 
-# Capabilities — spn-surface
+# spn-surface Capabilities
 
 `For: UX designer · Web developer` · `Status: 🔮 PLANNING`
 
 `spn-surface` is what a person sees and touches, made concrete for an agent. It carries no agent briefs and no lenses, because a persona and a reviewing viewpoint are stack-agnostic and live once in `spn-devex`. What it does carry is the Surface refs, the design skill that orders the decisions in them, the one guard that reads a script before the Figma connector runs it, and the proof for each.
 
-## The rest of the domain
+## Rest of domain
 
 | Construct | Realized by |
 | --- | --- |

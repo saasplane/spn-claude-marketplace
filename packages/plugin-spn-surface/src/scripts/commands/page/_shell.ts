@@ -3,7 +3,7 @@
 // three switches, the frame over a notes layer, the two metas, and the template tags the markup stands in.
 
 export const SURFACE_SHELL = `<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md § The surface preview
-     and docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § An arc carries its specification, or names the note that holds it
+     and docs/04-capabilities/01-devex/04-workspace/02-workstream/01-workstream.md § Arc specification
      This file holds the structure of a surface page and states no rule: the bar with the page's title, the Case switch as labelled
      tabs where the page is a whole screen with cases (a layout or a page kind, the default case first), and the Width, Mode and
      Notes switches as icon buttons, each named by its aria-label and title, the frame, the badges layer above it, the notes panel
