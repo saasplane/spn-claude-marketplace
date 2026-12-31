@@ -67,7 +67,7 @@ A command **MUST** carry the caller's intent only. Never write context the runti
 
 **A field that may be absent is `T | null`, and never optional.**
 
-**A shared shape is read before a field is written.** An address is `SPAddress`, or `SPAddressRegion` where a country and a city are all it holds; a currency is `SPCurrencyCodeType`, a country `SPCountryCodeType`, a language `SPLanguageCodeType`. They sit in `support-contract-ts/src/contract/states/global`, and a field of the same meaning takes their type.
+**A shared shape is read before a field is written.** An address is `SPDataAddress`, or `SPDataAddressRegion` where a country and a city are all it holds; a currency is `SPCurrencyCodeType`, a country `SPCountryCodeType`, a language `SPLanguageCodeType`. They sit under `support-contract-ts/src/contract/states/common` and `models`, and a field of the same meaning takes their type.
 
 **A value that comes in kinds is a base plus `mtype` plus one carrier for each kind**, such as a fee that is a percent (`CDTDecimal`) or a fixed amount (an amount and `SPCurrencyCodeType`), and never two nullable fields.
 
