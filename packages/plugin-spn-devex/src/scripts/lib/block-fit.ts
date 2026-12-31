@@ -247,7 +247,7 @@ export function isTree(code: string): boolean {
   if (!lines.length || !/\/$/.test(lines[0].trim())) return false;
   return lines.every((line) => !line.trim() || TREE_LINE.test(line));
 }
-export const BARE_TREE = "this block is a tree: mark it `<pre data-lang=\"tree\">` so the script colours it (rule 238)";
+export const BARE_TREE = "this block is a tree: mark it `<pre data-lang=\"tree\">` so the script colours it (rule 830)";
 
 /** A `<pre>` with no `data-lang` whose text reads as a tree: the shared script colours only a block it is told is one. */
 function treeFindings(text: string): Finding[] {
@@ -306,16 +306,16 @@ export function blockFit(text: string, isHtml: boolean, kind: FitKind): Finding[
     const sents = sentencesOf(unit.text);
     const listed = sents.find((one) => parallelItems(one) >= 3);
     if (listed)
-      out.push(["SOFT", `a paragraph that lists ${parallelItems(listed)} parallel items, ${lead(listed)} — parallel things are a list, or a table of item cells (RULE.DEVEX.WORKSPACE.530)`]);
+      out.push(["SOFT", `a paragraph that lists ${parallelItems(listed)} parallel items, ${lead(listed)} — parallel things are a list, or a table of item cells (RULE.DEVEX.WORKSPACE.831)`]);
     else if (PARALLEL_ORDINALS.test(unit.text))
-      out.push(["SOFT", `a paragraph that counts its items (first, second, third), ${lead(unit.text)} — parallel things are a list, or a table of item cells (RULE.DEVEX.WORKSPACE.530)`]);
+      out.push(["SOFT", `a paragraph that counts its items (first, second, third), ${lead(unit.text)} — parallel things are a list, or a table of item cells (RULE.DEVEX.WORKSPACE.831)`]);
     if (COMPARE_PROSE.test(unit.text))
-      out.push(["SOFT", `a paragraph that compares today and after, ${lead(unit.text)} — two states compared are a table with a Today and a Proposed column (RULE.DEVEX.WORKSPACE.530)`]);
+      out.push(["SOFT", `a paragraph that compares today and after, ${lead(unit.text)} — two states compared are a table with a Today and a Proposed column (RULE.DEVEX.WORKSPACE.831)`]);
     if (stepsInProse(sents) || NUMBERED_INLINE.test(unit.text))
-      out.push(["SOFT", `steps written as prose, ${lead(unit.text)} — steps are a numbered list, a chain where the path never turns, or a flowchart where it does (RULE.DEVEX.WORKSPACE.530)`]);
+      out.push(["SOFT", `steps written as prose, ${lead(unit.text)} — steps are a numbered list, a chain where the path never turns, or a flowchart where it does (RULE.DEVEX.WORKSPACE.831)`]);
     const crowded = sents.find((one) => { const [run, all] = codeRun(one); return run >= RUN_LIST || all >= SPREAD_TABLE; });
     if (crowded)
-      out.push(["SOFT", `a sentence with ${codeRun(crowded)[1]} code names, ${lead(crowded)} — a sentence names at most ${CODE_NAMES}; a run of four joined by commas is a list, and five in a sentence are a table or a FILE frame (RULE.DEVEX.WORKSPACE.530)`]);
+      out.push(["SOFT", `a sentence with ${codeRun(crowded)[1]} code names, ${lead(crowded)} — a sentence names at most ${CODE_NAMES}; a run of four joined by commas is a list, and five in a sentence are a table or a FILE frame (RULE.DEVEX.WORKSPACE.831)`]);
   }
   return out;
 }

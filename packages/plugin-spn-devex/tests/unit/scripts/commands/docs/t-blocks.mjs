@@ -38,7 +38,7 @@ one("[MKT.SCRIPTS.634] a table and a fence carry their line numbers", steps.bloc
 one("[MKT.SCRIPTS.634] a list is a block of the subsection it sits in", units[2].blocks.length === 1 && units[2].blocks[0].kind === "list" && units[2].blocks[0].detail === "3 items");
 
 console.log("\n=== the hints");
-one("[MKT.SCRIPTS.634] a unit whose passage walks through four steps with no figure carries the figure hint, naming the kind (RULE.DEVEX.WORKSPACE.548)", units[1].hints.some((h) => h.includes("a learner would see this faster as a chain: add a dg figure beside it")), JSON.stringify(units[1].hints));
+one("[MKT.SCRIPTS.634] a unit whose passage walks through four steps with no figure carries the figure hint, naming the kind (RULE.DEVEX.WORKSPACE.833)", units[1].hints.some((h) => h.includes("a learner would see this faster as a chain: add a dg figure beside it")), JSON.stringify(units[1].hints));
 one("[MKT.SCRIPTS.634] a unit whose figure names a box the prose does not carries the match hint", unitsOf("## Writer\n\nThe writer draws the page.\n\n```dg\n{\"kind\":\"chain\",\"boxes\":[{\"id\":\"a\",\"label\":\"Writer\"},{\"id\":\"b\",\"label\":\"Unicorn\"}]}\n```\n")[0].hints.some((h) => h.includes("the figure names Unicorn, which the passage does not")));
 one("[MKT.SCRIPTS.634] steps written as prose are a hint", steps.hints.some((h) => h.startsWith("steps written as prose")));
 one("[MKT.SCRIPTS.634] a table of a name and a sentence reads as a catalog", steps.hints.some((h) => h.includes("reads as a catalog")));

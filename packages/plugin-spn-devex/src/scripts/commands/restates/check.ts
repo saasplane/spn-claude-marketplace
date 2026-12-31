@@ -411,11 +411,11 @@ export function main(argv: string[], root: string): number {
     for (const finding of parens) console.log(`              ${finding}`);
   }
 
-  // AN ID GIVEN TO TWO RULES. Reported and not yet counted: the book holds some today, and counting them would refuse every release until each is renumbered.
+  // AN ID GIVEN TO TWO RULES. Counted: only the first statement is read, so the second rule would be held by nothing.
   const doubled = doubledRules(dirname(book));
   if (doubled.length) {
     console.log();
-    console.log(`DOUBLED     ${doubled.length} second statement(s) give one rule id to another rule; only the first is read (SOFT):`);
+    console.log(`DOUBLED     ${doubled.length} second statement(s) give one rule id to another rule; only the first is read:`);
     for (const finding of doubled) console.log(`              ${finding}`);
   }
 
@@ -445,10 +445,10 @@ export function main(argv: string[], root: string): number {
 
   console.log();
   console.log(`${documents.length} plugin document(s) · ${stamped} carrying a restates stamp · ` +
-    `${findings.length} drift · ${parens.length} level · ${omissions.length} undeclared · ${unstamped.length} unstamped · ` +
+    `${findings.length} drift · ${parens.length} level · ${doubled.length} doubled · ${omissions.length} undeclared · ${unstamped.length} unstamped · ` +
     `${unclassified.size} unread name(s) · ${headers.length} broken header(s) · ` +
     `${strays.length + selves.length} misplaced (SOFT) — book at ${book}`);
-  return findings.length + parens.length + omissions.length + headers.length + strays.length + selves.length;
+  return findings.length + parens.length + doubled.length + omissions.length + headers.length + strays.length + selves.length;
 }
 
 export const describe = "all four restates kinds at once, plugins against the book — the release gate";

@@ -1,4 +1,4 @@
-// RESTATES: RULE.DEVEX.WORKSPACE.162, RULE.DEVEX.WORKSPACE.080, RULE.DEVEX.WORKSPACE.088, RULE.DEVEX.WORKSPACE.118, `04-discipline.md` and
+// RESTATES: RULE.DEVEX.WORKSPACE.162, RULE.DEVEX.WORKSPACE.829, RULE.DEVEX.WORKSPACE.088, RULE.DEVEX.WORKSPACE.118, `04-discipline.md` and
 // `09-registers.md`. The chapters are the source of truth; a rule change is edited there first.
 //
 // The corpus checked against itself, rather than against its own form.
@@ -255,7 +255,7 @@ function ownership(root: string, sources: string[], reported: Reported): string[
   const out: string[] = [];
   const owners = new Map<string, string[]>();
   for (const path of sources) {
-    // The concept may not cite a seat or a chapter at all — it links only outward (RULE.DEVEX.WORKSPACE.080), so
+    // The concept may not cite a seat or a chapter at all — it links only outward (RULE.DEVEX.WORKSPACE.829), so
     // it can never satisfy this check and is not in scope for it.
     if (path === "CONCEPT.md") continue;
     if (path.includes(`${POCKET.registers}/${DECISIONS}`)) continue;

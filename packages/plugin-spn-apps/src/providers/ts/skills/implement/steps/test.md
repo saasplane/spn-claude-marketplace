@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
-        "seen": "56920ff0"
+        "seen": "78cf7a52"
       }
     ],
     "decisions": [],
@@ -40,7 +40,7 @@
 - **Code coverage is measured and reported, never enforced** (`RULE.SUPPORT.APPS.133` · MUST · skill:spn-apps/implement)
 - **The dry run is the release's question asked before the release** (`RULE.SUPPORT.APPS.222` · MUST · skill:spn-apps/implement)
 - **A release is proven when every owed file of every owed tier has a verdict for the exact key it ships** (`RULE.SUPPORT.APPS.228` · MUST · skill:spn-apps/implement)
-- **package** (`RULE.SUPPORT.APPS.287` · MUST · skill:spn-apps/implement)
+- **The package tier is owed by `TOOLCHAIN` and `APP_UTILITY`, and it is a tier like the others** (`RULE.SUPPORT.APPS.287` · MUST · skill:spn-apps/implement)
 - **One proving contract binds every repository and every stack** (`RULE.SUPPORT.APPS.326` · MUST · skill:spn-apps/implement)
 - **A test file's verdict is stored under one key, and the key has the same contract in every world** (`RULE.SUPPORT.APPS.327` · MUST · skill:spn-apps/implement)
 - **A run already made may seed the store, and a seed is never trusted further than its inputs** (`RULE.SUPPORT.APPS.328` · MUST · skill:spn-apps/implement)

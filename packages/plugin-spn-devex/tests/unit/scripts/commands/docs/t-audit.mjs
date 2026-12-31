@@ -1671,7 +1671,7 @@ console.log("\n=== a Docs page opens on its first `##`, and the capabilities kee
   });
   const out = run(root, ["audit", "check", "docs"]);
   const about = (file) => out.split("\n✗").filter((f) => f.includes(file)).join("\n");
-  one("[MKT.SCRIPTS.796] a construct with no `#` title and no tag line, opening on `## Overview`, is asked for neither",
+  one("[RULE.DEVEX.WORKSPACE.828] [MKT.SCRIPTS.796] a construct with no `#` title and no tag line, opening on `## Overview`, is asked for neither",
     about("01-open.md"), (got) => !/exactly one|no `For: …` line|before the first/.test(got));
   one("[MKT.SCRIPTS.796] a behaviours page that still carries a `# Title` is refused, the line named",
     about("01-titled.md"), (got) => /line 14 holds a `# Title` before the first `##`/.test(got));

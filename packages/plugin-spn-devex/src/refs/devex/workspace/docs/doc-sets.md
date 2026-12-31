@@ -890,7 +890,7 @@ repoint` moves the hash with the version. A line with no hash still loads, and t
   utility only where no class fits. A utility outside the set has no effect on a page.
 - **A version is a folder that never changes.** `docs styles cut <version>` writes it, with a `fonts/`
   folder beside the stylesheet and the scripts, and it refuses a version that exists. The pages read in
-  Geist and Geist Mono (`RULE.DEVEX.WORKSPACE.214` · MUST · check:doc-check): `docs-language.css` declares `@font-face` for `DSDefaultText`
+  Geist and Geist Mono (`RULE.DEVEX.WORKSPACE.834` · MUST · check:doc-check): `docs-language.css` declares `@font-face` for `DSDefaultText`
   and `DSDefaultCode`, the design system's own names, on the two files in `fonts/`, by urls relative to the
   stylesheet, and each keeps the system stack after it, so a page whose fonts did not load still reads. The
   stylesheet reads the design system's token names (`RULE.DEVEX.WORKSPACE.524` · MUST · check:doc-check): its colours, corners and type read the tokens (`--surface-*`, `--fg`, `--fg-quiet`,
