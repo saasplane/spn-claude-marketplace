@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/common/support-template.md",
         "section": null,
-        "seen": "b6baadc8"
+        "seen": "88d8bb33"
       }
     ]
   },
@@ -61,42 +61,22 @@
      restate-drift.ts reports this copy when its source moves. -->
 <!-- A SUPPORT PAGE: the page of a custom site that tells a reader what support covers, every way to reach a person, then the pages to try first. The page writes only its words, the sections below, under a SUPPORT head. The viewer draws the rest from data, after the words: the ways to reach us from the product's and the company's contact records, then the pages to try first from the site's picks. So the body never types a channel and never writes a "Ways to reach us" or a "Try first" section, which would draw twice.
      Placeholders: {{PRODUCT}} the product or company the site speaks for · {{POINT}} what support covers, in one sentence. -->
-# Support page
-
-## Head
-
-<!-- Keys of the head, `<!-- spn:doc { "type": "SUPPORT", … } -->`. The site's page unit draws the
-     trail, the title and the outline beside the body. Never write them as blocks. -->
-
-| Field | Holds |
-| --- | --- |
-| `title` | Support |
-| `description` | {{POINT}} |
-| `personaIds` | who the page is for: the product's end-user roles that ask for help |
-
-## Collect
-
-<!-- Read these before writing. -->
-
-| Read | Gives |
-| --- | --- |
-| the product's and the company's contact records | who answers what, for the opening and When to write; the page draws the channels itself |
-| the product's help and guide sites | the pages for Before you write |
-
-## Body
-
+<!-- BEFORE YOU WRITE. Nothing in this comment is written into the page.
+     THE RECORD holds the fields, and the site draws them: the site's `SITE_PAGE` record of the page type SUPPORT, added by `spnutils data site page add <site> --kind SUPPORT`. This file is its body, and holds no head.
+     - description: {{POINT}}
+     READ FIRST:
+     - the product's and the company's contact records: who answers what. The page draws the channels itself.
+     - the product's help and guide sites: the pages for Before you write. -->
 <!-- The body's sections, in order: the opening, then each a level-2 heading. The ways to reach us and the site's
      picks are drawn after them, never written. -->
 
-### The opening
+<!-- THE OPENING, with no heading. Blocks: a paragraph. Reader gets: what support covers for {{PRODUCT}} and who answers. -->
 
-<!-- No heading. Blocks: a paragraph. Reader gets: what support covers for {{PRODUCT}} and who answers. -->
+## When to write
 
-### When to write
+<!-- Blocks: a paragraph. Reader gets: whether their question is one a person answers. -->
 
-<!-- Heading: `When to write`. Blocks: a paragraph. Reader gets: whether their question is one a person answers. -->
+## Before you write
 
-### Before you write
-
-<!-- Heading: `Before you write`. Blocks: a list of links to pages of the help and guide sites. Reader gets: the
+<!-- Blocks: a list of links to pages of the help and guide sites. Reader gets: the
      answer to a common question without waiting. The site's own pages to try first are its picks, drawn last. -->

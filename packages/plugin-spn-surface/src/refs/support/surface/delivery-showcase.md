@@ -421,7 +421,7 @@ The showcase never restyles a unit. A check compares the showcase's pages with t
 - **The showcase's Core pages Colour, Type, Scale, Icons and States each cover every section that the design library's Core page of the same name has** (`RULE.SUPPORT.SURFACE.034` · MUST · skill:spn-surface/design).
 - **The main page stands first among a unit's pages in the sidebar, and every new unit joins the `storySort` order** (`RULE.SUPPORT.SURFACE.402` · MUST · skill:spn-surface/design).
 - **After a change to the design system, the showcase is restarted with its cache cleared, and the served bundle is proved newer than the change before any page is shown** (`RULE.SUPPORT.SURFACE.399` · MUST · skill:spn-surface/design).
-- **Every new prop of the design system ships with a showcase case that shows it** (`RULE.SUPPORT.SURFACE.408` · MUST · skill:spn-surface/design).
+- **Every new prop of the design system ships with a showcase case that shows it** (`RULE.SUPPORT.SURFACE.408` · MUST · skill:spn-surface/design). List the unit's props, each of their values, its states and its limits before writing its cases, and let each item end in a case or be left out with a reason (`RULE.DEVEX.WORKSPACE.837`); a finished set to read first is `cases-sample.md`, in the `spn-devex` plugin's `refs/devex/workspace/docs/templates/artifacts/surface/`.
 
 ## Boundary
 

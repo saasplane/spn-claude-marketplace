@@ -10,6 +10,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CONSTRUCT_PAGES, DOCS, POCKET, SEAT, WORKSTREAMS, PLUGIN_TEMPLATES } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
+import { copiedLines } from "./page-notes.ts";
 
 export type Finding = [severity: string, message: string];
 
@@ -21,7 +22,7 @@ type Free = { kind: "free"; depth?: Depth; min: number };
 type Entry = Fixed | Repeated | Free;
 
 /** One template, its `spn:plugin` TEMPLATE head read. */
-export type Template = { file: string; kinds: string[]; areas: string[]; head: string | null; data: boolean; sections: Entry[]; variants?: { by: string; sets: Record<string, Entry[]> } };
+export type Template = { file: string; kinds: string[]; areas: string[]; head: string | null; data: boolean; samples?: string[]; sections: Entry[]; variants?: { by: string; sets: Record<string, Entry[]> } };
 
 type Json = Record<string, unknown>;
 const isRecord = (value: unknown): value is Json => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -72,7 +73,8 @@ export function parseTemplate(file: string, text: string): Template | null {
     if (!isRecord(raw) || !Array.isArray(served) || !Array.isArray(raw.sections)) return null;
     return {
       file, kinds: served.map(String), areas: Array.isArray(raw.areas) ? raw.areas.map(String) : [],
-      head: typeof raw.head === "string" ? raw.head : null, data: isRecord(raw.data), sections: raw.sections.map(readEntry), variants: readVariants(raw.variants),
+      head: typeof raw.head === "string" ? raw.head : null, data: isRecord(raw.data),
+      samples: Array.isArray(raw.exemplars) ? raw.exemplars.map(String).filter((one) => one.endsWith("-sample.md")) : [], sections: raw.sections.map(readEntry), variants: readVariants(raw.variants),
     };
   } catch { return null; }
 }
@@ -227,9 +229,9 @@ export function thin(section: Section, depth: Depth | undefined): string[] {
   if (!depth) return [];
   const got = measure([...section.body, ...section.subs.flatMap((one) => one.body)]);
   const out: string[] = [];
-  if (depth.lines !== undefined && got.lines < depth.lines) out.push(`holds ${got.lines} line(s), and the template asks for at least ${depth.lines}`);
-  if (depth.items !== undefined && got.items < depth.items) out.push(`holds ${got.items} item(s), and the template asks for at least ${depth.items}`);
-  if (depth.blocks !== undefined && got.blocks < depth.blocks) out.push(`holds ${got.blocks} block(s), and the template asks for at least ${depth.blocks}`);
+  if (depth.lines !== undefined && got.lines < depth.lines) out.push(`holds ${got.lines} line(s): is all that is known about it there?`);
+  if (depth.items !== undefined && got.items < depth.items) out.push(`holds ${got.items} item(s): is all that is known about it there?`);
+  if (depth.blocks !== undefined && got.blocks < depth.blocks) out.push(`holds ${got.blocks} block(s): is all that is known about it there?`);
   if (depth.block !== undefined && got.lines > 0 && !got.kinds.has(depth.block)) out.push(`holds only text where the template expects a ${depth.block}`);
   if (depth.block !== undefined && got.lines === 0) out.push(`is empty where the template expects a ${depth.block}`);
   if (depth.figure && !got.figure) out.push("holds no figure, and the template expects one");
@@ -403,19 +405,36 @@ export function pageSeat(path: string): Seat | null {
   return null;
 }
 
+/** The lines a page kept from the finished sample its kind is written from (RULE.DEVEX.WORKSPACE.837), one string for each. */
+function sampleFindings(label: string, text: string, served: Template[], dir: string | null = templatesDir()): string[] {
+  if (!dir) return [];
+  return [...new Set(served.flatMap((one) => one.samples ?? []))].flatMap((sample) => {
+    let held: string;
+    try { held = readFileSync(join(dir, sample), "utf8"); } catch { return []; }
+    return copiedLines(text, held).map((one) => `${label}:${one.line}: keeps a line of ${sample}, which is read and never copied; write this page's own`);
+  });
+}
+
+/** What a workstream's Overview or page kept from its template's sample, as the notes its command prints; "" where it kept nothing. */
+export function sampleNote(file: string, text: string): string {
+  return sampleFindings("body.md", text, readTemplates().filter((one) => one.file === file)).map((one) => `\nnote · ${one}`).join("");
+}
+
 /** The findings, as SOFT, for a source page's text written at `path`; none where the page is no source page or its kind has no template. */
 export function pageTemplateFindings(path: string, text: string, all: Template[] = readTemplates()): Finding[] {
   const seat = pageSeat(path);
   if (!seat) return [];
   const label = slashes(path).split("/").slice(-3).join("/");
   let found: string[];
+  let served: Template[];
   if (seat.place === "kind") {
+    served = templatesFor(seat.kind, path, all);
     found = checkPage(label, path, text, seat.kind, seat.drawn, all);
   } else {
-    const served = all.filter((one) => seat.files.includes(one.file));
+    served = all.filter((one) => seat.files.includes(one.file));
     if (served.length === 0) return [];
     const results = served.map((one) => checkAgainst(label, text, one));
     found = results.some((one) => one.length === 0) ? [] : results.reduce((nearest, one) => (one.length < nearest.length ? one : nearest));
   }
-  return found.map((message): Finding => ["SOFT", message]);
+  return [...found, ...sampleFindings(label, text, served)].map((message): Finding => ["SOFT", message]);
 }

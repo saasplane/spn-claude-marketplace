@@ -16,6 +16,7 @@ import { shapeFault } from "../../checks/workstream-shape.ts";
 import { assertKpis } from "../../lib/workstream-value.ts";
 import { all, nextId, ownerFault, read, save, today, workstreamOf, writer } from "../../lib/workstream-records.ts";
 import { missingNote, whatChangesWhereFaults } from "../../lib/workstream-trees.ts";
+import { sampleNote } from "../../lib/page-template.ts";
 import { kpiLinesFrom, listOf } from "./_shared.ts";
 
 export const describe = "a workstream's Overview: its goal, done when, the KPIs it moves or why none, and its body under Why, What, How and Risks";
@@ -96,7 +97,7 @@ export function writeOverview(records: string, root: string, login: string, work
   const head = { ...(words.given("description") ? { description: words.value("description")?.trim() || null } : {}), ...(words.given("summary") ? { summary: words.value("summary")?.trim() || null } : {}),
     ...(words.given("keywords") ? { keywords: listOf(words, "keywords") ?? [] } : {}) };
   if (one && (held || Object.keys(head).length)) save(records, "workstream", { ...one, ...head, updatedAt: today() }, login, "overview write");
-  return `ok · ${workstream} Overview written${body ? " with its body" : ""} · ${lines !== null ? (lines.length ? lines.map((line) => line.kpi).join(", ") : "no measure") : overview.noKpi ? `no KPI: ${overview.noKpi}` : "measures kept"}${body ? missingNote(records, workstream) : ""}`;
+  return `ok · ${workstream} Overview written${body ? " with its body" : ""} · ${lines !== null ? (lines.length ? lines.map((line) => line.kpi).join(", ") : "no measure") : overview.noKpi ? `no KPI: ${overview.noKpi}` : "measures kept"}${body ? `${missingNote(records, workstream)}${sampleNote("workstreams/workstream-template.md", readFileSync(body, "utf8"))}` : ""}`;
 }
 
 function write(args: string[]): number {

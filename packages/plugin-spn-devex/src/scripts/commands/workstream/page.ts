@@ -8,9 +8,12 @@
 // The one writer of a workstream's pages (`WORKSTREAMS_PAGE`), through the dataset command. A domain's page is one for each domain, written under Today, Proposed and
 // Where it lands, and holds that domain's deliverables (`workstream deliverable`); a CUSTOM page is written under its writer's own headings and holds none.
 
+import { readFileSync } from "node:fs";
 import { type Action, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { DOMAINS, all, nextId, oneOf, ownerFault, read, save, today, writer } from "../../lib/workstream-records.ts";
 import { missingNote, whereItLandsFaults } from "../../lib/workstream-trees.ts";
+import { shapeNote } from "../../lib/page-notes.ts";
+import { sampleNote } from "../../lib/page-template.ts";
 import { bodyFile, headingFaults } from "./overview.ts";
 
 export const describe = "a page of a workstream, one for each domain or a custom one, written to the workstreams dataset";
@@ -23,6 +26,12 @@ export function pageFaults(domain: string, text: string): string[] {
   if (domain !== "CUSTOM") return [...headingFaults(text, DOMAIN_PAGE_HEADINGS), ...whereItLandsFaults(text)];
   return /^##\s+\S/m.test(text) ? [] : ["has no `##` heading of its own"];
 }
+
+/** The notes a written body earns, which refuse nothing: a repository the Overview's tree misses, a contract or a screen told in words alone, a line kept from the sample. */
+const notesOf = (records: string, workstream: string, domain: string, file: string): string => {
+  const text = readFileSync(file, "utf8");
+  return `${missingNote(records, workstream)}${shapeNote(domain, text)}${domain === "CUSTOM" ? "" : sampleNote("workstreams/domain-template.md", text)}`;
+};
 
 const textOf = (words: ReturnType<typeof readWords>, name: string, held: string | null = null): string | null =>
   words.given(name) ? (words.value(name)?.trim() || null) : held;
@@ -45,7 +54,7 @@ function add(args: string[]): number {
     order: held.length + 1, owner: login, openedAt: today(), updatedAt: today(),
   };
   save(records, "page", page, login, "add", { workstream }, body ? { body } : {});
-  console.log(`ok · page ${page.id} · ${domain} · ${title}${body ? missingNote(records, workstream) : ""}`);
+  console.log(`ok · page ${page.id} · ${domain} · ${title}${body ? notesOf(records, workstream, domain, body) : ""}`);
   return 0;
 }
 
@@ -62,7 +71,7 @@ function write(args: string[]): number {
   const { body: _kept, ...rest } = page;
   const next = { ...rest, title: words.value("title")?.trim() || page.title, description: textOf(words, "description", page.description), summary: textOf(words, "summary", page.summary), updatedAt: today() };
   save(records, "page", next, login, "write", {}, body ? { body } : {});
-  console.log(`ok · page ${page.id} written${body ? ` with its body${missingNote(records, page.workstreamId)}` : ""}`);
+  console.log(`ok · page ${page.id} written${body ? ` with its body${notesOf(records, page.workstreamId, page.domain, body)}` : ""}`);
   return 0;
 }
 

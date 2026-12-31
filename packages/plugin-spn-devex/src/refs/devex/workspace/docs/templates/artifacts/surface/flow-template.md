@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/flow-template.md",
         "section": null,
-        "seen": "6a572e1d"
+        "seen": "49440da1"
       }
     ]
   },
@@ -23,7 +23,7 @@
       {
         "heading": null,
         "required": true,
-        "blocks": [
+        "usual": [
           "PARAGRAPH"
         ]
       },
@@ -42,7 +42,7 @@
           "merge": "a step that shows the screen of its neighbour joins it",
           "order": "the order the person walks"
         },
-        "blocks": [
+        "usual": [
           "PARAGRAPH",
           "SURFACE_SCREEN",
           "SURFACE_TREE"
@@ -63,39 +63,17 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A SURFACE FLOW PAGE: the screens a person walks in order, one step each. A written page of a SURFACE site, for an app's flow. A flow of the design language is data in its `spdl.json` and is drawn by the build, never written here. Read
-     this outline, collect, then add the page record with slug apps/<app package>/flows/<task>, a TOPIC page, and write its body;
-     `data validate` refuses a broken block.
+<!-- A SURFACE FLOW PAGE: the screens a person walks in order, one step each. A written page of a SURFACE site, for an app's flow. A flow of the design language is data in its `spdl.json` and is drawn by the build, never written here. `data validate`
+     refuses a broken block.
      Placeholders: {{FLOW}} the flow's name · {{STEP}} a step's name · {{PAGE_KEY}} the page key a step draws. -->
-# Surface flow page
-
-## Head
-
-<!-- Keys of the head, `<!-- spn:doc { "type": "TOPIC", … } -->`. The site's page unit draws the trail and the title. -->
-
-| Field | Holds |
-| --- | --- |
-| `type` | `FLOW`, the kind of Surface page this is; left null where the page's folder tells it |
-| `title` | {{FLOW}} |
-| `description` | who walks the flow and what they finish, in one sentence |
-
-## Collect
-
-<!-- Read these before writing. A step is drawn and never described in place of its screen. -->
-
-| Read | Gives |
-| --- | --- |
-| the app's menu and page entries | the page key of each step, written {{PAGE_KEY}} |
-| the dataset's `login` rows | who walks each step |
-
-## Body
-
+<!-- BEFORE YOU WRITE. Nothing in this comment is written into the page.
+     THE RECORD holds the fields, and the site draws them: a `SITE_PAGE` record of the page type TOPIC, added by `spnutils data site page add <site> --kind TOPIC --title "{{FLOW}}" --slug apps/<app package>/flows/<task>`. This file is its body, and holds no head.
+     - description: who walks the flow and what they finish, in one sentence.
+     READ FIRST. A step is drawn, and never described in place of its screen:
+     - the app's menu and page entries: the page key of each step, written {{PAGE_KEY}}.
+     - the dataset's `login` rows: who walks each step. -->
 <!-- The body's blocks, in order. One step is one heading with its preview. -->
 
-### Opening
+<!-- OPENING, with no heading. Blocks: a paragraph, the person and what they set out to do. Reader gets: why the flow exists. -->
 
-<!-- Heading: none. Blocks: a paragraph, the person and what they set out to do. Reader gets: why the flow exists. -->
-
-### Each step
-
-<!-- Heading: {{STEP}}, level 2, one for each step in the order walked. Blocks: a paragraph of what the person does here, then one `::surface-screen{app=… page={{PAGE_KEY}}}` where the step is built, or one `::surface-tree{src=assets/trees/<step>.tree.json}` where it is not. Reader gets: the screen as it will look. -->
+<!-- EACH STEP. Heading: {{STEP}}, level 2, one for each step in the order walked. Blocks: a paragraph of what the person does here, then one `::surface-screen{app=… page={{PAGE_KEY}}}` where the step is built, or one `::surface-tree{src=assets/trees/<step>.tree.json}` where it is not. Reader gets: the screen as it will look. -->

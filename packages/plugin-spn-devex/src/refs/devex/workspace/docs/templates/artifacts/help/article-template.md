@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/help/article-template.md",
         "section": null,
-        "seen": "370d7a21"
+        "seen": "7cba7874"
       }
     ]
   },
@@ -42,6 +42,9 @@
           "order": "the order the reader needs the ideas"
         }
       }
+    ],
+    "exemplars": [
+      "artifacts/help/article-sample.md"
     ]
   },
   "page": {
@@ -57,58 +60,33 @@
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
-<!-- A HELP ARTICLE: one question a person who uses the product asks, answered in their words. Read this
-     outline, collect, then add the `HELP_ARTICLE` record with slug <slug> in the help items dataset, a TOPIC page, and write its body file, in the product's
-     platform repository; the viewer draws it from the record.
+<!-- A HELP ARTICLE: one question a person who uses the product asks, answered in their words. It lives
+     in the product's platform repository, and the viewer draws it from its record.
+     Read one finished page first: article-sample.md, beside this file. Its words are never copied. Any block of the blocks reference may be used, picked by its purpose.
      Placeholders: {{QUESTION}} the task as the reader names it, such as "Move a candidate to another
      stage" · {{ANSWER}} the one sentence that answers it. -->
-# Help article
-
-## Head
-
-<!-- Keys of the head, `<!-- spn:doc { "type": "TOPIC", … } -->`. The site's page unit draws them: the trail of
-     categories, the title and the tags. Never write any of them as a block. The category is the folder the
-     file sits in, and the slug is the file's name. -->
-
-| Field | Holds |
-| --- | --- |
-| `title` | {{QUESTION}} |
-| `description` | {{ANSWER}}, which search and the category page show |
-| `tagIds`, `relatedIds` | the tags it carries, from the `HELP_TAG` records, and the articles it points to |
-
-## Collect
-
-<!-- Read these before writing. A behaviour says what the product does for the people who build it, so it
-     is a source and never the article: the article answers a reader's question in the reader's words. -->
-
-| Read | Gives |
-| --- | --- |
-| the app's screen, running, at a phone and a desktop width | the names on the screen, the steps, the pictures |
-| `docs/03-behaviors/` rows for the task | what the product does, and what it refuses |
-| `docs/07-help/<category>/<topic>.md`, where it exists | words already agreed |
-| personas, plans and contacts | who asks, what their plan allows, where to get help |
-
-## Body
-
+<!-- BEFORE YOU WRITE. Nothing in this comment is written into the page.
+     THE RECORD holds the fields, and the site draws them: a `HELP_ARTICLE` record of the help items dataset, set by `spnutils data record add <dataset> help-article` and `data record update`. This file is its body, and holds no head.
+     - title: {{QUESTION}}, as the reader would say it.
+     - description: {{ANSWER}}, in one sentence; search and the category page show it.
+     - categoryId, tagIds, relatedIds: ids of records of the same dataset.
+     READ FIRST:
+     - the app's screen, running, at a phone and a desktop width: the names on the screen, the steps, the pictures.
+     - the `docs/03-behaviors/` rows for the task: what the product does, and what it refuses. A behaviour is a source and never the article: it speaks to the people who build.
+     - the articles beside this one, in the same category: words already agreed.
+     - personas, plans and contacts: who asks, what their plan allows, where to get help. -->
 <!-- The body's parts, in order. A short article reads top to bottom with no heading at all: the answer, the steps, then what to try when it fails. A longer one may put any of them, or further sections, under level-2 headings (`## Steps`, `## Before you start`); a heading splits the body into sections, and each section is one idea the reader needs. The three parts stand in the opening, before the first heading, and each `##` heading after it starts one free section. -->
 
-### Answer
-
-<!-- Heading: none. From: the behaviour and the screen. Blocks: a paragraph, the answer in a sentence or
+<!-- ANSWER, with no heading. From: the behaviour and the screen. Blocks: a paragraph, the answer in a sentence or
      two. Reader gets: the answer before the steps. -->
 
-### Steps
-
-<!-- Heading: none. From: the screen, as the reader sees it. Blocks: a numbered list, one step an item,
+<!-- STEPS, with no heading. From: the screen, as the reader sees it. Blocks: a numbered list, one step an item,
      using the screen's own names; an image (`![caption](assets/images/<slug>.png)`) or a `::video[Title]{src=…}` line
      where a step is easier seen than read. Reader gets: the task done. -->
 
-### When it fails
-
-<!-- Heading: none. From: what the behaviour refuses. Blocks: a `<details>` block, one item per thing
-     that stops the task, each saying why and what to do; a callout (`> [!NOTE] Title`) where a plan or a role decides it.
+<!-- WHEN IT FAILS, with no heading. From: what the behaviour refuses. Blocks: an accordion, one item per thing
+     that stops the task, each saying why and what to do: `<details>`, then `<summary>{the question}</summary>`, the answer and `</details>`,
+     each on a line of its own; a callout (`> [!NOTE] Title`) where a plan or a role decides it.
      Reader gets: unstuck without writing to support. -->
 
-### Further sections
-
-<!-- Heading: free, level 2. From: what the task needs beyond the three parts above, such as what to have ready or what happens next. Blocks: any content block. Divide: one section is one idea the reader needs; split a section of two ideas or of more than about six blocks; join a one-sentence section to its neighbour; run them in the order the reader needs them. Leave out when the three parts say it all. -->
+<!-- FURTHER SECTIONS. Heading: free, level 2. From: what the task needs beyond the three parts above, such as what to have ready or what happens next. Blocks: any content block. Divide: one section is one idea the reader needs; split a section of two ideas or of more than about six blocks; join a one-sentence section to its neighbour; run them in the order the reader needs them. Leave out when the three parts say it all. -->
