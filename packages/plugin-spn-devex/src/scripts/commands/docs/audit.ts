@@ -70,7 +70,7 @@ function check(args: string[]): number {
   if (!pages.length) {
     if (missing.length) return 1;
     console.log(variants.length && named.size ? `no page under that path declares the variant ${variants.join(" · ")}`
-      : named.size ? "no page under that path — a sample, a template and a bundled copy are not audited as pages, nor is a README.md or CONCEPT.md outside docs/ that carries no head"
+      : named.size ? "no page under that path — a sample, a template and a bundled copy are not audited as pages, nor is a README.md, CONCEPT.md or CLAUDE.md or a file of .claude/ outside docs/ that carries no head"
       : "no document under that path");
     return 0;
   }
