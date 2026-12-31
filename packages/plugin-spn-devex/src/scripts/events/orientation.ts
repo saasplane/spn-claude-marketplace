@@ -1239,6 +1239,23 @@ export function fetchMembers(paths: string[]): Promise<void> {
   return Promise.all(running).then(() => undefined);
 }
 
+/**
+ * The chat blocks a reply is composed from (RULE.DEVEX.AGENT.260), read from the ref that restates them, or an empty string.
+ *
+ * THEY ARE THEIR OWN SESSION-START HOOK, run as `--chat-blocks`. The start above is near the harness's ceiling for one hook's
+ * output, and its hook does not run after a compaction, so a part added to it would push another out and go with the summary.
+ */
+export function chatBlocks(): string {
+  try { return read(fileURLToPath(new URL("../../refs/devex/workspace/docs/replies/blocks.md", import.meta.url))).replace(/<!--[\s\S]*?-->\s*/g, "").trim(); }
+  catch { return ""; }
+}
+
+if (runAlone("orientation.ts") && process.argv.includes("--chat-blocks")) {
+  const context = chatBlocks();
+  if (context) console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: context } }));
+  process.exit(0);
+}
+
 if (runAlone("orientation.ts")) {
   const stdinMode = process.argv.includes("--stdin");
   let cwd = process.cwd();

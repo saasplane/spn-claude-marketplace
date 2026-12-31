@@ -323,6 +323,8 @@ export function checkProseInFence(reply: string): Warning[] {
     if (/^\s*#{0,4}\s*Q\d+ · /m.test(text) && /if unanswered/i.test(text)) found.push("a short card");
     else if (["done", "running", "left", "needs you"].filter((label) => new RegExp(`^\\s*${label}\\b`, "im").test(text)).length >= 2) found.push("a status");
     else if (/^\s*\|\s*What to look at\s*\|/im.test(text)) found.push("review links");
+    // A TREE WHOSE EVERY BRANCH HANGS FROM ONE ROOT AND CARRIES A STATE IS A CHECKLIST (RULE.DEVEX.AGENT.260).
+    else if (/^[ \t]*[├└]─+ *[✅⏳🚧❓☐☒]/mu.test(text) && new Set(text.match(/^.*?(?=[├└])/gmu)).size === 1) found.push("a status drawn as a tree (it is a checklist)");
   }
   if (!found.length) return [];
   return [{ check: "prose-in-fence", message: `${[...new Set(found)].join(" and ")} sits in a code fence. A code block holds only code, a command, a file tree, a record or a line preview of a screen; words are Markdown, so write it as Markdown (RULE.DEVEX.AGENT.235).` }];
