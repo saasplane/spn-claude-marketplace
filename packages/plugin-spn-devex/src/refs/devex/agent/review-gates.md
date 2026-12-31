@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
-        "seen": "a2178e5e"
+        "seen": "f8254763"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds/README.md",
-        "seen": "e83a600b"
+        "seen": "c7cd4fb4"
       }
     ]
   }
@@ -23,6 +23,10 @@ Read this when you propose a shape, write a file of a kind you have not written 
 ## An ask reaches only the steps it needs
 
 Decide which steps an ask reaches before you act, and record them as the work context's `steps`: a question or a read **reads**; a discussion **reads and discusses**; a small fix **reads, writes and proves**; a change or a go takes **all four**. Only the checks of those steps run, and the review and proof check at *Stop* applies only when write or prove is among them, so a read-only answer is never sent back for a missing review. An ask can move up a step (a question turns into *so fix it*); the step is gained from there and never backdated. When nothing sets it, the last request reads only, until the window writes a file, which adds write and prove from that write on.
+
+## How far an ask reaches
+
+Read every ask for how far it reaches before the work starts (`RULE.DEVEX.AGENT.223` · MUST · skill:spn-devex/build): **about one product** (its pages, words, look or data), which changes that product only, or **about how everyone should work**, which changes the standards, the agent's commands and Support. The place the person points at decides first. Where it is unclear, take the narrower reading, say in one line which you took, and offer the wider one; ask only where the wider change would alter what partners get. A standard, or any text a partner reads, never states one product's own choices as the rule. A workstream's change records it as `reach`: `PRODUCT` or `EVERYONE`.
 
 ## A review is owed by what an act changes
 
