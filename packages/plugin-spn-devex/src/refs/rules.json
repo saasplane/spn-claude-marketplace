@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "ade4adad"
+    "commit": "af0e28a5"
   },
   "rules": [
     {
@@ -3394,7 +3394,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A code block holds only code, a command, a file tree, a record or a line preview of a screen",
+      "sentence": "A code block holds only code, a command, a file tree, a record, a line diagram or a line preview of a screen",
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
       "heading": "Titles",
       "decision": null,
@@ -3908,6 +3908,17 @@
       ]
     },
     {
+      "id": "RULE.DEVEX.AGENT.260",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "Every reply is composed from the chat blocks: each part takes the block that fits it, and words say only what the block cannot",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
+      "heading": "Chat blocks",
+      "decision": null,
+      "restated": []
+    },
+    {
       "id": "RULE.DEVEX.FUNCTION.007",
       "level": "MUST",
       "params": {
@@ -4015,7 +4026,7 @@
         "skill": "spn-infra/run"
       },
       "class": "stated in a skill",
-      "sentence": "The layer nouns a person types are `organization`, `platform` and `environment`; `app` is not among them",
+      "sentence": "The layer nouns a person types are `ground`, `organization`, `platform`, `environment` and `deployments`; `app` is not among them",
       "chapter": "04-capabilities/02-support/05-infra/10-providers/local/09-deployments.md",
       "heading": "App registration",
       "decision": null,
@@ -9620,11 +9631,6 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workspace.md",
           "heading": "When work earns a workstream"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "skills/build/SKILL.md",
-          "heading": "The rules this step holds"
         }
       ]
     },
@@ -12811,12 +12817,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "An arc keeps a change sheet, and only its commands write it"
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
         },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "An arc keeps a change sheet, and only its commands write it"
         }
       ]
     },
@@ -16716,12 +16722,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "A decision lives on its arc, a handover names where, and a sample follows its standard"
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
         },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "A decision lives on its arc, a handover names where, and a sample follows its standard"
         },
         {
           "plugin": "spn-devex",
@@ -20958,7 +20964,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Documents first",
       "decision": "DEC.DEVEX.WORKSPACE.755",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.756",
@@ -21610,12 +21622,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The go's three phases"
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
         },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "The go's three phases"
         },
         {
           "plugin": "spn-devex",
@@ -22308,12 +22320,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The seven states"
+          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
         },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "The seven states"
         },
         {
           "plugin": "spn-devex",
@@ -30976,6 +30988,11 @@
           "heading": "The rules this step holds"
         },
         {
+          "plugin": "spn-apps",
+          "path": "refs/support/apps/tests.md",
+          "heading": "The tier ladder"
+        },
+        {
           "plugin": "spn-devex",
           "path": "skills/test/SKILL.md",
           "heading": "When a whole tier runs"
@@ -33385,6 +33402,11 @@
       "heading": "Timeouts and breakers",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "providers/ts/skills/implement/steps/entry.md",
+          "heading": "The rules this step holds"
+        },
         {
           "plugin": "spn-apps",
           "path": "refs/support/apps/module/README.md",
@@ -36601,7 +36623,13 @@
       "chapter": "04-capabilities/02-support/05-infra/01-shape/03-providers.md",
       "heading": "Two categories",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.INFRA.148",
@@ -37706,6 +37734,11 @@
           "plugin": "spn-infra",
           "path": "refs/support/infra/shape/naming.md",
           "heading": "The resource name grammar"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/implement/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -49519,7 +49552,7 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/design/steps/given-design.md",
+          "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -51742,6 +51775,11 @@
         {
           "plugin": "spn-surface",
           "path": "skills/language/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/language/steps/design-language.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -55487,6 +55525,11 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-widgets.md",
           "heading": "The choice table of DSCardWidget"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -55506,6 +55549,11 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/architecture-widgets.md",
           "heading": "The choice table of DSCardWidget"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -55544,7 +55592,13 @@
       "chapter": "04-capabilities/02-support/03-surface/03-packages/01-base/01-common/09-components-display.md",
       "heading": "DSItemFacts",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.693",
@@ -56709,6 +56763,11 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/design-languages.md",
           "heading": "One source for the platform's look — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -56723,7 +56782,13 @@
       "chapter": "02-constructs/02-support/03-surface/03-packages/01-base.md",
       "heading": "DSFeature",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.749",

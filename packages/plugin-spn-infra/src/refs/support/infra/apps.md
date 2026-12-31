@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/05-apps.md",
-        "seen": "7adc3309"
+        "seen": "18515c07"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/05-apps/",
@@ -242,7 +242,7 @@ A background worker (a `PROCESSOR` deployment) declares its scale and nothing el
 | its `remotePort` | `+200`–`249` | the service's port plus 100 |
 | a web deployment's `port` | `+300`–`399` | in app-row order from `+300` |
 
-`spnutils infra validate` refuses a port outside the range, and a port in the wrong part of it. A deployment's `port` and its `remotePort` are also the ports it listens on in the cloud, so each is chosen once. **Its `healthPort` is a machine's number, and a cloud does not read it.** In a cloud the health listener's port is the setting `{SPC}_HEALTH_PORT`, and it is `8010` unless a team wrote another number (`RULE.SUPPORT.INFRA.048` · MUST · skill:spn-infra/implement). The key sits under the prefix the service starts with, which for a service in a space is the space's whole prefix. The deploy render supplies `8010` where nobody wrote one, writes the number into what the pod is given, and points the pod's probes at it.
+`spnutils infra validate` refuses a port outside the range, and a port in the wrong part of it. A deployment's `port` and its `remotePort` are also the ports it listens on in the cloud, so each is chosen once. **Its `healthPort` is a machine's number, and a cloud does not read it.** In a cloud the health listener's port is the setting `{APP}_DEPLOYMENT_HEALTH_PORT`, and it is `8010` unless a team wrote another number (`RULE.SUPPORT.INFRA.048` · MUST · skill:spn-infra/implement). The key sits under the app's code, as every fact a deployment is told about itself does. The deploy render supplies `8010` where nobody wrote one, writes the number into what the pod is given, and points the pod's probes at it.
 
 ### A remote port is always private
 
@@ -262,7 +262,7 @@ A service that serves its modules' contracts to the other services of its platfo
 
 | Setting | Published at | What it is |
 | --- | --- | --- |
-| `{SPC}_API_REMOTE_PORT` | the deployment's own path | the remote listener's port, from `remotePort` |
+| `{APP}_DEPLOYMENT_API_REMOTE_PORT` | the deployment's own path | the remote listener's port, from `remotePort` |
 | `{SPC}_REMOTE_SERVICE_{NAME}_ENDPOINTS` | the environment's path | the remote address of the application whose `kindCode` is `{NAME}` |
 | `{SPC}_REMOTE_CREDENTIAL_*` | the environment's path | how a calling service proves itself and which of the platform's services a call is accepted from: the provider's kind, and for the cluster's token its file, what it must be for, the namespaces of this platform and the cluster's issuer |
 
@@ -291,9 +291,9 @@ An environment has one pair for each reach, however many services it holds (`RUL
 
 | Setting | Value | The proxies it counts |
 | --- | --- | --- |
-| `{SPC}_API_TRUSTED_PROXIES` | `2` for a deployment that has a route | the load balancer, then the gateway |
-| `{SPC}_API_TRUSTED_PROXIES` | `0` for an `INTERNAL` deployment | none |
-| `{SPC}_API_REMOTE_TRUSTED_PROXIES` | `3` for every deployment that declares a remote port | the calling service, the internal load balancer, then the private gateway |
+| `{APP}_DEPLOYMENT_API_TRUSTED_PROXIES` | `2` for a deployment that has a route | the load balancer, then the gateway |
+| `{APP}_DEPLOYMENT_API_TRUSTED_PROXIES` | `0` for an `INTERNAL` deployment | none |
+| `{APP}_DEPLOYMENT_API_REMOTE_TRUSTED_PROXIES` | `3` for every deployment that declares a remote port | the calling service, the internal load balancer, then the private gateway |
 
 A value a team writes for either key wins over the published one.
 

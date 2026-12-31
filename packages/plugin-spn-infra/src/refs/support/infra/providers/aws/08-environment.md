@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/aws/08-environment.md",
-        "seen": "fabdc652"
+        "seen": "53e54b08"
       }
     ]
   }
@@ -61,7 +61,7 @@
 
 **The environment publishes what a call between services needs** (`RULE.SUPPORT.INFRA.114` · MUST · skill:spn-infra/implement). The platform's world writes the credential block once: `{SPC}_REMOTE_CREDENTIAL_PROVIDER=KUBERNETES`, the cluster's issuer, the namespaces `plt,prd,vnd`, the audience `spn-remote` and the token's path in a pod. The credential block also names the trusted services, `api,hiring` today, from the Platform server app rows. Each deployment that declares a remote port publishes `{SPC}_REMOTE_SERVICE_{NAME}_ENDPOINTS` as `https://{env}-{app}-remote.internal.{spd}`. The world also publishes the gateway's rate limit store in the secret half: `{SPC}_GATEWAY_RATE_LIMIT_STORE_URL`, `_AUTH` and `_TLS`.
 
-**A deployment is placed by its `ns`, its code and its `expose`.** `PUBLIC` is a route on the public gateway, `PRIVATE` a route on the private one, and `INTERNAL` has no route; `NONE` is refused by name. A `gateway` block becomes the route's policy. A remote port gets a second route on the private gateway, whatever `expose` says, a network rule that admits this environment's namespaces and the private gateway's proxies alone, and every pod that is not a web deployment is given a token marked `spn-remote`. Each deployment is rendered `{PREFIX}_API_TRUSTED_PROXIES` (`2` behind a route, `0` for `INTERNAL`) and `{PREFIX}_API_REMOTE_TRUSTED_PROXIES` (`3`).
+**A deployment is placed by its `ns`, its code and its `expose`.** `PUBLIC` is a route on the public gateway, `PRIVATE` a route on the private one, and `INTERNAL` has no route; `NONE` is refused by name. A `gateway` block becomes the route's policy. A remote port gets a second route on the private gateway, whatever `expose` says, a network rule that admits this environment's namespaces and the private gateway's proxies alone, and every pod that is not a web deployment is given a token marked `spn-remote`. Each deployment is rendered, under its app's code, `{APP}_DEPLOYMENT_API_TRUSTED_PROXIES` (`2` behind a route, `0` for `INTERNAL`) and `{APP}_DEPLOYMENT_API_REMOTE_TRUSTED_PROXIES` (`3`).
 
 **Act 4 also creates the key for stored secrets** (`RULE.SUPPORT.INFRA.109` · MUST · skill:spn-infra/implement). It is a second KMS key in the environment, beside the data key and apart from it, with yearly rotation on. Nothing in `spn.infra.estate.json` asks for it: every environment has one. **Give it a key policy of its own**, because the provisioning role holds every action in the account and an IAM grant alone would let that role use the key. The policy admits the workload roles of the apps that list the seal, and refuses the provisioning role.
 
