@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/04-plugins.md",
-        "seen": "4432c935"
+        "seen": "2a5e7d51"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md",
-        "seen": "746edac0"
+        "seen": "aae10096"
       }
     ]
   }
@@ -130,18 +130,19 @@ A moved `docs` entry means somebody rewrites a paragraph. A moved `files` entry 
 
 **Compute every `seen` yourself; never invent one.** A wrong hash reports agreement that was never checked. A file's hash, a folder's hash and a decision row's hash come from different functions — `seenHash` for a file, `treeHash` for a folder, `rowHash` for one row's own line in a register — all in the marketplace's own `restates.ts` library. `restates decisions write <ref>` computes and writes a `decisions` citation's `seen` for you, once you have re-read the row and corrected any disagreement in the ref's own text.
 
-## The four plugins, and how they divide
+## The five plugins, and how they divide
 
-Plugins are named `spn-devex` plus `spn-<domain>`, one per domain, and a plugin name never carries an instance. A stack or a cloud is a `providers/<instance>/` folder inside the plugin that owns its domain. The set reads in domain order: how you work first, then Support's three domains in the order the book holds them. A gate never names an instance: each skill and check reads the instance from the nearest `spn.devex.repo.json` and dispatches into `providers/<instance>/`, which carries only the `skills/` or `scripts/` half it has something to put in.
+Plugins are named `spn-devex` plus `spn-<domain>`, one per domain, and a plugin name never carries an instance. A stack or a cloud is a `providers/<instance>/` folder inside the plugin that owns its domain. The set reads in domain order: how you work first, then product, surface, apps and infra. A gate never names an instance: each skill and check reads the instance from the nearest `spn.devex.repo.json` and dispatches into `providers/<instance>/`, which carries only the `skills/` or `scripts/` half it has something to put in.
 
 | Plugin | Domain | Carries |
 | --- | --- | --- |
 | `spn-devex` | the foundation itself, stack-agnostic | the stack-agnostic skills, the engineer persona and the reviewer, the lens files, the doc rules, the cross-repository protocol, and the hooks that guard generated files, check every document, print the session's orientation and hold the two write-time gates |
+| `spn-product` | what to build, every product | the product skills that write a product's shape, brief its industry and read it back, and the refs they restate; loaded in every world beside `spn-devex`, since Ideate points into it |
 | `spn-surface` | the surface, every stack | the Surface refs under `refs/support/surface/`, one file per book construct, reached through one entry ref; the design skill, which draws a page's tree in Figma or as skeletons; and the hook that guards a write through the Figma connector and gives the Surface check's notes, its reader in `providers/<stack>/` |
 | `spn-apps` | the apps domain, stack-agnostic with its stacks inside it | the apps commands, the build-loop step files and standards under `providers/<stack>/`, and the write-time checks: the rule stated once and parsed per stack |
 | `spn-infra` | the estate, every provider | the estate commands, the manifest and layer references, the estate laws, and the hook that refuses secrets, account identifiers and hand edits to built output |
 
-**There are four plugins, one per domain, and the set is closed** (`RULE.DEVEX.AGENT.002` · GUIDE) (`RULE.DEVEX.AGENT.015` · MUST · skill:spn-devex/deliver). The plugin's name is the domain, with nothing suffixed onto it. `SPDevExAgentPluginType` holds the four as `DEVEX`, `SURFACE`, `APPS` and `INFRA`, in that order. `DEVEX` names the domain the stack-agnostic plugin serves, how you work, and never the repository that writes the standards.
+**There are five plugins, one per domain, and the set is closed** (`RULE.DEVEX.AGENT.002` · GUIDE) (`RULE.DEVEX.AGENT.015` · MUST · skill:spn-devex/deliver). The plugin's name is the domain, with nothing suffixed onto it. `SPDevExAgentPluginType` holds the five as `DEVEX`, `PRODUCT`, `SURFACE`, `APPS` and `INFRA`, in that order. `DEVEX` names the domain the stack-agnostic plugin serves, how you work, and never the repository that writes the standards.
 
 **A domain earns a plugin when the agent does a different act in it, and so needs different instructions.** Writing TypeScript and writing Python are one act in two languages, so a stack is a `providers/<name>/` folder inside its domain's plugin (`spn-apps`'s `providers/ts/`), with its own parser and its own steps checking the rule stated once beside them. Authoring an estate declaration is the same act on every cloud, because the declaration is provider-agnostic, so a cloud is a blueprint library and a provider folder (`spn-infra`'s `providers/aws/`) with no skill of its own. A cloud's rendering is read by a parser under the estate plugin's `providers/<cloud>/`, and a blueprint library is selected at apply time, so the install never chooses a cloud. Neither earns a plugin. **A plugin per stack would put one rule in as many homes as there are stacks**, and the copies drift one at a time, which is the defect the whole restatement discipline exists to stop.
 
@@ -171,11 +172,11 @@ Two files name a plugin, and they answer different questions.
 { "name": "spn-devex", "version": "0.7.2", "description": "…", "author": { "name": "SaaS Plane" } }
 ```
 
-The listing is the only file that knows all four plugins exist, and nothing generates it. The manifest is a plugin's own claim about itself, read at install time.
+The listing is the only file that knows all five plugins exist, and nothing generates it. The manifest is a plugin's own claim about itself, read at install time.
 
 **A version names what is published, never what you are working on — MUST.** The number moves only when a release begins, written by the marketplace's release command, and stays put while work lands between releases. **That is what makes a stale cache findable** — a cache directory is keyed by name and version, so a plugin edited without moving the number installs over its own published bytes, and nothing tells you which copy you are running.
 
-**The four plugins carry one version, and release together** (`RULE.DEVEX.AGENT.110` · MUST · check:plugin-landed). They share code compiled into every one of them, one test run proves them together, and one tag ships them, so a number that moved for one plugin and not another would claim a difference nobody built. The current number is the one the four manifests carry; the released number is the marketplace's newest `vX.Y.Z` tag, and only the release command writes either.
+**The five plugins carry one version, and release together** (`RULE.DEVEX.AGENT.110` · MUST · check:plugin-landed). They share code compiled into every one of them, one test run proves them together, and one tag ships them, so a number that moved for one plugin and not another would claim a difference nobody built. The current number is the one the five manifests carry; the released number is the marketplace's newest `vX.Y.Z` tag, and only the release command writes either.
 
 ## Two install modes, and the place you are standing decides
 
@@ -190,14 +191,14 @@ The listing is the only file that knows all four plugins exist, and nothing gene
 
 **A workspace that tries a plugin candidate opts into the `next` channel.** The person writes `pluginChannel` with the value `next` on the `workspace` node of `.spndevex/state.json`; no command sets it, and the agent never writes it unasked. With `next`, the wiring names the newest of the release tags `vX.Y.Z` and the candidate tags `vX.Y.Z-rc.N`, a release being newer than its own candidates. Absent or `null` means releases. A workspace with a marketplace checkout is unaffected, because it reads the folder.
 
-**The plugins release in lockstep, through one command.** The four are released together at the one version they all carry, and the marketplace tag is that version. A release tags `main` with `v<version>`, and with `<plugin>--v<version>` for each plugin, Claude Code's own convention for tagging a plugin (`RULE.DEVEX.AGENT.109` · MUST · skill:spn-devex/deliver) (`RULE.DEVEX.AGENT.110` · MUST · check:plugin-landed). The tag action refuses off `main`, on a dirty tree, on versions that disagree and on a tag that already exists, so a release can neither skip its tag nor cut one twice. In the marketplace, the release runs in four steps:
+**The plugins release in lockstep, through one command.** The five are released together at the one version they all carry, and the marketplace tag is that version. A release tags `main` with `v<version>`, and with `<plugin>--v<version>` for each plugin, Claude Code's own convention for tagging a plugin (`RULE.DEVEX.AGENT.109` · MUST · skill:spn-devex/deliver) (`RULE.DEVEX.AGENT.110` · MUST · check:plugin-landed). The tag action refuses off `main`, on a dirty tree, on versions that disagree and on a tag that already exists, so a release can neither skip its tag nor cut one twice. In the marketplace, the release runs in four steps:
 
 | Step | What it does |
 | --- | --- |
-| `npm run release:plugins -- prepare <version>` | on a branch from `develop`: refuses a dirty tree, a version that is not `X.Y.Z` and one not above the newest `vX.Y.Z` tag; writes the version into the four manifests, builds and tests the plugins, and commits `chore(release): plugins <version>`. It pushes nothing |
+| `npm run release:plugins -- prepare <version>` | on a branch from `develop`: refuses a dirty tree, a version that is not `X.Y.Z` and one not above the newest `vX.Y.Z` tag; writes the version into the five manifests, builds and tests the plugins, and commits `chore(release): plugins <version>`. It pushes nothing |
 | the PRs | the commit goes to `develop`, then `develop` goes to `main` |
-| `npm run release:plugins -- tag` | on `main`, once `HEAD` is `origin/main`: prints the five tags and their messages, and cuts nothing |
-| `npm run release:plugins -- tag --push` | cuts the five tags annotated, pushes those five refs only, and reads them back from `origin`, failing by name on any that did not land |
+| `npm run release:plugins -- tag` | on `main`, once `HEAD` is `origin/main`: prints the tags and their messages, and cuts nothing |
+| `npm run release:plugins -- tag --push` | cuts the tags annotated, pushes those refs only, and reads them back from `origin`, failing by name on any that did not land |
 
 **The two modes differ in what you may edit and in nothing else.** A partner's workspace is a full workspace, worked the same way — its repositories carry their own concept, their own documents, their own code and their own tests. What it does not hold is the book and the marketplace, so the book is cited by name and the plugins arrive installed.
 
