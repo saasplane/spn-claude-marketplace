@@ -35,11 +35,11 @@ mkdirSync(join(repo, "packages", "one", "src"), { recursive: true });
 writeFileSync(join(repo, "spn.devex.repo.json"), "{}");
 writeFileSync(join(repo, "packages", "one", "src", "page.ts"), "export interface SPWebPage {\n  key: string;\n}\n");
 const capability = join(repo, "docs", "04-capabilities", "one.md");
-ok("a capability page that declares a type the code has is a finding, at its line",
+ok("[MKT.SCRIPTS.818] [RULE.DEVEX.WORKSPACE.816] a capability page that declares a type the code has is a finding, at its line",
   /line 4: .*SPWebPage/.test(checkDeclaredTypes(capability, fence(" view=model root=SPWebPage", "export interface SPWebPage {\n  key: string;\n}"))[0]?.message ?? ""));
-ok("naming the type, using it, or declaring one the code lacks passes",
+ok("[MKT.SCRIPTS.818] [RULE.DEVEX.WORKSPACE.816] naming the type, using it, or declaring one the code lacks passes",
   checkDeclaredTypes(capability, `A page is an \`SPWebPage\`.\n\n${fence("", "export const pages: SPWebPage[] = [];\ninterface Sample { a: string }")}`).length === 0);
-ok("a page outside the capabilities, such as a standard's teaching example, is not read",
+ok("[MKT.SCRIPTS.818] [RULE.DEVEX.WORKSPACE.816] a page outside the capabilities, such as a standard's teaching example, is not read",
   checkDeclaredTypes(join(repo, "docs", "02-constructs", "one.md"), fence(" view=model root=SPWebPage", "export interface SPWebPage {}")).length === 0);
 rmSync(repo, { recursive: true, force: true });
 
