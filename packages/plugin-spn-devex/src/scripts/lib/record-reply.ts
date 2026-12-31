@@ -9,7 +9,7 @@
 //
 //   called by: events/stop.ts
 
-import { type Order, ordersOf, readOrder } from "./order-records.ts";
+import { type Order, claimHolds, ordersOf, readOrder } from "./order-records.ts";
 import { all } from "./workstream-records.ts";
 import { waitsOn } from "./todo-list.ts";
 
@@ -25,6 +25,14 @@ const ordersIn = (records: string, workstream: string): Order[] =>
   ordersOf(records, workstream).map((id) => readOrder(records, id)).filter((one): one is Order => one !== null && one.isActive !== false);
 const openWorkstreams = (records: string): any[] => (all(records, "workstream") as any[]).filter((one) => one.status === "OPEN" && one.isActive !== false);
 const openDecisions = (records: string): any[] => (all(records, "decision") as any[]).filter((one) => one.status === "OPEN" && one.isActive !== false);
+
+/**
+ * Whether an order of an open workstream is under way (RULE.DEVEX.WORKSPACE.189): RUNNING under a claim that still holds. A workstream of records has no folder for a
+ * window to hold, so the order is read by its runner; another person's order is not this person's work, and where no person is known every runner counts.
+ */
+export function orderRuns(records: string, login: string | null, now: Date = new Date()): boolean {
+  return openWorkstreams(records).some((ws) => ordersIn(records, ws.id).some((order) => order.status === "RUNNING" && claimHolds(order, now) && (login === null || order.runner === login)));
+}
 
 /** A turn does not stop on a promise while a step of an order this person runs waits and no decision is open. */
 export function checkOrdersLeftReady(records: string, login: string, promises: boolean): Warning[] {

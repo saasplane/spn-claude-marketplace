@@ -8,8 +8,8 @@
 
 /** Words that ask for a window to be retired. */
 const RETIRES = /\b(?:retir(?:e|ing)\s+(?:this|the|your|you|me)\b|(?:can|may|should)\s+(?:now\s+)?be\s+retired\b|(?:can|may)\s+retire\b)/i;
-/** The icons a closing moment opens with: a handover, a window's handover done, a workstream close, an arc and a row landing. */
-const CLOSING_TITLE = /^#{1,3}\s+(?:✈️|🛬|🚀|🏁|✅|🚢)/u;
+/** The icons of the three moments after which the window has nothing left to do: a handover, a window's handover done, a workstream close. A landing and a release take no retire line. */
+const CLOSING_TITLE = /^#{1,3}\s+(?:✈️|🛬|🚀)/u;
 
 /** A reply's text with its fenced blocks taken out. */
 function withoutFences(reply: string): string {

@@ -103,7 +103,7 @@ import { checkDecidedAnchor } from "../checks/decided-anchor.ts";
 import { checkDirectionRecorded } from "../checks/direction-recorded.ts";
 import { recordsOf } from "../lib/order-records.ts";
 import { checkDecidedInTodo } from "../lib/todo-list.ts";
-import { checkOpenDecisionsPut, checkOrdersLeftReady, checkReadyNamesSteps } from "../lib/record-reply.ts";
+import { checkOpenDecisionsPut, checkOrdersLeftReady, checkReadyNamesSteps, orderRuns } from "../lib/record-reply.ts";
 import { checkChangedCommand } from "../checks/changed-command.ts";
 import { checkApprovalPatches } from "../checks/split-plan.ts";
 import { readDomains, type DomainViews } from "../lib/domains.ts";
@@ -122,7 +122,7 @@ import { sessionDir } from "../../../../plugin-support-lib/src/lib/debug-store.t
 import { cacheState, goStandings, welcome } from "./orientation.ts";
 import { begin, span, end, settle, tagsOf } from "../../../../plugin-support-lib/src/lib/timing.ts";
 import { recordUsage, windowSize } from "../lib/usage.ts";
-import { outsideStageNote } from "../lib/person.ts";
+import { currentPerson, outsideStageNote } from "../lib/person.ts";
 import { all as allRecords } from "../lib/workstream-records.ts";
 import { alreadyTold, deskReviewOf, runningNow, servesOf, takeTold, arcsWrittenSince, fromWorkspace, named, noteCompactOffered, patchOf, readWindow, reposWritten, visitedWorkstreams, windowCompactOffered, windowGoes, windowSet, windowStays } from "../lib/window.ts";
 import { type PresenceState, readPresence } from "../lib/presence.ts";
@@ -333,8 +333,8 @@ export function runningRows(arc: string, now = Date.now(), out: Set<string> = or
 }
 
 /**
- * Whether work still runs in this window: a row of an arc in one of its workstreams is `running`
- * (RULE.DEVEX.WORKSPACE.189). The Stop event says nothing about whether the agent now waits, so the
+ * Whether work still runs: an order of a workstream of records is RUNNING (`orderRuns`), or in the old shape a row of an arc in one of this window's workstreams is
+ * `running` (RULE.DEVEX.WORKSPACE.189). The Stop event says nothing about whether the agent now waits, so the
  * state is how a progress reply is told from a reply that waits.
  *
  * A row whose order is out with an agent counts here, though `runningRows` leaves it out: that agent
@@ -345,6 +345,8 @@ export function runningRows(arc: string, now = Date.now(), out: Set<string> = or
  * @param mine  the workstreams this window works on; a row in any other is another window's work
  */
 export function workRuns(root: string, mine: Set<string>): boolean {
+  const records = recordsOf(root);
+  if (records !== null && orderRuns(records, currentPerson(root))) return true;
   return openArcs(root, mine).some((arc) => {
     const data = dataOf(arc);
     if (!data || TERMINAL.has(arcStatus(data))) return false;
@@ -1937,7 +1939,7 @@ export const CLOSING_SHAPES: readonly ClosingShape[] = [
     sections: ["📦 What landed"], optional: ["🔭 What's next"], thanks: false, retire: false },
   { moment: "release", icon: "🚢", size: 3, title: "<what shipped>", titleText: /^\S/u, sectionSize: 4,
     sections: ["📦 What landed"], optional: ["🔭 What's next"], thanks: false, retire: false },
-  { moment: "arc", icon: "🏁", size: 2, title: "<arc> (<title>) has landed", titleText: /^\S.* \(.+\) has landed$/u, sectionSize: 3,
+  { moment: "arc", icon: "🏁", size: 2, title: "<change> (<title>) has landed", titleText: /^\S.* \(.+\) has landed$/u, sectionSize: 3,
     sections: ["📦 What we delivered", "🧠 What we learned"], optional: ["🔭 What's next"], thanks: false, retire: false },
   { moment: "handover", icon: "✈️", size: 2, title: "Handing over <arc> (<title>)", titleText: /^Handing over \S.* \(.+\)$/u, sectionSize: 3,
     sections: ["📦 What we delivered", "🧠 What we learned"], thanks: true, retire: true },
@@ -2026,42 +2028,63 @@ export function closingProblems(reply: string, shape: ClosingShape): string[] {
   if (/\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b/.test(prose)) out.push("no commit hash");
   const bare = [...new Set([...prose.matchAll(/\b[NSQ]\d+\b(?!\s*\()/g)].map((one) => one[0]))];
   if (bare.length) out.push(`each of ${bare.join(", ")} beside its title in parentheses, or named by what it does`);
+  // AN ORDER AND A STEP ARE NAMED BY WHAT THEY DO, NEVER BY NUMBER; a change keeps its number beside its title (construct § Closing moments).
+  const numbered = [...new Set([...prose.matchAll(/\b\d+-O\d+\b|\b(?:order|step)[ \t]+\d+\b/gi)].map((one) => one[0]))];
+  if (numbered.length) out.push(`${numbered.join(", ")} named by what it does: an order and a step are never by number`);
+  const changes = [...new Set([...prose.matchAll(/\bchange[ \t]+\d+\b(?![ \t]*\()/gi)].map((one) => one[0]))];
+  if (changes.length) out.push(`each of ${changes.join(", ")} beside its title in parentheses`);
   const detail = findWorkingDetail(prose).filter((one) => one.kind === "row" || one.kind === "part");
   if (detail.length) out.push("a row and a part named by what they do, never by number or id");
   return out;
 }
 
-/** The success text of a command's result that owes an arc's message: `<arc> reads LANDED`. */
+/** The success text of a command's result that owes a landing's message, in the old shape: an arc's (`<arc> reads LANDED`) and a row's (`<arc> <row> landed`). */
 const ARC_LANDED = /\S+ reads LANDED\b/;
-/** The result that owes a row's message: `<arc> <row> landed`. */
 const ROW_LANDED = /(?:^|[\s·])\S*N\d+ \S+ landed(?:\s|·|$)/m;
+/** The same of a workstream of records: what `order step done|drop` prints when it lands an order, and its change with it, and what `workstream close` prints. */
+const ORDER_LANDED = /^ok · \S+-O\d+ step \d+ (?:DONE|DROPPED) · the order is LANDED\b/m;
+const CHANGE_LANDED = /^ok · \S+-O\d+ step \d+ (?:DONE|DROPPED) · the order is LANDED · its change \S+ is LANDED\b/m;
+const RECORD_CLOSED = /^ok · \d+ closed$/m;
+
+/** A moment a reply owes or takes: its shape, and the word the finding names it by. */
+type Moment = { shape: ClosingShape; said: string };
 
 /**
- * Which moment's message a reply owes: the highest moment the results of the turn settled (a workstream's close, then an arc's landing,
- * then a row's), or null. A heading the reply opens with only picks the shape of a moment that is owed; it never creates the debt.
+ * Which moment's message a reply takes: the highest moment the results of the turn settled (a workstream's close, then a change or an arc landing, then an order or a
+ * row), or null. A heading the reply opens with only picks the shape of a moment that is owed. A release and a window's handover done have no result to read, so
+ * they are never demanded and are held when the reply opens with them (RULE.DEVEX.AGENT.170).
  */
-function momentOwed(reply: string, results: readonly string[]): ClosingShape | null {
-  const settled = results.some((one) => one.includes(CLOSE_SUCCESS)) ? shapeOf("workstream")
-    : results.some((one) => ARC_LANDED.test(one)) ? shapeOf("arc")
-    : results.some((one) => ROW_LANDED.test(one)) ? shapeOf("row") : null;
-  return settled && (shapeByTitle(reply, true) ?? settled);
+function momentOwed(reply: string, results: readonly string[]): Moment | null {
+  const has = (pattern: RegExp): boolean => results.some((one) => pattern.test(one));
+  const settled: Moment | null = results.some((one) => one.includes(CLOSE_SUCCESS)) || has(RECORD_CLOSED) ? { shape: shapeOf("workstream"), said: "workstream" }
+    : has(CHANGE_LANDED) ? { shape: shapeOf("arc"), said: "change" }
+    : has(ARC_LANDED) ? { shape: shapeOf("arc"), said: "arc" }
+    : has(ORDER_LANDED) ? { shape: shapeOf("row"), said: "order" }
+    : has(ROW_LANDED) ? { shape: shapeOf("row"), said: "row" } : null;
+  if (settled) {
+    const opened = shapeByTitle(reply, true);
+    return opened ? { shape: opened, said: opened.moment === settled.shape.moment ? settled.said : opened.moment } : settled;
+  }
+  const opened = shapeByTitle(reply, true);
+  return opened && (opened.moment === "release" || opened.moment === "window") ? { shape: opened, said: opened.moment } : null;
 }
 
 /**
  * THE CLOSE-MESSAGE CHECK (RULE.DEVEX.WORKSPACE.206): a close is a milestone, and the agent writes its message right after the
- * moment. The moment is read only from the result of the command that makes it (`toolResultsOf`); the heading the reply opens with picks its shape;
+ * moment. The moment is read from the result of the command that makes it (`toolResultsOf`); the heading the reply opens with picks its shape;
  * the reply is sent back unless it keeps that moment's shape (`CLOSING_SHAPES`). A handover's shape is held by `checkHandover`.
  *
  * @param results  the tool results of the turn (`toolResultsOf`)
  */
 export function checkCloseMessage(reply: string, results: readonly string[]): Warning[] {
-  const shape = momentOwed(reply, results);
-  if (!shape || shape.moment === "handover") return [];
-  const problems = closingProblems(reply, shape);
+  const moment = momentOwed(reply, results);
+  if (!moment || moment.shape.moment === "handover") return [];
+  const problems = closingProblems(reply, moment.shape);
   if (!problems.length) return [];
   return [{ check: "close-message", message:
-    `This reply is the ${shape.moment}'s closing message (RULE.DEVEX.WORKSPACE.206), and it leaves out or breaks: ${problems.join("; ")}. ` +
-    `Write it as ${shapeText(shape)}. A \`${NBSP}\` line sets apart the title and each section; numbers sit inside sentences, an arc and a card keep their number beside their title.` }];
+    `This reply is the ${moment.said}'s closing message (RULE.DEVEX.WORKSPACE.206), and it leaves out or breaks: ${problems.join("; ")}. ` +
+    `Write it as ${shapeText(moment.shape)}. A \`${NBSP}\` line sets apart the title and each section; numbers sit inside sentences, a change and a question keep their number ` +
+    `beside their title, and an order and a step are named by what they do.` }];
 }
 
 /**
