@@ -355,7 +355,7 @@ You never write this page. The site draws it for any run from the run's own file
 
 - **A lens's sweep is a report over the whole, for drift that no single change shows. It runs before a major release or when a lead asks where things stand, never on every change** (`RULE.DEVEX.AGENT.101` · MUST · skill:spn-devex/report)
 - **A measure is read only from a named source, and each source states when it lands** (`RULE.DEVEX.FUNCTION.110` · MUST · skill:spn-devex/report)
-- **After a change ships, the agent reads back each measure the change was for against the product's goals, through the `report` skill, and raises one card for each miss, a miss being a reading past a target or past a goal's wrong-if** (`RULE.DEVEX.FUNCTION.111` · MUST · skill:spn-devex/report)
+- **After a change ships, the agent reads back each measure the change was for against the product's goals, through the `report` skill, and raises one question for each miss, a miss being a reading past a target or past a goal's wrong-if** (`RULE.DEVEX.FUNCTION.111` · MUST · skill:spn-devex/report)
 - **Measure owns none of the targets, what a source emits, the measure vocabulary, user-facing dashboards or the fixing of an outage** (`RULE.DEVEX.FUNCTION.112` · MUST · skill:spn-devex/report)
 - **`report refresh` runs from the workspace and appends one run line for each report type of each repository** (`RULE.DEVEX.FUNCTION.118` · MUST · skill:spn-devex/report)
 - **A run line is committed in the private workspace repository, append-only, and each run adds an audit line** (`RULE.DEVEX.FUNCTION.119` · MUST · skill:spn-devex/report)

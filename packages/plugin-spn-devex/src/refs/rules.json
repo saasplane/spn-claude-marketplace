@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "af0e28a5"
+    "commit": "5b3dccf6"
   },
   "rules": [
     {
@@ -232,7 +232,7 @@
         {
           "plugin": "spn-devex",
           "path": "skills/bootstrap/SKILL.md",
-          "heading": "When work earns a workstream"
+          "heading": "The workspace, one level above the repo"
         }
       ],
       "line": {
@@ -362,7 +362,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/templates/README.md",
-          "heading": "The templates, as a partner has them"
+          "heading": "About this copy"
         },
         {
           "plugin": "spn-devex",
@@ -418,7 +418,7 @@
         "short": true
       },
       "class": "stated",
-      "sentence": "The agent decides what each prompt asks before it acts, and only an approval or a card's answer is recorded, before any code moves",
+      "sentence": "The agent decides what each prompt asks before it acts, and what it asks is recorded in the same reply, before any code moves: an idea as an open suggestion, a direction, a correction, an approval or an answer as a decision, and a question as nothing",
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "Prompt reading",
       "decision": null,
@@ -430,7 +430,7 @@
         }
       ],
       "line": {
-        "text": "Decide what each prompt asks before you act. Only an approval or a card's answer is recorded, and it is recorded before any code moves.",
+        "text": "Decide what each prompt asks before you act, and record it in the same reply, before any code moves: an idea as an open suggestion, a direction, a correction, an approval or an answer as a decision, and a question as nothing.",
         "ref": "refs/devex/agent/agent.md",
         "heading": "Every prompt is read before anything moves"
       }
@@ -678,7 +678,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "A check at the end of a turn speaks once, and only about this window's work"
+          "heading": "The handover"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A check at the end of a turn speaks once, and only about this window's work, in the old shape"
         },
         {
           "plugin": "spn-devex",
@@ -1113,7 +1118,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Work is sized by its kind, and fixes gather into a round"
+          "heading": "When a new window is offered"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Work is sized by its kind, and fixes gather into a round, in the old shape"
         }
       ]
     },
@@ -1137,12 +1147,17 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workspace.md",
-          "heading": "The workspace's working state — .spndevex/"
+          "heading": "The old shape, until 042 closes"
         },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "Work is sized by its kind, and fixes gather into a round"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Work is sized by its kind, and fixes gather into a round, in the old shape"
         }
       ]
     },
@@ -1181,6 +1196,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "Work is sized by its kind, and fixes gather into a round"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Work is sized by its kind, and fixes gather into a round, in the old shape"
         }
       ]
     },
@@ -1289,6 +1309,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "Work is sized by its kind, and fixes gather into a round"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Work is sized by its kind, and fixes gather into a round, in the old shape"
         }
       ]
     },
@@ -1448,7 +1473,7 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "On a card, a view is one or two plain sentences",
+      "sentence": "On a question, a view is one or two plain sentences",
       "chapter": "04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "heading": "View voice",
       "decision": null,
@@ -1467,11 +1492,16 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "The agent shortens a view's words for the card, and keeps its name and its meaning",
+      "sentence": "The agent shortens a view's words for the question, and keeps its name and its meaning",
       "chapter": "04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "heading": "View voice",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "agents/spn-panel.md",
+          "heading": "When the scope is a proposal in a discussion"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
@@ -1777,13 +1807,18 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The reply while work runs shows what needs you, then what moved"
+          "heading": "Read a message before anything moves"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The reply while work runs shows what needs you, then what moved, in the old shape"
         }
       ],
       "line": {
         "text": "The developer's words and decisions are quoted and restated exactly, and only a spelling slip is corrected.",
         "ref": "refs/devex/workspace/workstream.md",
-        "heading": "The reply while work runs shows what needs you, then what moved"
+        "heading": "Read a message before anything moves"
       }
     },
     {
@@ -1884,7 +1919,7 @@
         "short": true
       },
       "class": "stated",
-      "sentence": "Where a rule gives a result its own purpose would not, the agent says the rule is wrong and proposes its change in the arc in hand, and never complies while it explains the symptom",
+      "sentence": "Where a rule gives a result its own purpose would not, the agent says the rule is wrong and proposes its change in the workstream in hand, and never complies while it explains the symptom",
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "Prompt reading",
       "decision": null,
@@ -1896,7 +1931,7 @@
         }
       ],
       "line": {
-        "text": "Where a rule gives a result its own purpose would not, say the rule is wrong and propose its change in the arc in hand, before you follow the rule any further.",
+        "text": "Where a rule gives a result its own purpose would not, say the rule is wrong and propose its change in the workstream in hand, before you follow the rule any further.",
         "ref": "refs/devex/agent/agent.md",
         "heading": "Every prompt is read before anything moves"
       }
@@ -1992,7 +2027,7 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "The moment the developer gives the go on one arc or several, the `execute` skill carries it out, so the plan is never left to memory",
+      "sentence": "The moment the developer gives the go, the `execute` skill carries it out, so the plan is never left to memory",
       "chapter": "04-capabilities/01-devex/03-agent/02-skills/01-skills.md",
       "heading": "Execute skill",
       "decision": null,
@@ -2234,7 +2269,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A handover or a named arc is picked up in one line, and a handover is checked against the model",
+      "sentence": "A handover or a named order is picked up in one line, and a handover is checked against the model",
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "Opening welcome",
       "decision": null,
@@ -2293,7 +2328,7 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "Ideation writes each change as a patch from the moment you ask for an arc or a preview to be prepared, and never while a shape is only discussed",
+      "sentence": "Ideation writes each change as a patch from the moment you ask for a change or its page to be prepared, and never while a shape is only discussed",
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
       "heading": "Prompt reading",
       "decision": null,
@@ -2317,7 +2352,7 @@
         "check": "prompt"
       },
       "class": "checked",
-      "sentence": "The area a request touches brings its views and its skill before the agent answers it, in chat as well as on a card",
+      "sentence": "The domain and the kind of file a request touches bring their views and their skill before the agent answers it, in chat as well as on a card",
       "chapter": "04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
       "heading": "View selection",
       "decision": null,
@@ -2325,7 +2360,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/agent/lenses.md",
-          "heading": "Planning by area"
+          "heading": "Planning by domain"
         }
       ]
     },
@@ -2344,7 +2379,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Work is sized by its kind, and fixes gather into a round"
+          "heading": "When a new window is offered"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Work is sized by its kind, and fixes gather into a round, in the old shape"
         }
       ]
     },
@@ -2355,7 +2395,7 @@
         "check": "stop"
       },
       "class": "checked",
-      "sentence": "While you are away, a turn that ends on a question to you or on a hold is sent back when a decided arc of the window still has a ready row",
+      "sentence": "While you are away, a turn that ends on a question to you or on a hold is sent back when an approved piece of the window's work can still start",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "New window timing",
       "decision": null,
@@ -2363,7 +2403,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Work is sized by its kind, and fixes gather into a round"
+          "heading": "Pause, hold and stop"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Work is sized by its kind, and fixes gather into a round, in the old shape"
         }
       ]
     },
@@ -2450,12 +2495,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Work is sized by its kind, and fixes gather into a round"
+          "heading": "When a new window is offered"
         },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Work is sized by its kind, and fixes gather into a round"
+          "heading": "Work is sized by its kind, and fixes gather into a round, in the old shape"
         }
       ]
     },
@@ -2673,6 +2718,11 @@
           "plugin": "spn-devex",
           "path": "skills/bootstrap/SKILL.md",
           "heading": "A new platform — a short bootstrap, and the partner plans the rest"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "001's last act — the first product's repository"
         },
         {
           "plugin": "spn-devex",
@@ -3486,6 +3536,11 @@
         },
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/agent/review-gates.md",
+          "heading": "Prove: a review and a proof before ready"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/execute/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -3613,6 +3668,26 @@
       "heading": "Discussion",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/decision-cards.md",
+          "heading": "A card is only for what the rules leave open"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/replies/suggestion.md",
+          "heading": "Reply: the suggestion"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A card is only for what the rules leave open"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A card is only for what the rules leave open, in the old shape"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
@@ -3852,15 +3927,15 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "Work is planned by the areas its files fall in: for each, the plan says what the area's row asks, and a helper's order carries the rows of its files",
+      "sentence": "Work is planned by the domain and the kind of each file it touches: for each, the plan says what that row asks, and a helper's order carries the rows of its files",
       "chapter": "04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "heading": "Planning by area",
+      "heading": "Planning by domain",
       "decision": "DEC.DEVEX.AGENT.257",
       "restated": [
         {
           "plugin": "spn-devex",
           "path": "refs/devex/agent/lenses.md",
-          "heading": "Planning by area"
+          "heading": "Planning by domain"
         }
       ]
     },
@@ -3871,15 +3946,15 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "Work is not called ready while a pass its areas owe is missing",
+      "sentence": "Work is not called ready while a pass the rows of its files owe is missing",
       "chapter": "04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "heading": "Planning by area",
+      "heading": "Planning by domain",
       "decision": null,
       "restated": [
         {
           "plugin": "spn-devex",
           "path": "refs/devex/agent/lenses.md",
-          "heading": "Planning by area"
+          "heading": "Planning by domain"
         }
       ]
     },
@@ -3892,13 +3967,13 @@
       "class": "stated in a skill",
       "sentence": "A page a person approved is changed only where they ask",
       "chapter": "04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-      "heading": "Planning by area",
+      "heading": "Planning by domain",
       "decision": null,
       "restated": [
         {
           "plugin": "spn-devex",
           "path": "refs/devex/agent/lenses.md",
-          "heading": "Planning by area"
+          "heading": "Planning by domain"
         },
         {
           "plugin": "spn-surface",
@@ -5073,7 +5148,7 @@
         "skill": "spn-devex/bootstrap"
       },
       "class": "stated in a skill",
-      "sentence": "The accounts and sign-ins no tool can create are the foundation workstream's Ground section, each item with the check that says it is already done; the agent checks the ground and never decides it, an item turns Done only when its check passes, and a check that reads a cloud account runs only with the developer's approval at that step",
+      "sentence": "The accounts and sign-ins no tool can create are the Ground page of the first workstream, each item with the check that says it is already done; the agent checks the ground and never decides it, an item turns Done only when its check passes, and a check that reads a cloud account runs only with the developer's approval at that step",
       "chapter": "04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
       "heading": "The ground",
       "decision": null,
@@ -5131,7 +5206,7 @@
         "skill": "spn-devex/bootstrap"
       },
       "class": "stated in a skill",
-      "sentence": "A new platform's first workstream, 001, the organization and its first product, is written from bootstrap's layout data after a few questions in chat — the path, the workspace's name, who the platform is for and the product in one sentence — and the second, 002, the first build, is written from the same data when the partner takes it; the partner plans the rest",
+      "sentence": "A new platform's first workstream, 001, the organization and its first product, is written from bootstrap's layout data after a few questions in chat — the path, who the platform is for and the product in one sentence — and the second, 002, the first build, is written from the same data when the partner takes it; the partner plans the rest",
       "chapter": "04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
       "heading": "The first workstream",
       "decision": null,
@@ -5203,7 +5278,7 @@
         "skill": "spn-devex/report"
       },
       "class": "stated in a skill",
-      "sentence": "After a change ships, the agent reads back each measure the change was for against the product's goals, through the `report` skill, and raises one card for each miss, a miss being a reading past a target or past a goal's wrong-if",
+      "sentence": "After a change ships, the agent reads back each measure the change was for against the product's goals, through the `report` skill, and raises one question for each miss, a miss being a reading past a target or past a goal's wrong-if",
       "chapter": "04-capabilities/01-devex/01-lifecycle/06-measure.md",
       "heading": "Read-back",
       "decision": null,
@@ -5305,7 +5380,7 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "Before any card is raised, at any number of signs, the agent asks whether what you have already said in the exchange answers it",
+      "sentence": "Before any question is raised, at any number of signs, the agent asks whether what you have already said in the exchange answers it",
       "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
       "heading": "The challenge round",
       "decision": null,
@@ -5566,12 +5641,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/function/ideate.md",
-          "heading": "A new shape is drawn whole before a build arc opens"
+          "heading": "A new shape is drawn whole before a change opens"
         },
         {
           "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
-          "heading": "A new shape is drawn whole before a build arc opens"
+          "heading": "A new shape is drawn whole before a change opens"
         },
         {
           "plugin": "spn-devex",
@@ -5876,6 +5951,11 @@
         },
         {
           "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
+          "heading": "The first build's acts, and their order is forced rather than chosen"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/deliver/SKILL.md",
           "heading": "The gates, in order"
         },
@@ -5957,8 +6037,8 @@
       },
       "class": "checked",
       "sentence": "A flow with rules runs through `spnutils`, a single local git step runs as `git`, `gh` is for reading, and AWS is touched only through `spnutils infra`",
-      "chapter": "04-capabilities/01-devex/01-lifecycle/03-build.md",
-      "heading": "Workstream branch",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "Runbooks",
       "decision": null,
       "restated": [
         {
@@ -5998,6 +6078,11 @@
         {
           "plugin": "spn-devex",
           "path": "skills/bootstrap/SKILL.md",
+          "heading": "The first build's acts, and their order is forced rather than chosen"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/bootstrap/SKILL.md",
           "heading": "The rules this step holds"
         }
       ]
@@ -6028,6 +6113,74 @@
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.149",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/ideate"
+      },
+      "class": "stated in a skill",
+      "sentence": "The thinking is checked by six questions before the change, as the change is checked after it, and the check is recorded",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/01-ideate.md",
+      "heading": "The challenge round",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/ideate.md",
+          "heading": "The challenge round"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The challenge round"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/ideate/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.FUNCTION.150",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/deliver"
+      },
+      "class": "stated in a skill",
+      "sentence": "A release is proved when it is installed where it will be used and tried there, and what was tried is written on the release step of its order",
+      "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
+      "heading": "A release is proved where it is used",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "skills/release/SKILL.md",
+          "heading": "When to reach for it, and when not"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/infra.md",
+          "heading": "Gates"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/function/deliver.md",
+          "heading": "A release is proved where it is used"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/deliver/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-infra",
+          "path": "skills/release/SKILL.md",
+          "heading": "4 · After — pins flip at their own pace"
         }
       ]
     },
@@ -6147,9 +6300,9 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "Who decides each area is read from the workspace repository, and a card is routed to its decider",
+      "sentence": "Who decides for each function is read from the workspace repository, and a question is routed to its decider",
       "chapter": "02-constructs/01-devex/02-team/02-roles.md",
-      "heading": "Who decides each area",
+      "heading": "Who decides",
       "decision": null,
       "restated": [
         {
@@ -6202,7 +6355,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A leader reads outcomes and delivery, and decides only where a card names them",
+      "sentence": "A leader reads outcomes and delivery, and decides only where a question names them",
       "chapter": "02-constructs/01-devex/02-team/02-roles.md",
       "heading": "What leaders read",
       "decision": null,
@@ -6228,7 +6381,7 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "A view from one of those lenses, in a card or a review, names the measure it moves and which way, or says it moves none",
+      "sentence": "A view from one of those lenses, in a question or a review, names the measure it moves and which way, or says it moves none",
       "chapter": "04-capabilities/01-devex/02-team/01-functions.md",
       "heading": "Moved measures",
       "decision": null,
@@ -6285,9 +6438,9 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "A card names its area, and the agent reads that area's decider from the model before it asks, climbing the function tree toward LEADERSHIP, the product's seat first and then the organization's, where [RULE.DEVEX.TEAM.008](../../../02-constructs/01-devex/02-team/02-roles.md) says deciders are read",
+      "sentence": "A question names its function, and the agent reads that function's decider from the model before it asks, climbing the function tree toward LEADERSHIP, the product's seat first and then the organization's, where [RULE.DEVEX.TEAM.008](../../../02-constructs/01-devex/02-team/02-roles.md) says deciders are read",
       "chapter": "04-capabilities/01-devex/02-team/02-roles.md",
-      "heading": "Card routing",
+      "heading": "Question routing",
       "decision": null,
       "restated": [
         {
@@ -6340,7 +6493,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A leader's reading is two reports, each built by the Measure stage, and a source not built reads \"not measured yet\", as [RULE.DEVEX.FUNCTION.110](../01-lifecycle/06-measure.md#named-sources) says",
+      "sentence": "A leader's reading is two dashboards, each built by the Measure stage, and a source not built reads \"not measured yet\", as [RULE.DEVEX.FUNCTION.110](../01-lifecycle/06-measure.md#named-sources) says",
       "chapter": "04-capabilities/01-devex/02-team/02-roles.md",
       "heading": "What a leader reads",
       "decision": null,
@@ -6636,7 +6789,7 @@
         {
           "plugin": "spn-devex",
           "path": "skills/bootstrap/SKILL.md",
-          "heading": "Act 12 — bring the platform up"
+          "heading": "Act 10 — bring the layers up"
         },
         {
           "plugin": "spn-devex",
@@ -7551,6 +7704,11 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "The loop, from your words to a release"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "The state a row carries"
         }
       ]
@@ -7562,7 +7720,7 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "A row acting on a set carries that set",
+      "sentence": "A step acting on a set carries that set",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc specification",
       "decision": null,
@@ -7581,7 +7739,7 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "Ideating owes nothing, and once it stops, any edit runs against a row that already exists",
+      "sentence": "Ideating owes nothing, and once it stops, any edit runs against a step that already exists",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "When arcs exist",
       "decision": "DEC.DEVEX.WORKSPACE.065",
@@ -7600,7 +7758,7 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "The agent names a release's version from the change, and the arc's preview carries the version and the reason",
+      "sentence": "The agent names a release's version from the change, and says the version and the reason before the approval",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Release version names",
       "decision": "DEC.DEVEX.WORKSPACE.069",
@@ -7609,6 +7767,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/agent/agent.md",
           "heading": "Who decides what"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The go's three phases"
         },
         {
           "plugin": "spn-devex",
@@ -7850,7 +8013,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "`group` is the source axis; `area` is the folder's division",
+      "sentence": "`group` is the source axis; `domain` and `subdomain` are the folders' division",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
       "heading": "Naming rules",
       "decision": null,
@@ -7905,12 +8068,14 @@
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.088",
-      "level": "GUIDE",
-      "params": {},
-      "class": "guidance",
-      "sentence": "The pocket holds three kinds, and they do not share a rule",
-      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "What the pocket holds",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A node carries `README.md` and nothing else",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
+      "heading": "The node README",
       "decision": null,
       "restated": [
         {
@@ -7930,8 +8095,8 @@
         },
         {
           "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "The templates sit beside the chapters, in templates/"
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -8127,7 +8292,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "The artifacts pocket — concept, overview, construct page"
+          "heading": "What a site holds — concept, overview, construct page"
         },
         {
           "plugin": "spn-devex",
@@ -8670,11 +8835,22 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": null,
+      "sentence": "A fact a seat needs lives in a seat",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "What the pocket holds",
+      "heading": "What a site holds",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "What a site holds — concept, overview, construct page"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The templates sit beside the chapters, in templates/"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.131",
@@ -8802,11 +8978,6 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
           "heading": "What each seat holds"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "The artifacts pocket — concept, overview, construct page"
         }
       ]
     },
@@ -8920,7 +9091,7 @@
         "short": true
       },
       "class": "stated",
-      "sentence": "A term names its area, and a generic word is not a name",
+      "sentence": "A term names its domain, and a generic word is not a name",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
       "heading": "Naming rules",
       "decision": null,
@@ -8932,7 +9103,7 @@
         }
       ],
       "line": {
-        "text": "A term names its area, and a generic word is not a name.",
+        "text": "A term names its domain, and a generic word is not a name.",
         "ref": "refs/devex/agent/lenses/voice.md",
         "heading": "Produces to"
       }
@@ -8952,7 +9123,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/decision-cards.md",
-          "heading": "The card"
+          "heading": "The old shape, until 042 closes"
         }
       ]
     },
@@ -9136,6 +9307,11 @@
       "heading": "Structure rules",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "An order carries what its steps act on"
+        },
         {
           "plugin": "spn-infra",
           "path": "refs/support/infra/shape/README.md",
@@ -9388,7 +9564,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "A page template holds only its structure",
+      "sentence": "A page template is one head and the clean page below it",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "Masthead and opening",
       "decision": "DEC.DEVEX.WORKSPACE.182",
@@ -9417,6 +9593,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
           "heading": "Every page opens on a masthead of three levels"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/doc-sets.md",
+          "heading": "The templates sit beside the chapters, in templates/"
         },
         {
           "plugin": "spn-devex",
@@ -9451,7 +9632,7 @@
         "check": "split-plan"
       },
       "class": "checked",
-      "sentence": "A row that starts is marked `running`, and the log records the date, the time and its offset",
+      "sentence": "An order that starts is marked running, with its runner and the time",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Instructions recorded first",
       "decision": null,
@@ -9495,6 +9676,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "An order is one delegated execution, and every order follows the same rules"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "An order is one delegated execution, and every order follows the same rules, in the old shape"
         }
       ]
     },
@@ -9549,7 +9735,7 @@
         "short": true
       },
       "class": "stated",
-      "sentence": "A question that can change the work stops the rows it can change",
+      "sentence": "A question that can change the work stops only the orders it can change",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Prompts during arcs",
       "decision": null,
@@ -9567,13 +9753,18 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "A question that can change the work"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "A prompt while an arc runs"
         }
       ],
       "line": {
-        "text": "A question that can change the work stops the rows it can change.",
-        "ref": "refs/devex/workspace/workstream.md",
-        "heading": "A prompt while an arc runs"
+        "text": "An order that waits on a card's answer is held, and no other.",
+        "ref": "refs/devex/workspace/docs/decision-cards.md",
+        "heading": "While a card is open"
       }
     },
     {
@@ -9606,7 +9797,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "A check at the end of a turn speaks once, and only about this window's work"
+          "heading": "A check at the end of a turn speaks once, and only about this window's work, in the old shape"
         },
         {
           "plugin": "spn-devex",
@@ -9809,7 +10000,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The reply while work runs shows what needs you, then what moved"
+          "heading": "A window starts on the todo list"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The reply while work runs shows what needs you, then what moved, in the old shape"
         }
       ]
     },
@@ -9856,6 +10052,11 @@
         },
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A card is only for what the rules leave open, in the old shape"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "Mode: design — a requirement becomes rows in the docs that own it"
         }
@@ -9868,11 +10069,21 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "A preview is saved in the arc's own folder, and so is a sample",
+      "sentence": "A sample is saved with the deliverable it belongs to",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc specification",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Show it before you build it"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Show it before you build it"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -9887,11 +10098,16 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "The agent picks the form of a preview, and your word overrides it",
+      "sentence": "The agent picks the form in which it shows a proposal, and your word overrides it",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc specification",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Show it before you build it"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -9926,7 +10142,7 @@
       "class": "checked",
       "sentence": "An arc is named by its number, `N<nnn>`, or is one of the two fixed arcs, `ideate` and `follow-ups`, and its subject and title are fields of its data",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "Arc cuts and names",
+      "heading": "Arc cuts and names, in the old shape",
       "decision": null,
       "restated": [
         {
@@ -10019,7 +10235,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The approach page stays current, and part of it is produced"
+          "heading": "Close a workstream"
         }
       ]
     },
@@ -10030,7 +10246,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "An order's gate is `spnutils apps lint` on each node it touched, and a part runs no test",
+      "sentence": "An order's gate is `spnutils apps lint` on each node it touched, and it runs no test tier",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Order rules",
       "decision": null,
@@ -10038,7 +10254,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "An order is one delegated execution, and every order follows the same rules"
+          "heading": "Prove it before you say ready"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "An order is one delegated execution, and every order follows the same rules, in the old shape"
         },
         {
           "plugin": "spn-devex",
@@ -10086,6 +10307,11 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "Show it before you build it"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "Anything the developer has not reviewed: preview, confirm, record, then code"
         },
         {
@@ -10102,7 +10328,7 @@
         "short": true
       },
       "class": "stated",
-      "sentence": "A preview holds what you judge, and nothing the agent needs",
+      "sentence": "A page holds what you judge, and nothing the agent needs",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc specification",
       "decision": null,
@@ -10110,13 +10336,18 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "The pages of a workstream"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "Anything the developer has not reviewed: preview, confirm, record, then code"
         }
       ],
       "line": {
-        "text": "A preview holds what the developer judges, and nothing you need.",
+        "text": "A page holds what the developer judges, and nothing you need.",
         "ref": "refs/devex/workspace/workstream.md",
-        "heading": "Anything the developer has not reviewed: preview, confirm, record, then code"
+        "heading": "The pages of a workstream"
       }
     },
     {
@@ -10134,13 +10365,18 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "An order is one delegated execution, and every order follows the same rules"
+          "heading": "Work is sized by its kind, and fixes gather into a round"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "An order is one delegated execution, and every order follows the same rules, in the old shape"
         }
       ],
       "line": {
-        "text": "Only judgement work longer than about 15 minutes gets an order.",
+        "text": "Only judgement work longer than about 15 minutes gets a helper.",
         "ref": "refs/devex/workspace/workstream.md",
-        "heading": "An order is one delegated execution, and every order follows the same rules"
+        "heading": "Work is sized by its kind, and fixes gather into a round"
       }
     },
     {
@@ -10172,11 +10408,16 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "The agent commits the workstream's folder, by path, and never pushes it",
+      "sentence": "The records commit and push themselves, and `.spndevex/` is committed by path and never pushed",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Current documents",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The records, the number and the usage lines"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -10245,7 +10486,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/decision-cards.md",
-          "heading": "The card"
+          "heading": "The old shape, until 042 closes"
         },
         {
           "plugin": "spn-devex",
@@ -10285,7 +10526,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "The artifacts pocket — concept, overview, construct page"
+          "heading": "What a site holds — concept, overview, construct page"
         }
       ]
     },
@@ -10304,7 +10545,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "The artifacts pocket — concept, overview, construct page"
+          "heading": "What a site holds — concept, overview, construct page"
         }
       ]
     },
@@ -10334,20 +10575,20 @@
         "check": "corpus"
       },
       "class": "checked",
-      "sentence": null,
+      "sentence": "The set of sites is fixed, and adding one is a decision",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "What the pocket holds",
+      "heading": "What a site holds",
       "decision": null,
       "restated": [
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "The artifacts pocket — concept, overview, construct page"
+          "heading": "What a site holds — concept, overview, construct page"
         },
         {
           "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "The artifacts pocket — concept, overview, construct page"
+          "path": "refs/devex/workspace/docs/writing-a-page.md",
+          "heading": "A docs site is drawn, never written"
         }
       ]
     },
@@ -10358,7 +10599,7 @@
         "check": "prompt"
       },
       "class": "checked",
-      "sentence": "A session is named for the workstream and the arc it works on",
+      "sentence": "A session is named for the workstream it works on",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Session names",
       "decision": null,
@@ -10388,6 +10629,11 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "The pages of a workstream"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "Anything the developer has not reviewed: preview, confirm, record, then code"
         },
         {
@@ -10409,6 +10655,11 @@
       "heading": "Arc specification",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Show it before you build it"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -10451,6 +10702,11 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "The pages of a workstream"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "The approach page stays current, and part of it is produced"
         }
       ]
@@ -10486,11 +10742,16 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "A plan is optional: an arc keeps `plan.md` only when it has traps, a set or a move table to hold",
+      "sentence": "No plan file is kept beside an order",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc specification",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Plan the orders"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -10653,7 +10914,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Anything the developer has not reviewed: preview, confirm, record, then code"
+          "heading": "Show it before you build it"
         }
       ],
       "line": {
@@ -10687,22 +10948,32 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "A window starts on the todo list"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A check at the end of a turn speaks once, and only about this window's work"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "The commands"
         },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The reply while work runs shows what needs you, then what moved"
+          "heading": "The reply while work runs shows what needs you, then what moved, in the old shape"
         },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "A check at the end of a turn speaks once, and only about this window's work"
+          "heading": "A check at the end of a turn speaks once, and only about this window's work, in the old shape"
         },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "A check at the end of a turn speaks once, and only about this window's work"
+          "heading": "A check at the end of a turn speaks once, and only about this window's work, in the old shape"
         },
         {
           "plugin": "spn-devex",
@@ -10713,7 +10984,7 @@
       "line": {
         "text": "A window's workstreams are bound by where it wrote and by what the developer named, never by what it wrote — MUST.",
         "ref": "refs/devex/workspace/workstream.md",
-        "heading": "A check at the end of a turn speaks once, and only about this window's work"
+        "heading": "A window starts on the todo list"
       }
     },
     {
@@ -10754,6 +11025,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
           "heading": "What an overview and the Concept page hold, section by section"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The pages of a workstream"
         },
         {
           "plugin": "spn-devex",
@@ -10801,11 +11077,16 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "Before an arc's rows are written, the architect's view decides what the arc needs in each of its files, and how detailed each one is",
+      "sentence": "Before a change's orders are written, the architect's view decides what each page and each deliverable needs, and how detailed each one is",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc file contents",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The pages of a workstream"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -10820,7 +11101,7 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "Before an arc's rows are written, the architect's view sets their order from the kind of work",
+      "sentence": "Before a change's orders are written, the architect's view sets their order from the kind of work",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Execution order",
       "decision": null,
@@ -10829,6 +11110,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/agent/agent.md",
           "heading": "Where work runs, by cost"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Plan the orders"
         },
         {
           "plugin": "spn-devex",
@@ -10868,7 +11154,7 @@
         "check": "workstream-open"
       },
       "class": "checked",
-      "sentence": "Managing the arcs inside a workstream is the agent's, and creating a workstream is always your decision",
+      "sentence": "Managing the pages, the deliverables, the changes and the orders inside a workstream is the agent's, and creating a workstream is always your decision",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc and workstream decisions",
       "decision": null,
@@ -10877,6 +11163,11 @@
           "plugin": "spn-devex",
           "path": "agents/spn-engineer.md",
           "heading": "How you work is written in the workstream ref"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Another change, or a workstream of its own"
         },
         {
           "plugin": "spn-devex",
@@ -10939,7 +11230,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "An order is one delegated execution, and every order follows the same rules"
+          "heading": "Prove it before you say ready"
         },
         {
           "plugin": "spn-devex",
@@ -10998,7 +11289,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "You read one page, `approach.html`, and the agent runs the rest as data",
+      "sentence": "You read the workstream's pages, and the agent runs the rest as data",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Workstream data files",
       "decision": null,
@@ -11011,7 +11302,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workspace.md",
-          "heading": "The workspace's working state — .spndevex/"
+          "heading": "The old shape, until 042 closes"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The records, the number and the usage lines"
         },
         {
           "plugin": "spn-devex",
@@ -11051,7 +11347,7 @@
         "short": true
       },
       "class": "stated",
-      "sentence": null,
+      "sentence": "Each fact is written as it is read, with the commit of its source pinned",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc specification",
       "decision": null,
@@ -11064,18 +11360,28 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The life of an arc, and every file it touches"
+          "heading": "Facts, findings and corrections"
         },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "A card is only for what the rules leave open"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The life of an arc, and every file it touches"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A card is only for what the rules leave open, in the old shape"
         }
       ],
       "line": {
         "text": "Each fact you read while ideating is written as you read it, pinned to its commit — MUST.",
         "ref": "refs/devex/workspace/workstream.md",
-        "heading": "The life of an arc, and every file it touches"
+        "heading": "Facts, findings and corrections"
       }
     },
     {
@@ -11103,6 +11409,11 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "The records, the number and the usage lines"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "Anything the developer has not reviewed: preview, confirm, record, then code"
         }
       ]
@@ -11114,7 +11425,7 @@
         "check": "workstream-owner"
       },
       "class": "checked",
-      "sentence": "Every arc has one page, and its name is fixed: `notes/N<nnn>/arc.html`",
+      "sentence": "Each subject has one page, written from its page kind's template when its first deliverable is written",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc specification",
       "decision": null,
@@ -11123,6 +11434,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
           "heading": "What an overview and the Concept page hold, section by section"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The pages of a workstream"
         },
         {
           "plugin": "spn-devex",
@@ -11148,6 +11464,11 @@
       "heading": "Open and backlog upkeep",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Core first"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -11266,7 +11587,7 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "A landed arc's goal and your review of it are the record of what was delivered, so it is never reopened",
+      "sentence": "A landed change is the record of what was delivered, so it is never reopened",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Landed arcs",
       "decision": null,
@@ -11284,6 +11605,11 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "Placing something new, in the old shape"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "A go is written down, or it did not happen"
         }
       ]
@@ -11295,11 +11621,16 @@
         "check": "workstream-owner"
       },
       "class": "checked",
-      "sentence": "An arc's notes folder holds those six, and nothing else",
+      "sentence": "A page's text is the one `body.md` of its record, an order's brief and report stand beside the order, and nothing else is kept in a workstream's folders",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc specification",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "An order is one delegated execution, and every order follows the same rules"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -11322,7 +11653,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workspace.md",
-          "heading": "The workspace's working state — .spndevex/"
+          "heading": "The old shape, until 042 closes"
         },
         {
           "plugin": "spn-devex",
@@ -11359,7 +11690,7 @@
       "class": "checked",
       "sentence": "An arc's subject is short: one to three words, at most 24 characters, in kebab-case",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "Arc cuts and names",
+      "heading": "Arc cuts and names, in the old shape",
       "decision": null,
       "restated": [
         {
@@ -11410,11 +11741,6 @@
       "heading": "Approach document",
       "decision": null,
       "restated": [
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "The templates sit beside the chapters, in templates/"
-        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
@@ -11606,7 +11932,7 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "A change to how something looks is made in the arc's preview first, as often as you like, with no test",
+      "sentence": "A change to how something looks is made on the sample or the Surface site first, as often as you like, with no test",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc specification",
       "decision": null,
@@ -11614,7 +11940,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workspace.md",
-          "heading": "The workspace's working state — .spndevex/"
+          "heading": "The old shape, until 042 closes"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Show it before you build it"
         },
         {
           "plugin": "spn-devex",
@@ -11638,12 +11969,17 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workspace.md",
-          "heading": "The workspace's working state — .spndevex/"
+          "heading": "The old shape, until 042 closes"
         },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Work is sized by its kind, and fixes gather into a round"
+          "heading": "The records, the number and the usage lines"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Work is sized by its kind, and fixes gather into a round, in the old shape"
         },
         {
           "plugin": "spn-devex",
@@ -11667,12 +12003,17 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workspace.md",
-          "heading": "The workspace's working state — .spndevex/"
+          "heading": "The old shape, until 042 closes"
         },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "Work is sized by its kind, and fixes gather into a round"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Work is sized by its kind, and fixes gather into a round, in the old shape"
         }
       ]
     },
@@ -11683,7 +12024,7 @@
         "short": true
       },
       "class": "stated",
-      "sentence": "A page is checked by its computed values, once, in the arc's final re-check row, and a picture is taken only where the developer asked to see a look",
+      "sentence": "A page is checked by its computed values, once, in the order's `PROVE` step, and a picture is taken only where the developer asked to see a look",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Page value checks",
       "decision": null,
@@ -11691,13 +12032,18 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "A workstream works on one branch per repository"
+          "heading": "Prove it before you say ready"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A workstream works on one branch per repository, in the old shape"
         }
       ],
       "line": {
-        "text": "A page is checked by its computed values, once, in the arc's final re-check row, and a picture is taken only where the developer asked to see a look.",
+        "text": "A page is checked by its computed values, once, in that step, and a picture is taken only where the developer asked to see a look.",
         "ref": "refs/devex/workspace/workstream.md",
-        "heading": "A workstream works on one branch per repository"
+        "heading": "Prove it before you say ready"
       }
     },
     {
@@ -11716,6 +12062,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workspace.md",
           "heading": "An arc carries a status, and it is one of six"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Run the orders"
         },
         {
           "plugin": "spn-devex",
@@ -11756,11 +12107,16 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A row found invalid or not needed is dropped, never deferred",
+      "sentence": "A step found invalid or not needed is dropped, never deferred",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Instructions recorded first",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Which words move what"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -11822,7 +12178,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "An order is one delegated execution, and every order follows the same rules"
+          "heading": "Prove it before you say ready"
         },
         {
           "plugin": "spn-devex",
@@ -12466,6 +12822,11 @@
         },
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Before a workstream exists, you know six things, in the old shape"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -12480,7 +12841,7 @@
       "class": "stated in a skill",
       "sentence": "The edge of an arc is what you review together and what releases together, and the domain gives it its name",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "Arc cuts and names",
+      "heading": "Arc cuts and names, in the old shape",
       "decision": null,
       "restated": [
         {
@@ -12514,6 +12875,11 @@
         },
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Placing something new, in the old shape"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -12534,13 +12900,18 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "Which words move what"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "The kinds of go, and the other words that move things"
         }
       ],
       "line": {
         "text": "Each of the developer's words moves exactly what it names.",
         "ref": "refs/devex/workspace/workstream.md",
-        "heading": "The kinds of go, and the other words that move things"
+        "heading": "Which words move what"
       }
     },
     {
@@ -12552,13 +12923,13 @@
       "class": "checked",
       "sentence": "The agent never cites a row, an order, a part of a go or an entry of a sheet to you by its number, never writes a rule id, the file name of a check, or a suggestion by its number alone, and never names a file of the arc's notes",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "Arc-level reporting",
+      "heading": "Arc-level reporting, in the old shape",
       "decision": null,
       "restated": [
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Placing something new"
+          "heading": "Placing something new, in the old shape"
         }
       ]
     },
@@ -12582,7 +12953,7 @@
         "check": "permanent-branch"
       },
       "class": "checked",
-      "sentence": "A workstream commits on one branch in each repository its rows name, `feat/<nnn>-<subject>` (`fix/<nnn>-<subject>` for a fix change), and every arc commits on it by path",
+      "sentence": "A workstream commits on one branch in each repository its orders name, `feat/<nnn>-<subject>` (`fix/<nnn>-<subject>` for a fix change), and every order commits on it by path",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Workstream branches",
       "decision": "DEC.DEVEX.WORKSPACE.314",
@@ -12591,6 +12962,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "A workstream works on one branch per repository"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A workstream works on one branch per repository, in the old shape"
         }
       ]
     },
@@ -12622,7 +12998,7 @@
       "id": "RULE.DEVEX.WORKSPACE.316",
       "level": "MUST",
       "params": {
-        "check": "pretooluse"
+        "check": "workstream-state"
       },
       "class": "checked",
       "sentence": "One worktree set serves the whole workstream, and its lanes take turns by repository",
@@ -12642,7 +13018,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "After a rebase, a merge or a pull from `develop`, the agent re-reads what moved underneath its arcs",
+      "sentence": "After a rebase, a merge or a pull from `develop`, the agent re-reads what moved underneath its open orders",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Workstream branches",
       "decision": null,
@@ -12651,6 +13027,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "A workstream works on one branch per repository"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A workstream works on one branch per repository, in the old shape"
         }
       ]
     },
@@ -12693,11 +13074,16 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "Once an arc is decided, a drift step refreshes the entries whose facts moved. Then each repository runs the passes its world declares, in order, and the release chain runs in the map's order",
+      "sentence": "Once a change is decided, a drift step refreshes the patch entries whose facts moved. Then each repository runs the passes its world declares, in order, and the release chain runs in the map's order",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Drift and the passes",
       "decision": "DEC.DEVEX.WORKSPACE.320",
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The plan, drift and the passes"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -12714,7 +13100,7 @@
       "class": "stated in a skill",
       "sentence": "One command per target, and a positional word is the target and its one value",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "The commands",
+      "heading": "Workstream data files",
       "decision": null,
       "restated": [
         {
@@ -12798,6 +13184,11 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "Close a workstream"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "The seven states"
         }
       ]
@@ -12817,7 +13208,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "What an order changes, as patch entries"
         },
         {
           "plugin": "spn-devex",
@@ -12835,18 +13226,18 @@
       "class": "checked",
       "sentence": "In an arc that keeps a change sheet, an order names its row and the row names its entries",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "Order rules",
+      "heading": "Order rules, in the old shape",
       "decision": "DEC.DEVEX.WORKSPACE.327",
       "restated": [
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Design beside the code"
+          "heading": "Design beside the code, in the old shape"
         },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "An order is one delegated execution, and every order follows the same rules"
+          "heading": "An order is one delegated execution, and every order follows the same rules, in the old shape"
         }
       ]
     },
@@ -12857,11 +13248,16 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "In an arc that keeps a change sheet, a code row lands only on a named run taken after the row's last commit",
+      "sentence": "A LAND step is done only on a named run taken after the order's last commit, and a PROVE step only on a whole run of each tier it owes",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Test run landing",
       "decision": "DEC.DEVEX.WORKSPACE.328",
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Prove it before you say ready"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -12876,11 +13272,16 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "Every behaviour row an arc changes is shown on its preview, before and after, in the words of the person it is for",
+      "sentence": "Every behaviour a change alters is shown on its deliverable's page, before and after, in the words of the person it is for",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc specification",
       "decision": "DEC.DEVEX.WORKSPACE.329",
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The pages of a workstream"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -12900,7 +13301,7 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "Before a pull request, each entry that changes behaviour has its book line read against the landed code, and the verdict goes in the tiers pass's report",
+      "sentence": "Before a pull request, each entry that changes behaviour has its book line read against the landed code, and the verdict goes in the proof",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Design beside the code",
       "decision": "DEC.DEVEX.WORKSPACE.330",
@@ -12908,7 +13309,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Design beside the code"
+          "heading": "Prove it before you say ready"
         },
         {
           "plugin": "spn-devex",
@@ -12924,7 +13325,7 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "Each arc reports what its orders cost and how many rows were rework, split into what ideation missed and what a later answer of yours asked for",
+      "sentence": "Each change reports what its orders cost and how many steps were rework, split into what ideation missed and what a later answer of yours asked for",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc cost and rework",
       "decision": "DEC.DEVEX.WORKSPACE.331",
@@ -12933,6 +13334,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/function/ideate.md",
           "heading": "How a first proposal is shaped"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Prove it before you say ready"
         },
         {
           "plugin": "spn-devex",
@@ -13089,7 +13495,7 @@
         "skill": "spn-devex/deliver"
       },
       "class": "stated in a skill",
-      "sentence": "spnutils and the plugin ship on their own trains, so Support 5.50.0 goes out first and plugins 0.89.0 after it",
+      "sentence": "spnutils and the plugin ship on their own trains, so a change to a file both read ships in the tool first and in the plugins after it",
       "chapter": "04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
       "heading": "State file nodes",
       "decision": null,
@@ -13291,7 +13697,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "Every workstream folder carries a number, assigned once in creation order",
+      "sentence": "Every workstream carries a number, assigned once in creation order",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Workstream numbers",
       "decision": null,
@@ -13323,7 +13729,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "The records, the number and the usage lines"
         },
         {
           "plugin": "spn-devex",
@@ -13378,6 +13784,11 @@
       "restated": [
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "What an order changes, as patch entries"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
           "heading": "The rules this step holds"
         }
@@ -13390,11 +13801,16 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "A surprise in the tiers comes back to you as a card, with the rows it holds, and is never fixed quietly in code",
+      "sentence": "A surprise in the tiers comes back to you as a question, with the orders it holds, and is never fixed quietly in code",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Design beside the code",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A changed decision"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/execute/SKILL.md",
@@ -13409,7 +13825,7 @@
         "check": "test-run"
       },
       "class": "checked",
-      "sentence": "A whole-repository gate is a cycle, and it is run at named points rather than per arc",
+      "sentence": "A whole-repository gate is a cycle, and it is run at named points rather than per order",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc cuts and names",
       "decision": null,
@@ -13422,7 +13838,7 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "A row that names one file for a change touching four is not a row",
+      "sentence": "An order that names one file for a change touching four is not an order",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Row surfaces",
       "decision": null,
@@ -13441,7 +13857,7 @@
         "check": "test-run"
       },
       "class": "checked",
-      "sentence": "The last row of any arc re-runs the checks the earlier rows moved",
+      "sentence": "The last order of a change re-runs the checks the earlier ones moved",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Row surfaces",
       "decision": null,
@@ -13454,7 +13870,7 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "The preview and each sample have a status, and you can read it without opening the arc",
+      "sentence": "You can read where each proposal stands without opening it",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc specification",
       "decision": null,
@@ -13486,7 +13902,7 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "Where a change must be seen to be judged, you see one real before-and-after on the arc's preview and say yes before any order goes out",
+      "sentence": "Where a change must be seen to be judged, you see one real before-and-after on the page and say yes before any order goes out",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Order rules",
       "decision": null,
@@ -13505,7 +13921,7 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "A brief is in the light form: the files to change, the one rule they follow, and the row's acceptance",
+      "sentence": "A brief is in the light form: the files to change, the one rule they follow, and the acceptance",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Order rules",
       "decision": null,
@@ -13581,7 +13997,7 @@
         "check": "stop"
       },
       "class": "checked",
-      "sentence": "Writing `Q<n>` asserts that the card is on the approach page",
+      "sentence": "Writing `Q<n>` asserts that the record exists",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "When arcs exist",
       "decision": null,
@@ -13594,9 +14010,9 @@
         "check": "workstream-owner"
       },
       "class": "checked",
-      "sentence": "Every file in a workstream has one owner, a script or the agent",
+      "sentence": "Every file has one owner, a script or the agent",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "File ownership",
+      "heading": "Workstream data files",
       "decision": null,
       "restated": []
     },
@@ -13633,7 +14049,7 @@
       "class": "checked",
       "sentence": "The `workstream` commands are the only writers of what a script owns",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "The commands",
+      "heading": "Workstream data files",
       "decision": null,
       "restated": []
     },
@@ -13644,7 +14060,7 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "A suggestion is written to `suggestions.jsonl` when it is raised, by `workstream decision raise --kind SUGGESTION`, moved on by `decision state set` and reworded by `decision edit`",
+      "sentence": "A suggestion is recorded when it is raised, by `workstream decision raise --kind SUGGESTION`, and moved on by `decision answer`, `drop` or `state set`",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Suggestion records",
       "decision": null,
@@ -13703,7 +14119,7 @@
       "class": "checked",
       "sentence": "A card is a `div` with the class `sds-open`, wrapping an `h4` whose `id` is its number",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "Instructions recorded first",
+      "heading": "Instructions recorded first, in the old shape",
       "decision": null,
       "restated": []
     },
@@ -13714,7 +14130,7 @@
         "check": "stop"
       },
       "class": "checked",
-      "sentence": "The approach page, the arc and the notes all say what is about to happen",
+      "sentence": "The pages and the orders both say what is about to happen",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Current documents",
       "decision": null,
@@ -13727,7 +14143,7 @@
         "check": "stop"
       },
       "class": "checked",
-      "sentence": "An arc reaching LANDED brings the page current in the same sitting",
+      "sentence": "A change reaching LANDED brings its pages current in the same sitting",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Current documents",
       "decision": null,
@@ -13807,7 +14223,7 @@
         "check": "stop"
       },
       "class": "checked",
-      "sentence": "An answer lands in the card and the arc in the same turn, and in a preview only where the preview shows that card",
+      "sentence": "An answer lands in the record and in the page that states it in the same turn, and in a sample only where the sample shows that card",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "When cards apply",
       "decision": null,
@@ -13890,7 +14306,7 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "A `RUNNING` arc that you reshape stops before it goes on",
+      "sentence": "Work that you reshape stops before it goes on",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Prompts during arcs",
       "decision": null,
@@ -13935,7 +14351,7 @@
         "check": "stop"
       },
       "class": "checked",
-      "sentence": "The handover is written into the arc AND given in the reply, as markdown, once, as the turn's last message",
+      "sentence": "The handover is written into the workstream's record AND given in the reply, as markdown, once, as the turn's last message",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Mid-work handover",
       "decision": null,
@@ -13943,7 +14359,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "A check at the end of a turn speaks once, and only about this window's work"
+          "heading": "The handover"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A check at the end of a turn speaks once, and only about this window's work, in the old shape"
         }
       ]
     },
@@ -13954,11 +14375,17 @@
         "check": "stop"
       },
       "class": "checked",
-      "sentence": "The block has nine labelled lines, in this order",
+      "sentence": "The block has labelled lines, in a fixed order",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Mid-work handover",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The handover"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.395",
@@ -13982,7 +14409,7 @@
       "class": "checked",
       "sentence": "A folder moved by hand removes nothing, so the gate refuses it while the set is on disk",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "Closing a workstream",
+      "heading": "Closing a workstream, in the old shape",
       "decision": null,
       "restated": [
         {
@@ -14029,7 +14456,7 @@
         "skill": "spn-devex/bootstrap"
       },
       "class": "stated in a skill",
-      "sentence": "Only a repository whose world has a realization carries claims; every other world writes its configuration as empty",
+      "sentence": "Only a repository whose world has a realization carries claims; every other world declares its world and its name, and nothing else",
       "chapter": "04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
       "heading": "Claims need realization",
       "decision": null,
@@ -14110,7 +14537,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "Every construct the pocket holds is linked from the Concept page",
+      "sentence": "Every construct page of the site is linked from the Concept page",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
       "heading": "Overview as Concept page",
       "decision": null,
@@ -14446,7 +14873,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Kinds of go",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Which words move what"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.426",
@@ -14459,7 +14892,13 @@
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Kinds of go",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Which words move what"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.427",
@@ -14487,7 +14926,7 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "When one row waits on something, the agent carries on with every row that does not depend on it",
+      "sentence": "When one order waits on something, the agent carries on with every order that does not depend on it",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Order ids",
       "decision": null,
@@ -14590,11 +15029,17 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "Before an arc is stamped `LANDED`, every suggestion it raised is decided, parked or dropped",
+      "sentence": "Before a change is stamped `LANDED`, every suggestion it raised is answered, parked or dropped",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Suggestion records",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A card is only for what the rules leave open"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.436",
@@ -14846,7 +15291,7 @@
       "class": "checked",
       "sentence": "The approach page reads `DONE` before its folder moves to `closed/`",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "Retirement is close-or-graduate",
+      "heading": "Retirement is close-or-graduate, in the old shape",
       "decision": null,
       "restated": []
     },
@@ -14904,11 +15349,16 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "The go's scope runs as one set of passes, derived by `workstream go write` from the scope's sheets and the measured times",
+      "sentence": "The plan runs as one set of passes, derived by `workstream go plan` from the open orders",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Drift and the passes",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The plan, drift and the passes"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -14928,7 +15378,7 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "The plan is written only by `go write`, into the lead arc's `go.json`, and it never appears on a preview or on the approach page",
+      "sentence": "The plan is derived each time it is asked for, and it never appears on a page",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Design beside the code",
       "decision": null,
@@ -14936,7 +15386,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Design beside the code"
+          "heading": "The plan, drift and the passes"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Design beside the code, in the old shape"
         },
         {
           "plugin": "spn-devex",
@@ -14952,7 +15407,7 @@
         "check": "pretooluse"
       },
       "class": "checked",
-      "sentence": "A helper is briefed only from a part of the plan",
+      "sentence": "A helper is briefed only from its order",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Design beside the code",
       "decision": null,
@@ -14960,7 +15415,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Design beside the code"
+          "heading": "An order is one delegated execution, and every order follows the same rules"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Design beside the code, in the old shape"
         }
       ]
     },
@@ -14979,7 +15439,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Design beside the code"
+          "heading": "Prove it before you say ready"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Design beside the code, in the old shape"
         }
       ]
     },
@@ -14998,12 +15463,22 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Design beside the code"
+          "heading": "A changed decision"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Design beside the code, in the old shape"
         },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "New work by arc state"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": ""
         },
         {
           "plugin": "spn-devex",
@@ -15019,7 +15494,7 @@
         "check": "pretooluse"
       },
       "class": "checked",
-      "sentence": "A held part is refused by the launch check until the plan is derived again",
+      "sentence": "A held order does not run until its hold is taken off",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Design beside the code",
       "decision": null,
@@ -15027,7 +15502,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Design beside the code"
+          "heading": "A changed decision"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Design beside the code, in the old shape"
         }
       ]
     },
@@ -15038,11 +15518,16 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "A row lands once every entry it holds sits in a landed part, and a code row lands on the full run",
+      "sentence": "An order lands once every one of its steps is done or dropped with a reason, and its LAND step rests on a named run",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "After the go",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Prove it before you say ready"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -15062,11 +15547,16 @@
         "check": "stop"
       },
       "class": "checked",
-      "sentence": "A turn that ends with a part ready to start or a report waiting to be folded, and no question open to you, is told the next step",
+      "sentence": "A turn that ends with a step ready or a report waiting to be folded, and no question open to you, is told the next step",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "After the go",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Pause, hold and stop"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -15081,11 +15571,16 @@
         "check": "split-plan"
       },
       "class": "checked",
-      "sentence": "`workstream close` runs the close gate, and the gate also refuses while `go check` finds anything or a part of the plan has not landed",
+      "sentence": "`workstream close` runs the close gate, and the gate refuses while anything the workstream holds is not accounted for",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Retirement is close-or-graduate",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Close a workstream"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -15205,7 +15700,7 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "A part or a row that waits on something outside the window reads waiting on, and is never named as ready",
+      "sentence": "An order that waits on something outside the window is held with that reason, and is never named as ready",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "After the go",
       "decision": "DEC.DEVEX.WORKSPACE.469",
@@ -15224,7 +15719,7 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "A code part added after a repository's full run has landed opens a second full run",
+      "sentence": "Code added after a repository's full run has landed takes a second full run",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "After the go",
       "decision": null,
@@ -15254,7 +15749,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "A suggestion is taken up by an arc only through the command that records it",
+      "sentence": "A suggestion is taken up only through the command that records it",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "End-of-turn checks",
       "decision": null,
@@ -15275,7 +15770,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "A check at the end of a turn speaks once, and only about this window's work"
+          "heading": "The handover"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A check at the end of a turn speaks once, and only about this window's work, in the old shape"
         }
       ]
     },
@@ -15286,9 +15786,9 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "Every workspace command takes one address form, and a card is settled by one command",
+      "sentence": "Every workspace command takes one address form, and a decision is settled by one command",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "The commands",
+      "heading": "Workstream data files",
       "decision": null,
       "restated": [
         {
@@ -15305,9 +15805,9 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "Every write of a `workstream` command commits what it wrote in `.spndevex`, and `report write` lands the row",
+      "sentence": "Every write of a `workstream` command commits what it wrote",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "The commands",
+      "heading": "Workstream data files",
       "decision": null,
       "restated": [
         {
@@ -15324,7 +15824,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A refusal to land, to write a sheet or to write the plan names every fault it finds, and a run lands a row when its tree is the commit's tree",
+      "sentence": "A refusal names every fault it finds, and a run proves a change when its tree is the commit's tree",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Test run landing",
       "decision": null,
@@ -15362,7 +15862,7 @@
         "check": "child-size"
       },
       "class": "checked",
-      "sentence": "A helper searches with `grep` in Bash, and its size stop is sized from the entries its part holds",
+      "sentence": "A helper searches with `grep` in Bash, and its size stop is sized from the entries it holds",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Order rules",
       "decision": null,
@@ -15475,7 +15975,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The workstream is kept as data, and every file has one owner"
+          "heading": "The records, the number and the usage lines"
         },
         {
           "plugin": "spn-devex",
@@ -15499,7 +15999,17 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "Close a workstream"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "The workstream is kept as data, and every file has one owner"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": ""
         },
         {
           "plugin": "spn-devex",
@@ -15542,7 +16052,17 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "The go's three phases"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "After the go, every moment names the next step"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": ""
         }
       ]
     },
@@ -15555,9 +16075,14 @@
       "class": "checked",
       "sentence": "A question is named `Q<n>` and a suggestion `S<n>`, with a capital letter, wherever a person reads it",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "The commands",
+      "heading": "Workstream data files",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The records, the number and the usage lines"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -15591,11 +16116,16 @@
         "check": "split-plan"
       },
       "class": "checked",
-      "sentence": "A suggestion belongs to an arc, as a card does, and the arc's sheet cites it",
+      "sentence": "A suggestion you take up rides a change, as any decision does",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Suggestion records",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A card is only for what the rules leave open"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -15610,11 +16140,16 @@
         "check": "split-plan"
       },
       "class": "checked",
-      "sentence": "A workstream closes only once every suggestion is decided, parked or dropped",
+      "sentence": "A workstream closes only once every suggestion is answered, parked or dropped",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Suggestion records",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Close a workstream"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -15715,6 +16250,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "A card is only for what the rules leave open"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A card is only for what the rules leave open, in the old shape"
         }
       ]
     },
@@ -15727,7 +16267,7 @@
       "class": "checked",
       "sentence": "Every workstream opens with its ideate arc and its follow-up arc, and the numbered build arcs sit between them",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "Arc cuts and names",
+      "heading": "Arc cuts and names, in the old shape",
       "decision": null,
       "restated": [
         {
@@ -15756,6 +16296,11 @@
         },
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "An order is one delegated execution, and every order follows the same rules, in the old shape"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/execute/SKILL.md",
           "heading": ""
         }
@@ -15768,11 +16313,16 @@
         "check": "test-run"
       },
       "class": "checked",
-      "sentence": "Suggestions decided after a close run as after-close batches, with no arc",
+      "sentence": "Suggestions decided after a close are never added to the closed workstream",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Suggestion records",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Close a workstream"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -15830,6 +16380,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "A card is only for what the rules leave open"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A card is only for what the rules leave open, in the old shape"
         }
       ],
       "line": {
@@ -15853,7 +16408,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "An order is one delegated execution, and every order follows the same rules"
+          "heading": "While a run is in flight"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": ""
         }
       ]
     },
@@ -15869,6 +16429,11 @@
       "heading": "Arc change sheet",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "What an order changes, as patch entries"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -15896,6 +16461,11 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "What an order changes, as patch entries"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "An arc keeps a change sheet, and only its commands write it"
         }
       ]
@@ -15912,6 +16482,11 @@
       "heading": "Arc change sheet",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "What an order changes, as patch entries"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -15936,6 +16511,11 @@
       "heading": "Suggestion records",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A window starts on the todo list"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -16040,6 +16620,11 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "What an order changes, as patch entries"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "An arc keeps a change sheet, and only its commands write it"
         },
         {
@@ -16093,7 +16678,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Drift and the passes"
+          "heading": "The plan, drift and the passes"
         },
         {
           "plugin": "spn-devex",
@@ -16114,7 +16699,7 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "The sheet holds what each case proves, and its code is written in the test passes, once the names are final",
+      "sentence": "A patch entry says what each case proves, and its code is written in the test passes, once the names are final",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Red-first tests",
       "decision": null,
@@ -16123,6 +16708,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "Red-first tests"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The go's three phases, in the old shape"
         },
         {
           "plugin": "spn-devex",
@@ -16172,7 +16762,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A page's or a unit's look is decided on the arc's preview before the go, and a Figma library, where one is kept, is drawn from the book beside the code passes, never from the built code after them",
+      "sentence": "A page's or a unit's look is decided on its Surface page before the go, and a Figma library, where one is kept, is drawn from the book beside the code passes, never from the built code after them",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Design beside the code",
       "decision": null,
@@ -16181,6 +16771,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "Design beside the code"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Design beside the code, in the old shape"
         },
         {
           "plugin": "spn-surface",
@@ -16263,11 +16858,16 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "Each arc state says what a new piece of work does, so no fix lands outside an arc",
+      "sentence": "Each change state says what a new piece of work does, so no fix lands outside a change",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "New work placement",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Placing something new"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -16330,11 +16930,16 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "While the shape is discussed, a find stays on the ideate arc, and no build arc opens until the ideate arc proposes it",
+      "sentence": "While the shape is discussed, a find stays on the page it belongs to, and no change opens until the decision it rests on is answered",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc cuts and names",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The pages of a workstream"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -16357,11 +16962,16 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "An arc that changes several pages of a surface, or gathers many finds shared as screenshots, keeps each page as a sample of its own under one index",
+      "sentence": "Work that changes several pages of a surface, or gathers many finds shared as screenshots, keeps each page as a sample of its own under its deliverable",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc specification",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Show it before you build it"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -16445,7 +17055,7 @@
       "class": "checked",
       "sentence": "A sheet entry, one a landed row holds included, may name the case ids its runner credits",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "Drift and the passes",
+      "heading": "Drift and the passes, in the old shape",
       "decision": null,
       "restated": [
         {
@@ -16579,7 +17189,7 @@
         "skill": "spn-devex/bootstrap"
       },
       "class": "stated in a skill",
-      "sentence": "An arc is created when its work starts, or with every one of its sections naming what it waits on; a workstream written from a layout opens all its arcs at once, and none of them is empty, because each section says what it still needs and what it waits for",
+      "sentence": "A page is created when its work starts, or with every one of its sections naming what it waits on; a workstream written from a layout opens all its pages at once, and none of them is empty, because each section says what it still needs and what it waits for",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Written from a layout",
       "decision": null,
@@ -16603,7 +17213,7 @@
         "skill": "spn-devex/bootstrap"
       },
       "class": "stated in a skill",
-      "sentence": "The layout data is the workstream's structure, kept in the plugin as data and read-only: its rounds, each round's sections and subsections, the views that start a round and the views that join it, the arcs, and the tree of where each arc lands; a change to it is a change to the book and the plugins, never to one workstream",
+      "sentence": "The layout data is the workstream's structure, kept in the plugin as data and read-only: its rounds, each round's sections and subsections, the views that start a round and the views that join it, the pages, and where each one lands; a change to it is a change to the book and the plugins, never to one workstream",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Written from a layout",
       "decision": null,
@@ -16722,7 +17332,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "Read a message before anything moves"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The reply while work runs shows what needs you, then what moved"
         },
         {
           "plugin": "spn-devex",
@@ -16751,6 +17366,11 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "The handover"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "A decision lives on its arc, a handover names where, and a sample follows its standard"
         },
         {
@@ -16772,11 +17392,16 @@
         "skill": "spn-devex/ideate"
       },
       "class": "stated in a skill",
-      "sentence": "A sample follows what it depends on: an edit checks it against the current standard for its kind first, and a standard that lands under it puts a row on the arc to re-cut it",
+      "sentence": "A sample follows what it depends on: an edit checks it against the current standard for its kind first, and a standard that lands under it adds a step that makes it again",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc specification",
       "decision": "DEC.DEVEX.WORKSPACE.546",
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Show it before you build it"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -16811,6 +17436,11 @@
       "heading": "The surface preview",
       "decision": "DEC.DEVEX.WORKSPACE.547",
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Show it before you build it"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -16871,7 +17501,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "The artifacts pocket — concept, overview, construct page"
+          "heading": "What a site holds — concept, overview, construct page"
         },
         {
           "plugin": "spn-devex",
@@ -16895,7 +17525,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "The artifacts pocket — concept, overview, construct page"
+          "heading": "What a site holds — concept, overview, construct page"
         },
         {
           "plugin": "spn-devex",
@@ -16951,7 +17581,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "The artifacts pocket — concept, overview, construct page"
+          "heading": "What a site holds — concept, overview, construct page"
         },
         {
           "plugin": "spn-devex",
@@ -16967,15 +17597,20 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "`public/` is self-contained",
+      "sentence": "A page of a public site links to no seat file",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "What the pocket holds",
+      "heading": "What a site holds",
       "decision": null,
       "restated": [
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "The artifacts pocket — concept, overview, construct page"
+          "heading": "What a site holds — concept, overview, construct page"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/writing-a-page.md",
+          "heading": "A docs site is drawn, never written"
         }
       ]
     },
@@ -16984,15 +17619,15 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "`private/` may link into `public/`",
+      "sentence": "A private page may link to a public one",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "What the pocket holds",
+      "heading": "What a site holds",
       "decision": null,
       "restated": [
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
-          "heading": "The artifacts pocket — concept, overview, construct page"
+          "heading": "What a site holds — concept, overview, construct page"
         }
       ]
     },
@@ -17049,7 +17684,7 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "While an arc changes the agent's own tools, the agent and its helpers run those tools from the arc's branch source, and build, cut and test once at the end",
+      "sentence": "While a change edits the agent's own tools, the agent and its helpers run those tools from the branch source, and build, cut and test once at the end",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Drift and the passes",
       "decision": null,
@@ -17073,7 +17708,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "A page shown to the developer holds no placeholder and no empty section",
+      "sentence": "A page shown to you holds no placeholder and no empty section",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
       "heading": "Two writing passes",
       "decision": null,
@@ -17268,7 +17903,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/blocks.md",
-          "heading": "Every block has a rule"
+          "heading": "Figures, and when a section earns one"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/blocks.md",
+          "heading": "To be cut: the pages of an old workstream"
         },
         {
           "plugin": "spn-devex",
@@ -17601,7 +18241,7 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "From workstream 43 on, a workstream lives in two places, and each holds only what the other cannot",
+      "sentence": "A workstream lives in two places, and each holds only what the other cannot",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Shared and local places",
       "decision": null,
@@ -17631,7 +18271,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "Workstreams opened before 43 keep the old form until they close",
+      "sentence": "Nothing of an older shape is migrated",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Shared and local places",
       "decision": null,
@@ -17878,7 +18518,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A workstream's page, its approach and its arc pages, has the same reader as a repository's `docs/`, and it follows the same four rules whole",
+      "sentence": "A workstream's page, of every kind, has the same reader as a repository's `docs/`, and it follows the same four rules whole",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "A workstream page's reader",
       "decision": null,
@@ -17897,7 +18537,7 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "A workstream from 43 on has no zero padding, no stage folder and no committed index",
+      "sentence": "A workstream has no zero padding, no stage folder and no committed index",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Shared and local places",
       "decision": null,
@@ -17921,7 +18561,7 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "An arc is a slice of scope, not a repository",
+      "sentence": "A change is a slice of scope, not a repository",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Arc scope",
       "decision": null,
@@ -17972,11 +18612,16 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "An approval is a record on the arc, and only `arc approve` decides",
+      "sentence": "An approval is a record, and only its command writes it",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "People and reviewers",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Release"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -17991,7 +18636,7 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "A workstream's owner is `{login, id, since, by}`, and it grants nothing",
+      "sentence": "A workstream has one owner, and owning it grants nothing on a repository",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "The owner",
       "decision": null,
@@ -18080,7 +18725,7 @@
         "check": "workstream-state"
       },
       "class": "checked",
-      "sentence": "Every record says who decided and on what ground, and a record that says `AGENT` with no rule is refused",
+      "sentence": "Every record says who decided and on what ground, and a call the agent makes alone names the rule that settles it",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Who decides",
       "decision": null,
@@ -18152,6 +18797,11 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "The records, the number and the usage lines"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "A decision lives on its arc, a handover names where, and a sample follows its standard"
         }
       ]
@@ -18168,6 +18818,11 @@
       "heading": "Workstream KPIs",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Close a workstream"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -19097,7 +19752,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "A dashboard's Work section is five stat tiles and then the page's breakdown cards, and a workstream page shows five tiles",
+      "sentence": "A dashboard's Work section is five stat tiles and then the page's breakdown cards, and a workstream's pages show none",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "Goals and work",
       "decision": null,
@@ -19172,6 +19827,11 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "The records, the number and the usage lines"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "A decision lives on its arc, a handover names where, and a sample follows its standard"
         },
         {
@@ -19196,6 +19856,11 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "The records, the number and the usage lines"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "A decision lives on its arc, a handover names where, and a sample follows its standard"
         },
         {
@@ -19217,6 +19882,11 @@
       "heading": "Workstream value",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The records, the number and the usage lines"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -19683,6 +20353,11 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "The pages of a workstream"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "The approach page stays current, and part of it is produced"
         },
         {
@@ -19707,12 +20382,17 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/decision-cards.md",
-          "heading": "The card"
+          "heading": "The old shape, until 042 closes"
         },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workspace.md",
           "heading": "The two gates a workstream carries"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The records, the number and the usage lines"
         },
         {
           "plugin": "spn-devex",
@@ -19961,6 +20641,16 @@
         },
         {
           "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A card is only for what the rules leave open, in the old shape"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "A card is only for what the rules leave open, in the old shape"
+        },
+        {
+          "plugin": "spn-devex",
           "path": "skills/ideate/SKILL.md",
           "heading": "What you put to the developer, and what is yours"
         },
@@ -20001,7 +20691,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "An order is one delegated execution, and every order follows the same rules"
+          "heading": "Prove it before you say ready"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "An order is one delegated execution, and every order follows the same rules, in the old shape"
         },
         {
           "plugin": "spn-devex",
@@ -20036,6 +20731,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "An order is one delegated execution, and every order follows the same rules"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "An order is one delegated execution, and every order follows the same rules, in the old shape"
         }
       ],
       "line": {
@@ -20069,7 +20769,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "An order is one delegated execution, and every order follows the same rules"
+          "heading": "Prove it before you say ready"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "An order is one delegated execution, and every order follows the same rules, in the old shape"
         },
         {
           "plugin": "spn-devex",
@@ -20452,9 +21157,9 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "An area is drawn by the site type from records, by `DSArtifactSite`, and it is never stored in a dataset or a bundle",
+      "sentence": "A site's group of pages for one record is drawn by the site type from records, by `DSArtifactSite`, and it is never stored in a dataset or a bundle",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-      "heading": "Drawn areas",
+      "heading": "Drawn groups",
       "decision": null,
       "restated": [
         {
@@ -20581,7 +21286,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The workstreams of the devex repository are records of a known dataset"
+          "heading": "The records, the number and the usage lines"
         },
         {
           "plugin": "spn-devex",
@@ -20949,7 +21654,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "A workstream works on one branch per repository"
+          "heading": "Prove it before you say ready"
         }
       ]
     },
@@ -21118,7 +21823,7 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "An approved proposal becomes detailed patches at once, execution runs in batches, and status is read from the rows",
+      "sentence": "An approved proposal becomes detailed patches at once, execution runs in batches, and status is read from the records",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Instructions recorded first",
       "decision": "DEC.DEVEX.WORKSPACE.762",
@@ -21166,6 +21871,11 @@
       "heading": "One folder writer",
       "decision": "DEC.DEVEX.WORKSPACE.764",
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/blocks.md",
+          "heading": "The site owns the layout, and you own the words"
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/build/SKILL.md",
@@ -21337,7 +22047,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "What an order changes, as patch entries"
         },
         {
           "plugin": "spn-devex",
@@ -21355,9 +22065,14 @@
       "class": "stated in a skill",
       "sentence": "A bookkeeping command never changes a file in a worktree",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-      "heading": "Arc change sheet",
+      "heading": "Order patch entries",
       "decision": "DEC.DEVEX.WORKSPACE.774",
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "What an order changes, as patch entries"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -21415,7 +22130,7 @@
         "check": "test-run"
       },
       "class": "checked",
-      "sentence": "A go's plan carries three phases, build and iterate, the review rounds and the final, and every part of it names its phase",
+      "sentence": "A go carries three phases, build and iterate, the review rounds and the final, and every run names the phase it belongs to",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "The go's three phases",
       "decision": null,
@@ -21439,6 +22154,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "The go's three phases"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The go's three phases, in the old shape"
         },
         {
           "plugin": "spn-devex",
@@ -21477,12 +22197,17 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "The go's three phases"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "The life of an arc, and every file it touches"
         },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The go's three phases"
+          "heading": "The go's three phases, in the old shape"
         },
         {
           "plugin": "spn-devex",
@@ -21512,6 +22237,11 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
           "heading": "An order is one delegated execution, and every order follows the same rules"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "An order is one delegated execution, and every order follows the same rules, in the old shape"
         },
         {
           "plugin": "spn-devex",
@@ -21603,7 +22333,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Work is sized by its kind, and fixes gather into a round"
+          "heading": "Which words move what"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Work is sized by its kind, and fixes gather into a round, in the old shape"
         }
       ]
     },
@@ -21622,12 +22357,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "Read a message before anything moves"
         },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The go's three phases"
+          "heading": "Core first"
         },
         {
           "plugin": "spn-devex",
@@ -21656,7 +22391,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The go's three phases"
+          "heading": "Core first"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The go's three phases, in the old shape"
         },
         {
           "plugin": "spn-devex",
@@ -21706,11 +22446,16 @@
         "skill": "spn-devex/execute"
       },
       "class": "stated in a skill",
-      "sentence": "An arc that changes a dataset or a site adds a bump row and a deploy row to the final phase, after the code releases",
+      "sentence": "A change to a dataset or a site takes a version bump and a deploy in the final phase, after the code releases",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "The go's three phases",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": ""
+        },
         {
           "plugin": "spn-devex",
           "path": "skills/execute/SKILL.md",
@@ -21730,6 +22475,11 @@
       "heading": "Command grammar",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The records, the number and the usage lines"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -21757,6 +22507,11 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
+          "heading": "The records, the number and the usage lines"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
           "heading": "The commands"
         },
         {
@@ -21778,6 +22533,11 @@
       "heading": "Command grammar",
       "decision": null,
       "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The records, the number and the usage lines"
+        },
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
@@ -21881,7 +22641,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "The pages of a workstream"
         },
         {
           "plugin": "spn-devex",
@@ -21905,7 +22665,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "The pages of a workstream"
         },
         {
           "plugin": "spn-devex",
@@ -21948,7 +22708,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "The pages of a workstream"
         }
       ]
     },
@@ -21959,7 +22719,7 @@
         "check": "doc-check"
       },
       "class": "checked",
-      "sentence": "The one domain template carries the domain table, and a `###` under Proposed is one deliverable",
+      "sentence": "Each domain has a template of its own, and a `###` under Proposed is one deliverable",
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
       "heading": "Workstream pages",
       "decision": null,
@@ -21967,7 +22727,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "The pages of a workstream"
         }
       ]
     },
@@ -21986,7 +22746,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "The pages of a workstream"
         }
       ]
     },
@@ -22035,7 +22795,7 @@
         "skill": "spn-devex/test"
       },
       "class": "stated in a skill",
-      "sentence": "Heavy runs go one at a time on a machine, each holding the machine's lock",
+      "sentence": "Heavy runs go one at a time on a machine, and side by side only while you have said the machine is free",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Commits and helpers",
       "decision": null,
@@ -22157,7 +22917,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "Plan the orders"
         }
       ]
     },
@@ -22195,7 +22955,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "A window starts on the todo list"
         }
       ]
     },
@@ -22214,7 +22974,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "Read a message before anything moves"
         }
       ]
     },
@@ -22320,7 +23080,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "Close a workstream"
         },
         {
           "plugin": "spn-devex",
@@ -22354,7 +23114,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "Core first"
         },
         {
           "plugin": "spn-devex",
@@ -22378,7 +23138,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "Prove it before you say ready"
         },
         {
           "plugin": "spn-devex",
@@ -22402,7 +23162,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "The reply while work runs shows what needs you, then what moved"
         }
       ]
     },
@@ -22421,7 +23181,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "Shape the work"
         },
         {
           "plugin": "spn-devex",
@@ -22445,7 +23205,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "Shape the work"
         },
         {
           "plugin": "spn-devex",
@@ -22469,7 +23229,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "The new shape: the pages, the number, the patch entries and the usage lines"
+          "heading": "Release"
         }
       ]
     },
@@ -22557,7 +23317,7 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/blocks.md",
-          "heading": "Which block a content takes"
+          "heading": "The blocks, one by one"
         }
       ]
     },
@@ -22599,6 +23359,96 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/doc-sets.md",
           "heading": "Every page links one shared stylesheet, in one version"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.835",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "What a page says, to whom, and what it helps them decide is agreed before it is written",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "Page templates",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/writing-a-page.md",
+          "heading": "Writing a page — the runbook"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.836",
+      "level": "GUIDE",
+      "params": {},
+      "class": "guidance",
+      "sentence": "Every block is open to the writer of every page, and the content picks it by purpose",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+      "heading": "Block type guidance",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/blocks.md",
+          "heading": "The blocks, one by one"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.837",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "What is known is listed before the writing, and each item ends in the work",
+      "chapter": "04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
+      "heading": "Page templates",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-apps",
+          "path": "refs/support/data/datasets.md",
+          "heading": "Scenarios: a dataset is sized by the stories it plays"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/ui.md",
+          "heading": "Produces to"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/review-gates.md",
+          "heading": "Prove: a review and a proof before ready"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/docs/writing-a-page.md",
+          "heading": "The six steps"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The pages of a workstream"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/delivery-showcase.md",
+          "heading": "What a change to the design system owes the showcase"
         }
       ]
     },
@@ -29811,7 +30661,12 @@
         {
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/workstream.md",
-          "heading": "Design beside the code"
+          "heading": "Prove it before you say ready"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "Design beside the code, in the old shape"
         },
         {
           "plugin": "spn-devex",
@@ -32789,6 +33644,11 @@
           "plugin": "spn-apps",
           "path": "refs/support/data/datasets.md",
           "heading": "Codes, places and one writer"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/artifacts.md",
+          "heading": "The entry, the source and the build"
         },
         {
           "plugin": "spn-devex",
@@ -38473,7 +39333,7 @@
         "skill": "spn-product/review"
       },
       "class": "stated in a skill",
-      "sentence": "A page is reviewed in the workspace repository by the deciders the organization model seats for its area.",
+      "sentence": "A page is reviewed in the workspace repository by the deciders the organization model seats for its function.",
       "chapter": "04-capabilities/02-support/01-product/09-ships/01-ships.md",
       "heading": "Page review",
       "decision": null,
@@ -50721,6 +51581,11 @@
       "decision": null,
       "restated": [
         {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/lenses/ui.md",
+          "heading": "Produces to"
+        },
+        {
           "plugin": "spn-surface",
           "path": "refs/support/surface/delivery-showcase.md",
           "heading": "What a change to the design system owes the showcase"
@@ -56203,6 +57068,11 @@
           "plugin": "spn-surface",
           "path": "refs/support/surface/site-patterns.md",
           "heading": "The kinds of page, by level — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/review/SKILL.md",
+          "heading": "Close"
         }
       ]
     },

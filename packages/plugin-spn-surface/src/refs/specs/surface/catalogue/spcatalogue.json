@@ -377,7 +377,7 @@
         "code": "CONTAINERS",
         "description": "the sections of a page, each built by `DSSectionContainer`, or by `DSFeatureGridSectionContainer` for a grid section",
         "definedIn": "[Site sections]",
-        "layoutCases": "a section's content kind is chosen first, and its case second: BESIDE puts the picture at the end side of the words (SPLIT_END), UNDER under them (MEDIA_BOTTOM), HEAD_ACROSS the head across the top with the items under it; a kind's case states only what differs from that"
+        "layoutCases": "a section's content kind is chosen first, and its case second: BESIDE puts the picture at the end side of the words (mediaPlacement END), UNDER under them (mediaPlacement BOTTOM), HEAD_ACROSS the head across the top with the items under it; a kind's case states only what differs from that"
       },
       "WIDGETS": {
         "code": "WIDGETS",
@@ -430,7 +430,7 @@
         "code": "CONTAINERS",
         "description": "the sections of a page, each built by `DSSectionContainer`, or by `DSFeatureGridSectionContainer` for a grid section; Hero is a doc page's head",
         "definedIn": "[Site sections]",
-        "layoutCases": "a section's content kind is chosen first, and its case second: BESIDE puts the picture at the end side of the words (SPLIT_END), UNDER under them (MEDIA_BOTTOM), HEAD_ACROSS the head across the top with the items under it; a kind's case states only what differs from that"
+        "layoutCases": "a section's content kind is chosen first, and its case second: BESIDE puts the picture at the end side of the words (mediaPlacement END), UNDER under them (mediaPlacement BOTTOM), HEAD_ACROSS the head across the top with the items under it; a kind's case states only what differs from that"
       },
       "WIDGETS": {
         "code": "WIDGETS",
@@ -485,7 +485,7 @@
         "code": "CONTAINERS",
         "description": "the sections of a page, each built by `DSSectionContainer`, or by `DSFeatureGridSectionContainer` for a grid section; BROWSE_SEARCH is the home's and the search's first section",
         "definedIn": "[Site sections]",
-        "layoutCases": "a section's content kind is chosen first, and its case second: BESIDE puts the picture at the end side of the words (SPLIT_END), UNDER under them (MEDIA_BOTTOM), HEAD_ACROSS the head across the top with the items under it; a kind's case states only what differs from that"
+        "layoutCases": "a section's content kind is chosen first, and its case second: BESIDE puts the picture at the end side of the words (mediaPlacement END), UNDER under them (mediaPlacement BOTTOM), HEAD_ACROSS the head across the top with the items under it; a kind's case states only what differs from that"
       },
       "WIDGETS": {
         "code": "WIDGETS",

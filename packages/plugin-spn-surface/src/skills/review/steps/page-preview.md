@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "The surface preview",
-        "seen": "c5a058ac"
+        "seen": "ca50b868"
       }
     ]
   }
@@ -23,7 +23,7 @@
 
 Read this when the developer asks to review the pages of a site or an app, such as the SaaS Plane site or the hiring demo site, and only once the app's design language exists. Before it exists there is nothing for a page to follow, so the review is of the design language, on the arc's page (`steps/design-language.md`).
 
-A surface preview is a Markdown page, written from the surface template of its kind: `templates/artifacts/surface/{app,flow,home,language,module,screen,unit}-template.md`. It draws its screens with `::surface-screen` and `::surface-tree` from the page's tree, so the preview is the render and never a second copy of it.
+A surface preview is a Markdown page, written from the surface template of its kind: `templates/artifacts/surface/{app,flow,home,module}-template.md`; a language, a unit and a screen page are generated and have no template. It draws its screens with `::surface-screen` and `::surface-tree` from the page's tree, so the preview is the render and never a second copy of it.
 
 ## The order
 

@@ -126,10 +126,6 @@
       "signature": "spnutils data asset list [options] <dataset>"
     },
     {
-      "command": "data asset remove",
-      "signature": "spnutils data asset remove [options] <dataset> <id>"
-    },
-    {
       "command": "data asset update",
       "signature": "spnutils data asset update [options] <dataset> <id>"
     },

@@ -13,7 +13,7 @@ description: Carry out a go. Use the moment the developer gives the go - on a wo
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "cf29cedd"
+        "seen": "a4e41172"
       }
     ]
   }
@@ -78,9 +78,9 @@ A helper told to write a page writes it by [`refs/devex/workspace/docs/writing-a
 - **Every order states three things, in its own words** (`RULE.DEVEX.WORKSPACE.226` · MUST · skill:spn-devex/execute)
 - **A whole tier is a state, and no run is made to reach it** (`RULE.DEVEX.WORKSPACE.245` · MUST · skill:spn-devex/execute)
 - **What a change owes the documents is set by its kind, and the agent reads the kind before it writes a line of the book** (`RULE.DEVEX.WORKSPACE.306` · MUST · skill:spn-devex/execute)
-- **Before a pull request, each entry that changes behaviour has its book line read against the landed code, and the verdict goes in the tiers pass's report** (`RULE.DEVEX.WORKSPACE.330` · MUST · skill:spn-devex/execute)
-- **Each change reports what its orders cost and how many steps were rework, split into what ideation missed and what a later answer of the developer's asked for** (`RULE.DEVEX.WORKSPACE.331` · MUST · skill:spn-devex/execute)
-- **A surprise in the tiers comes back to the developer as a question, with the orders it holds, and is never fixed quietly in code** (`RULE.DEVEX.WORKSPACE.360` · MUST · skill:spn-devex/execute)
+- **Before a pull request, each entry that changes behaviour has its book line read against the landed code, and the verdict goes in the proof** (`RULE.DEVEX.WORKSPACE.330` · MUST · skill:spn-devex/execute)
+- **Each change reports what its orders cost and how many steps were rework, split into what ideation missed and what a later answer of yours asked for** (`RULE.DEVEX.WORKSPACE.331` · MUST · skill:spn-devex/execute)
+- **A surprise in the tiers comes back to you as a question, with the orders it holds, and is never fixed quietly in code** (`RULE.DEVEX.WORKSPACE.360` · MUST · skill:spn-devex/execute)
 - **A brief is in the light form: the files to change, the one rule they follow, and the acceptance** (`RULE.DEVEX.WORKSPACE.367` · MUST · skill:spn-devex/execute)
 - **An order states its acceptance as named behaviour ids, and never as a count of a whole tier** (`RULE.DEVEX.WORKSPACE.368` · MUST · skill:spn-devex/execute)
 - **An order takes no baseline of its own where a run on the same commit exists** (`RULE.DEVEX.WORKSPACE.369` · MUST · skill:spn-devex/execute)
@@ -89,16 +89,16 @@ A helper told to write a page writes it by [`refs/devex/workspace/docs/writing-a
 - **When one order waits on something, the agent carries on with every order that does not depend on it** (`RULE.DEVEX.WORKSPACE.428` · MUST · skill:spn-devex/execute)
 - **A fix you ask for now is done now** (`RULE.DEVEX.WORKSPACE.431` · MUST · skill:spn-devex/execute)
 - **No handover is given while a child the window launched has no report** (`RULE.DEVEX.WORKSPACE.448` · MUST · skill:spn-devex/execute)
-- **The go's scope runs as one set of passes, derived by `workstream go write` from the scope's sheets and the measured times** (`RULE.DEVEX.WORKSPACE.455` · MUST · skill:spn-devex/execute)
+- **The plan runs as one set of passes, derived by `workstream go plan` from the open orders** (`RULE.DEVEX.WORKSPACE.455` · MUST · skill:spn-devex/execute)
 - **The plan is derived each time it is asked for, and it never appears on a page** (`RULE.DEVEX.WORKSPACE.456` · MUST · skill:spn-devex/execute)
 - **A change to what is being built runs as five steps, and the plan never carries on with work you have just changed** (`RULE.DEVEX.WORKSPACE.459` · MUST · skill:spn-devex/execute)
 - **An order lands once every one of its steps is done or dropped with a reason, and its LAND step rests on a named run** (`RULE.DEVEX.WORKSPACE.461` · MUST · skill:spn-devex/execute)
 - **An order that waits on something outside the window is held with that reason, and is never named as ready** (`RULE.DEVEX.WORKSPACE.469` · MUST · skill:spn-devex/execute)
-- **A code part added after a repository's full run has landed opens a second full run** (`RULE.DEVEX.WORKSPACE.470` · MUST · skill:spn-devex/execute)
+- **Code added after a repository's full run has landed takes a second full run** (`RULE.DEVEX.WORKSPACE.470` · MUST · skill:spn-devex/execute)
 - **Closing a workstream runs a retrospective that raises a suggestion for each pattern it finds** (`RULE.DEVEX.WORKSPACE.483` · MUST · skill:spn-devex/execute)
 - **A go plans from a map of the workspace's own repositories, derived from their files on every plan and kept nowhere** (`RULE.DEVEX.WORKSPACE.508` · MUST · skill:spn-devex/execute)
 - **The devex plugin stays stack-agnostic: it asks the plugin that serves each repository's world for that world's passes** (`RULE.DEVEX.WORKSPACE.509` · MUST · skill:spn-devex/execute)
-- **The sheet holds what each case proves, and its code is written in the test passes, once the names are final** (`RULE.DEVEX.WORKSPACE.510` · MUST · skill:spn-devex/execute)
+- **A patch entry says what each case proves, and its code is written in the test passes, once the names are final** (`RULE.DEVEX.WORKSPACE.510` · MUST · skill:spn-devex/execute)
 - **Every new case is shown failing on the base before the code it proves, and it fails for the right reason** (`RULE.DEVEX.WORKSPACE.511` · MUST · skill:spn-devex/execute)
 - **Five things an order never does, and every brief says so** (`RULE.DEVEX.WORKSPACE.515` · MUST · skill:spn-devex/execute)
 - **The go on a workstream written from a layout is refused while any section is `PENDING`, or cites a decision newer than the section itself, and the refusal names each such section** (`RULE.DEVEX.WORKSPACE.542` · MUST · skill:spn-devex/execute)
