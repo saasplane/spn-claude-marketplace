@@ -199,12 +199,14 @@ console.log("\n=== a check that finds nothing → recorded without work");
   const root = current("nothing-to-do");
   const [one] = standings(root, MIGRATIONS);
   ok("001 has nothing to do where the workstream is kept as data", one.state === "nothing to do", one.state);
-  ok("the window's start says so in one line, naming the command that records it",
-    windowStartLines(root, MIGRATIONS).join("\n") === "- 001, 002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012: the check finds nothing in the old shape — `spn-devex plugin migration write 001 002 003 004 005 006 007 008 009 010 011 012` records it, with nothing to do.",
-    windowStartLines(root, MIGRATIONS).join("\n"));
+  ok("a workspace with no ledger and nothing in an old shape is told of no migration: it started in the current one",
+    windowStartLines(root, MIGRATIONS).length === 0, windowStartLines(root, MIGRATIONS).join("\n"));
   const applied = applyMigrations(root, MIGRATIONS, ["001"]);
   const line = JSON.parse(readFileSync(ledgerOf(root), "utf8").trim());
   ok("writing it records it with nothing to do", applied.code === 0 && line.how === "nothing to do" && applied.out.join() === "001 · recorded · nothing to do", applied.out.join(" | "));
+  ok("once the ledger has begun, the rest are named in one line with the command that records them",
+    windowStartLines(root, MIGRATIONS).join("\n") === "- 002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012: the check finds nothing in the old shape — `spn-devex plugin migration write 002 003 004 005 006 007 008 009 010 011 012` records it, with nothing to do.",
+    windowStartLines(root, MIGRATIONS).join("\n"));
   const again = applyMigrations(root, MIGRATIONS, ["001"]);
   ok("writing it again says it is applied, and adds no line",
     again.code === 0 && /^001 · applied already/.test(again.out[0]) && readFileSync(ledgerOf(root), "utf8").trim().split("\n").length === 1, again.out.join(" | "));

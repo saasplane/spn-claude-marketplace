@@ -383,25 +383,24 @@ The acts run in 002, after 001 has made the product's repository. **Read that re
   packages/infra-platform-{spc}/      spn.infra.package.json   act 1
 
 {org}-{product}-ts/                 spn.devex.repo.json  { mtype: APPS, stack: TS, infra: { organization, platform } }
-  packages/  apps/  data/             from act 3
+  packages/  apps/  data/             from act 2
 ```
 
 | # | The act | The command | Why it sits here and not later |
 | --- | --- | --- | --- |
-| 1 | Declare the platform, in the estate repository | `spnutils infra scaffold platform <spc> --name "<Platform>" --ports <first>` | An app reads its platform's ports and hosts from this node. The first port is a multiple of 500 that no other platform on the machine holds |
-| 2 | Point the product at it | `infra.platform` in the product's `spn.devex.repo.json`, as a path beside `infra.organization`: `{ "package": "../<org>-infra/packages/infra-platform-<spc>", "version": null }` | No command sets this field yet, so it is the one line written by hand. The app scaffolds refuse without it |
-| 3 | The first module, and its contract written | `spnutils apps scaffold kind module-server -u <code> -c <CODE> --name "<Module>"` | It writes the module's contract package too, so never scaffold `contract` first: the module's scaffold then refuses. Write the contract now, generate its validators, its API description and its client, and leave the service's folder as scaffolded until act 8. `<code>` is the module's four letters, `<CODE>` the same in capitals |
-| 4 | Its web module, and its pages designed and written | `spnutils apps scaffold kind module-web -u <code> -c <CODE> --name "<Module>"` | It pins the contract act 3 wrote |
-| 5 | The dataset the pages run on | `spnutils data dataset add <org>-<spc>-<name>` with its records, then `spnutils data validate` | The pages come before the service, so they read records checked against the contract |
-| 6 | Each web app the first build holds, never every app the concept names | `spnutils apps scaffold kind app-web -u <app> -c <XXXXW> --name "<App>" --categories <CATEGORY>` | The concept decides which apps exist. Scaffolding first is deciding by accident |
-| 7 | **The gate**, C.4: a person finishes each journey in the running pages | the domain plugin's run skill | No service is built before it (`RULE.DEVEX.FUNCTION.147` · MUST · skill:spn-devex/bootstrap) |
-| 8 | The module's service written, the app that mounts it, and a module only that app needs | `spnutils apps scaffold kind app-server -u api -c <XXXXS> --name "<Service>"`; `spnutils apps scaffold app-module <host app> -u <name> -c <CODE> --name "<Module>"` | The service goes behind the same client, so the pages stay. Then mount each module by one line, which no command writes: `{ moduleManager: new <CODE>RuntimeModuleManager() }` in the service's `src/index.ts`, the web module's pages in the web app's `src/modules/boot/entry/ui/components/AppRouter.tsx`, and each one's package in that app's `package.json` |
-| 9 | What the estate must know | `implement` in the estate repository: the legal name and country, the cloud and its home region, the platform's domain and its owner's email; then `spnutils infra validate` | These are choices and not accounts, and the layers refuse to come up while one is empty |
-| 10 | The provider keys | you name them and write each key empty; they fill the values | The provider registry fails fast at boot when a type or key is missing. A walk that ends in a running stack cannot defer this |
-| 11 | Bring the organization up, then the platform | `spnutils infra organization up --apply`, then `spnutils infra platform up <spc> --apply` | The platform layer reads what the organization layer wrote. `--plan` prints what it would do |
-| 12 | Register each app, run the stack, and say what they should see | `spnutils infra app up <package>`, then the domain plugin's run skill | This is the acceptance. The build ends on a platform that answers, not on a filled page |
+| 1 | Declare the platform, and point the product at it | in the estate repository: `spnutils infra scaffold platform <spc> --name "<Platform>" --ports <first> --product ../<org>-<product>-ts` | An app reads its platform's ports and hosts from this node, and the app scaffolds refuse a product that names no platform. `--product` writes `infra.platform` in the product's `spn.devex.repo.json`. The first port is a multiple of 500 that no other platform on the machine holds |
+| 2 | The first module, and its contract written | `spnutils apps scaffold kind module-server -u <code> -c <CODE> --name "<Module>"` | It writes the module's contract package too, so never scaffold `contract` first: the module's scaffold then refuses. Write the contract now, generate its validators, its API description and its client, and leave the service's folder as scaffolded until act 7. `<code>` is the module's four letters, `<CODE>` the same in capitals |
+| 3 | Its web module, and its pages designed and written | `spnutils apps scaffold kind module-web -u <code> -c <CODE> --name "<Module>"` | It pins the contract act 2 wrote |
+| 4 | The dataset the pages run on | `spnutils data dataset add <org>-<spc>-<name>` with its records, then `spnutils data validate` | The pages come before the service, so they read records checked against the contract |
+| 5 | Each web app the first build holds, never every app the concept names | `spnutils apps scaffold kind app-web -u <app> -c <XXXXW> --name "<App>" --categories <CATEGORY>` | The concept decides which apps exist. Scaffolding first is deciding by accident |
+| 6 | **The gate**, C.4: a person finishes each journey in the running pages | the domain plugin's run skill | No service is built before it (`RULE.DEVEX.FUNCTION.147` · MUST · skill:spn-devex/bootstrap) |
+| 7 | The module's service written, the app that mounts it, and a module only that app needs | `spnutils apps scaffold kind app-server -u api -c <XXXXS> --name "<Service>"`; `spnutils apps scaffold app-module <host app> -u <name> -c <CODE> --name "<Module>"` | The service goes behind the same client, so the pages stay. Then mount each module by one line, which no command writes: `{ moduleManager: new <CODE>RuntimeModuleManager() }` in the service's `src/index.ts`, the web module's pages in the web app's `src/modules/boot/entry/ui/components/AppRouter.tsx`, and each one's package in that app's `package.json` |
+| 8 | What the estate must know | `implement` in the estate repository: the legal name and country, the cloud and its home region, the platform's domain and its owner's email; then `spnutils infra validate` | These are choices and not accounts, and the layers refuse to come up while one is empty |
+| 9 | The provider keys | you name them and write each key empty; they fill the values | The provider registry fails fast at boot when a type or key is missing. A walk that ends in a running stack cannot defer this |
+| 10 | Bring the organization up, then the platform | `spnutils infra organization up --apply`, then `spnutils infra platform up <spc> --apply` | The platform layer reads what the organization layer wrote. `--plan` prints what it would do |
+| 11 | Register each app, run the stack, and say what they should see | `spnutils infra app up <package>`, then the domain plugin's run skill | This is the acceptance. The build ends on a platform that answers, not on a filled page |
 
-- **Which versions the first build stands on is said before act 3.** `--support-version <version>` pins one Support release; without it the scaffold writes the newest the registry has. On a machine that holds local builds, `spnutils apps pins switch --to local <repo>` uses one. A repository with a local pin is never pushed (`RULE.DEVEX.FUNCTION.143` · MUST · check:local-pin), so sharing waits for a registry release that holds what it uses.
+- **Which versions the first build stands on is said before act 2.** `--support-version <version>` pins one Support release; without it the scaffold writes the newest the registry has. On a machine that holds local builds, `spnutils apps pins switch --to local <repo>` uses one. A repository with a local pin is never pushed (`RULE.DEVEX.FUNCTION.143` · MUST · check:local-pin), so sharing waits for a registry release that holds what it uses.
 - **A later version is a small workstream of its own.** `spnutils apps pins switch --to registry <repo>@<version>` takes it, and the changelog between the two says what a breaking change asks for. A new module of SaaS Plane arrives this way, and the partner mounts it when they want it.
 - **A fault or a wish for SaaS Plane is written where it was met**, as a suggestion on the open workstream: the package, its version, what happened and what was expected. Give the partner those words to send. Never patch an installed package.
 - **Before the first push**, release the two estate packages with `spnutils infra release <package>`, organization first, and pin them by version in place of the paths.
@@ -435,11 +434,11 @@ The acts run in 002, after 001 has made the product's repository. **Read that re
 - **The dataset service is a later choice, never a default.** Do not add a `DSETS` row, or a database for it, at bootstrap. Offer it in the follow-ups, when the partner has data to keep outside git: the `DSETS` and `DSETW` rows at that level with `source: { package, version }`, and the level's database with its `datasets` schema, added through the `spn-infra` `implement` skill, tried locally before the cloud. Declared at the organization, it stands the organization's cluster and stack, which has a monthly cost the plan names before anything applies.
 
 - **A partner holds no marketplace checkout, and nothing has to be said about it.** The mode follows from where they are standing, so `spnutils repo agent-sync` wires the published source. Their plugins resolve from the published marketplace, and the book reaches them as a published rendering rather than a path they can open.
-- **Acts 10 to 12 are the acceptance.** A partner who has never seen this estate finishes the build, runs the local stack, and sees their platform answer. Anything short of that is a form somebody filled in.
-- **Act 11 goes through the CLI's own doors.** `infra organization up` and `infra platform up <spc>` are the commands, and `tofu apply` is never hand-run, locally or anywhere else.
+- **Acts 9 to 11 are the acceptance.** A partner who has never seen this estate finishes the build, runs the local stack, and sees their platform answer. Anything short of that is a form somebody filled in.
+- **Act 10 goes through the CLI's own doors.** `infra organization up` and `infra platform up <spc>` are the commands, and `tofu apply` is never hand-run, locally or anywhere else.
 - **Stop at the end of each act and say what it produced.** The developer is watching a workspace appear out of nothing, and a silent run of the whole build gives them nothing to correct.
 
-## Act 10 — the provider keys, and the pause while they are filled
+## Act 9 — the provider keys, and the pause while they are filled
 
 **This act is a hard stop, not a nicety.** The provider registry fails fast at boot when a type or a key is missing, so a build that ends in a running stack has to have asked for them.
 
@@ -456,7 +455,7 @@ The acts run in 002, after 001 has made the product's repository. **Read that re
 - **Confirm presence, never content.** The status command answers *is it set* without answering *what is it*, which is the only question you need.
 - **A key they choose to skip is an answer.** Say which family will refuse to boot, and let them decide. Do not fill one in, and do not invent a test value.
 
-## Act 11 — bring the layers up
+## Act 10 — bring the layers up
 
 The organization layer comes up once for each machine, and the platform layer reads what it wrote.
 
@@ -471,9 +470,9 @@ spnutils infra platform up <spc> --apply
 - **Stop after each and say what it produced.** A partner watching an estate appear has no way to tell a slow layer from a stuck one unless you say.
 - **A refusal here is information, not a blocker to work around.** Name what refused and what it was reading, and stop. An estate brought up by hand is an estate nothing can reason about afterwards.
 
-## Act 12 — run it, and say what they should see
+## Act 11 — run it, and say what they should see
 
-**Act 12 is the acceptance the build exists for.** Hand the run to the domain plugin's run skill, which owns how a platform of that stack starts.
+**Act 11 is the acceptance the build exists for.** Hand the run to the domain plugin's run skill, which owns how a platform of that stack starts.
 
 Then say, in plain words, what they are looking at:
 
@@ -491,7 +490,7 @@ Then say, in plain words, what they are looking at:
 
 1. **Mint the workspace** where `.spndevex/` is not yet the workspace's, with `spnutils workspace init <code> --name "<Name>" --github <org>`, the code and the name their team uses, and open a workstream with the subject `joining`.
 2. **Clone the repositories the estate declares**, each beside the others, and wire each with `spnutils repo agent-sync`, then `spnutils workspace agent-sync`.
-3. **Walk the sign-ins and the keys**: GitHub and the registry as the ground checks them, then the provider keys the team keeps, named and filled as act 10 says.
+3. **Walk the sign-ins and the keys**: GitHub and the registry as the ground checks them, then the provider keys the team keeps, named and filled as act 9 says.
 4. **Bring the local stack up from the pinned versions**, `spnutils infra organization up --apply`, then `spnutils infra platform up <spc> --apply`, and run it with the domain plugin's run skill.
 5. **Close on an onboarding read**: the vision, the concept, what is built, and where the newcomer's first task sits. Then close the joining workstream.
 

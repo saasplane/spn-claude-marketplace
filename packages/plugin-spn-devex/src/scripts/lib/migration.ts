@@ -136,7 +136,7 @@ export function applyLine(migration: Migration): string {
 
 /**
  * The lines the session-start event gives the agent, once: each pending migration and how it is
- * applied, each one with nothing to do, and a ledger that does not read. Empty where nothing waits.
+ * applied, each one with nothing to do where the ledger has begun, and a ledger that does not read. Empty where nothing waits.
  */
 export function windowStartLines(root: string, migrations: readonly Migration[]): string[] {
   const ledger = readLedger(root);
@@ -153,7 +153,9 @@ export function windowStartLines(root: string, migrations: readonly Migration[])
     for (const [at, step] of (migration.steps ?? []).entries()) lines.push(`  ${at + 1}. ${step}`);
   }
   const idle = standing.filter((item) => item.state === "nothing to do").map((item) => item.migration.id);
-  if (idle.length)
+  // A workspace with no ledger line and nothing in an old shape was made in the current one: it is told of no migration, and the first
+  // one that ever applies here records the earlier ones as it passes them.
+  if (idle.length && ledger.entries.length)
     lines.push(`- ${idle.join(", ")}: the check finds nothing in the old shape — \`spn-devex plugin migration write ${idle.join(" ")}\` ` +
       "records it, with nothing to do.");
   return lines;
