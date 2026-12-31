@@ -126,6 +126,13 @@ console.log("\n=== the commands write the dataset");
     && o2().dependsOn.join() === "51-O1" && o2().steps.map((s) => s.kind).join() === "WRITE,REVIEW,TEST,LAND", second.out);
   ok("[MKT.SCRIPTS.757] red: an order names its repository, a change the dataset holds and orders of its workstream", [ana("order", "add", changeId), ana("order", "add", "99", "--repo", "spn-y"), ana("order", "add", changeId, "--repo", "spn-y", "--after", "51-O9")].every((one) => one.code !== 0)
     && !existsSync(join(records, "workstreams-order", "51-O3.json")));
+  const picked = /Q(\d+)/.exec(ana("decision", "raise", "51", "--kind", "QUESTION", "--title", "Index store", "--words", "Where does the index live?").out)?.[1];
+  ana("decision", "answer", picked, "--words", "keep it beside the records", "--choice", "Beside the records");
+  ok("[MKT.SCRIPTS.762] green: the option a person chose is written on its decision", rec("workstreams-decision", picked).choice === "Beside the records", JSON.stringify(rec("workstreams-decision", picked)));
+  const unwanted = idOf(ana("change", "add", "51", "--reach", "EVERYONE", "--words", "a nightly rebuild", "--impact", "ADDITIVE").out, "change");
+  const droppedChange = ana("change", "drop", unwanted, "--reason", "the index builds on each write");
+  ok("[MKT.SCRIPTS.762] green: a change says who it is for, and a dropped one is DROPPED with its reason", droppedChange.code === 0 && rec("workstreams-change", unwanted).reach === "EVERYONE"
+    && rec("workstreams-change", unwanted).status === "DROPPED" && rec("workstreams-change", unwanted).reason === "the index builds on each write", droppedChange.out);
   const lined = ana("order", "step", "add", "51-O2", "--words", "one index for each record type", "--decision", decId);
   ok("[RULE.DEVEX.WORKSPACE.811] green: an approved line is a step of the order, with its words and its decision, before the review", lined.code === 0 && o2().steps[1].text === "one index for each record type" && o2().steps[1].decisionId === decId
     && o2().steps[1].kind === "WRITE" && o2().steps[1].status === "TODO" && o2().steps[2].kind === "REVIEW", lined.out);
@@ -186,8 +193,9 @@ console.log("\n=== the commands write the dataset");
   mkdirSync(join(root, "spn-x"), { recursive: true });
   const dry = ana("release", "ship", relId, "--version", "spn-x=1.0.0", "--dry-run");
   ok("[MKT.SCRIPTS.808] green: --dry-run names the spnutils commands in chain order and writes nothing", dry.code === 0 && dry.out.includes("would run · (in spn-x) spnutils apps version bump 1.0.0") && !existsSync(join(root, "spnutils.log")), dry.out);
-  const shipped = as("ana", { PATH: `${bin}:${process.env.PATH}` })("release", "ship", relId, "--version", "spn-x=1.0.0");
-  ok("[MKT.SCRIPTS.808] green: ship ran spnutils in the repository, bump then release", existsSync(join(root, "spnutils.log")) && readFileSync(join(root, "spnutils.log"), "utf8").trim().split("\n").join(" | ") === "spn-x apps version bump 1.0.0 | spn-x apps release", shipped.out);
+  const shipped = as("ana", { PATH: `${bin}:${process.env.PATH}` })("release", "ship", relId, "--version", "spn-x=1.0.0", "--package", "acme-bucket=1.2.0");
+  ok("[MKT.SCRIPTS.763] green: the estate packages a release shipped are written on it", JSON.stringify(rec("workstreams-release", relId).packages) === JSON.stringify([{ package: "acme-bucket", version: "1.2.0" }]), shipped.out);
+  ok("[MKT.SCRIPTS.808] green: ship ran spnutils in the repository, bump then release", existsSync(join(root, "spnutils.log")) && readFileSync(join(root, "spnutils.log"), "utf8").trim().split("\n").join(" | ").startsWith("spn-x apps version bump 1.0.0 | spn-x apps release"), shipped.out);
   ok("[MKT.SCRIPTS.763] green: a landed, approved release ships, stamping its change SHIPPED on it with the release's pull requests of its orders' repositories", shipped.code === 0
     && rec("workstreams-release", relId).status === "SHIPPED" && rec("workstreams-change", changeId).status === "SHIPPED" && rec("workstreams-change", changeId).releaseId === relId, shipped.out);
 
