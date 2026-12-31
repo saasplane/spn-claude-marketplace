@@ -5,26 +5,26 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/04-utils/01-spnutils.md",
-        "seen": "ea96cbb8"
+        "seen": "5251b3de"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "60f5c735"
+        "seen": "f7087ecc"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
         "section": "`infra` commands",
-        "seen": "ebe55fb0"
+        "seen": "e15c5267"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
         "section": "The machine's own layout",
-        "seen": "62a6efb6"
+        "seen": "76dbf370"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "State file nodes",
-        "seen": "22362e31"
+        "seen": "d95b0f25"
       }
     ],
     "decisions": [
@@ -148,34 +148,12 @@ the usual hours as `HH:MM-HH:MM`, a window across midnight allowed (`10:30-04:00
 zone or a malformed hour with nothing written. The plugin's hooks read the node to tell a late night from
 an afternoon, and the time of your last message is never kept there.
 
-**`spnutils workspace init [name]` takes the workspace's name as its one argument, and a name is given
-once** (`RULE.DEVEX.WORKSPACE.324` · MUST · skill:spn-devex/build). The name is positional, written to the `workspace` node, and is
-lower-case letters, digits and hyphens, starting with a letter, at most 40 characters. A partner runs
-init before opening a window, so they type it themselves. Init meets four cases:
-
-| Case | You run | What init does | Exit |
-| --- | --- | --- | --- |
-| A first run with no name | `spnutils workspace init` in a folder with no `.spndevex/` | Refused before anything is written: *"A new workspace needs a name. Run `spnutils workspace init <name>`, for example `spnutils workspace init saasplane`."* | 1 |
-| A re-run with no name | `spnutils workspace init` in the workspace named `saasplane` | Converges as today and keeps the name. Its first line reads `workspace saasplane · /opt/work/saasplane/code`. | 0 |
-| A different name | `spnutils workspace init acme` in the workspace named `saasplane` | Refused before anything is written: *"This workspace is named saasplane, and init was given acme. A workspace keeps the name it was given: run init with no name, or with saasplane."* | 1 |
-| A workspace made before names | `spnutils workspace init` where `state.json` has no `workspace.name` | Converges as today, and ends with one sentence: *"This workspace has no name yet; give it one with `spnutils workspace init <name>`."* Running that names it, which is the one time a re-run sets a name. | 0 |
-
-**`workspace status` opens with the name, beside the path:**
-
-```text
-workspace saasplane · /opt/work/saasplane/code   floor ✅   directory:/opt/work/saasplane/code/spn-claude-marketplace
-```
-
-In a workspace made before names, the first line is the path alone, and one line follows the engine:
-
-```text
-workspace /opt/work/saasplane/code   floor ✅   directory:/opt/work/saasplane/code/spn-claude-marketplace
-engine     OpenTofu v1.12.6
-name       none yet — `spnutils workspace init <name>` names this workspace
-```
-
-The telemetry line is printed only while the `debug` node's `telemetry` is `true`.
-
+**`spnutils workspace init <code> --name "<Name>" [--github <org>]` is the one day-0 command, and the code
+and the name are required on every run** (`RULE.DEVEX.UTILS.537` · MUST · skill:spn-devex/bootstrap). The
+code is the prefix of the organization's repositories, three to eight lower-case letters, given once; the
+name is how people read the organization's name. It makes or clones `<code>-infra`, `<code>-workspace` and
+`<code>-devex`; `--github` only shares them, and a joiner whose facts differ from the organization node is
+refused, naming both values. A partner runs it before opening a window, so they type it themselves.
 **Each telemetry row names the work it was spent on, and the workspace construct states its line.** The
 plugin, not `spnutils`, writes the rows: the recording switch, the row's shape, its tags and how they carry
 forward are `RULE.DEVEX.WORKSPACE.185`, in the workspace construct. `spn-devex debug hooks show` prints the
@@ -192,9 +170,9 @@ command or on a group of commands, and a plugin declares the tiers of its own co
 traversal that publishes `help` serves the tiers, so the commands an agent is offered and the commands a
 tier classifies cannot disagree.
 
-**There is no command for opening a scope of work.** A workstream is a folder in one of three
-states; you make the folder, `status` lists what is open, and a write-time check holds the close
-gate. A command refusing to move a folder is theatre — the agent can move the folder anyway.
+**There is no `spnutils` command for opening a scope of work.** A workstream lives in the organization's
+devex repository and the DevEx plugin's `spn-devex workstream` commands open and close it; `status` lists
+what is open and only reads.
 
 **A site is never built, so no command group builds one** (`RULE.DEVEX.UTILS.546` · MUST · skill:spn-devex/build). A site is the viewer and its datasets: `data site add`, `data site page add`, `data site refresh` and `data validate` write and check a site's records in the `data` group, `infra artifacts deploy` and `rollback` move them to a level in `infra`, and the `repo` group holds repository-level change only. Locally the ingress serves each site and dataset from its checked folder, so nothing is served from a build. A derived site whose sources changed since its refresh is refused by `data validate`, naming `data site refresh <code>`.
 
@@ -211,14 +189,14 @@ is broken rather than fussy.
 
 ## `data` — datasets and sites, refreshed and checked
 
-**Authoring a dataset or a site is the `data` group's, never `repo`'s** (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build). The `repo` group means repository-level change and never the content of code, tests or documents. `data dataset list|show|where|add|update|activate|deactivate|export|import --into|remove --from|expose|grant|snapshot|restore`, each taking `--in git|storage|service`, `data definition add|update|activate|deactivate`, `data field add|update|activate|deactivate`, `data record search|get|add|append|update|activate|deactivate` (`append <dataset> <record-type> --file <json|jsonl>` adds records to a LOG record type and refuses an id already held, writing nothing) and `data asset list|add|update|activate|deactivate` keep a repository's datasets in `data/datasets/` (`create` is named `add`). A dataset's `update` changes its name, description or reference date; `definition add --from-state <State>` writes the fields once from a contract State; a field's type never changes; an asset's id never changes; a command writes real values and needs the id, and a date relative to the reference date is written by `data record update` in the `ref` form, which keeps it as written and writes the stamps. A hand edit of a record's JSON is refused in every place, by the `record-write` hook and by the check. `data dataset add <code> --known <contract>` makes a dataset of exactly the record types of a known contract. Nothing is deleted. `data validate [code]` checks every dataset and site, or the one named: it reports everything the seam refuses, hand edits included, and writes a clean dataset's files back in their fixed form. A site is a dataset of the site contract: `data site add <code> --kind <site type> --main <dataset>` makes one in `data/sites/<code>/`, its settings in the new shape with `datasets.org` filled from the workspace, `data site page add <site> --kind <page type> --id <id> --title <title>` adds one page record, `data site list` names the sites, and `data validate` reads what a site's type needs; `data site add` refuses a site type the repository's kind does not take.
+**Authoring a dataset or a site is the `data` group's, never `repo`'s** (`RULE.DEVEX.UTILS.544` · MUST · skill:spn-devex/build). The `repo` group means repository-level change and never the content of code, tests or documents. `data dataset list|show|where|add|update|set --owner|activate|deactivate|export|import --into|remove --from|expose|snapshot|restore`, each taking `--in git|storage|service`, `data definition add|update|activate|deactivate`, `data field add|update|activate|deactivate`, `data record search|get|add|append|apply|move|fold|update|activate|deactivate` (`append <dataset> <record-type> --file <json|jsonl>` adds records to a LOG record type and refuses an id already held, writing nothing) and `data asset list|add|update|remove|activate|deactivate` keep a repository's datasets in `data/datasets/` (`create` is named `add`). A dataset's `update` changes its name, description or reference date; `definition add --from-state <State>` writes the fields once from a contract State; a field's type never changes; an asset's id never changes; a command writes real values and needs the id, and a date relative to the reference date is written by `data record update` in the `ref` form, which keeps it as written and writes the stamps. A hand edit of a record's JSON is refused in every place, by the `record-write` hook and by the check. `data dataset add <code> --known <contract>` makes a dataset of exactly the record types of a known contract. Nothing is deleted. `data validate [code]` checks every dataset and site, or the one named: it reports everything the seam refuses, hand edits included, and writes a clean dataset's files back in their fixed form. A site is a dataset of the site contract: `data site add <code> --kind <site type> --main <dataset>` makes one in `data/sites/<code>/`, its settings in the new shape with `datasets.org` filled from the workspace, `data site page add <site> --kind <page type> --id <id> --title <title>` adds one page record, `data site list` names the sites, and `data validate` reads what a site's type needs; `data site add` refuses a site type the repository's kind does not take.
 
 **Every `data` command works on a dataset in any of its three places, and `--in git|storage|service` names the place outright** (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build). Without `--in`, the command finds the dataset as a reader does, from the workspace's env lines, and `git` is this checkout's `data/`. A storage write uses the level's writer role, and a service write uses the dataset service's private API; `data dataset export`, `import --into git|storage|service` and `remove --from git|storage|service` move a dataset between places, and `expose <code> PUBLIC|PRIVATE` publishes its reads.
 
 **spnutils carries the dataset service's client and derives where the service is from the estate.**
 
 - **The client ships inside spnutils.** `@saasplane/client-datasets-api-ts` is a lockstep dependency of spnutils, released with Support, so installing spnutils installs it; nothing is fetched at run time.
-- **`--in service` derives the base URL.** The dataset's code names its level (`spn-metrics` the organization, `spn-dmo-…` the demo platform), and the command reads that level's `DSETS` row from the estate repository: locally `datasets.lc-{domain}`, with `--cloud` the private host `datasets.internal.{domain}` over the VPN. At the shared level `--workload np|prod` picks the store, since a shared dataset's code is the platform's and never names the workload; at an environment `--env <code>`.
+- **`--in service` derives the base URL.** The dataset's code names its level (`spn-metrics` the organization, `spn-dmo-…` the demo platform), and the command reads that level's `DSETS` row from the estate repository: locally the private host `datasets.internal.lc-{domain}`, with `--cloud` `datasets.internal.{domain}` over the VPN; the public read host only reads. At the shared level `--workload np|prod` picks the copy, since a shared dataset's code is the platform's and never names the workload; at an environment `--env <code>`.
 - **`--endpoint <url>` or `SPN_DATASETS_ENDPOINT` overrides it**, the flag before the variable. `GET /about` gives the version: a different major is refused, a different minor warned.
 - **The CLI derives; a reader names.** An app or a site names the live dataset it reads in its own `envs/<env>.env`, as every reader does, and never asks the CLI.
 - **No sign-in while the service is in development.** The private API and the console are gated by the private network alone (the VPN, `operatorCidrs` or the developer's machine); the level's sign-in, through `spnutils login`, is added before any cloud deploy.
@@ -231,13 +209,13 @@ is broken rather than fussy.
 
 ```text
 spnutils repo prove [--base <ref>] [--tier <tier>] [--node <package>] [--id <behaviour>] [--suite <file>] [-t <case>] [--plan] [--report] [--cold] [--runner --env <environment>]
-spnutils repo prove show <commit> [--cloud]   what is proven at a commit, by whom, and any open key fault
+spnutils repo prove show <commit>             what is proven at a commit, by whom, and any open key fault
 spnutils repo prove push [--remote <name>] writes this machine's results for HEAD into your own note and pushes your own notes ref, and no other, to the remote (origin when none is named); pushing notes is your act, nothing else does it
 spnutils repo prove seed --from <run>    seeds verdicts from a clean run already made
 spnutils repo prove prune                drops notes that nothing can reach any more
 ```
 
-`--tier`, `--node`, `--id` and `--suite` each pick whole files, so a file that passed counts later; `-t` filters by case, proves no file and writes no verdict. `--plan` prints what would run and what would be reused, and runs nothing. `--report` also keeps the run's two files on the machine, the last 50. `--runner --env` is the cloud runner's own way in, naming the environment it proves; `show --cloud` also reads the cloud's store under your own cloud sign-in. `--cold` runs every owed file, reuses nothing and compares each outcome with the verdict held for the same key; a different outcome is a key fault, which stops releases until the key holds the missing input. A package and tier is reported as one of **ran**, **reused (unchanged inputs)**, **not affected** or **skipped (why)**.
+`--tier`, `--node`, `--id` and `--suite` each pick whole files, so a file that passed counts later; `-t` filters by case, proves no file and writes no verdict. `--plan` prints what would run and what would be reused, and runs nothing. `--report` also keeps the run's two files on the machine, the last 50. `--runner --env` is the cloud runner's own way in, naming the environment it proves. Reading the cloud's store with `show` is planned. `--cold` runs every owed file, reuses nothing and compares each outcome with the verdict held for the same key; a different outcome is a key fault, which stops releases until the key holds the missing input. A package and tier is reported as one of **ran**, **reused (unchanged inputs)**, **not affected** or **skipped (why)**.
 
 **For tests, the contract, the stack's toolchain, spnutils and the plugins each have one job, and none does another's** (`RULE.DEVEX.UTILS.543` · MUST · skill:spn-devex/test). The contract holds the shape of a verdict and of a run record; the toolchain answers the four questions and writes the run's detail; spnutils recomputes keys, decides what to reuse, signs and stores the verdicts, writes a report when asked, and runs the push gate, the release check, `show`, `prune` and `seed`; the plugins' skills tell the agent to prove with `repo prove`, their hooks run the write loop and refuse a push that the gate refuses, and they store, sign and decide nothing.
 
@@ -253,9 +231,9 @@ behind each tier (`RULE.SUPPORT.APPS.228` · MUST · skill:spn-apps/implement). 
 
 `apps surface <operation> [package]` finds where a design library and a stack's design system differ,
 with no model reading either one. It is one command with an operation, as `migrate` is, so the tool
-adds no group. The operations are `construct`, `snapshot`, `library`, `gaps`, `accepted` and `status`,
+adds no group. The operations are `construct`, `snapshot`, `library`, `gaps`, `accepted`, `figma` and `status`,
 and the options are `--level`, `--unit`, `--file`, `--book` and `--out`. `construct` writes the CONSTRUCT
-snapshot, what the library must draw, from the book: `--book` names the book's folder, and `--out` writes
+snapshot, what the library must draw, from the book, and `figma` writes the Figma library plugin into `spndesk/figma/plugin/`. For `construct`, `--book` names the book's folder, and `--out` writes
 the same snapshot to a second file as well, such as the copy a plugin carries. `snapshot <package>` writes a
 stack's snapshot from its code. `library` takes in the inventory of one library file that the agent prepared elsewhere, and writes
 the library's snapshot when the inventories of all five are held. `gaps <package>` compares the two
@@ -314,9 +292,8 @@ organization declaration holds, `providers.cloud.signIn`. `help`
 lists every runnable command, and `--json` gives each one as data: its path, intent, signature,
 arguments and options. `-v` prints this build and the standards range it implements.
 
-`login` is declared, not yet realized — a conformance finding against the realization, recorded
-rather than dropped. When it exists, a simulated posture will mint a token shaped like a real one against the
-local estate, never stored, marked in every output that names it, and refused by every `--cloud` command.
+`login` records who signs here from GitHub and the signing key, reaches the cloud only where a registry
+token is missing or expired, and writes no GitHub token: you act on GitHub as yourself, through `gh auth login`.
 Every installed tool answers `help` from the **assembled program**, never from
 source text, so an approximation cannot sneak in as a reading of the code.
 
@@ -341,7 +318,7 @@ the machine nobody can regenerate. Five regions, one writer each, read top to bo
 | # | Region | Writer | Holds |
 | --- | --- | --- | --- |
 | 1 | `producer` | derived | what only a producer workspace has, `SPN_DEVEX_AGENT_WORKSPACE` — absent from a partner's file |
-| 2 | `devex` | `spnutils` writes each key once, when missing; you supply the value | the DevEx tooling's tokens, `SPN_DEVEX_AGENT_GITHUB_TOKEN` (for `repo create`) and `SPN_DEVEX_AGENT_FIGMA_TOKEN` |
+| 2 | `devex` | `spnutils` writes each key once, when missing; you supply the value | the DevEx tooling's token, `SPN_DEVEX_AGENT_FIGMA_TOKEN`; the GitHub commands use your own `gh` sign-in |
 | 3 | `managed` | derived | the local dev CA block, the module-facts pattern |
 | 4 | `dev` | **you, entirely** | your own keys — no run writes between these markers |
 | 5 | `keep` | agent writes the key, you supply the value | every key a piece of built work needs |
@@ -358,9 +335,9 @@ printed and never logged — a run reports a key name and whether it is set, not
 spnutils workspace env show [--json]
     Read the saasplane env without opening it: a value nobody typed prints whole, a value that
     is only a ${VAR} reference prints as written, and every typed value shows as set or unset.
-spnutils workspace env set <key> --value <value>
-    Write a value that is not secret into the keep region. Refused for a key that the producer,
-    managed, devex or dev region holds.
+spnutils workspace env set <key> [--value <value>]
+    Write a key into the keep region: empty as a secret is, or with a value that is not secret.
+    Refused for a key that the producer, managed, devex or dev region holds.
 ```
 
 `show` prints by region. The `producer` and `managed` regions hold nothing anyone typed, so their values print whole, and a `${VAR}` reference prints as written and is never resolved. Every typed value, in `devex`, `dev` or `keep`, shows as set or unset whatever its key is called, so the command never prints a secret and never has to guess which key holds one. `set` writes only the `keep` region and refuses a key that `producer`, `managed`, `devex` or `dev` holds. You type a secret in your own editor, and no command prompts for one.
@@ -380,7 +357,7 @@ organization. Everything under `cache/` may be deleted at any time at the cost o
 
 | Path under `~/.saasplane` | Holds |
 | --- | --- |
-| `state/` | what is kept: the local estate, the surface comparison, the browser profile, each plugin's own state; deleting it is a reset |
+| `state/` | what is kept: the local estate, the machine store, the surface comparison, the browser profile, each plugin's own state; deleting it is a reset |
 | `cache/` | what can be fetched or computed again; deleting it costs only time |
 | `run/` | one record and one log for each server `apps dev` or `start` started on this machine, removed when the server is gone |
 
@@ -392,7 +369,7 @@ organization. Everything under `cache/` may be deleted at any time at the cost o
 | `infra/ingress/` | the shared proxy and the machine resolver: compose file, `nginx/conf.d/` with a vhost for each registered app |
 | `infra/platforms/{org}/{spc}/` | the rendered platform stack, its app registry, its routes, its spaces and its modules |
 | `infra/estate/{org}/{spc}/` | resolved state, and the engine's working data for each layer |
-| `infra/registry/` | the machine store: every estate package released with `--local` |
+| `store/{org}/{kind}/{name}/{version}/` | the machine store, one folder for each local release, an estate package as kind `estate` (`RULE.DEVEX.UTILS.547` · MUST · skill:spn-devex/build) |
 | `infra/engine/` | the engine's working folder |
 | `surface/` | the design comparison: the library's inventories and snapshot, and for each package its snapshot, its gaps and its accepted differences, as the delivery library states |
 | `browser/chrome/` | the automation browser profile: the machine's own, and deliberately not the developer's Chrome |
@@ -406,7 +383,7 @@ providers, and `plugins/{plugin}/` what one plugin caches; the DevEx plugin keep
 room asks that tool's command for it and never reads the folder. The one exception is the browser profile,
 which the agent drives as a running program.
 
-**A plugin script never runs `spnutils`, and no file sits between them.** It asks one shared module of the
+**A hook never runs `spnutils`, and no file sits between them**; only `workstream close` runs it, to sweep the store and remove the worktrees. A plugin script asks one shared module of the
 plugin for the folder it needs under `~/.saasplane/`. Where the folder is missing, the script stops with one
 line that names the `spnutils` command that makes it, and a hook says nothing: the corpus cache names
 `spnutils workspace init`; `docs page look` does not stop, prints that the browser profile is missing and names
