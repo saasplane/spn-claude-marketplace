@@ -12,10 +12,6 @@ description: Write one of the four reports on a repository — progress (how far
         "seen": "2f05ff25"
       },
       {
-        "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/05-docs-pages.md",
-        "seen": "d3665638"
-      },
-      {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Masthead and opening",
         "seen": "4c902a0f"
