@@ -13,7 +13,7 @@ description: Decide what a node IS, and design a requirement inside that shape -
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "0d24a1da"
+        "seen": "e88b8dd5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
@@ -119,7 +119,7 @@ A page that the requirement holds → the `design` skill of the surface plugin, 
 
 ### 1 · Boundary
 
-Shortest, and first. **What this node owns, and what it deliberately does not.** Ask both; write both. It lands in the `Approach` section, as list items.
+Shortest, and first. **What this node owns, and what it deliberately does not.** Ask both; write both. It lands in the `What` section, as list items.
 
 - **The refusal must be as specific as the inclusion.** *"Not payments"* is a boundary; *"we'll keep it focused"* is not.
 - Nothing else starts until this is agreed, because every later section inherits it.
@@ -128,7 +128,7 @@ Shortest, and first. **What this node owns, and what it deliberately does not.**
 
 Propose the head and the section list **for this kind** — and get the *set* agreed before writing any of it, so nobody writes a section that should not exist.
 
-Every concept opens with a head (the punchline, the statement and the description) and runs the same outline: Overview, Problem, Vision, The Way, Approach, People, Goals, Domains and Start here, then the shipping sections where the repo owes them, then a closing section. What varies by kind is what Domains holds:
+Every concept opens with a head (the punchline, the statement and the description) and runs the same outline: Overview, Why, Vision, Who, What, How, Goals, Domains and Start here, then the shipping sections where the repo owes them, then a closing section. What varies by kind is what Domains holds:
 
 | Kind | What its Domains hold |
 | --- | --- |
