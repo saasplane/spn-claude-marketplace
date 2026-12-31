@@ -12,6 +12,8 @@
 // Refuses a whole suite, by any runner the repository uses, unless a baseline, full or proof run of a go is running for that
 // repository: `workstream go start` marks one running in the lead arc's `go.json`. A narrowed run always passes.
 
+import { recordsOf } from "../lib/order-records.ts";
+import { approvedReleaseFor, ordersIn, windowRecordWorkstreams } from "../lib/record-gates.ts";
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
@@ -224,6 +226,17 @@ export function checkWholeSuite(payload: Payload): Verdict {
   // A stamped run is one node's tier, which a touched project owes in every phase (RULE.DEVEX.WORKSPACE.777); a full run is never one.
   const stamped = whole.every((found) => found.script === "spnutils");
   if (stamped && plans.some(({ plan }) => plan.parts.some((part) => forRepo(part) && part.state !== "dropped"))) return null;
+  // A WORKSTREAM OF RECORDS HAS NO GO PLAN (RULE.DEVEX.WORKSPACE.777): a stamped run of one node is owed while an order works in the repository, and the whole
+  // suite waits for the release your last review approves.
+  const records = recordsOf(root);
+  const recorded = records === null ? [] : windowRecordWorkstreams(records, new Set());
+  if (records !== null && recorded.length) {
+    if (stamped && ordersIn(records, recorded).some((order) => order.status !== "STOPPED" && (!repo || order.repo === repo))) return null;
+    if (approvedReleaseFor(records, repo ?? null)) return null;
+    if (!plans.length) return { deny:
+      `Refused: \`${command.trim().slice(0, 117)}\` runs the whole suite, and no release of the work is approved.\n` +
+      `Run your own test files, each directly. The full runs come after the last review, which \`workstream release approve <release-id>\` records (RULE.DEVEX.WORKSPACE.777).` };
+  }
   const own = new Set(windowWorkstreams(root, payload.session_id));
   const named = plans.find(({ ws }) => own.has(basename(ws))) ?? plans[0];
   const quoted = command.trim().length > 120 ? `${command.trim().slice(0, 117)}…` : command.trim();

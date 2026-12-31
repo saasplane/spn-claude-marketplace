@@ -7,6 +7,8 @@
 // `.spndevex/.debug/sessions/<id>/window.json`, swept with the window's folder. The reader returns the empty
 // set, never "everything", for a window with no binding, and a workstream that has left `open/` drops out of its answer.
 
+import { recordsOf } from "./order-records.ts";
+import { isRecordName, openRecordWorkstreams } from "./record-gates.ts";
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { sessionDir } from "../../../../plugin-support-lib/src/lib/debug-store.ts";
@@ -386,10 +388,38 @@ export function bindVisited(root: string, session: string | undefined, name: str
   save(root, session, note);
 }
 
-const isOpen = (root: string, name: string): boolean =>
-  [workstreamsDir(root, "open"), legacyWorkstreamsDir(root, "open")].some((dir) => {
+/** Whether a name is an open workstream: a folder under `open/`, or a record that reads OPEN, which a workstream of records is named by its number. */
+const isOpen = (root: string, name: string): boolean => {
+  if ([workstreamsDir(root, "open"), legacyWorkstreamsDir(root, "open")].some((dir) => {
     try { return statSync(join(dir, name)).isDirectory(); } catch { return false; }
-  });
+  })) return true;
+  const records = isRecordName(name) ? recordsOf(root) : null;
+  return records !== null && openRecordWorkstreams(records).some((one) => String(one.id) === name);
+};
+
+/**
+ * Bind the workstream a command of records writes to (RULE.DEVEX.WORKSPACE.236): a window binds by where it writes, and a workstream of records is written by its
+ * commands, which name it by its number or by one of its orders (`order claim 51-O1`). The first one is the window's own, and any later one is visited.
+ */
+export function bindRecordCommand(root: string, session: string | undefined, command: string): void {
+  if (!windowFile(root, session) || !command.includes("workstream")) return;
+  const found: string[] = [];
+  for (const segment of command.split(/&&|\|\||[;|\n]/)) {
+    const words = segment.trim().split(/\s+/).map((word) => word.replace(/^['"]|['"]$/g, ""));
+    const at = words.indexOf("workstream");
+    // A READ BINDS NOTHING.
+    if (at < 0 || words.slice(at + 1, at + 3).some((word) => ["list", "show", "plan", "check", "status"].includes(word))) continue;
+    const ref = words.slice(at + 2).find((word) => /^\d+(?:-O\d+)?$/.test(word));
+    if (ref) found.push(ref.split("-")[0]);
+  }
+  for (const name of found.filter((one) => isOpen(root, one))) {
+    const note = readWindow(root, session);
+    if (note.workstreams[name]) continue;
+    const owns = !Object.values(note.workstreams).some((held) => held.tie === "owns");
+    note.workstreams[name] = { since: new Date().toISOString(), by: "write", tie: owns ? "owns" : "visits" };
+    save(root, session, note);
+  }
+}
 
 /**
  * The names of the workstreams this window OWNS that are still in `open/`, sorted. The empty list for a
