@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/03-blueprints.md",
-        "seen": "841a01c4"
+        "seen": "b7bfc0db"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/03-blueprints/",
-        "seen": "a9ab3d55"
+        "seen": "d1b2aea1"
       }
     ]
   }

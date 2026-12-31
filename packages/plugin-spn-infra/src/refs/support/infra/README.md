@@ -16,17 +16,17 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/02-packages/01-manifests.md",
         "section": "Providers at both scopes",
-        "seen": "516bf5b9"
+        "seen": "3dda9756"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/02-packages/01-manifests.md",
         "section": "Packages declaration",
-        "seen": "84c4ee18"
+        "seen": "d08cab30"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/04-resources/02-vendors.md",
         "section": "Blueprint library functions",
-        "seen": "31aec928"
+        "seen": "1520f2ce"
       }
     ]
   }

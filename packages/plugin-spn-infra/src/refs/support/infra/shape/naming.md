@@ -5,12 +5,12 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/01-shape/02-coordinates.md",
-        "seen": "b6860a01"
+        "seen": "0d30a0f6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/06-modules/02-config.md",
         "section": "The published vocabulary",
-        "seen": "c61a8d2a"
+        "seen": "e0f0d8b1"
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/06-modules.md",
