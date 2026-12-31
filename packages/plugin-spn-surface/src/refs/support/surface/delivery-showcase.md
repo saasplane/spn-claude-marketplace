@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/05-delivery/02-showcase.md",
-        "seen": "6e024e7c"
+        "seen": "ad3c56f9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/02-showcase/",
-        "seen": "1623f0f2"
+        "seen": "dac0c9a1"
       }
     ]
   }
@@ -24,7 +24,7 @@ Read this before you add a unit to a showcase, or before you judge whether one i
 
 ## The rule — 🔮
 
-1. A showcase's sidebar opens on one page, Home, then holds six sections in one order: Core, App, Layout, Container, Widget and Components. Beside the sidebar stands the showcase's site, a small website. Its pages and the sample apps are no entry of the sidebar; each opens by its own address and stands full page with no sidebar, and Home and every unit page keep the sidebar. Core is the ground every group stands on, and App, Layout, Container, Widget and Components are the Surface standard's groups, from the whole app inwards, each a section of its own and none nested inside another. A group of units sits in a section, belongs to one layer of the design system, and opens with its Overview.
+1. The toolbar picks a package, Base, Data, Analytics, Content or Artifacts, and the sidebar shows that package alone. Base's sidebar opens on one page, Home, then holds six sections in one order: Core, App, Layout, Container, Widget and Components. Beside the sidebar stands the showcase's site, a small website. Its pages and the sample apps are no entry of the sidebar; each opens by its own address and stands full page with no sidebar, and Home and every unit page keep the sidebar. Core is the ground every group stands on, and App, Layout, Container, Widget and Components are the Surface standard's groups, from the whole app inwards, each a section of its own and none nested inside another. A group of units sits in a section, belongs to one layer of the design system, and opens with its Overview.
 2. A unit has its pages in one order, the one the page model states (`RULE.SUPPORT.SURFACE.425` · MUST · skill:spn-surface/design): an Overview, a main page, a Playground, a page for each type, a page for each scenario and its Screens, each when the unit has something for it. Each case a unit's column names can be opened in its Playground by its prop values in the address, in light and in dark, because the design library's look of a unit is read from the running showcase (`RULE.SUPPORT.SURFACE.412` · MUST · skill:spn-surface/design).
 3. A main page opens the same way on every unit, and then holds sections in one order.
 4. A unit declares its tags: its group, its category, its showcase layout and what it has. Its page is derived from them, so no page is laid out by hand.
@@ -64,20 +64,20 @@ The sidebar opens on Home, then lists six sections, each a root of the sidebar, 
 | --- | --- |
 | Home | one documentation page, the first of the sidebar. It says how the showcase is laid out, then gives each section from Core to Widget a part of its own with that section's main units as links, and gives Components one part whose links are its groups, each opening the group's Overview. Each part names its file of the library |
 
-The showcase's site stands beside the sidebar and is no section of it: a small website, each page opening by its own address and standing full page with no sidebar. Its top menu reads Get started · Base · Packages · Sample apps · Resource sites, with one button at its end, Browse components, which opens Base's Home. The Overview opens on its hero, whose picture is *How a screen is built*: one live picture of the groups, one inside the next on the ground of the standards, each labelled, linked to its section and named with its file of the library; it then says why the design system exists, why it is driven by data and by interaction, what the standard lets an app change and what it gives a coding agent, and ends on the ways to Get started and the sample apps. The sample apps are Marketing, Marketplace, Dashboard, Portal and Identity, and the resource sites are the built sites; each has one page, built only from the units of the design system. A sample app's page opens on what it is, then one row holds its name, a switcher for the device and *Open full screen*, and the app runs live under it. On a desktop or tablet screen the switcher offers Desktop, Tablet, Tablet portrait and Mobile, each in the frame of its device; on a phone there is no switcher and no frame, and the app stands in its own phone layout at the page's full width. The showcase's Sites can also hold site samples generated from a design language for a brief: whole pages the agent makes from the language, which prove that the language can generate a site. They are different from a language's own samples, which show each of its choices one by one and stand beside the language at `docs/artifacts/design-languages/<lang>/`, as the Design Language states.
+The showcase's site stands beside the sidebar and is no section of it: a small website, each page opening by its own address and standing full page with no sidebar. Its top menu reads Get started · Base · Packages · Sample apps · Resource sites, with one button at its end, Browse components, which opens Base's Home. Packages, Sample apps and Resource sites each open on an Overview entry, and on a tablet and a phone the menu folds into the layout's drawer. The Overview opens on its hero, whose picture is *How a screen is built*: one live picture of the groups, one inside the next on the ground of the standards, each labelled, linked to its section and named with its file of the library; it then says why the design system exists, why it is driven by data and by interaction, what the standard lets an app change and what it gives a coding agent, and ends on the ways to Get started and the sample apps. The sample apps are Marketing, Marketplace, Dashboard, Portal and Identity, and the resource sites are the built sites; each has one page, built only from the units of the design system. A sample app's page opens on what it is, then one row holds its name, a switcher for the device and *Open full screen*, and the app runs live under it. On a desktop or tablet screen the switcher offers Desktop, Tablet, Tablet portrait and Mobile, each in the frame of its device; on a phone there is no switcher and no frame, and the app stands in its own phone layout at the page's full width. The showcase's Sites can also hold site samples generated from a design language for a brief: whole pages the agent makes from the language, which prove that the language can generate a site. They are different from a language's own samples, which show each of its choices one by one and stand beside the language at `docs/artifacts/design-languages/<lang>/`, as the Design Language states.
 | Core | an Overview, then Colour, Type, Scale, Icons, States, Motion, Primitives, Page levels, Patterns and Inline alignment. Page levels tells every level a unit stands at, Page to Inline, with its look, its size and a live example |
 | App | its Overview, then `DSApp`, `DSContext` and `DSAppContext` |
 | Layout | its Overview, then `DSLayout` and its layouts, and `DSSiteLayout` |
 | Container | its Overview, which names the level its units stand at and links Page levels, then the containers |
 | Widget | its Overview, which names the level its units stand at and links Page levels, then the widgets |
-| Components | Typography, Media, Actions, Entry (Fields, Pickers, Forms), Composites, Charts, Analytics, Content, Data display, Navigation, Structure, Feedback, Overlays, Popovers, and Utility last |
+| Components | Typography, Media, Actions, Entry (Fields, Pickers, Forms), Composites, Charts, Graphs, Display, Navigation, Structure, Feedback, Overlays, Popovers, and Utility last |
 
 The group of a unit is its path in the sidebar, so the title of a unit is its group and its name. A unit does not choose its layer: the layer follows from the group.
 
 | Layer | Its groups, in order |
 | --- | --- |
 | Core | Core |
-| Components | `Components/Typography` · `Media` · `Actions` · `Entry/Fields` · `Entry/Pickers` · `Data entry/Compound fields` · `Composites` · `Charts` · `Analytics` · `Content` · `Data display` · `Navigation` · `Structure` · `Feedback` · `Overlays` · `Popovers` · `Utility` |
+| Components | `Components/Typography` · `Media` · `Actions` · `Entry/Fields` · `Entry/Pickers` · `Entry/Forms` · `Composites` · `Charts` · `Graphs` · `Display` · `Navigation` · `Structure` · `Feedback` · `Overlays` · `Popovers` · `Utility` |
 | Widgets | `Widget` |
 | Containers | `Container` |
 | Layouts | `Layout` |
@@ -144,9 +144,9 @@ Each unit below is listed with its category (a component only; any other unit's 
 
 | Showcase layout | Its pages | A scenario is | Where the code sits | How States are shown |
 | --- | --- | --- | --- | --- |
-| Inline | a main page, whose Props section opens its Playground | a section or a tab | in the card, beside the preview | as the cells of one grid, with the name of each state at the top of its cell |
-| Narrow, Medium and Wide | a main page, whose Props section opens its Playground | a section or a tab | in the card, beside the preview; under the unit and its State panel where the unit writes a value | as tabs, one state in each |
-| Full width | a short main page of Usage and Props, whose Props section opens its Playground, and one page for each scenario | a page | in the card, under the preview | on the scenario pages |
+| Inline | a main page, whose opening links its Playground | a section or a tab | in the card, beside the preview | as the cells of one grid, with the name of each state at the top of its cell |
+| Narrow, Medium and Wide | a main page, whose opening links its Playground | a section or a tab | in the card, beside the preview; under the unit and its State panel where the unit writes a value | as tabs, one state in each |
+| Full width | a short main page of Usage and Props, whose opening links its Playground, and one page for each scenario | a page | in the card, under the preview | on the scenario pages |
 | Full screen | a short main page of Usage and Props, and one page for each type of the screen; each case is one tab holding one embedded screen, never stacked | a page | in the card, under the embedded screen | on the page of each type |
 
 - The main page of a Full width or a Full screen unit ends with a link to each of its other pages, each with a few words that say what the page shows.
@@ -257,7 +257,7 @@ A subsection is a tab and a cell is a card with its code, which stands beside a 
 | Colors | colours | one tab for each colour. Each tab shows every variant together, laid out as the tab of Sizes is |
 | Cases | content | one tab for each icon or place the unit holds, and one tab for each choice of the unit that has no section of its own, such as a full width button |
 | States | states | each state the unit is in, and nothing else: as the cells of one grid, with the name of each state at the top of its cell, when the showcase layout is Inline; otherwise one tab for each state, and a tab that holds several states shows them as the cells of one grid too. The grid is the rule of this section alone. A unit that is loading shows the state *Working* |
-| Props | always | the props table and the unit's config objects. Its footer holds the link to the Playground |
+| Props | always | the props table and the unit's config objects. It has no footer: the link to the Playground stands in the opening |
 
 **A choice that a unit has under another prop's name is a tab of Cases.** Such a choice is not a size, a level, a colour or a state. It is a kind of what the unit shows or holds, or a place where it stands: the shape of a skeleton, the placement of a drawer, or the number of digits of a code field. A unit with such a choice declares content, which gets the section named Cases, and each value of the choice is one tab of the section Cases. The choice never gets a section of its own under the name of its prop, and never a page.
 

@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",
-        "seen": "05aa6fa3"
+        "seen": "5070375d"
       }
     ]
   }

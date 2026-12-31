@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/02-interaction/",
-        "seen": "4ad80ebd"
+        "seen": "923006d9"
       }
     ]
   }

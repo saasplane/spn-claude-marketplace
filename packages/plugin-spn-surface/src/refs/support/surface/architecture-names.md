@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/01-standards/05-names.md",
-        "seen": "25cc8a9e"
+        "seen": "8ea10623"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/05-names/",
-        "seen": "ade04c28"
+        "seen": "d60ecbf8"
       }
     ]
   }
