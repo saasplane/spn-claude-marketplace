@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/05-app/",
-        "seen": "62a5be60"
+        "seen": "32d092c8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/02-web/03-entry/01-pages.md",
@@ -135,7 +135,7 @@ What every manager answers:
 
 | Method | Returns | When it runs |
 | --- | --- | --- |
-| `moduleConfig` | the module's own config: its code, name and description | boot, before anything starts |
+| `moduleConfig` | the module's own config: its code, name, description and owner, declared in the server package's `src/remote/` | boot, before anything starts |
 | `initModule` | the module, built from the app alone | boot phase 2 |
 | `shutdownModule` | teardown | shutdown, reverse order |
 

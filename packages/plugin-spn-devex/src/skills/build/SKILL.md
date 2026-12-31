@@ -311,7 +311,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **Alpha removes: nothing is frozen or deprecated, and a name that goes is removed everywhere** (`RULE.DEVEX.WORKSPACE.766` · MUST · skill:spn-devex/build)
 - **DevEx reads Artifact, and Artifact never reads DevEx** (`RULE.DEVEX.WORKSPACE.768` · MUST · skill:spn-devex/build)
 - **A site's estate row declares the exposure the site is meant to have, and nothing is reachable until the cloud apply pushes it** (`RULE.DEVEX.WORKSPACE.781` · MUST · skill:spn-devex/build)
-- **A docs site that ships an installed library shows its majors, and every other site shows one current version** (`RULE.DEVEX.WORKSPACE.785` · MUST · skill:spn-devex/build)
+- **A docs, guides or Surface site of an installed library shows its majors, and every other site shows one current version** (`RULE.DEVEX.WORKSPACE.785` · MUST · skill:spn-devex/build)
 - **A plugin command's name ends in an action, one verb means one act, and `--help` answers at every level** (`RULE.DEVEX.WORKSPACE.790` · MUST · skill:spn-devex/build)
 - **Worktrees are made by `spnutils`, and the plugin keeps only `owner`** (`RULE.DEVEX.WORKSPACE.793` · MUST · skill:spn-devex/build)
 - **One `spn-devex check [<path>]` runs every check owed for the path and prints one list** (`RULE.DEVEX.WORKSPACE.795` · MUST · skill:spn-devex/build)

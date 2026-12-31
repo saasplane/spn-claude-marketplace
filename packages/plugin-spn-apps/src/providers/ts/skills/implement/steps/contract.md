@@ -14,7 +14,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/05-app/01-server/01-lifecycle.md",
-        "seen": "c59dd748"
+        "seen": "99960767"
       }
     ],
     "decisions": []

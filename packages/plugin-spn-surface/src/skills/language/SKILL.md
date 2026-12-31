@@ -17,7 +17,7 @@ description: Read, start, write or change a SaaS Plane design language, the one 
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "8bc7ebdb"
+        "seen": "b486112d"
       }
     ]
   }
