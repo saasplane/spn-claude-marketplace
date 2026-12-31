@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/",
-        "seen": "eb1710fd"
+        "seen": "ad5d3001"
       }
     ]
   }
@@ -26,7 +26,7 @@ A behaviour row states what a person or another system can do. Marking it done w
 
 ## The tier ladder
 
-Five tiers, each buying something the others cannot. When you place a case, pick the tier by what would break: a rule breaks in a unit, a style or a layout breaks in a browser, a scoping guarantee breaks against the real resource, a gate breaks through the contract, a flow breaks for the person walking it.
+Six tiers, each buying something the others cannot. When you place a case, pick the tier by what would break: a rule breaks in a unit, a style or a layout breaks in a browser, a scoping guarantee breaks against the real resource, a gate breaks through the contract, a flow breaks for the person walking it.
 
 | Tier | Proves | Cannot prove | Stands on |
 | --- | --- | --- | --- |
@@ -35,15 +35,16 @@ Five tiers, each buying something the others cannot. When you place a case, pick
 | `INTEGRATION` | the code against its real backing resource — scoping, isolation, invalidation, delivery | that a caller can reach it, or may | a freshly migrated resource, provisioned for the run, and only what the local stack provides — never a hosted registry, repository or marketplace (`RULE.SUPPORT.APPS.248` · MUST · skill:spn-apps/implement) |
 | `CONTRACT` | the published surface under a real principal — gates, error shapes, read levels, compatibility | why a person gave up halfway through | a running application reached the way consumers reach it |
 | `JOURNEY` | a person completing an outcome through a real entry | which rule failed when it fails | a quiesced running stack |
+| `PACKAGE` | a node made the way a consumer makes one builds against the packages as released (`RULE.SUPPORT.APPS.287` · MUST · skill:spn-apps/implement) | that the running product behaves | the scaffold templates, the toolchain and the packed libraries |
 
 ```text
-SPAppsTestTierType      UNIT · INTEGRATION · CONTRACT · COMPONENT · JOURNEY
+SPAppsTestTierType      UNIT · INTEGRATION · CONTRACT · COMPONENT · JOURNEY · PACKAGE
 SPTestNegativeType  REFUSAL · BAD_INPUT · ABSENT_ROW · CONFLICT · LIMIT
 ```
 
 `SPTestNegativeType` is the refusal kind: one of five ways a case names a refusal, the same on every platform. The toolchain publishes it beside the mutation scopes, so no platform writes the set again.
 
-**No tier substitutes for another.** A green unit suite over broken wiring is a passing build of a broken product; a passing journey over untested rules is a change nobody checked where it was decided. **A static gate is not a test at all** — structural validation, type checking and lint prove shape, never behaviour, and a green run at one **MUST NOT** be read as passing another. **A test runner is not the runtime that ships.** It may load source under a different module system than the published artifact meets, so anything reading its own module identity passes under the runner and breaks on the first install. No tier above proves that, because every one of them runs source rather than the published artifact — that claim is proven by running what is published, installed the way a consumer installs it.
+**No tier substitutes for another.** A green unit suite over broken wiring is a passing build of a broken product; a passing journey over untested rules is a change nobody checked where it was decided. **A static gate is not a test at all** — structural validation, type checking and lint prove shape, never behaviour, and a green run at one **MUST NOT** be read as passing another. **A test runner is not the runtime that ships.** It may load source under a different module system than the published artifact meets, so anything reading its own module identity passes under the runner and breaks on the first install. The other five run source rather than the published artifact, so that claim is proven by running what is published, installed the way a consumer installs it.
 
 ## Kind decides the tier
 
@@ -59,7 +60,8 @@ Derive the tier — never debate it. A project's kind fixes its consumer, and th
 | `CLIENT_API` | contract | against a running service — the suite is its service's contract tier, sits in `tests/contract/` (the only kind that carries that folder, laid out by the service's modules), and reports under that name |
 | `APP_SERVER` | contract | it is the runtime, so it owns the API face of every behaviour it composes · **no journey** — a journey is a person at a screen, and an `APP_SERVER` deploys none |
 | `APP_WEB` | journey · component | it is the runtime, so it owns the UI face — actions, states, refusals, whether a screen is offered |
-| `APP_UTILITY` | unit · integration | integration is the invoked command, end to end, against the local stack alone · may carry a journey, a person at the terminal against the published world, in `tests/journeys/` under its own `jest.config.journey.cjs`, which `apps release` runs once the tag is pushed |
+| `TOOLCHAIN` | package | it is built to make other nodes, so it is proven by making one |
+| `APP_UTILITY` | unit · package · integration | integration is the invoked command, end to end, against the local stack alone · may carry a journey, a person at the terminal against the published world, in `tests/journeys/` under its own `jest.config.journey.cjs`, which `apps release` runs once the tag is pushed |
 
 **Read the owed set as a floor, never a ceiling.** A node carrying more than it owes is correct rather than in breach, and the tiers a node can actually run are the tiers it has cases for — if you derive from the ladder alone and delete a working suite that went beyond it, you have deleted proof the project actually had. **A tier declared with no cases behind it is a finding, not a pass.** A target naming a tier the node holds no cases for reports green every run, and every row resting on that tier reads as covered when it is not — either the node owes those cases and nobody wrote them, or the tier was declared by copying a sibling; the first is a gap, the second is a deletion, and neither is served by a green tick.
 
@@ -171,7 +173,7 @@ The one exception is the release that adds a kind: the installed tool does not k
 
 A failure that points outside the touched area is your judgement, and you say it as that. A flake stays a finding until it is proven environmental. **For a partner, a whole tier means a whole tier of their own nodes**: a failure that points into a published package is a report to the platform, and a version move of the platform or of the toolchain changes every key, so the files of every node run under one run name.
 
-**Verdicts live in three places, and whose verdict counts depends on who signed it.** The machine's cache, the team's notes (`refs/notes/spn-proof/<login>`) and the cloud's store hold the same verdict, one for each test file. Your own machine's verdict counts at the push gate and at your own release; a teammate's counts at the push gate only; the cloud runner's counts everywhere (`RULE.SUPPORT.APPS.338` · MUST · skill:spn-apps/implement). `spnutils repo prove show <commit>` says what is proven at a commit and by whom, `repo prove push` pushes your own notes ref, and `repo prove seed --from <run>` seeds verdicts from a clean run already made.
+**Verdicts live in three places, and whose verdict counts depends on who signed it.** The machine's cache, the team's notes (`refs/notes/spn-proof/<login>`) and the cloud's store (🔮 planned) hold the same verdict, one for each test file. Your own machine's verdict counts at the push gate and at your own release; a teammate's counts at the push gate only; the cloud runner's counts everywhere (`RULE.SUPPORT.APPS.338` · MUST · skill:spn-apps/implement). `spnutils repo prove show <commit>` says how many results a commit holds and names every open key fault, `repo prove push` pushes your own notes ref, and `repo prove seed --from <run>` seeds verdicts from a clean run already made.
 
 **A run chooses its nodes from what changed, and the full run reruns only what changed since a node last passed** (`RULE.SUPPORT.APPS.371` · MUST · skill:spn-devex/execute). `spnutils apps test <tier> <run> --affected [--base <ref>]` runs the tier only in each changed node and each node that depends on one through the project graph, measured from `--base` or the merge base with `origin/develop`, and its `<run>.affected.json` names every node it skipped and why. It is the iteration run while a workstream builds and the developer reviews; the full run of the go's final phase asks the same graph and reuses each node's matching green verdict.
 
