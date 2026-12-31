@@ -1,7 +1,7 @@
 // `workstream order` — the claim, the patch entries, the steps and the usage lines of an order of a DOMAINS workstream, written to the workstreams dataset.
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { workspace } from "../../../../helpers/fixture.mjs";
+import { branchRepo, workspace } from "../../../../helpers/fixture.mjs";
 import { cli } from "../../../../helpers/workstream-fixture.mjs";
 import { datasetWorkReadings, machineWorkReadings, datasetDeliveryRows } from "../../../../../src/scripts/lib/usage-rows.ts";
 import { changeStatusAfter } from "../../../../../src/scripts/lib/record-lifecycle.ts";
@@ -44,7 +44,8 @@ ok("[MKT.SCRIPTS.757] red: LAND with REVIEW undone is refused", /REVIEW/.test(st
 const unformed = { ...wrote, patch: [{ kind: "GENERATE", formReason: "" }] };
 ok("[MKT.SCRIPTS.757] red: REVIEW refuses an entry with no form reason", /no kind or no/.test(stepDone(unformed, 2, { ...done, lens: "qa" }).fault ?? ""));
 ok("[MKT.SCRIPTS.757] red: REVIEW refuses an entry still PLANNED", /still PLANNED/.test(stepDone({ ...wrote, patch: [{ kind: "PLANNED", formReason: "x" }] }, 2, { ...done, lens: "qa" }).fault ?? ""));
-const reviewed = stepDone(wrote, 2, { ...done, by: "bo", lens: "qa" }).order;
+const commits = { branch: "feat/051-x", base: "abcdef1", head: "abcdef2" };
+const reviewed = stepDone(wrote, 2, { ...done, ...commits, by: "bo", lens: "qa" }).order;
 ok("[RULE.DEVEX.WORKSPACE.812] red: a review by the order's holder is refused", /did not do the work/.test(stepDone(wrote, 2, { ...done, lens: "qa" }).fault ?? ""));
 ok("[MKT.SCRIPTS.757] green: REVIEW records the review", reviewed.steps[1].lens === "QA" && reviewed.steps[1].found === "nothing wrong" && reviewed.review === undefined);
 ok("[MKT.SCRIPTS.757] red: LAND refuses a merge commit whose message is unread", /message/.test(stepDone(reviewed, 3, { ...done, merge: "abcdef1" }).fault ?? ""));
@@ -165,6 +166,8 @@ console.log("\n=== an order reads each file's row");
   const read = () => JSON.parse(readFileSync(join(records, "workstreams-order", "51-x-O1.json"), "utf8"));
   run("claim", "51-x-O1");
   const PAGE = "packages/module-web-ord-ts/src/entry/ui/pages/OrderListPage.tsx";
+  const repo = branchRepo(root, base.repo);
+  const head = repo.commit([PAGE]);
   const added = run("entry", "add", "51-x-O1", "--kind", "WRITTEN", "--repo", "shop", "--path", PAGE, "--form-reason", "one page");
   console.log(added.out);
   ok("[RULE.DEVEX.AGENT.254] entry add prints the file's kind, its reader and a companion the order does not hold", added.code === 0 && /kind · web-module-page · checks: /.test(added.out) && /goes with, not in this order: .*test-spec/.test(added.out), added.out);
@@ -181,7 +184,11 @@ console.log("\n=== an order reads each file's row");
   console.log(open.out);
   ok("[RULE.DEVEX.AGENT.254] red: a finding with no answer keeps the step open", open.code !== 0 && /finding with no answer/.test(open.out) && read().steps[1].status === "TODO", open.out);
   writeFileSync(file, `## shop:${PAGE}\n- place: ok\n- rules: ok\n- words: "Entity persisted" speaks to a builder → now "Order saved"\n- related: n/a\n`);
-  const done = run(...review, "--review", file, "--branch", "feat/051-x", "--base", "abcdef1", "--head", "abcdef2");
+  const commits = ["--branch", "feat/051-x", "--base", repo.base, "--head", head];
+  const early = run(...review, "--review", file, ...commits);
+  ok("[RULE.DEVEX.AGENT.258] red: the review is refused while a pass of the branch's files is TODO", early.code !== 0 && /still owed/.test(early.out) && /pass · /.test(early.out) && read().steps[1].status === "TODO", early.out);
+  read().steps.forEach((step, i) => { if (step.text.startsWith("pass · ")) run("step", "drop", "51-x-O1", String(i + 1), "--reason", "not built in this order"); });
+  const done = run(...review, "--review", file, ...commits);
   ok("[RULE.DEVEX.AGENT.254] green: answered findings close the step and stay in the review's result", done.code === 0 && read().steps[1].status === "DONE" && /Order saved/.test(read().steps[1].found), done.out + JSON.stringify(read().steps[1]));
 }
 
@@ -222,5 +229,58 @@ console.log("\n=== the readings come from the shared records");
   ok("[MKT.SCRIPTS.759] green: lead time and a failed release come from the shipped release's records",
     delivery.find((r) => r.metricCode === "DVX.DELIVERY.LEAD_TIME")?.value === 4 && delivery.find((r) => r.metricCode === "DVX.DELIVERY.FAILED_RELEASES")?.value === 1, JSON.stringify(delivery));
 }
+console.log("\n=== the branch is read, so no pass is missed");
+{
+  const root = workspace("order-branch", { "devex/spn.devex.repo.json": JSON.stringify({ mtype: "DEVEX" }) });
+  const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
+  mkdirSync(join(records, "workstreams-order"), { recursive: true });
+  const put = (id, over = {}) => writeFileSync(join(records, "workstreams-order", `${id}.json`), JSON.stringify({ ...base, id, ...over }));
+  const read = (id) => JSON.parse(readFileSync(join(records, "workstreams-order", `${id}.json`), "utf8"));
+  const gitconfig = join(root, "gitconfig");
+  writeFileSync(gitconfig, "[user]\n\temail = ana@example.com\n");
+  const run = (...args) => cli(root, ["workstream", "order", ...args], { GIT_CONFIG_GLOBAL: gitconfig });
+  const review = (id, ...more) => run("step", "done", id, "2", "--proof", "read every file", "--lens", "qa", "--by", "spn-change-reviewer", "--found", "nothing wrong", ...more);
+  const passes = (id) => read(id).steps.filter((one) => one.text.startsWith("pass · "));
+  const PAGE = "apps/web-www-ts/src/modules/home/entry/ui/pages/Home.tsx";
+  const SERVICE = "apps/service-x-ts/src/modules/order/app/services/OrderService.ts";
+
+  // No patch entry at all: the passes come from the branch alone.
+  put("51-x-O1");
+  run("claim", "51-x-O1");
+  const unsaid = review("51-x-O1");
+  ok("[RULE.DEVEX.AGENT.258] red: a review naming no commits and no `--no-files` is refused", unsaid.code !== 0 && /--no-files/.test(unsaid.out), unsaid.out);
+  const nowhere = review("51-x-O1", "--branch", "feat/051-x", "--base", "abcdef1", "--head", "abcdef2");
+  ok("[RULE.DEVEX.AGENT.258] red: a branch that cannot be read here refuses and says why", nowhere.code !== 0 && /no checkout of `r`/.test(nowhere.out), nowhere.out);
+  const repo = branchRepo(root, base.repo);
+  const head = repo.commit([PAGE]);
+  const commits = ["--branch", "feat/051-x", "--base", repo.base, "--head", head];
+  const owed = review("51-x-O1", ...commits);
+  ok("[RULE.DEVEX.AGENT.258] red: the files no entry holds are named and their area's passes are added", owed.code !== 0 && owed.out.includes(`r:${PAGE}`) && passes("51-x-O1").length === 3 && read("51-x-O1").steps.find((one) => one.kind === "REVIEW").status === "TODO", owed.out);
+  read("51-x-O1").steps.forEach((step, i) => { if (step.text.startsWith("pass · ")) run("step", "drop", "51-x-O1", String(i + 1), "--reason", "a test of the gate"); });
+  const reviewed = review("51-x-O1", ...commits);
+  ok("[RULE.DEVEX.AGENT.258] green: with the passes settled the review is recorded", reviewed.code === 0 && read("51-x-O1").headCommit === head, reviewed.out);
+
+  // A commit after the review brings a service in: the landing reads the merge.
+  repo.commit([SERVICE]);
+  const merge = repo.merge("merge\n\nChange: 51-x-C1\nOrder: 51-x-O1\n");
+  const at = () => String(read("51-x-O1").steps.findIndex((one) => one.kind === "LAND") + 1);
+  const land = () => run("step", "done", "51-x-O1", at(), "--proof", "merged the branch", "--found", "trailers both there", "--merge", merge);
+  const held = land();
+  ok("[RULE.DEVEX.AGENT.258] red: the landing reads the merged branch and refuses on a pass a later commit owes", held.code !== 0 && held.out.includes(`r:${SERVICE}`) && passes("51-x-O1").length > 3, held.out);
+  read("51-x-O1").steps.forEach((step, i) => { if (step.text.startsWith("pass · ") && step.status === "TODO") run("step", "drop", "51-x-O1", String(i + 1), "--reason", "a test of the gate"); });
+  const landed = land();
+  ok("[RULE.DEVEX.AGENT.258] green: with them settled the landing is recorded", landed.code === 0 && read("51-x-O1").mergeCommit === merge, landed.out);
+
+  put("51-x-O2", { order: 2 });
+  run("claim", "51-x-O2");
+  const lied = (() => { repo.commit(["notes.txt"], "write\n\nOrder: 51-x-O2\n"); return review("51-x-O2", "--no-files"); })();
+  ok("[RULE.DEVEX.AGENT.258] red: an order whose commits changed files cannot say it changed none", lied.code !== 0 && /notes\.txt/.test(lied.out), lied.out);
+  put("51-x-O3", { order: 3 });
+  run("claim", "51-x-O3");
+  const none = review("51-x-O3", "--no-files");
+  const landNone = run("step", "done", "51-x-O3", "3", "--proof", "checked the setting", "--found", "nothing to merge");
+  ok("[RULE.DEVEX.AGENT.258] green: an order that changes no repository file says so, and lands with no merge commit", none.code === 0 && landNone.code === 0 && /changes no repository file/.test(read("51-x-O3").steps[1].found), none.out + landNone.out);
+}
+
 console.log(failed ? `\n${failed} failed` : `\nall ${total} passed`);
 process.exit(failed ? 1 : 0);

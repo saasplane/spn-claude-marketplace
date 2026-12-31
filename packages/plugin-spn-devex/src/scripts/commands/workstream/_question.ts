@@ -53,7 +53,7 @@ export function nextQuestionId(records: readonly Question[], page: string): stri
 }
 
 /** The record a reference names, and its workstream. */
-function recordNamed(ref: string | undefined): { ws: string; records: Question[]; record: Question } {
+export function recordNamed(ref: string | undefined): { ws: string; records: Question[]; record: Question } {
   if (!ref) throw new UsageFault("needs a question, as `Q<n>` or `<workstream>/Q<n>`.");
   const address = readAddress(cardId(ref));
   const { ws, id } = typed(() => resolveRef(address.workstream ? `${address.workstream}/${address.id}` : address.id, (folder, question) => readQuestions(folder).some((one) => one.id === question)));

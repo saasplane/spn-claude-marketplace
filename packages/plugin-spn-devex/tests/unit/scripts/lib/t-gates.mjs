@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { workspace } from "../../../helpers/fixture.mjs";
 import { areaTable, areasOfFiles, passTexts } from "../../../../src/scripts/lib/area-table.ts";
-import { newOrder, stepDone, stepDrop, withPasses } from "../../../../src/scripts/lib/order-records.ts";
+import { newOrder, stepDone, stepDrop, withPasses, briefText } from "../../../../src/scripts/lib/order-records.ts";
 import { foundFault, proofFault } from "../../../../src/scripts/lib/step-proof.ts";
 import { checkOpenDecisionsPut, checkOrdersLeftReady, checkReadyNamesSteps } from "../../../../src/scripts/lib/record-reply.ts";
 import { closeFaults, handoverText, uncarried } from "../../../../src/scripts/lib/record-lifecycle.ts";
@@ -28,10 +28,11 @@ const base = { ...newOrder("1", "1", 1, { title: "t", repo: "spn-x" }), status: 
 const passed = withPasses(base, passTexts(areas));
 const owed = passed.order.steps.filter((one) => passed.added.includes(one.text));
 ok("[RULE.DEVEX.AGENT.258] green: each pass is a step before the landing, a lens's pass a review of that lens", owed.length === 3 && passed.order.steps.at(-1).kind === "LAND" && owed[0].kind === "REVIEW" && owed[0].lens === "MARKETING" && owed[2].kind === "PROVE" && owed[2].lens === null, JSON.stringify(owed));
+ok("[RULE.DEVEX.AGENT.258] green: a pass of two views names both in its step and in its brief, and keeps one lens", /`MARKETING` and `VOICE`/.test(owed[0].text) && /REVIEW MARKETING and VOICE · pass/.test(briefText(passed.order, { model: "haiku", limits: "none" })) && owed[0].lens === "MARKETING");
 ok("[RULE.DEVEX.AGENT.258] green: a pass is added once", withPasses(passed.order, passTexts(areas)).added.length === 0);
 const said = { proof: "read the page", found: "nothing wrong", by: "ana", at: "2026-12-31T00:00:00Z" };
 let order = stepDone(passed.order, 1, said).order;
-order = stepDone(order, 2, { ...said, by: "bo", lens: "qa" }).order;
+order = stepDone(order, 2, { ...said, by: "bo", lens: "qa", branch: "feat/001-x", base: "abcdef1", head: "abcdef2" }).order;
 order = stepDone(order, 3, said).order;
 const land = order.steps.findIndex((one) => one.kind === "LAND") + 1;
 const refused = stepDone(order, land, { ...said, merge: "abcdef1", message: "Change: 1\nOrder: 1-O1\n" });
@@ -62,9 +63,9 @@ put("decision", "6", { workstreamId: "1", status: "ANSWERED", title: "first", de
 put("decision", "7", { workstreamId: "1", status: "ANSWERED", title: "second", replacesIds: ["6"], decidedAt: "2026-12-31T00:00:00Z" });
 put("decision", "8", { workstreamId: "1", status: "ANSWERED", title: "said", noWork: "nothing to change here" });
 ok("[RULE.DEVEX.WORKSPACE.814] green: a replaced decision and one that needs no work owe nothing; the one that replaces does", uncarried(records, "1").map((one) => one.id).join() === "7", JSON.stringify(uncarried(records, "1").map((one) => one.id)));
-ok("[MKT.SCRIPTS.772] red: the close refuses an answered decision that no step carries", closeFaults(records, "1").some((one) => /^7 is ANSWERED/.test(one)));
+ok("[MKT.SCRIPTS.772] red: the close refuses an answered decision that no step carries", closeFaults(records, "1").some((one) => /^Q7 is ANSWERED/.test(one)));
 const handed = handoverText(records, "1", null, {});
-ok("[MKT.SCRIPTS.773] green: the handover carries every open order, open decision and decision in no step", /open orders: 1-O1 RUNNING/.test(handed) && /open decisions: 2 q2/.test(handed) && /in no step: 7 second/.test(handed), handed);
+ok("[MKT.SCRIPTS.773] green: the handover carries every open order, open decision and decision in no step", /open orders: 1-O1 RUNNING/.test(handed) && /open decisions: Q2 q2/.test(handed) && /in no step: Q7 second/.test(handed), handed);
 
 console.log("\n=== core goes first");
 put("change", "1", { workstreamId: "1", status: "LANDED", decisionIds: [] });

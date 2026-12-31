@@ -182,7 +182,7 @@ export function ownerFault(records: string, workstream: string, login: string, w
 export function deciderFault(decision: { decider: string | null; status: string; id: string }, ownerOfWorkstream: string | null, login: string): string | null {
   const who = decision.decider ?? ownerOfWorkstream;
   if (who !== null && who !== login) return `${decision.id} is ${who}'s to decide, not ${login}'s.`;
-  if (decision.status === "ANSWERED" || decision.status === "DROPPED") return `${decision.id} is already ${decision.status}.`;
+  if (decision.status === "ANSWERED" || decision.status === "DROPPED") return `${decisionName(decision)} is already ${decision.status}.`;
   return null;
 }
 
@@ -259,6 +259,15 @@ export const oneOf = (value: string | null, set: readonly string[], what: string
   return up;
 };
 export const listFrom = (value: string | null): string[] => (value ?? "").split(",").map((one) => one.trim()).filter(Boolean);
+
+/** THE ONE FORM A DECISION'S NUMBER IS SHOWN IN, `Q<n>` or `S<n>`: the letter is drawn from its kind and never stored. */
+export const decisionName = (one: { id: string; kind?: string | null }): string => `${String(one.kind ?? "QUESTION")[0]}${one.id}`;
+/** The shown number of a decision held only by its id, read from its record. */
+export const nameOfDecision = (records: string, id: string): string => decisionName({ id, kind: read<any>(records, "decision", id)?.kind });
+/** A decision as a person may type it, `Q<n>`, `S<n>` or the number alone, as the id its record holds. */
+export const decisionId = (ref: string): string => ref.trim().replace(/^[QqSs](?=\d+$)/, "");
+/** The ids of a comma-separated list of decisions, each in any of the forms. */
+export const decisionIdsFrom = (value: string | null): string[] => listFrom(value).map(decisionId);
 
 /** The Support release this plugin pins (the root `package.json`'s `@saasplane/support-ts`); the lead repins it after a Support release. A test holds the two equal. */
 export const SUPPORT_PIN = "30.0.1";

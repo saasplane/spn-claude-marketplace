@@ -38,7 +38,7 @@ ok("[RULE.DEVEX.WORKSPACE.814] red: a decision its change names and no order's s
 console.log("\n=== the session start prints it");
 const start = todoLinesOf(root).join("\n");
 ok("[MKT.HOOKS.664] green: an open workstream's next orders are printed, with the first open step", /Todo, 54 Apps review/.test(start) && /54-O1 .* step 1: install first/.test(start), start);
-ok("[MKT.HOOKS.664] green: what was decided and left out is printed", /in no step yet: 2 \(decision 2\)/.test(start), start);
+ok("[MKT.HOOKS.664] green: what was decided and left out is printed", /in no step yet: Q2 \(decision 2\)/.test(start), start);
 ok("[MKT.HOOKS.664] red: a workstream in the backlog prints nothing", !/55/.test(start), start);
 ok("[MKT.HOOKS.664] green: a long list is cut with a count", /and 1 more/.test(todoStartLines(records, 1).join("\n")));
 

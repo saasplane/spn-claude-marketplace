@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "281e5a6b"
+    "commit": "0d806eeb"
   },
   "rules": [
     {
@@ -8626,7 +8626,7 @@
       "class": "guidance",
       "sentence": null,
       "chapter": "04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-      "heading": "Division by area",
+      "heading": "Division by domain",
       "decision": null,
       "restated": [
         {

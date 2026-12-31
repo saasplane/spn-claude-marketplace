@@ -87,9 +87,18 @@ const repo = (type, extra = {}) => JSON.stringify({ mtype: type, ...extra }, nul
 // above it to read, and a case that cannot run must say so rather than fail.
 const IN_WORKSPACE = existsSync(resolve(WORKSPACE, ".spndevex"));
 
-console.log(IN_WORKSPACE ? "\n=== orientation — the real workspace"
-  : "\n=== orientation — the real workspace: not run, this copy sits outside one");
-if (IN_WORKSPACE) compare("this workspace, as a window actually sees it", `${WORKSPACE}`,
+// A RETURNING WINDOW, AS A FIXTURE. These two cases read the workspace above the plugin, so what they asserted turned on where the
+// copy stood and what was open there that day: a worktree set holds a `.spndevex/` and is no whole workspace. The fixture holds
+// one wired repository and two open workstreams, which is the ordinary window.
+const ordinary = fixture("ordinary", {
+  "spn-app-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }),
+  "spn-app-ts/CONCEPT.md": "# concept\n",
+  "spn-app-ts/.claude/settings.json": JSON.stringify({ enabledPlugins: { "spn-devex@saasplane": true, "spn-surface@saasplane": true, "spn-apps@saasplane": true } }),
+  [`.spndevex/${WORKSTREAMS}/open/042-widget-pricing/arcs/N1/state.json`]: "{}\n",
+  [`.spndevex/${WORKSTREAMS}/open/043-widget-billing/arcs/N1/state.json`]: "{}\n",
+});
+console.log("\n=== orientation — an ordinary returning window");
+compare("an ordinary window, as a returning builder sees it", ordinary,
   ["Welcome back", "The ground is read on asking", "what are we building today?"],
   ["Your team's time belongs to your product.", "I am the DevEx agent"]);
 
@@ -276,11 +285,10 @@ compare("no .worktrees folder at all: the status line says nothing about sets", 
   console.log(`  ${ok ? "PASS" : "FAIL"}  a window inside a set reads the sets from the workspace root above it`);
 }
 
-console.log(IN_WORKSPACE ? "\n=== orientation — the hook form, which is what a window actually runs"
-  : "\n=== orientation — the hook form: not run, this copy sits outside a workspace");
-if (IN_WORKSPACE) {
+console.log("\n=== orientation — the hook form, which is what a window actually runs");
+{
   n += 1;
-  const root = `${WORKSPACE}`;
+  const root = ordinary;
   const payload = JSON.stringify({ cwd: root, session_id: "t-orientation" });
   const one = (cmd, args) => {
     try { return execFileSync(cmd, args, { input: payload, encoding: "utf8", cwd: root, maxBuffer: 16 * 1024 * 1024 }).trim(); }

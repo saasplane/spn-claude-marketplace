@@ -141,7 +141,7 @@ The lenses that sit at a partner's leadership table are read as seats, and each 
 
 **Work is planned by the areas its files fall in: for each, the plan says what the area's row asks, and a helper's order carries the rows of its files** (`RULE.DEVEX.AGENT.257` · MUST · check:workstream-state). The areas come from the files the change will touch, so a change that touches a page and a service gets both rows. Every plan also says who it is for: one product, or everyone. A small fix, such as a label, needs no plan.
 
-`order entry add` reads this table and adds a step for each pass the file's area owes, one for each `;` item of *Owed before ready*. A backticked span of *Its files* that holds a `/` is a path and wins over a file kind's work id.
+`order entry add` reads this table and adds a step for each pass the file's area owes, one for each `;` item of *Owed before ready*. A backticked span of *Its files* that holds a `/` is a path and wins over a file kind's work id. The code review and the landing read the branch's changed files against the same table and add what the entries missed.
 
 | Area | Its files | Views · skill | The plan says | Owed before ready |
 | --- | --- | --- | --- | --- |

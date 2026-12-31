@@ -2,9 +2,10 @@
 // Built fresh per run in a temporary folder, never inside a real workspace — the real workstreams
 // stay untouched, and no run depends on another run's leftovers.
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, readdirSync, realpathSync, writeFileSync, rmSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { appendFileSync, mkdirSync, mkdtempSync, readdirSync, realpathSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { bindNamed, recordWrites } from "../../src/scripts/lib/window.ts";
 import { LEDGER, PLUGIN_NAME } from "../../src/scripts/lib/migration.ts";
 import { MIGRATIONS } from "../../src/scripts/lib/migrations/index.ts";
@@ -87,4 +88,36 @@ export function wroteArcs(root, session) {
       try { for (const file of readdirSync(join(open, name, "arcs"))) paths.push(join(open, name, "arcs", file)); } catch { /* no arcs */ }
   } catch { /* none open */ }
   recordWrites(root, session, root, paths);
+}
+
+/**
+ * A repository at `<root>/<name>` with one branch of real commits, so a command that reads what a branch changed has one to read. Returns the commit the
+ * branch started from, and `commit(files)` and `merge(message)`, each giving the new commit.
+ */
+export function branchRepo(root, name, branch = "feat/051-x") {
+  const dir = join(root, name);
+  mkdirSync(dir, { recursive: true });
+  const git = (...args) => execFileSync("git", ["-C", dir, "-c", "user.email=ana@example.com", "-c", "user.name=ana", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  const commit = (files, message = "write") => {
+    for (const file of files) {
+      mkdirSync(dirname(join(dir, file)), { recursive: true });
+      appendFileSync(join(dir, file), "line\n");
+      git("add", "--", file);
+    }
+    git("commit", "-q", "--allow-empty", "-m", message);
+    return git("rev-parse", "HEAD");
+  };
+  git("init", "-q", "-b", "develop");
+  const base = commit(["README.md"], "base");
+  git("checkout", "-q", "-b", branch);
+  return {
+    dir, base, commit,
+    merge(message) {
+      git("checkout", "-q", "develop");
+      git("merge", "-q", "--no-ff", "-m", message, branch);
+      const sha = git("rev-parse", "HEAD");
+      git("checkout", "-q", branch);
+      return sha;
+    },
+  };
 }

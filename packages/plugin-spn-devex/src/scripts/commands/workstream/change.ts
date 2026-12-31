@@ -17,7 +17,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { type Order, newOrder, ordersOf, readOrder, writeOrder } from "../../lib/order-records.ts";
-import { CHANGE_IMPACTS, all, datasetFault, listFrom, nextId, oneOf, outsideFault, read, save, writer } from "../../lib/workstream-records.ts";
+import { CHANGE_IMPACTS, all, datasetFault, listFrom, nextId, oneOf, outsideFault, read, save, writer, decisionIdsFrom, decisionName } from "../../lib/workstream-records.ts";
 import { nextOrder } from "./order.ts";
 
 export const describe = "a change a workstream's answered decisions ask for, and the fix change with its order, written to the workstreams dataset";
@@ -37,6 +37,21 @@ export function changeRecord(id: string, workstream: string, over: { words: stri
     isFix: over.isFix ?? false, foundIn: over.foundIn ?? null, releaseId: null, kpiIds: over.kpis, proof: null, pullRequests: [] };
 }
 
+const bare = (text: unknown): string => String(text ?? "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+/** Words that agree and say nothing: an answer made of these alone could have been written by anyone. */
+const ASSENT = new Set("ok okay yes y yep sure fine good great agreed agree approved approve accepted done go ahead please proceed lgtm sounds it that do".split(" "));
+/** Whether a decision's answer says something of its decider's own: more than assent, and not the raised words given back. */
+const ownWords = (one: any): boolean => { const said = bare(one.answer); return said.split(" ").some((word) => word && !ASSENT.has(word)) && said !== bare(one.words) && said !== bare(one.title); };
+
+/**
+ * A FEATURE IS BUILT ONLY WHEN IT WAS ASKED FOR IN A PERSON'S OWN WORDS (RULE.DEVEX.WORKSPACE.824). A change that rests only on decisions the agent raised is
+ * refused unless one of them is answered in its decider's own words.
+ */
+export function agentOnlyFault(decisions: readonly any[]): string | null {
+  if (!decisions.length || decisions.some((one) => one.raisedBy !== "agent" || ownWords(one))) return null;
+  return `${decisions.map(decisionName).join(", ")} ${decisions.length === 1 ? "was" : "were"} raised by the agent, and no answer holds the decider's own words; record what they said with \`decision answer <n> --words "…"\`, quoting them (rule 824).`;
+}
+
 /** A fault, or null: the dataset holds the workstream, each id names an ANSWERED decision of it, each deliverable is on a page of it, and each KPI is one of the workstream's Measures. */
 export function changeFault(records: string, workstream: string, decisions: string[], deliverables: string[], kpis: string[]): string | null {
   const missing = datasetFault(records, workstream);
@@ -45,8 +60,10 @@ export function changeFault(records: string, workstream: string, decisions: stri
   if (outside) return outside;
   for (const id of decisions) {
     const one = read<any>(records, "decision", id);
-    if (one.status !== "ANSWERED") return `${id} is ${one.status}; a change is opened only from an ANSWERED decision.`;
+    if (one.status !== "ANSWERED") return `${decisionName(one)} is ${one.status}; a change is opened only from an ANSWERED decision.`;
   }
+  const fault = agentOnlyFault(decisions.map((id) => read<any>(records, "decision", id)));
+  if (fault) return fault;
   const measured = all<any>(records, "measure").filter((one) => one.workstreamId === workstream && one.isActive !== false).map((one) => one.kpiId);
   const unmeasured = kpis.filter((kpi) => !measured.includes(kpi));
   if (unmeasured.length) return `${unmeasured.join(", ")} ${unmeasured.length === 1 ? "is" : "are"} no Measure of ${workstream}; a change's KPIs are among its workstream's (\`overview write --kpis\`).`;
@@ -59,7 +76,7 @@ function open(args: string[]): number {
   if (!workstream) throw new UsageFault("needs a workstream, as its dataset id.");
   if (!words.value("words")?.trim()) throw new UsageFault("needs `--words`: what the change asks for.");
   const { records, login } = writer();
-  const ids = listFrom(words.value("decision"));
+  const ids = decisionIdsFrom(words.value("decision"));
   if (!ids.length) throw new UsageFault("needs `--decision`: a change is opened from answered decisions.");
   const impact = oneOf(words.value("impact"), CHANGE_IMPACTS, "`--impact`"), reach = reachOf(words.value("reach"));
   const deliverables = listFrom(words.value("deliverable")), kpis = listFrom(words.value("kpis"));
@@ -96,7 +113,7 @@ function stateSet(args: string[]): number {
   if (!change) throw new UsageFault("needs the id of a change of the dataset.");
   if (to?.toUpperCase() !== "PLANNED") throw new UsageFault("moves an ask to PLANNED; its orders move it to RUNNING and LANDED, and its release to SHIPPED.");
   if (change.status !== "ASKED") throw new UsageFault(`change ${change.id} is ${change.status}, no longer an ask.`);
-  const decisionIds = listFrom(words.value("decision"));
+  const decisionIds = decisionIdsFrom(words.value("decision"));
   if (!decisionIds.length) throw new UsageFault("needs `--decision`: a change is planned on answered decisions.");
   const deliverableIds = words.given("deliverable") ? listFrom(words.value("deliverable")) : change.deliverableIds, kpis = listFrom(words.value("kpis"));
   const fault = changeFault(records, change.workstreamId, decisionIds, deliverableIds, kpis);

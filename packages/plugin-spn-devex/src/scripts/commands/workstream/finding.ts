@@ -18,7 +18,7 @@ import { FINDING_ID, cardId, cardName, findingFaults, versioned, type Finding } 
 import { arcNamed, listOf } from "./_shared.ts";
 
 import { LENSES, lensOf } from "../../lib/order-records.ts";
-import { addLensFinding, lensesOwed, read, writer } from "../../lib/workstream-records.ts";
+import { addLensFinding, lensesOwed, read, writer, decisionId, decisionName } from "../../lib/workstream-records.ts";
 export const describe = "a saved review's findings as records: written open, then carried into entries, decided on a card or dropped with a reason";
 
 const load = (file: string): Finding[] => readJsonl(file).filter((one): one is Finding => !!one && typeof one === "object");
@@ -103,14 +103,15 @@ function add(args: string[]): number {
   const words = readWords(args, { lens: VALUE, words: VALUE });
   const { records, login } = writer();
   const [id, ...more] = words.paths;
-  if (!id || more.length || !read(records, "decision", id)) throw new UsageFault("needs the id of a decision of the dataset.");
+  const one = read<any>(records, "decision", decisionId(id ?? ""));
+  if (!id || more.length || !one) throw new UsageFault("needs the id of a decision of the dataset.");
   const lens = lensOf(words.value("lens") ?? "");
   if (!(LENSES as readonly string[]).includes(lens)) throw new UsageFault(`needs \`--lens\`, one of ${LENSES.join(", ")}.`);
   const said = words.value("words")?.trim();
   if (!said) throw new UsageFault("needs `--words`: what the lens found, or that it found nothing.");
-  addLensFinding(records, id, { at: new Date().toISOString(), by: login, lens, words: said });
-  const left = lensesOwed(records, id);
-  console.log(`ok · ${lens} on decision ${id}${left.length ? ` · still owed: ${left.join(", ")}` : " · every lens has read it"}`);
+  addLensFinding(records, one.id, { at: new Date().toISOString(), by: login, lens, words: said });
+  const left = lensesOwed(records, one.id);
+  console.log(`ok · ${lens} on ${decisionName(one)}${left.length ? ` · still owed: ${left.join(", ")}` : " · every lens has read it"}`);
   return 0;
 }
 

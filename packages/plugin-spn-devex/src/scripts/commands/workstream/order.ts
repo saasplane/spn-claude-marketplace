@@ -20,7 +20,7 @@ import { recordCommandTimings } from "../../lib/command-timing.ts";
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { type Action, UsageFault, VALUE, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { type Action, UsageFault, VALUE, FLAG, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { linesFault } from "../../checks/workstream-shape.ts";
 import { readLines } from "../../lib/cost.ts";
 import { currentPerson, peopleOf } from "../../lib/person.ts";
@@ -32,8 +32,9 @@ import { waitFault } from "../../lib/todo-list.ts";
 import { areasOfFiles, passTexts } from "../../lib/area-table.ts";
 import { foundFault, proofFault } from "../../lib/step-proof.ts";
 import { agentRan } from "../../lib/agent-runs.ts";
+import { mergedFiles, rangeFiles, trailerFiles } from "../../lib/branch-files.ts";
 import { coreFault } from "../../lib/core-release.ts";
-import { appendLog, listFrom, read, workstreamOf } from "../../lib/workstream-records.ts";
+import { appendLog, listFrom, read, workstreamOf, decisionId, decisionName } from "../../lib/workstream-records.ts";
 import { topOnBranches } from "../../lib/workstream-number.ts";
 import { setOf } from "../../lib/worktree-owner.ts";
 import { frontMatter } from "../../lib/front-matter.ts";
@@ -41,8 +42,7 @@ import { kindOf, kindsIn } from "../../lib/file-kinds.ts";
 import { entryLines, filesOf } from "../../lib/order-kinds.ts";
 import { eventWorkspace } from "../../lib/payload.ts";
 import {
-  type Entry, type Order, addEntry, briefFault, foldReport, claim, claimantFault, ensureUnion, orderDir, readOrder, readUsage, usageFile, freshUsage, recordsOf, stepDone, stepDrop, take, usageLines, usageStage, writeOrder, newOrder, ordersOf, stepAdd, withPasses,
-} from "../../lib/order-records.ts";
+  type Entry, type Order, addEntry, briefFault, foldReport, claim, claimantFault, ensureUnion, orderDir, readOrder, readUsage, usageFile, freshUsage, recordsOf, stepDone, stepDrop, take, usageLines, usageStage, writeOrder, newOrder, ordersOf, stepAdd, withPasses, isCodeReview, saysNoFiles } from "../../lib/order-records.ts";
 
 const readJsonSafe = (path: string): any => { try { return JSON.parse(readFileSync(path, "utf8")); } catch { return null; } };
 
@@ -117,14 +117,14 @@ function stepAddRun(args: string[]): number {
   if (order.runner !== null) claimedBy(order, login);
   const retired = linesFault("step", { words: words.value("words") });
   if (retired) throw new UsageFault(retired);
-  const id = words.value("decision")?.trim() ?? "";
+  const id = decisionId(words.value("decision") ?? "");
   const change = read<any>(records, "change", order.changeId), decision = id ? read<any>(records, "decision", id) : null;
   if (!decision || decision.workstreamId !== change?.workstreamId) throw new UsageFault(`needs \`--decision\`: the decision of the workstream the line comes from${id ? `; it finds no \`${id}\`` : ""}.`);
-  if (decision.status !== "ANSWERED") throw new UsageFault(`${id} is ${decision.status}; a step carries a line of an ANSWERED decision.`);
-  if (!change.isFix && !change.decisionIds.includes(id)) throw new UsageFault(`change ${change.id} does not rest on decision ${id}; the line goes on an order of a change opened from it.`);
+  if (decision.status !== "ANSWERED") throw new UsageFault(`${decisionName(decision)} is ${decision.status}; a step carries a line of an ANSWERED decision.`);
+  if (!change.isFix && !change.decisionIds.includes(id)) throw new UsageFault(`change ${change.id} does not rest on ${decisionName(decision)}; the line goes on an order of a change opened from it.`);
   const { order: next, n } = must(stepAdd(order, words.value("words") ?? "", id, (words.value("kind") ?? "WRITE").toUpperCase()));
   writeOrder(records, next, login, "step add", { step: n, decision: id });
-  console.log(`ok · ${order.id} step ${n} added · decision ${id}`);
+  console.log(`ok · ${order.id} step ${n} added · decision ${decisionName(decision)}`);
   return 0;
 }
 
@@ -221,9 +221,43 @@ function entryRun(args: string[]): number {
   return 0;
 }
 
+/**
+ * The passes the branch's own files owe, added as steps, and the step refused while one is TODO. The files are those the commits changed, base to head at the
+ * code review and base to the merged tip at the landing, together with those the entries name. Where the commits cannot be read here, the step is refused.
+ */
+function branchGate(root: string, records: string, login: string, order: Order, landing: boolean,
+  said: { noFiles: boolean; base: string | null; head: string | null; merge: string | null }): void {
+  const workstream = order.id.replace(/-O\d+$/, ""), set = setOf(root, workstream, workstreamOf(records, workstream)?.subject ?? null);
+  const places = [...(set ? [join(set, order.repo)] : []), join(root, order.repo)];
+  const sha = (value: string | null | undefined): string | null => (value && /^[0-9a-f]{7,40}$/.test(value) ? value : null);
+  let paths: string[] = [];
+  if (landing ? saysNoFiles(order) : said.noFiles) {
+    const carried = trailerFiles(places, order.id);
+    if (carried.length) throw new UsageFault(`cannot take \`${order.id}\` as changing no repository file: commits with its \`Order:\` trailer changed ${carried.join(", ")}.`);
+  } else {
+    const base = sha(said.base ?? order.baseCommit), tip = sha(landing ? said.merge : said.head ?? order.headCommit);
+    if (!base || !tip) return; // the step's own refusal names what is missing
+    const read = landing ? mergedFiles(places, order.repo, base, tip) : rangeFiles(places, order.repo, base, tip);
+    if ("fault" in read) throw new UsageFault(read.fault);
+    paths = read.files;
+  }
+  if (read<any>(records, "change", order.changeId)?.isFix) return;
+  const branch = paths.map((path) => `${order.repo}:${path}`), named = filesOf(order.patch ?? []);
+  const owed = passTexts(areasOfFiles([...named, ...branch]));
+  const passed = withPasses(order, owed);
+  if (passed.added.length) saved(records, passed.order, login, "passes from the branch", { added: passed.added.length });
+  const open = passed.order.steps.flatMap((one, i) => (one.status === "TODO" && owed.includes(one.text) ? [`  ${i + 1}. ${one.text}`] : []));
+  const unheld = branch.filter((file) => !named.includes(file));
+  if (unheld.length) console.log([`no entry of ${order.id} holds these files the branch changed:`, ...unheld.map((file) => `  - ${file}`)].join("\n"));
+  if (open.length) throw new UsageFault([
+    `refuses the ${landing ? "landing" : "review"}: ${open.length === 1 ? "a pass is" : "passes are"} still owed for the files of ${order.id}${passed.added.length ? `, ${passed.added.length} added now` : ""} (rule 258):`,
+    ...open, ...(unheld.length ? [`files no entry holds: ${unheld.join(", ")}`] : []),
+    "Mark each done with how it was checked, or drop it with its reason, then run this again."].join("\n"));
+}
+
 function stepRun(args: string[]): number {
   if (args[0] === "add") return stepAddRun(args);
-  const words = readWords(args, { proof: VALUE, reason: VALUE, lens: VALUE, by: VALUE, result: VALUE, branch: VALUE, base: VALUE, head: VALUE, merge: VALUE, commit: VALUE, review: VALUE, found: VALUE });
+  const words = readWords(args, { proof: VALUE, reason: VALUE, lens: VALUE, by: VALUE, result: VALUE, branch: VALUE, base: VALUE, head: VALUE, merge: VALUE, commit: VALUE, review: VALUE, found: VALUE, "no-files": FLAG });
   const [verb, id, number] = words.paths;
   if (verb !== "done" && verb !== "drop") throw new UsageFault("takes `add <order-id>`, `done <order-id> <n>` or `drop <order-id> <n>`.");
   const n = Number(number);
@@ -256,10 +290,16 @@ function stepRun(args: string[]): number {
     const unfound = foundFault(found);
     if (unfound) throw new UsageFault(unfound);
   }
+  const step = order.steps[n - 1];
+  const noFiles = words.given("no-files");
+  if (noFiles && !(verb === "done" && step && isCodeReview(step))) throw new UsageFault("`--no-files` is said at the code review; no other step takes it.");
+  // THE BRANCH IS READ AT THE CODE REVIEW AND AGAIN AT THE LANDING (RULE.DEVEX.AGENT.258), so a file no entry named still brings its area's passes.
+  if (verb === "done" && step?.status === "TODO" && order.status === "RUNNING" && (isCodeReview(step) || step.kind === "LAND"))
+    branchGate(root, records, login, order, step.kind === "LAND", { noFiles, base: words.value("base"), head: words.value("head"), merge: words.value("merge") });
   const result = verb === "drop"
     ? stepDrop(order, n, words.value("reason") ?? "", login, at)
     : stepDone(order, n, { answers: answers === null ? undefined : readFileSync(answers, "utf8"), message, proof: words.value("proof") ?? "", found: found ?? undefined, by: reader, at, lens: words.value("lens") ?? undefined,
-        branch: words.value("branch") ?? undefined, base: words.value("base") ?? undefined, head: words.value("head") ?? undefined, merge: words.value("merge") ?? undefined,
+        noFiles, branch: words.value("branch") ?? undefined, base: words.value("base") ?? undefined, head: words.value("head") ?? undefined, merge: words.value("merge") ?? undefined,
         commits: words.values("commit").map((one) => { const [repo, commit] = one.split("="); return { repo, commit }; }) });
   const next = must(result).order;
   const moved = saved(records, next, login, `step ${verb}`, { step: n });
@@ -339,7 +379,7 @@ export const actions: Record<string, Action> = {
   hold: { describe: "hold an order while an ask changes what it builds", usage: "<order-id> --reason <why>", run: stop("HELD") },
   stop: { describe: "stop an order cut short", usage: "<order-id> --reason <why>", run: stop("STOPPED") },
   entry: { describe: "add a patch entry (PLANNED, WRITTEN, TRANSFORM or GENERATE) with the line on why it took that form", usage: "add <order-id> --kind <kind> --form-reason <why> [--repo --path --operation --reason --deliverable --script --input --scope --dry-run-report --command]", run: entryRun },
-  step: { describe: "add an approved line of a decision as a step, before the review; mark a step done with its proof (REVIEW records the review of a reader who did not do the work, LAND the merge commit), or drop it with its reason", usage: "add <order-id> --words <text> --decision <id> [--kind WRITE|GENERATE|TEST|PROVE] | done|drop <order-id> <n> --proof <how checked> --found <what was found> | --reason <text> [--lens --by <reader> --review <file> --branch --base --head --merge --commit <repo>=<sha>]", run: stepRun },
+  step: { describe: "add an approved line of a decision as a step, before the review; mark a step done with its proof (REVIEW records the review of a reader who did not do the work, LAND the merge commit), or drop it with its reason", usage: "add <order-id> --words <text> --decision <id> [--kind WRITE|GENERATE|TEST|PROVE] | done|drop <order-id> <n> --proof <how checked> --found <what was found> | --reason <text> [--lens --by <reader> --review <file> --branch --base --head --merge --commit <repo>=<sha>] [--no-files]", run: stepRun },
   brief: { describe: "write a helper's brief from the order's steps and patch entries, with its model and limits", usage: "<order-id> --model <model> --limits <text>", run: briefRun },
   report: { describe: "fold a helper's report into the order (the order must have sent a brief)", usage: "write <order-id> <report.md>", run: reportRun },
   usage: { describe: "append this machine's finished days to the signed-in login's part of the usage log", usage: "", run: () => usageRun() },
