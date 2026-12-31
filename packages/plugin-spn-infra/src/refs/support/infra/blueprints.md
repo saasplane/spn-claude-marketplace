@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/03-blueprints.md",
-        "seen": "abca29bd"
+        "seen": "96b19293"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/03-blueprints/",
@@ -44,7 +44,7 @@ The command surface **resolves and drives**; the blueprint library **creates**. 
 
 **The organization and shared levels stand in the layers that already own their accounts, and only the organization may add a cluster** (`RULE.SUPPORT.INFRA.178` · MUST · skill:spn-infra/implement). The organization layer stands no cluster until the first organization app or module is declared, so an organization that runs nothing of its own pays for no compute. A shared level stands only for a workload that has an environment, `np` in the non-production account and `prod` in the production account, both in the home region, and adds no cluster: its apps run on the clusters the workload already has. A fresh estate with `dev` alone stands three static pairs, the organization's, the `np` shared pair and `dev`'s, and no `prod` shared level until a `PROD` environment is declared. Under `np` a shared database follows the environments' hosting (pods in a `shared` namespace of the NP cluster under `CLUSTER`); otherwise, and always under `prod`, it is managed.
 
-**The cloud names a deployment `{app}-{deployment}` in lower case**, and that name is the one every Kubernetes object, service account trust and AWS role of the deployment carries: the app `PLATS` with the deployments `api` and `processor` runs as `plats-api` and `plats-processor`. The image repository is `{platform}/apps/{lower(app)}`. The config rung, the releases path, the key prefix and `deployment_kind_code` keep the app code, `PLATS`.
+**The cloud names a deployment `{app}-{deployment}` in lower case**, and that name is the one every Kubernetes object, service account trust and AWS role of the deployment carries: the app `PLATS` with the deployments `api` and `processor` runs as `plats-api` and `plats-processor`. The image repository is `{platform}/apps/{lower(app)}`. The config rung, the releases path and the key prefix keep the app code, `PLATS`.
 
 **Every layer above `GROUND` keeps its state in that store**, and a layer initialized with no shared backend is a conformance finding that refuses a cloud apply (`RULE.SUPPORT.INFRA.071` · MUST · skill:spn-infra/implement). `PLATFORM` creates a product's own organizational units and accounts, its control accounts and its two workload accounts, and then stands up what lives inside them; `ORGANIZATION` creates none of a product's accounts (`RULE.SUPPORT.INFRA.070` · MUST · skill:spn-infra/implement).
 
