@@ -279,6 +279,26 @@ function numbered(folder: string): [string, string] {
 type Workstream = { folder: string; number: string; subject: string; state: string;
                     page: string; arcs: number; when: number; legacy: string };
 
+/** The worlds of the repositories `workspace init` makes for an organization, none of them a product's. */
+const OWN_WORLDS = ["WORKSPACE", "DEVEX", "INFRA"];
+/** The subject bootstrap opens a new platform's first workstream under: the organization and its first product. */
+const FIRST_SUBJECT = "organization";
+
+/** The state each status of a workstream's record reads as: a paused one is still open work. */
+const RECORD_STATES: Record<string, string> = { OPEN: "open", PAUSED: "open", BACKLOG: "backlog", CLOSED: "closed" };
+
+/** The workstreams kept as records of the organization's dataset, named as their branches are: `001-organization`. */
+function recordStreams(root: string): Workstream[] {
+  try {
+    const records = recordsOf(root);
+    return (records ? (all(records, "workstream") as any[]) : []).filter((one) => one.isActive !== false && RECORD_STATES[one.status]).map((one) => {
+      const number = String(one.id).padStart(3, "0");
+      return { folder: `${number}-${one.subject}`, number, subject: String(one.subject ?? ""), state: RECORD_STATES[one.status],
+               page: "", arcs: 0, when: Date.parse(one.updatedAt ?? one.createdAt ?? "") / 1000 || 0, legacy: "" };
+    });
+  } catch { return []; }
+}
+
 /**
  * Every workstream and the state it sits in, with the count of its arcs kept as data.
  *
@@ -311,6 +331,7 @@ export function workstreams(root: string): Workstream[] {
           legacy,
         });
       }
+  for (const one of recordStreams(root)) if (!found.has(one.folder)) found.set(one.folder, one);
   return [...found.values()].sort((a, b) => {
     const left = a.number || "zzz", right = b.number || "zzz";
     if (left !== right) return left < right ? -1 : 1;
@@ -1057,47 +1078,39 @@ export function orient(root: string, cwd: string, whole = true, now: number = Da
   const greeting = welcome(who, firstVisit, builder);
   const clean = (lines: string[]) => lines.map((line) => line.replace(/[ \t]+$/, "")).join("\n");
 
-  if (!governed.length) {
-    // A DAY-0 WALK IS RESUMED, NEVER RESTARTED. The answers land in a workstream before the first
-    // repository exists, so a window lost mid-walk reopens on this same screen with three answers
-    // already on disk. Offering the door again would ask somebody to name their organization twice
-    // — and the second answer is the one that reaches the manifests.
-    const started = streams.find((s) => s.state === "open" && s.subject === "new-platform");
-    // A PARTNER ARRIVES MINTED. The plugins reach a folder through the floor `workspace init` writes, so
-    // the window a partner opens after it already stands on act 1 — offering to mint again reads as if
-    // their own command did nothing. An empty folder is the builder's case, with plugins at user scope.
-    const minted = isDir(join(root, DEVEX)) && isWorkspaceDevex(readdirSync(join(root, DEVEX)));
+  // DAY 0 LASTS UNTIL THE FIRST PRODUCT HAS A REPOSITORY. `workspace init` makes the organization's own repositories, so a
+  // workspace with those and no workstream has started nothing yet, and one whose organization workstream is open is still on
+  // its way there. A folder of an estate alone, or of a product, is somebody's ordinary work.
+  const ownOnly = governed.some((r) => r.world === "DEVEX") && governed.every((r) => OWN_WORLDS.includes(r.world ?? ""));
+  const started = !governed.length || ownOnly ? streams.find((s) => s.state === "open" && s.subject === FIRST_SUBJECT) : undefined;
+  if (!governed.length || started || (ownOnly && !streams.length)) {
+    // A PARTNER ARRIVES MINTED. The plugins reach a folder through the floor `workspace init` writes, so offering to run it
+    // again reads as if their own command did nothing. An empty folder is one where the plugins sit at user scope.
+    const minted = governed.length > 0 || (isDir(join(root, DEVEX)) && isWorkspaceDevex(readdirSync(join(root, DEVEX))));
     const message = clean(greeting) + "\n" + WELCOME_SPACER + "\n" +
       (started
-        ? "You started a platform here and we did not finish. No repository exists yet, and " +
-          "your answers are on disk where you left them — `" + relative(root, join(workstreamsDir(root, "open"), started.folder, ARCS)) +
-          "/`.\n\n" +
-          "I will read what you already answered, tell you where we stopped, and pick up at the " +
-          "next question. Nothing you decided is asked again.\n\n" +
+        ? `You started your platform here, and workstream ${started.number}, the organization and its first product, is still open. ` +
+          "Everything you answered is kept.\n\n" +
+          "I will read what you already said, tell you where we stopped, and go on from there. Nothing you decided is asked again.\n\n" +
           "Shall we carry on?\n"
         : (minted
-            ? "Your workspace is set up, and it holds no repository yet, so nothing here is decided.\n\n" +
-              "Say yes and I open a workstream to hold your answers, then "
-            : "This folder is empty, which is a good place to start. There is nothing to read " +
-              "yet, so nothing here is decided.\n\n" +
-              "Say yes and I mint the workspace, open a workstream to hold your answers, then ") +
-          "ask the estate questions one at a time. Your answers name every account, package " +
-          "and prefix that comes after, and each one lands in a file as you give it — so " +
-          "nothing rests on this window staying open. Say no and nothing is created.\n\n" +
-          "Would you like to start a new platform?\n");
-    const note = "\n---\nDay-0 mode: no spn.devex.repo.json under " + root + ". You have no code to read, " +
+            ? "Your workspace is set up, and nothing is planned in it yet.\n\n"
+            : "This folder is empty, which is a good place to start.\n\n") +
+          "Which would you like?\n\n" +
+          "1. **Start a new platform.** We talk about your organization and your first product, and I write down what we agree as we go.\n" +
+          "2. **Join a platform your team already has.** I bring its repositories here and show you what is open.\n" +
+          "3. **Look around first.** I show you what is here and create nothing.\n");
+    const note = "\n---\nDay-0 mode: no product has a repository under " + root + ". There is no code to read, " +
       "so do not orient — open your first reply with the welcome above, word for word and whole, whatever the prompt, then " +
       "load the `bootstrap` skill and walk it. " +
       (started
-        ? "A day-0 walk is already open here: `" + relative(root, join(workstreamsDir(root, "open"), started.folder)) +
-          "/`. Read its arc BEFORE you say anything. Resume at the first coordinate it does not " +
-          "carry an answer for, and never ask again for one it holds.\n"
-        : "Act 0 is the door above: ask, and run nothing until they answer. A no is a real " +
-          "answer and this folder stays empty. On a yes, " +
+        ? `Before you say anything, read \`spn-devex workstream layout show ${Number(started.number)}\` and ` +
+          `\`spn-devex workstream show ${Number(started.number)}\`. Go on at the first section with no answer, and never ask again for one that has it.\n`
+        : "Run nothing until they choose; looking around is a real answer. For a new platform, " +
           (minted
-            ? "act 1 has already run — `spnutils workspace init` minted this folder, so do not run it again — and act 2 "
-            : "act 1 mints the workspace and act 2 ") +
-          "opens the workstream that holds the answers, before the first question is asked.\n");
+            ? "`spnutils workspace init` has already run, so do not run it again; "
+            : "`spnutils workspace init` comes first; ") +
+          "`workstream open` then opens 001 before the first answer has to be kept.\n");
     return [message, fitSessionStart(WELCOME_LEAD + "\n\n" + message + note + "\n", startParts())];
   }
 

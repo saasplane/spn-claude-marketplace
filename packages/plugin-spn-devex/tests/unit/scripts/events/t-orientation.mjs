@@ -107,41 +107,52 @@ console.log("\n=== orientation — the states this workspace is not in");
 
 compare("day zero: no spn.devex.repo.json anywhere, and workspace init already ran",
   fixture("day-zero", { "README.md": "nothing here yet\n", ".spndevex/README.md": "the workspace state, and no repo cloned yet\n" }),
-  ["Your workspace is set up, and it holds no repository yet",
-   // Act 0 is a door, and the render has to BE the door rather than announce a form. The screen
-   // that said "I have five questions" opened the walk on a question nobody had agreed to answer.
-   "Would you like to start a new platform?", "lands in a file as you give it",
-   "Say yes and I open a workstream to hold your answers",
-   "act 1 has already run — `spnutils workspace init` minted this folder, so do not run it again"],
-  [WORKSTREAMS, "wired", "what are we building today?", "I mint the workspace", "This folder is empty"]);
+  ["Your workspace is set up, and nothing is planned in it yet", "Which would you like?", "**Start a new platform.**",
+   "**Join a platform your team already has.**", "**Look around first.**", "`spnutils workspace init` has already run"],
+  [WORKSTREAMS, "wired", "what are we building today?", "This folder is empty"]);
 
-// THE BUILDER'S EMPTY FOLDER. Plugins installed at user scope reach a folder nobody minted, and there
-// act 1 is still owed — so the door offers it. `orient` is handed its root: with no `.spndevex/` to stop
-// at, the walk from a temp folder climbs into whatever other suites left beside it.
+// THE BUILDER'S EMPTY FOLDER. Plugins installed at user scope reach a folder nobody minted, and there init
+// is still owed. `orient` is handed its root: with no `.spndevex/` to stop at, the walk from a temp folder
+// climbs into whatever other suites left beside it.
 {
   n += 1;
   const bare = fixture("day-zero-unminted", { "README.md": "nothing here yet\n" });
   const [message, context] = orient(bare, bare);
-  const ok = message.includes("This folder is empty, which is a good place to start")
-    && message.includes("Say yes and I mint the workspace, open a workstream to hold your answers")
-    && context.includes("act 1 mints the workspace and act 2")
-    && !message.includes("Your workspace is set up") && !context.includes("act 1 has already run");
+  const ok = message.includes("This folder is empty, which is a good place to start") && message.includes("Which would you like?")
+    && context.includes("`spnutils workspace init` comes first")
+    && !message.includes("Your workspace is set up") && !context.includes("has already run");
   if (!ok) failed += 1;
   console.log(`  ${ok ? "PASS" : "FAIL"}  day zero: an empty folder nobody minted`);
 }
 
-// THE WINDOW THAT CLOSES AFTER THE THIRD QUESTION. Still no spn.devex.repo.json, so this is still day 0 —
-// and offering the door again asks somebody to name their organization twice. The screen has to
-// find the workstream its own act 2 opened.
-compare("day zero resumed: a new-platform workstream is already open",
-  fixture("day-zero-resumed", {
-    "README.md": "nothing here yet\n",
-    ".spndevex/README.md": "the workspace state, and no repo cloned yet\n",
-    [`.spndevex/${WORKSTREAMS}/open/001-new-platform/arcs/N001/state.json`]: "{}\n",
-  }),
-  ["You started a platform here and we did not finish", "001-new-platform",
-   "Shall we carry on?", "Read its arc BEFORE you say anything"],
-  ["Would you like to start a new platform?", "what are we building today?"]);
+// WHAT `workspace init` LEAVES. The organization's own three repositories stand and its dataset holds no workstream: nothing has
+// started, so the door is what a partner's first window shows. An ordinary session's question named nothing they could answer.
+const ORGANIZATION = {
+  ".spndevex/README.md": "state\n",
+  "acme-workspace/spn.devex.repo.json": repo("WORKSPACE"),
+  "acme-devex/spn.devex.repo.json": repo("DEVEX"),
+  "acme-infra/spn.devex.repo.json": repo("INFRA"),
+  "acme-devex/data/datasets/acme-workstreams/dataset.json": "{}\n",
+};
+const record = (id, subject, status) => ({
+  [`acme-devex/data/datasets/acme-workstreams/records/workstreams-workstream/${id}.json`]: JSON.stringify({ id, subject, status, name: subject, isActive: true }),
+});
+compare("[MKT.HOOKS.535] day zero: the three repositories workspace init makes, and no workstream yet",
+  fixture("day-zero-organization", ORGANIZATION),
+  ["Your workspace is set up, and nothing is planned in it yet", "Which would you like?", "load the `bootstrap` skill"],
+  ["what are we building today?", "rung 1"]);
+
+// THE WINDOW THAT CLOSES PART WAY. The answers are on 001's record, and offering the door again would ask for them twice.
+compare("[MKT.HOOKS.535] day zero resumed: the organization workstream is open and no product has a repository",
+  fixture("day-zero-resumed", { ...ORGANIZATION, ...record("1", "organization", "OPEN") }),
+  ["workstream 001, the organization and its first product, is still open", "Shall we carry on?",
+   "spn-devex workstream layout show 1", "never ask again for one that has it"],
+  ["Which would you like?", "what are we building today?"]);
+
+compare("[MKT.HOOKS.535] a product's repository stands: an ordinary session, which offers the open record by its name",
+  fixture("day-zero-over", { ...ORGANIZATION, ...record("1", "organization", "CLOSED"), ...record("2", "first-build", "OPEN"),
+    "acme-first-ts/spn.devex.repo.json": repo("APPS", { stack: "TS" }), "acme-first-ts/CONCEPT.md": "# First\n" }),
+  ["what are we building today?", "ask me to continue 002 first-build"], ["Day-0 mode", "Which would you like?"]);
 
 // A `.spndevex/` HOLDING NOTHING BUT `.debug/` IS NO WORKSPACE. A Stop hook once wrote its session notes
 // wherever a window stopped, so `/tmp` grew one, and every partner repository under it was told day 0.
