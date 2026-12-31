@@ -7,12 +7,17 @@
 import { all, decisionName, nameOfDecision, read, save } from "./workstream-records.ts";
 import { type Order, briefFault, briefText, decisionOfStep, ordersOf, readOrder, writeOrder } from "./order-records.ts";
 import { domainBriefRows, rowsOfFiles } from "./domain-table.ts";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { kindsIn } from "./file-kinds.ts";
 import { briefRows, filesOf } from "./order-kinds.ts";
 import { eventWorkspace } from "./payload.ts";
+import { OWED_MARK } from "./handover-form.ts";
+import { workstreamBuilds } from "./local-builds.ts";
+import { processAlive, serverRecords } from "./window.ts";
+import { setOf } from "./worktree-owner.ts";
 
 export type Wave = { tier: string; orders: Order[] };
 
@@ -140,30 +145,63 @@ export function closeFaults(records: string, workstream: string): string[] {
   return faults;
 }
 
+/** What the machine says that no record holds: the commit each checkout stands at with the local builds it uses, and the servers that run. */
+export type HandoverGround = { pins: string[]; live: string[] };
+
+/** The pins and the servers of a workstream: read from its worktree set, else from the checkouts its open orders name, then from the machine's server records. */
+export function handoverGround(root: string, records: string, workstream: string): HandoverGround {
+  const git = (cwd: string, ...args: string[]): string | null => { try { return execFileSync("git", ["-C", cwd, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trimEnd(); } catch { return null; } };
+  const set = setOf(root, workstream, read<any>(records, "workstream", workstream)?.subject ?? null);
+  const inSet = set !== null && existsSync(set);
+  const orders = ordersOf(records, workstream).map((id) => readOrder(records, id)).filter((one): one is Order => one !== null && one.status !== "LANDED" && one.status !== "STOPPED");
+  const names = inSet ? readdirSync(set).filter((name) => existsSync(join(set, name, ".git"))).sort() : [...new Set(orders.map((one) => one.repo).filter(Boolean))].sort();
+  const pins = names.flatMap((name) => {
+    const at = join(inSet ? set : root, name);
+    const head = existsSync(join(at, ".git")) ? git(at, "rev-parse", "--short", "HEAD") : null;
+    if (head === null) return [];
+    const changed = (git(at, "status", "--porcelain") ?? "").split("\n").filter(Boolean).length;
+    return [`${name} ${head}${changed ? ` (${changed} file${changed > 1 ? "s" : ""} not committed)` : ""}`];
+  });
+  if (inSet) for (const one of workstreamBuilds(root, basename(set)).builds ?? []) if (one.pinnedBy.length) pins.push(`${one.name} ${one.version} local build`);
+  const live = serverRecords().filter((one) => one.checkout && resolve(one.checkout).startsWith(resolve(root)) && processAlive(one.pid))
+    .map((one) => `${one.code ?? basename(one.checkout ?? "")}${one.port ? ` on :${one.port}` : ""} (pid ${one.pid})`);
+  return { pins, live };
+}
+
 /**
- * A handover written from the records alone, no transcript read: the whole of what is open (every open order, the open decisions and the answered ones in no step), the
- * orders running with their runners, the decisions since `since` (a day, or the start), and the two lines
- * only the agent can say. Where the order's `continue:` or `do not touch:` is not given, the line says so, as an arc's handover does.
+ * A handover written from the records, no transcript read, in the lines `lib/handover-form.ts` names: the open orders in the turn they run, the open decisions and the
+ * answered ones in no step, the orders running with their runners, the decisions since `since` (a day, or the start), the standing directions, the pins, the servers up, and
+ * the two lines only the agent can say. Where `continue:` or `do not touch:` is not given, the line says so, and the Stop hook sends the block back.
  */
-export function handoverText(records: string, workstream: string, since: string | null, said: { continue?: string; doNotTouch?: string }): string {
+export function handoverText(records: string, workstream: string, since: string | null, said: { continue?: string; doNotTouch?: string }, ground: HandoverGround = { pins: [], live: [] }): string {
+  const flat = (words: unknown): string => { const text = String(words ?? "").replace(/\s+/g, " ").trim(); return text.length > 180 ? `${text.slice(0, 179)}…` : text; };
   const orders = ordersOf(records, workstream).map((id) => readOrder(records, id)).filter((one): one is Order => one !== null);
   const running = orders.filter((one) => one.status === "RUNNING" || one.status === "HELD");
   const decisions = all<any>(records, "decision").filter((one) => one.workstreamId === workstream && one.status !== "OPEN" && one.decidedAt && (since === null || String(one.decidedAt).slice(0, 10) >= since));
   const todo = (one: Order): string => { const n = one.steps.findIndex((step) => step.status === "TODO"); return n < 0 ? "every step done" : `at step ${n + 1} of ${one.steps.length} (${one.steps[n].kind})`; };
+  const plan = releasePlan(records, workstream);
+  const turn = "waves" in plan ? plan.waves.flatMap((wave) => wave.orders.map((one) => one.id)) : [];
+  const landed = new Set(orders.filter((one) => one.status === "LANDED").map((one) => one.id));
+  const waits = (one: Order): string => { const left = one.dependsOn.filter((id) => !landed.has(id)); return left.length ? `, after ${left.join(" and ")}` : ""; };
   const still = orders.filter((one) => one.status === "PLANNED" || one.status === "RUNNING" || one.status === "HELD");
+  // The turn the plan gives; an order the plan could not place keeps its own place at the end.
+  if (turn.length) still.sort((a, b) => (turn.indexOf(a.id) + 1 || Infinity) - (turn.indexOf(b.id) + 1 || Infinity) || 0);
   const asked = all<any>(records, "decision").filter((one) => one.workstreamId === workstream && one.isActive !== false && one.status === "OPEN");
   const left = uncarried(records, workstream);
   const standing = standingLines(records, workstream);
+  const subject = read<any>(records, "workstream", workstream)?.subject;
   return [
-    `handover · ${workstream}`,
-    `open orders: ${still.length ? still.map((one) => `${one.id} ${one.status} ${one.title} (${todo(one)})`).join("; ") : "none"}`,
-    `open decisions: ${asked.length ? asked.map((one) => `${decisionName(one)} ${one.title || one.words}`).join("; ") : "none"}`,
-    `decided, and in no step: ${left.length ? left.map((one) => `${decisionName(one)} ${one.title || one.words}`).join("; ") : "none"}`,
+    `handover · ${workstream}${subject ? ` ${subject}` : ""}`,
+    `open orders: ${still.length ? still.map((one) => `${one.id} ${one.status} ${flat(one.title)} (${todo(one)}${waits(one)})`).join("; ") : "none"}${"fault" in plan ? ` · no turn: ${plan.fault}` : ""}`,
+    `open decisions: ${asked.length ? asked.map((one) => `${decisionName(one)} ${flat(one.title || one.words)}`).join("; ") : "none"}`,
+    `decided, and in no step: ${left.length ? left.map((one) => `${decisionName(one)} ${flat(one.title || one.words)}`).join("; ") : "none"}`,
     `running: ${running.length ? running.map((one) => `${one.id} ${one.status}${one.runner ? ` by ${one.runner}` : ""} ${todo(one)}`).join("; ") : "no order"}`,
-    `decisions since ${since ?? "the start"}: ${decisions.length ? decisions.map((one) => `${decisionName(one)} ${one.status} ${one.answer ?? one.words}`).join("; ") : "none"}`,
+    `decisions since ${since ?? "the start"}: ${decisions.length ? decisions.map((one) => `${decisionName(one)} ${one.status} ${flat(one.answer ?? one.words)}`).join("; ") : "none"}`,
     standing.length ? ["Standing directions:", ...standing].join("\n") : "Standing directions: none",
-    `continue: ${said.continue ?? "(yours to add: `--continue \"…\"`)"}`,
-    `do not touch: ${said.doNotTouch ?? "(yours to add: `--do-not-touch \"…\"`, or `nothing`)"}`,
+    `pins: ${ground.pins.length ? ground.pins.join("; ") : "none read"}`,
+    `live now: ${ground.live.length ? ground.live.join("; ") : "nothing running"}`,
+    `continue: ${said.continue ? said.continue.replace(/\s+/g, " ").trim() : `${OWED_MARK} \`--continue "…"\`)`}`,
+    `do not touch: ${said.doNotTouch ? said.doNotTouch.replace(/\s+/g, " ").trim() : `${OWED_MARK} \`--do-not-touch "…"\`, or \`nothing\`)`}`,
   ].join("\n");
 }
 

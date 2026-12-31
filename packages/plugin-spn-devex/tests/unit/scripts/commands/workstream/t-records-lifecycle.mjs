@@ -66,6 +66,39 @@ r = run("handover", WS, "--continue", "finish the review", "--do-not-touch", "no
 ok("[MKT.SCRIPTS.773] the block names the running order, its runner and step, and the two lines", r.code === 0 && /O2 RUNNING by ana at step 2 of 2 \(REVIEW\)/.test(r.out) && /continue: finish the review/.test(r.out) && /do not touch: nothing/.test(r.out), r.out);
 ok("[MKT.SCRIPTS.773] and it is logged on the record", /"what":"handover"/.test(readFileSync(join(records, "workstreams-workstream", WS, "events.jsonl"), "utf8")));
 
+console.log("\n=== handover — the block the Stop hook reads back whole");
+{
+  const { checkHandover, givesHandover } = await import("../../../../../src/scripts/events/stop.ts");
+  const { RECORD_LABELS, missingLabels } = await import("../../../../../src/scripts/lib/handover-form.ts");
+  const { handoverText } = await import("../../../../../src/scripts/lib/record-lifecycle.ts");
+  const W3 = "53";
+  put("workstream", W3, { subject: "orders", owner: "ana", status: "OPEN" });
+  put("change", "53", { workstreamId: W3, deliverableIds: [], decisionIds: ["60"], status: "PLANNED" });
+  put("decision", "60", { workstreamId: W3, kind: "QUESTION", status: "ANSWERED", title: "list first", words: "x", answer: "the list\npage first", decidedAt: "2026-12-30T10:00:00Z" });
+  put("decision", "61", { workstreamId: W3, kind: "QUESTION", status: "OPEN", title: "which filter", words: "which filter" });
+  const step = [{ kind: "WRITE", text: "w", status: "TODO" }];
+  put("order", `${W3}-O1`, { changeId: "53", order: 1, title: "the page", repo: "spn-web", runner: null, claimedUntil: null, status: "PLANNED", dependsOn: [`${W3}-O2`], steps: step, ledger: [] });
+  put("order", `${W3}-O2`, { changeId: "53", order: 2, title: "the contract", repo: "spn-contract", runner: null, claimedUntil: null, status: "PLANNED", dependsOn: [], steps: step, ledger: [] });
+  const printed = run("handover", W3, "--continue", "start the contract order", "--do-not-touch", "nothing").out;
+  const body = /```text\n([\s\S]*?)\n```/.exec(printed)?.[1] ?? "";
+  ok("[MKT.SCRIPTS.773] the printed block carries every line of its form", missingLabels(body).length === 0, printed);
+  ok("[MKT.SCRIPTS.773] the open orders stand in the turn they run, each with what it waits on", /open orders: 53-O2 PLANNED the contract \(at step 1 of 1 \(WRITE\)\); 53-O1 PLANNED the page \(at step 1 of 1 \(WRITE\), after 53-O2\)/.test(body), body);
+  ok("[MKT.SCRIPTS.773] the open decision and the answered one in no step are named, an answer of two lines on one", /open decisions: [^\n]*which filter/.test(body) && /decided, and in no step: [^\n]*list first/.test(body) && /the list page first/.test(body), body);
+  const grounded = handoverText(records, W3, null, { continue: "go on", doNotTouch: "nothing" }, { pins: ["spn-web abc1234"], live: ["platform on :9440 (pid 12)"] });
+  ok("[MKT.SCRIPTS.773] the pins and the servers up are lines of it", /^pins: spn-web abc1234$/m.test(grounded) && /^live now: platform on :9440 \(pid 12\)$/m.test(grounded), grounded);
+  const reply = (text) => `## ✈️ Handing over the orders list\n\n&nbsp;\n\n### 📦 What we delivered\n\n- the contract\n\n&nbsp;\n\n### 🧠 What we learned\n\n- it works\n\n&nbsp;\n\n\`\`\`text\n${text}\n\`\`\`\n\n&nbsp;\n\nThe next window picks up at the contract order. Thank you 👍 Please retire this window.`;
+  const found = (text) => checkHandover(reply(text), root, new Set());
+  ok("[MKT.HOOKS.37] the block as the command prints it passes, with no column to keep", found(body).length === 0 && givesHandover(reply(body)), JSON.stringify(found(body)));
+  for (const label of RECORD_LABELS) {
+    const without = body.split("\n").filter((line) => !line.startsWith(label)).join("\n");
+    const got = found(without);
+    ok(`[MKT.HOOKS.37] known-bad: a block with no \`${label}:\` line is sent back naming it`, got.length === 1 && got[0].message.includes(`\`${label}:\``), JSON.stringify(got));
+  }
+  const owed = /```text\n([\s\S]*?)\n```/.exec(run("handover", W3).out)?.[1] ?? "";
+  const unsaid = found(owed);
+  ok("[MKT.HOOKS.37] known-bad: the two lines only the agent can say, left unsaid, are sent back", unsaid.length === 1 && /`continue:` and `do not touch:`/.test(unsaid[0].message), JSON.stringify(unsaid));
+}
+
 console.log("\n=== standing directions");
 const W2 = "52";
 put("workstream", W2, { subject: "y", owner: "ana", status: "OPEN" });

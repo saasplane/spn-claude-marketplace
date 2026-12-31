@@ -3,9 +3,10 @@
 //
 //   spn-devex workstream handover <workstream> [--continue "…"] [--do-not-touch "…"]
 //
-// Writes the handover block from the data (the arcs' rows, the cards, the orders still running and the facts' pins)
-// as a note in the log of the arc that is running (or the lead of the newest go, else the first open arc), and prints it. The agent's own words are the two it cannot
-// read from the data: what to continue, and what not to touch.
+// Writes the handover block from the records and prints it: the open orders in turn, the decisions, the standing directions, the pins and the servers up
+// (`lib/handover-form.ts` names its lines), logged on the workstream's record. A workstream of arcs, 042 alone, keeps the nine-label block read from its rows, cards and
+// facts, as a note in the log of the arc that is running (or the lead of the newest go, else the first open arc). The agent's own words are the two it cannot read from
+// the data: what to continue, and what not to touch.
 
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -18,7 +19,7 @@ import { readGo } from "../../lib/go-plan.ts";
 import { cardName, type ArcData, type GoPlan } from "../../lib/workstream-schema.ts";
 import { HANDOVER_COLUMN } from "../../events/stop.ts";
 import { workstreamNamed } from "./_shared.ts";
-import { handoverText } from "../../lib/record-lifecycle.ts";
+import { handoverGround, handoverText } from "../../lib/record-lifecycle.ts";
 import { recordsOf } from "../../lib/order-records.ts";
 import { workspaceOf } from "../../lib/workstream.ts";
 import { writer } from "../../lib/workstream-records.ts";
@@ -38,7 +39,7 @@ function lastHandover(records: string, ref: string): string | null {
   return days.at(-1) ?? null;
 }
 
-export const describe = "the handover block, written from the rows, the cards, the live orders and the pins into the arc's log, and printed";
+export const describe = "the handover block, written from the records and printed: the open orders in turn, the decisions, the standing directions, the pins and the servers up; on a workstream of arcs, the nine-label block into the arc's log";
 export const usage = "<workstream> [--continue \"…\"] [--do-not-touch \"…\"]";
 
 const OWED = "(yours to add: `--continue \"…\"`)";
@@ -134,7 +135,7 @@ export function run(args: string[]): number {
   const records = recordsFor(words.paths[0]);
   if (records) {
     const { records: dir, login } = writer();
-    const text = handoverText(dir, words.paths[0], lastHandover(dir, words.paths[0]), { continue: words.value("continue") ?? undefined, doNotTouch: words.value("do-not-touch") ?? undefined });
+    const text = handoverText(dir, words.paths[0], lastHandover(dir, words.paths[0]), { continue: words.value("continue") ?? undefined, doNotTouch: words.value("do-not-touch") ?? undefined }, handoverGround(workspaceOf() ?? process.cwd(), dir, words.paths[0]));
     const log = join(dir, "workstreams-workstream", words.paths[0], "events.jsonl");
     mkdirSync(dirname(log), { recursive: true });
     appendFileSync(log, `${JSON.stringify({ at: new Date().toISOString(), by: login, what: "handover", note: text })}\n`);
