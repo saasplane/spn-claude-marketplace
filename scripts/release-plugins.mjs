@@ -54,7 +54,7 @@
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { touchesProposalSurface } from "./lib/proposal-cases.mjs";
 import { greenFile, suitesLine } from "./lib/package-scope.mjs";
@@ -159,16 +159,41 @@ async function bookFaults(root) {
 }
 
 /**
- * THE PLUGINS STAND IN STEP WITH THE BOOK (F8.30): `restates check`, every kind at once, against the book the build reads. The count it returns
- * is drift, level, undeclared, unstamped, broken-header and misplaced lines together; any above 0 is a refusal. Null where there is no book or no
- * restates module, as for `bookFaults`, so a checkout with no book beside it still prepares a candidate it cannot judge.
+ * The book as `origin/develop` holds it, in a folder of its own named as the book is, so a stamp's path still resolves. Null where
+ * the book is no repository with that branch. A fetch that fails leaves the branch as this checkout last saw it, and says so.
+ */
+function developBook(book) {
+  let commit;
+  try {
+    try { git(book, ["fetch", "-q", "origin", "develop"]); } catch { console.log("the book's origin/develop could not be fetched — read as this checkout last saw it"); }
+    commit = git(book, ["rev-parse", "--verify", "-q", "origin/develop^{commit}"]);
+  } catch { return null; }
+  const folder = mkdtempSync(join(tmpdir(), "release-book-"));
+  const path = join(folder, basename(book));
+  execFileSync("git", ["clone", "-q", "--shared", "--no-checkout", git(book, ["rev-parse", "--show-toplevel"]), path], { stdio: ["ignore", "pipe", "pipe"] });
+  git(path, ["checkout", "-q", "--detach", commit]);
+  return { path, commit, remove: () => rmSync(folder, { recursive: true, force: true }) };
+}
+
+/**
+ * THE PLUGINS STAND IN STEP WITH THE BOOK (F8.30): `restates check`, every kind at once, against the book at `origin/develop`, so a
+ * release never counts a line the book has not landed. SPN_BOOK names a book outright, and it is read as it stands. The count it
+ * returns is drift, level, undeclared, unstamped, broken-header and misplaced lines together; any above 0 is a refusal. Null where
+ * there is no book or no restates module, as for `bookFaults`, so a checkout with no book beside it still prepares a candidate it
+ * cannot judge. A local release does not ask this, so it works while the book's branch is unpushed.
  */
 async function restatesDrift(root) {
   const restates = await restatesModule(root);
   if (restates === null) return null;
-  const book = restates.findBook(process.env.SPN_BOOK || undefined, root);
+  const named = process.env.SPN_BOOK || undefined;
+  const book = restates.findBook(named, root);
   if (book === null) return null;
-  return restates.main([book], root);
+  const landed = named === undefined && existsSync(book) ? developBook(book) : null;
+  if (landed === null) return restates.main([book], root);
+  try {
+    console.log(`restates check reads the book at origin/develop (${landed.commit.slice(0, 9)})`);
+    return restates.main([landed.path], root);
+  } finally { landed.remove(); }
 }
 
 /** The paths changed since the newest release, or null where that release's tag is not in this checkout (then the cases run). */
