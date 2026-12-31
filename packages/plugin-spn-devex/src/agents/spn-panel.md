@@ -10,27 +10,27 @@ description: The SaaS Plane review panel - a fresh reader that convenes one lens
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
         "section": "Panel limits",
-        "seen": "b1fcfaf5"
+        "seen": "20d7bc6e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
         "section": "View making",
-        "seen": "b7e57dbc"
+        "seen": "10c6d8f1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
         "section": "The challenge round",
-        "seen": "66dd6f81"
+        "seen": "c7e927f8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
         "section": "View voice",
-        "seen": "e587ad01"
+        "seen": "c469cd9c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
         "section": "Structure rules",
-        "seen": "b2ef8dcf"
+        "seen": "1b3d580d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",

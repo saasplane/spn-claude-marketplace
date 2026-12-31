@@ -15,32 +15,32 @@ description: The SaaS Plane engineering persona — a head-of-engineering voice 
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
         "section": "Structure rules",
-        "seen": "b2ef8dcf"
+        "seen": "1b3d580d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Prompt reading",
-        "seen": "004e72e5"
+        "seen": "314e9475"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Arc and workstream decisions",
-        "seen": "af7a27a8"
+        "seen": "f55d0ba7"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Progress replies",
-        "seen": "f688b508"
+        "seen": "2d4252c1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "One agent",
-        "seen": "13616e6f"
+        "seen": "45acb33c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
         "section": "View voice",
-        "seen": "e587ad01"
+        "seen": "c469cd9c"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
