@@ -90,7 +90,7 @@ workstream's own rules beside it, and links there rather than repeating it.
 
 ## The loop, from your words to a release
 
-This is how a workstream runs. Its records live in the workstreams dataset, and only the `workstream` commands write them.
+This is how a workstream runs. Its records live in the workstreams dataset, and only the `workstream` commands write them. Every stage of the work runs read, discuss, write and prove: the one table of the stages is in [review gates](../agent/review-gates.md).
 
 **Reading a prompt.** Decide what it asks before anything moves.
 
@@ -152,7 +152,7 @@ The workstream records of the new shape live in the `<org>-workstreams` dataset.
 
 **A done step says how it was checked and what was found** (`RULE.DEVEX.WORKSPACE.822` · MUST · check:workstream-state). `order step done <order> <n> --proof "…" --found "…"`, a line or two of each. You choose how to check: a command, a test or your own reading. An empty answer or a bare "done" is refused, and a run or commit the proof names is looked up. A step not needed is dropped with a reason, and your "ready" reply names it with that reason. The code review and the landing are never dropped.
 
-**The passes an area owes are steps.** `order entry add` adds one when an entry first falls in an area ([planning by area](../agent/lenses.md#planning-by-area)), and prints it. The branch's own files are read again at the code review (`--branch --base --head`) and at landing, so a file no entry holds still brings its passes; a branch this machine cannot read is refused, and an order that changes no repository file records its review with `--no-files`. A fix owes none. Each `REVIEW` step is done by a reader who did not do the work, with `--lens`, `--by` and `--found`; the worker's own name is refused.
+**The passes the rows of a file owe are steps.** `order entry add` adds one when an entry first falls in a row ([planning by domain](../agent/lenses.md#planning-by-domain)), and prints it. The branch's own files are read again at the code review (`--branch --base --head`) and at landing, so a file no entry holds still brings its passes; a branch this machine cannot read is refused, and an order that changes no repository file records its review with `--no-files`. A fix owes none. Each `REVIEW` step is done by a reader who did not do the work, with `--lens`, `--by` and `--found`; the worker's own name is refused.
 
 **A feature is built only when the person asked for it in their own words** (`RULE.DEVEX.WORKSPACE.824` · MUST · skill:spn-devex/ideate). Your own idea is asked once, as a suggestion, and where it is not taken up it is gone. `change open` refuses a change resting only on your own suggestions until the decider's own words are the recorded answer to one. **A workstream opened to review holds the review only** (`RULE.DEVEX.WORKSPACE.825` · MUST · skill:spn-devex/ideate): no feature and no leftovers.
 
