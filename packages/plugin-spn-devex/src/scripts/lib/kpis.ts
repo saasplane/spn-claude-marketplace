@@ -1,10 +1,10 @@
 // The workspace's KPI catalogue, as a workstream's value names its KPIs from it (RULE.DEVEX.WORKSPACE.623).
 //
-// The catalogue is read from the workspace's dataset, `data/<org>-workspace` of the workspace repository (the repository whose `spn.devex.repo.json` says `WORKSPACE`), through
-// Support's file provider (`SPDatasetProviderFile` of `@saasplane/support-server-ts`, 27.1.0 and after), never by a path into its files. A KPI code is `<PRODUCT>.<WORD>`
-// (RULE.SUPPORT.PRODUCT.055) and stands on two record types: the field of an organization measure (`CATALOGUE_METRIC_FIELD`, its `code`) and a product's measure
-// (`PRODUCT_CATALOGUE_METRIC`, its `field.code`). A record out of use (`isActive: false`), or a field whose measure is, is retired. Where no workspace dataset is there, or no
-// provider of 27.1.0 is installed, there is no catalogue, and a check that needs one says so and never refuses.
+// The catalogue is read from the dataset of the workspace repository (the one whose `spn.devex.repo.json` says `WORKSPACE`) that defines `WORKSPACE_KPI`, `spn-org` in SaaS Plane's,
+// through Support's file provider (`SPDatasetProviderFile` of `@saasplane/support-server-ts`, 27.1.0 and after), never by a path into its files. A KPI is one `WORKSPACE_KPI`
+// record and its id is its code, `<PRODUCT>.<WORD>` (RULE.SUPPORT.PRODUCT.055), an organization's and a product's alike. A record out of use (`isActive: false`) is retired.
+// Where no workspace dataset is there, no provider of 27.1.0 is installed or the read fails, there is no catalogue: a check that needs one says so and never refuses, and
+// `kpiCatalogueFault` says which of them it was, so a writer that does refuse names the cause.
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
@@ -56,30 +56,23 @@ export function providerPackage(workspaceRepo: string, root: string): string | n
   return null;
 }
 
-/** What runs in a child process: the provider of the installed package reads both record types and prints their codes, with whether each is in use. Synchronous callers wait on it. */
+/** What runs in a child process: the provider of the installed package reads the `WORKSPACE_KPI` records and prints each one's id, which is its code, with whether it is in use. Synchronous callers wait on it. */
 const READER = `
 const { createRequire } = require("node:module");
 const [pkg, data, dataset] = process.argv.slice(1);
 const { SPDatasetProviderFile } = createRequire(pkg + "/package.json")("./index.cjs");
 const provider = new SPDatasetProviderFile({ root: data });
-const read = async (recordType) => (await provider.searchDatasetRecords({ dataset, recordType, fieldCodes: [], facetCodes: [], parts: ["RECORDS"], page: { page: 1, records: null },
-  filter: { activeState: "ALL", fields: [], ids: [] }, sorts: [] })).records;
 (async () => {
-  const measures = new Map((await read("CATALOGUE_METRIC")).map((one) => [one.id, one.isActive]));
   const out = [];
-  for (const one of await read("CATALOGUE_METRIC_FIELD")) {
-    const code = one.fields.code?.value, metric = one.fields.catalogueMetricId?.option?.code ?? one.fields.catalogueMetricId?.value;
-    if (typeof code === "string") out.push({ code, retired: !one.isActive || measures.get(metric) === false });
-  }
-  for (const one of await read("PRODUCT_CATALOGUE_METRIC")) {
-    const code = one.fields.field?.values?.code?.value;
-    if (typeof code === "string") out.push({ code, retired: !one.isActive });
-  }
+  for (const one of await provider.getDatasetRawRecords({ dataset, recordType: "WORKSPACE_KPI" }))
+    if (typeof one.id === "string") out.push({ code: one.id, retired: one.isActive === false });
   process.stdout.write(JSON.stringify(out));
 })().catch((fault) => { process.stderr.write(String(fault && fault.message || fault)); process.exit(1); });
 `;
 
 const memo = new Map<string, Catalogue | null>();
+/** Why the last read of a dataset gave no catalogue, by the same key as `memo`. */
+const faults = new Map<string, string>();
 
 /** The folder that holds a repository's dataset folders: `data/datasets/`, and the earlier `data/` of a repository not yet moved. */
 export const datasetsRootOf = (repo: string): string => existsSync(join(repo, "data", "datasets")) ? join(repo, "data", "datasets") : join(repo, "data");
@@ -107,7 +100,7 @@ export const datasetDefining = (root: string, recordType: string, suffix: string
 /** The workspace's dataset folder: the one of the workspace repository that defines `WORKSPACE_KPI` (`spn-org`). Null where there is none. */
 export const workspaceDataset = (repo: string): string | null => datasetDefining(datasetsRootOf(repo), "WORKSPACE_KPI", "-workspace");
 
-/** Every KPI the catalogue holds, by code, read from the workspace's dataset through `SPDatasetProviderFile`; null where the workspace has no dataset or Support 27.1.0 is not installed. */
+/** Every KPI the catalogue holds, by code, one for each `WORKSPACE_KPI` record, read from the workspace's dataset through `SPDatasetProviderFile`; null where the workspace has no dataset or Support 27.1.0 is not installed. */
 export function kpiCatalogue(root: string): Catalogue | null {
   const repo = workspaceRepoOf(root);
   if (!repo) return null;
@@ -122,10 +115,24 @@ export function kpiCatalogue(root: string): Catalogue | null {
       const text = execFileSync(process.execPath, ["-e", READER, pkg, datasetsRootOf(repo), dataset], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 60000 });
       out = new Map();
       for (const one of JSON.parse(text) as Array<{ code: string; retired: boolean }>) out.set(one.code, { retired: one.retired });
-    } catch { out = null; }
+    } catch (fault) {
+      out = null;
+      faults.set(key, String((fault as { stderr?: unknown }).stderr || (fault as Error).message).trim().split("\n")[0]);
+    }
   }
   memo.set(key, out);
   return out;
+}
+
+/** Why the workspace gives no KPI catalogue, in words; null where it gives one. */
+export function kpiCatalogueFault(root: string): string | null {
+  if (kpiCatalogue(root)) return null;
+  const repo = workspaceRepoOf(root);
+  if (!repo) return "no repository of the workspace says `WORKSPACE` in its `spn.devex.repo.json`";
+  const dataset = workspaceDataset(repo);
+  if (!dataset) return "no dataset of the workspace repository defines `WORKSPACE_KPI`";
+  const read = faults.get(`${repo}\n${dataset}`);
+  return read ? `the dataset \`${dataset}\` could not be read: ${read}` : "no `spnutils` of Support 27.1.0 or after is installed to read it";
 }
 
 /** What a reading takes from its KPI's catalogue entry, by KPI code: the `source` its collector reads and the `audience` its readings carry, null where the entry names none. */

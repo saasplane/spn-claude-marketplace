@@ -1,5 +1,5 @@
 // `commands/workstream/usage.ts` — this machine's usage rolled up into the devex repository's day rows: a workstream's under
-// `workstreams/<folder>/usage.json`, the lines of no workstream under `usage/<person>.json`; the person is the Git user, mapped by the workspace dataset's `PERSON` records,
+// `workstreams/<folder>/usage.json`, the lines of no workstream under `usage/<person>.json`; the person is the Git user, mapped by the workspace dataset's `WORKSPACE_PERSON` records,
 // and `usage.recordPerson: false` writes `person: null` and `usage/workspace.json`. The local log holds no person.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -20,9 +20,9 @@ const turn = (id, at, extra) => JSON.stringify({ v: 1, mtype: "TURN", id, at, ms
   part: null, skill: null, stage: "BUILD", work: null, retryOf: null, model: "claude-opus-5-5", tokens: { in: 10, out: 5, cacheRead: 100000, cacheWrite: 7 }, ...extra });
 
 const { root, ws } = await dataWorkspace("usage-roll");
-// THE PEOPLE ARE `PERSON` RECORDS of the workspace's dataset, which the reader gets through Support's file provider; the record holds a login and a name, no email.
+// THE PEOPLE ARE `WORKSPACE_PERSON` RECORDS of the workspace's dataset, which the reader gets through Support's file provider; the record holds a login and a name, no email.
 const dataset = writeCatalogue(root, [], { org: "usageroll" });
-writeFileSync(join(dataset, "records", "person.json"), JSON.stringify([{ id: "asha", isActive: true, login: "asha", name: "Asha" }, { id: "gone", isActive: false, login: "Gone-Ben", name: "Gone" }], null, 2));
+writeFileSync(join(dataset, "records", "workspace-person.json"), JSON.stringify([{ id: "asha", isActive: true, login: "asha", name: "Asha" }, { id: "gone", isActive: false, login: "Gone-Ben", name: "Gone" }], null, 2));
 mkdirSync(join(root, "spn-devex"), { recursive: true });
 writeFileSync(join(root, "spn-devex", "spn.devex.repo.json"), JSON.stringify({ type: "DEVEX" }));
 mkdirSync(join(root, ".spndevex", ".debug", "telemetry"), { recursive: true });
@@ -31,8 +31,8 @@ writeFileSync(join(root, ".spndevex", ".debug", "telemetry", "usage.jsonl"), [
 ].join("\n") + "\n");
 const rows = join(root, "spn-devex", "workstreams", "031-probe", "usage.json");
 
-console.log("=== the person is the Git user, mapped by the workspace dataset's `PERSON` records");
-ok("a GitHub no-reply email reads as the login of the `PERSON` record it names", personForEmail(root, "4521+Asha@users.noreply.github.com") === "asha");
+console.log("=== the person is the Git user, mapped by the workspace dataset's `WORKSPACE_PERSON` records");
+ok("a GitHub no-reply email reads as the login of the `WORKSPACE_PERSON` record it names", personForEmail(root, "4521+Asha@users.noreply.github.com") === "asha");
 ok("an email whose local part is a record's login reads as that login", personForEmail(root, "ASHA@example.com") === "asha");
 ok("an email no record names reads as its local part", personForEmail(root, "dev@example.com") === "dev");
 ok("a record out of use is no person: its login is read as the local part", personForEmail(root, "gone-ben@example.com") === "gone-ben");

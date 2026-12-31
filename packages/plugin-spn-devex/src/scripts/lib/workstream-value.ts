@@ -18,7 +18,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { codeFaults, kpiCatalogue } from "./kpis.ts";
+import { codeFaults, kpiCatalogue, kpiCatalogueFault } from "./kpis.ts";
 import { arcIdsOf, everDecided, logEvent, logFileOf, readArc, readJsonl, writeWhole } from "./workstream.ts";
 
 export const VALUE_FILE = "value.json";
@@ -172,7 +172,7 @@ export function closeValueFindings(ws: string): string[] {
 /** Throws where a code is unknown or retired, naming it and the nearest live code. With no catalogue in the workspace it throws too: a KPI can be named only from one. */
 export function assertKpis(root: string, codes: readonly string[]): void {
   const catalogue = kpiCatalogue(root);
-  if (!catalogue) throw new Error("finds no KPI catalogue in the workspace: the KPI records of its dataset (`data/datasets/<org>-workspace`), which `spnutils` reads through `data dataset`");
+  if (!catalogue) throw new Error(`finds no KPI catalogue in the workspace: ${kpiCatalogueFault(root)}`);
   const faults = codeFaults(codes, catalogue);
   if (faults.length) throw new Error(faults.join("; "));
 }

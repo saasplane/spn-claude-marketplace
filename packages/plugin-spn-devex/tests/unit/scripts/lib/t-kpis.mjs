@@ -1,5 +1,5 @@
-// `lib/kpis.ts` — the workspace's KPI catalogue, read from its dataset folder `data/<org>-workspace` through Support's file provider (RULE.DEVEX.WORKSPACE.623):
-// the codes of both record types, a retired code is no code, no package or no dataset gives null, and a typo is given the nearest live code.
+// `lib/kpis.ts` — the workspace's KPI catalogue, read from the `WORKSPACE_KPI` records of its dataset through Support's file provider (RULE.DEVEX.WORKSPACE.623):
+// one record for each code, an organization's and a product's, a retired code is no code, no package or no dataset gives null, and a typo is given the nearest live code.
 //
 // Each case is tagged with its behaviour row — MKT.SCRIPTS.750 (the catalogue read) or MKT.SCRIPTS.751 (the value file's KPI check) — and keeps the rule
 // the sibling suites (t-workstream-value, t-lifecycle) and the reader's own header name: RULE.DEVEX.WORKSPACE.623.
@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { writeCatalogue } from "../../../helpers/workstream-fixture.mjs";
 
-const { kpiCatalogue, codeFaults, nearestCode, datasetDefining } = await import("../../../../src/scripts/lib/kpis.ts");
+const { kpiCatalogue, kpiCatalogueFault, codeFaults, nearestCode, datasetDefining } = await import("../../../../src/scripts/lib/kpis.ts");
 
 let n = 0, failed = 0;
 const check = (label, ok, detail = "") => { n += 1; if (!ok) failed += 1; console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok || !detail ? "" : `\n        ${detail}`}`); };
@@ -20,9 +20,9 @@ console.log("=== RULE.DEVEX.WORKSPACE.623 — the codes the dataset holds");
   const root = fresh();
   writeCatalogue(root, [{ code: "KPI.ACTIVATION" }, { code: "KPI.CHURN", product: true }, { code: "KPI.OLD", retired: true }, { code: "KPI.SHELVED", product: true, retired: true }]);
   const catalogue = kpiCatalogue(root);
-  check("[MKT.SCRIPTS.750] [RULE.DEVEX.WORKSPACE.623] passed: the codes of both record types are read, the field's `code` and the product measure's `field.code`",
+  check("[MKT.SCRIPTS.750] [RULE.DEVEX.WORKSPACE.623] passed: an organization's and a product's KPI are read alike, each by its record's id",
     catalogue?.get("KPI.ACTIVATION")?.retired === false && catalogue?.get("KPI.CHURN")?.retired === false, shown(catalogue));
-  check("[MKT.SCRIPTS.751] [RULE.DEVEX.WORKSPACE.623] refused: a retired field is not a code, on either record type", catalogue?.get("KPI.OLD")?.retired === true && catalogue?.get("KPI.SHELVED")?.retired === true
+  check("[MKT.SCRIPTS.751] [RULE.DEVEX.WORKSPACE.623] refused: a retired record is not a code", catalogue?.get("KPI.OLD")?.retired === true && catalogue?.get("KPI.SHELVED")?.retired === true
     && codeFaults(["KPI.OLD", "KPI.SHELVED"], catalogue).every((line) => line.includes("is retired")) && codeFaults(["KPI.ACTIVATION", "KPI.CHURN"], catalogue).length === 0, shown(catalogue));
   check("[MKT.SCRIPTS.751] [RULE.DEVEX.WORKSPACE.623] passed: a code the catalogue never held is not in it", !catalogue?.has("KPI.NEVER") && codeFaults(["KPI.NEVER"], catalogue)[0]?.includes("is not in the catalogue"));
   check("[MKT.SCRIPTS.750] [RULE.DEVEX.WORKSPACE.623] passed: a second read of the same dataset is the same catalogue", kpiCatalogue(root) === catalogue);
@@ -31,7 +31,7 @@ console.log("=== RULE.DEVEX.WORKSPACE.623 — the codes the dataset holds");
 console.log("\n=== RULE.DEVEX.WORKSPACE.623 — no package or no dataset gives null");
 {
   const none = fresh();
-  check("[MKT.SCRIPTS.750] [RULE.DEVEX.WORKSPACE.623] refused: a folder with no workspace repository has no catalogue", kpiCatalogue(none) === null);
+  check("[MKT.SCRIPTS.750] [RULE.DEVEX.WORKSPACE.623] refused: a folder with no workspace repository has no catalogue, and the reason says so", kpiCatalogue(none) === null && /says `WORKSPACE`/.test(kpiCatalogueFault(none)));
   const bare = fresh();
   mkdirSync(join(bare, "spn-ws"), { recursive: true });
   writeFileSync(join(bare, "spn-ws", "spn.devex.repo.json"), JSON.stringify({ type: "WORKSPACE" }));
