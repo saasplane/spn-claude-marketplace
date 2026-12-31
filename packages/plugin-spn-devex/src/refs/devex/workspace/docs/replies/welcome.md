@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
         "section": "Construct-owned shapes",
-        "seen": "55ca511d"
+        "seen": "b1b58392"
       }
     ]
   }
