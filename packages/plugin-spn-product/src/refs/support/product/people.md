@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/01-product/03-people.md",
-        "seen": "c47e190f"
+        "seen": "99b46258"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/03-people/",
@@ -30,11 +30,11 @@ Write or check a people page. Say who the product is for, and the page, the flow
 | Persona | `SPDSTOrganizationPersona`, `SPDSTOrganizationProductPersona` | a role the organization's sites serve, or one of a product's end users; a record of the organization's public dataset |
 | Lens | — | a viewpoint the agent reviews work from; never a persona |
 | Area | — | a part of the work with its own deciders, such as `PRODUCT` or `ENGINEERING` |
-| Function | `SPOrgFunction` | a node of the function tree in `data/<org>-workspace/records/functions.json`, with the people seated on it |
+| Function | `SPOrgFunction` | a node of the function tree in `data/<org>-workspace/records/workspace-function.json`, with the people seated on it |
 | Decider | — | a person, named by GitHub login, seated on a function (or on a product's own seat for it), who decides that function's area |
 | Organization tree | — | the tree of who: the organization, its functions, its teams, and the people seated on them |
 | Work tree | — | the tree of what: the organization, its products, the repositories that build each, and the parts of a repository |
-| Team | `SPOrgTeam` | a named group of people in `data/<org>-workspace/records/teams.json`, reporting to one function |
+| Team | `SPOrgTeam` | a named group of people in `data/<org>-workspace/records/workspace-team.json`, reporting to one function |
 | Part | — | a module, or a path where there is no module, that one team owns inside a repository two teams share |
 | Goal | — | what a product or function aims for in a period: what it is after, how it is measured and what became of it |
 | Standards bar | — | the level the organization sets for one report family, one set for every repository |
@@ -54,11 +54,11 @@ A product's end-user roles are its **personas**, and each is a record of the org
 
 ## The people who decide
 
-**The workspace repository's organization model seats the deciders, each by GitHub login, on the function each area belongs to, and a card reads its decider from there, as `RULE.DEVEX.TEAM.008` says** (`RULE.SUPPORT.PRODUCT.008` · MUST · skill:spn-product/brief). `functions.json` is one tree of functions under LEADERSHIP, each listing the people seated on it; a decider is found by climbing from the function toward LEADERSHIP. Nobody guesses who to ask.
+**The workspace repository's organization model seats the deciders, each by GitHub login, on the function each area belongs to, and a card reads its decider from there, as `RULE.DEVEX.TEAM.008` says** (`RULE.SUPPORT.PRODUCT.008` · MUST · skill:spn-product/brief). `workspace-function.json` is one tree of functions under LEADERSHIP, each listing the people seated on it; a decider is found by climbing from the function toward LEADERSHIP. Nobody guesses who to ask.
 
 **A decision is added to its register in the workspace repository by pull request** (`RULE.SUPPORT.PRODUCT.009` · MUST · skill:spn-product/review).
 
-A product's file in `data/<org>-workspace/records/products/` may seat people of its own. Who decides a function for a product is found by climbing from the function toward LEADERSHIP, at each step the product's seat first and then the organization's.
+A product's record in `data/<org>-workspace/records/workspace-product.json` may seat people of its own. Who decides a function for a product is found by climbing from the function toward LEADERSHIP, at each step the product's seat first and then the organization's.
 
 ### The two trees
 
@@ -74,7 +74,7 @@ Three rules hold across both trees. **Down:** the catalogue and the standards ba
 
 ### What the workspace records
 
-The organization model is the records of the workspace repository's `data/<org>-workspace/` dataset. `people.json` gives each person a `key` that never changes beside the GitHub `login`; `functions.json` is the function tree; each team in `teams.json` may name `under`; a repository row in `products/<product>.json` may list `parts`, each a module or path with its team. A goal is one record of the `GOAL` type: the node it belongs to (a product, a function or a team), its team, its owner function, the period and the date it is by, a title, the why, its KPIs each with a target, what would prove it wrong, its state (DRAFT, ACTIVE, MET, MISSED or DROPPED) and its result. The standards bars live in the organization's `data/company/bars.data.json`, one share from 0 to 1 for each of COVERAGE, TESTS, AUDIT, CODE and DOCS (defaults 0.9, 0.8, 1.0, 0.95 and 0.9); a bar not set is drawn as "No bar set", never as a failure. Each catalogue measure has a `version`, and a changed definition is a new version, so a reading made under an old one still resolves.
+The organization model is the records of the workspace repository's `data/<org>-workspace/` dataset. `workspace-person.json` gives each person an `id` that never changes beside the GitHub `login`; `workspace-function.json` is the function tree; each team in `workspace-team.json` may name `under`; a repository record in `workspace-repo.json` may list `parts`, each a module or path with its team. A goal is one record of the `WORKSPACE_GOAL` type: the node it belongs to (a product, a function or a team), its team, its owner function, the period and the date it is by, a title, the why, its KPIs each with a target, what would prove it wrong, its state (DRAFT, ACTIVE, MET, MISSED or DROPPED) and its result. The standards bars live in the organization's `data/company/bars.data.json`, one share from 0 to 1 for each of COVERAGE, TESTS, AUDIT, CODE and DOCS (defaults 0.9, 0.8, 1.0, 0.95 and 0.9); a bar not set is drawn as "No bar set", never as a failure. Each catalogue measure has a `version`, and a changed definition is a new version, so a reading made under an old one still resolves.
 
 ### Codes and time
 
