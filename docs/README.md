@@ -22,7 +22,7 @@
 
 The tree has four seats. **How** is the repository's [guide site](../data/sites/spn-claude-marketplace-guides-site/records/site-page/home.json), whose source is `data/sites/spn-claude-marketplace-guides-site/`: [install the plugins](../data/datasets/spn-claude-marketplace-guides/records/guide-task/01-install-the-plugins/body.md) and [run the suites](../data/datasets/spn-claude-marketplace-guides/records/guide-task/02-run-the-hooks-tests/body.md).
 
-Two folders sit beside the seats. They are **pockets**: you look something up in a pocket rather than read it from start to end, which is why the pockets carry no number. `registers/` holds this repository's own rules and decisions, and [`artifacts/`](artifacts/README.md) holds its overview and construct pages and the reports somebody asked for.
+One folder sits beside the seats. It is a **pocket**: you look something up in a pocket rather than read it from start to end, which is why the pocket carries no number. `registers/` holds this repository's own rules and decisions.
 
 ## `packages/` is source
 
