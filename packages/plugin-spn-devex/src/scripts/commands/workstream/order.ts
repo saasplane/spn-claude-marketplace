@@ -36,7 +36,8 @@ import { agentRan } from "../../lib/agent-runs.ts";
 import { mergedFiles, rangeFiles, trailerFiles } from "../../lib/branch-files.ts";
 import { coreFault } from "../../lib/core-release.ts";
 import { findingLines, planFindings } from "../../lib/plan-check.ts";
-import { appendLog, listFrom, read, workstreamOf, decisionId, decisionName } from "../../lib/workstream-records.ts";
+import { decisionHoldFault, withReplaced } from "../../lib/decision-reach.ts";
+import { appendLog, listFrom, read, save, workstreamOf, decisionId, decisionName } from "../../lib/workstream-records.ts";
 import { topOnBranches } from "../../lib/workstream-number.ts";
 import { setOf } from "../../lib/worktree-owner.ts";
 import { frontMatter } from "../../lib/front-matter.ts";
@@ -123,7 +124,8 @@ function addRun(args: string[]): number {
   return 0;
 }
 
-/** `order step add`: the decision is ANSWERED, of the order's workstream and one its change rests on (a fix change rests on none, so any answered one). An order nobody holds takes its lines from anyone. */
+/** `order step add`: the decision is ANSWERED, of the order's workstream and one its change rests on (a fix change rests on none, so any answered one),
+ * or one that replaces such a decision: the change then rests on that one too (RULE.DEVEX.WORKSPACE.459). An order nobody holds takes its lines from anyone. */
 function stepAddRun(args: string[]): number {
   const words = readWords(args, { words: VALUE, decision: VALUE, kind: VALUE });
   const { records, login } = where();
@@ -135,16 +137,18 @@ function stepAddRun(args: string[]): number {
   const change = read<any>(records, "change", order.changeId), decision = id ? read<any>(records, "decision", id) : null;
   if (!decision || decision.workstreamId !== change?.workstreamId) throw new UsageFault(`needs \`--decision\`: the decision of the workstream the line comes from${id ? `; it finds no \`${id}\`` : ""}.`);
   if (decision.status !== "ANSWERED") throw new UsageFault(`${decisionName(decision)} is ${decision.status}; a step carries a line of an ANSWERED decision.`);
-  if (!change.isFix && !change.decisionIds.includes(id)) throw new UsageFault(`change ${change.id} does not rest on ${decisionName(decision)}; the line goes on an order of a change opened from it.`);
+  const replaces = !change.isFix && !change.decisionIds.includes(id) && [...withReplaced(records, id)].some((one) => change.decisionIds.includes(one));
+  if (!change.isFix && !replaces && !change.decisionIds.includes(id)) throw new UsageFault(`change ${change.id} does not rest on ${decisionName(decision)}; the line goes on an order of a change opened from it.`);
   const { order: next, n } = must(stepAdd(order, words.value("words") ?? "", id, (words.value("kind") ?? "WRITE").toUpperCase()));
+  if (replaces) save(records, "change", { ...change, decisionIds: [...change.decisionIds, id] }, login, "rests on", { decision: id });
   writeOrder(records, next, login, "step add", { step: n, decision: id });
   console.log(`ok · ${order.id} step ${n} added · decision ${decisionName(decision)}`);
   return 0;
 }
 
-/** Refuses the start of an order whose turn has not come (RULE.DEVEX.WORKSPACE.813). One already running keeps its claim. */
+/** Refuses the start of an order whose turn has not come (RULE.DEVEX.WORKSPACE.813), or that is held for a decision (RULE.DEVEX.WORKSPACE.459). One already running keeps its claim. */
 const inTurn = (records: string, order: Order): Order => {
-  const fault = order.status === "PLANNED" || order.status === "HELD" ? waitFault(records, order) ?? coreFault(records, order) : null;
+  const fault = order.status === "PLANNED" || order.status === "HELD" ? decisionHoldFault(records, order) ?? waitFault(records, order) ?? coreFault(records, order) : null;
   if (fault) throw new UsageFault(fault);
   return order;
 };

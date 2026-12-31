@@ -240,12 +240,12 @@ export function recordGos(records: string, now: Date = new Date()): RecordGo[] {
   });
 }
 
-/** Moves every order of the workstream that stands at `from` to `to` (hold: RUNNING to HELD; resume: HELD to RUNNING), each with its event line. Returns the ids moved. */
-export function moveOrders(records: string, workstream: string, from: "RUNNING" | "HELD", to: "RUNNING" | "HELD", by: string, reason: string | null): string[] {
+/** Moves every order of the workstream that stands at `from` to `to` (hold: RUNNING to HELD; resume: HELD to RUNNING), each with its event line; `only` leaves out the ones it is false for. Returns the ids moved. */
+export function moveOrders(records: string, workstream: string, from: "RUNNING" | "HELD", to: "RUNNING" | "HELD", by: string, reason: string | null, only: (order: Order) => boolean = () => true): string[] {
   const moved: string[] = [];
   for (const id of ordersOf(records, workstream)) {
     const order = readOrder(records, id);
-    if (order === null || order.status !== from) continue;
+    if (order === null || order.status !== from || !only(order)) continue;
     writeOrder(records, { ...order, status: to }, by, to === "HELD" ? "hold" : "resume", { reason, from: "go" });
     moved.push(id);
   }
