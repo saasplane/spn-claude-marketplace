@@ -1,9 +1,9 @@
 // Two open workstreams in one checkout of the devex repository: a command stands on the branch of the workstream it names, or changes nothing and says where the records are.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { namedBy, placeOf, standOnBranch, isBranchFault } from "../../../../../src/scripts/lib/record-branch.ts";
+import { everyWorkstream, isBranchFault, landClosed, namedBy, placeOf, standOnBranch, standOnDevelop } from "../../../../../src/scripts/lib/record-branch.ts";
 import { shareRecords } from "../../../../../src/scripts/lib/record-share.ts";
 
 let failed = 0, total = 0;
@@ -75,6 +75,71 @@ ok("a workstream whose records the set's branch holds is written there", fault((
 git(devex, "checkout", "-q", FIRST); git(devex, "checkout", "-q", "-b", "fix/001-organization");
 standOnBranch(records, "ana", words("layout show 1"));
 ok("a fix branch is its own workstream's, so a command of it stays there", on(devex) === "fix/001-organization");
+
+console.log("\n=== a close with no remote");
+const fresh = (name) => {
+  const root = join(mkdtempSync(join(tmpdir(), `${name}-`)), "org-devex");
+  mkdirSync(root); git(root, "init", "-q", "-b", "develop"); git(root, "config", "user.email", "a@example.com"); git(root, "config", "user.name", "ana");
+  put(root, "../dataset.json", {}); git(root, "add", "data"); git(root, "commit", "-qm", "start");
+  return { root, records: join(root, "data/datasets/org-workstreams/records") };
+};
+const write = (one, number, subject, status) => { put(one.root, `workstreams-workstream/${number}.json`, { id: `${number}`, number, subject, owner: "ana", status }); shareRecords(one.records, "ana", "write"); };
+const statusOf = (folder, id) => JSON.parse(readFileSync(join(folder, "workstreams-workstream", `${id}.json`), "utf8")).status;
+const alone = fresh("close");
+write(alone, 1, "organization", "OPEN");
+write(alone, 2, "first-build", "OPEN");
+ok("the second branch holds an older copy of the first", on(alone.root) === SECOND && statusOf(alone.records, 1) === "OPEN");
+git(alone.root, "checkout", "-q", FIRST);
+write(alone, 1, "organization", "CLOSED");
+git(alone.root, "checkout", "-q", SECOND);
+let read = everyWorkstream(alone.records, "ana");
+ok("[MKT.SCRIPTS.829] green: from 002, a listing reads 001 from its own branch, and moves nothing", read !== alone.records && statusOf(read, 1) === "CLOSED" && statusOf(read, 2) === "OPEN" && statusOf(alone.records, 1) === "OPEN" && on(alone.root) === SECOND && git(alone.root, "status", "--porcelain") === "");
+git(alone.root, "checkout", "-q", FIRST);
+writeFileSync(join(alone.root, "note.txt"), "mine");
+const waits = landClosed(alone.records, "ana", "1");
+ok("[MKT.SCRIPTS.829] red: with an uncommitted file nothing is merged, and the line gives the command", waits.includes("not merged") && waits.includes("note.txt") && waits.includes(`merge --no-ff ${FIRST}`) && on(alone.root) === FIRST, waits);
+rmSync(join(alone.root, "note.txt"));
+const landed = landClosed(alone.records, "ana", "1");
+ok("[MKT.SCRIPTS.829] green: a close merges the branch into develop with a merge commit, says so in one line, and keeps the branch",
+  landed.includes("merged here") && !landed.includes("\n") && on(alone.root) === "develop" && statusOf(alone.records, 1) === "CLOSED" && git(alone.root, "rev-list", "--merges", "--count", "develop") === "1" && git(alone.root, "branch", "--list", FIRST) !== "", landed);
+git(alone.root, "checkout", "-q", SECOND);
+git(alone.root, "branch", "-D", FIRST);
+read = everyWorkstream(alone.records, "ana");
+ok("[MKT.SCRIPTS.829] green: once merged it is read from develop, with its branch gone", statusOf(read, 1) === "CLOSED" && statusOf(read, 2) === "OPEN");
+
+console.log("\n=== a new workstream's branch");
+writeFileSync(join(alone.root, "note.txt"), "mine");
+const waiting = fault(() => standOnDevelop(alone.records));
+ok("[MKT.SCRIPTS.829] red: an open with uncommitted files on another branch changes nothing and names develop", isBranchFault(waiting) && waiting.message.includes("changed nothing") && waiting.message.includes("develop") && on(alone.root) === SECOND, waiting?.message);
+rmSync(join(alone.root, "note.txt"));
+standOnDevelop(alone.records);
+write(alone, 3, "next", "OPEN");
+ok("[MKT.SCRIPTS.829] green: the next workstream's branch starts from develop, without the open second one", on(alone.root) === "feat/003-next" && git(alone.root, "merge-base", "develop", "feat/003-next") === git(alone.root, "rev-parse", "develop") && !existsSync(join(alone.records, "workstreams-workstream/2.json")));
+
+console.log("\n=== a conflict");
+const clash = fresh("clash");
+write(clash, 1, "organization", "OPEN");
+git(clash.root, "checkout", "-q", "develop"); writeFileSync(join(clash.root, "README.md"), "one\n"); git(clash.root, "add", "README.md"); git(clash.root, "commit", "-qm", "here");
+const before = git(clash.root, "rev-parse", "develop");
+git(clash.root, "checkout", "-q", FIRST); writeFileSync(join(clash.root, "README.md"), "two\n"); git(clash.root, "add", "README.md"); git(clash.root, "commit", "-qm", "there");
+write(clash, 1, "organization", "CLOSED");
+const undone = landClosed(clash.records, "ana", "1");
+ok("[MKT.SCRIPTS.829] red: a conflict undoes only its own merge, names the file, and the workstream stays closed on its branch",
+  undone.includes("not merged") && undone.includes("README.md") && !undone.includes("\n") && on(clash.root) === FIRST && statusOf(clash.records, 1) === "CLOSED" && git(clash.root, "rev-parse", "develop") === before && git(clash.root, "status", "--porcelain") === "", undone);
+
+console.log("\n=== a close with a remote, and in a set");
+const shared = fresh("shared");
+const origin = join(dirname(shared.root), "origin.git");
+execFileSync("git", ["init", "-q", "--bare", origin]);
+git(shared.root, "remote", "add", "origin", origin); git(shared.root, "push", "-q", "-u", "origin", "develop");
+write(shared, 1, "organization", "CLOSED");
+const start = git(shared.root, "rev-parse", "develop");
+const next = landClosed(shared.records, "ana", "1");
+ok("[MKT.SCRIPTS.829] green: with a remote nothing is merged, and the next step names the pull request", next.startsWith("next") && next.includes("spnutils repo pr open") && next.includes(FIRST) && on(shared.root) === FIRST && git(shared.root, "rev-parse", "develop") === start && git(shared.root, "rev-parse", "origin/develop") === start, next);
+const own = join(dirname(shared.root), ".worktrees", "001-organization", "org-devex");
+execFileSync("git", ["clone", "-q", "--branch", FIRST, shared.root, own], { stdio: "ignore" }); git(own, "remote", "remove", "origin"); git(own, "branch", "develop");
+const kept = landClosed(join(own, "data/datasets/org-workstreams/records"), "ana", "1");
+ok("[MKT.SCRIPTS.829] red: a set's checkout stays on its branch, and the line says where to merge", kept.includes("not merged") && on(own) === FIRST, kept);
 
 console.error = print;
 console.log(failed ? `\n${failed} FAILED` : `\nall ${total} passed`);

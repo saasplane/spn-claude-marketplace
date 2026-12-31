@@ -203,6 +203,10 @@ export function fetchRecords(records: string): string | null {
 }
 
 let registered = false;
+const after: (() => string | null)[] = [];
+
+/** Runs once the command's records are committed and shared, and prints the line it returns: what a close does to the workstream's branch. */
+export const afterSharing = (then: () => string | null): void => { after.push(then); };
 
 /** Arranges for the records a command writes to be committed and pushed when the process ends well; once per process, one printed line per branch. */
 export function shareWhenDone(records: string, login: string, what?: string): void {
@@ -216,5 +220,6 @@ export function shareWhenDone(records: string, login: string, what?: string): vo
       console.log(`records · ${one.files} file(s) on ${one.branch}${one.pushed ? ", pushed" : ""}${one.note ? ` · ${one.note}` : ""}`);
       if (one.renumbered) console.log(`renumbered · number ${one.renumbered.from.split("-")[0]} was taken on origin: ${one.renumbered.from} is now ${one.renumbered.to}`);
     }
+    for (const then of after) { const line = then(); if (line !== null) console.log(line); }
   });
 }

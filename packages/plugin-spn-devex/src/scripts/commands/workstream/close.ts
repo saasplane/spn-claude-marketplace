@@ -34,6 +34,8 @@ import { checkGo, renameGo } from "./go.ts";
 import { workstreamNamed } from "./_shared.ts";
 import { closeFaults } from "../../lib/record-lifecycle.ts";
 import { kpiCatalogue } from "../../lib/kpis.ts";
+import { landClosed } from "../../lib/record-branch.ts";
+import { afterSharing } from "../../lib/record-share.ts";
 import { all, ownerFault, save as saveRecord, today, workstreamOf, recordsHere, writer } from "../../lib/workstream-records.ts";
 import { setOf } from "../../lib/worktree-owner.ts";
 import { sweepCache, sweepLines, sweepWorktrees } from "../../lib/close-sweep.ts";
@@ -479,6 +481,8 @@ function closeRecord(ref: string): number {
   console.log(`ok · ${ref} closed`);
   console.log(splitLine(splitOf(root, ref)));
   sweepLeft(root, folder, store.builds);
+  // THE RECORDS REACH `develop` (RULE.DEVEX.WORKSPACE.314): merged here with no remote, by a pull request with one.
+  afterSharing(() => landClosed(records, login, ref));
   return 0;
 }
 

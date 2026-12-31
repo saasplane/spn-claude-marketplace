@@ -4,9 +4,12 @@
 // A workstream's records live on its own branch of the devex repository, so two open workstreams in one checkout are never both in the files at once. A `workstream`
 // command that names one therefore starts by standing on that workstream's branch: with a clean checkout it switches and says so in one line, and with uncommitted files it
 // changes nothing, names the branch and gives the command. A checkout of a worktree set stays on its branch, whichever workstream is named.
+// A new workstream's branch starts from `develop`; a close with no remote merges the workstream's branch into `develop` here, and with one names the pull request that
+// does it; and a listing of every workstream reads each from the branch that holds it, or from `develop` once that branch is merged.
 
 import { execFileSync } from "node:child_process";
-import { existsSync, realpathSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, realpathSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, dirname, join, relative } from "node:path";
 import { UsageFault } from "../../../../plugin-support-lib/src/lib/command.ts";
 import { branchFor, workstreamOfRecord } from "./record-share.ts";
@@ -17,6 +20,8 @@ const attempt = (repo: string, args: string[]): string | null => { try { return 
 /** The refusal to change branch. It is a usage fault, read by its own mark where a command reads another fault as "no such record". */
 class BranchFault extends UsageFault { readonly isBranch = true; }
 export const isBranchFault = (thrown: unknown): boolean => (thrown as { isBranch?: boolean } | null)?.isBranch === true;
+
+const DEVELOP = "develop";
 
 /** The record a command's first address names: its type's folder and its id. */
 export type Named = { folder: string; id: string };
@@ -85,7 +90,8 @@ export function placeOf(records: string, named: Named, login: string): Place {
   const stem = branchFor(workstream, login, null, "feat", record.subject) as string;
   const fix = branchFor(workstream, login, null, "fix", record.subject) as string;
   if (here && (current === fix || current === stem || current.startsWith(`${stem}-`))) return stay;
-  const target = [home, stem, fix].map((name) => branches.find((one) => one.name === name)).find((one) => one !== undefined && holds(one)) ?? holder;
+  // A merged branch may be gone: `develop` holds the workstream then.
+  const target = [home, stem, fix, DEVELOP].map((name) => branches.find((one) => one.name === name)).find((one) => one !== undefined && holds(one)) ?? holder;
   return target === null || target.name === current ? stay : { stay: false, branch: target.name, current, workstream, here, inSet };
 }
 
@@ -115,4 +121,105 @@ export function standOnBranch(records: string, login: string, argv: readonly str
     catch (error) { throw new BranchFault(`changed nothing: ${where}, and git did not switch to it: ${String((error as { stderr?: string }).stderr ?? (error as Error).message).trim().split("\n")[0]}`); }
     console.error(`branch · the devex repository moved from \`${place.current}\` to \`${place.branch}\`, where the records of workstream ${place.workstream} are`);
   }
+}
+
+/** The repository the records stand in, the records' path under it, the branch checked out, and whether the checkout is a worktree set's own; null where it is no git checkout. */
+function checkoutOf(records: string): { root: string; under: string; current: string; inSet: boolean } | null {
+  const root = attempt(dirname(records), ["rev-parse", "--show-toplevel"]);
+  if (root === null || process.env.SPN_DEVEX_NO_SHARE === "1") return null;
+  return { root, under: join(relative(root, realpathSync(dirname(records))), basename(records)), current: attempt(root, ["rev-parse", "--abbrev-ref", "HEAD"]) ?? "HEAD", inSet: /\/\.worktrees\//.test(root) };
+}
+
+const uncommitted = (root: string): string[] => (attempt(root, ["status", "--porcelain", "--untracked-files=all"]) ?? "").split("\n").filter(Boolean).map((line) => line.slice(3));
+const firstLine = (error: unknown): string => String((error as { stderr?: string }).stderr || (error as Error).message).trim().split("\n")[0];
+
+/**
+ * Stands the checkout on `develop` before a workstream is opened, so its branch starts there and not from another open workstream's. It refuses, changing nothing, where
+ * files are uncommitted on another branch. A set's checkout, and a repository whose `develop` holds no workstreams dataset yet, stay where they are.
+ */
+export function standOnDevelop(records: string): void {
+  const at = checkoutOf(records);
+  if (at === null || at.inSet) return;
+  attempt(at.root, ["fetch", "--quiet", "origin"]);
+  const from = branchesOf(at.root).find((one) => one.name === DEVELOP);
+  if (from === undefined || attempt(at.root, ["cat-file", "-e", `${from.ref}:${dirname(at.under)}/dataset.json`]) === null) return;
+  if (at.current !== DEVELOP) {
+    const files = uncommitted(at.root);
+    if (files.length) throw new BranchFault(`changed nothing: a new workstream's branch starts from \`${DEVELOP}\`, and the devex repository is on \`${at.current}\` with ${files.length} uncommitted file${files.length === 1 ? "" : "s"} (${files.slice(0, 3).join(", ")}${files.length > 3 ? ", …" : ""}). Commit there, then run \`git -C ${at.root} checkout ${DEVELOP}\` and this command again.`);
+    try { git(at.root, ["checkout", "--quiet", DEVELOP]); } catch (error) { throw new BranchFault(`changed nothing: a new workstream's branch starts from \`${DEVELOP}\`, and git did not switch to it: ${firstLine(error)}`); }
+    console.error(`branch · the devex repository moved from \`${at.current}\` to \`${DEVELOP}\`, where a new workstream's branch starts`);
+  }
+  if (attempt(at.root, ["rev-parse", "--verify", "--quiet", `refs/remotes/origin/${DEVELOP}`]) !== null) attempt(at.root, ["merge", "--ff-only", "--quiet", `origin/${DEVELOP}`]);
+}
+
+/**
+ * What a close does to the workstream's branch, as one line, once the close is committed there. With no remote it merges the branch into `develop` with a merge commit and
+ * keeps the branch; a conflict undoes only that merge and names the files. With a remote it merges, pushes and opens nothing, and names the pull request as the next step.
+ */
+export function landClosed(records: string, login: string, workstream: string): string | null {
+  const at = checkoutOf(records);
+  if (at === null) return null;
+  const branch = at.current;
+  if (branch === DEVELOP || branch === "HEAD") return null;
+  if (attempt(at.root, ["remote", "get-url", "origin"]) !== null)
+    return `next · \`${branch}\` goes into \`${DEVELOP}\` by a pull request: run \`spnutils repo pr open\` in ${at.root}`;
+  const byHand = `\`git -C ${at.root} checkout ${DEVELOP}\`, then \`git -C ${at.root} merge --no-ff ${branch}\``;
+  if (at.inSet) return `${DEVELOP} · not merged: this checkout is a worktree set's own and stays on \`${branch}\`. Merge that branch in the devex repository of the workspace`;
+  if (attempt(at.root, ["rev-parse", "--verify", "--quiet", `refs/heads/${DEVELOP}`]) === null) return `${DEVELOP} · not merged: the devex repository has no \`${DEVELOP}\` branch, and the records stay on \`${branch}\``;
+  const files = uncommitted(at.root);
+  if (files.length) return `${DEVELOP} · not merged: ${files.length} uncommitted file${files.length === 1 ? "" : "s"} (${files.slice(0, 3).join(", ")}${files.length > 3 ? ", …" : ""}). Commit there, then run ${byHand}`;
+  try { git(at.root, ["checkout", "--quiet", DEVELOP]); } catch (error) { return `${DEVELOP} · not merged: git did not switch to it: ${firstLine(error)}`; }
+  try { git(at.root, ["merge", "--no-ff", "--quiet", "-m", `records(${workstream}): merge ${branch} into ${DEVELOP} — ${login}`, branch]); }
+  catch (error) {
+    const clash = (attempt(at.root, ["diff", "--name-only", "--diff-filter=U"]) ?? "").split("\n").filter(Boolean);
+    if (attempt(at.root, ["rev-parse", "--verify", "--quiet", "MERGE_HEAD"]) !== null) attempt(at.root, ["merge", "--abort"]);
+    attempt(at.root, ["checkout", "--quiet", branch]);
+    return `${DEVELOP} · not merged, and nothing changed there: ${clash.length ? `both sides changed ${clash.join(", ")}` : firstLine(error)}. ${workstream} stays closed on \`${branch}\``;
+  }
+  return `${DEVELOP} · \`${branch}\` merged here, and the branch stays; the devex repository is on \`${DEVELOP}\``;
+}
+
+/**
+ * A records folder that holds each workstream as the branch that carries it says, for a command that lists them all: the checkout's own files where they are that
+ * workstream's, else its branch, or `develop` once the branch is merged. It is the folder itself where every workstream is read from the files; else a copy outside every
+ * repository, removed when the command ends. Nothing is switched, and no index is touched.
+ */
+export function everyWorkstream(records: string, login: string): string {
+  const at = checkoutOf(records);
+  if (at === null || at.inSet) return records;
+  const branches = branchesOf(at.root);
+  const TYPE = "workstreams-workstream";
+  const ids = new Set<string>(existsSync(join(records, TYPE)) ? readdirSync(join(records, TYPE)).flatMap((name) => /^(\d+)\.json$/.exec(name)?.[1] ?? []) : []);
+  for (const one of branches) for (const line of (attempt(at.root, ["ls-tree", "--name-only", one.ref, `${at.under}/${TYPE}/`]) ?? "").split("\n")) { const made = /\/(\d+)\.json$/.exec(line); if (made) ids.add(made[1]); }
+  const merged = (ref: string, id: string): { name: string; ref: string } | undefined => branches.find((one) => one.name === DEVELOP
+    && attempt(at.root, ["cat-file", "-e", `${one.ref}:${at.under}/${TYPE}/${id}.json`]) !== null && attempt(at.root, ["merge-base", "--is-ancestor", ref, one.ref]) !== null);
+  // The ref each workstream is read by; an empty one is the checkout's own files.
+  const from = new Map<string, string>();
+  for (const id of ids) {
+    const place = placeOf(records, { folder: TYPE, id }, login);
+    const held = place.stay ? undefined : branches.find((one) => one.name === place.branch);
+    const chosen = held && (merged(held.ref, id) ?? held);
+    from.set(id, chosen === undefined || chosen.name === at.current ? "" : chosen.ref);
+  }
+  if ([...from.values()].every((ref) => ref === "")) return records;
+  const copy = mkdtempSync(join(tmpdir(), "spn-workstreams-"));
+  process.once("exit", () => rmSync(copy, { recursive: true, force: true }));
+  const whole = join(copy, basename(dirname(records)), "records");
+  [...new Set(from.values())].forEach((ref, n) => {
+    let source = records;
+    if (ref !== "") {
+      source = join(copy, `${n}`, "records");
+      mkdirSync(source, { recursive: true });
+      const env = { ...process.env, GIT_INDEX_FILE: join(copy, `${n}`, "index") };
+      for (const args of [["read-tree", `${ref}:${at.under}`], ["checkout-index", "--all", `--prefix=${source}/`]]) execFileSync("git", ["-C", at.root, ...args], { env, stdio: "ignore", timeout: 60000 });
+    }
+    for (const folder of existsSync(source) ? readdirSync(source) : []) {
+      for (const name of folder.startsWith("workstreams-") ? readdirSync(join(source, folder)) : []) {
+        const file = join(source, folder, name);
+        const owner = workstreamOfRecord(/\.jsonl?$/.test(name) ? file : `${file}.json`);
+        if (owner !== null && from.get(owner) === ref) cpSync(file, join(whole, folder, name), { recursive: true });
+      }
+    }
+  });
+  return whole;
 }
