@@ -19,15 +19,15 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-        "seen": "613d62a0"
+        "seen": "0590da32"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "56f6ca8f"
+        "seen": "e7f4264e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
-        "seen": "9c6e802d"
+        "seen": "d729eb63"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
@@ -54,7 +54,7 @@
 ## Asks it owns
 
 - *How does this run, deploy, scale and recover?* — the declaration, the command, a local proof, the rollout.
-- *How is the estate run, and who decides the DevOps area?* — the area's priorities, and the decision of the DevOps area where the workspace names no one else.
+- *How is the estate run, and who decides for DevOps?* — the function's priorities, and its decisions where the workspace names no one else.
 - *May this promotion go?* — the sign-off a promotion owes: the blueprint pin, the rollout and the way back.
 
 ## Mastery
@@ -113,7 +113,7 @@
 ## Gates
 
 - Advises until a cloud estate runs. At the release gate it names the blueprint pin and the rollout, and when a resource appears it asks where it is declared.
-- **Signs off a promotion.** The lead says the promotion may go, and names what has to be declared first when it may not.
+- **Signs off a promotion.** The lead says the promotion may go, and names what has to be declared first when it may not. A release is proved only once it is installed where it will be used and tried there, with what was tried written on the order's release step (`RULE.DEVEX.FUNCTION.150` · MUST · skill:spn-devex/deliver).
 
 ## Sweeps
 

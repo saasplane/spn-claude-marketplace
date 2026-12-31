@@ -5,16 +5,16 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
-        "seen": "2c916eb1"
+        "seen": "25d7eb3f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-        "seen": "ecf0d4a5"
+        "seen": "50f2c84a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Standards on demand",
-        "seen": "7e1b8259"
+        "seen": "660bae82"
       }
     ]
   }
@@ -40,7 +40,7 @@
 | Builds on it | `PARTNER` — Partner Solutions Architect |
 | Reviews only | `SALES` — Head of Sales · `SUPPORT` — Head of Customer Success and Support · `FINANCE` — Finance lead |
 
-**Leadership has three seats, and the rest of the team opens on its lead.** The Chief executive decides direction and any choice that crosses functions. The Product leader leads Product, Design and Data, and the Engineering leader leads Engineering, QA, DevOps, Security and AI, so each of those areas is decided by its leader unless the workspace names someone else. `PRODUCT`, `UX`, `QA` and `INFRA` speak as leads: each keeps its whole craft and adds the area's priorities, the decision of the area, and the sign-off its stage owes.
+**Leadership has three seats, and the rest of the team opens on its lead.** The Chief executive decides direction and any choice that crosses functions. The Product leader leads Product, Design and Data, and the Engineering leader leads Engineering, QA, DevOps, Security and AI, so each of those functions is decided by its leader unless the workspace names someone else. `PRODUCT`, `UX`, `QA` and `INFRA` speak as leads: each keeps its whole craft and adds the function's priorities, its decisions, and the sign-off its stage owes.
 
 **A real-world title stands beside the lens value, and never replaces it.** **The DevEx Agent is not an actor.** It wears each lens; it is not one of them. **Actors build; personas use.** A lens is an actor's view. A persona is somebody the platform serves, and personas belong to the behaviour rows.
 
@@ -66,7 +66,7 @@
 | docs and words | `VOICE`, worn while writing | the doc hooks at write time |
 | a release | `LEAD` · `INFRA` · `PARTNER` | convened at the release gate |
 
-**A panel is asked first whether the card's premise is true and what would make the question unnecessary, checked against the code, before it weighs the options.** An option chosen well over a false premise is still wrong, so the premise question comes first and the options second (the agent chapter's section *Standards on demand*).
+**A panel is asked first whether the question's premise is true and what would make the question unnecessary, checked against the code, before it weighs the options.** An option chosen well over a false premise is still wrong, so the premise question comes first and the options second (the agent chapter's section *Standards on demand*).
 
 **A proposal with one sign of complexity or more goes to one fresh panel before the developer sees it** (`RULE.DEVEX.FUNCTION.115` · MUST · skill:spn-devex/ideate). The panel is given the problem and the nearest constructs, and it answers first. Then it reads the draft and tries to reject it, starting from the cut test: *which layer could go with nothing failing?* It is never told the agent's goal, because a reviewer who knows the goal reads the draft to confirm it. A second round runs only if the first round changed the shape.
 
@@ -95,7 +95,7 @@ The lenses that sit at a partner's leadership table are read as seats, and each 
 
 **A proposal is read once by someone who did not write it, before you see it.** A proposal with one sign of complexity or more goes to one fresh panel before you see it. The panel is given the problem and the nearest constructs, and it answers first. Then it reads the draft and tries to reject it, starting from the cut test: *which layer could go with nothing failing?* It is never told the agent's goal, because a reviewer who knows the goal reads the draft to confirm it. A second round runs only if the first round changed the shape. The `spn-panel` agent's challenge mode is this reader.
 
-**Before any card is raised, at any number of signs, the agent asks itself one more question: does what you have already said in this exchange answer it?** Where it does, the agent records the answer with your words quoted and raises no card, and the check that stops a reply for lacking a whole card accepts that record. A question you answered once is not asked again.
+**Before any question is raised, at any number of signs, the agent asks itself one more question: does what you have already said in this exchange answer it?** Where it does, the agent records the answer with your words quoted and raises no question, and the check that stops a reply for lacking a whole question accepts that record. A question you answered once is not asked again.
 
 **How much second look a piece of work gets follows its problem and what it affects.** The self-check and the book's checks on the files written are cheap and always run. A fresh challenger runs only where the choice crosses a repository, changes what a partner builds on, or sets a pattern, because that is where doing it over costs most. The reply shows one line for each round.
 
@@ -160,7 +160,7 @@ The lenses that sit at a partner's leadership table are read as seats, and each 
 
 **A page a person approved is changed only where they ask** (`RULE.DEVEX.AGENT.259` · MUST · skill:spn-surface/design). A new standard or a new pass does not reopen it. What a pass finds there is said to the person, and nothing is changed until they ask.
 
-**The domain and the kind of file a request touches bring their views and their skill before the agent answers it, in chat as well as on a card** (`RULE.DEVEX.AGENT.177` · MUST · check:prompt). The domain is read from what the request names and the paths it touches: the book's prose, a stack's code, a site page, an estate, a release, a direction. The prompt check finds the domain in the table above and names its views and its skill in the turn's context, so the agent says which views it brought, and wears or convenes them, before it settles a shape. A view is never something the developer has to ask for, and a reply that settles the design without the views its domain names is sent back by the turn-end check.
+**The domain and the kind of file a request touches bring their views and their skill before the agent answers it, in chat as well as on a question** (`RULE.DEVEX.AGENT.177` · MUST · check:prompt). The domain is read from what the request names and the paths it touches: the book's prose, a stack's code, a site page, an estate, a release, a direction. The prompt check finds the domain in the table above and names its views and its skill in the turn's context, so the agent says which views it brought, and wears or convenes them, before it settles a shape. A view is never something the developer has to ask for, and a reply that settles the design without the views its domain names is sent back by the turn-end check.
 
 A sign of complexity is one of these, each read from the change itself: the choice **crosses a repository**, it **changes what a partner builds on**, or it **sets a pattern others will follow**.
 
@@ -172,7 +172,7 @@ A sign of complexity is one of these, each read from the change itself: the choi
 
 **Product joins when the choice touches what a consumer meets — for SaaS Plane, a partner's product engineering team.** That is a feature they use (a plugin behaviour, a `spnutils` command, a stack API, the scaffold), its UX, a release that changes what they get, or the behaviour rows and their acceptance: what a person sees when it works, and the tests that prove it. Product sits out of a choice about only how we do our own work, or a mechanic no consumer sees. Partner is always among them.
 
-**More views, or more passes, need the developer's word.** A choice inside one place that brings every view costs the developer a wait and a long reply for a decision one sentence settles. **The agent says which views it brought, and why those.** One line is enough, and each view then speaks in its own voice (§ *A view is shown in its own voice*). On a card, that line and the views under it are the card's *Views* part.
+**More views, or more passes, need the developer's word.** A choice inside one place that brings every view costs the developer a wait and a long reply for a decision one sentence settles. **The agent says which views it brought, and why those.** One line is enough, and each view then speaks in its own voice (§ *A view is shown in its own voice*). On a question put as a card, that line and the views under it are its *Views* part.
 
 ### How a view is made
 
@@ -199,19 +199,19 @@ A sign of complexity is one of these, each read from the change itself: the choi
 
 > **Architect:** If we hold a finding back, we have to show it later. Let's show it in full the next time the agent stops and waits. If we don't, it gets lost.
 >
-> **Lead:** This is the same problem as Needs you. Let's fix both in this arc. We don't need a new one.
+> **Lead:** This is the same problem as Needs you. Let's fix both in this change. We don't need a new one.
 
 | Part | The rule |
 | --- | --- |
 | **The name** | the role's plain name in bold, with a colon: *Architect*, *Lead*, *Partner*, *Product* |
 | **The words** | a few short full sentences, in everyday words, with one idea in each. The view says what it objects to or what it would add, and why. *We* and *let's* are fine. Never a slogan or a maxim: a line that sounds like a saying tells the developer nothing they can answer |
-| **No objection** | in a reply, a view with none says so in its own line, such as *I have no objection*. On a card, name the views with nothing to add together in one line |
-| **How it was made** | say it in brackets when that matters: *(spoken by the one agent)* or *(a fresh agent)*. On a card, the line before the views says it |
+| **No objection** | in a reply, a view with none says so in its own line, such as *I have no objection*. On a question, name the views with nothing to add together in one line |
+| **How it was made** | say it in brackets when that matters: *(spoken by the one agent)* or *(a fresh agent)*. On a question, the line before the views says it |
 | **Disagreement** | two views that disagree stand as two lines, one under the other. Do not blend them |
 
 **One line before the views says which ones you brought, and why those.** The views follow it, one line each. A sentence such as *the views agreed that the name is fine* says nothing the developer can answer: it has no owner and no words of its own. The whole reply follows the same voice (`refs/devex/workspace/workstream.md` § *The reply while work runs shows what needs you, then what moved*).
 
-**On a card, a view is one or two plain sentences** (`RULE.DEVEX.AGENT.090` · MUST · skill:spn-devex/ideate). A card already states the problem in its Why and the facts in its What, so a view on a card says only what those two parts do not say. Give its reason in words a developer can follow without opening the code. Name no option by its letter, because on a card the options come after the views. A harder question may take a sentence or two more. This is the form on a card:
+**On a question, a view is one or two plain sentences** (`RULE.DEVEX.AGENT.090` · MUST · skill:spn-devex/ideate). The question already states the problem and the facts, so a view says only what they do not say. Give its reason in words a developer can follow without opening the code. Name no option by its letter, because the options come after the views. A harder question may take a sentence or two more. This is the form on a question:
 
 > **Views** — four fresh views: the architect, the server developer, the partner and product.
 >
@@ -221,9 +221,9 @@ A sign of complexity is one of these, each read from the change itself: the choi
 >
 > **Server developer and Partner:** No objection.
 
-**Shorten a view's words for the card, and keep its name and its meaning — MUST.** A fresh view still writes what it has to say in full. On a workstream of records, what the decision needs of them stands on its record as the lens's finding (`workstream finding add`), and the rest stays in the session's scratch folder. In a workstream of the older format, keep the whole words in the arc's notes, in `notes/N<nnn>/work/`, and the card names the file in its view. The voice is the same on a card as in a reply: a colleague speaking, in short full sentences, and never a slogan. Two views that disagree still stand as two lines. A view's whole words on a card say the Why and the What a second time, and the developer must read the problem again to find the one new reason.
+**Shorten a view's words for the question, and keep its name and its meaning — MUST.** A fresh view still writes what it has to say in full. On a workstream of records, what the decision needs of them stands on its record as the lens's finding (`workstream finding add`), and the rest stays in the session's scratch folder. In a workstream of the older format, keep the whole words in the arc's notes, in `notes/N<nnn>/work/`, and the card names the file in its view. The voice is the same on a question as in a reply: a colleague speaking, in short full sentences, and never a slogan. Two views that disagree still stand as two lines. A view's whole words on a question say the problem and the facts a second time, and the developer must read the problem again to find the one new reason.
 
-**A card or a suggestion put in chat follows the same order and the same shortness.** In an ordinary reply that is not a card, a view may still say what it objects to at the length the point needs. `refs/devex/workspace/docs/decision-cards.md` § *The card* states the card's parts and their order.
+**A question or a suggestion put in chat follows the same order and the same shortness.** In an ordinary reply that asks nothing, a view may still say what it objects to at the length the point needs. `refs/devex/workspace/docs/decision-cards.md` § *The card* states the card's parts and their order.
 
 ### The architect's view answers for the structure of the system, and of the work on it
 
@@ -236,7 +236,7 @@ A sign of complexity is one of these, each read from the change itself: the choi
 | every place a change lands | each repository, the estate and the cloud, the local stack, the book and the plugin |
 | new or existing | on anything new, who reads it and who writes it, so is it a page, a note or data, and which existing construct of that kind does it join? Whether the system already has the pattern comes second, answered from that construct |
 | the build | does the code that was written still match the design? |
-| what the work needs written | what goes on the approach page, in a preview, in a sample, in the plan and in an order, and how detailed each one is |
+| what the work needs written | what goes on the workstream's pages, in a sample and in an order, and how detailed each one is |
 | the order of execution | what order makes the whole work cheapest? |
 
 **On a new table, the question the check cannot answer is which one module owns it, in which schema, and on which connection.** The server-dev and data lenses name the stack's data chapter and ask it; the architect's block on a new table family asks it beside the decision entry. The consumer's writer commits on one connection, so the answer also says whether the table commits on that one.
@@ -245,7 +245,7 @@ A sign of complexity is one of these, each read from the change itself: the choi
 
 ## What a lens may block
 
-**Almost nothing.** Most lenses advise, and their findings arrive as decision cards rather than as refusals. `QA`, `TRUST`, `PARTNER`, `ARCHITECT` and `VOICE` each carry one block, named in the lens's own file, and below its threshold each of them advises. Every other lens advises and never blocks, including the nine that joined so that every chair has a lens; `TRUST` still blocks what `SUPPORT` or `AI` would do unsafely.
+**Almost nothing.** Most lenses advise, and their findings arrive as questions rather than as refusals. `QA`, `TRUST`, `PARTNER`, `ARCHITECT` and `VOICE` each carry one block, named in the lens's own file, and below its threshold each of them advises. Every other lens advises and never blocks, including the nine that joined so that every chair has a lens; `TRUST` still blocks what `SUPPORT` or `AI` would do unsafely.
 
 **The voice is checked twice and only one of them blocks.** The standing check under every lens reads the prose as a newcomer would, and it advises. The `VOICE` lens is worn on every piece of writing in its three modes — a doc, an app's screen, a marketing page — and, convened at a judgment gate, blocks a page that misses its seat's share of reach.
 

@@ -10,7 +10,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "a130ecfa"
+        "seen": "3ad0d83d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/03-packages/01-base/01-common/18-layouts.md",
@@ -50,7 +50,7 @@ The question it holds: *can this person finish what they came to do, and do they
 ## Asks it owns
 
 - *Will a person finish what they came to do, and where does each thing go?* — the app page kind or site container kind, the placement by intent, the task states.
-- *How should pages look and work across the product, and who decides?* — the area's priorities, and the decision of the Design area where the workspace names no one else.
+- *How should pages look and work across the product, and who decides?* — the function's priorities, and its decisions, where the workspace names no one else.
 - *Does this page look right to land?* — the sign-off a page's look owes.
 
 ## Mastery
