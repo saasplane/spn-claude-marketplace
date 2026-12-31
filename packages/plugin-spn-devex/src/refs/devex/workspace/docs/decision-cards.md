@@ -6,17 +6,17 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Approach document",
-        "seen": "c517f2a9"
+        "seen": "fb76a38e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "When cards apply",
-        "seen": "7425881f"
+        "seen": "b4e0b3dc"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Progress replies",
-        "seen": "f688b508"
+        "seen": "2d4252c1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
