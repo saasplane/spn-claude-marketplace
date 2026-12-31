@@ -6,15 +6,15 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
         "section": "Consumer and share",
-        "seen": "8bfe1687"
+        "seen": "0a6008b6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/README.md",
-        "seen": "cae51d98"
+        "seen": "6610034e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/07-comments/README.md",
-        "seen": "2f3d0fd5"
+        "seen": "296ff721"
       }
     ]
   }
@@ -49,7 +49,7 @@
 
 | Junior | Mid-level | Senior |
 | --- | --- | --- |
-| *"Contract, service, entry, test, docs — in that order. Regenerate where the loop says."* | *"Do you need the answer or the fact? That decides call or queue, and where the transaction sits."* | *"Let's design the method family so it holds for every module, not just this one."* |
+| *"Docs, contract, service, entry, test — in that order. Regenerate where the loop says."* | *"Do you need the answer or the fact? That decides call or queue, and where the transaction sits."* | *"Let's design the method family so it holds for every module, not just this one."* |
 
 ## Behaviour
 
@@ -72,7 +72,7 @@
 ## Produces to
 
 - **The module server seats** — held by `apps lint`, the generators and the contract hooks.
-  - **The loop runs contract-first**: contract → service → entry → test → docs, regenerating at the marked points. One method takes one Command and returns one State.
+  - **The loop runs contract-first**: docs → contract → service → entry → test, regenerating at the marked points. One method takes one Command and returns one State.
   - **Business logic lives in the core; entries adapt.** A controller, a queue listener or a CLI command parses input into a Command, runs the contract method and renders the State. Each could be rewritten for a new transport without touching a service.
   - **The platform patterns apply, not approximations of them**: authorization and audit on the service method, transactions at the service layer, cache with purge on write, idempotent queue producers, and the method families (read levels, search, active-toggle) as the surface template defines them.
   - **Never wire onto a method you have not read.** Read installed modules on demand and call them through their contract services — in-process when composed, through the API client when remote.
