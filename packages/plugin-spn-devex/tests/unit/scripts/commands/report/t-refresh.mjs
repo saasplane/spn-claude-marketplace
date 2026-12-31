@@ -107,8 +107,8 @@ const organization = (catalogue, company, kpis) => {
   ];
   const at = "data/datasets/sample-org";
   return {
-    [`${at}/dataset.json`]: JSON.stringify({ code: "sample-org", name: "Sample organization", description: null, referenceDate: null, isActive: true }),
-    [`${at}/definitions.json`]: JSON.stringify(held.map(([code, contract]) => ({ code, name: code, description: null, isActive: true, mtype: "CONTRACT", contract, layout: "ARRAY", partitionBy: null, item: null, fields: [] }))),
+    [`${at}/dataset.json`]: JSON.stringify({ code: "sample-org", name: "Sample organization", datasetType: "CONTRACT", version: "1.0.0", description: null, referenceDate: null, owner: "FOUNDATION", isActive: true }),
+    [`${at}/definitions.json`]: JSON.stringify(held.map(([code, contract]) => ({ code, name: code, description: null, isActive: true, definitionType: "CONTRACT", contract, layout: "ARRAY", partitionBy: null, item: null, fields: [] }))),
     ...Object.fromEntries(held.map(([code, , records]) => [`${at}/records/${code.toLowerCase().replace(/_/g, "-")}.json`, JSON.stringify(records)])),
   };
 };
@@ -123,7 +123,7 @@ const world = ({ listed = ["spn-sample-ts"], siblings = { "spn-sample-ts": sampl
     "spn.devex.repo.json": JSON.stringify({ mtype: type, org: "sample" }),
     "data/datasets/sample-insights/dataset.json": JSON.stringify({ code: "sample-insights", name: "Sample insights" }),
     // The insights dataset is found by the record type it defines, never by its folder's name.
-    "data/datasets/sample-insights/definitions.json": JSON.stringify([{ code: "INSIGHTS_REPORT_RUN", name: "Report run", description: null, isActive: true, mtype: "CONTRACT", contract: "SPDSTInsightsReportRun", layout: "LOG", partitionBy: null, item: null, fields: [] }]),
+    "data/datasets/sample-insights/definitions.json": JSON.stringify([{ code: "INSIGHTS_REPORT_RUN", name: "Report run", description: null, isActive: true, definitionType: "CONTRACT", contract: "SPDSTInsightsReportRun", layout: "LOG", partitionBy: null, item: null, fields: [] }]),
     // The organization model as the workspace's datasets hold it, read through Support's provider: each record type with its definition.
     ...organization(catalogue, company, kpis),
     ...(product === null ? { "docs/02-constructs/01-products/01-sample.md": PRODUCT(listed) } : product),

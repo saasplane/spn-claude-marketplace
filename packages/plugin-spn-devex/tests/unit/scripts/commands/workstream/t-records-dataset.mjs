@@ -136,10 +136,11 @@ const finding = /Q(\d+)/.exec(ana("decision", "add", two, "--kind", "QUESTION", 
 good("[RULE.DEVEX.WORKSPACE.825] green: an ask that names its finding is written", ana("change", "add", two, "--reach", "PRODUCT", "--words", "keep the page on back", "--impact", "ADDITIVE", "--decision", finding));
 
 console.log("\n=== the close, and the whole dataset");
+// The second workstream left the checkout on its own branch; this command moves it back to the first one's.
+const late = ana("change", "open", ws, "--reach", "PRODUCT", "--words", "rank by date", "--impact", "ADDITIVE", "--decision", decision);
 // The other person closes from the same checkout, so nothing of theirs is shared: their branch is their own.
 const foreign = cli(root, ["workstream", "close", ws], { GIT_CONFIG_GLOBAL: join(root, "gitconfig-bo"), PATH, SPN_DEVEX_NO_SHARE: "1" });
 ok("[MKT.SCRIPTS.772] red: only the owner closes", foreign.code !== 0 && /owner/.test(foreign.out), foreign.out);
-const late = ana("change", "open", ws, "--reach", "PRODUCT", "--words", "rank by date", "--impact", "ADDITIVE", "--decision", decision);
 const early = ana("close", ws);
 ok("[MKT.SCRIPTS.772] red: a planned change, and the worktree set still standing, hold the close", late.code === 0 && early.code !== 0 && /still PLANNED/.test(early.out) && /001-search/.test(early.out), early.out);
 let read = "", code = 0;

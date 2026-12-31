@@ -46,7 +46,7 @@ export function workstreamOfRecord(file: string, read: (path: string) => any = j
   const top = (parts[at + 1] ?? "").replace(/\.jsonl?$/, "");
   if (["workstreams-workstream", "workstreams-overview", "workstreams-fact", "workstreams-correction"].includes(folder)) return top || null;
   if (folder === "workstreams-order") return /^(.+)-O\d+$/.exec(top)?.[1] ?? null;
-  if (folder === "workstreams-usage") return linesOf(file).filter((one) => typeof one.workstream === "string").at(-1)?.workstream ?? null;
+  if (folder === "workstreams-usage") return linesOf(file).filter((one) => typeof one.workstreamId === "string").at(-1)?.workstreamId ?? null;
   const of = (type: string, id: string): string | null => {
     const record = read(join(records, type, `${id}.json`));
     if (typeof record?.workstreamId === "string") return record.workstreamId;
