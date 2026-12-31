@@ -25,6 +25,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
+        "section": "Block type guidance",
+        "seen": "35213885"
+      },
+      {
+        "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Block and fence choice",
         "seen": "9f1afe3f"
       },
@@ -235,6 +240,47 @@ A page's own sections come from its `##` headings, and a site's one marketing se
 - **A Terms table with no contract term draws no Contract term column** (`RULE.DEVEX.WORKSPACE.574` · GUIDE).
 - **Order decides between a list and a figure:** steps in turn are a numbered list; a flow between named things is a `chain`; layers inside a boundary are a `system`; anything else that connects things is a `map`. A tree is for a hierarchy; flat paths stay a list or a table.
 - **A command a page shows is a form the command line accepts today** (`RULE.DEVEX.WORKSPACE.557` · MUST · check:doc-check), held to `refs/spnutils-commands.json` and the plugin tables.
+
+**When a block is in doubt, read its row: when to use it, what it is not for and what to take instead, and its limit** (`RULE.DEVEX.WORKSPACE.532` · GUIDE). The name is the contract's `SPContentBlockType`; the spelling of each is in the table above.
+
+| Block type | Use when | Not for | Its limit |
+| --- | --- | --- | --- |
+| `HEADING` | a section starts and needs a title and an anchor | big words that open no section (use PARAGRAPH) | levels 1 to 6; `#` is the page's own title, so a section starts at `##` |
+| `PARAGRAPH` | you make one claim with its grounds: an explanation, an argument, a part | four things after a colon (use LIST) or two states side by side (use TABLE) | 60 words beside another block, 120 as a part's only content; an explaining page may run to 120 and 200 |
+| `LIST` | you give a few loose points with no order, or steps where the order is the content | things that each carry facts (use TABLE or ITEMS) and a path that turns (use DIAGRAM) | 7 items, each under 25 words; a longer page kind allows 10, each under 60 |
+| `QUOTE` | you give words someone said, or a sentence that is stated rather than explained | a rule the reader must follow (use CALLOUT) | one speaker and a sentence or two |
+| `CALLOUT` | one thing must not be skimmed past: a rule, a warning or a note | ordinary explanation (use PARAGRAPH) or a decision still open (use CARD) | one sentence; a longer page kind allows three |
+| `FACTS` | a record needs a few labelled values read in one line, such as its status, owner and date | things compared down a column (use TABLE) or things with a title and a line each (use ITEMS) | a handful of pairs; a table cell's own facts stay on the cell |
+| `CODE` | the reader needs a literal read character by character: a contract, a manifest, a command's output | something the reader runs (use COMMAND) or what a file will become (use DIFF) | declarations only for a public shape; past 20 lines it folds with its first 10 showing |
+| `DIFF` | a file says one thing today and will say another, on an approach page or a preview | a construct page, which states current truth (use CODE) | one file for each block |
+| `COMMAND` | the reader runs something in a terminal or asks the agent to | a script (use CODE) | one command a line, its result the line under it, never the whole output pasted |
+| `TREE` | a hierarchy of files and folders is easier read than drawn | the parts of something you build (use DIAGRAM) | paths and short notes, never sentences |
+| `JSON` | the reader may open a data sample that is too long to read inline | a public shape (use CODE) or a short value (use FACTS) | one document |
+| `TABLE` | a record is read down a column, or several things are compared | a few labelled values (use FACTS) or things with a title and a line each (use ITEMS) | a column only where a reader compares down it |
+| `IMAGE` | one picture earns its place: a screen, a photo, a mark | several pictures to browse (use GALLERY) or a shape that can be drawn from data (use DIAGRAM) | one picture, with its alt words and caption |
+| `VIDEO` | the reader plays a film | a few pictures in a row (use GALLERY) or a recording of sound alone (use AUDIO) | one film, with its caption |
+| `AUDIO` | the reader plays a recording of sound | a film (use VIDEO) or a file to keep (use FILE) | one recording, with its caption |
+| `FILE` | the reader fetches a file to open or save | a picture to look at (use IMAGE) or a page to go to (use ACTIONS) | one file, with its title |
+| `GALLERY` | several pictures or films are browsed together | one picture (use IMAGE) | every item at one height; a ratio crops every item to one shape |
+| `DIAGRAM` | a shape explains better drawn: parts, a path, participants, data | a hierarchy of files (use TREE) or a screen of the design system (use SURFACE_TREE) | the drawing's own scale, with a sentence before it and a caption after |
+| `SURFACE_UNIT` | a page of a surface site shows a built unit of its own repository on the dataset | a docs page, which draws the parts of a built unit as a diagram (use DIAGRAM) | one unit, its layer's frame and cases; no raw element |
+| `SURFACE_SCREEN` | a page of a surface site shows a routed page of an app of its own repository, in the app's shell | a screen not built yet (use SURFACE_TREE) | one routed page, signed in as a login row |
+| `SURFACE_TREE` | a page of any site, or an arc's sample page, shows a design not built yet, drawn from design-system units by name | a built unit or screen (use SURFACE_UNIT or SURFACE_SCREEN) | one tree, with its cases and numbered notes; no raw element |
+| `TABS` | whole alternatives, or one block in several forms, and each reader needs one | parts every reader needs (use ACCORDION or a run of sections) | two to six tabs, and no tabs inside a tab |
+| `ACCORDION` | only some readers want the detail, such as a long list or table a reader looks one row up in, past about 20 rows | alternatives of one thing (use TABS) or what every reader needs | one fold for each question; `open` for one that starts open |
+| `ARRANGE` | two or three short things stand side by side, a contrast | a set of named things with facts (use ITEMS) or a long text in a column (use PARAGRAPH) | three columns |
+| `CONTAINER` | a named set needs a head, a description and a count, or a section of a page needs a foot | one picture or one link that leads somewhere (use CARD) | one block in its body; containers never nest |
+| `CARD` | one thing carries a state, or a box leads somewhere, with a picture on top | a named set with a head and a count (use CONTAINER) or groups in one card (use WIDGET) | a body of any blocks but a box; the whole card is one link where `href` is set |
+| `WIDGET` | groups are read as one card, each with its own small head | one list with a name above it (use CONTAINER) or one thing with a state (use CARD) | groups one under another, no box inside |
+| `ITEMS` | you list named things with no order between them, each with a name, a line and facts | a record read down a column (use TABLE) or loose points (use LIST) | one line an item |
+| `FEATURE` | the top of a marketing or a help page needs its words, items and a call together | the middle of a docs page, where plain sections serve (use PARAGRAPH and ITEMS) | one feature to a section |
+| `ACTIONS` | buttons or links go somewhere, as the call at the end of a section | a link inside a sentence (use PARAGRAPH) or pages to go to next (use ITEMS) | one main action first, and a few beside it |
+| `DIVIDER` | the subject changes inside one section | a new section (use HEADING) | a line across, nothing in it |
+| `HTML` | a rare embed is needed that no other block covers, and never first | anything a block above draws (use that block) | raw HTML in a frame of its own, never the first choice |
+| `DATASET` | a page shows a record type's records, as a table, items or facts | a set of named things you write by hand (use ITEMS) | the rows are filled from the seam at build or read live; the block's own `view` picks the form |
+| `MARKDOWN` | text kept in a file of its own is shared by several pages | text only one page uses (use PARAGRAPH) | one file; CommonMark with GitHub's tables, raw HTML dropped |
+| `ANALYTICS` | a number is drawn from an answer: a trend, a share, a figure that asks for its own data | a value known when the page is written (use FACTS or TABLE) | follows only the filters of the boxes it stands in; a content page has no filter bar |
+| `EXTENSION` | an app has a block of its own kind that no block above draws, such as a calendar | a shape a block above already draws (use that block) | a fallback in words for every reader who has no drawer |
 
 ## Panels, tabs and the rows inside them
 
