@@ -19,7 +19,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-        "seen": "6830bf00"
+        "seen": "e346e486"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
@@ -154,7 +154,7 @@
   - **A node `README.md` uses no house word** (`RULE.DEVEX.WORKSPACE.125` · GUIDE): *seam*, *mirror*, *realize*, *face*, *construct*; a construct or a mirror defines each where first met.
   - **Every page has one reader: a builder of any lens**, on SaaS Plane's team or a partner's. A repository's `docs/`, its docs site and a workstream's pages say *you*, use plain terms, and show none of the agent's working in running text. Only the records under `.spndevex/` are written for the agent. Every page names its reader in its `For:` chip, and a page that serves no lens in particular is read by a partner.
   - **A page speaks to you, never about "the developer".** Say *you*, *your team* or *SaaS Plane's team*, and name the role that acts when a role matters (*the architect signs off*).
-  - **A reader never meets a rule id in running text.** A rule's tag stays in the source, where a check, a test and a restatement find it, and a sentence a person reads says the rule in words. A drawn page holds no rule id at all.
+  - **A reader never meets a rule id in running text.** A rule's tag stays in the source, where a check, a test and a restatement find it, and a sentence a person reads says the rule in words. A drawn page holds no rule id, except the pages that name their entries by it: Every Block and the Reference Rules and Decisions pages.
   - **A house word is explained where a page first uses it, and the list of house words is data.** *Seam*, *port*, *estate*, *lens*, *construct*, *register*, *enablement*, *seat*, *arc*, *tier*, *node* and *kind* each get a clause at first use. A new house word enters the list in the change that first uses it.
   - **A term names its area, and a generic word is not a name** (`RULE.DEVEX.WORKSPACE.146` · MUST · short). A second word only where the first collides head-on.
   - **A construct is prose, read to Parts**: Overview, Terms, Model, Parts, Boundary, Binds; nothing but the head above the first heading; a construct types no proof.
