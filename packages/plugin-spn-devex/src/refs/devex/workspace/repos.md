@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/03-repos.md",
-        "seen": "aac2093c"
+        "seen": "a54d9740"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/03-repos/01-repos.md",
-        "seen": "c0378a64"
+        "seen": "968b87dd"
       }
     ]
   }
@@ -62,6 +62,8 @@ export interface SPDevExRepoWorkspace extends SPDevExRepo { mtype: SPDevExRepoTy
 | `GENERAL` | **holds** datasets, sites and docs and has no SaaS Plane role; a sample repository is one | nothing; it declares `mtype` and `name` alone, and it grants no nodes |
 
 **The worlds that grant no nodes are worth reading twice.** The `apps` and `infra` command families refuse each of them by name rather than failing through to a default. What you manage there is the repository's own files and, in the workspace repository, its docs tree. `GENERAL` is the world of a repository that holds datasets, sites and docs and nothing a stack could claim, such as a sample workspace: it has no SaaS Plane role and it claims nothing. A tool that looks for the workspace by the `WORKSPACE` `mtype` never takes a `GENERAL` repository for it. A world is admitted only when its nodes need a law no existing world dispatches, and it arrives as a decision, never as a folder that appeared.
+
+**Each kind of file a repository holds has a row in the file kinds** (`spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds/`). The rows say where each kind lives and what goes with it, and a partner adds rows of their own for folders no row names.
 
 ## A world is a value, never an absence
 
