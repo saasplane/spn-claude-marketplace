@@ -8,11 +8,12 @@
 // does it; and a listing of every workstream reads each from the branch that holds it, or from `develop` once that branch is merged.
 
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, realpathSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, dirname, join, relative } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { UsageFault } from "../../../../plugin-support-lib/src/lib/command.ts";
-import { branchFor, workstreamOfRecord } from "./record-share.ts";
+import { branchFor, workBranch, workstreamOfRecord } from "./record-share.ts";
 
 const git = (repo: string, args: string[]): string => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 60000 }).trimEnd();
 const attempt = (repo: string, args: string[]): string | null => { try { return git(repo, args); } catch { return null; } };
@@ -60,25 +61,28 @@ const branchesOf = (root: string): { name: string; ref: string }[] =>
 
 const parse = (text: string | null): any => { try { return JSON.parse(text ?? ""); } catch { return null; } };
 
-/** Where a named record is, against the branch the checkout is on: `stay`, or the branch to stand on and the workstream it is for. */
-export type Place = { stay: true } | { stay: false; branch: string; current: string; workstream: string; here: boolean; inSet: boolean };
+/** Where a named record is, against the branch the checkout is on: `stay`, or the branch to stand on, the workstream it is for, and the finished fix's branch it first moves up to. */
+export type Place = { stay: true } | { stay: false; branch: string; current: string; workstream: string; here: boolean; inSet: boolean; forward?: string };
+
+/** What a caller that asks for many records has read already, so git is not asked for it once for each: the checkout, its branches, and whether a branch holds the record. */
+type Known = { root: string; under: string; current: string; branches: { name: string; ref: string }[]; holds: (branch: { ref: string }) => boolean };
 
 /**
  * Reads where a record's workstream lives. A record already here on a branch of its own workstream stays; one whose workstream has a branch that holds it, or that only
  * another branch holds, names that branch. A record no branch holds stays, so the command says itself that it finds none.
  */
-export function placeOf(records: string, named: Named, login: string): Place {
+export function placeOf(records: string, named: Named, login: string, known?: Known): Place {
   const stay: Place = { stay: true };
-  const root = attempt(dirname(records), ["rev-parse", "--show-toplevel"]);
+  const root = known?.root ?? attempt(dirname(records), ["rev-parse", "--show-toplevel"]);
   if (root === null) return stay;
-  const under = join(relative(root, realpathSync(dirname(records))), basename(records));
+  const under = known?.under ?? join(relative(root, realpathSync(dirname(records))), basename(records));
   const file = `${named.folder}/${named.id}.json`;
-  const current = attempt(root, ["rev-parse", "--abbrev-ref", "HEAD"]) ?? "HEAD";
+  const current = known?.current ?? attempt(root, ["rev-parse", "--abbrev-ref", "HEAD"]) ?? "HEAD";
   const inSet = /\/\.worktrees\//.test(root);
   const here = existsSync(join(records, file));
   if (here && inSet) return stay;
-  const branches = branchesOf(root);
-  const holds = (branch: { ref: string }): boolean => attempt(root, ["cat-file", "-e", `${branch.ref}:${under}/${file}`]) !== null;
+  const branches = known?.branches ?? branchesOf(root);
+  const holds = known?.holds ?? ((branch: { ref: string }): boolean => attempt(root, ["cat-file", "-e", `${branch.ref}:${under}/${file}`]) !== null);
   const holder = here ? null : branches.find(holds) ?? null;
   if (!here && holder === null) return stay;
   const from = here ? "HEAD" : holder!.ref;
@@ -89,9 +93,13 @@ export function placeOf(records: string, named: Named, login: string): Place {
   const home = branchFor(workstream, login, record.owner ?? null, "feat", record.subject) as string;
   const stem = branchFor(workstream, login, null, "feat", record.subject) as string;
   const fix = branchFor(workstream, login, null, "fix", record.subject) as string;
-  if (here && (current === fix || current === stem || current.startsWith(`${stem}-`))) return stay;
+  // While a fix is under way the workstream's records are on its fix branch, and on its own again once the fix has shipped or been dropped.
+  const work = workBranch(root, under, workstream, login, record.owner ?? null, record.subject);
+  const moves = work.branch === fix ? current !== fix : current === fix && work.branch !== null && branches.some((one) => one.name === work.branch);
+  if (work.forward !== null) return { stay: false, branch: work.branch as string, current, workstream, here, inSet, forward: work.forward };
+  if (here && !moves && (current === fix || current === stem || current.startsWith(`${stem}-`))) return stay;
   // A merged branch may be gone: `develop` holds the workstream then.
-  const target = [home, stem, fix, DEVELOP].map((name) => branches.find((one) => one.name === name)).find((one) => one !== undefined && holds(one)) ?? holder;
+  const target = [...(work.branch === fix ? [fix] : []), home, stem, fix, DEVELOP].map((name) => branches.find((one) => one.name === name)).find((one) => one !== undefined && holds(one)) ?? holder;
   return target === null || target.name === current ? stay : { stay: false, branch: target.name, current, workstream, here, inSet };
 }
 
@@ -117,9 +125,13 @@ export function standOnBranch(records: string, login: string, argv: readonly str
       const why = dirty.length ? `${dirty.length} uncommitted file${dirty.length === 1 ? "" : "s"} (${dirty.slice(0, 3).join(", ")}${dirty.length > 3 ? ", …" : ""})` : "a commit no branch names";
       throw new BranchFault(`changed nothing: ${where}, and the devex repository is on \`${place.current === "HEAD" ? "no branch" : place.current}\` with ${why}. Commit ${dirty.length === 1 ? "it" : "them"} there, then run \`git -C ${root} checkout ${place.branch}\` and this command again.`);
     }
-    try { git(root, ["checkout", "--quiet", place.branch]); }
+    try {
+      if (place.branch !== place.current) git(root, ["checkout", "--quiet", place.branch]);
+      if (place.forward) git(root, ["merge", "--ff-only", "--quiet", attempt(root, ["rev-parse", "--verify", "--quiet", `refs/heads/${place.forward}`]) === null ? `origin/${place.forward}` : place.forward]);
+    }
     catch (error) { throw new BranchFault(`changed nothing: ${where}, and git did not switch to it: ${String((error as { stderr?: string }).stderr ?? (error as Error).message).trim().split("\n")[0]}`); }
-    console.error(`branch · the devex repository moved from \`${place.current}\` to \`${place.branch}\`, where the records of workstream ${place.workstream} are`);
+    if (place.forward) console.error(`branch · \`${place.branch}\` moved up to \`${place.forward}\`, whose fix is finished`);
+    if (place.branch !== place.current) console.error(`branch · the devex repository moved from \`${place.current}\` to \`${place.branch}\`, where the records of workstream ${place.workstream} are`);
   }
 }
 
@@ -181,20 +193,68 @@ export function landClosed(records: string, login: string, workstream: string): 
 
 /**
  * A records folder that holds each workstream as the branch that carries it says, for a command that lists them all: the checkout's own files where they are that
- * workstream's, else its branch, or `develop` once the branch is merged. It is the folder itself where every workstream is read from the files; else a copy outside every
- * repository, removed when the command ends. Nothing is switched, and no index is touched.
+ * workstream's, else its branch, or `develop` once the branch is merged. It is the folder itself where every workstream is read from the files; else a copy, for reading
+ * only. Nothing is switched, and no index is touched.
+ *
+ * Hooks ask this before each tool call, so the copy is made once for each state of the branches and of the checkout's uncommitted records, and kept in the git directory
+ * (`keptFor`); a call that finds it asks git three things.
  */
 export function everyWorkstream(records: string, login: string): string {
-  const at = checkoutOf(records);
-  if (at === null || at.inSet) return records;
+  if (process.env.SPN_DEVEX_NO_SHARE === "1") return records;
+  const near = dirname(records);
+  const [root, gitDir, current = "HEAD"] = (attempt(near, ["rev-parse", "--show-toplevel", "--git-common-dir", "--abbrev-ref", "HEAD"]) ?? "").split("\n");
+  if (!root || !gitDir || /\/\.worktrees\//.test(root)) return records;
+  const at = { root, under: join(relative(root, realpathSync(near)), basename(records)), current };
+  const refs = attempt(root, ["for-each-ref", "--format=%(refname) %(objectname)", "refs/heads", "refs/remotes/origin"]) ?? "";
+  // The commit too, for a checkout that no branch names.
+  const head = current === "HEAD" ? attempt(root, ["rev-parse", "HEAD"]) : null;
+  const changed = (attempt(root, ["--no-optional-locks", "status", "--porcelain", "-z", "--no-renames", "--untracked-files=all", "--", at.under]) ?? "").split("\0").filter(Boolean)
+    .map((line) => { try { const one = statSync(join(root, line.slice(3))); return [line, one.mtimeMs, one.size]; } catch { return [line]; } });
+  const key = createHash("sha256").update(JSON.stringify([KEPT, at, login, head, refs, changed])).digest("hex").slice(0, 32);
+  const kept = keptFor(join(resolve(near, gitDir), "spn-workstreams"), key, (into) => fromBranches(records, login, at, into));
+  if (kept.own) process.once("exit", () => rmSync(kept.folder, { recursive: true, force: true }));
+  return kept.copied ? join(kept.folder, basename(near), "records") : records;
+}
+
+const TYPE = "workstreams-workstream";
+/** The shape of what is kept: raised when `fromBranches` answers differently for the same branches, so an older plugin's answer is never read. */
+const KEPT = 1;
+const UNUSED = 600_000;
+
+type Kept = { folder: string; copied: boolean; own: boolean };
+
+/**
+ * What `make` writes into a folder, kept under `store` by `key` and found there by the next call with the same key; `make` answers whether it copied anything. The folder
+ * is made beside its place and renamed into it, so no call reads half of one, and one unused for ten minutes is removed. Where it cannot be kept it is this call's own.
+ */
+function keptFor(store: string, key: string, make: (into: string) => boolean): Kept {
+  const place = join(store, key);
+  const mark = join(place, "kept.json");
+  try {
+    const { copied } = JSON.parse(readFileSync(mark, "utf8"));
+    try { utimesSync(place, new Date(), new Date()); } catch { /* read all the same */ }
+    return { folder: place, copied, own: false };
+  } catch { /* not made yet */ }
+  let made: string;
+  try { mkdirSync(store, { recursive: true }); made = mkdtempSync(join(store, "new-")); } catch { made = mkdtempSync(join(tmpdir(), "spn-workstreams-")); }
+  let copied: boolean;
+  try { copied = make(made); writeFileSync(join(made, "kept.json"), JSON.stringify({ copied })); } catch (error) { rmSync(made, { recursive: true, force: true }); throw error; }
+  try { renameSync(made, place); } catch { return { folder: made, copied, own: true }; }
+  try { for (const name of readdirSync(store)) if (name !== key && Date.now() - statSync(join(store, name)).mtimeMs > UNUSED) rmSync(join(store, name), { recursive: true, force: true }); } catch { /* another call is at it */ }
+  return { folder: place, copied, own: false };
+}
+
+/** Writes `<into>/<dataset>/records` with each workstream from the ref that holds it, or from the checkout's own files; false, with nothing written, where they all are read from the files. */
+function fromBranches(records: string, login: string, at: { root: string; under: string; current: string }, into: string): boolean {
   const branches = branchesOf(at.root);
-  const TYPE = "workstreams-workstream";
   const here = new Set<string>(existsSync(join(records, TYPE)) ? readdirSync(join(records, TYPE)).flatMap((name) => /^(\d+)\.json$/.exec(name)?.[1] ?? []) : []);
+  const inRef = new Map<string, Set<string>>();
   const ids = new Set<string>(here);
   const landed: { name: string; ref: string; holds: Set<string> }[] = [];
   for (const one of branches) {
     const holds = new Set((attempt(at.root, ["ls-tree", "--name-only", one.ref, `${at.under}/${TYPE}/`]) ?? "").split("\n").flatMap((line) => /\/(\d+)\.json$/.exec(line)?.[1] ?? []));
     for (const id of holds) ids.add(id);
+    inRef.set(one.ref, holds);
     if (one.name === DEVELOP) landed.push({ ...one, holds });
   }
   const merged = (ref: string, id: string): { name: string; ref: string } | undefined => landed.find((one) => one.holds.has(id) && attempt(at.root, ["merge-base", "--is-ancestor", ref, one.ref]) !== null);
@@ -208,21 +268,19 @@ export function everyWorkstream(records: string, login: string): string {
       from.set(id, held?.ref ?? "");
       continue;
     }
-    const place = placeOf(records, { folder: TYPE, id }, login);
-    const held = place.stay ? undefined : branches.find((one) => one.name === place.branch);
+    const place = placeOf(records, { folder: TYPE, id }, login, { ...at, branches, holds: ({ ref }) => inRef.get(ref)?.has(id) ?? false });
+    const held = place.stay ? undefined : branches.find((one) => one.name === (place.forward ?? place.branch));
     const chosen = held && (merged(held.ref, id) ?? held);
     from.set(id, chosen === undefined || chosen.name === at.current ? "" : chosen.ref);
   }
-  if ([...from.values()].every((ref) => ref === "")) return records;
-  const copy = mkdtempSync(join(tmpdir(), "spn-workstreams-"));
-  process.once("exit", () => rmSync(copy, { recursive: true, force: true }));
-  const whole = join(copy, basename(dirname(records)), "records");
-  [...new Set(from.values())].forEach((ref, n) => {
-    let source = records;
+  const read = [...new Set(from.values())];
+  if (read.every((ref) => ref === "")) return false;
+  const whole = join(into, basename(dirname(records)), "records");
+  for (const [n, ref] of read.entries()) {
+    const source = ref === "" ? records : join(into, `${n}`, "records");
     if (ref !== "") {
-      source = join(copy, `${n}`, "records");
       mkdirSync(source, { recursive: true });
-      const env = { ...process.env, GIT_INDEX_FILE: join(copy, `${n}`, "index") };
+      const env = { ...process.env, GIT_INDEX_FILE: join(into, `${n}`, "index") };
       for (const args of [["read-tree", `${ref}:${at.under}`], ["checkout-index", "--all", `--prefix=${source}/`]]) execFileSync("git", ["-C", at.root, ...args], { env, stdio: "ignore", timeout: 60000 });
     }
     for (const folder of existsSync(source) ? readdirSync(source) : []) {
@@ -232,6 +290,7 @@ export function everyWorkstream(records: string, login: string): string {
         if (owner !== null && from.get(owner) === ref) cpSync(file, join(whole, folder, name), { recursive: true });
       }
     }
-  });
-  return whole;
+    if (ref !== "") rmSync(join(into, `${n}`), { recursive: true, force: true });
+  }
+  return true;
 }

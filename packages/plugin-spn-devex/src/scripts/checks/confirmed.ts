@@ -42,6 +42,7 @@
 // fires was discarded. The port returns a verdict rather than printing one, which is why the same
 // mistake cannot be made again — there is no round trip to lose it in. Finding F9 in this arc.
 
+import { heldRecords } from "../lib/held-records.ts";
 import { recordsOf } from "../lib/order-records.ts";
 import { claimedOrderCovers, ordersIn, windowRecordWorkstreams } from "../lib/record-gates.ts";
 import { currentPerson } from "../lib/person.ts";
@@ -209,8 +210,10 @@ function goVerdict(root: string, target: string, payload: Payload, how: string):
   const open = openWorkstreams(root);
   const workstreams = own.size ? open.filter((folder) => own.has(basename(folder))) : open;
   // THE RECORDS: a write into the dataset is how the go is earned, as `.spndevex/` is in the old shape.
-  const records = recordsOf(root);
-  if (records !== null && !relative(dirname(records), resolve(target)).startsWith("..")) return null;
+  const dataset = recordsOf(root);
+  if (dataset !== null && !relative(dirname(dataset), resolve(target)).startsWith("..")) return null;
+  // Each workstream is read where it is held (RULE.DEVEX.WORKSPACE.314), so an older copy whose order still runs opens no repository.
+  const records = heldRecords(root);
   const recorded = records === null ? [] : windowRecordWorkstreams(records, own);
   if (!workstreams.length && !recorded.length) return null;
   // A WORKTREE FILE A SHEET NAMES is written before the go: ideation keeps its change as a patch (MKT.HOOKS.498).

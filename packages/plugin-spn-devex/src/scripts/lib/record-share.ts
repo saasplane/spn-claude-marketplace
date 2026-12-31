@@ -59,6 +59,29 @@ export function workstreamOfRecord(file: string, read: (path: string) => any = j
 const git = (repo: string, args: string[]): string => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 60000 }).trimEnd();
 const attempt = (repo: string, args: string[]): string | null => { try { return git(repo, args); } catch { return null; } };
 
+const refOf = (root: string, branch: string): string | null =>
+  [`refs/heads/${branch}`, `refs/remotes/origin/${branch}`].find((ref) => attempt(root, ["rev-parse", "--verify", "--quiet", ref]) !== null) ?? null;
+const within = (root: string, older: string, newer: string): boolean => attempt(root, ["merge-base", "--is-ancestor", older, newer]) !== null;
+
+/** A fix change that has neither shipped nor been dropped, on a ref: until then the workstream's records are written on its fix branch. */
+function fixUnderWay(root: string, ref: string, under: string, workstream: string): boolean {
+  const files = (attempt(root, ["grep", "-l", "-E", '"isFix": *true', ref, "--", `${under}/workstreams-change/*.json`]) ?? "").split("\n").filter(Boolean);
+  return files.some((file) => { try { const one = JSON.parse(git(root, ["show", file])); return one.workstreamId === workstream && one.isActive !== false && one.status !== "SHIPPED" && one.status !== "DROPPED"; } catch { return false; } });
+}
+
+/**
+ * The branch a workstream's records are written on now. A fix change cuts `fix/<nnn>-<subject>` from the workstream's own branch, so it holds everything that one does:
+ * while the fix is under way every record of the workstream goes there, and none is split between the two. Once it has shipped or been dropped the workstream's own
+ * branch is the one again, and `forward` names the fix branch it first moves up to. Where its own branch has gone on without the fix, that one is the branch.
+ */
+export function workBranch(root: string, under: string, workstream: string, login: string, owner: string | null, subject: string | null): { branch: string | null; forward: string | null } {
+  const home = branchFor(workstream, login, owner, "feat", subject), fix = branchFor(workstream, login, owner, "fix", subject);
+  const homeRef = home && refOf(root, home), fixRef = fix && refOf(root, fix);
+  if (!fixRef || (homeRef && !within(root, homeRef, fixRef))) return { branch: home, forward: null };
+  if (fixUnderWay(root, fixRef, under, workstream)) return { branch: fix, forward: null };
+  return { branch: home, forward: homeRef && !within(root, fixRef, homeRef) ? fix : null };
+}
+
 /** Whether a checkout is one of a worktree set, `.worktrees/<nnn>-<subject>/<repository>`. */
 const inSet = (root: string): boolean => /\/\.worktrees\//.test(root);
 
@@ -144,14 +167,18 @@ export function shareRecords(records: string, login: string, what: string, kind:
     let owner: string | null = null, subject: string | null = null;
     try { ({ owner = null, subject = null } = JSON.parse(readFileSync(join(records, "workstreams-workstream", `${ws}.json`), "utf8"))); } catch { /* a workstream with no record yet */ }
     // A checkout in a worktree set is its workstream's own and stays on its branch: the records written there are that branch's, whichever workstream they name.
-    let branch = inSet(root) ? attempt(root, ["rev-parse", "--abbrev-ref", "HEAD"]) : branchFor(ws, login, owner, kind, subject);
+    const current = attempt(root, ["rev-parse", "--abbrev-ref", "HEAD"]);
+    const work = inSet(root) || kind === "fix" ? null : workBranch(root, relative(root, realpathSync(records)), ws, login, owner, subject);
+    let branch = inSet(root) ? current : work ? work.branch : branchFor(ws, login, owner, kind, subject);
     if (branch === null) continue;
     let name = ws;
     let nowFiles = files;
     try {
       if (attempt(root, ["rev-parse", "--abbrev-ref", "HEAD"]) !== branch) {
         const known = attempt(root, ["rev-parse", "--verify", "--quiet", `refs/heads/${branch}`]) !== null;
-        git(root, known ? ["checkout", branch] : ["checkout", "-b", branch]);
+        // The branch moves up to where the checkout stands when it is behind it, so the files just written go with it: a second fix's old branch, or the workstream's own after a fix.
+        const behind = known && within(root, `refs/heads/${branch}`, "HEAD") && (kind === "fix" || (work?.forward ?? null) === current);
+        git(root, known && !behind ? ["checkout", branch] : ["checkout", behind ? "-B" : "-b", branch]);
       }
       git(root, ["add", "--", ...files]);
       git(root, ["commit", "-m", `records(${ws}): ${what} — ${login}`, "--", ...files]);
