@@ -102,6 +102,7 @@ import { checkDecidedAnchor } from "../checks/decided-anchor.ts";
 import { checkDirectionRecorded } from "../checks/direction-recorded.ts";
 import { recordsOf } from "../lib/order-records.ts";
 import { checkDecidedInTodo } from "../lib/todo-list.ts";
+import { checkOpenDecisionsPut, checkOrdersLeftReady, checkReadyNamesSteps } from "../lib/record-reply.ts";
 import { checkChangedCommand } from "../checks/changed-command.ts";
 import { checkApprovalPatches } from "../checks/split-plan.ts";
 import { readAreas, type AreaViews } from "../lib/areas.ts";
@@ -2460,6 +2461,18 @@ if (argv1Base === "stop.ts" || argv1Base === "stop.mjs") {
         const records = recordsOf(root);
         if (!records) return [];
         return checkDecidedInTodo(records, patchOf(root, session).turnAt).filter((one) => !alreadyTold(root, session, `once|${one.check}`, one.message));
+      } catch { return []; }
+    }),
+    // WHAT A REPLY SAYS OF A WORKSTREAM OF RECORDS IS CHECKED AGAINST ITS RECORDS (RULE.DEVEX.WORKSPACE.823, .544): a main window only, each sent back once.
+    ...span({ group: "stop", action: "record-reply" }, () => {
+      if (event.agent_id || !gatesOn(root)) return [];
+      try {
+        const records = recordsOf(root);
+        if (!records) return [];
+        const promises = endsOnPromise(reply);
+        const login = promises ? currentPerson(root) : null;
+        return [...checkOrdersLeftReady(records, login ?? "", promises && login !== null), ...checkReadyNamesSteps(records, reply), ...(deskOpen ? [] : checkOpenDecisionsPut(records, reply))]
+          .filter((one) => !alreadyTold(root, session, `once|${one.check}`, one.message));
       } catch { return []; }
     }),
     // AFTER AN APPROVAL THE DETAILED PATCHES ARE WRITTEN BEFORE THE WORK STARTS, as rows or sheet entries; a main window only.

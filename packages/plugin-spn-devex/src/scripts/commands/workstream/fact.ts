@@ -74,7 +74,7 @@ function add(args: string[]): number {
   const own = join(setOf(root, workstream, workstreamOf(records, workstream).subject) ?? root, repository);
   const commit = (existsSync(own) ? headOf(own) : null) ?? headOf(join(root, repository));
   if (!commit) throw new UsageFault(`finds no checkout \`${repository}\` beside the workspace — the source starts with its repository.`);
-  const [id] = appendLog(records, "fact", [{ v: RECORD_VERSION, workstreamId: workstream, deliverableId: deliverable, fact: text, source, commit, readAt: now(), usedBy: listFrom(words.value("used-by")) }]);
+  const [id] = appendLog(records, "fact", [{ workstreamId: workstream, deliverableId: deliverable, fact: text, source, commit, readAt: new Date().toISOString(), decisionIds: listFrom(words.value("used-by")) }]);
   console.log(`${id} · pinned ${commit}`);
   return 0;
 }

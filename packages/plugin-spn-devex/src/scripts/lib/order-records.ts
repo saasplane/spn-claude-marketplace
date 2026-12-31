@@ -13,6 +13,7 @@ import { devexRepoOf } from "./kpis.ts";
 import { priceOf } from "./model-prices.ts";
 import type { Line } from "./cost.ts";
 import { briefRows, filesOf, reviewAnswers, reviewForm } from "./order-kinds.ts";
+import { PASS_MARK } from "./area-table.ts";
 
 const DATASETS = join("data", "datasets");
 
@@ -42,24 +43,29 @@ export const CLAIM_DAYS = 3;
 
 export type Entry = {
   kind: string; formReason: string; repo?: string | null; path?: string | null; operation?: string | null; reason?: string | null; deliverableId?: string | null;
-  branch?: string | null; baseCommit?: string | null; headCommit?: string | null; script?: string | null; inputs?: string[] | null; scope?: string | null;
+  script?: string | null; inputs?: string[] | null; scope?: string | null;
   dryRunReport?: string | null; command?: string | null;
 };
-export type Step = { text: string; kind: string; status: string; by: string | null; at: string | null; proof: string | null };
+/** A step as the contract holds it: what it does, the lens a REVIEW step owes, how it was checked (`proof`) and what was found. */
+export type Step = { text: string; kind: string; status: string; by: string | null; at: string | null; proof: string | null; found?: string | null; lens?: string | null; decisionId?: string | null };
 export type Order = {
   id: string; isActive: boolean; changeId: string; order: number; title: string; repo: string; runner: string | null; claimedUntil: string | null; status: string;
   dependsOn: string[]; steps: Step[]; ledger: { repo: string; commit: string }[]; brief: string | null; report: string | null; summary?: string | null;
   patch?: Entry[] | null; branch?: string | null; baseCommit?: string | null; headCommit?: string | null;
-  review?: { lens: string; by: string; at: string; result: string } | null; mergeCommit?: string | null;
+  mergeCommit?: string | null;
 };
 /**
  * One line of the usage log: the contract's `SPDSTWorkstreamsUsage` — the day, login and stage, the hours, tokens, cost and helper runs; the `workstream` id (a digit string),
  * the `deliverable` and the `order` the work belongs to (null where it belongs to none), and the `unpricedTurns`, the turns whose model has no price. `cost` is the
  * priced turns' sum and never a null. A line written before 30.0.1 holds none of the three; a reader takes a missing one as null (and `unpricedTurns` as 0).
  */
+/** A money value as a record holds it: the amount with its currency (RULE.SUPPORT.DATA.002). The price table is in US dollars. */
+export type Money = { amount: number; currencyCode: string };
+export const usd = (amount: number): Money => ({ amount, currencyCode: "USD" });
+
 export type UsageLine = {
-  day: string; login: string; stage: string; agentHours: number; tokensIn: number; tokensOut: number; cost: number; helperRuns: number;
-  workstream?: string | null; deliverable?: string | null; order?: string | null; unpricedTurns?: number | null;
+  day: string; login: string; stage: string; agentMinutes: number; tokensIn: number; tokensOut: number; cost: Money; helperRuns: number;
+  workstreamId?: string | null; deliverableId?: string | null; orderId?: string | null; unpricedTurns?: number | null;
 };
 
 const present = (value: unknown): value is string => typeof value === "string" && value.trim() !== "";
@@ -90,7 +96,7 @@ export function writeOrder(records: string, order: Order, by: string, what: stri
 /** The fields each kind of entry holds; the contract says a kind "leaves the rest out", so a field of another kind is refused. */
 export const KIND_FIELDS: Record<string, readonly string[]> = {
   PLANNED: ["repo", "path", "operation", "reason", "deliverableId"],
-  WRITTEN: ["repo", "path", "operation", "reason", "branch", "baseCommit", "headCommit"],
+  WRITTEN: ["repo", "path", "operation", "reason"],
   TRANSFORM: ["script", "inputs", "scope", "dryRunReport"],
   GENERATE: ["command", "repo"],
 };
@@ -110,9 +116,7 @@ export function entryFaults(entry: Partial<Entry>): string[] {
     need("repo"); need("path"); need("reason");
     if (!present(entry.operation) || !(OPERATIONS as readonly string[]).includes(entry.operation)) faults.push(`PLANNED needs \`operation\`, one of ${OPERATIONS.join(", ")}`);
   } else if (entry.kind === "WRITTEN") {
-    need("repo"); need("path"); need("branch"); need("baseCommit"); need("headCommit");
-    if (present(entry.branch) && !/^(feat|fix)\/\d{3}-\S+/.test(entry.branch)) faults.push("WRITTEN names a branch other than `feat/<nnn>-<subject>` or `fix/<nnn>-<subject>`");
-    for (const field of ["baseCommit", "headCommit"] as const) if (present(entry[field]) && !SHA.test(entry[field] as string)) faults.push(`WRITTEN \`${field}\` is no commit id`);
+    need("repo"); need("path");
   } else if (entry.kind === "TRANSFORM") {
     need("script"); need("scope"); need("dryRunReport");
     if (!Array.isArray(entry.inputs) || entry.inputs.length === 0) faults.push("TRANSFORM needs `inputs`, what the script reads");
@@ -132,7 +136,7 @@ export function addEntry(order: Order, entry: Entry): { order: Order } | { fault
   return { order: { ...order, patch: [...(order.patch ?? []), entry] } };
 }
 
-const seeded = (kind: string, text: string): Step => ({ text, kind, status: "TODO", by: null, at: null, proof: null });
+const seeded = (kind: string, text: string, lens: string | null = null): Step => ({ text, kind, status: "TODO", by: null, at: null, proof: null, found: null, lens, decisionId: null });
 
 /** The steps every committing order carries: the work, its review, the tests and the landing (commit-and-push, helper-order). */
 export const SEEDED_STEPS: readonly Step[] = [seeded("WRITE", "write the change on its branch"), seeded("REVIEW", "the change reviewer reads it whole; its findings are the proof"), seeded("TEST", "run the tier the change reaches"), seeded("LAND", "merge with the Change and Order trailers")];
@@ -143,11 +147,23 @@ export const newOrder = (workstream: string, changeId: string, at: number, over:
   dependsOn: over.dependsOn ?? [], steps: SEEDED_STEPS.map((one) => ({ ...one })), ledger: [], brief: null, report: null, summary: over.summary ?? null,
 });
 
-/** The text of a step that carries an approved line: its words, then the decision it comes from. The contract's step holds one text, so the decision's id stands at its end. */
-export const stepText = (words: string, decisionId: string): string => `${words.trim()} · decision ${decisionId}`;
+/** An order with a step for each pass it does not hold yet, placed before its landing (RULE.DEVEX.AGENT.258). */
+export function withPasses(order: Order, texts: readonly string[]): { order: Order; added: string[] } {
+  // A pass that names a lens is that lens's review; any other is a check of the agent's own choosing.
+  const lensIn = (text: string): string | null => [...text.matchAll(/`([A-Z_]+)`/g)].map((one) => one[1]).find((one) => (LENSES as readonly string[]).includes(one)) ?? null;
+  const added = texts.filter((text) => !order.steps.some((one) => one.text === text));
+  if (!added.length) return { order, added };
+  const land = order.steps.findIndex((one) => one.kind === "LAND");
+  const at = land < 0 ? order.steps.length : land;
+  return { order: { ...order, steps: [...order.steps.slice(0, at), ...added.map((text) => seeded(lensIn(text) ? "REVIEW" : "PROVE", text, lensIn(text))), ...order.steps.slice(at)] }, added };
+}
 
 /** The decision a step carries a line of, by its id, or null for a step every order carries. */
-export const decisionOfStep = (step: Pick<Step, "text">): string | null => / · decision (\d+)$/.exec(step.text)?.[1] ?? null;
+export const decisionOfStep = (step: Pick<Step, "decisionId">): string | null => step.decisionId ?? null;
+
+/** The review every order carries, of the code: the REVIEW step that is no area's pass. */
+export const isCodeReview = (step: Pick<Step, "kind" | "text">): boolean => step.kind === "REVIEW" && !step.text.startsWith(PASS_MARK);
+export const codeReviewed = (order: Pick<Order, "steps">): boolean => order.steps.some((one) => isCodeReview(one) && one.status === "DONE");
 
 /**
  * `order step add`: an approved line becomes a step of the order (RULE.DEVEX.WORKSPACE.811), placed before its REVIEW step so the review reads it; with no REVIEW step it is last.
@@ -156,15 +172,15 @@ export const decisionOfStep = (step: Pick<Step, "text">): string | null => / · 
  */
 export function stepAdd(order: Order, words: string, decisionId: string, kind: string): { order: Order; n: number } | { fault: string } {
   if (order.status === "LANDED" || order.status === "STOPPED") return { fault: `${order.id} is ${order.status}; the line goes on another order (\`order add\`).` };
-  if (order.review) return { fault: `${order.id} is reviewed, and its review read no such line; the line goes on another order (\`order add\`).` };
+  if (codeReviewed(order)) return { fault: `${order.id} is reviewed, and its review read no such line; the line goes on another order (\`order add\`).` };
   if (!present(words)) return { fault: "needs `--words`: the approved line, as the decision says it." };
   if (!(STEP_KINDS as readonly string[]).includes(kind) || kind === "REVIEW" || kind === "LAND") return { fault: "`--kind` is one of WRITE, GENERATE, TEST, PROVE; an order carries its REVIEW and LAND steps from the start." };
-  const text = stepText(words, decisionId);
-  const held = order.steps.findIndex((one) => one.text === text);
+  const text = words.trim();
+  const held = order.steps.findIndex((one) => one.text === text && one.decisionId === decisionId);
   if (held >= 0) return { fault: `${order.id} already holds this line, as step ${held + 1}.` };
-  const review = order.steps.findIndex((one) => one.kind === "REVIEW");
+  const review = order.steps.findIndex(isCodeReview);
   const at = review < 0 ? order.steps.length : review;
-  return { order: { ...order, steps: [...order.steps.slice(0, at), seeded(kind, text), ...order.steps.slice(at)] }, n: at + 1 };
+  return { order: { ...order, steps: [...order.steps.slice(0, at), { ...seeded(kind, text), decisionId }, ...order.steps.slice(at)] }, n: at + 1 };
 }
 
 /** Whether a claim still holds at `now`. */
@@ -202,14 +218,15 @@ export function take(order: Order, login: string, now: Date, reason: string): { 
   return { order: { ...order, runner: login, claimedUntil: until(now), status: order.status === "PLANNED" || order.status === "HELD" ? "RUNNING" : order.status } };
 }
 
-export type Done = { /** The text of the `--review` file: each file's answers. */ answers?: string; message?: string; proof: string; by: string; at: string; lens?: string; result?: string; branch?: string; base?: string; head?: string; merge?: string; commits?: { repo: string; commit: string }[] };
+export type Done = { /** The text of the `--review` file: each file's answers. */ answers?: string; message?: string; /** How it was checked. */ proof: string; /** What was found. */ found?: string; by: string; at: string; lens?: string; branch?: string; base?: string; head?: string; merge?: string; commits?: { repo: string; commit: string }[] };
 
 /**
- * `order step done <id> <n>`: the step is DONE with its proof. Three steps carry what they must:
- * - REVIEW (RULE.DEVEX.WORKSPACE.326, .773) refuses an order whose entries do not all name their kind and a form reason, and any entry still PLANNED (the code is not
- *   on its branch), and a reader who holds the order (RULE.DEVEX.WORKSPACE.812), and records the review (`--lens`, `--result`) and the branch with its base and head commits.
- * - LAND refuses while a REVIEW step stands undone or no review is recorded (F4.16), and records the merge commit.
- * - the order is LANDED once every step is done or dropped, and never while one is open or with no review recorded (RULE.DEVEX.WORKSPACE.811, .812).
+ * `order step done <id> <n>`: the step is DONE with how it was checked (`proof`) and what was found (`found`). Three kinds carry what they must:
+ * - the code review (RULE.DEVEX.WORKSPACE.326, .773) refuses an order whose entries do not all name their kind and a form reason, any entry still PLANNED (the code is not
+ *   on its branch), and a reader who holds the order (RULE.DEVEX.WORKSPACE.812); it keeps its lens on its own step and the branch with its base and head commits on the order.
+ * - a pass an area owes that is a lens's review keeps its lens on its step (RULE.DEVEX.AGENT.258).
+ * - LAND refuses while the code review or a pass is open (F4.16), and records the merge commit.
+ * - the order is LANDED once every step is done or dropped, and never while one is open or with no code review done (RULE.DEVEX.WORKSPACE.811, .812).
  * - any other step refuses a step number out of range, a step already done, and an empty proof.
  */
 export function stepDone(order: Order, n: number, done: Done): { order: Order } | { fault: string } {
@@ -217,59 +234,66 @@ export function stepDone(order: Order, n: number, done: Done): { order: Order } 
   const step = order.steps[at];
   if (!step) return { fault: `${order.id} has no step ${n}; it has ${order.steps.length}.` };
   if (step.status !== "TODO") return { fault: `step ${n} of ${order.id} is already ${step.status}.` };
-  if (!present(done.proof)) return { fault: "needs a `--proof`: what shows the step is done." };
+  if (!present(done.proof)) return { fault: "needs a `--proof`: how the step was checked." };
   if (order.status !== "RUNNING") return { fault: `${order.id} is ${order.status}; claim it first with \`order claim\`${order.status === "HELD" ? " (a held order resumes on a take)" : ""}.` };
   let next: Order = { ...order };
+  let found = done.found ?? null;
+  let lens: string | null = step.lens ?? null;
   if (step.kind === "REVIEW") {
+    const typed = present(done.lens) ? lensOf(done.lens) : lens;
+    if (typed === null || !(LENSES as readonly string[]).includes(typed)) return { fault: `needs \`--lens\`, one of ${LENSES.join(", ")}.` };
+    lens = typed;
+    if (!present(found)) return { fault: "needs `--found`: what the review found." };
+  }
+  if (isCodeReview(step)) {
     const unformed = unformedEntries(order);
     if (unformed.length) return { fault: `refuses the review: entr${unformed.length === 1 ? "y" : "ies"} ${unformed.join(", ")} name${unformed.length === 1 ? "s" : ""} no kind or no \`formReason\` (rule 773).` };
     const planned = (order.patch ?? []).flatMap((entry, i) => (entry.kind === "PLANNED" ? [i + 1] : []));
     if (planned.length) return { fault: `refuses the review: entr${planned.length === 1 ? "y" : "ies"} ${planned.join(", ")} still PLANNED; the code is written on the branch and recorded as WRITTEN, TRANSFORM or GENERATE before it is reviewed.` };
-    if (!present(done.lens) || !(LENSES as readonly string[]).includes(lensOf(done.lens))) return { fault: `needs \`--lens\`, one of ${LENSES.join(", ")}.` };
     if (done.by === order.runner) return { fault: `refuses the review: ${done.by} holds ${order.id}, and a review is read by someone who did not do the work (rule 812). Name its reader with \`--by\`: a teammate's GitHub handle, or the agent that read it, such as \`spn-change-reviewer\`.` };
-    if (!present(done.result)) return { fault: "needs `--result`: what the review found." };
     // Each file the entries name is answered, and no finding is left without what was done about it (RULE.DEVEX.AGENT.254).
     const files = filesOf(order.patch ?? []);
-    let result = done.result as string;
     if (files.length) {
       if (!present(done.answers)) return { fault: `needs \`--review <file>\`, the answers for each file of the order:\n\n${reviewForm(files)}\n` };
       const { faults, findings } = reviewAnswers(files, done.answers as string);
       if (faults.length) return { fault: `refuses the review: ${faults.join("; ")}. Answer a finding as \`<finding> → <what was done>\`.` };
-      result = [result, `${files.length} file(s) answered`, ...findings].join(" · ");
+      found = [found, `${files.length} file(s) answered`, ...findings].join(" · ");
     }
     const branch = done.branch ?? order.branch, base = done.base ?? order.baseCommit, head = done.head ?? order.headCommit;
     if ((order.patch ?? []).some((entry) => entry.kind === "WRITTEN") && (!present(branch) || !present(base) || !present(head)))
       return { fault: "the order holds WRITTEN entries, so the review needs `--branch`, `--base` and `--head`." };
-    next = { ...next, review: { lens: lensOf(done.lens), by: done.by, at: done.at, result }, branch: branch ?? null, baseCommit: base ?? null, headCommit: head ?? null };
+    if (present(branch) && !/^(feat|fix)\/\d{3}-\S+/.test(branch)) return { fault: "names a branch other than `feat/<nnn>-<subject>` or `fix/<nnn>-<subject>`." };
+    for (const [name, sha] of [["--base", base], ["--head", head]] as const) if (present(sha) && !SHA.test(sha)) return { fault: `\`${name}\` is no commit id.` };
+    next = { ...next, branch: branch ?? null, baseCommit: base ?? null, headCommit: head ?? null };
   } else if (step.kind === "LAND") {
-    const open = order.steps.flatMap((one, i) => (one.kind === "REVIEW" && one.status === "TODO" ? [i + 1] : []));
-    if (open.length) return { fault: `cannot land with the REVIEW step ${open.join(", ")} undone (F4.16).` };
-    if (!order.review) return { fault: "cannot land with no review recorded: its REVIEW step records it." };
+    if (!codeReviewed(order)) return { fault: "cannot land with the code review undone (F4.16): its REVIEW step records it." };
+    const owed = order.steps.flatMap((one, i) => (i !== at && one.status === "TODO" && one.text.startsWith(PASS_MARK) ? [`${i + 1}. ${one.text}`] : []));
+    if (owed.length) return { fault: `cannot land with a pass still owed (rule 258): ${owed.join("; ")}. Mark each done with how it was checked, or drop it with its reason.` };
     if (!present(done.merge) || !SHA.test(done.merge)) return { fault: "needs `--merge <commit>`, the merge commit with its `Change:` and `Order:` trailers." };
     if (done.message === undefined) return { fault: "cannot read the merge commit's message to check its trailers: name the repository's checkout." };
     const missing = trailersFault(order, done.message);
     if (missing) return { fault: missing };
     next = { ...next, mergeCommit: done.merge, ledger: [...order.ledger, ...(done.commits ?? [])] };
   }
-  next.steps = order.steps.map((one, i) => (i === at ? { ...one, status: "DONE", by: done.by, at: done.at, proof: done.proof } : one));
+  next.steps = order.steps.map((one, i) => (i === at ? { ...one, status: "DONE", by: done.by, at: done.at, proof: done.proof, found, lens } : one));
   return landedWhenDone(next);
 }
 
-/** The order as it stands after a step is done or dropped: LANDED once none is open, refused where that would land it with no review recorded. */
+/** The order as it stands after a step is done or dropped: LANDED once none is open, refused where that would land it with no code review done. */
 function landedWhenDone(order: Order): { order: Order } | { fault: string } {
   if (order.steps.some((one) => one.status === "TODO")) return { order };
-  if (!order.review) return { fault: `cannot land ${order.id} with no review recorded: a REVIEW step, read by someone who did not do the work, records it.` };
+  if (!codeReviewed(order)) return { fault: `cannot land ${order.id} with no review recorded: a REVIEW step, read by someone who did not do the work, records it.` };
   return { order: { ...order, status: "LANDED" } };
 }
 
-/** `order step drop`: the step is dropped with its reason as its proof; a REVIEW step is never dropped, since LAND needs it. */
+/** `order step drop`: the step is dropped with its reason as its proof; the code review and the landing are never dropped. */
 export function stepDrop(order: Order, n: number, reason: string, by: string, at: string): { order: Order } | { fault: string } {
   const step = order.steps[n - 1];
   if (!step) return { fault: `${order.id} has no step ${n}.` };
   if (step.status !== "TODO") return { fault: `step ${n} of ${order.id} is already ${step.status}.` };
-  if (step.kind === "REVIEW" || step.kind === "LAND") return { fault: `a ${step.kind} step is never dropped.` };
+  if (isCodeReview(step) || step.kind === "LAND") return { fault: `a ${step.kind} step is never dropped.` };
   if (!present(reason)) return { fault: "needs a `--reason`; a dropped step carries it as its proof." };
-  const steps = order.steps.map((one, i) => (i === n - 1 ? { ...one, status: "DROPPED", by, at, proof: reason } : one));
+  const steps = order.steps.map((one, i) => (i === n - 1 ? { ...one, status: "DROPPED", by, at, proof: reason, found: null } : one));
   return landedWhenDone({ ...order, steps });
 }
 
@@ -292,7 +316,7 @@ const entryLine = (entry: Entry, at: number): string => {
  * A TODO step is the work; a done one is what stands behind it.
  */
 export function briefText(order: Order, opts: { model: string; limits: string; rows?: readonly string[] }): string {
-  const steps = order.steps.map((one, i) => `${i + 1}. ${one.kind} · ${one.text} · ${one.status}${one.proof ? ` · ${one.proof}` : ""}`);
+  const steps = order.steps.map((one, i) => `${i + 1}. ${one.kind}${one.lens ? ` ${one.lens}` : ""} · ${one.text}${one.decisionId ? ` · decision ${one.decisionId}` : ""} · ${one.status}${one.proof ? ` · ${one.proof}` : ""}${one.found ? ` · found ${one.found}` : ""}`);
   const entries = (order.patch ?? []).map(entryLine);
   return [
     `# Brief for ${order.id} — ${order.title}`,
@@ -361,17 +385,17 @@ export function usageLines(lines: readonly Line[], login: string, fallback: stri
     const day = dayOf(one.at), stage = usageStage(one, fallback);
     const workstream = workstreamOf(one), order = orderOf(one), deliverable = deliverableOf(one);
     const key = `${day}|${stage}|${workstream ?? ""}|${deliverable ?? ""}|${order ?? ""}`;
-    const held = groups.get(key) ?? { day, login, stage, agentHours: 0, tokensIn: 0, tokensOut: 0, cost: 0, helperRuns: 0, workstream, deliverable, order, unpricedTurns: 0, agents: new Set<string>() };
-    held.agentHours += one.ms / 3_600_000;
+    const held = groups.get(key) ?? { day, login, stage, agentMinutes: 0, tokensIn: 0, tokensOut: 0, cost: usd(0), helperRuns: 0, workstreamId: workstream, deliverableId: deliverable, orderId: order, unpricedTurns: 0, agents: new Set<string>() };
+    held.agentMinutes += one.ms / 60_000;
     held.tokensIn += one.input + one.cacheWrite;
     held.tokensOut += one.output;
     const money = priceOf(one.model, one);
-    if (money !== null) held.cost += money; else held.unpricedTurns = (held.unpricedTurns ?? 0) + 1;
+    if (money !== null) held.cost.amount += money; else held.unpricedTurns = (held.unpricedTurns ?? 0) + 1;
     if (one.agent) held.agents.add(one.agent);
     groups.set(key, held);
   }
-  return [...groups.values()].map(({ agents, ...line }) => ({ ...line, agentHours: round(line.agentHours), cost: round(line.cost, 4), helperRuns: agents.size }))
-    .sort((a, b) => a.day.localeCompare(b.day) || a.stage.localeCompare(b.stage) || Number(a.workstream ?? 0) - Number(b.workstream ?? 0) || Number(a.deliverable ?? 0) - Number(b.deliverable ?? 0) || (a.order ?? "").localeCompare(b.order ?? ""));
+  return [...groups.values()].map(({ agents, ...line }) => ({ ...line, agentMinutes: round(line.agentMinutes), cost: usd(round(line.cost.amount, 4)), helperRuns: agents.size }))
+    .sort((a, b) => a.day.localeCompare(b.day) || a.stage.localeCompare(b.stage) || Number(a.workstreamId ?? 0) - Number(b.workstreamId ?? 0) || Number(a.deliverableId ?? 0) - Number(b.deliverableId ?? 0) || (a.orderId ?? "").localeCompare(b.orderId ?? ""));
 }
 
 /** The workstream id a telemetry line belongs to, a digit string (`55`), or null for work outside a workstream. */
@@ -382,7 +406,7 @@ const deliverableOf = (line: Pick<Line, "part">): string | null => (line.part !=
 const orderOf = (line: Pick<Line, "part">): string | null => (line.part !== null && /-O\d+$/.test(line.part) ? line.part : null);
 
 export const usageFile = (records: string, login: string): string => join(records, USAGE_FOLDER, `${login}.jsonl`);
-const usageKey = (one: Pick<UsageLine, "day" | "login" | "stage" | "workstream" | "deliverable" | "order">): string => `${one.day}|${one.login}|${one.stage}|${one.workstream ?? ""}|${one.deliverable ?? ""}|${one.order ?? ""}`;
+const usageKey = (one: Pick<UsageLine, "day" | "login" | "stage" | "workstreamId" | "deliverableId" | "orderId">): string => `${one.day}|${one.login}|${one.stage}|${one.workstreamId ?? ""}|${one.deliverableId ?? ""}|${one.orderId ?? ""}`;
 /** A person's day and stage, whatever the workstream and the order: where a line written before 30.0.1 holds the whole of it. */
 const dayStageKey = (one: Pick<UsageLine, "day" | "login" | "stage">): string => `${one.day}|${one.login}|${one.stage}`;
 const unpriced = (one: Pick<UsageLine, "unpricedTurns">): number => one.unpricedTurns ?? 0;
@@ -410,17 +434,17 @@ export function allUsage(records: string): UsageLine[] {
  * the day was written) only the difference is owed as a further line, which every reader sums with the first.
  */
 export function freshUsage(written: readonly UsageLine[], lines: readonly UsageLine[], before: string): UsageLine[] {
-  const sum = (held: UsageLine | undefined, one: UsageLine): UsageLine => held ? { ...held, agentHours: held.agentHours + one.agentHours, tokensIn: held.tokensIn + one.tokensIn, tokensOut: held.tokensOut + one.tokensOut,
-    cost: held.cost + one.cost, helperRuns: held.helperRuns + one.helperRuns, unpricedTurns: unpriced(held) + unpriced(one) } : { ...one };
+  const sum = (held: UsageLine | undefined, one: UsageLine): UsageLine => held ? { ...held, agentMinutes: held.agentMinutes + one.agentMinutes, tokensIn: held.tokensIn + one.tokensIn, tokensOut: held.tokensOut + one.tokensOut,
+    cost: usd(held.cost.amount + one.cost.amount), helperRuns: held.helperRuns + one.helperRuns, unpricedTurns: unpriced(held) + unpriced(one) } : { ...one };
   // A line written before 30.0.1 has neither member at all and is the whole of its day and stage; one with a null workstream is work outside a workstream, and stands beside the others.
-  const legacy = new Set(written.filter((one) => one.workstream === undefined && one.order === undefined).map(dayStageKey));
+  const legacy = new Set(written.filter((one) => one.workstreamId === undefined && one.orderId === undefined).map(dayStageKey));
   // A day and stage that holds a whole line is differenced as one line, its written lines and its new ones each summed, so it is never counted again under its workstreams and orders.
   const group = (from: readonly UsageLine[]): Map<string, UsageLine> => {
     const sums = new Map<string, UsageLine>();
     for (const one of from) {
       const whole = legacy.has(dayStageKey(one));
       const key = whole ? dayStageKey(one) : usageKey(one);
-      sums.set(key, sum(sums.get(key), whole ? { ...one, workstream: null, deliverable: null, order: null } : one));
+      sums.set(key, sum(sums.get(key), whole ? { ...one, workstreamId: null, deliverableId: null, orderId: null } : one));
     }
     return sums;
   };
@@ -430,9 +454,9 @@ export function freshUsage(written: readonly UsageLine[], lines: readonly UsageL
     if (one.day >= before) continue;
     const held = sums.get(key);
     if (!held) { fresh.push(one); continue; }
-    const more = { ...one, agentHours: round(one.agentHours - held.agentHours), tokensIn: one.tokensIn - held.tokensIn, tokensOut: one.tokensOut - held.tokensOut, cost: round(one.cost - held.cost, 4),
+    const more = { ...one, agentMinutes: round(one.agentMinutes - held.agentMinutes), tokensIn: one.tokensIn - held.tokensIn, tokensOut: one.tokensOut - held.tokensOut, cost: usd(round(one.cost.amount - held.cost.amount, 4)),
       helperRuns: Math.max(0, one.helperRuns - held.helperRuns), unpricedTurns: Math.max(0, unpriced(one) - unpriced(held)) };
-    if (more.agentHours > 0 || more.tokensIn > 0 || more.tokensOut > 0) fresh.push(more);
+    if (more.agentMinutes > 0 || more.tokensIn > 0 || more.tokensOut > 0) fresh.push(more);
   }
   return fresh;
 }

@@ -342,7 +342,7 @@ export function releaseGoReminder(prompt: string): string {
 
 const AREAS: Array<AreaViews & { pattern: RegExp }> = [
   { area: "a site page", views: ["UX", "UI", "VOICE", "MARKETING"], skill: "spn-surface:design",
-    pattern: /\b(?:site|website|web ?page|landing|home ?page|topic page|launchpad|www)\b/i },
+    pattern: /\b(?:site|website|web ?page|landing|home ?page|topic page|www)\b/i },
   { area: "docs", views: ["VOICE"], skill: "spn-devex:spn-prose-rewriter or spn-devex:spn-block-rewriter",
     pattern: /\b(?:docs?|chapter|the book|guide|readme|wording|words)\b/i },
   { area: "apps code", views: ["ARCHITECT", "SERVER_DEV", "WEB_DEV"], skill: "spn-apps:implement",
@@ -362,7 +362,7 @@ export function areasOf(prompt: string): AreaViews[] {
 export function areaReminder(areas: AreaViews[]): string {
   if (!areas.length) return "";
   return `This prompt touches ${areas.map((one) => `${one.area} (bring ${one.views.join(", ")} and ${one.skill})`).join("; ")}. ` +
-    "Bring those views, each named, and the skill before you answer, in chat as on a card (RULE.DEVEX.AGENT.177).";
+    "Bring those views, each named, and the skill before you answer, in chat as on a card (RULE.DEVEX.AGENT.177). Say who it is for, one product or everyone, and where that is unclear take the narrower (RULE.DEVEX.AGENT.223).";
 }
 
 /**

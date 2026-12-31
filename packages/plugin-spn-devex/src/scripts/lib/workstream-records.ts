@@ -241,7 +241,14 @@ export function writer(): { root: string; records: string; login: string } {
   return { root, records, login };
 }
 
-export const today = (): string => new Date().toISOString().slice(0, 10);
+/** The developer's local day, by the zone `.spndevex/state.json` names, else this machine's: the day every record of a workstream holds. */
+export function today(at: Date = new Date()): string {
+  const root = workspaceOf();
+  let zone: string | undefined;
+  try { zone = root ? (JSON.parse(readFileSync(join(root, ".spndevex", "state.json"), "utf8")) as { developer?: { timezone?: string } }).developer?.timezone : undefined; } catch { zone = undefined; }
+  try { return new Intl.DateTimeFormat("en-CA", { ...(zone ? { timeZone: zone } : {}), year: "numeric", month: "2-digit", day: "2-digit" }).format(at); }
+  catch { return at.toISOString().slice(0, 10); }
+}
 export const must = <T extends object>(result: T | { fault: string }): T => {
   if ("fault" in result) throw new UsageFault(result.fault);
   return result;

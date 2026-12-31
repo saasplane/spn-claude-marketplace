@@ -43,17 +43,17 @@ ok("[MKT.SCRIPTS.771] red: a cycle is refused", r.code !== 0 && /wait on each ot
 
 console.log("\n=== close");
 put("decision", "1", { workstreamId: WS, status: "OPEN" });
-put("decision", "2", { workstreamId: WS, status: "ANSWERED" });
+put("decision", "2", { workstreamId: WS, status: "ANSWERED", noWork: "said at the time" });
 put("change", "3", { workstreamId: WS, deliverableIds: [], status: "LANDED" });
 r = run("close", WS);
 ok("[MKT.SCRIPTS.772] red: an OPEN decision, a landed-unshipped change and no Overview are each named, and nothing changes", r.code !== 0 && /1 is still OPEN/.test(r.out) && !/(?:^|[;:] )2 is/.test(r.out) && /3 has LANDED/.test(r.out) && /no Overview/.test(r.out) && JSON.parse(readFileSync(join(records, "workstreams-workstream", `${WS}.json`), "utf8")).status === "OPEN", r.out);
 put("decision", "1", { workstreamId: WS, status: "DROPPED" });
 r = run("close", WS);
 ok("[MKT.SCRIPTS.772] red: a planned change and a waiting order hold the close", r.code !== 0 && /change 1 is still PLANNED/.test(r.out) && /order 51-O1 is still PLANNED/.test(r.out), r.out);
-for (const id of ["1", "2"]) put("change", id, { workstreamId: WS, deliverableIds: [id], status: "SHIPPED" });
+for (const id of ["1", "2"]) put("change", id, { workstreamId: WS, deliverableIds: [id], status: "SHIPPED", releaseId: "1" });
 for (const n of [1, 2, 3, 4]) put("order", `${WS}-O${n}`, { changeId: "1", order: n, title: "o", repo: "r", status: n === 4 ? "STOPPED" : "LANDED", dependsOn: [], steps: [], runner: null, claimedUntil: null });
-put("change", "3", { workstreamId: WS, deliverableIds: [], status: "SHIPPED" });
-put("release", "1", { workstreamId: WS, status: "SHIPPED", changeIds: ["1", "2", "3"] });
+put("change", "3", { workstreamId: WS, deliverableIds: [], status: "SHIPPED", releaseId: "1" });
+put("release", "1", { workstreamId: WS, status: "SHIPPED" });
 put("overview", WS, { goal: "g", doneWhen: "d", noKpi: "internal", body: null });
 r = run("close", WS);
 const closed = JSON.parse(readFileSync(join(records, "workstreams-workstream", `${WS}.json`), "utf8"));

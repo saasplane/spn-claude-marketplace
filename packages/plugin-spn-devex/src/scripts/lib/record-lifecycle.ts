@@ -5,7 +5,8 @@
 // (F4.18, F4.16), and the one write a change takes from its orders, `moveChange`. The functions take the dataset's `records` folder.
 
 import { all, read, save } from "./workstream-records.ts";
-import { type Order, briefFault, briefText, ordersOf, readOrder, writeOrder } from "./order-records.ts";
+import { type Order, briefFault, briefText, decisionOfStep, ordersOf, readOrder, writeOrder } from "./order-records.ts";
+import { areaBriefRows, areasOfFiles } from "./area-table.ts";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -38,9 +39,11 @@ export function releasePlan(records: string, workstream: string): { waves: Wave[
   const orders = ordersOf(records, workstream).map((id) => readOrder(records, id)).filter((one): one is Order => one !== null && one.isActive !== false);
   const open = orders.filter((one) => one.status !== "LANDED" && one.status !== "STOPPED");
   const ids = new Set(orders.map((one) => one.id));
-  for (const one of open) for (const dep of one.dependsOn) if (!ids.has(dep)) return { fault: `${one.id} depends on ${dep}, which is no order of ${workstream}.` };
+  // An order may wait on another workstream's order: the plan takes it as given, and the claim holds until it has landed.
+  const outside = open.flatMap((one) => one.dependsOn.filter((dep) => !ids.has(dep)).map((dep) => ({ one, dep })));
+  for (const { one, dep } of outside) if (readOrder(records, dep) === null) return { fault: `${one.id} depends on ${dep}, which is no order.` };
   const tierOf = (one: Order): string => domainOfOrder(records, one) ?? "APPS";
-  const done = new Set(orders.filter((one) => one.status === "LANDED").map((one) => one.id));
+  const done = new Set([...orders.filter((one) => one.status === "LANDED").map((one) => one.id), ...outside.map((each) => each.dep)]);
   const waves: Wave[] = [];
   let left = [...open];
   while (left.length) {
@@ -64,7 +67,30 @@ export function planLines(waves: readonly Wave[]): string[] {
   return out;
 }
 
-/** What stops a close, one line each: an OPEN decision, a change not shipped or LANDED and in no SHIPPED release, an order neither landed nor stopped, a workstream whose Overview names no measure and no reason for none. */
+/** The decisions another live one replaces: each keeps its own answer and owes nothing. */
+export const replacedDecisions = (records: string): Set<string> =>
+  new Set((all(records, "decision") as any[]).filter((one) => one.isActive !== false).flatMap((one) => one.replacesIds ?? []));
+
+/**
+ * The ANSWERED decisions of a workstream that nothing carries: no change rests on them, or a change does and none of its orders holds a step of them once it has orders.
+ * One that needs no work says why on its own record (`decision no-work`) and is not listed,
+ * nor is one another decision replaces, since the one that replaces it owes the work, nor one whose changes were all dropped.
+ */
+export function uncarried(records: string, workstream: string): any[] {
+  const changes = (all(records, "change") as any[]).filter((one) => one.workstreamId === workstream && one.isActive !== false);
+  const orders = ordersOf(records, workstream).map((id) => readOrder(records, id)).filter((one): one is Order => one !== null && one.isActive !== false);
+  const replaced = replacedDecisions(records);
+  return (all(records, "decision") as any[]).filter((one) => {
+    if (one.workstreamId !== workstream || one.isActive === false || one.status !== "ANSWERED" || one.noWork || replaced.has(one.id)) return false;
+    const resting = changes.filter((change) => (change.decisionIds ?? []).includes(one.id));
+    if (!resting.length) return true;
+    if (resting.some((change) => change.status === "LANDED" || change.status === "SHIPPED") || resting.every((change) => change.status === "DROPPED")) return false;
+    const held = orders.filter((order) => resting.some((change) => change.id === order.changeId));
+    return !held.some((order) => order.steps.some((step) => decisionOfStep(step) === one.id));
+  });
+}
+
+/** What stops a close, one line each: an OPEN decision, a change not shipped or LANDED and in no SHIPPED release, an order neither landed nor stopped, an ANSWERED decision no step carries, a workstream whose Overview names no measure and no reason for none. */
 export function closeFaults(records: string, workstream: string): string[] {
   const faults: string[] = [];
   const decisions = all<any>(records, "decision").filter((one) => one.workstreamId === workstream && one.isActive !== false);
@@ -75,10 +101,11 @@ export function closeFaults(records: string, workstream: string): string[] {
   for (const one of all<any>(records, "change").filter((c) => c.workstreamId === workstream && c.isActive !== false)) {
     if (["ASKED", "PLANNED", "RUNNING"].includes(one.status)) faults.push(`change ${one.id} is still ${one.status}`);
     else if (one.status === "LANDED") faults.push(`${one.id} has LANDED and no SHIPPED release carries it`);
-    else if (one.status === "SHIPPED" && !releases.some((r) => r.status === "SHIPPED" && r.changeIds.includes(one.id))) faults.push(`${one.id} is SHIPPED in no SHIPPED release`);
+    else if (one.status === "SHIPPED" && !releases.some((r) => r.status === "SHIPPED" && r.id === one.releaseId)) faults.push(`${one.id} is SHIPPED in no SHIPPED release`);
   }
   for (const one of ordersOf(records, workstream).map((id) => readOrder(records, id)))
     if (one !== null && one.isActive !== false && one.status !== "LANDED" && one.status !== "STOPPED") faults.push(`order ${one.id} is still ${one.status}`);
+  for (const one of uncarried(records, workstream)) faults.push(`${one.id} is ANSWERED and no step carries it: add it with \`order step add\`, or record why it needs no work with \`decision no-work\``);
   const overview = read<any>(records, "overview", workstream);
   const measures = all<any>(records, "measure").filter((one) => one.workstreamId === workstream && one.isActive !== false);
   if (overview === null) faults.push("it has no Overview: `workstream overview write` says its goal, its done when and the KPIs it moves, or why none");
@@ -87,7 +114,8 @@ export function closeFaults(records: string, workstream: string): string[] {
 }
 
 /**
- * A handover written from the records alone, no transcript read: the orders running with their runners, the decisions since `since` (a day, or the start), and the two lines
+ * A handover written from the records alone, no transcript read: the whole of what is open (every open order, the open decisions and the answered ones in no step), the
+ * orders running with their runners, the decisions since `since` (a day, or the start), and the two lines
  * only the agent can say. Where the order's `continue:` or `do not touch:` is not given, the line says so, as an arc's handover does.
  */
 export function handoverText(records: string, workstream: string, since: string | null, said: { continue?: string; doNotTouch?: string }): string {
@@ -95,8 +123,14 @@ export function handoverText(records: string, workstream: string, since: string 
   const running = orders.filter((one) => one.status === "RUNNING" || one.status === "HELD");
   const decisions = all<any>(records, "decision").filter((one) => one.workstreamId === workstream && one.status !== "OPEN" && one.decidedAt && (since === null || String(one.decidedAt).slice(0, 10) >= since));
   const todo = (one: Order): string => { const n = one.steps.findIndex((step) => step.status === "TODO"); return n < 0 ? "every step done" : `at step ${n + 1} of ${one.steps.length} (${one.steps[n].kind})`; };
+  const still = orders.filter((one) => one.status === "PLANNED" || one.status === "RUNNING" || one.status === "HELD");
+  const asked = all<any>(records, "decision").filter((one) => one.workstreamId === workstream && one.isActive !== false && one.status === "OPEN");
+  const left = uncarried(records, workstream);
   return [
     `handover · ${workstream}`,
+    `open orders: ${still.length ? still.map((one) => `${one.id} ${one.status} ${one.title} (${todo(one)})`).join("; ") : "none"}`,
+    `open decisions: ${asked.length ? asked.map((one) => `${one.id} ${one.title || one.words}`).join("; ") : "none"}`,
+    `decided, and in no step: ${left.length ? left.map((one) => `${one.id} ${one.title || one.words}`).join("; ") : "none"}`,
     `running: ${running.length ? running.map((one) => `${one.id} ${one.status}${one.runner ? ` by ${one.runner}` : ""} ${todo(one)}`).join("; ") : "no order"}`,
     `decisions since ${since ?? "the start"}: ${decisions.length ? decisions.map((one) => `${one.id} ${one.status} ${one.answer ?? one.words}`).join("; ") : "none"}`,
     `continue: ${said.continue ?? "(yours to add: `--continue \"…\"`)"}`,
@@ -121,7 +155,8 @@ export function startFault(records: string, workstream: string): string | null {
 export function writeBrief(records: string, order: Order, opts: { model: string; limits: string }, by: string, detail: Record<string, unknown> = {}): void {
   const folder = mkdtempSync(join(tmpdir(), "spn-brief-"));
   try {
-    writeFileSync(join(folder, "brief.md"), briefText(order, { ...opts, rows: briefRows(filesOf(order.patch ?? []), kindsIn(eventWorkspace(process.cwd()))) }));
+    const files = filesOf(order.patch ?? []);
+    writeFileSync(join(folder, "brief.md"), briefText(order, { ...opts, rows: [...areaBriefRows(areasOfFiles(files)), ...briefRows(files, kindsIn(eventWorkspace(process.cwd())))] }));
     writeOrder(records, order, by, "brief", { model: opts.model, ...detail }, { brief: join(folder, "brief.md") });
   } finally { rmSync(folder, { recursive: true, force: true }); }
 }

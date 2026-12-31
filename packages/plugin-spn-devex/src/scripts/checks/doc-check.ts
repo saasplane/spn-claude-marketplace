@@ -1726,7 +1726,7 @@ export function nameRule(text: string): Finding[] {
 /**
  * THE PAGE RULES READ FROM DISK. The Write and Edit hook reads what is typed; a page written any other way was never read.
  * This takes the saved file of an open or backlog workstream's preview or approach page and returns the findings of the
- * rules a heading and a section carry: 451 (a heading of at most five words, no comma), 497 (a section opens with its
+ * rules a heading and a section carry: 451 (a heading of at most four words, no comma), 497 (a section opens with its
  * overview, then a figure), 518 (a rail heading of at most four words), 487 (the Plan row's links) and, on a preview, 238
  * and 233 (`where-tree.ts`). A page in a closed workstream, and any other file, return none.
  */

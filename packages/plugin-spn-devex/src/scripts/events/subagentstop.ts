@@ -19,6 +19,7 @@ import { noteReviewed } from "../lib/window.ts";
 import { loopEvent } from "../lib/loop-log.ts";
 // launchedWork is added by E41 (lib/usage.ts): it reads the order a helper's first prompt names.
 import { launchedWork, recordUsage } from "../lib/usage.ts";
+import { noteAgentRun } from "../lib/agent-runs.ts";
 import { elapsedOf, firstPrompt, isPanel, lastFirstLine, lensOf, namedWork, verdictOf } from "../lib/panel.ts";
 import { begin, end, tagsOf, writePanel } from "../../../../plugin-support-lib/src/lib/timing.ts";
 
@@ -55,6 +56,7 @@ if (runAlone("subagentstop.ts")) {
     begin(facts, root);
     recordUsage(root, facts, event.agent_transcript_path);
     recordPanel(root, event, facts);
+    noteAgentRun(root, event.agent_id ?? "", event.agent_type ?? "");
     // A PANEL'S VERDICT IS ON THE LOOP STREAM (discuss): the lens and the verdict word, never what the panel said.
     try {
       if (isPanel(event) && event.session_id) {

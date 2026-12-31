@@ -38,7 +38,7 @@ const provider = new SPDatasetProviderFile({ root: data });
 const memo = new Map<string, string[]>();
 
 /** The logins of the workspace dataset's `WORKSPACE_PERSON` records, or an empty list where there is no dataset, no provider or no record. */
-function peopleOf(root: string): string[] {
+export function peopleOf(root: string): string[] {
   const repo = workspaceRepoOf(root);
   const dataset = repo ? workspaceDataset(repo) : null;
   if (!repo || !dataset) return [];

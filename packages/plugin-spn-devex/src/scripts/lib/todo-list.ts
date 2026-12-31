@@ -5,44 +5,38 @@
 // every answered decision that nothing carries yet. `workstream todo` prints it whole, the session start prints it short (a compaction starts a session again), a claim
 // reads what an order waits on, and the reply check reads what the turn decided and left out.
 
-import { type Order, type Step, decisionOfStep, ordersOf, readOrder } from "./order-records.ts";
-import { releasePlan } from "./record-lifecycle.ts";
+import { type Order, ordersOf, readOrder } from "./order-records.ts";
+import { CORE_REPOS, notInstalled } from "./core-release.ts";
+import { releasePlan, uncarried } from "./record-lifecycle.ts";
 import { all } from "./workstream-records.ts";
 
 const CLOSED = new Set(["LANDED", "STOPPED"]);
 
-/** The orders an order still waits on: each of its `dependsOn` that has not LANDED. A STOPPED one never lands, so it holds the order until `order after` moves it. */
-export function waitsOn(records: string, order: Pick<Order, "dependsOn">): string[] {
-  return order.dependsOn.filter((id) => readOrder(records, id)?.status !== "LANDED");
+/** Why an order it depends on still holds it: not LANDED, or, where a core repository's order holds one outside the core, a release not installed yet (RULE.DEVEX.WORKSPACE.821). */
+const holding = (records: string, order: Partial<Pick<Order, "repo">>, id: string): string | null => {
+  const dep = readOrder(records, id);
+  if (dep?.status !== "LANDED") return dep?.status ?? "no record";
+  if (!CORE_REPOS.includes(dep.repo) || order.repo === undefined || CORE_REPOS.includes(order.repo)) return null;
+  const why = notInstalled(records, dep);
+  return why === null ? null : `LANDED, its release not installed: ${why}`;
+};
+
+/** The orders an order still waits on: each of its `dependsOn` that holds it. A STOPPED one never lands, so it holds the order until `order after` moves it. */
+export function waitsOn(records: string, order: Pick<Order, "dependsOn"> & Partial<Pick<Order, "repo">>): string[] {
+  return order.dependsOn.filter((id) => holding(records, order, id) !== null);
 }
 
 /** What refuses the start of an order whose turn has not come, or null. */
-export function waitFault(records: string, order: Pick<Order, "id" | "dependsOn">): string | null {
+export function waitFault(records: string, order: Pick<Order, "id" | "dependsOn"> & Partial<Pick<Order, "repo">>): string | null {
   const open = waitsOn(records, order);
   if (!open.length) return null;
-  return `${order.id} waits on ${open.map((id) => `${id} (${readOrder(records, id)?.status ?? "no record"})`).join(", ")}. Finish that first. ` +
+  return `${order.id} waits on ${open.map((id) => `${id} (${holding(records, order, id)})`).join(", ")}. Finish that first; once a core release is installed, a new window takes the order. ` +
     `Where the person moved it, change the order with \`order after ${order.id} --on <order-id>,…|none --words "<their words>"\`.`;
 }
 
 const live = (one: any): boolean => one.isActive !== false;
-const stepDecision = (step: Step & { decisionId?: string | null }): string | null => step.decisionId ?? decisionOfStep(step);
 
-/**
- * The ANSWERED decisions of a workstream that nothing carries: no change rests on them, or a change does and none of its orders holds a step of them once it has orders.
- * A decision that needs no work is settled by the reply that says so, so the list names it and refuses nothing.
- */
-export function uncarried(records: string, workstream: string): any[] {
-  const changes = (all(records, "change") as any[]).filter((one) => one.workstreamId === workstream && live(one));
-  const orders = ordersOf(records, workstream).map((id) => readOrder(records, id)).filter((one): one is Order => one !== null && one.isActive !== false);
-  return (all(records, "decision") as any[]).filter((one) => {
-    if (one.workstreamId !== workstream || !live(one) || one.status !== "ANSWERED") return false;
-    const resting = changes.filter((change) => (change.decisionIds ?? []).includes(one.id));
-    if (!resting.length) return true;
-    if (resting.some((change) => change.status === "LANDED" || change.status === "SHIPPED")) return false;
-    const held = orders.filter((order) => resting.some((change) => change.id === order.changeId));
-    return !held.some((order) => order.steps.some((step) => stepDecision(step) === one.id));
-  });
-}
+export { uncarried };
 
 export type Todo = { done: Order[]; open: Order[]; uncarried: any[]; fault: string | null };
 
@@ -115,5 +109,5 @@ export function checkDecidedInTodo(records: string, since: number | undefined): 
   const left = open.flatMap((ws) => uncarried(records, ws.id)).filter((one) => one.decidedAt && new Date(one.decidedAt).getTime() >= since);
   if (!left.length) return [];
   return [{ check: "decided-in-todo", message: `This turn decided ${left.map((one) => `${one.id} (${one.title || one.words})`).join(", ")}, and no step carries it. ` +
-    "Open its change with `change open`, add its line with `order step add`, and show the changed lines of the list; or say in one line why it needs no work (RULE.DEVEX.WORKSPACE.814)." }];
+    "Open its change with `change open`, add its line with `order step add`, and show the changed lines of the list; or record why it needs no work with `decision no-work` (RULE.DEVEX.WORKSPACE.814)." }];
 }

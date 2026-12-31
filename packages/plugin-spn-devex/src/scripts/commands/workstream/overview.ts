@@ -82,10 +82,10 @@ export function writeOverview(records: string, root: string, login: string, work
   save(records, "overview", overview, login, held ? "overview write" : "overview open", {}, body ? { body } : {});
   if (lines !== null) {
     const measures = all<any>(records, "measure").filter((one) => one.workstreamId === workstream);
-    for (const one of measures) if (one.isActive !== false && !lines.some((line) => line.kpi === one.kpi)) save(records, "measure", { ...one, isActive: false }, login, "measure dropped");
+    for (const one of measures) if (one.isActive !== false && !lines.some((line) => line.kpi === one.kpiId)) save(records, "measure", { ...one, isActive: false }, login, "measure dropped");
     for (const line of lines) {
-      const old = measures.find((one) => one.kpi === line.kpi);
-      save(records, "measure", { id: old?.id ?? nextId(records, "measure"), isActive: true, workstreamId: workstream, kpi: line.kpi, how: line.how,
+      const old = measures.find((one) => one.kpiId === line.kpi);
+      save(records, "measure", { id: old?.id ?? nextId(records, "measure"), isActive: true, workstreamId: workstream, kpiId: line.kpi, how: line.how,
         expected: line.expected ?? null, expectedText: line.expectedText ?? null, basis: line.basis ?? null }, login, old ? "measure write" : "measure add");
     }
   }
