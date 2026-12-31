@@ -182,7 +182,7 @@ one("known-bad: the same idiom with no quotation marks is still flagged",
   // A repository, so a run with no path has one to take: two flagged documents of two variants, and one with no block.
   const home = join(BASE, "home");
   mkdirSync(join(home, "docs", "sub"), { recursive: true });
-  writeFileSync(join(home, "spn.devex.repo.json"), '{"type":"APPS","name":"t","config":null}');
+  writeFileSync(join(home, "spn.devex.repo.json"), '{"mtype":"APPS","name":"t"}');
   writeFileSync(join(home, "docs", "01-construct.md"), blockOf("construct") + FLAGGED);
   writeFileSync(join(home, "docs", "02-report.md"), blockOf("report") + FLAGGED);
   writeFileSync(join(home, "docs", "sub", "03-plain.md"), FLAGGED);

@@ -25,8 +25,8 @@ const repo = (rows, files = {}, stack = "TS") => {
   const root = mkdtempSync(join(tmpdir(), "join-"));
   kept.push(root);
   const all = {
-    "spn.devex.repo.json": JSON.stringify({ type: "APPS", config: { mtype: "APPS", ...(stack ? { stack } : {}) } }),
-    "apps/api/spn.apps.kind.json": '{"kind":"APP_SERVER","config":{"mtype":"APP_SERVER","code":"api"}}',
+    "spn.devex.repo.json": JSON.stringify({ mtype: "APPS", ...(stack ? { stack } : {}) }),
+    "apps/api/spn.apps.kind.json": '{"mtype":"APP_SERVER","code":"api"}',
     [join(BEHAVIORS_SEAT, "login.md")]: [
       "| Id | Who | Does | Sees | Type | Tier | Status | Updated at |",
       "| --- | --- | --- | --- | --- | --- | --- | --- |",
@@ -76,7 +76,7 @@ console.log("\n=== behaviour-join — what it passes");
 
 {
   const { out, code } = run(repo([["IAM.LOGIN.01", "SUCCESS"]], {
-    "packages/client-api/spn.apps.kind.json": '{"kind":"CLIENT_API","config":{"mtype":"CLIENT_API"}}',
+    "packages/client-api/spn.apps.kind.json": '{"mtype":"CLIENT_API"}',
     "packages/client-api/tests/contract/iam/login.contract.spec.ts": spec("[IAM.LOGIN.01] a person signs in"),
   }));
   ok("a CLIENT_API's contract case in tests/contract/ cites the row it names", code === 0 && out.includes("1 id(s) cited"), out);
@@ -104,7 +104,7 @@ console.log("\n=== behaviour-join — what it passes");
 
 {
   const { out, code } = run(repo([["IAM.LOGIN.01", "PLANNED"]], {
-    "packages/toolchain-ts/spn.apps.kind.json": '{"kind":"TOOLCHAIN"}',
+    "packages/toolchain-ts/spn.apps.kind.json": '{"mtype":"TOOLCHAIN"}',
     "packages/toolchain-ts/tests/unit/bin/spn-test.spec.mjs": spec("IAM.GHOST.09 a sample title proving the runner, not a behaviour"),
   }));
   ok("[MKT.SCRIPTS.52] a case under a TOOLCHAIN-kind node is not join evidence — it proves the toolchain, not a behaviour",

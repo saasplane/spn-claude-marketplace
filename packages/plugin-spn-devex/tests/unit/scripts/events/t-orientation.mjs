@@ -80,7 +80,7 @@ function fixture(name, files = {}, folders = []) {
   return root;
 }
 
-const repo = (type, extra = {}) => JSON.stringify({ type, config: extra }, null, 2);
+const repo = (type, extra = {}) => JSON.stringify({ mtype: type, ...extra }, null, 2);
 
 // THE CORPUS CASES NEED THE WORKSPACE THIS PLUGIN NORMALLY SITS IN. Run from a copy somewhere else
 // — which is how the port was proven against a tree with no `hooks/scripts/` — there is no workspace
@@ -330,7 +330,7 @@ console.log("\n=== a window says when it loaded wiring older than what is instal
   const ROOT = join(BASE, "ws");
   mkdirSync(join(ROOT, ".spndevex"), { recursive: true });
   mkdirSync(join(ROOT, "spn-infra"), { recursive: true });
-  writeFileSync(join(ROOT, "spn-infra", "spn.devex.repo.json"), JSON.stringify({ type: "INFRA" }));
+  writeFileSync(join(ROOT, "spn-infra", "spn.devex.repo.json"), JSON.stringify({ mtype: "INFRA" }));
   const installed = join(cache, "0.0.1", "scripts", "events", "orientation.ts");
 
   const check = (label, text, must, mustNot = []) => {
@@ -366,7 +366,7 @@ console.log("\n=== a window says when it loaded wiring older than what is instal
     const RECORDED = join(BASE, "ws-recorded");
     mkdirSync(join(RECORDED, ".spndevex", ".debug"), { recursive: true });
     mkdirSync(join(RECORDED, "spn-infra"), { recursive: true });
-    writeFileSync(join(RECORDED, "spn-infra", "spn.devex.repo.json"), JSON.stringify({ type: "INFRA" }));
+    writeFileSync(join(RECORDED, "spn-infra", "spn.devex.repo.json"), JSON.stringify({ mtype: "INFRA" }));
     writeFileSync(join(RECORDED, ".spndevex", "README.md"), "# .spndevex\n");
     writeFileSync(join(RECORDED, ".spndevex", ".debug", "switches.json"), JSON.stringify({ telemetry: true }));
     const env = { ...process.env, HOME: join(BASE, "home-recorded") };

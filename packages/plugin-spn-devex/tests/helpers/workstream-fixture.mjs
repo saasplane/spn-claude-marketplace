@@ -157,7 +157,7 @@ export async function dataWorkspace(name, { stamp = null, rows = undefined, plac
     [`${ws}/notes/N001/preview.html`]: PREVIEW,
     [`${ws}/notes/N001/plan.md`]: "# N001 plan\n",
     "spn-x/a.ts": "export const a = 1;\n",
-    ...(placed ? { "spn-x/spn.devex.repo.json": JSON.stringify({ type: "GENERAL", config: {} }), "spn-x/package.json": JSON.stringify({ name: "spn-x" }) } : {}),
+    ...(placed ? { "spn-x/spn.devex.repo.json": JSON.stringify({ mtype: "GENERAL" }), "spn-x/package.json": JSON.stringify({ name: "spn-x" }) } : {}),
   });
   writeNameFile(join(root, ws), data);
   const repo = join(root, "spn-x");
@@ -245,7 +245,7 @@ export function writeCatalogue(root, kpis, { org = `fixture${catalogues += 1}` }
   rmSync(join(repo, "data"), { recursive: true, force: true });
   const dir = join(repo, "data", "datasets", `${org}-org`);
   mkdirSync(join(dir, "records", "workspace-kpi"), { recursive: true });
-  writeFileSync(join(repo, "spn.devex.repo.json"), JSON.stringify({ type: "WORKSPACE" }));
+  writeFileSync(join(repo, "spn.devex.repo.json"), JSON.stringify({ mtype: "WORKSPACE" }));
   writeFileSync(join(dir, "dataset.json"), `${JSON.stringify({ code: `${org}-org`, name: "Fixture workspace", description: "The fixture's KPI catalogue.", referenceDate: null, isActive: true }, null, 2)}\n`);
   writeFileSync(join(dir, "definitions.json"), readFileSync(join(import.meta.dirname, "..", "fixtures", "workspace-dataset-definitions.json"), "utf8"));
   for (const one of kpis) {

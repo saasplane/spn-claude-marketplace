@@ -22,7 +22,7 @@ const isFile = (path: string): boolean => {
  * The instance folder name for the repository owning `path` — `ts` today, lowercased from the
  * declaration's own spelling so the folder and the manifest cannot disagree by case.
  *
- * Returns null where there is no repository, no `config`, or no `stack` on it. A repository that
+ * Returns null where there is no repository or no `stack` on it. A repository that
  * declares no stack is answered by no provider, which is the same thing as a stack with no folder.
  */
 export function stackOf(path: string): string | null {
@@ -31,7 +31,7 @@ export function stackOf(path: string): string | null {
     const manifest = join(here, "spn.devex.repo.json");
     if (isFile(manifest)) {
       try {
-        const stack = JSON.parse(readFileSync(manifest, "utf8"))?.config?.stack;
+        const stack = JSON.parse(readFileSync(manifest, "utf8"))?.stack;
         return typeof stack === "string" && stack.length ? stack.toLowerCase() : null;
       } catch {
         return null;

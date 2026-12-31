@@ -14,7 +14,7 @@ const PATH = process.env.PATH ?? "";
 try { execFileSync("spnutils", ["data", "record", "append", "--help"], { stdio: "ignore" }); }
 catch { console.log("  SKIP 1 no `spnutils` with `data record append` on the path\nall 0 passed"); process.exit(0); }
 
-const root = workspace("records-dataset", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX", name: "Scratch devex", config: null }) });
+const root = workspace("records-dataset", { "devex/spn.devex.repo.json": JSON.stringify({ mtype: "DEVEX", name: "Scratch devex" }) });
 writeCatalogue(root, [{ code: "SRC.LATENCY" }]);
 const devex = join(root, "devex");
 const git = (cwd, ...args) => execFileSync("git", ["-C", cwd, "-c", "user.email=ana@example.com", "-c", "user.name=ana", ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();

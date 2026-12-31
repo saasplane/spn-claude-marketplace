@@ -18,10 +18,10 @@ export function applies(path: string): boolean {
 /** The refusal for the declaration's text, or null. */
 export function validate(path: string, text: string): Verdict {
   if (!applies(path)) return null;
-  let config: { org?: unknown; name?: unknown } | undefined;
-  try { config = JSON.parse(text)?.config; } catch { return null; }
-  if (typeof config?.org !== "string" || typeof config?.name !== "string") return null;
-  const { org, name } = config;
+  let declared: { org?: unknown; name?: unknown } | undefined;
+  try { declared = JSON.parse(text); } catch { return null; }
+  if (typeof declared?.org !== "string" || typeof declared?.name !== "string") return null;
+  const { org, name } = declared;
   if (!TOKEN.test(org))
     return { deny: `Denied: \`org\` is the token that prefixes a container name, so it is lower case letters and digits and starts with a letter. "${org}" reads as a name. Write the readable form in \`name\` (RULE.ESTATE.ORGANIZATION.001).` };
   if (name === org)

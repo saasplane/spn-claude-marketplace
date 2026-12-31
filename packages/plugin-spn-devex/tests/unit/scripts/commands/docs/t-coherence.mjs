@@ -118,9 +118,9 @@ one("an RD id is reported, whatever the workspace holds", run(retired).includes(
   const ws = join(BASE, "cross");
   const book = join(ws, "spn-foundation");
   mk(book, `docs/${SEAT.constructs}/b.md`, `# B\n\n${ruleSentence}`);
-  mk(book, "spn.devex.repo.json", '{"type":"FOUNDATION","name":"spn-foundation","config":null}');
+  mk(book, "spn.devex.repo.json", '{"mtype":"FOUNDATION","name":"spn-foundation"}');
   const marketplace = join(ws, "spn-claude-marketplace");
-  mk(marketplace, "spn.devex.repo.json", '{"type":"GENERAL","name":"m","config":null}');
+  mk(marketplace, "spn.devex.repo.json", '{"mtype":"GENERAL","name":"m"}');
   mk(marketplace, `docs/${SEAT.constructs}/a.md`, "# A\n\nIt cites RULE.SUPPORT.SURFACE.075 and RULE.SUPPORT.SURFACE.999.\n");
   WORKSPACE = ws;
   const crossOut = run(marketplace);
@@ -135,9 +135,9 @@ one("an RD id is reported, whatever the workspace holds", run(retired).includes(
   const ws = join(BASE, "marked");
   const book = join(ws, "spn-foundation");
   mk(book, `docs/${SEAT.constructs}/b.md`, "# B\n\n## Marked\n\nA rule MUST hold (rule RULE.SUPPORT.SURFACE.075 · MUST · short).\n\nA second MUST hold (rule RULE.SUPPORT.SURFACE.076).\n");
-  mk(book, "spn.devex.repo.json", '{"type":"FOUNDATION","name":"spn-foundation","config":null}');
+  mk(book, "spn.devex.repo.json", '{"mtype":"FOUNDATION","name":"spn-foundation"}');
   const marketplace = join(ws, "spn-claude-marketplace");
-  mk(marketplace, "spn.devex.repo.json", '{"type":"GENERAL","name":"m","config":null}');
+  mk(marketplace, "spn.devex.repo.json", '{"mtype":"GENERAL","name":"m"}');
   mk(marketplace, `docs/${SEAT.constructs}/a.md`, "# A\n\nIt cites RULE.SUPPORT.SURFACE.075.\n");
   WORKSPACE = ws;
   const markedOut = run(marketplace);
@@ -401,7 +401,7 @@ function typed(cwd, ...words) {
 const USAGE = "usage: spn-devex docs coherence check [<path>] [--finding <name>]\n";
 const repository = tree("repository",
   "# A page\n\nThis cites DEC.SUPPORT.GOV.999, which no row carries. It names the three kinds of page.\n");
-mk(repository, "spn.devex.repo.json", '{"type":"APPS","name":"t","config":null}');
+mk(repository, "spn.devex.repo.json", '{"mtype":"APPS","name":"t"}');
 mk(repository, `docs/${SEAT.constructs}/01-core/b.md`,
   "# B\n\nThis cites DEC.DEVEX.WORKSPACE.155, which the register carries, and DEC.SUPPORT.GOV.998, which it does not.\n");
 mk(repository, `docs/${SEAT.behaviors}/c.md`, "# C\n\nIt lists the four skills of the plugin.\n");

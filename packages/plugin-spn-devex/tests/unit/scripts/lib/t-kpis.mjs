@@ -34,11 +34,11 @@ console.log("\n=== RULE.DEVEX.WORKSPACE.623 — no package or no dataset gives n
   check("[MKT.SCRIPTS.750] [RULE.DEVEX.WORKSPACE.623] refused: a folder with no workspace repository has no catalogue, and the reason says so", kpiCatalogue(none) === null && /says `WORKSPACE`/.test(kpiCatalogueFault(none)));
   const bare = fresh();
   mkdirSync(join(bare, "spn-ws"), { recursive: true });
-  writeFileSync(join(bare, "spn-ws", "spn.devex.repo.json"), JSON.stringify({ type: "WORKSPACE" }));
+  writeFileSync(join(bare, "spn-ws", "spn.devex.repo.json"), JSON.stringify({ mtype: "WORKSPACE" }));
   check("[MKT.SCRIPTS.750] [RULE.DEVEX.WORKSPACE.623] refused: a workspace repository with no dataset has no catalogue", kpiCatalogue(bare) === null);
   const folder = fresh();
   mkdirSync(join(folder, "spn-ws", "data", "fixture-workspace"), { recursive: true });
-  writeFileSync(join(folder, "spn-ws", "spn.devex.repo.json"), JSON.stringify({ type: "WORKSPACE" }));
+  writeFileSync(join(folder, "spn-ws", "spn.devex.repo.json"), JSON.stringify({ mtype: "WORKSPACE" }));
   check("[MKT.SCRIPTS.750] [RULE.DEVEX.WORKSPACE.623] refused: a dataset folder with no `dataset.json` is no dataset", kpiCatalogue(folder) === null);
   const noPackage = fresh();
   writeCatalogue(noPackage, [{ code: "KPI.ACTIVATION" }]);
@@ -70,12 +70,9 @@ console.log("\n=== a dataset is found by the record type it defines, its code by
   dataset("spn-company", ["ORGANIZATION"]);
   dataset("spn-metrics", ["INSIGHTS_REPORT_RUN"]);
   dataset("spn-org", ["WORKSPACE_KPI", "WORKSPACE_REPO"]);
-  check("[MKT.SCRIPTS.750] passed: the workspace dataset is the one that defines WORKSPACE_KPI, whatever its code ends with", datasetDefining(root, "WORKSPACE_KPI", "-workspace") === "spn-org");
-  check("[MKT.SCRIPTS.750] passed: the insights dataset is the one that defines INSIGHTS_REPORT_RUN", datasetDefining(root, "INSIGHTS_REPORT_RUN", "-insights") === "spn-metrics");
-  const old = fresh();
-  mkdirSync(join(old, "acme-workspace", "records"), { recursive: true });
-  check("[MKT.SCRIPTS.750] passed: where none defines it, a folder named before codes by level is found by its suffix", datasetDefining(old, "WORKSPACE_KPI", "-workspace") === "acme-workspace");
-  check("[MKT.SCRIPTS.750] refused: no folder defines it or carries the suffix", datasetDefining(root, "WORKSTREAMS_PART", "-workstreams") === null);
+  check("[MKT.SCRIPTS.750] passed: the workspace dataset is the one that defines WORKSPACE_KPI, whatever its code ends with", datasetDefining(root, "WORKSPACE_KPI") === "spn-org");
+  check("[MKT.SCRIPTS.750] passed: the insights dataset is the one that defines INSIGHTS_REPORT_RUN", datasetDefining(root, "INSIGHTS_REPORT_RUN") === "spn-metrics");
+  check("[MKT.SCRIPTS.750] refused: no folder defines it, and a folder name alone finds nothing", datasetDefining(root, "WORKSTREAMS_PART") === null);
 }
 
 console.log(failed ? `\n  ${failed} FAILED` : `\n  all ${n} passed`);

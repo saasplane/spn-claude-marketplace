@@ -11,7 +11,7 @@ let failed = 0;
 let total = 0;
 const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
-const root = workspace("todo-list", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) });
+const root = workspace("todo-list", { "devex/spn.devex.repo.json": JSON.stringify({ mtype: "DEVEX" }) });
 const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
 const put = (type, record) => { mkdirSync(join(records, `workstreams-${type}`), { recursive: true }); writeFileSync(join(records, `workstreams-${type}`, `${record.id}.json`), JSON.stringify({ isActive: true, ...record })); };
 const step = (kind, text, status = "TODO") => ({ text, kind, status, by: null, at: null, proof: null });

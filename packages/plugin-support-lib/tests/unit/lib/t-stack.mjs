@@ -28,16 +28,16 @@ const repo = (name, manifest) => {
 console.log("=== stackOf — the claim sits in the repository's own manifest");
 
 same("a stack is lowercased from the declaration's own spelling",
-  stackOf(repo("declares", JSON.stringify({ type: "APPS", config: { mtype: "APPS", stack: "TS" } }))), "ts");
-same("a manifest with no config answers null", stackOf(repo("no-config", JSON.stringify({ type: "APPS" }))), null);
-same("a config with no stack answers null", stackOf(repo("no-stack", JSON.stringify({ config: { mtype: "GENERAL" } }))), null);
-same("an empty stack answers null", stackOf(repo("empty-stack", JSON.stringify({ config: { stack: "" } }))), null);
+  stackOf(repo("declares", JSON.stringify({ mtype: "APPS", stack: "TS" }))), "ts");
+same("a manifest with no stack answers null", stackOf(repo("no-config", JSON.stringify({ mtype: "APPS" }))), null);
+same("the removed `config` body is not read", stackOf(repo("no-stack", JSON.stringify({ mtype: "APPS", config: { stack: "TS" } }))), null);
+same("an empty stack answers null", stackOf(repo("empty-stack", JSON.stringify({ stack: "" }))), null);
 same("a manifest that is not JSON answers null, never a throw", stackOf(repo("broken", "{ not json")), null);
 same("the walk stops at the first manifest, so a nearer one without a stack hides a farther one",
   (() => {
-    const inner = repo("outer", JSON.stringify({ config: { stack: "TS" } }));
+    const inner = repo("outer", JSON.stringify({ stack: "TS" }));
     mkdirSync(join(root, "outer", "apps", "web", "nested"), { recursive: true });
-    writeFileSync(join(root, "outer", "apps", "web", "spn.devex.repo.json"), JSON.stringify({ config: {} }));
+    writeFileSync(join(root, "outer", "apps", "web", "spn.devex.repo.json"), JSON.stringify({ mtype: "GENERAL" }));
     return stackOf(inner);
   })(), null);
 same("a path inside no repository answers null", stackOf(join(root, "outside", "a.tsx")), null);

@@ -30,10 +30,10 @@ const repo = (files) => {
   return root;
 };
 
-const APPS = { "spn.devex.repo.json": '{"type":"APPS","config":{"mtype":"APPS","stack":"TS"}}' };
+const APPS = { "spn.devex.repo.json": '{"mtype":"APPS","stack":"TS"}' };
 const node = (dir, kind) => ({
   [`${dir}/package.json`]: `{"name":"${dir.split("/").pop()}"}`,
-  [`${dir}/spn.apps.kind.json`]: `{"kind":"${kind}","config":{"mtype":"${kind}"}}`,
+  [`${dir}/spn.apps.kind.json`]: `{"mtype":"${kind}"}`,
 });
 /** A construct seat file and its rows, at `01-core/<name>.md`. */
 const construct = (name, ...rows) => ({
@@ -433,7 +433,7 @@ console.log("=== coverage measure — the answer as a whole");
 }
 
 {
-  const root = repo({ "spn.devex.repo.json": '{"type":"FOUNDATION","config":{"mtype":"FOUNDATION"}}' });
+  const root = repo({ "spn.devex.repo.json": '{"mtype":"FOUNDATION"}' });
   const result = json(root);
   ok("a foundation repository is answered with an absence, not with zeros", result.absence !== null && result.repositoryLevel === null, JSON.stringify(result));
 }
@@ -487,7 +487,7 @@ console.log("=== coverage measure — packages each world declares");
 
 {
   const root = repo({
-    "spn.devex.repo.json": '{"type":"INFRA"}',
+    "spn.devex.repo.json": '{"mtype":"INFRA"}',
     "packages/infra-organization/spn.infra.package.json": '{"type":"ORGANIZATION"}',
     "packages/infra-organization/modules/network/main.tf": "# network\n",
     "packages/plugin-spn-x/src/.claude-plugin/plugin.json": '{"name":"spn-x"}',

@@ -193,14 +193,13 @@ function members(root: string): Array<[string, string]> {
 /** World, stack claim and infra pins — from the manifest, never from the folder name. */
 function lawOf(path: string): { world: string | null; stack: string | null; pins: string[] } {
   const manifest = readJson(join(path, "spn.devex.repo.json")) ?? {};
-  const config = manifest.config ?? {};
   const pins: string[] = [];
   for (const [role, key] of [["org", "organization"], ["plt", "platform"]]) {
-    const entry = (config.infra ?? {})[key] ?? {};
+    const entry = (manifest.infra ?? {})[key] ?? {};
     if (!entry.package) continue;
     pins.push(`${role} ${basename(entry.package)}@${entry.version || "path"}`);
   }
-  return { world: manifest.type ?? null, stack: config.stack ?? null, pins };
+  return { world: manifest.mtype ?? null, stack: manifest.stack ?? null, pins };
 }
 
 function expectedPlugins(world: string | null): string[] {

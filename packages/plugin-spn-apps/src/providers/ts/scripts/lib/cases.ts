@@ -32,7 +32,7 @@ function kindAbove(file: string, root: string): string | null {
   while (here.startsWith(root)) {
     const text = read(join(here, "spn.apps.kind.json"));
     if (text !== null) {
-      try { return (JSON.parse(text) as { kind?: string }).kind ?? null; } catch { return null; }
+      try { return (JSON.parse(text) as { mtype?: string }).mtype ?? null; } catch { return null; }
     }
     const up = dirname(here);
     if (up === here) break;

@@ -19,7 +19,7 @@ process.on("exit", () => rmSync(BASE, { recursive: true, force: true }));
 function repo(name, type, scripts) {
   const dir = join(BASE, name);
   mkdirSync(join(dir, "packages", "a"), { recursive: true });
-  writeFileSync(join(dir, "spn.devex.repo.json"), JSON.stringify({ type }));
+  writeFileSync(join(dir, "spn.devex.repo.json"), JSON.stringify({ mtype: type }));
   if (scripts) writeFileSync(join(dir, "package.json"), JSON.stringify({ scripts }));
   return dir;
 }

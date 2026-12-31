@@ -29,10 +29,10 @@ const repo = (files) => {
   return root;
 };
 
-const APPS = { "spn.devex.repo.json": '{"type":"APPS","config":{"mtype":"APPS","stack":"TS"}}' };
+const APPS = { "spn.devex.repo.json": '{"mtype":"APPS","stack":"TS"}' };
 const node = (dir, kind) => ({
   [`${dir}/package.json`]: `{"name":"${dir.split("/").pop()}"}`,
-  [`${dir}/spn.apps.kind.json`]: `{"kind":"${kind}","config":{"mtype":"${kind}"}}`,
+  [`${dir}/spn.apps.kind.json`]: `{"mtype":"${kind}"}`,
 });
 const register = (...rows) => ({
   [`docs/${SEAT.behaviors}/iam.md`]: [
@@ -294,7 +294,7 @@ console.log("\n=== behaviour-coverage — a MANUAL row counts in none of the num
 console.log("\n=== behaviour-coverage — an absence, and the same bytes twice");
 
 {
-  const root = repo({ "spn.devex.repo.json": '{"type":"FOUNDATION","config":{"mtype":"FOUNDATION"}}', ...register(["FDN.LOGIN.01", "UNIT", "PLANNED"]) });
+  const root = repo({ "spn.devex.repo.json": '{"mtype":"FOUNDATION"}', ...register(["FDN.LOGIN.01", "UNIT", "PLANNED"]) });
   const result = json(root);
   ok("[MKT.SCRIPTS.56] a foundation repository gets an absence and no report", result.absence !== null && result.report === null && result.rows.length === 0, JSON.stringify(result).slice(0, 200));
 }

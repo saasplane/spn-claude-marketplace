@@ -11,56 +11,9 @@
       "mediaFieldCode": null,
       "sortFieldCode": null
     },
-    "fields": [
-      {
-        "field": {
-          "mtype": "TEXT",
-          "code": "login",
-          "label": "Login",
-          "shortLabel": null,
-          "info": null,
-          "description": null,
-          "isRequired": true,
-          "requiredMessage": null,
-          "placeholder": null,
-          "defaultValue": null,
-          "control": "INPUT",
-          "minLength": null,
-          "maxLength": null,
-          "pattern": null,
-          "patternMessage": null
-        },
-        "filter": null,
-        "isSortable": true,
-        "isDisplayed": true,
-        "groupName": null,
-        "isActive": true
-      },
-      {
-        "field": {
-          "mtype": "TEXT",
-          "code": "name",
-          "label": "Name",
-          "shortLabel": null,
-          "info": null,
-          "description": null,
-          "isRequired": true,
-          "requiredMessage": null,
-          "placeholder": null,
-          "defaultValue": null,
-          "control": "INPUT",
-          "minLength": null,
-          "maxLength": null,
-          "pattern": null,
-          "patternMessage": null
-        },
-        "filter": null,
-        "isSortable": true,
-        "isDisplayed": true,
-        "groupName": null,
-        "isActive": true
-      }
-    ]
+    "fields": [],
+    "mtype": "CONTRACT",
+    "contract": "SPDSTWorkspacePerson"
   },
   {
     "code": "WORKSPACE_KPI",

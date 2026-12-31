@@ -144,7 +144,7 @@ function testKindOf(folder: string): TestKind | null {
   for (let at = folder; ; at = dirname(at)) {
     const manifest = join(at, "spn.apps.kind.json");
     if (existsSync(manifest)) {
-      const kind = (JSON.parse(readFileSync(manifest, "utf8")) as { kind?: unknown }).kind;
+      const kind = (JSON.parse(readFileSync(manifest, "utf8")) as { mtype?: unknown }).mtype;
       return kind === "MODULE_WEB" ? "UNIT" : kind === "APP_WEB" ? "COMPONENT" : null;
     }
     if (dirname(at) === at) return null;

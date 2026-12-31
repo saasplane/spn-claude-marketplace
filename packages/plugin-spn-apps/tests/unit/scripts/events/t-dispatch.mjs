@@ -68,11 +68,11 @@ function one(label, { root, input, expect, says }) {
   if (!ok) console.log(`        got: ${reason.slice(0, 260)}`);
 }
 
-// THE MANIFEST IS THE REAL SHAPE, because the gate reads `config.stack` from it to decide which
+// THE MANIFEST IS THE REAL SHAPE, because the gate reads the root `stack` from it to decide which
 // provider answers. The fixture carried a shape no repository has ever written — `world` and
 // `stacks[]` — and nothing noticed while no code read it.
-const REPO = { "spn.devex.repo.json": '{"type":"APPS","name":"Probe","config":{"mtype":"APPS","stack":"TS"}}\n' };
-const APP = { "apps/api/spn.apps.kind.json": '{"kind":"APP_SERVER","config":null}\n' };
+const REPO = { "spn.devex.repo.json": '{"mtype":"APPS","name":"Probe","stack":"TS"}\n' };
+const APP = { "apps/api/spn.apps.kind.json": '{"mtype":"APP_SERVER"}\n' };
 
 console.log("=== dispatcher — each refusal still arrives");
 

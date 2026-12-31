@@ -83,7 +83,7 @@ console.log("\n=== plugin paths — the action is a word, and a narrow path read
   writeFileSync(join(sibling, "src", ".claude-plugin", "plugin.json"), '{"name":"spn-sibling"}\n', "utf8");
   mkdirSync(join(sibling, "src", "skills", "run"), { recursive: true });
   writeFileSync(join(sibling, "src", "skills", "run", "SKILL.md"), 'node "${CLAUDE_PLUGIN_ROOT}"/scripts/tools/third-ghost.ts\n', "utf8");
-  writeFileSync(join(root, "spn.devex.repo.json"), '{"type":"GENERAL","config":null}\n', "utf8");
+  writeFileSync(join(root, "spn.devex.repo.json"), '{"mtype":"GENERAL"}\n', "utf8");
   try {
     const USAGE = "usage: spn-devex plugin paths check [<path>]\n";
     const none = typed(root);

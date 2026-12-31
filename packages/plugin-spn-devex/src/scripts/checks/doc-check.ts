@@ -1384,7 +1384,7 @@ export function rows(text: string): [Finding[], Metrics] {
 // ---------------------------------------------------------------------------- kinds and templates
 
 // How a stack spells a scaffold template. A stack DERIVES from the repo's own claim — `spn.devex.repo.json`
-// `config.stack`. Nothing here may assume one stack: `.tmpl` and `dot-` are TypeScript's, and the
+// `stack`. Nothing here may assume one stack: `.tmpl` and `dot-` are TypeScript's, and the
 // `dot-` reason is npm's alone. This table READS the declaration and never authors it (RULE.SUPPORT.APPS.077).
 const STACK_TEMPLATES: Record<string, { suffixes: string[]; dotPrefix: string | null }> = {
   TS: { suffixes: [".tmpl"], dotPrefix: "dot-" },
@@ -1402,7 +1402,7 @@ export function stackOf(path: string): string | null {
     const manifest = join(folder, "spn.devex.repo.json");
     if (exists(manifest)) {
       let claim: string | null = null;
-      try { claim = (JSON.parse(read(manifest))?.config ?? {})?.stack ?? null; } catch { claim = null; }
+      try { claim = JSON.parse(read(manifest))?.stack ?? null; } catch { claim = null; }
       stackCache.set(folder, claim);
       return claim;
     }

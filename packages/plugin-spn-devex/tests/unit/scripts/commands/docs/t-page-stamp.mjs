@@ -19,7 +19,7 @@ function repo(files) {
   made += 1;
   const root = join(BASE, `r${made}`);
   mkdirSync(root, { recursive: true });
-  writeFileSync(join(root, "spn.devex.repo.json"), JSON.stringify({ type: "APPS", name: "t", config: null }));
+  writeFileSync(join(root, "spn.devex.repo.json"), JSON.stringify({ mtype: "APPS", name: "t" }));
   for (const [path, text] of Object.entries(files)) {
     const full = join(root, path);
     mkdirSync(dirname(full), { recursive: true });

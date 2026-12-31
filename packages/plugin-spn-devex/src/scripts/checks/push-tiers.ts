@@ -168,11 +168,11 @@ export function nodeKindOf(folder: string): { manifest: string; kind: string } |
   if (!manifest) return null;
   try {
     if (manifest === "spn.apps.kind.json") {
-      const kind = JSON.parse(read(join(folder, manifest))).kind;
+      const kind = JSON.parse(read(join(folder, manifest))).mtype;
       return typeof kind === "string" ? { manifest, kind } : null;
     }
     const estate = JSON.parse(read(join(folder, "src", "spn.infra.estate.json")));
-    const kind = estate.type ?? estate.config?.mtype;
+    const kind = estate.mtype;
     return typeof kind === "string" ? { manifest, kind } : null;
   } catch { return null; }
 }
@@ -200,9 +200,9 @@ export function nodeOf(top: string, path: string): { folder: string; manifest: s
 export function owedTiers(top: string, folder: string, manifest: string): Tier[] {
   const node = join(top, folder);
   try {
-    if (manifest === "spn.apps.kind.json") return APPS_OWES[JSON.parse(read(join(node, manifest))).kind] ?? [];
+    if (manifest === "spn.apps.kind.json") return APPS_OWES[JSON.parse(read(join(node, manifest))).mtype] ?? [];
     const estate = JSON.parse(read(join(node, "src", "spn.infra.estate.json")));
-    return INFRA_OWES[estate.type ?? estate.config?.mtype] ?? [];
+    return INFRA_OWES[estate.mtype] ?? [];
   } catch { return []; }
 }
 
@@ -268,7 +268,7 @@ function refusalOf(runFile: string, tier: Tier, content: string, hasCase: boolea
 
 /** The stack the repository's `spn.devex.repo.json` claims, or null. */
 export function stackOf(top: string): string | null {
-  try { return JSON.parse(read(join(top, "spn.devex.repo.json"))).config?.stack ?? null; } catch { return null; }
+  try { return JSON.parse(read(join(top, "spn.devex.repo.json"))).stack ?? null; } catch { return null; }
 }
 
 /** How many paths one Prettier call takes, so a large push stays under the argument limit. */
@@ -279,7 +279,7 @@ export type FormatFinding = { files: string[] } | { missing: true } | null;
 
 /**
  * The files of one push that the repository's own Prettier refuses. A push of a TypeScript repository
- * (`config.stack` of `spn.devex.repo.json` is `TS`) is checked for the added or modified files that sit in a node. Prettier
+ * (`stack` of `spn.devex.repo.json` is `TS`) is checked for the added or modified files that sit in a node. Prettier
  * is the repository's pinned `node_modules/.bin/prettier`, run from the repository root so its `.prettierignore`
  * applies, as `prettier --check --ignore-unknown`; it writes nothing. A push that changes no such file is not
  * checked, and one that does while Prettier is not installed is refused.

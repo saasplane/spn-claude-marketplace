@@ -163,7 +163,7 @@ export function owningApp(path: string, root: string): string | null {
     const text = read(join(here, "spn.apps.kind.json"));
     if (text !== null) {
       try {
-        const kind = (JSON.parse(text) as { kind?: string }).kind ?? "";
+        const kind = (JSON.parse(text) as { mtype?: string }).mtype ?? "";
         if (kind.startsWith("APP_")) found = here;
       } catch { /* a manifest that will not parse names no kind */ }
     }
@@ -223,7 +223,7 @@ export function kindOf(path: string, root: string | null): string | null {
   if (!node) return null;
   const text = read(join(node, "spn.apps.kind.json"));
   if (text === null) return null;
-  try { return (JSON.parse(text) as { kind?: string }).kind ?? null; } catch { return null; }
+  try { return (JSON.parse(text) as { mtype?: string }).mtype ?? null; } catch { return null; }
 }
 
 export function checkRouteE2e(path: string, source: string, added: string | null): string[] {

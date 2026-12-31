@@ -456,11 +456,11 @@ const wsDir = (spec) => {
   const root = mkdtempSync(join(tmpdir(), "go-map-"));
   const put = (path, body) => { mkdirSync(join(root, path, ".."), { recursive: true }); writeFileSync(join(root, path), typeof body === "string" ? body : JSON.stringify(body)); };
   for (const [repo, one] of Object.entries(spec)) {
-    put(`${repo}/spn.devex.repo.json`, one.manifest ?? { type: one.type, config: { ...(one.stack ? { stack: one.stack } : {}), ...(one.infra ? { infra: one.infra } : {}) } });
+    put(`${repo}/spn.devex.repo.json`, one.manifest ?? { mtype: one.mtype, ...(one.stack ? { stack: one.stack } : {}), ...(one.infra ? { infra: one.infra } : {}) });
     put(`${repo}/package.json`, { name: one.name ?? repo, dependencies: one.deps ?? {} });
     for (const [folder, node] of Object.entries(one.nodes ?? {})) {
-      put(`${repo}/${folder}/${node.manifest ?? "spn.apps.kind.json"}`, node.manifest === "spn.infra.package.json" ? { name: node.name } : { kind: node.kind });
-      if (node.estate) put(`${repo}/${folder}/src/spn.infra.estate.json`, { type: node.estate });
+      put(`${repo}/${folder}/${node.manifest ?? "spn.apps.kind.json"}`, node.manifest === "spn.infra.package.json" ? { name: node.name } : { mtype: node.mtype });
+      if (node.estate) put(`${repo}/${folder}/src/spn.infra.estate.json`, { mtype: node.estate });
       put(`${repo}/${folder}/package.json`, { name: node.name });
     }
     if (one.restates) put(`${repo}/packages/plugin/refs/a.md`, `<!-- spn:plugin ${JSON.stringify({ type: "REFERENCE", restates: { docs: one.restates.map((path) => ({ path })) } })} -->\n`);
@@ -471,20 +471,20 @@ const before = (order, a, b) => order.indexOf(a) >= 0 && order.indexOf(a) < orde
 const estateNode = (name, estate) => ({ manifest: "spn.infra.package.json", name, estate });
 
 const saasplane = workspaceMapOf(wsDir({
-  "spn-foundation": { type: "FOUNDATION" },
-  "spn-claude-marketplace": { type: "GENERAL", restates: ["spn-foundation/docs/a.md"] },
-  "spn-infra": { type: "INFRA", nodes: { "packages/infra-organization": estateNode("@spn/infra-organization", "ORGANIZATION"), "packages/infra-platform-dmo": estateNode("@spn/infra-platform-dmo", "PLATFORM"), "packages/infra-platform-lpd": estateNode("@spn/infra-platform-lpd", "PLATFORM") } },
-  "spn-support-ts": { type: "APPS", stack: "TS", infra: { organization: { package: "../spn-infra/packages/infra-organization" } }, nodes: { "packages/support-contract-ts": { kind: "SUPPORT_UNIVERSAL", name: "@saasplane/support-contract-ts" } } },
-  "spn-platform-ts": { type: "APPS", stack: "TS", infra: { organization: { package: "@spn/infra-organization" }, platform: { package: "@spn/infra-platform-dmo" } }, deps: { "@saasplane/support-contract-ts": "1" }, nodes: { "apps/api": { kind: "APP_SERVER", name: "api" } } },
-  "spn-launchpad-ts": { type: "APPS", stack: "TS", infra: { organization: { package: "../spn-infra/packages/infra-organization" }, platform: { package: "@spn/infra-platform-lpd" } }, nodes: { "apps/api": { kind: "APP_SERVER", name: "lpd-api" } } },
+  "spn-foundation": { mtype: "FOUNDATION" },
+  "spn-claude-marketplace": { mtype: "GENERAL", restates: ["spn-foundation/docs/a.md"] },
+  "spn-infra": { mtype: "INFRA", nodes: { "packages/infra-organization": estateNode("@spn/infra-organization", "ORGANIZATION"), "packages/infra-platform-dmo": estateNode("@spn/infra-platform-dmo", "PLATFORM"), "packages/infra-platform-lpd": estateNode("@spn/infra-platform-lpd", "PLATFORM") } },
+  "spn-support-ts": { mtype: "APPS", stack: "TS", infra: { organization: { package: "../spn-infra/packages/infra-organization" } }, nodes: { "packages/support-contract-ts": { mtype: "SUPPORT_UNIVERSAL", name: "@saasplane/support-contract-ts" } } },
+  "spn-platform-ts": { mtype: "APPS", stack: "TS", infra: { organization: { package: "@spn/infra-organization" }, platform: { package: "@spn/infra-platform-dmo" } }, deps: { "@saasplane/support-contract-ts": "1" }, nodes: { "apps/api": { mtype: "APP_SERVER", name: "api" } } },
+  "spn-launchpad-ts": { mtype: "APPS", stack: "TS", infra: { organization: { package: "../spn-infra/packages/infra-organization" }, platform: { package: "@spn/infra-platform-lpd" } }, nodes: { "apps/api": { mtype: "APP_SERVER", name: "lpd-api" } } },
 }));
 
 const partner = workspaceMapOf(wsDir({
-  "z-book": { type: "FOUNDATION" },
-  "a-platform": { type: "APPS", stack: "TS", infra: { organization: { package: "@spn/infra-organization" } }, deps: { "@acme/libs": "1", "@spn/support-contract-ts": "1" }, nodes: { "apps/api": { kind: "APP_SERVER", name: "acme-api" } } },
-  "z-libs": { type: "APPS", stack: "TS", name: "@acme/libs", deps: { "@spn/support-core-ts": "1" }, nodes: { "packages/core": { kind: "SUPPORT_UNIVERSAL", name: "@acme/libs-core" } } },
-  "a-estate": { type: "INFRA", deps: { "@acme/infra-support": "1" }, nodes: { "packages/org": estateNode("@acme/infra-org", "ORGANIZATION") } },
-  "z-infra-support": { type: "INFRA", name: "@acme/infra-support", nodes: { "packages/s": estateNode("@acme/infra-s", "SUPPORT") } },
+  "z-book": { mtype: "FOUNDATION" },
+  "a-platform": { mtype: "APPS", stack: "TS", infra: { organization: { package: "@spn/infra-organization" } }, deps: { "@acme/libs": "1", "@spn/support-contract-ts": "1" }, nodes: { "apps/api": { mtype: "APP_SERVER", name: "acme-api" } } },
+  "z-libs": { mtype: "APPS", stack: "TS", name: "@acme/libs", deps: { "@spn/support-core-ts": "1" }, nodes: { "packages/core": { mtype: "SUPPORT_UNIVERSAL", name: "@acme/libs-core" } } },
+  "a-estate": { mtype: "INFRA", deps: { "@acme/infra-support": "1" }, nodes: { "packages/org": estateNode("@acme/infra-org", "ORGANIZATION") } },
+  "z-infra-support": { mtype: "INFRA", name: "@acme/infra-support", nodes: { "packages/s": estateNode("@acme/infra-s", "SUPPORT") } },
 }));
 const pass = (id, kinds, after = [], extra = {}) => ({ id, title: id, kinds, proof: "p", after, runsWith: null, waitsOn: null, ...extra });
 const appsPasses = [pass("book", ["book"]), pass("pins", ["pins"], ["book"]), pass("server-source", ["SUPPORT_SERVER", "APP_SERVER"], ["pins"]), pass("client", ["CLIENT_API"], ["server-source"]),
@@ -511,23 +511,23 @@ same("[MKT.SCRIPTS.564] a pin on a SaaS Plane package is a registry pin: no pins
   [false, true, true]);
 
 const improving = workspaceMapOf(wsDir({
-  "spn-foundation": { type: "FOUNDATION" },
-  "aa-apps": { type: "APPS", stack: "TS" },
-  "zz-plugins": { type: "CLAUDE_MARKETPLACE", restates: ["spn-foundation/docs/a.md"] },
+  "spn-foundation": { mtype: "FOUNDATION" },
+  "aa-apps": { mtype: "APPS", stack: "TS" },
+  "zz-plugins": { mtype: "CLAUDE_MARKETPLACE", restates: ["spn-foundation/docs/a.md"] },
 }));
 same("[MKT.SCRIPTS.801] [RULE.DEVEX.WORKSPACE.784] the plugins' repository goes right after the foundation, ahead of a repository its folder name would put first", improving.order, ["spn-foundation", "zz-plugins", "aa-apps"]);
 
 const clients = workspaceMapOf(wsDir({
-  "svc-a": { type: "APPS", stack: "TS", deps: { "@x/b-client": "1", "@spn/client-sample-api-ts": "1" } },
-  "svc-b": { type: "APPS", stack: "TS", deps: { "@x/c-client": "1" }, nodes: { "packages/client": { kind: "CLIENT_API", name: "@x/b-client" } } },
-  "svc-c": { type: "APPS", stack: "TS", nodes: { "packages/client": { kind: "CLIENT_API", name: "@x/c-client" } } },
+  "svc-a": { mtype: "APPS", stack: "TS", deps: { "@x/b-client": "1", "@spn/client-sample-api-ts": "1" } },
+  "svc-b": { mtype: "APPS", stack: "TS", deps: { "@x/c-client": "1" }, nodes: { "packages/client": { mtype: "CLIENT_API", name: "@x/b-client" } } },
+  "svc-c": { mtype: "APPS", stack: "TS", nodes: { "packages/client": { mtype: "CLIENT_API", name: "@x/c-client" } } },
 }));
 same("[MKT.SCRIPTS.565] services pinning each other's clients are ordered by the pins, the one that is pinned first", clients.order, ["svc-c", "svc-b", "svc-a"]);
 same("[MKT.SCRIPTS.565] a package the workspace does not hold is a pin, not a wait", clients.repos.find((one) => one.repo === "svc-a").consumes.map((edge) => edge.repo), ["svc-b"]);
 
-const broken = workspaceMapOf(wsDir({ "spn-foundation": { type: "FOUNDATION" }, broken: { manifest: { name: "x" } } }));
-same("[MKT.SCRIPTS.566] a folder whose spn.devex.repo.json has no readable type is unplaced, with its reason, and is not in the order",
-  [broken.unplaced, broken.order, broken.repos.find((one) => one.repo === "broken").unread], [["broken"], ["spn-foundation"], "spn.devex.repo.json has no type"]);
+const broken = workspaceMapOf(wsDir({ "spn-foundation": { mtype: "FOUNDATION" }, broken: { manifest: { name: "x" } } }));
+same("[MKT.SCRIPTS.566] a folder whose spn.devex.repo.json has no readable mtype is unplaced, with its reason, and is not in the order",
+  [broken.unplaced, broken.order, broken.repos.find((one) => one.repo === "broken").unread], [["broken"], ["spn-foundation"], "spn.devex.repo.json has no mtype"]);
 const brokenGo = deriveGo([{ arc: "N1", sheet: mapSheet([mapEntry("E1", "broken:src/a.ts"), mapEntry("E2", "spn-foundation:docs/a.md")], ["broken"]) }], { map: broken, passes: () => appsPasses });
 same("[MKT.SCRIPTS.566] deriveGo names the unplaced repository and plans no part for it", [brokenGo.unplaced, brokenGo.parts.some((one) => one.repo === "broken")], [["broken"], false]);
 

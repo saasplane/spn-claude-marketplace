@@ -8,7 +8,7 @@ let failed = 0;
 let total = 0;
 const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
-const root = workspace("go-records", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) });
+const root = workspace("go-records", { "devex/spn.devex.repo.json": JSON.stringify({ mtype: "DEVEX" }) });
 const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
 // Each record type's folder is its code in lowercase with dashes, as the dataset derives it.
 const folderOf = (type) => `workstreams-${type}`;

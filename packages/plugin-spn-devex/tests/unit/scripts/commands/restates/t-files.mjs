@@ -192,7 +192,7 @@ console.log("\n=== restates files — the action is a word, and both actions nee
   // took it for the book would find no book and change nothing.
   const here = join(BASE, "a-repository");
   mkdirSync(here, { recursive: true });
-  writeFileSync(join(here, "spn.devex.repo.json"), '{"type":"GENERAL","config":null}\n', "utf8");
+  writeFileSync(join(here, "spn.devex.repo.json"), '{"mtype":"GENERAL"}\n', "utf8");
   const { book } = pair(BOOK, {});
   const USAGE = "usage: spn-devex restates files check <book>\n       spn-devex restates files write <book>\n";
 

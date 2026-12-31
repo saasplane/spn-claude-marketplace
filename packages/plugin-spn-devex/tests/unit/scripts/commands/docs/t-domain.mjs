@@ -18,7 +18,7 @@ function book(extra = {}) {
   const root = join(BASE, `w${made}`);
   const repo = join(root, "bookrepo");
   const files = {
-    "spn.devex.repo.json": JSON.stringify({ type: "GENERAL", name: "t", config: null }),
+    "spn.devex.repo.json": JSON.stringify({ mtype: "GENERAL", name: "t" }),
     "docs/02-constructs/README.md": "## Overview\n\nThe domains.\n",
     "docs/02-constructs/01-core/README.md": "<!-- spn:doc\n{\"id\":\"core\",\"title\":\"Core\"}\n-->\n\n## Overview\n\nSee [boot](01-boot.md) and [the part](02-sub/01-a.md).\n",
     "docs/02-constructs/01-core/01-boot.md": "# Boot\n\nSee [a](02-sub/01-a.md), [the row](../../03-behaviors/01-core/01-boot.md) and [up](../README.md#top).\n",

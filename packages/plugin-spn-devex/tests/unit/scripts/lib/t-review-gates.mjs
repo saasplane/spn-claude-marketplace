@@ -106,7 +106,7 @@ ok("a rule id alone is not a neighbour", checkProposalMarks(`${GOOD}| New | A ca
 const SETTINGS = '```json\n{ "identity": {}, "look": {}, "serving": {}, "guard": {} }\n```';
 ok("a settings-shaped block with no real file cited gets the note", checkShownFile(`The settings would be:\n${SETTINGS}\n`)[0]?.message.includes("rules show --path"));
 ok("the same block passes beside the real file it follows", checkShownFile(`Following packages/support-ts/src/contract/states/site/site-settings.ts:12:\n${SETTINGS}\n`).length === 0);
-ok("a node manifest, a repository manifest and a contract state are known shapes", checkShownFile('```json\n{ "kind": "MODULE_SERVER", "config": null }\n```').length === 1 && checkShownFile('```json\n{ "type": "APPS" }\n```').length === 1 && checkShownFile("```ts\nexport interface SPOrderState { id: string }\n```").length === 1);
+ok("a node manifest, a repository manifest and a contract state are known shapes", checkShownFile('```json\n{ "mtype": "MODULE_SERVER", "name": "Orders" }\n```').length === 1 && checkShownFile('```json\n{ "mtype": "APPS" }\n```').length === 1 && checkShownFile("```ts\nexport interface SPOrderState { id: string }\n```").length === 1);
 ok("a block of no known kind says nothing, and a path inside the fence alone is no citation", checkShownFile('```json\n{ "a": 1 }\n```').length === 0 && checkShownFile('```json\n{ "identity": 1, "look": 1, "serving": 1, "note": "packages/x/y.json" }\n```').length === 1);
 ok("a reply with no block says nothing", checkShownFile("Plain words about identity and look.").length === 0);
 

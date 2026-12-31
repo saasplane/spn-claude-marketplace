@@ -27,7 +27,7 @@ function repo(files, { type = "APPS" } = {}) {
   made += 1;
   const root = join(BASE, `r${made}`);
   mkdirSync(root, { recursive: true });
-  writeFileSync(join(root, "spn.devex.repo.json"), JSON.stringify({ type, name: "t", config: null }));
+  writeFileSync(join(root, "spn.devex.repo.json"), JSON.stringify({ mtype: type, name: "t" }));
   for (const [path, text] of Object.entries(files)) {
     const full = join(root, path);
     mkdirSync(dirname(full), { recursive: true });
@@ -73,7 +73,7 @@ function one(name, got, want) {
 const has = (s) => (got) => String(got).includes(s);
 const lacks = (s) => (got) => !String(got).includes(s);
 
-const kind = JSON.stringify({ kind: "MODULE_SERVER", name: "Pkg", config: { code: "pkg" } });
+const kind = JSON.stringify({ mtype: "MODULE_SERVER", name: "Pkg", code: "pkg" });
 // The people table, `01-purpose/03-who.md`. An actor is a ROLE unless it is written `[KIND] name`.
 const PEOPLE = `docs/${SEAT.purpose}/03-who.md`;
 const personas = (actors) => doc(

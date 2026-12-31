@@ -47,10 +47,10 @@ const GIT = (cwd, ...args) => execFileSync("git", ["-C", cwd, "-c", "user.name=T
 
 // ---------------------------------------------------------------------------- the repository
 
-const APPS = { "spn.devex.repo.json": '{"type":"APPS","config":{"mtype":"APPS","stack":"TS"}}' };
+const APPS = { "spn.devex.repo.json": '{"mtype":"APPS","stack":"TS"}' };
 const node = (dir, kind) => ({
   [`${dir}/package.json`]: `{"name":"${dir.split("/").pop()}"}`,
-  [`${dir}/spn.apps.kind.json`]: `{"kind":"${kind}","config":{"mtype":"${kind}"}}`,
+  [`${dir}/spn.apps.kind.json`]: `{"mtype":"${kind}"}`,
 });
 const HEAD = ["| Id | Who | Does | Sees | Type | Tier | Status | Updated at |", "| --- | --- | --- | --- | --- | --- | --- | --- |"];
 const rowsAt = (path, ...rows) => ({
@@ -120,8 +120,10 @@ const world = ({ listed = ["spn-sample-ts"], siblings = { "spn-sample-ts": sampl
   const workspace = join(parent, "spn-ws");
   mkdirSync(workspace);
   write(workspace, {
-    "spn.devex.repo.json": JSON.stringify({ type: type, config: { mtype: type, org: "sample" } }),
+    "spn.devex.repo.json": JSON.stringify({ mtype: type, org: "sample" }),
     "data/datasets/sample-insights/dataset.json": JSON.stringify({ code: "sample-insights", name: "Sample insights" }),
+    // The insights dataset is found by the record type it defines, never by its folder's name.
+    "data/datasets/sample-insights/definitions.json": JSON.stringify([{ code: "INSIGHTS_REPORT_RUN", name: "Report run", description: null, isActive: true, mtype: "CONTRACT", contract: "SPDSTInsightsReportRun", layout: "LOG", partitionBy: null, item: null, fields: [] }]),
     // The organization model as the workspace's datasets hold it, read through Support's provider: each record type with its definition.
     ...organization(catalogue, company, kpis),
     ...(product === null ? { "docs/02-constructs/01-products/01-sample.md": PRODUCT(listed) } : product),
@@ -201,7 +203,7 @@ console.log("\n=== report refresh — write appends a report run for each family
     JSON.stringify(calls(w).map((one) => one.type)) === JSON.stringify(["INSIGHTS_REPORT_RUN", "INSIGHTS_REFRESH"])
       && calls(w).every((one) => one.dataset === "sample-insights" && one.count > 0), JSON.stringify(calls(w)));
   ok("[MKT.SCRIPTS.81] the command writes no file of its own: no `content/reports/`, and the dataset holds only the stand-in's records",
-    !existsSync(join(w.workspace, "content")) && tree(join(w.workspace, "data", "datasets", "sample-insights")).every((name) => name === "dataset.json" || name.endsWith("/applied.jsonl")), tree(w.workspace).join(" "));
+    !existsSync(join(w.workspace, "content")) && tree(join(w.workspace, "data", "datasets", "sample-insights")).every((name) => name === "dataset.json" || name === "definitions.json" || name.endsWith("/applied.jsonl")), tree(w.workspace).join(" "));
   ok("[MKT.SCRIPTS.817] the measures' catalogue, the teams, the products and the repositories are read from the workspace's records through Support's provider",
     !/! records:/.test(ran.out), ran.out);
   const runs = held(w.workspace, "INSIGHTS_REPORT_RUN");
@@ -366,7 +368,7 @@ console.log("\n=== report refresh — the product map and --repo");
 
 console.log("\n=== report refresh — a repo that owes no progress");
 {
-  const w = world({ siblings: { "spn-sample-ts": { "spn.devex.repo.json": '{"type":"FOUNDATION","config":{"mtype":"FOUNDATION"}}' } } });
+  const w = world({ siblings: { "spn-sample-ts": { "spn.devex.repo.json": '{"mtype":"FOUNDATION"}' } } });
   const ran = w.agent("write");
   const progress = reportRun(w.workspace, "spn-sample-ts", "PROGRESS");
   ok("[MKT.SCRIPTS.81] a foundation repository's progress run holds no row and says why in `skipped`",

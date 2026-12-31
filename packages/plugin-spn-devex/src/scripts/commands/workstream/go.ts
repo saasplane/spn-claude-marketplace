@@ -193,7 +193,7 @@ function formatLines(part: GoPart, files: string[], ws: string, root: string): s
   if (part.work !== "CODE") return [];
   const dir = repoDirOf(root, ws, part.repo);
   let type = "";
-  try { type = dir ? String((JSON.parse(readFileSync(join(dir, "spn.devex.repo.json"), "utf8")) as { type?: unknown }).type) : ""; } catch { /* no spn.devex.repo.json: no format line */ }
+  try { type = dir ? String((JSON.parse(readFileSync(join(dir, "spn.devex.repo.json"), "utf8")) as { mtype?: unknown }).mtype) : ""; } catch { /* no spn.devex.repo.json: no format line */ }
   if (type !== "APPS") return [];
   const folders = [...new Set(files.map((file) => /:(?:apps|packages)\/([^/]+)\//.exec(file)?.[1]).filter((one): one is string => !!one))];
   return folders.length ? ["## Format", "", ...folders.map((folder) => `Before its proof, run \`spnutils apps format ${folder}\`.`), ""] : [];
@@ -413,7 +413,7 @@ function write(args: string[]): number {
   };
   const inScope = new Set(sheets.flatMap((one) => one.sheet.entries.map((entry) => entry.file.slice(0, entry.file.indexOf(":")))));
   const unplacedFaults = [...inScope].filter((repo) => reasonOf(repo) !== null)
-    .map((repo) => `${repo} is not placed: ${reasonOf(repo)} (its spn.devex.repo.json type / consumption cannot be read): fix ${repo}/spn.devex.repo.json`);
+    .map((repo) => `${repo} is not placed: ${reasonOf(repo)} (its spn.devex.repo.json mtype / consumption cannot be read): fix ${repo}/spn.devex.repo.json`);
   if (unplacedFaults.length) { console.log(`Refused: ${unplacedFaults.join(" · ")}. Nothing was written.`); return 1; }
   const mapNotes = map.unplaced.filter((repo) => !inScope.has(repo)).map((repo) => `${repo} is not placed: ${worldOf(repo)?.unread ?? "no reason read"}`);
   const { circles, ignored, later, unplaced: _unplaced, notes, ...plan } = deriveGo(sheets.map((one) => ({ ...one, data: arcs.find((data) => data.arc === one.arc) ?? null })), {

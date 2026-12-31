@@ -172,7 +172,7 @@ console.log("\n=== cli — a run writes one telemetry line, with its words as th
     writeFileSync(join(root, ".spndevex", "README.md"), "# .spndevex\n", "utf8");
     writeFileSync(join(root, ".spndevex", ".debug", "switches.json"), '{"telemetry": true}\n', "utf8");
     mkdirSync(join(root, "repo", "docs"), { recursive: true });
-    writeFileSync(join(root, "repo", "spn.devex.repo.json"), '{"type":"APPS"}', "utf8");
+    writeFileSync(join(root, "repo", "spn.devex.repo.json"), '{"mtype":"APPS"}', "utf8");
     const entry = join(PLUGIN, "src", "scripts", "cli.ts");
     const env = { ...process.env, SPN_WORKSPACE: root };
     delete env.SPN_TELEMETRY;
@@ -206,7 +206,7 @@ console.log("\n=== cli — `--json` through a pipe arrives whole");
     const rows = Array.from({ length: 900 }, (_, at) =>
       `| IAM.LOGIN.${String(at + 1).padStart(2, "0")} | a person | signs in, case ${at + 1} | the screen after the sign-in | POSITIVE | UNIT | PLANNED | — |`);
     mkdirSync(join(root, "docs", "03-behaviors"), { recursive: true });
-    writeFileSync(join(root, "spn.devex.repo.json"), '{"type":"APPS","config":{"mtype":"APPS","stack":"TS"}}', "utf8");
+    writeFileSync(join(root, "spn.devex.repo.json"), '{"mtype":"APPS","stack":"TS"}', "utf8");
     writeFileSync(join(root, "docs", "03-behaviors", "iam.md"),
       ["| Id | Who | Does | Sees | Type | Tier | Status | Updated at |", "| --- | --- | --- | --- | --- | --- | --- | --- |", ...rows, ""].join("\n"), "utf8");
     const entry = join(PLUGIN, "src", "scripts", "cli.ts");
