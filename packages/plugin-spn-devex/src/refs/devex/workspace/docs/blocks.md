@@ -5,17 +5,17 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "section": "The masthead, and the opening",
+        "section": "Masthead and opening",
         "seen": "4c902a0f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-        "section": "The blocks — what a page reaches for instead of prose",
+        "section": "Blocks over prose",
         "seen": "48977e53"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-        "section": "One dialect, and one reader that holds it",
+        "section": "One dialect",
         "seen": "ecd1779d"
       },
       {
@@ -25,37 +25,37 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-        "section": "Which block a content takes, and how its fence is written",
+        "section": "Block and fence choice",
         "seen": "8b07479c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-        "section": "Records, panels and tabs in full",
+        "section": "Records panels and tabs",
         "seen": "d38af461"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-        "section": "Code on a page is read from a file",
+        "section": "Code from files",
         "seen": "e2bdf683"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-        "section": "A code fence holds its code, and a view reads only that",
+        "section": "Code fence body",
         "seen": "bc0369c7"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-        "section": "A dataset in a page",
+        "section": "Dataset in pages",
         "seen": "3e3aba3c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-        "section": "Figures, and when a section earns one",
+        "section": "Earning a figure",
         "seen": "ebac5832"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-        "section": "A domain README is the overview",
+        "section": "Domain README",
         "seen": "76be98d9"
       }
     ]

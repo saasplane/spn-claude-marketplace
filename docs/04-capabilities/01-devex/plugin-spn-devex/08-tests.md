@@ -53,39 +53,55 @@ Twenty suites drive the real scripts as processes, feeding each one an event on 
 
 ## Special handling
 
-### A staleness case and a parity case join the mirror
+### Bundle cases
+
+A staleness case and a parity case join the mirror.
 
 **Why** — *a bundle older than its sources runs rules nobody wrote*, and a bundle that silently changed behaviour during a rebuild is worse than no bundle at all — the foundation's `04-plugins/02-shape.md` states both as things every plugin's suite must refuse once it builds.
 **What** — `unit/t-dist-current.mjs` recomputes the hash of a bundle's declared sources and compares it against the banner esbuild writes into the bundle, naming the bundle that is now lying about what it runs. `unit/t-bundle-parity.mjs` runs the same recorded payload through the source and through the committed bundle and asserts the source's answer and exit code match the bundle's, reading fixtures from `tests/fixtures/payloads/`. Both call the shared harness in `packages/plugin-support-lib/tests/helpers/`.
 **How** — both sit at `tests/unit/`, beside the suites this page already lists, because they prove a property of the whole plugin rather than of one file. `packages/plugin-spn-devex/tests/unit/t-dist-current.mjs`, `packages/plugin-spn-devex/tests/unit/t-bundle-parity.mjs`.
 
-### The Stop check's cache lives outside `.spndevex/`
+### Stop check cache
+
+The Stop check's cache lives outside `.spndevex/`.
 
 **Why** — *`.spndevex/` is shared by every window and workstream, so two sessions finishing together would read and overwrite each other's verdict*. `checks/corpus.ts` is proven by this plugin's own suite, and its cache lives where a parallel window cannot collide with another.
 **What** — `checks/corpus.ts` keeps one verdict per docs tree in `~/.saasplane/cache/plugins/spn-devex/corpus/`, the machine store, keyed by a content hash rather than by "last run" — so two windows either share an identical verdict or never meet, and a finding is replayed rather than dropped on a second run. `.spndevex/.debug/corpus/` is no longer read or written. Measured on this machine, 2026-09-28: the Stop hook averaged about 5.2 s per stop before this cache existed, since every tree re-ran on every turn's end. With the per-tree cache: about 0.1 s when nothing changed, about 0.55 s when one small tree changed, and a full cold run — every tree, nothing cached yet — costs the same as before, about 5.4 s.
 **How** — proven the same way the rest of this folder is: a suite drives the real check as a process and reads its verdict back. `packages/plugin-spn-devex/src/scripts/lib/corpus-cache.ts`, proven in `tests/unit/scripts/checks/t-corpus.mjs`.
 
-### The folders are the stack's convention; the framework is not
+### Folders and framework
+
+The folders are the stack's convention, and the framework is not.
 
 `tests/{unit, integration, helpers, setup}` is what an APPS · TS node keeps, and this plugin keeps the same folder names so a reader who has learned one tree has learned the other. **The runner is a plain `.mjs` file rather than jest or vitest**, because every case here already spawns a process and asserts on its output. A framework would wrap a subprocess harness inside another harness, and the failure a person then reads would be the wrapper's.
 
-### `integration/` and `setup/` are absent, and that is the statement
+### Absent tiers
+
+`integration/` and `setup/` are absent, and that is the statement.
 
 Nothing in this plugin runs at a tier above unit: a suite either spawns one script or reads the tree. And the runner needs no setup file. **An empty folder would teach a reader that something runs there**, which is the one thing an absence cannot do.
 
-### The suite sits where its source sits
+### Mirror path
+
+The suite sits where its source sits.
 
 `unit/` mirrors `src/` folder for folder, so the suite for `src/scripts/checks/arc-status.ts` is `unit/scripts/checks/t-arc-status.mjs`. **The tier comes first and the mirror second** — a tier answers *what kind of proof is this*, and the mirror answers *of what*. A second suite proving the same file at a higher tier lands at the same path under `integration/`, colliding with nothing.
 
-### Nothing counts a path depth
+### Depth counting
+
+Nothing counts a path depth.
 
 Suites sit at four different depths, so a `..` hop per suite would be a constant every move has to update. **`run.mjs` walks rather than globbing one folder**, `harness.mjs` exports the plugin root found once, and each suite asks the harness for it. A suite that types a depth is a suite the next move breaks — which is exactly what happened the first time these files were filed by tier, when all of them broke at the same moment.
 
-### A suite drives the process, never the function
+### Process-driven suites
+
+A suite drives the process, never the function.
 
 Each case builds a repository on disk, hands the script an event on standard input, and reads the verdict off standard output. That is what a session does, so it is what a case does. The cost is a process start per case and it is paid deliberately.
 
-### The corpus suite proves a property, not a behaviour
+### Corpus suite
+
+The corpus suite proves a property, not a behaviour.
 
 `t-seats.mjs` asks whether the produced pages, the joined register rows and the seat files agree across a whole fixture tree. It sits beside the per-file suites rather than under `scripts/checks/` because no single source file owns it, and it is the one suite whose failure means the corpus is wrong rather than a script.
 

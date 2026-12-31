@@ -57,17 +57,17 @@ A large skill therefore costs nothing on a turn that never needed it, which is w
 
 ## Parts
 
-### Loaded file — The file a session loads
+### Loaded file
 
 A frontmatter block naming `name` and `description`, then instructions in markdown. The frontmatter carries those two fields and nothing more for a stack-agnostic skill. Everything a session decides about whether to read the file is decided from those first lines.
 
 **The frontmatter is the file's first line, and the stamp comes after it**. The runtime reads frontmatter only at the start of the file. A skill that opens with anything else, its `spn:plugin` stamp included, is still a command a person can type, but the session is never offered it, so no ask in plain words reaches it. A suite case reads every `SKILL.md` of the four plugins and fails on one whose first line is not `---`. It reads no partner's file.
 
-### Outgrowing one file — A skill that outgrows one file
+### Outgrowing one file
 
 A skill whose walk is long enough keeps its own file as the router — it classifies the ask and names which files to read in which order — and puts each part of the walk in its own step file. The router is read on every match; a step is read only once the router names it. No stack-agnostic skill here needs one, and one domain skill does.
 
-### Modes — A mode is an argument, never a second skill
+### Modes
 
 Two skills with almost the same description compete for the same match, and the matching gets worse as the pair grows. So a skill that answers several close asks takes a mode as an argument, names its modes in the description, and says which neighbouring skill an adjacent ask belongs to instead. A destructive mode says so in the sentence a session matches against, rather than only in the body loaded afterwards.
 
@@ -75,15 +75,17 @@ Two skills with almost the same description compete for the same match, and the 
 
 A skill is prose an agent reads and then follows, never a script the runtime executes. It is a document selected the way code is dispatched — by a match at the top rather than by a person opening the right file by hand.
 
-### Steps, not rules — A skill carries steps, and never a rule
+### Steps without rules
+
+A skill carries steps, and never a rule.
 
 The moment a skill states a rule stated nowhere else, it has become a second source nothing audits. A skill names the chapter or the card that holds the rule and sequences the work around it. Where a step file does carry rules, it carries them under the same stamp a ref carries, so a drift run reads a step exactly as it reads a ref.
 
-### Instance steps — A step that varies by instance lives with the instance
+### Instance steps
 
 Where a stack-agnostic skill needs a concrete step, the skill stays in one place and the step files sit under the provider folder for the realization that changes them. Copying the skill into each stack would put one rule in two folders, drifting, with nothing comparing them. The gate reads the realization from the repository's own manifest and resolves into that folder.
 
-### Asking skills — Some skills ask rather than read
+### Asking skills
 
 A few answers cannot be derived from the ground, because they are decisions rather than readings. A skill of that kind works one agreed block at a time and runs no act on an answer nobody gave, and its description says so.
 
@@ -103,7 +105,7 @@ This page answers what a skill is, how it is selected, and what it may contain. 
 | Rule | What it decides | Weight |
 | --- | --- | --- |
 | the foundation's DevEx Skills construct | a skill is a named unit of work, and its value spells the domain of the plugin that ships it | MUST |
-| the foundation's `02-delivery.md` § When an edit becomes behaviour | a skill edit is loadable only after an install and a fresh window | MUST |
+| the foundation's `02-delivery.md` § When edits apply | a skill edit is loadable only after an install and a fresh window | MUST |
 | `RULE.DEVEX.UTILS.019` | a skill restates a chapter's steps and adds no rule of its own | MUST |
 | `RULE.DEVEX.AGENT.025` | a folder per skill value and a value per folder, so the set a gate dispatches over is closed | MUST |
 

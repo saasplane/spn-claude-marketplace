@@ -1,5 +1,5 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The figures · § A connector is a claim
-//           § One stylesheet, served in versions · § Prose and lists have limits (RULE.DEVEX.WORKSPACE.523, a figure comes from a spec)
+//           § Versioned stylesheet · § Prose and list limits (RULE.DEVEX.WORKSPACE.523, a figure comes from a spec)
 // The chapter is the source of truth. A rule change is edited there first, then here, in the same change.
 //
 //   check    labels fit their boxes; every connector starts and ends on a box edge or on another

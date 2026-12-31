@@ -1,5 +1,5 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § A script or an agent writes each file, never both · § The approach page keeps up with its arcs · § An arc carries its specification, or names the note that holds it
-//           docs/04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md § A release carries its migration, and a window runs what is pending first
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § File ownership · § The approach page keeps up with its arcs · § Arc specification
+//           docs/04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md § Release migrations
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // The refusal that makes one owner per file hold by force: a direct write to a file the `workstream`
@@ -42,7 +42,7 @@ export function ownedRefusal(path: string): string | null {
     ? "`workstream arc edit` and `docs cycles write`, from the arc's `state.json` — it is the arc's name file"
     : "the `workstream` commands");
   return `Denied: \`${owned.file}\` is written only by ${writer}, and never by hand ` +
-    `(01-workstream.md § A script or an agent writes each file, never both). Run \`spn-devex workstream\` for the change, ` +
+    `(01-workstream.md § File ownership). Run \`spn-devex workstream\` for the change, ` +
     `or \`spn-devex workstream status\` to read it.`;
 }
 

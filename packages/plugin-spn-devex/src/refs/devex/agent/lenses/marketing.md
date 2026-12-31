@@ -5,22 +5,22 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-        "section": "The consumer first, and the share of the way each lens carries",
+        "section": "Consumer and share",
         "seen": "8bfe1687"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/01-core/01-common/01-standards.md",
-        "section": "The words of a page, by what it is for",
+        "section": "Words by purpose",
         "seen": "f1c261fb"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/01-surface-types.md",
-        "section": "Who an app is for",
+        "section": "App audience",
         "seen": "64494889"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/02-site-page-kinds.md",
-        "section": "The kinds of page, by level",
+        "section": "Page kinds by level",
         "seen": "0ec4ae72"
       },
       {
@@ -99,7 +99,7 @@
   - **A number stands in one card**: the number first, then its plain label, then what it gives the reader. A number apart from its label, a label with no benefit, and a count of how the system is built are findings.
   - **Every number MUST be read from the real system**, and a made-up number MUST NOT appear. A true claim keeps its MUST while the rest of a page's words are advice.
 - **The site page kinds and container kinds** — held by this lens worn, beside `UX`, who names each section's container kind.
-  - **A kind of page is named by its job and its level, never by its subject**: `MAIN_HOME` → `MAIN_GROUP` → `MAIN_TOPIC`, three levels by default, and a group home serves any level between the home and the topics. Every other kind stands beside the page that usually stands there, in a set that shares a prefix: `MAIN_` (with `MAIN_PRICING`, `MAIN_AUDIENCE` and `MAIN_LANDING`), `COMPANY_` (about, contact and values), `BLOG_` and `CAREER_` are MARKETING's, `RESOURCES_`, `DOCS_`, `GUIDE_`, `HELP_`, `CHANGELOG_` and `ROADMAP_` are RESOURCES', and `COMMON_` is every site's (site page kinds § The kinds of page, by level). A page is named by its generated code, its site type and its page type joined by an underscore, such as `HELP_TOPIC`, which is never typed by hand. A marketplace's kinds stand in levels of their own, Find, Choose and Act, and a help centre's `HELP_HOME` holds its search band and `HELP_CATEGORY` its smaller categories; each category's kinds are `spn-surface catalogue show <CATEGORY> PAGES`.
+  - **A kind of page is named by its job and its level, never by its subject**: `MAIN_HOME` → `MAIN_GROUP` → `MAIN_TOPIC`, three levels by default, and a group home serves any level between the home and the topics. Every other kind stands beside the page that usually stands there, in a set that shares a prefix: `MAIN_` (with `MAIN_PRICING`, `MAIN_AUDIENCE` and `MAIN_LANDING`), `COMPANY_` (about, contact and values), `BLOG_` and `CAREER_` are MARKETING's, `RESOURCES_`, `DOCS_`, `GUIDE_`, `HELP_`, `CHANGELOG_` and `ROADMAP_` are RESOURCES', and `COMMON_` is every site's (site page kinds § Page kinds by level). A page is named by its generated code, its site type and its page type joined by an underscore, such as `HELP_TOPIC`, which is never typed by hand. A marketplace's kinds stand in levels of their own, Find, Choose and Act, and a help centre's `HELP_HOME` holds its search band and `HELP_CATEGORY` its smaller categories; each category's kinds are `spn-surface catalogue show <CATEGORY> PAGES`.
   - **A help centre always draws the breadcrumb under its bar, one link a level and the page itself unlinked, and so does any site whose bar does not list its groups or that runs deeper than three levels** (`RULE.SUPPORT.SURFACE.598` · MUST · skill:spn-surface/design).
   - **Its sections run in the order its reader asks their questions, and are never counted**; a page skips a question its reader does not ask. A site home, `MAIN_HOME`, asks what is it, and who is it for → who trusts it → what does today's way cost me → where does each part live → what do I get, and is it real → what do others say → how far has it come → what does it cost → what will I ask → how do I start → where is everything else (`RULE.SUPPORT.SURFACE.340` · MUST · skill:spn-surface/design).
   - **This lens calls which one or two sections take the page's emphasis.** Those sections take size `LG`, a hero `XL`, and a product picture in them is raised `LG` (site container kinds § What holds across).

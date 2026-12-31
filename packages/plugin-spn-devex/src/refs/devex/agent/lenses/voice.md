@@ -5,12 +5,12 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-        "section": "The consumer first, and the share of the way each lens carries",
+        "section": "Consumer and share",
         "seen": "8bfe1687"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/01-core/01-common/01-standards.md",
-        "section": "The words of a page, by what it is for",
+        "section": "Words by purpose",
         "seen": "f1c261fb"
       },
       {
@@ -27,12 +27,12 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "section": "The masthead, and the opening",
+        "section": "Masthead and opening",
         "seen": "4c902a0f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "section": "The words a report uses",
+        "section": "Report words",
         "seen": "aa9dbb74"
       },
       {
@@ -62,12 +62,12 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-        "section": "This book divides by area; every other repository divides by domain",
+        "section": "Division by area",
         "seen": "b3da8612"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "section": "A construct types no proof, and its rows sit at its own path",
+        "section": "Construct proof rows",
         "seen": "822eb6ee"
       },
       {

@@ -48,11 +48,15 @@
 
 ## Special handling
 
-### `spn-devex` carries no providers, and that is what it means to be stack-agnostic
+### `spn-devex` providers
+
+`spn-devex` carries no providers, and that is what it means to be stack-agnostic.
 
 It loads in every repository whatever that repository declares, so it has no instance to vary by. Defining the shape is its whole part in it.
 
-### `spn-apps` carries both halves, because its instance is the stack
+### `spn-apps` halves
+
+`spn-apps` carries both halves, because its instance is the stack.
 
 Writing a contract, a service and an entry is a different procedure in a different language, so `implement` resolves its step files per stack. The scripts half parses that language once per write and runs every rule the path admits.
 
@@ -60,11 +64,15 @@ Writing a contract, a service and an entry is a different procedure in a differe
 
 Its instance is the cloud, and the authoring stack does not change with it: an estate declaration is provider-neutral and every rendering is written against the same engine. What differs between clouds is the resource vocabulary, which is a **fact** — so it lives in `refs/support/infra/providers/<cloud>/`, where a reader and a skill both find it. No `skills/` half exists, and none is expected to.
 
-### A provider with nothing to contribute has no folder
+### Empty providers
+
+A provider with nothing to contribute has no folder.
 
 A realization a plugin serves in its refs may still carry no provider folder at all. That is the same rule the subject registry already states: until a parser exists there is no folder for it, because a folder that answers teaches a reader it works.
 
-### A rule sits inside the check that runs it
+### Rule placement
+
+A rule sits inside the check that runs it.
 
 The parse reads the resulting text once per write rather than once per rule, orders the verdict so the first refusal wins and advice never outranks one, and isolates a rule that throws instead of losing the subject with it. Those three are the gate's own contribution and are why the two halves are separate files rather than one.
 

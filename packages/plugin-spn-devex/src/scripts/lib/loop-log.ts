@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § What the loop records, and what it shows
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § Loop records
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // The loop event stream: `.spndevex/.debug/telemetry/loop.jsonl`, one line for each event of the four steps, read, discuss, write and prove.

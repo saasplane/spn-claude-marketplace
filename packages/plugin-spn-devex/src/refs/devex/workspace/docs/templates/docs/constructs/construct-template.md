@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/constructs/construct-template.md",
         "section": null,
-        "seen": "c7b6e38c"
+        "seen": "255ae826"
       }
     ]
   },
@@ -106,7 +106,7 @@
 }
 -->
 
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The four page kinds · § The masthead, and the opening · § A construct's status is derived, never typed · 03-tree.md § What — constructs: the model, read in order
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The four page kinds · § Masthead and opening · § Derived construct status · 03-tree.md § Constructs seat
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
@@ -159,7 +159,10 @@
      nothing else covers it, and stops where another construct continues: name that construct once and link it.
      A part that grows is not cut; it is a longer part. A part a reader meets on its own, with its own actor, is a
      construct of its own — a judgement about the concept, never a line count. -->
-### {{Part — named exactly as the Model named it}}
+### {{Part name}}
+
+{{Named exactly as the Model named it.}}
+
 {{…}}
 
 ### {{Part}}

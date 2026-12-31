@@ -1,5 +1,5 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md § How an entry reads
-//           docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § Write properly: the standard at the write, and one reader for each patch
+//           docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § Write properly
 // The chapters are the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // The file-kind index: for each kind of file, its paths, place, name, header and comments, template, rules and checks.

@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/help/article-template.md",
         "section": null,
-        "seen": "332153b3"
+        "seen": "370d7a21"
       }
     ]
   },
@@ -53,7 +53,7 @@
 }
 -->
 
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The sources of a site — content, data and artifacts · § The docs site — drawn from the seats by one map · § The templates — the pages, and the two seat files behind them
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The sources of a site — content, data and artifacts · § Docs site map · § Page templates
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
@@ -103,7 +103,7 @@
      using the screen's own names; an image (`![caption](assets/images/<slug>.png)`) or a `::video[Title]{src=…}` line
      where a step is easier seen than read. Reader gets: the task done. -->
 
-### When it does not work
+### When it fails
 
 <!-- Heading: none. From: what the behaviour refuses. Blocks: a `<details>` block, one item per thing
      that stops the task, each saying why and what to do; a callout (`> [!NOTE] Title`) where a plan or a role decides it.

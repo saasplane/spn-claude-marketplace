@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/common/support-template.md",
         "section": null,
-        "seen": "5fc7be2c"
+        "seen": "3e78ae50"
       }
     ]
   },
@@ -55,7 +55,7 @@
 }
 -->
 
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The pages of a site, as a reader meets them · § The templates — the pages, and the two seat files behind them
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § Landing pages · § Page templates
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->

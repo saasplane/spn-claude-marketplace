@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/registers/register-template.md",
         "section": null,
-        "seen": "74248200"
+        "seen": "e599c504"
       }
     ]
   },
@@ -61,7 +61,7 @@
 }
 -->
 
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/09-registers.md § How a decisions register is laid out · § Writing a row · § What the pocket holds
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/09-registers.md § Decisions register layout · § Writing a row · § What the pocket holds
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->

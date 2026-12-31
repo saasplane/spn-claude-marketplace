@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/04-replies.md § The welcome, the closing and the handover are the construct's, and
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/04-replies.md § Construct-owned shapes, and
 // docs/02-constructs/01-devex/03-agent/01-agent.md § Closing moments (RULE.DEVEX.AGENT.170). The chapters are the source of truth.
 //
 // A reply that tells the developer to retire the window ("you can retire this window", "retiring you") is a closing moment and takes its

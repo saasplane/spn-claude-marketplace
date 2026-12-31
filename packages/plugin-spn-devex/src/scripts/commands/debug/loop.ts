@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § What the loop records, and what it shows
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § Loop records
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 //     spn-devex debug loop show [--work <workstream/arc>] [--since <YYYY-MM-DD>] [--json]

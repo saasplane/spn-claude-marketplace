@@ -11,7 +11,7 @@ tools: Read, Bash, Grep, Glob
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "section": "The masthead, and the opening",
+        "section": "Masthead and opening",
         "seen": "4c902a0f"
       }
     ],

@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/constructs/design-language-reference-template.md",
         "section": null,
-        "seen": "4aee90e1"
+        "seen": "40b58003"
       }
     ]
   },
@@ -110,7 +110,7 @@ Every value in the tables below is measured from the live page on the date above
 | --- | --- |
 | {{the technique}} | {{one plain sentence}} |
 
-## Gaps in the design system
+## Design system gaps
 
 | Value the site uses | Where the language would need it |
 | --- | --- |

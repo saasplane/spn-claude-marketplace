@@ -1,4 +1,4 @@
-<!-- RESTATES: spn-foundation docs/02-constructs/01-devex/03-agent/02-skills.md § DevEx Skills · docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § A construct's status is derived, never typed
+<!-- RESTATES: spn-foundation docs/02-constructs/01-devex/03-agent/02-skills.md § DevEx Skills · docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § Derived construct status
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
@@ -12,7 +12,7 @@ runs: [{{spnutils …}}, {{hook or check}}]           # the checks it runs befor
 ---
 <!-- A skill is one unit of work. It opens a template and never writes from memory; it names what it reads; it says what
      done means and what it never does. The structural check reads these sections. Copied from skill-template.md. -->
-# {{Skill}} — {{what it does, in plain words}}
+# {{Skill}} Skill
 
 ## When to use it
 {{The request that maps to this skill, and the one that does not.}}

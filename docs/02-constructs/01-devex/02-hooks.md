@@ -99,15 +99,21 @@ Every read is wrapped, because a crash here is a window that opens on a stack tr
 
 The same script puts the short rules in front of the agent, after the ground. They are ten plain lines about how a reply reads and who decides what, and each one ends with the reference and the heading that hold the rule whole. A line is a pointer and never a second copy of the rule. The agent reads the block and the developer's pane does not show it. The script reads no prompt, so no script judges whether a prompt opens a discussion.
 
-### Before a call — A call about to run
+### Before a call
+
+A call is about to run.
 
 One script, one matcher, and the whole chain of checks behind it. This is the only moment that may return a refusal, so every gate in the marketplace lives here or nowhere. Its matcher names the calls that could interest a check — reads, writes, edits, shell commands and searches.
 
-### After a command — A shell command that finished
+### After a command
+
+A shell command has finished.
 
 One script, matched to shell commands alone. It reads the command that just ran, and when that command actually moved a workstream folder into the closed state, it says what landed, counted from that workstream's own split plan. The congratulation comes after the move rather than before it, because the gate that could have refused the move runs earlier and speaks only to refuse.
 
-### Before a stop — A turn about to end
+### Before a stop
+
+A turn is about to end.
 
 One script, no matcher. By the time it runs the turn is already written, so a refusal would only lose it. What it does instead is warn: a turn ending while the running arc still has rows nothing blocks, an arc held against no live card, and a reply announcing a new window without the fields a handover owes.
 
@@ -118,17 +124,19 @@ A warning makes the agent reply again, and the developer reads that reply. So th
 - **Every other finding is held until work stops.** At the first turn end where no row is in progress, each held finding that is still true is said whole, and one the agent fixed in between is not said.
 - **A handover block is asked for once.** After a reply that holds a whole block, a later reply that names the next window owes no second block while the rows of the window's arcs have not moved. Once they move, the old block no longer says where to start, and a block is owed again.
 
-### Payload — The payload, and what a hook reads from it
+### Payload
 
 The harness writes the event to standard input as JSON. `readPayload` parses it, and input it cannot parse is not a finding — the hook simply allows the call. What a check then reads is a small part of it: the path a write names, the shell command a call carries, and the text a write would add.
 
-### Verdict — The verdict is a return value
+### Verdict
+
+The verdict is a return value.
 
 A check is a function returning `{ deny?, note? }` or nothing. The dispatcher calls it and reads the object, so there is no round trip a refusal can disappear in. A file can still be run on its own, and `emit` then prints the same decision JSON to the same stream. A refusal sets the decision and its reason; advice is set as context the agent reads, because a message put only in the developer's pane is invisible to the agent.
 
 **The developer is shown a refusal, and advice goes to the agent alone.** A refusal stops a call, so the developer needs to know why the work stopped. Advice lets the call go on, and the agent is the one who can act on it, so nothing of it is put in the developer's pane. A soft finding of the doc standard is advice. The dispatcher says it once for a file in a window, and says it again when the finding changes, because it is then a different finding.
 
-### One process — One process, and the order inside it
+### One process
 
 The dispatcher imports every check and calls each in turn. Each check declares what it `applies` to, decided from the path or the command alone, and which fields it `needs`, so a call that cannot interest a check never reaches it. The order is a path test, then a file read, then a workspace walk. A check that throws is caught and passed over, and the rest still run. Read the path left to right: `hooks.json` wires the event, the dispatcher runs each check that applies, and the verdict is what it answers with.
 
@@ -148,15 +156,15 @@ The dispatcher imports every check and calls each in turn. Each check declares w
   ] }
 ```
 
-### Dispatcher refusal — The dispatcher's own refusal
+### Dispatcher refusal
 
 One guard is not a check in the list. Before the loop starts, the dispatcher asks whether any path this call would write is a file a generator owns — a generated validator, a build output folder, a generated route lock, or a file whose own header says a tool wrote it. That refusal is the dispatcher's own, and it runs first because it is the cheapest one there is and needs nothing read (rule RULE.CLAUDE_MARKETPLACE.DEVEX.002).
 
-### Run cost — Measuring what a run cost
+### Run cost
 
 Every check is timed. Whether any of it reaches disk is a switch the developer sets, and every path swallows its own errors, because a gate failing because timing failed is worse than a number nobody recorded.
 
-### Exit zero — Every moment exits zero
+### Exit zero
 
 Whatever a script decides, it ends with a zero exit code. A refusal is the documented decision written to standard output, never a failure code. Two of these scripts also run by hand, printing the same text, so they can be read without opening a session at all.
 
@@ -174,7 +182,7 @@ This page answers which moments exist, how a script claims one, what it is hande
 
 | Rule | What it decides | Weight |
 | --- | --- | --- |
-| the foundation's `02-delivery.md` § When an edit becomes behaviour | a hook script is the one construct read from disk on its next run, with no fresh window owed | MUST |
+| the foundation's `02-delivery.md` § When edits apply | a hook script is the one construct read from disk on its next run, with no fresh window owed | MUST |
 | `RULE.DEVEX.UTILS.019` | a hook carries a rule it does not own, and names the chapter that owns it | MUST |
 | `RULE.DEVEX.WORKSPACE.020` | the workspace is discovered rather than declared, so the opening screen is read from each repository's own manifest | MUST |
 | `RULE.DEVEX.AGENT.089` | the rules a reply must follow reach the agent once, at session start, as short lines that each point at the reference holding the rule | MUST |

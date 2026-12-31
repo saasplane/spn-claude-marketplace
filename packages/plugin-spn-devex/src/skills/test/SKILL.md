@@ -17,52 +17,52 @@ description: What proves a behaviour, at which tier, and what a passing suite do
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-        "section": "Case ids — Which case carries an id",
+        "section": "Case ids",
         "seen": "62048c29"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/04-test.md",
-        "section": "Phase duty — What the phase owes",
+        "section": "Phase duty",
         "seen": "630b9bd2"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
-        "section": "A case title carries the id and the sentence",
+        "section": "Case titles",
         "seen": "dfedbd0f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
-        "section": "Code coverage is reported, never enforced",
+        "section": "Code coverage",
         "seen": "64be0e7c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
-        "section": "The selective loop — what runs while work is under way",
+        "section": "The selective loop",
         "seen": "117117c5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/13-tests.md",
-        "section": "Coverage — how the model is rendered here",
+        "section": "Coverage rendering",
         "seen": "53abf69c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/02-packages/02-tests.md",
-        "section": "One entry, and one printer",
+        "section": "Entry and printer",
         "seen": "d697a45a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-        "section": "Guides — the site beside the tree",
+        "section": "Guides site",
         "seen": "587ae21f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "section": "An order is one delegated execution, and every order follows the same rules",
+        "section": "Order rules",
         "seen": "a256980a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
-        "section": "When a whole tier runs",
+        "section": "Whole tier runs",
         "seen": "75262a88"
       }
     ]

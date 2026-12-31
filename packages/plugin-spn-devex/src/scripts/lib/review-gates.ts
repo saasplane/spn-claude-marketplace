@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § Read enough: sources before a claim · § Prove properly: a review and a proof on record before ready
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § Read enough · § Prove properly
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // Two checks the stop hook runs on a reply, both read in milliseconds and neither calling a model.

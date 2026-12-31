@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/plugin/ref-template.md",
         "section": null,
-        "seen": "9ccd483e"
+        "seen": "b07f8bac"
       }
     ]
   },
@@ -25,7 +25,7 @@
 <!-- A ref repeats what a chapter says and adds nothing. The header names the chapter and its hash; restate-drift.ts reports the
      ref when the chapter moves, and lists a ref no skill or hook reads. Condensed, never a copy of the whole chapter:
      the rules a skill acts from, in the chapter's own terms. Copied from ref-template.md. -->
-# {{Chapter title}} — restated
+# Restated {{Chapter title}}
 
 {{The rules, one line each with the chapter's parenthesis, in the chapter's terms, grouped as the chapter groups them. Facts and terms, never the
 chapter's phrasing. Where the model is needed, point at `refs/constructs/…` instead of repeating it.}}

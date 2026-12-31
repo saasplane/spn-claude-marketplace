@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
-        "section": "The agent loads what the work needs",
+        "section": "Standards on demand",
         "seen": "b2dcc05e"
       }
     ]
@@ -30,7 +30,7 @@ One row for each kind of work: which skill covers it, which references to read f
 | tests | behaviour → tier → case titled with its id | the tests chapter (`04-capabilities/02-support/04-apps/06-tests/README.md`) |
 | estate | organization → platform → environment → row | the estate shape (`04-capabilities/02-support/05-infra/01-shape/README.md`) |
 | Figma | library → page → component set → variant → property | the design library (`04-capabilities/02-support/03-surface/05-delivery/01-library/README.md`) |
-| artifact site | docs → site → page kind → section → block | the docs site map (`04-capabilities/01-devex/05-workspace/04-docs/05-pages.md#the-docs-site--drawn-from-the-seats-by-one-map`) |
+| artifact site | docs → site → page kind → section → block | the docs site map (`04-capabilities/01-devex/05-workspace/04-docs/05-pages.md#docs-site-map`) |
 
 **The file-kind index extends this map.** `refs/file-kinds.json` is written from the book's file-kinds chapter and each kind names the row above it belongs to (`work`); a write of a kind is told that kind's card once for a window, and `spn-devex rules show --path <file>` prints the whole entry. A kind's place is a real path in the workspace, derived from each repository's `spn.devex.repo.json` world and each node's `spn.apps.kind.json` kind (`rules place <kind>`). The map keeps the skill, the first reads and the lessons.
 

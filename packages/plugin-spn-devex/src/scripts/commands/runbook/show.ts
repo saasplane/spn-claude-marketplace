@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/02-constructs/01-devex/01-lifecycle/07-operate.md § Runbooks — one construct for every recurring moment
+// RESTATES: spn-foundation docs/02-constructs/01-devex/01-lifecycle/07-operate.md § Runbooks
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 //   spn-devex runbook show <id|trigger>

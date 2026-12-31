@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § Read enough: sources before a claim
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § Read enough
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // A fact read once is read once (RULE.DEVEX.AGENT.228). `workstream fact write` pins each fact to the commit its source was read at, so a later window

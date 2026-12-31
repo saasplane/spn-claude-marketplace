@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/surface/home-template.md",
         "section": null,
-        "seen": "54ebcf51"
+        "seen": "25110bbb"
       }
     ]
   },
@@ -48,7 +48,7 @@
 }
 -->
 
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The Surface site — one site for each design language
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § Surface site
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
@@ -90,7 +90,7 @@
 
 <!-- Heading: "What it holds", level 2. Blocks: doors, `:::items{view=grid}`, one door for each group of the site's sidebar: Design language, Modules and Apps on a repository's site (a group the repository has nothing for is left out), Design language and the five categories on the base language's site; no door for a single page, a module, an app or a flow; each door is a link with its line. Reader gets: the doors. -->
 
-### Where the records come from
+### Record sources
 
 <!-- Heading: "Where the records come from", level 2. Blocks: a paragraph naming each dataset by its `dataset:` link. Reader gets: where the made-up records live. -->
 

@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § Questions are records, and every card is one rendered
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § Question records
 //           RULE.DEVEX.WORKSPACE.491 and .492, a proposal starts from the construct that exists, and its views are fresh and on record; RULE.DEVEX.AGENT.168
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
@@ -215,7 +215,7 @@ export function checkQuestions(payload: Payload): Verdict {
   const faults = handMadeCards(before, after, readQuestions(ws));
   if (!faults.length) return null;
   return { deny: `Denied: ${faults.join("; ")}. A card on a page is its record in \`questions.jsonl\`, rendered by the \`open\` block ` +
-    `(01-workstream.md § Questions are records, and every card is one rendered).` };
+    `(01-workstream.md § Question records).` };
 }
 
 export const applies = (path: string): boolean => path.endsWith(".html");

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § Write properly: the standard at the write, and one reader for each patch
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § Write properly
 //           docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md § How an entry reads
 // The chapters are the source of truth. A rule change is edited there first, then here, in the same change.
 //

@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-        "section": "The consumer first, and the share of the way each lens carries",
+        "section": "Consumer and share",
         "seen": "8bfe1687"
       },
       {
@@ -14,12 +14,12 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
-        "section": "Code coverage is reported, never enforced",
+        "section": "Code coverage",
         "seen": "64be0e7c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
-        "section": "The behaviour rows are the denominator",
+        "section": "Coverage denominator",
         "seen": "a998b228"
       },
       {
@@ -29,7 +29,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/06-tests/README.md",
-        "section": "Scope — where you stand decides what runs",
+        "section": "Run scope",
         "seen": "dd119739"
       }
     ]

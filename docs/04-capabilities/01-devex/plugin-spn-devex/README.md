@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "spn-devex-capabilities",
-  "title": "Capabilities — spn-devex",
+  "title": "spn-devex Capabilities",
   "lenses": [
     "ARCHITECT",
     "SERVER_DEV"
@@ -21,7 +21,7 @@
 }
 -->
 
-# Capabilities — spn-devex
+# spn-devex Capabilities
 
 `For: Architect · Backend developer` · `Status: ✅ DONE`
 
@@ -40,7 +40,7 @@
 | [09 — Lenses](03-agents.md) | One reviewing viewpoint for each engineering function, each naming what it may block |
 | [10 — Agent](03-agents.md) | Four briefs a session convenes, of which one may write |
 
-## The rest of the domain
+## Rest of domain
 
 Every construct of this domain is realized here. The domain plugins realize their own constructs — see [spn-surface](../../02-surface/plugin-spn-surface/README.md), [spn-apps](../../03-apps/plugin-spn-apps/README.md) and [spn-infra](../../04-infra/plugin-spn-infra/README.md).
 

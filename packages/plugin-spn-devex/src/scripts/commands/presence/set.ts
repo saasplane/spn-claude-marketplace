@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § A new window by presence
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § New window timing
 //           RULE.DEVEX.WORKSPACE.790, a command's name ends in an action: `presence set <state>`
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //

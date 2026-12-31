@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § What the loop records, and what it shows
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § Loop records
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // Per-command timing (042 P39): the 50th and 95th percentile of each command's runs, read from the hooks' `COMMAND` rows (`hooks.jsonl`, with their `ms`).

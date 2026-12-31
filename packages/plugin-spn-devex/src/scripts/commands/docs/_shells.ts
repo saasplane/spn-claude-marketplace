@@ -1,11 +1,11 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The guide page — stages, and steps that number themselves · § The index of artifacts — one page that opens every other
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § Guide page · § The index of artifacts — one page that opens every other
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // The shells of the two produced pages `docs index write` and `docs guide write` fill. The book keeps no HTML template (F2.14), so each shell is
 // held here, in the tool's own code, the way `docs page add` holds its skeletons. A shell holds structure and no rule: the head, the side or the
 // steps, the block of data, and the lines that load the shared stylesheet and script, which the writers replace at the newest cut.
 
-export const INDEX_SHELL = `<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The index of artifacts — one page that opens every other · § One stylesheet, served in versions
+export const INDEX_SHELL = `<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The index of artifacts — one page that opens every other · § Versioned stylesheet
      This shell holds the structure of the index of a repository's artifacts and states no rule: the side with
      its head card, its tree, the folded column's group marks, the bar above the frame, the frame, the block of data that holds the tree, and the lines that load the shared stylesheet
      and the index's script. \`docs index\` writes the tree from the pages on disk. The sections above state
@@ -155,7 +155,7 @@ export const INDEX_SHELL = `<!-- RESTATES: spn-foundation docs/04-capabilities/0
 <script src="https://saasplane.github.io/spn-claude-marketplace/assets/docs/1.17.6/docs-index.js" integrity="sha384-v/QmXBUa53+BRBWdxh3erwPoYJ0SRcA7nvhAUvLG0uAK0yzDADzRxu5GerfXffNb" crossorigin="anonymous"></script>
 `;
 
-export const GUIDE_SHELL = `<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md § The guide page — stages, and steps that number themselves · § One stylesheet, served in versions
+export const GUIDE_SHELL = `<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/04-workspace/04-docs/05-pages.md § Guide page · § Versioned stylesheet
      This file holds the structure of a guide page and states no rule: the sections in order with their ids, a
      stage and its steps, the slots, and the two lines that load the shared stylesheet and script.
      \`docs guide\` produces a page from this file and a guide's markdown. The sections above state every rule. -->

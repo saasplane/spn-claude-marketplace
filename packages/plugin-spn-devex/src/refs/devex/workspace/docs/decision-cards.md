@@ -5,27 +5,27 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "section": "The approach document — a workstream's, never a repository's",
+        "section": "Approach document",
         "seen": "c517f2a9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "section": "A card is only for what the rules leave open",
+        "section": "When cards apply",
         "seen": "7425881f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
-        "section": "The reply while work runs shows what needs you, then what moved",
+        "section": "Progress replies",
         "seen": "f688b508"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
-        "section": "A proposal shows its choice as a preview, and the first one follows eight rules",
+        "section": "Proposal previews",
         "seen": "b7706e01"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "section": "Questions are records, and every card is one rendered",
+        "section": "Question records",
         "seen": "dd212645"
       }
     ]
@@ -38,7 +38,7 @@
 **The card's layout, its short form for a card seen before, and the batch of at most three are stated in the book's replies chapter** (`spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/04-replies.md`, section The question).
 
 **The book owns this grammar.** It is stated in the foundation's
-`docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md`, under *The approach document — a workstream's, never a repository's* → `Open`, and
+`docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md`, under *Approach document* → `Open`, and
 several of its clauses are **MUST**. This file exists because the plugins ship without the
 book beside them. It restates the grammar for an agent that cannot open that chapter, and it
 must be kept in step with it. **When the two disagree, the book wins.** The book states that section for the approach page of the old workstream shape: a workstream of the new shape has no approach document, and its first page is the Overview, followed by a page for each domain it uses and by Delivery. The card's grammar is the same wherever the card is drawn.
