@@ -129,7 +129,7 @@ session boundary.
 1. **Find the workstream.** The first message, or the handover's `continue:` line, names it. Several may be open: work on the one that was named, and ask nothing about the others.
 2. **Read the list, the open decisions and the standing directions** before a status, a "ready" or a next step. Compare the model you run on with the one a handover names, and say so in one line where they differ.
 3. **Say where the work stands**: the workstream, its status, what is open, and what you do next.
-   A suggestion parked with the mark that it changes how you work is shown once at the start, until it is decided or dropped (`RULE.DEVEX.WORKSPACE.503` · MUST · check:orientation). (🚧 the mark is read from the old shape's file today: in a workstream of records, read the parked suggestions yourself.)
+   A suggestion parked with the mark that it changes how you work is shown once at the start, until it is decided or dropped (`RULE.DEVEX.WORKSPACE.503` · MUST · check:orientation). In a workstream of records the mark is `--changes-work` on the parking.
 4. **Take up the first order in its turn** that is not landed. Nothing that landed is done again.
 
 **A standard that was corrected is not live yet.** A chapter reaches a session only once it is
@@ -139,7 +139,7 @@ in it is a builder's alone.
 
 **Ask only the questions and suggestions of the workstream you are working on — MUST** (`RULE.DEVEX.WORKSPACE.197` · MUST · check:orientation). An open decision of another workstream belongs to the window that works there, so you do not name it, even to say it is set aside, unless the developer's prompt asked about it. When you help shape an idea and a new workstream is opened from it, that workstream is yours from then on, and you ask its questions here. A window that works on no workstream asks none.
 
-**A window's workstreams are bound by where it wrote and by what the developer named, never by what it wrote — MUST** (`RULE.DEVEX.WORKSPACE.236` · MUST · short). It **owns** the workstream its first prompt or its handover names, or the first one it writes in, and it only **visits** any other. A text that merely cites a workstream binds nothing. (🚧 the hooks read this tie from the old shape's folders today: for a workstream of records you keep to the one that was named.)
+**A window's workstreams are bound by where it wrote and by what the developer named, never by what it wrote — MUST** (`RULE.DEVEX.WORKSPACE.236` · MUST · short). It **owns** the workstream its first prompt or its handover names, or the first one it writes in, and it only **visits** any other. A text that merely cites a workstream binds nothing. A workstream of records is bound by the record commands the window runs on it and by a prompt that names it, with a handover's head or as `workstream <n>`, and that names the session too.
 
 ## Read a message before anything moves
 
@@ -206,7 +206,7 @@ A go answers only what it names: words that name nothing while several things wa
 
 **The developer's standing grants are acted on without asking, in every window and through every handover** (`RULE.DEVEX.WORKSPACE.425` · MUST · check:workstream-state). **Once they say go, keep going or finish, you carry the work to its end in the same turn** (`RULE.DEVEX.WORKSPACE.426` · MUST · check:workstream-state): never end a turn on a promise, a list of needs or a stop while unblocked work remains.
 
-**A go is written down, or it did not happen.** A go held in the conversation ends with the window, and the next session cannot tell a proposal from an agreement. **A write into a repository waits for it, whatever writes it** (`RULE.DEVEX.WORKSPACE.782` · MUST · check:confirmed): an edit, a redirection, `tee`, `cp`, `mv`, `install`, `rsync`, `touch`, or a script that names the path. The one write before a go is a patch, in the workstream's worktree. (🚧 the check reads only the old shape's go, so in a workstream of records nothing stops you: hold it yourself.)
+**A go is written down, or it did not happen.** A go held in the conversation ends with the window, and the next session cannot tell a proposal from an agreement. **A write into a repository waits for it, whatever writes it** (`RULE.DEVEX.WORKSPACE.782` · MUST · check:confirmed): an edit, a redirection, `tee`, `cp`, `mv`, `install`, `rsync`, `touch`, or a script that names the path. The one write before a go is a patch, in the workstream's worktree. In a workstream of records, the go for a repository is an order of it that you have claimed and that is `RUNNING`.
 
 **Work found wrong or not needed is dropped, never deferred** (`RULE.DEVEX.WORKSPACE.279` · MUST · skill:spn-devex/build), with the reason on the step or the change: a deferral nobody will come back to is a leftover.
 
@@ -267,15 +267,15 @@ You do not need the changes, the orders or the sizes: shaping finds those. At th
 | Page | Template | Sections, in order |
 | --- | --- | --- |
 | Home | `home-template.md` | Head · Workstreams (known) |
-| Overview | `workstream-template.md` | Head (known) · Why · What · How, with `### What changes where` inside it · Risks (written) · Goals · Open questions · Deferred (known) |
-| Product, Apps, Infra, Analytics page | `domain-template.md` | Head (known) · Today · Proposed · Where it lands (written) · Open questions (known) |
-| Surface page | `domain-template.md` | the same, with On the Surface site (known) before Open questions |
+| Overview | `workstream-template.md` | Head (known) · Why · What · How, with `### What changes where` inside it · Risks (written) · Goals · Questions · Deferred (known) |
+| Product, Apps, Infra, Analytics page | `domain-template.md` | Head (known) · Today · Proposed · Where it lands (written) · Questions (known) |
+| Surface page | `domain-template.md` | the same, with On the Surface site (known) before Questions |
 | Custom page | `custom-template.md` | Head (known) · the writer's own headings (written) |
 | Delivery | `delivery-template.md` | Head · Waiting for you · Changes · Releases (known), and each release's note, written |
 
 **In `How`, write three to five lines, each a part in bold and what it is responsible for, never steps.** Under them, `### What changes where` holds one `tree` fence, folders only. Name every repository the pages' `Where it lands` names, in the order a reader understands them, with one level of main folders under it. Go one level deeper only for a new package, module or app, or where two folders under one parent change for different reasons. Open each note with `new`, `changed` or `removed`, and use none of them again in the note: the site colours each one wherever it stands. Keep it to about 20 lines: merge folders before you drop a repository. Leave the heading out where no repository changes. When a page's `Where it lands` changes, bring the tree in step in the same change. The commands refuse a folder tree in a `text` fence, and a file or a third level in this tree, and they note a repository it misses.
 
-**A `###` under Proposed is one deliverable, a noun** (`RULE.DEVEX.WORKSPACE.801` · MUST · check:doc-check): what it becomes and why, the shape a decision needs, and a link to where it is written in its repository. The domains run Product · Surface · Apps · Infra · Analytics, and a custom page never holds a deliverable's content.
+**A `###` under Proposed is one deliverable, a noun** (`RULE.DEVEX.WORKSPACE.801` · MUST · check:doc-check): what it becomes and why, in plain words; then the shape a decision needs, which is the contract, the screen or the figure; then a link to where it is written in its repository. A Proposed that changes a contract or a screen and shows neither gets a note when it is written. The page's **Questions** hold open questions only, each one card; an answer is written into the Overview and each page it touches as a plain statement of what will be, and no page lists what was decided. The domains run Product · Surface · Apps · Infra · Analytics, and a custom page never holds a deliverable's content.
 
 **A stage, a count and a progress share are never stored: the records give them, and a page draws them** (`RULE.DEVEX.WORKSPACE.798` · MUST · skill:spn-devex/ideate). Progress is a graded bar of done over total, and the floating bar keeps one place and one behaviour on every page (`RULE.DEVEX.WORKSPACE.802` · MUST · check:workstream-status-bar.spec.ts); a custom page has none. No usage total (time open, agent hours, cost) stands on a workstream page.
 
@@ -340,25 +340,25 @@ and it turns a question into a fait accompli.
 ### Written from a layout
 
 **A page is made when its work starts, or with every section naming what it waits on**
-(`RULE.DEVEX.WORKSPACE.539` · MUST · skill:spn-devex/bootstrap). A workstream written from a layout — a partner's foundation workstream,
+(`RULE.DEVEX.WORKSPACE.539` · MUST · skill:spn-devex/bootstrap). A workstream written from a layout — a partner's first two workstreams,
 which bootstrap writes — opens all its pages at once, and none is empty.
 
 - **The layout data is the shape, read-only** (`RULE.DEVEX.WORKSPACE.540` · MUST · skill:spn-devex/bootstrap):
   `refs/devex/workspace/foundation-layout.json` holds `questions`, `ground` and `parts`, one for each short workstream of a
-  new platform (the organization, one product's shape, that product's first build), each with its `rounds` (each with
-  `startsWith`, `joinsWhen` and its `sections`: `id`, `title`, `needed`, `waitsOn`, `lands`) and its `arcs` (`id`, `title`,
-  `subject`, `goal`, `landsIn`, `tree`). A workstream reads only its own part. Never add, drop or reorder one in a
-  workstream; a struck part is struck by the founder's words.
-- **The workstream keeps the answers in `layout.json` beside its record** in the workstreams dataset, and each arc of the data is a custom page. It is written by `spn-devex workstream layout
+  new platform (the organization and its first product, then that product's first build), each with its `rounds` (each with
+  `startsWith`, `joinsWhen` and its `sections`: `id`, `title`, `needed`, `waitsOn`, `lands`) and its `pages` (`id`, `domain`,
+  `title`, `summary`, `landsIn`, `tree`). A workstream reads only its own part. Never add, drop or reorder one in a
+  workstream; a part that does not apply is dropped by the founder's words.
+- **The workstream keeps the answers in `layout.json` beside its record** in the workstreams dataset, and each page of the data stands under its own domain, on a custom page only where none fits. `layout write` prints the command that adds each. It is written by `spn-devex workstream layout
   write <NNN> [--part <part>] [--known <section>=<words> …]` and changed only by the layout commands. A section is `PENDING`
-  until answered, `PROPOSED` once its Known is filled, `DECIDED` on the founder's yes, or `STRUCK`.
+  until answered, `PROPOSED` once its Known is filled, `DECIDED` on the founder's yes, or `DROPPED`.
 - **An answer is recorded once and cited where it lands** (`RULE.DEVEX.WORKSPACE.541` · MUST · skill:spn-devex/bootstrap):
   `layout answer <NNN> <section>[,<section>…] --said "…"` records one decision every named section cites;
   `layout change <NNN> <decision> --said "…"` moves it to a new revision and reopens every citing section;
-  `layout decide` marks sections Decided; `layout drop` strikes a part by the founder's words.
+  `layout decide` marks sections Decided; `layout drop` drops a part by the founder's words.
 - **The go is refused while a section is `PENDING` or cites a decision newer than itself**
   (`RULE.DEVEX.WORKSPACE.542` · MUST · skill:spn-devex/execute). `layout check <NNN>` names each one, and `workstream go write`
-  refuses the same way. (The key `arcs` in the data lists the pages to write, under its old name.)
+  refuses the same way.
 
 ## A card is only for what the rules leave open
 
@@ -821,9 +821,9 @@ long walk on it is slow, and what it serves is not what ships.
 | **Review rounds** | each round's changes take the same build, local release and pins loop | the same, and no full run |
 | **Final** | after the last review: the affected full run, the registry release, `spnutils apps pins switch --to registry` in each consumer with the pins committed, the landing pull requests and merges in their written forms, the close gate | every node the workstream changed and its dependents, at every tier it owes, with matching green verdicts reused |
 
-The steps of the loop are the `local-release-loop` runbook. (🚧 no command records the phase for a workstream of records: hold it yourself, and start no full run before the developer's last review.)
+The steps of the loop are the `local-release-loop` runbook. In a workstream of records the final phase opens at `release approve`: until then a whole suite is refused, and only the touched files run while an order works.
 
-**A change made after the final phase's full run needs the full run again in the repositories it touches** (`RULE.DEVEX.WORKSPACE.778` · MUST · check:split-plan). A full run older than the last commit there proves nothing about it.
+**A change made after the final phase's full run needs the full run again in the repositories it touches** (`RULE.DEVEX.WORKSPACE.778` · MUST · check:split-plan). A full run older than the last commit there proves nothing about it. In a workstream of records, the close gate refuses a commit that carries one of its orders' trailers and is newer than its newest shipped release.
 
 **A design gate and a release each wait for a panel's verdict** (`RULE.DEVEX.WORKSPACE.485` · MUST · check:split-plan). The lenses that own the decision read the work fresh, and a blocked verdict holds the gate until the work is changed and the panel reads it again.
 
@@ -1083,7 +1083,7 @@ The stop check sends the block back while `continue:` or `do not touch:` is unsa
 
 There is no override. Work the developer drops is dropped with their words, and work they defer is parked or moved to a workstream they name.
 
-**What the work owes the standards goes home first**: a contradiction becomes a register row, a convention goes to its owning chapter. **Closing raises a suggestion for each pattern worth changing** (`RULE.DEVEX.WORKSPACE.483` · MUST · skill:spn-devex/execute): read the orders and their findings, and name the check, the brief, the command or the shaping rule to adjust. (🚧 the command reads these for the old shape only.)
+**What the work owes the standards goes home first**: a contradiction becomes a register row, a convention goes to its owning chapter. **Closing raises a suggestion for each pattern worth changing** (`RULE.DEVEX.WORKSPACE.483` · MUST · skill:spn-devex/execute): read the orders and their findings, and name the check, the brief, the command or the shaping rule to adjust. In a workstream of records `workstream close` raises them, and holds the close until each is decided.
 
 **A close is a milestone, and you write it before you ask, or right after the close on a standing grant** (`RULE.DEVEX.WORKSPACE.206` · MUST · check:split-plan). When you ask the developer to close a workstream, write the close first in the shape the agent's table of closing moments gives it, never a table: `# 🚀 <workstream> (<title>) is closed`, with *What we delivered*, *What we learned* and *Thank you*. When you close on a standing grant, with nothing to ask, write the same message right after the close: `workstream close` names it as the next step. Thanks and the retire sentence belong only to a workstream close, a window's handover done and a handover. Each section holds one bullet per distinct thing, or a single line where there is only one thing to say, and every number in them is measured from the records. The heading and every section are set apart by a `&nbsp;` line, as the welcome's lines are, so they read as blocks in the editor and never collapse into one run. Then ask, where there is something to ask.
 
@@ -1157,7 +1157,9 @@ developer does ask:
 | a close with anything open | `workstream close` |
 | a page published without being asked is met by a reminder, never a refusal; one that links its stylesheet from outside is refused | `pretooluse.ts`, on a publish |
 | the short rules, the todo list and the standing directions in your context from the first turn | `orientation.ts`, at session start |
-| **only by you** (🚧 the check knows the old shape alone): a repository write before the go, a full suite before the last review, a panel's verdict before a release, the full run newer than the last commit, the look back at a close | nobody else, so do not skip it |
+| a repository write with no claimed order; a whole suite before an approved release (a workstream of records) | `pretooluse.ts` |
+| a release approved with a review still open | `release approve` |
+| a commit newer than the newest shipped release; a suggestion of the look back still open | `workstream close` |
 
 ## The old shape, until 042 closes
 
