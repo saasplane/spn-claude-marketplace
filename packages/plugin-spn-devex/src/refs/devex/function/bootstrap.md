@@ -10,7 +10,7 @@
       {
         "path": "spn-foundation/docs/02-constructs/04-launchpad/01-control-plane.md",
         "section": "Partner estate",
-        "seen": "613bcc27"
+        "seen": "be0b45bf"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/00-bootstrap.md",
@@ -18,7 +18,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "348e1460"
+        "seen": "f7087ecc"
       }
     ]
   }
@@ -61,11 +61,8 @@ which wires the agent to the versions actually installed, so whatever is on the 
 arrives is what the agent gets. **`tofu -v` reporting OpenTofu, `jq --version` answering and
 `spnutils --version` answering are the whole test**, and if all three do, the machine is ready.
 
-**Before step 1, the accounts and tokens.** A **GitHub organization** the two repositories are created
-under, which must exist before `repo create` runs and which the organization node's `providers.scm.org` names, and a **fine-grained token** for it kept in the saasplane env as `SPN_DEVEX_AGENT_GITHUB_TOKEN`,
-in the `spnutils:devex` region. `repo create` reads it. Its repository permissions are Administration,
-Contents and Pull requests read and write and Actions read; its organization permission is Members read
-and write. **Read access to the `@saasplane` packages' registry** is granted, not public: ask SaaS Plane for it. A Figma token is
+**Before step 1, the accounts and tokens.** A **GitHub organization** the repositories are created
+under, which must exist before `repo create` runs and which the organization node's `providers.scm.org` names, and **your own GitHub sign-in**, `gh auth login` with two-factor on. `repo create`, `repo promote` and `repo backmerge` use that sign-in; `spnutils` keeps no GitHub token, and the old `SPN_DEVEX_AGENT_GITHUB_TOKEN` is read by nothing. **Read access to the `@saasplane` packages' registry** is granted, not public: ask SaaS Plane for it. A Figma token is
 needed only to work on the design library.
 
 **The version is not written here**, because a number in prose goes out of date the first time
@@ -83,9 +80,9 @@ install nothing for that.
 | # | Step | Where | Runs | Status |
 | --- | --- | --- | --- | --- |
 | 1 | Install the CLI | Terminal | `npm install -g @saasplane/utility-ts` | ✅ |
-| 2 | Mint the workspace and name it — marketplace, plugin union, permission tiers, `~/.spnenv`, `.spndevex/` with its `state.json`; every repository inside wired, and the infra, workspace and devex repositories made or cloned. The code and the name are required on every run; the name is lower-case letters, digits and hyphens, given once | Terminal | `spnutils workspace init <code> --name "<Name>" [--github <org>]` | ✅ |
+| 2 | Mint the workspace and name it — marketplace, plugin union, permission tiers, `~/.spnenv`, `.spndevex/` with its `state.json`; every repository inside wired, and the infra, workspace and devex repositories made or cloned. The code and the name are required on every run; the code is three to eight lower-case letters, given once, and the name is how people read the organization's name | Terminal | `spnutils workspace init <code> --name "<Name>" [--github <org>]` | ✅ |
 | 3 | Open the folder in VS Code and Claude | Terminal · Claude in VS Code | `code .` | ✅ |
-| 4 | Read the orientation, and fill the GitHub token in the saasplane env | Terminal | `spnutils workspace status` | ✅ |
+| 4 | Read the orientation, and sign in to GitHub with `gh auth login` if it shows you signed out | Terminal | `spnutils workspace status` | ✅ |
 
 The orientation ends with a telemetry line, printed only while the `debug` node's `telemetry` is `true`, and `status` writes nothing to the file. The plugin, not `spnutils`, writes the telemetry rows: `spn-devex debug hooks show` prints the time per check and per event, and `spn-devex debug cost show` prints the tokens spent per workstream, per arc and per part.
 
