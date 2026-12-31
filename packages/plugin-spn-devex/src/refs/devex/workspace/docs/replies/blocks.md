@@ -47,8 +47,8 @@ order, `;` between, no comments; a type only where the name does not say it; enu
 interface SPDevExWorkstreamDecision {
   id; kind: QUESTION | SUGGESTION; title; words; answer: string | null;
   noWork: string | null;
-  // + 10 more: isActive, workstreamId, status, decider, raisedBy, deliverableIds,
-  //   raisedAt, decidedAt, replacesIds, choice
+  // + 12 more: isActive, workstreamId, status, card, decider, raisedBy, deliverableIds,
+  //   raisedAt, decidedAt, writtenInIds, replacesIds, choice
 }
 ```
 
