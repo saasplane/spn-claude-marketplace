@@ -5,20 +5,20 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/01-workspace.md",
-        "seen": "83732bae"
+        "seen": "36cf64e3"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "ed5beae5"
+        "seen": "7507a863"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "f7087ecc"
+        "seen": "a90984e1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Agent update first",
-        "seen": "f928fc27"
+        "seen": "d2fe3d2f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -33,12 +33,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "Two dot-homes",
-        "seen": "84687fcc"
+        "seen": "8e5bf753"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "State file nodes",
-        "seen": "d95b0f25"
+        "seen": "b0d9e176"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
@@ -63,7 +63,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
         "section": "DevEx Workspace",
-        "seen": "6559e1cd"
+        "seen": "f101b43d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -212,13 +212,13 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 
 **The folder is a git repository with no remote, and that is what makes a mistake survivable.** `workspace init` starts its history; the record keeps its own versions locally and is never pushed anywhere. So a script that rewrote a page, part, decision, order or arc wrongly can be read back with `git -C .spndevex diff`, and a line somebody deleted is still there in the last commit. **Nothing else tracks this folder** — it sits above every checkout, so without that repository there is no yesterday to ask about. Its `.gitignore` carries two lines, `.debug/` and `.state.*`, so neither the machinery's notes nor the state file's lock and temporary file reach the history, and a re-run of `workspace init` adds a line it finds missing. `state.json` is in the history on purpose: a record of when telemetry was on is worth having beside the cost figures it explains. No command commits, so a change to it is in whatever commit is made there next.
 
-**A workstream opened now is a record of the `<org>-workstreams` dataset, and has no folder here.** Its pages, decisions, orders, briefs and reports are records, written by the workstream commands ([the new shape](workstream.md#the-new-shape-the-pages-the-number-the-patch-entries-and-the-usage-lines)). The folders, arcs and notes below are a workstream of the older format.
+**A workstream opened now is a record of the `<org>-workstreams` dataset, and has no folder here.** Its record's `status` says its state: `BACKLOG`, `OPEN`, `PAUSED` or `CLOSED`. Its pages, decisions, orders, briefs and reports are records, written by the workstream commands ([the new shape](workstream.md#the-new-shape-the-pages-the-number-the-patch-entries-and-the-usage-lines)). The folders, arcs and notes below are a workstream of the older format.
 
 **The container is a workstream, and it is named for its subject.** One folder holds everything a subject needs: the argument you read, the arcs the agent executes, and the brief behind every delegated run. Its name is a number and the subject; its parent folder is its state.
 
 ```
 .spndevex/
-  state.json                              what the commands record, a node for each owner: workspace, debug, developer, presence
+  state.json                              what the commands record, a node for each owner: workspace, workstreams, debug, developer, presence
   workstreams/
     backlog/
       {NNN}-{subject}/                    prepared, blocked, or not picked up yet
@@ -254,7 +254,7 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 
 **`workstreams/` and `.debug/` are the only two containers, and `state.json` sits beside them.** `workstreams/` holds one folder per scope of work, `.debug/` holds what the machinery keeps and costs: its notes about each window and its logs, and `state.json` holds what the commands record that the tree cannot show. A leading dot hides `.debug/` from every reader of the workstreams, by a rule the corpus already carries. **`.debug/` holds three containers, and each has one lifetime rule — MUST.** `sessions/<session-id>/` is one folder for each Claude Code window, holding its notes (`name.json`, `window.json` for its bound workstreams, `stop.json` for the Stop baseline and `stop.<agent>.json` for each child's own, so a child and its window never write one file, `confirmed.json`, `mirror` for the mirrors already named to this window, one per line, `tags.json`, `usage-offsets.json` and `pending/`); it is swept whole, 14 days after the folder's newest write, at session start and by `debug window sweep`, and no store prunes on its own. `workspace/` is kept and holds what spans windows, `filter.json`. `telemetry/` holds `hooks.jsonl` and `usage.jsonl`; a log past 20 MB is renamed `<name>.1.jsonl`, replacing the previous one, and starts anew, a reader reads both, and `debug cost show` says the earliest time it covers. **The plugin is the only writer of `.debug/`.** The switch that starts the recording is not there: it is the `debug` node of `state.json`. Read it with `spn-devex debug cost show`, `debug hooks show`, `debug window show`, `debug window sweep`, `debug switch show|on|off` and `debug store show`. Beside them sits one file, `migrations.jsonl`: the ledger of the plugin migrations applied here, appended to only by `spn-devex plugin migration write` (`refs/devex/agent/plugins.md` § A release carries its migration, and a window applies what is pending first).
 
-**A telemetry row holds ids, times, counts and the names of things, never what was typed, and a field off its pattern is written as null** (`RULE.DEVEX.WORKSPACE.185` · MUST · skill:spn-devex/build). Every line of `hooks.jsonl` and `usage.jsonl` is one `SPDevExWorkspaceTelemetryRow`, in the variant its `mtype` names: `TURN` (a model turn, in `usage.jsonl`, with its `model` and `tokens`), `CHECK` (a hook check's run, with `check`, `verdict`, `out` and `pluginVersion`), `COMMAND` (`call`, `exit` and `refusal`, the first line a non-zero exit printed, `null` on a zero exit), `FILE` (a file read or edited, with its `tool`, its `file` as `<repo>:<path>` and the `entry` of the change sheet it serves, never what was read or written), `TEST` (a test run, in place of its command's row, with `call`, `test` and `status`) or `PANEL` (`lens` and `verdict`). Every row holds the fifteen fields of the base: `v` (the one value `1`), `mtype`, `id`, `at`, `ms`, `session`, `agent`, then the tags `workstream` (its id, a digit string), `arcType`, `arc` (a build arc's number), `deliverable`, `skill`, `stage`, `work` and `retryOf`; the variant adds its `event`. `arcType` is `IDEATE`, `BUILD` or `FOLLOW_UPS`, both are `null` outside an arc, and `stage` is a value of `SPDevExStageType` or `null`. A command is written as its program, group and action and its exit, never its arguments. A reader skips a row whose `v` is not `1`, and the writer moves a log whose first line has no `v` to `<name>.1.jsonl` before it appends. A send-back is a `CHECK` row whose verdict is `DENY`, and no log of its own holds it.
+**A telemetry row holds ids, times, counts and the names of things, never what was typed, and a field off its pattern is written as null** (`RULE.DEVEX.WORKSPACE.185` · MUST · skill:spn-devex/build). Every line of `hooks.jsonl` and `usage.jsonl` is one `SPDevExWorkspaceTelemetryRow`, in the variant its `mtype` names: `TURN` (a model turn, in `usage.jsonl`, with its `model` and `tokens`), `CHECK` (a hook check's run, with `check`, `verdict`, `out` and `pluginVersion`), `COMMAND` (`call`, `exit` and `refusal`, the first line a non-zero exit printed, `null` on a zero exit), `FILE` (a file read or edited, with its `tool`, its `file` as `<repo>:<path>` and the `entry` of the change sheet it serves, never what was read or written), `TEST` (a test run, in place of its command's row, with `call`, `test` and `status`) or `PANEL` (`lens` and `verdict`). Every row holds the fields of the base, of which `workContext` and `step` may be left out by a row written before them: `v` (the one value `1`), `mtype`, `id`, `at`, `ms`, `session`, `agent`, then the tags `workstream` (its id, a digit string), `arcType`, `arc` (a build arc's number), `deliverable`, `skill`, `stage`, `work`, `retryOf`, `workContext` (the piece of work the row was spent on) and `step` (the step of the loop); the variant adds its `event`. `arcType` is `IDEATE`, `BUILD` or `FOLLOW_UPS`, both are `null` outside an arc, and `stage` is a value of `SPDevExStageType` or `null`. A command is written as its program, group and action and its exit, never its arguments. A reader skips a row whose `v` is not `1`, and the writer moves a log whose first line has no `v` to `<name>.1.jsonl` before it appends. A send-back is a `CHECK` row whose verdict is `DENY`, and no log of its own holds it.
 
 **Never list processes with `pgrep -f`, `ps -f` or `ps -ww`** (`RULE.DEVEX.WORKSPACE.436` · GUIDE): they print each process's environment, secrets included. Use `pgrep -l`, `ps -o pid,comm` or `lsof`.
 
@@ -284,7 +284,7 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 }
 ```
 
-A node joins the file only when the folder tree cannot show its fact — MUST; a new node, or a new key in one, comes with the reason the tree cannot hold it. **Each node has one writer, and a program changes only the nodes in its own column — MUST.** `workspace` (`code`, `name` and `github`, which is null for a workspace on this machine only) is spnutils's, written by `workspace init` and read by `workspace status`'s first line and by every command that reads the organization. There is no `workstreams` node: the next number is read from the `<org>-workstreams` dataset on origin. `debug.telemetry` is the plugin's, written by `debug switch on|off` and read by the plugin's hooks and by `workspace status`'s recording line. `developer` is spnutils's, written by `workspace clock set --timezone <iana> --hours <from>-<to>` and read by the plugin's hooks and by `workspace clock show`, which prints the local time and whether it is inside the usual hours. `presence` is the plugin's, written by `spn-devex presence set present|away|watching` and by its prompt hook from the developer's words, and read by the plugin's hooks. spnutils never writes `debug` or `presence`, and the plugin never writes `workspace` or `developer`. The two new nodes hold what no folder shows, a timezone, usual hours and what was said about being away or watching, and **`lastPromptAt` is never kept**: the time of the last message is read from the newest write under `.debug/sessions/`, which the prompt hook makes on every prompt. A workspace's code is three to eight lower-case letters, the repositories' prefix, and its name is how people read it: `spnutils workspace init <code> --name "<Name>"`, with `--github <org>` to share.
+A node joins the file only when the folder tree cannot show its fact — MUST; a new node, or a new key in one, comes with the reason the tree cannot hold it. **Each node has one writer, and a program changes only the nodes in its own column — MUST.** `workspace` (`code`, `name` and `github`, which is null for a workspace on this machine only) is spnutils's, written by `workspace init` and read by `workspace status`'s first line and by every command that reads the organization. The next number of a new record is read from the `<org>-workstreams` dataset on origin. 🔮 planned: the `workstreams` node, which holds the old shape's `lastNumber`, goes; spnutils still writes it. `debug.telemetry` is the plugin's, written by `debug switch on|off` and read by the plugin's hooks and by `workspace status`'s recording line. `developer` is spnutils's, written by `workspace clock set --timezone <iana> --hours <from>-<to>` and read by the plugin's hooks and by `workspace clock show`, which prints the local time and whether it is inside the usual hours. `presence` is the plugin's, written by `spn-devex presence set present|away|watching` and by its prompt hook from the developer's words, and read by the plugin's hooks. spnutils never writes `debug` or `presence`, and the plugin never writes `workspace` or `developer`. The two new nodes hold what no folder shows, a timezone, usual hours and what was said about being away or watching, and **`lastPromptAt` is never kept**: the time of the last message is read from the newest write under `.debug/sessions/`, which the prompt hook makes on every prompt. A workspace's code is three to eight lower-case letters, the repositories' prefix, and its name is how people read it: `spnutils workspace init <code> --name "<Name>"`, with `--github <org>` to share.
 
 **A write follows the same five steps in both programs — MUST.** (1) Take the lock: make the folder `.spndevex/.state.lock/`; making a folder either succeeds or fails at once, so only one writer holds it, and a lock older than 30 seconds was left by a program that died and is taken over with one line saying so. (2) Read the whole file again, under the lock. (3) Change its own node and nothing else: every other top-level node is written back exactly as it was read, including one this program does not know, so an older spnutils never drops a `debug` node a newer plugin wrote. (4) Write the result to a temporary file beside it, `.spndevex/.state.json.<pid>.tmp`. (5) Rename the temporary file over `state.json`, and remove the lock. **A read takes no lock**: the rename replaces the file in one step, so a hook reading `debug.telemetry` mid-write sees the old file or the new one, never half of either. A read that fails still answers *off*: a tool never fails because a switch could not be read.
 
@@ -345,7 +345,7 @@ When a window opens, surface what is stale — a subject untouched across sittin
 
 **A new workstream takes the number after the highest one in the `<org>-workstreams` dataset on origin** (`RULE.DEVEX.WORKSPACE.356` · MUST · skill:spn-devex/build). A number is written plain, with no padding and no limit, and is never reused. `workstream open` fetches, reads the highest number, counting the folders of the workstreams opened before 43 too, writes the record and pushes at once, so two people share one count and the machine keeps none.
 
-**`.spndevex/state.json` holds no `workstreams` node, because the dataset on origin holds every number** (`RULE.DEVEX.WORKSPACE.190` · MUST · skill:spn-devex/build). A value the tree or the dataset already shows, such as which state a workstream is in, its number or how many pages it has, never goes in the state file, and a new node is added only with the reason neither can hold it.
+**`.spndevex/state.json` holds no `workstreams` node, because the dataset on origin holds every number** (🔮 planned: the `workstreams` node, which holds the old shape's `lastNumber`, goes; spnutils still writes it.) (`RULE.DEVEX.WORKSPACE.190` · MUST · skill:spn-devex/build). A value the tree or the dataset already shows, such as which state a workstream is in, its number or how many pages it has, never goes in the state file, and a new node is added only with the reason neither can hold it.
 
 ### Which state a new workstream starts in
 
@@ -398,7 +398,7 @@ When a window opens, surface what is stale — a subject untouched across sittin
 
 **Every agent runs this loop. Only the AUTHORING steps are a builder's.** Your mode decides which steps you perform, never whether the loop applies to you. A pass that edits a chapter and stops has changed the book and changed nobody's session. So the seven steps below are also the answer to *what else must change*, entered wherever your change belongs.
 
-**A partner's half is short, and skipping it leaves you working from last month's rules.** You take the published update, install it, sync each repository, and then check that a fresh window really loads it. Where a standard is wrong or missing, you report it upward. You never edit the plugin you installed.
+**A partner's half is short, and skipping it leaves you working from last month's rules.** You check whether a newer version is published, run `workspace agent-sync`, which installs it, and take a fresh window. Where a standard is wrong or missing, you report it upward. You never edit the plugin you installed.
 
 | You changed | It starts at | It reaches a session through |
 | --- | --- | --- |
