@@ -216,7 +216,7 @@
         "arrange": {
           "mtype": "GRID",
           "columns": {
-            "desktop": 3,
+            "desktop": 2,
             "tablet": 2,
             "phone": 1
           }

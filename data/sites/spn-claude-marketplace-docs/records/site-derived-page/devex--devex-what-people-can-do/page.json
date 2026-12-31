@@ -9,7 +9,7 @@
   "categoryCode": "DEVEX",
   "language": "en-US",
   "title": "Behaviors in spn-devex",
-  "description": "What you can count on from spn-devex: 885 behaviors, 10 proven, 875 planned.",
+  "description": "What you can count on from spn-devex: 886 behaviors, 10 proven, 876 planned.",
   "tagCodes": [],
   "personaIds": [],
   "authorCodes": [],
@@ -44,7 +44,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/05-scripts.md",
-      "seen": "93fef97e5cf55f0a7e0677100f9b2b82c8d593c2"
+      "seen": "e70c0f39e383a3a03aa613f3c8f4a2a9f990bae5"
     },
     {
       "path": "docs/03-behaviors/01-devex/06-refs.md",
@@ -66,7 +66,7 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "10 proven, 870 planned, 5 pending; the newest stamp is 2026-12-31."
+            "text": "10 proven, 871 planned, 5 pending; the newest stamp is 2026-12-31."
           }
         ]
       },
@@ -31873,7 +31873,7 @@
             ]
           },
           {
-            "title": "Editor · 91 promises",
+            "title": "Editor · 92 promises",
             "isOpen": false,
             "facts": [
               {
@@ -31881,8 +31881,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 3,
-                "max": 91,
-                "text": "3/91",
+                "max": 92,
+                "text": "3/92",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -34948,6 +34948,54 @@
                           "mtype": "CODE",
                           "label": "",
                           "text": "MKT.SCRIPTS.833"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Keep on a product page where the product stands, who decides it and how it relates",
+                      "id": "MKT.SCRIPTS.834",
+                      "description": "Docs audit check takes Terms, Where it stands, Team and deciders, Goals and KPIs, Key decisions and How it relates on a workspace's product page, each in its place and none of them required, and refuses one out of its place",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.834"
                         }
                       ],
                       "facts": [],
