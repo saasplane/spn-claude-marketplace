@@ -55,4 +55,4 @@ The Product domain ships no package. It ships a repository of pages that a team 
 
 ## What it is not
 
-The workspace repository is not the devex repository: the devex repository holds workstreams and no docs tree, and the org's docs stay in the workspace repository.
+The workspace repository is not the devex repository: the devex repository holds the workstreams, with a docs tree of its own purpose and guides, and the org's docs stay in the workspace repository.

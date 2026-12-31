@@ -296,15 +296,16 @@ export function checkBlock(file: string, src: string, block: any, err: string | 
 
   if (variant && !VARIANTS.includes(variant)) add("RULE", `\`variant\` \`${variant}\` is not one of ${VARIANTS.join(" · ")}`);
 
-  // AN ARGUMENT IS A WORKSTREAM'S, NEVER A REPOSITORY'S (05-pages.md § What the pocket holds).
+  // AN ARGUMENT IS A WORKSTREAM'S, NEVER A REPOSITORY'S (05-pages.md § What a site holds).
   // A repository states what is true now; an approach page weighs options and carries open cards,
   // and a docs tree holding both is how a stale argument comes to be read as a statement of today.
   // Fifteen pages had accumulated in repositories before this fired.
   if (variant === "approach" && /(^|\/)docs\//.test(file.replace(/\\/g, "/")))
     add("RULE", `an approach page belongs to the workstream that argues it, never to a repository's \`docs/\` — move it under \`${DEVEX_WORKSTREAMS}/\``);
 
-  // THE POCKET'S FOLDER SET IS FIXED: DOCS, GUIDES, REPORTS AND NOTHING ELSE (05-pages.md § What
-  // the pocket holds). A file in any other folder of the pocket is a file some seat needs, and a fact
+  // THE OLD LAYOUT'S FOLDER SET IS FIXED: DOCS, GUIDES, REPORTS, SURFACE AND NOTHING ELSE. A site draws
+  // its pages from their sources, so this reads only the pages still standing there. A file in any
+  // other folder of it is a file some seat needs, and a fact
   // a seat needs lives in a seat. An overview or a construct page out of its place is told its place.
   const pocketFolder = artifactFolderOf(file);
   const belongs = pagePlaceOf(file);
@@ -3645,7 +3646,7 @@ function typesDeclaredIn(repo: string): Set<string> {
  */
 export function checkDeclaredTypes(file: string, src: string, declared: Map<string, Set<string>> = new Map()): Finding[] {
   const f: Finding[] = [];
-  if (!file.endsWith(".md") || !/(?:^|\/)docs\/04-capabilities\//.test(resolve(file).replace(/\\/g, "/"))) return f;
+  if (!file.endsWith(".md") || !resolve(file).replace(/\\/g, "/").includes(`/${DOCS}/${SEAT.capabilities}/`)) return f;
   const repo = repoOf(file);
   if (!repo) return f;
   for (const fence of src.matchAll(/^```(?:ts|tsx|typescript)\b[^\n]*\n([\s\S]*?)^```/gm)) {
