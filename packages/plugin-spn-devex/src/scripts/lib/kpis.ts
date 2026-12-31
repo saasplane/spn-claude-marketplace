@@ -82,7 +82,7 @@ export const datasetsRootOf = (repo: string): string => existsSync(join(repo, "d
  * (`spn-org`, `spn-metrics`), so a dataset is found by what it holds first. Where none defines it, a folder is found by
  * the suffix codes carried before codes by level (`<org>-workspace`, `<org>-insights`).
  */
-export const datasetDefining = (root: string, recordType: string, suffix: string): string | null => {
+export const datasetDefining = (root: string, recordType: string, suffix: string | null): string | null => {
   const names = (() => { try { return readdirSync(root).sort(); } catch { return []; } })();
   const defines = (name: string): boolean => {
     try {
@@ -93,7 +93,7 @@ export const datasetDefining = (root: string, recordType: string, suffix: string
     }
   };
   return names.find((name) => existsSync(join(root, name, "dataset.json")) && defines(name))
-    ?? names.find((name) => name.endsWith(suffix) && (existsSync(join(root, name, "dataset.json")) || existsSync(join(root, name, "records"))))
+    ?? (suffix === null ? undefined : names.find((name) => name.endsWith(suffix) && (existsSync(join(root, name, "dataset.json")) || existsSync(join(root, name, "records")))))
     ?? null;
 };
 
@@ -133,6 +133,32 @@ export function kpiCatalogueFault(root: string): string | null {
   if (!dataset) return "no dataset of the workspace repository defines `WORKSPACE_KPI`";
   const read = faults.get(`${repo}\n${dataset}`);
   return read ? `the dataset \`${dataset}\` could not be read: ${read}` : "no `spnutils` of Support 27.1.0 or after is installed to read it";
+}
+
+/** What runs in a child process: the provider of the installed package reads one record type's records and prints them as the files hold them. */
+const RECORDS_READER = `
+const { createRequire } = require("node:module");
+const [pkg, data, dataset, recordType] = process.argv.slice(1);
+const { SPDatasetProviderFile } = createRequire(pkg + "/package.json")("./index.cjs");
+const provider = new SPDatasetProviderFile({ root: data });
+(async () => { process.stdout.write(JSON.stringify(await provider.getDatasetRawRecords({ dataset, recordType }))); })()
+  .catch((fault) => { process.stderr.write(String(fault && fault.message || fault)); process.exit(1); });
+`;
+
+/**
+ * The records in use of one record type, from the dataset of the workspace repository `repo` that defines it, read through
+ * `SPDatasetProviderFile`; `root` is the folder above the repository. Null where no dataset defines the record type, Support
+ * 27.1.0 is not installed, or the read fails.
+ */
+export function workspaceRecords(repo: string, root: string, recordType: string): any[] | null {
+  const dataset = datasetDefining(datasetsRootOf(repo), recordType, null);
+  if (!dataset) return null;
+  const pkg = providerPackage(repo, root);
+  if (!pkg) return null;
+  try {
+    const text = execFileSync(process.execPath, ["-e", RECORDS_READER, pkg, datasetsRootOf(repo), dataset, recordType], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 60000, maxBuffer: 64 * 1024 * 1024 });
+    return (JSON.parse(text) as any[]).filter((one) => one?.isActive !== false);
+  } catch { return null; }
 }
 
 /** What a reading takes from its KPI's catalogue entry, by KPI code: the `source` its collector reads and the `audience` its readings carry, null where the entry names none. */

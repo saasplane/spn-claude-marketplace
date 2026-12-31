@@ -1,7 +1,7 @@
 // `report refresh check|write [--repo]` — measures the repos of the workspace's products, writes one JSONL batch of readings for each record type
 // of the workspace's insights dataset to a scratch folder and PRINTS the `spnutils data record append` commands that add them; it never starts
 // `spnutils`. Every case builds a workspace (a git repo whose `spn.devex.repo.json` is a WORKSPACE, a product page with a `## Realized by` table, the
-// organization's catalogue in data/datasets/sample-workspace/records/ and an empty `sample-insights` dataset) and a sibling repo with a commit on
+// organization's records in data/datasets/sample-org/ and an empty `sample-insights` dataset) and a sibling repo with a commit on
 // `develop`, puts a trip wire named `spnutils` first on the PATH (it leaves a mark if anything runs it), and runs the real command through
 // `cli.ts` from the workspace. The agent's step is played by the test: it runs each printed command by reading the printed batch into the dataset
 // as the real command would. It proves: the product map is read from the page, the measure is taken at the default-branch head through a detached worktree
@@ -96,6 +96,23 @@ const CATALOGUE = { metrics: [metric("DVX.PROGRESS.WRITTEN")] };
 const PRODUCT = (repos) => ["# Sample", "", "## Realized by", "", "| Repository | Role |", "| --- | --- |", ...repos.map((name, at) => `| [${name}](https://example.com/${name}) | ${at === 0 ? "lead" : "builds"} |`), "",
   "## Other", "", "| Repository | Role |", "| --- | --- |", "| not-in-map | x |", ""].join("\n");
 
+/** The files of the organization's dataset: a definition and a records file for each record type the case states. */
+const organization = (catalogue, company, kpis) => {
+  const held = [
+    ["WORKSPACE_CATALOGUE_METRIC", "SPDSTWorkspaceCatalogueMetric", catalogue.metrics.map((one, at) => ({ id: one.field.code, isActive: true, workspaceCatalogueId: "SAMPLE", position: at, type: "VALUE", field: { mtype: "NUMBER", code: one.field.code, label: one.field.code }, better: "NONE", aggregation: one.aggregation, aggregations: [], dimensionCodes: [], reaches: [], groupCode: null, isAdvanced: false }))],
+    ["WORKSPACE_REPO", "SPDSTWorkspaceRepository", company ?? []],
+    ["WORKSPACE_PRODUCT", "SPDSTWorkspaceProduct", []],
+    ["WORKSPACE_TEAM", "SPDSTWorkspaceTeam", []],
+    ...(kpis === null ? [] : [["WORKSPACE_KPI", "SPDSTWorkspaceKpi", kpis]]),
+  ];
+  const at = "data/datasets/sample-org";
+  return {
+    [`${at}/dataset.json`]: JSON.stringify({ code: "sample-org", name: "Sample organization", description: null, referenceDate: null, isActive: true }),
+    [`${at}/definitions.json`]: JSON.stringify(held.map(([code, contract]) => ({ code, name: code, description: null, isActive: true, mtype: "CONTRACT", contract, layout: "ARRAY", partitionBy: null, item: null, fields: [] }))),
+    ...Object.fromEntries(held.map(([code, , records]) => [`${at}/records/${code.toLowerCase().replace(/_/g, "-")}.json`, JSON.stringify(records)])),
+  };
+};
+
 /** A parent folder with the workspace and its sibling checkouts; `repos` names the siblings the product page lists. */
 const world = ({ listed = ["spn-sample-ts"], siblings = { "spn-sample-ts": sample() }, catalogue = CATALOGUE, product = null, type = "WORKSPACE", company = null, kpis = null } = {}) => {
   const parent = mkdtempSync(join(tmpdir(), "refresh-"));
@@ -104,17 +121,9 @@ const world = ({ listed = ["spn-sample-ts"], siblings = { "spn-sample-ts": sampl
   mkdirSync(workspace);
   write(workspace, {
     "spn.devex.repo.json": JSON.stringify({ type: type, config: { mtype: type, org: "sample" } }),
-    // A workspace on the KPI record type holds no `catalogue.json`: the provider refuses a file no record type names.
-    ...(kpis === null ? { "data/datasets/sample-workspace/records/catalogue.json": JSON.stringify(catalogue) } : {}),
     "data/datasets/sample-insights/dataset.json": JSON.stringify({ code: "sample-insights", name: "Sample insights" }),
-    ...(company === null ? {} : { "data/datasets/sample-workspace/records/workspace-repo.json": JSON.stringify(company) }),
-    // The KPI catalogue as the workspace dataset holds it: a WORKSPACE_KPI record type, read through Support's provider.
-    ...(kpis === null ? {} : {
-      "data/datasets/sample-workspace/dataset.json": JSON.stringify({ code: "sample-workspace", name: "Sample organization", description: null, referenceDate: null, isActive: true }),
-      "data/datasets/sample-workspace/definitions.json": JSON.stringify([{ code: "WORKSPACE_KPI", name: "KPI", description: null, isActive: true, mtype: "CONTRACT", contract: "SPDSTWorkspaceKpi",
-        layout: "ARRAY", partitionBy: null, item: { titleFieldCode: "name", descriptionFieldCode: "description", factFieldCodes: [], mediaFieldCode: null, sortFieldCode: null }, fields: [] }]),
-      "data/datasets/sample-workspace/records/workspace-kpi.json": JSON.stringify(kpis),
-    }),
+    // The organization model as the workspace's datasets hold it, read through Support's provider: each record type with its definition.
+    ...organization(catalogue, company, kpis),
     ...(product === null ? { "docs/02-constructs/01-products/01-sample.md": PRODUCT(listed) } : product),
   });
   GIT(workspace, "init", "-q", "-b", "develop");
@@ -193,6 +202,8 @@ console.log("\n=== report refresh — write appends a report run for each family
       && calls(w).every((one) => one.dataset === "sample-insights" && one.count > 0), JSON.stringify(calls(w)));
   ok("[MKT.SCRIPTS.81] the command writes no file of its own: no `content/reports/`, and the dataset holds only the stand-in's records",
     !existsSync(join(w.workspace, "content")) && tree(join(w.workspace, "data", "datasets", "sample-insights")).every((name) => name === "dataset.json" || name.endsWith("/applied.jsonl")), tree(w.workspace).join(" "));
+  ok("[MKT.SCRIPTS.817] the measures' catalogue, the teams, the products and the repositories are read from the workspace's records through Support's provider",
+    !/! records:/.test(ran.out), ran.out);
   const runs = held(w.workspace, "INSIGHTS_REPORT_RUN");
   ok("[MKT.SCRIPTS.81] one report run for each family: PROGRESS, SETUP, CODE and DOCS, and no other",
     JSON.stringify(runs.map((one) => one.reportType).sort()) === JSON.stringify([...FAMILIES].sort()), runs.map((one) => one.reportType).join(" "));
