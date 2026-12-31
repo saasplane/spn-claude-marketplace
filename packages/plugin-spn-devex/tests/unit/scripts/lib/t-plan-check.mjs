@@ -65,5 +65,17 @@ ok("an answered decision no order carries is a fault at the start, not only at t
 ok("a circle is the plan's own fault", check([{ n: 1, repo: "spn-a", after: [2] }, { n: 2, repo: "spn-b", after: [1] }]).faults[0]?.includes("wait on each other"));
 ok("faults and warnings print under their own word", findingLines(unmet).some((one) => one.startsWith("FAULT · ")));
 
+// The plan of one real day: Support's nine points and the surface names share a repository, the release waits on both, and the data move, the agent and the trial follow.
+const day = records([
+  { n: 1, repo: "spn-support-ts", steps: 9 }, { n: 2, repo: "spn-support-ts", steps: 4 }, { n: 3, repo: "spn-support-infra", steps: 3 },
+  { n: 4, repo: "spn-support-ts", steps: 2, after: [1, 2] }, { n: 5, repo: "spn-workspace", steps: 3, after: [4] },
+  { n: 6, repo: "spn-claude-marketplace", steps: 6, after: [4] }, { n: 7, repo: "spn-workspace", steps: 4, after: [5, 6] },
+]);
+const today = planFindings(day, "1");
+ok("the day's chain runs through the nine points, the release, the agent and the trial", today.chain.join(",") === "1-O1,1-O2,1-O4,1-O6,1-O7", today.chain.join(","));
+ok("the nine points are the heavy order on it", today.warnings.some((one) => one.startsWith("1-O1 is on the longest chain with 9 open steps")), today.warnings.join("\n"));
+ok("the one wait nothing explains is asked about, and no other", today.warnings.filter((one) => one.includes("why does it wait?")).map((one) => one.split(" waits for")[0]).join() === "1-O6", today.warnings.join("\n"));
+ok("[RULE.DEVEX.WORKSPACE.316] Support's two orders take turns while the estate's runs beside them", planLines(releasePlan(day, "1").waves)[0].includes("1-O1 then 1-O2 take turns in spn-support-ts") && planLines(releasePlan(day, "1").waves)[0].includes("in parallel"), planLines(releasePlan(day, "1").waves)[0]);
+
 console.log(`\n${failed ? `${failed} failed` : `${total} passed`}`);
 process.exit(failed ? 1 : 0);
