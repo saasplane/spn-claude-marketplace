@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "a1267bb2"
+    "commit": "4c75c9ed"
   },
   "rules": [
     {
@@ -5629,7 +5629,7 @@
         "skill": "spn-devex/deliver"
       },
       "class": "stated in a skill",
-      "sentence": "The store is cleaned at two points, and never while work is under way",
+      "sentence": "The store drops a build as work moves on, and never one a tree points into",
       "chapter": "04-capabilities/01-devex/01-lifecycle/05-deliver.md",
       "heading": "Local releases",
       "decision": null,
@@ -6627,11 +6627,6 @@
           "plugin": "spn-devex",
           "path": "refs/devex/utils/spnutils.md",
           "heading": "The two machine paths under ~/.saasplane"
-        },
-        {
-          "plugin": "spn-devex",
-          "path": "refs/devex/workspace/workstream.md",
-          "heading": "The seven states"
         }
       ]
     },
@@ -12657,7 +12652,7 @@
         "check": "split-plan"
       },
       "class": "checked",
-      "sentence": "A workstream's worktree set is removed before the workstream closes, and a close is refused while the set is on disk, with no override",
+      "sentence": "A workstream's worktree set goes when the workstream closes, and a close is refused while a worktree in it holds work, with no override",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Closing a workstream",
       "decision": "DEC.DEVEX.WORKSPACE.325",
@@ -13852,11 +13847,17 @@
         "check": "split-plan"
       },
       "class": "checked",
-      "sentence": "The gate names the command and never removes",
+      "sentence": "A folder moved by hand removes nothing, so the gate refuses it while the set is on disk",
       "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
       "heading": "Closing a workstream",
       "decision": null,
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The seven states"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.WORKSPACE.397",
@@ -22082,6 +22083,35 @@
           "plugin": "spn-devex",
           "path": "refs/devex/workspace/docs/writing-a-page.md",
           "heading": "A docs site is drawn, never written"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.DEVEX.WORKSPACE.819",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-devex/build"
+      },
+      "class": "stated in a skill",
+      "sentence": "A close sweeps what the workstream left on the machine, and what is in doubt stays",
+      "chapter": "04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
+      "heading": "Closing a workstream",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workspace.md",
+          "heading": "The workspace's working state — .spndevex/"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/workspace/workstream.md",
+          "heading": "The seven states"
         }
       ]
     },
@@ -55851,6 +55881,11 @@
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "A change to a shared thing opens with its readers"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/design/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     },
@@ -55870,6 +55905,11 @@
           "plugin": "spn-surface",
           "path": "skills/review/SKILL.md",
           "heading": "A review reports, and the developer decides"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     }
