@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/03-build.md",
-        "seen": "e3b82f42"
+        "seen": "79fee9f9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-        "seen": "6366edec"
+        "seen": "613d62a0"
       }
     ]
   }
@@ -46,6 +46,8 @@
 **Steps two to four — contract, regenerate, implementation — are ordered by dependency and cannot be reordered.** Not a preference — the later steps read what the earlier ones generated.
 
 **A part runs all its documents, then all its source, then all its tests, then the run — never one function at a time.** Going function by function leaves code nobody has described and tests for half a shape.
+
+**A feature with a page is built in this order** (`RULE.DEVEX.FUNCTION.148` · MUST · skill:spn-devex/build): docs, contract, the pages on sample data, the service behind the same client, then the join of the two and the tests. A change with no page keeps contract, service, entry. The pages call the generated client and are reviewed on the repository's Surface site, answered from a dataset. Say the limits when you show them: a write is reported and not completed, a value the dataset lacks is marked missing and never invented, and an app running by itself is not answered from a dataset.
 
 ## What a repository declares about itself
 

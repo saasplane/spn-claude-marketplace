@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "2b7f3c19"
+        "seen": "55314b43"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/05-deliver.md",
-        "seen": "3e9c781b"
+        "seen": "56f6ca8f"
       }
     ]
   }
@@ -96,6 +96,8 @@ feat/NNN-subject · fix/* · chore/*  ──►  develop  ──►  qa  ──�
 | `main` | the release line | Release approval | never by a merge — a production environment promotes an approved release tag from a lower one |
 
 **`main` is the one branch that surprises people.** Nothing deploys to production because a merge arrived there. A merge into `main` produces a release line, and a production environment promotes an approved release tag from an environment that already runs it — that is the difference between a branch being the trigger and a branch being the record.
+
+**In an estate repository, a push to `main` changes the running cloud.** Its `.github/workflows/apply.yml` applies the changed layers on that push, so a merge into its `main` is an apply and needs the developer's yes for that apply, after its plan is read. Every other repository's `main` only holds what was released.
 
 ### How a change moves up
 
@@ -221,7 +223,7 @@ A release candidate is a build of the version that is not yet released, publishe
 
 - **A candidate carries a prerelease suffix, `-rc.N` or `-dev.N`.** A candidate made when a branch is promoted to `qa` or `uat` is `X.Y.Z-rc.N`, and each fix after a review is the next number, with the earlier candidates left in place. A candidate built from `develop` while the work is iterated is `X.Y.Z-dev.N`.
 - **A package candidate is published with `spnutils apps release --candidate` under the registry tag `next`.** Every releasable package of the repository is published at the candidate version, and `apps release` later publishes the approved candidate as `X.Y.Z` under `latest`. `spnutils infra release <package> --candidate` does the same for an estate package, on the organization's registry pair, and the estate's checks refuse a candidate on a production workload. A repository may pin another repository's candidate while it works, and its own release refuses while any of its pins is still a candidate.
-- **A plugin candidate is tagged `vX.Y.Z-rc.N` and published on the `next` channel**, and the release is `vX.Y.Z`. A workspace installs releases by default and opts into `next` to try a candidate.
+- **A plugin candidate is tagged `vX.Y.Z-rc.N` and published on the `next` channel**, and the release is `vX.Y.Z`. A workspace installs releases by default and opts into `next` to try a candidate: the person writes `pluginChannel` with the value `next` on the `workspace` node of `.spndevex/state.json`, which no command sets.
 - **A site or a dataset candidate lives on private hosts only**, from the promotion to `qa` or `uat`. A public link names a release and never a candidate.
 
 **The two suffixes are not yet settled as one rule.** The agreed form is `-rc.N` from the `qa` and `uat` rounds and `-dev.N` from `develop`. In practice the one candidate of a release has so far been published from `develop` as `-dev.N` and released from it, with no `qa` or `uat` round, so a release candidate in the strict sense has not been cut yet. Until a decision names one form, both suffixes are valid and both mean a candidate; neither is released to production.
