@@ -689,7 +689,7 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **A feature is sized by its `pageLevel` alone, and placed by its `mediaPlacement`** (`RULE.SUPPORT.SURFACE.233` · MUST · skill:spn-surface/design)
 - **A feature's actions are data, and each takes its size from the level** (`RULE.SUPPORT.SURFACE.234` · MUST · skill:spn-surface/design)
 - **A feature draws its items as item lines at a level it gives them by its own, and it gives them their orientation. Each level takes the heading element of its own level** (`RULE.SUPPORT.SURFACE.235` · MUST · skill:spn-surface/design)
-- **A feature folds its form on a phone by its type, and it reads no device** (`RULE.SUPPORT.SURFACE.237` · MUST · skill:spn-surface/design)
+- **A feature folds its form on a phone by its placement, and it reads no device** (`RULE.SUPPORT.SURFACE.237` · MUST · skill:spn-surface/design)
 - **The level tokens are one set for each level from `PAGE` to `GROUP`, and a unit reads the title through the type step** (`RULE.SUPPORT.SURFACE.238` · MUST · skill:spn-surface/design)
 - **The description of an item line at `GROUP` is `CONTENT_MD`, 14px** (`RULE.SUPPORT.SURFACE.239` · MUST · skill:spn-surface/design)
 - **A feature frames nothing unless its `lookParts` lists a part, and it takes its paint from its `look`, else from the design system's fixed feature default, `FEATURE_SURFACE_DEFAULT`** (`RULE.SUPPORT.SURFACE.240` · MUST · skill:spn-surface/design)
