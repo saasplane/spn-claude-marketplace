@@ -55,7 +55,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/new-window-offer.md",
         "section": null,
-        "seen": "e2d653b9"
+        "seen": "7946fab2"
       }
     ]
   }
@@ -98,4 +98,4 @@ The `window` check reads the last line of the reply and the context size. No che
 
 ## Why
 
-On 12-21 a night run held orders and helpers running from start to finish, so the clean point never came and the offer was never made. The check fires only after the reply and only at a clean point, so the agent has to read the size itself and say the line.
+A long run can hold orders and helpers from start to finish, so the clean point never comes and the offer is never made. The check fires only after the reply and only at a clean point, so the agent has to read the size itself and say the line.

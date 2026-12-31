@@ -68,7 +68,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/runbooks/close-and-retire.md",
         "section": null,
-        "seen": "19638723"
+        "seen": "688f4c44"
       }
     ]
   }
@@ -115,4 +115,4 @@ The `close-message` check fires only when a close command's success text is in t
 
 ## Why
 
-On 12-21 "retiring you" was answered in two lines instead of the close shape. Nothing triggered the shape table, because no command had run.
+A free-text request to retire runs no command, so nothing triggers the shape table, and the window is easily closed in two lines that say neither what was delivered nor what was learned.

@@ -20,7 +20,7 @@
     {
       "id": "decision",
       "do": "Answer a question that was raised open, with the person's words; or drop it with its reason",
-      "command": "spn-devex workstream decision answer <decision-id> --words \"…\"",
+      "command": "spn-devex workstream decision answer <decision-id> --words \"…\" [--choice <letter>]",
       "rule": null
     },
     {
@@ -49,7 +49,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/recording-a-decision.md",
         "section": null,
-        "seen": "858dd569"
+        "seen": "746b94e8"
       }
     ]
   }
@@ -69,7 +69,7 @@ The person has decided: a question answered, or a plain yes to a recommendation.
 ## Steps
 
 1. Record the answer in the reply that gives it: `spn-devex workstream decision add <workstream> --kind QUESTION --answered --words "…" --binds Q<n>`, the person's own words quoted and `--binds` naming what the words settle; several in one reply go in one file, `decision add <workstream> --file <file>`, the file's lines being `quote | binds`. A decision the person tells is a question recorded already answered, never a kind of its own.
-2. When the card was raised open as a question or a suggestion, run `spn-devex workstream decision answer <decision-id> --words "…"`; only its decider answers. A question that fell away, or that a newer one replaces, is dropped with `decision drop <decision-id> --words "…" [--by <new-decision-id>]`, the one verb that removes; a suggestion that waits is moved with `decision state set <decision-id> parked`. Then fold the answer into the docs with `decision land <decision-id> --in <doc>`, and into the book's decisions register where it binds beyond the workstream.
+2. When the card was raised open as a question or a suggestion, run `spn-devex workstream decision answer <decision-id> --words "…"`, with `--choice <letter>` where its card holds options; only its decider answers. A question that fell away, or that a newer one replaces, is dropped with `decision drop <decision-id> --words "…" [--by <new-decision-id>]`, the one verb that removes; a suggestion that waits is moved with `decision state set <decision-id> parked --words "…" --deliverable <id>`, naming the part of the work it touches. Then write the answer into the page it settles and name that page with `decision land <decision-id> --in <page-id>`, the workstream's own id for its Overview, and into the book's decisions register where it binds beyond the workstream.
 3. Run `spn-devex workstream change open <workstream> --words "…" --decision <id> --impact ADDITIVE|BREAKING --reach PRODUCT|EVERYONE`, so the decision leads to a change that names the file that took it. An answered question with no change is refused at the close gate.
 4. Say in one line what was recorded and where.
 
