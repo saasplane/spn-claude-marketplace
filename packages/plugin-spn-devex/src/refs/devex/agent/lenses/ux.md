@@ -10,12 +10,12 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "378d5612"
+        "seen": "a130ecfa"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/03-packages/01-base/01-common/18-layouts.md",
         "section": "The layout",
-        "seen": "04e6fe15"
+        "seen": "04a184a8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/03-packages/01-base/01-common/17-containers.md",
