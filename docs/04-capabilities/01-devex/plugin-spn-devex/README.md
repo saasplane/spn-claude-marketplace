@@ -25,7 +25,7 @@
 
 `For: Architect · Backend developer` · `Status: ✅ DONE`
 
-`spn-devex` is the stack-agnostic plugin: the one every SaaS Plane repository loads, whatever world it declares. It carries all five instrument kinds — hooks, skills, refs, lenses and agent briefs — and it realizes every construct of this domain, so the ten chapters below are also the complete tour of what a plugin can hold. Two habits show up in every one of them. A rule always belongs to a chapter of the foundation book, and what lives here is the copy that can fire. And nothing refuses on a shape it does not understand: a hook exits zero, a guard allows, and a check that throws is skipped rather than taking the chain down.
+`spn-devex` is the stack-agnostic plugin: the one every SaaS Plane repository loads, whatever world it declares. It carries all five instrument kinds — hooks, skills, refs, lenses and agent briefs — and it realizes every construct of this domain, so the eight chapters below are also the complete tour of what a plugin can hold. Two habits show up in every one of them. A rule always belongs to a chapter of the foundation book, and what lives here is the copy that can fire. And nothing refuses on a shape it does not understand: a hook exits zero, a guard allows, and a check that throws is skipped rather than taking the chain down.
 
 | Chapter | What it carries |
 | --- | --- |
