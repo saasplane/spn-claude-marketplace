@@ -390,7 +390,7 @@ The acts run in 002, after 001 has made the product's repository. **Read that re
 | --- | --- | --- | --- |
 | 1 | Declare the platform, and point the product at it | in the estate repository: `spnutils infra scaffold platform <spc> --name "<Platform>" --ports <first> --product ../<org>-<product>-ts` | An app reads its platform's ports and hosts from this node, and the app scaffolds refuse a product that names no platform. `--product` writes `infra.platform` in the product's `spn.devex.repo.json`. The first port is a multiple of 500 that no other platform on the machine holds |
 | 2 | The first module, and its contract written | `spnutils apps scaffold kind module-server -u <code> -c <CODE> --name "<Module>"` | It writes the module's contract package too, so never scaffold `contract` first: the module's scaffold then refuses. Write the contract now, generate its validators, its API description and its client, and leave the service's folder as scaffolded until act 7. `<code>` is the module's four letters, `<CODE>` the same in capitals |
-| 3 | The dataset the pages run on | `spnutils data dataset add <org>-<spc>-<name>` with its records, then `spnutils data validate` | The pages come before the service, so they read records checked against the contract |
+| 3 | The dataset the pages run on | `spnutils data dataset add <org>-<spc>-<name> --name "<Dataset>"` with its records, then `spnutils data validate` | The pages come before the service, so they read records checked against the contract |
 | 4 | Its web module, and its pages designed and written | `spnutils apps scaffold kind module-web -u <code> -c <CODE> --name "<Module>"` | It pins the contract act 2 wrote |
 | 5 | Each web app the first build holds, never every app the concept names | `spnutils apps scaffold kind app-web -u <app> -c <XXXXW> --name "<App>" --categories <CATEGORY>` | The concept decides which apps exist. Scaffolding first is deciding by accident |
 | 6 | **The gate**, C.4: a person finishes each journey in the running pages | the domain plugin's run skill | No service is built before it (`RULE.DEVEX.FUNCTION.147` · MUST · skill:spn-devex/bootstrap) |
@@ -446,7 +446,8 @@ The acts run in 002, after 001 has made the product's repository. **Read that re
 
 **What you do here, in order.**
 
-1. **Name the keys the platform will look for**, from the outside services the answers named, and say what each one is for. Email, SMS and storage are the families that stop a boot.
+1. **Name the keys the platform will look for**, from the outside services the answers named, and say what each one is for. Email, SMS and storage are the families that stop a boot, and the first provider seed needs a value for each.
+   With no email or SMS service yet, `<APP>_NTF_DEBUG=true` writes each message to a file under `.debug/ntf-deliveries` and sends nothing.
 2. **Say what breaks without each one** — plainly, so they can decide which they need today and which can wait.
 3. **Point them at the saasplane env** and stop. Their own keys go in the `spnutils:dev` region, which no run reads or writes.
 4. **Wait.** Then confirm the values with `spnutils workspace env show`, which prints a value nobody typed and shows every typed value as set or unset. The ground's `keys` item turns Done on it.

@@ -1412,7 +1412,7 @@ console.log("\n=== a guide page and the index of artifacts are pages the audit k
 // ---------------------------------------------------------------- the front page of a repository or a node
 {
   const audit = (files, target) => run(repo(files), ["audit", "check", target]);
-  const front = { "CONCEPT.md": "# acme-first-ts — Concept\n\nWhat it is.\n", "README.md": "# Acme First\n\nWhat it is.\n", "packages/first/README.md": "# @acme/first\n\nWhat it is.\n" };
+  const front = { "CONCEPT.md": "# acme-first-ts — Concept\n\nWhat it is.\n", "README.md": "# Acme First\n\nWhat it is.\n", "packages/first/README.md": "# @acme/first\n\nWhat it is.\n", "CLAUDE.md": "# acme-first-ts\n\nWhat the agent reads.\n", ".claude/saasplane/rules.md": "# Rules\n\nWhat binds here.\n" };
   for (const at of Object.keys(front))
     one(`[MKT.SCRIPTS.832] green: \`${at}\` with no head is not audited as a page`, audit(front, at), (got) => got.includes("outside docs/ that carries no head") && !got.includes("RULE"));
   one("[MKT.SCRIPTS.832] red: a README of the tree with no head is refused", audit({ "docs/README.md": front["README.md"] }, "docs/README.md"), has("no spn:doc block"));
