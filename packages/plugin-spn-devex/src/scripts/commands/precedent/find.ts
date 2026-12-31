@@ -2,26 +2,36 @@
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 //   spn-devex precedent find "<subject>" [--work <kind>] [--code] [--json]
+//   spn-devex precedent find --modules ["<word>"] [--json]
 //
 // What is already decided, written or built for a subject, for any task: the work's row of the map first, then the matches by kind,
 // each with its file and line. It reads the registers, the rules index, every plugin's references, the answered cards of every
 // workstream and the shared contract types; with `--code` it also reads the exported names under every contract. It writes nothing
 // and never refuses: a subject nothing speaks to prints that.
+//
+// With `--modules` it lists the modules that exist, one line each (`lib/modules.ts`), and a word keeps the lines that hold it.
 
 import { VALUE, FLAG, readWords, UsageFault } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { moduleLine, modulesAt } from "../../lib/modules.ts";
 import { lookup, precedentLine, KINDS } from "../../lib/precedent.ts";
 import { mapRows, resolvedRow, rowOf } from "../../lib/work-map.ts";
 import { workspaceOf } from "../../lib/workstream.ts";
 
-export const describe = "what is already decided, written or built for a subject: the work's row first, then the matches by kind with file and line";
-export const usage = "\"<subject>\" [--work <kind>] [--code] [--json]";
+export const describe = "what is already decided, written or built for a subject: the work's row first, then the matches by kind with file and line; --modules lists the modules that exist";
+export const usage = "\"<subject>\" [--work <kind>] [--code] [--json] | --modules [\"<word>\"] [--json]";
 
 /** How many matches of each kind a lookup prints before it says how many more there are. */
 const PER_KIND = 5;
 
 export function run(args: string[]): number {
-  const words = readWords(args, { work: VALUE, code: FLAG, json: FLAG });
+  const words = readWords(args, { work: VALUE, code: FLAG, modules: FLAG, json: FLAG });
   const subject = words.paths.join(" ").trim();
+  if (words.given("modules")) {
+    const some = modulesAt(workspaceOf() ?? process.cwd()).filter((one) => moduleLine(one).toLowerCase().includes(subject.toLowerCase()));
+    if (words.given("json")) console.log(JSON.stringify(some, null, 2));
+    else console.log(some.length ? some.map(moduleLine).join("\n") : "no module found.");
+    return 0;
+  }
   if (!subject) throw new UsageFault("takes a subject: `precedent find \"<subject>\" [--work <kind>] [--code]`.");
   const root = workspaceOf();
   const found = lookup(root, subject, { code: words.given("code") });
