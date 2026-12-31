@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md § A dataset in a page
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md § Dataset in pages
 // A page of a site or a sample never draws a whole dataset down one section. A section that maps a set of records (a `::dataset` leaf,
 // or an `:::items` block given a `source`) is capped, paged or searchable, and a section taller than three screens is told to split.
 //

@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § Everything the agent makes or changes has a card, a gate and a proof
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § Card gate proof
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // The twelve things the agent manages, and which loop events are acts on each (RULE.DEVEX.AGENT.217). A thing's slip rate is how many

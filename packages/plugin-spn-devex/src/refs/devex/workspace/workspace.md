@@ -17,17 +17,17 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "section": "The agent is updated first, and reloaded before anything runs",
+        "section": "Agent update first",
         "seen": "76fa33f5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "section": "An arc's status is one of six, stored or worked out",
+        "section": "Arc statuses",
         "seen": "e41b5898"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "section": "A landed arc is never reopened",
+        "section": "Landed arcs",
         "seen": "0f746f1b"
       },
       {
@@ -37,7 +37,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
-        "section": "The state file has a node for each owner",
+        "section": "State file nodes",
         "seen": "22362e31"
       },
       {
@@ -47,7 +47,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md",
-        "section": "When an edit becomes behaviour",
+        "section": "When edits apply",
         "seen": "6eb0cc3d"
       },
       {
@@ -62,12 +62,12 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
-        "section": "DevEx Workspace — One Window, Laws by Declaration",
+        "section": "DevEx Workspace",
         "seen": "61cb04dc"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "section": "Five regions, one writer each",
+        "section": "Env file regions",
         "seen": "43bebbaf"
       }
     ]
@@ -77,7 +77,7 @@
 
 # Cross-Repo Work — Stack-Agnostic
 
-How an agent works across more than one repository on a SaaS Plane estate, and where a rule belongs so every agent sees it. Apply it in any stack and to any repo pair. Source of truth: the foundation's `02-constructs/01-devex/05-workspace/01-workspace.md` and `02-constructs/01-devex/05-workspace/02-workstream.md` — the workspace itself, and the scope of work inside it. The saasplane env is `04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md` **§ The machine's own layout** and **§ The saasplane env**, and `04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md` **§ The agent is updated first, and reloaded before anything runs**. The state file is `04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md` **§ The state file has a node for each owner**. Then `04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md` **§ When an edit becomes behaviour**, and `04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md` **§ Restatement discipline**. The decisions are RULE.DEVEX.WORKSPACE.020, RULE.DEVEX.UTILS.044, RULE.DEVEX.UTILS.048, RULE.DEVEX.UTILS.088, RULE.DEVEX.AGENT.049, RULE.DEVEX.WORKSPACE.118 and RULE.DEVEX.WORKSPACE.324. Where this restatement and those disagree, the sources win and this file is regenerated.
+How an agent works across more than one repository on a SaaS Plane estate, and where a rule belongs so every agent sees it. Apply it in any stack and to any repo pair. Source of truth: the foundation's `02-constructs/01-devex/05-workspace/01-workspace.md` and `02-constructs/01-devex/05-workspace/02-workstream.md` — the workspace itself, and the scope of work inside it. The saasplane env is `04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md` **§ The machine's own layout** and **§ The saasplane env**, and `04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md` **§ Agent update first**. The state file is `04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md` **§ State file nodes**. Then `04-capabilities/01-devex/04-utils/01-spnutils/02-delivery.md` **§ When edits apply**, and `04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md` **§ Restatement discipline**. The decisions are RULE.DEVEX.WORKSPACE.020, RULE.DEVEX.UTILS.044, RULE.DEVEX.UTILS.048, RULE.DEVEX.UTILS.088, RULE.DEVEX.AGENT.049, RULE.DEVEX.WORKSPACE.118 and RULE.DEVEX.WORKSPACE.324. Where this restatement and those disagree, the sources win and this file is regenerated.
 
 ## One window, laws by declaration
 
@@ -397,7 +397,7 @@ When a window opens, surface what is stale — a subject untouched across sittin
 
 ### First, settle which mode you are in
 
-**Every authoring step here is a builder's, so answer this before you edit anything.** `SPN_DEVEX_AGENT_WORKSPACE` names the workspace the agent itself is built in, and your mode follows the place you are standing in. The concept rules it, under *The place decides the source* and the `PARTNER MODE` bullets. The key's own behaviour belongs to the `spnutils` repository's instruction file, and nothing here adds to it.
+**Every authoring step here is a builder's, so answer this before you edit anything.** `SPN_DEVEX_AGENT_WORKSPACE` names the workspace the agent itself is built in, and your mode follows the place you are standing in. The concept rules it, under *Source by place* and the `PARTNER MODE` bullets. The key's own behaviour belongs to the `spnutils` repository's instruction file, and nothing here adds to it.
 
 **Run `spnutils workspace status` and read the marketplace source beside the floor.**
 

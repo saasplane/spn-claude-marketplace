@@ -67,7 +67,9 @@ Each plugin folder carries one manifest at `.claude-plugin/plugin.json`, holding
 
 The description is long on purpose. It is matched against the work at hand rather than browsed by a person, so it states in full what the plugin carries.
 
-### Version — The version names what is published
+### Version
+
+The version names what is published.
 
 This repository releases at the version a plugin already carries, then moves the number. So the field answers *which bytes are installed*, and not *what am I building*. The four plugins carry one version and move together: a release moves all four, changed or not (rule RULE.CLAUDE_MARKETPLACE.DEVEX.007).
 
@@ -75,11 +77,11 @@ This repository releases at the version a plugin already carries, then moves the
 
 One file at the repository root, `.claude-plugin/marketplace.json`, carries a `plugins` array. Each entry names the plugin, the relative `source` folder holding it, and a description a listing can show without opening the folder. Nothing generates the file: a generator would need a source, and that source would be a second list able to disagree with this one. The price of writing it by hand is that the two descriptions can drift, and one pair has.
 
-### Installed copy — The installed copy, and what a wired path names
+### Installed copy
 
 Installing reads an entry, copies that plugin's folder, and stores it where a session can read it. Everything a plugin wires names that folder through `CLAUDE_PLUGIN_ROOT` rather than through a path in this checkout, so a plugin works wherever it was installed. A command of the plugin is typed by the plugin's own name, because the plugin ships a launcher under that name in `bin/`, and no one types a path to the entry file. A plugin with a command line declares the tier of each command group in `tiers.json`.
 
-### Contents — What a plugin may hold, and what it owes
+### Contents
 
 A plugin folder holds any mix of the constructs this domain names, and owes none of them. Each construct is named by its own page, and none of them is described here. The folders to open are these:
 
@@ -103,7 +105,7 @@ This page answers what a plugin is made of, how it is listed, and what an instal
 | --- | --- | --- |
 | `RULE.DEVEX.UTILS.019` | the plugins are authored and delivered in one public repository, and publishing is pushing it | MUST |
 | `RULE.DEVEX.WORKSPACE.176` | a repository with no nodes still declares a world and still earns a docs tree, which is why this model is written here at all | MUST |
-| the foundation's `02-delivery.md` § The set a repo gets is derived from its own claim | a workspace never types a plugin name; the set comes from the consuming repository's own manifest | MUST |
+| the foundation's `02-delivery.md` § Derived plugin set | a workspace never types a plugin name; the set comes from the consuming repository's own manifest | MUST |
 | DEC.CLAUDE_MARKETPLACE.DEVEX.006 | the manifest is the current description, and a marketplace entry that disagrees with it is the stale side | MUST |
 | the foundation's plugins construct § The shape of a plugin, and its `04-plugins/02-shape.md` | the Node realization of this construct's own shape — source beside a committed build, and a shared folder never installed on its own | MUST |
 

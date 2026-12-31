@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-        "section": "The consumer first, and the share of the way each lens carries",
+        "section": "Consumer and share",
         "seen": "8bfe1687"
       },
       {

@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/capabilities/design-language-capability-template.md",
         "section": null,
-        "seen": "667ec30f"
+        "seen": "9d73102a"
       }
     ]
   },
@@ -111,7 +111,7 @@ Where a medium already labels each point, the items go; {{the places this app al
 
 Each extension names the part id it adds to or changes, and holds only the values where this app differs. The brand is never changed here.
 
-### {{`section-style.grounds`: what departs from the construct}}
+### {{`section-style.grounds`}}
 
 **Why** — {{one sentence.}}
 **What** — {{what differs.}}

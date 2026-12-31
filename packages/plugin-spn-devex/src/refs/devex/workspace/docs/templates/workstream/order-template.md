@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/workstream/order-template.md",
         "section": null,
-        "seen": "3e290b1f"
+        "seen": "c76def8e"
       }
     ]
   },
@@ -87,7 +87,7 @@ steps: [{{WRITE · GENERATE · REVIEW · TEST · PROVE · LAND, seeded from the 
 blockedBy: ["{{order id}}"]             # what must land first; [] when nothing
 writtenFor: { spn-devex: "{{0.186.0}}", spnutils: "{{31.0.0}}" }   # the versions the steps were written against; `go check` lists an order older than an install that changed its steps
 ---
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § An order's patch entries, and its life · § Usage lines, and what they build · § An order is one delegated execution, and every order follows the same rules
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § Order patch entries · § Usage lines · § Order rules
      and docs/04-capabilities/01-devex/01-lifecycle/runbooks/helper-order.md
      This file carries rules it does not own. The chapters above are the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.

@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/readmes/area-readme-template.md",
         "section": null,
-        "seen": "4ae9242d"
+        "seen": "45d6d429"
       }
     ]
   },
@@ -75,7 +75,7 @@
 }
 -->
 
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The level rule — an overview covers one level · 06-blocks.md § A domain README is the overview
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § Level rule · 06-blocks.md § Domain README
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->

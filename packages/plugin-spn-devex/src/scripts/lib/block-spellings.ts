@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md § One dialect, and one reader that holds it · § Each block, once · § Figures, and when a section earns one
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md § One dialect · § Each block, once · § Earning a figure
 // The chapter is the source of truth. A rule change is edited there first, then here, in the same change.
 //
 // The write-time reading of a page's spellings (RULE.DEVEX.WORKSPACE.626, 627, 628 and 629). The book, a site's source and a

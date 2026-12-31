@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md § The map: where each kind may stand
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md § Kind map
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 //   spn-devex rules place <kind> [--for <subject>]

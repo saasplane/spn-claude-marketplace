@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/04-replies.md § A reply takes its kind's skeleton
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/04-replies.md § Reply skeletons
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // The seven kinds of chat reply, told by what a reply does, and a note for a part of the kind's skeleton it leaves out.

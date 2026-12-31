@@ -22,17 +22,17 @@ description: Decide what a node IS, and design a requirement inside that shape -
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "section": "The masthead, and the opening",
+        "section": "Masthead and opening",
         "seen": "4c902a0f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
-        "section": "The outline is fixed for an argument and borrowed for an explanation",
+        "section": "Argument and explanation outlines",
         "seen": "2c6b68b6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-        "section": "A page is written in two passes",
+        "section": "Two writing passes",
         "seen": "f07278bf"
       }
     ]

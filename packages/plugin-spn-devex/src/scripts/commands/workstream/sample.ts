@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § Workstreams are records of a known dataset (RULE.DEVEX.WORKSPACE.732)
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § Workstream dataset records (RULE.DEVEX.WORKSPACE.732)
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 //   spn-devex workstream sample add <deliverable-id> --group <set> --title "…" --site-type <type> --page-type <type> [--description "…"] [--keywords a,b] [--fields <json file>] [--decision <id>,…] [--file <body.md>]

@@ -1,5 +1,5 @@
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/04-replies.md § The proposal
-//           docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § Discuss enough: marks, a challenge round and cards
+//           docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § Discuss enough
 // The chapters are the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // A PROPOSAL REPLY GETS THE SAME CHECKS AS A FILE (RULE.DEVEX.AGENT.226), as notes and never refusals. They read the reply's text, a tree's paths

@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § One grammar for the plugin's commands
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § Command grammar
 //           RULE.DEVEX.WORKSPACE.795, one `spn-devex check [<path>]` runs every check owed for the path and prints one list
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //

@@ -5,12 +5,12 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/01-agent.md",
-        "section": "Warm line — A warm line always",
+        "section": "Warm line",
         "seen": "88307311"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
-        "section": "The reply while work runs shows what needs you, then what moved",
+        "section": "Progress replies",
         "seen": "f688b508"
       },
       {
@@ -23,27 +23,27 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "section": "A review's findings and the developer's corrections are records",
+        "section": "Findings and corrections",
         "seen": "698f4b01"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "section": "A row says where, what work, and how",
+        "section": "Row columns",
         "seen": "52b1dc7a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "section": "Closing a workstream is a check; closing a window is nothing",
+        "section": "Closing a workstream",
         "seen": "d1b4b3b6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "section": "An order is one delegated execution, and every order follows the same rules",
+        "section": "Order rules",
         "seen": "a256980a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "section": "An arc carries its specification, or names the note that holds it",
+        "section": "Arc specification",
         "seen": "85f2ecae"
       },
       {
@@ -53,7 +53,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "section": "A prompt while an arc runs",
+        "section": "Prompts during arcs",
         "seen": "3bbdd275"
       },
       {

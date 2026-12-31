@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/plugin/lens-template.md",
         "section": null,
-        "seen": "366542c2"
+        "seen": "d8fa10d3"
       }
     ]
   },
@@ -26,7 +26,9 @@
      knows the SaaS Plane way first and its own field second. It is the whole of that role's authority — a finding with no
      rule here is a suggestion, and a gap the book does not cover becomes a drafted book change. Keep it to about 150
      lines: it is read whole for one task. Copied from lens-template.md. -->
-# Lens — `{{LENS}}` ({{Real-world title}})
+# Lens `{{LENS}}`
+
+The lens's real-world title is {{Real-world title}}.
 
 **Consumer first:** {{whose work this serves, named before anything else}}.
 **Persona:** {{who, and how senior}}. **Carries:** the SaaS Plane way {{principle numbers}} (`refs/devex/agent/way.md`).

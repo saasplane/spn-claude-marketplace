@@ -9,12 +9,12 @@ description: The SaaS Plane review panel - a fresh reader that convenes one lens
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-        "section": "What a panel may never do",
+        "section": "Panel limits",
         "seen": "b1fcfaf5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-        "section": "How a view is made",
+        "section": "View making",
         "seen": "b7e57dbc"
       },
       {
@@ -24,7 +24,7 @@ description: The SaaS Plane review panel - a fresh reader that convenes one lens
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-        "section": "A view is shown in its own voice",
+        "section": "View voice",
         "seen": "e587ad01"
       },
       {

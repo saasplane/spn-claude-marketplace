@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/02-support/04-apps/07-comments/README.md § The check, and what each finding costs
-//           docs/04-capabilities/02-support/04-apps/07-comments/02-rationale.md § Forms that are always wrong
+// RESTATES: spn-foundation docs/04-capabilities/02-support/04-apps/07-comments/README.md § The comment check
+//           docs/04-capabilities/02-support/04-apps/07-comments/02-rationale.md § Wrong forms
 //           docs/04-capabilities/02-support/04-apps/10-providers/ts/05-code.md § Comments
 // The chapters are the source of truth. A rule change is edited there first, then here, in the same change.
 //
@@ -172,7 +172,7 @@ function nextCode(lines: string[], from: number): string {
 
 // ---------------------------------------------------------------------------- the findings
 
-// FINDING 1 — a history word. `02-rationale.md` § Forms that are always wrong: *changelog prose —
+// FINDING 1 — a history word. `02-rationale.md` § Wrong forms: *changelog prose —
 // "previously this used…", "changed to fix…"*. History is in the history, and a comment states
 // present truth.
 //

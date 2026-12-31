@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/02-constructs/01-devex/03-agent/01-agent.md § Discussion — How the agent talks in a discussion
+// RESTATES: spn-foundation docs/02-constructs/01-devex/03-agent/01-agent.md § Discussion
 //           RULE.DEVEX.AGENT.185, one proposal is kept current while a shape is discussed, and the lenses' views are shown once for each proposal
 //           RULE.DEVEX.AGENT.245, a reply holds three blocks, a Proposal, a Question and a Suggestion, and nothing else is a block
 //           RULE.DEVEX.AGENT.246, a question never restates a settled choice, and approving the proposal is the decision

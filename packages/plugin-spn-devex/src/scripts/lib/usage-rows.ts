@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/02-constructs/01-devex/01-lifecycle/06-measure.md § Goals, sources and the time ledger (RULE.DEVEX.FUNCTION.122 and RULE.DEVEX.FUNCTION.123)
+// RESTATES: spn-foundation docs/02-constructs/01-devex/01-lifecycle/06-measure.md § Goals and time (RULE.DEVEX.FUNCTION.122 and RULE.DEVEX.FUNCTION.123)
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.
 //
 // The readings of `DVX.WORK` and the rows of `DVX.DELIVERY` that the shared workstreams dataset answers: the other people's usage lines, summed by day

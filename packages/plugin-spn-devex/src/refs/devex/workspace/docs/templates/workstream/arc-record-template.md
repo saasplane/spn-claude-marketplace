@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/workstream/arc-record-template.md",
         "section": null,
-        "seen": "0114e708"
+        "seen": "e20af5aa"
       }
     ]
   },
@@ -59,8 +59,8 @@
 }
 -->
 
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The arc · § A row says where, what work, and how · § An arc's status is one of six, stored or worked out · § An arc carries its specification, or names the note that holds it · § The workstream is kept as data, and every file has one owner · § The folder · § The formats · § The commands · § The life of an arc, and every file it touches · § The approach page keeps up with its arcs
-     and docs/04-capabilities/02-support/04-apps/06-tests/README.md § When a whole tier runs
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § The arc · § Row columns · § Arc statuses · § Arc specification · § Workstream data files · § The folder · § The formats · § The commands · § Arc life cycle · § The approach page keeps up with its arcs
+     and docs/04-capabilities/02-support/04-apps/06-tests/README.md § Whole tier runs
      This file carries rules it does not own. The chapters above are the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->

@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/concept/concept-template.md",
         "section": null,
-        "seen": "f7c2e6ea"
+        "seen": "f36477b1"
       }
     ]
   },
@@ -144,7 +144,7 @@
 }
 -->
 
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md § What a concept is made of · 05-pages.md § The masthead, and the opening · and skills/ideate § Outline
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md § Concept parts · 05-pages.md § Masthead and opening · and skills/ideate § Outline
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->

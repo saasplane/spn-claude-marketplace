@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/behaviors/behaviors-template.md",
         "section": null,
-        "seen": "293b9c21"
+        "seen": "9e634c0a"
       }
     ]
   },
@@ -67,7 +67,7 @@
 }
 -->
 
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § What — behaviors · 02-document.md § Personas are one table per repository · doc-sets.md § What each seat holds
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § What — behaviors · 02-document.md § Personas table · doc-sets.md § What each seat holds
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->

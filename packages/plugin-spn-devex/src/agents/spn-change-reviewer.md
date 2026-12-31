@@ -11,7 +11,7 @@ tools: Read, Bash, Grep, Glob
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
-        "section": "Write properly: the standard at the write, and one reader for each patch",
+        "section": "Write properly",
         "seen": "5ac17725"
       }
     ],

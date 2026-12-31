@@ -3,9 +3,9 @@
 // one voice; RULE.DEVEX.WORKSPACE.106, its reach and its measure; RULE.DEVEX.WORKSPACE.107, the three moves that reach the
 // reader), 04-discipline.md § Voice discipline, 05-pages.md (the masthead, the approach document,
 // and the Plan section after How, RULE.DEVEX.WORKSPACE.487), 01-workstream.md § A step row says where, what work, and how
-// (RULE.DEVEX.WORKSPACE.183), 08-stylesheet.md § One stylesheet, served in versions (RULE.DEVEX.WORKSPACE.214),
+// (RULE.DEVEX.WORKSPACE.183), 08-stylesheet.md § Versioned stylesheet (RULE.DEVEX.WORKSPACE.214),
 // § The header (a short name of at most three words, RULE.DEVEX.WORKSPACE.517) and § What an overview and the Concept page hold
-// (a rail entry of at most four words, RULE.DEVEX.WORKSPACE.518), § Prose and lists have limits (a figure comes from a
+// (a rail entry of at most four words, RULE.DEVEX.WORKSPACE.518), § Prose and list limits (a figure comes from a
 // spec and never by hand, RULE.DEVEX.WORKSPACE.523)
 // and 09-registers.md § Writing a row. The chapters are the source of truth: a rule change is edited
 // there first, then here, in the same change. This script checks only what a script CAN check; the
@@ -342,7 +342,7 @@ export function figureRule(path: string, text: string): Finding[] {
 }
 
 /**
- * 06-blocks.md § Prose and lists have limits (RULE.DEVEX.WORKSPACE.523): a figure is drawn from a spec by `docs figure draw`, never
+ * 06-blocks.md § Prose and list limits (RULE.DEVEX.WORKSPACE.523): a figure is drawn from a spec by `docs figure draw`, never
  * by hand with coordinates. A page or a seat file that carries a flat drawing (`svg.sds-drawing`, `sds-skeleton`) or an arrowhead
  * (`marker-end`) carries a figure drawn by hand, and each one is a RULE that says to draw it from a `dg` spec. A seat file's fenced
  * code is an example and is not read; a sample the design language's page marks `data-dl-legend` is not read either
@@ -598,20 +598,20 @@ export function approachShape(text: string, exempt = false, closed = false): Fin
   if (!closed) out.push(...whatHowShape(text, older));
   if (!/<p\b[^>]*class="(?:[^"]*\s)?sds-standfirst(?:\s[^"]*)?"/i.test(text))
     out.push(["RULE", "has no opening — one `p.sds-standfirst` in the header comes before Why " +
-      "(05-pages.md § The masthead, and the opening; RULE.DEVEX.WORKSPACE.182) · `workstream open` writes the approach page with it"]);
+      "(05-pages.md § Masthead and opening; RULE.DEVEX.WORKSPACE.182) · `workstream open` writes the approach page with it"]);
   return out;
 }
 
 // ---------------------------------------------------------------------------- the masthead
 
-// 05-pages.md § The masthead, and the opening (RULE.DEVEX.WORKSPACE.187, RULE.DEVEX.WORKSPACE.182).
+// 05-pages.md § Masthead and opening (RULE.DEVEX.WORKSPACE.187, RULE.DEVEX.WORKSPACE.182).
 // The header holds the Title (`h1`), an optional Description (`p.sds-subtitle`) and the Summary (one
 // `p.sds-standfirst`), in that order, and nothing after the Summary. Every masthead finding is SOFT
 // while the trees outside the foundation wait for their retrofit (the retrofit still owed); when every tree
 // audits clean, change SECOND_PARAGRAPH to RULE, because the chapter states that rule as MUST.
 const SECOND_PARAGRAPH = "SOFT";
 const MASTHEAD = "SOFT";
-const MASTHEAD_WHERE = "(05-pages.md § The masthead, and the opening; RULE.DEVEX.WORKSPACE.187)";
+const MASTHEAD_WHERE = "(05-pages.md § Masthead and opening; RULE.DEVEX.WORKSPACE.187)";
 
 /**
  * The page kinds the masthead rule binds, read from a page's file name. The index of artifacts has
@@ -1293,7 +1293,7 @@ export function isRegister(path: string): boolean {
   return inRegisters(p);
 }
 
-// 09-registers.md § A row states present truth, and carries no supersession — a row is never
+// 09-registers.md § Present truth rows — a row is never
 // annotated, struck through, or left standing with a note, and it never names what it replaced.
 // THE WORD IS NOT THE BREACH; the ruling is. A row legitimately says `superseding the working label
 // "AGT"` — ordinary English about an enum value, a file set or a config key. So a ruling is only a
@@ -1487,7 +1487,7 @@ export function kindOf(path: string): string {
 
 // ---------------------------------------------------------------------------- the shared styles
 
-// 08-stylesheet.md § What a stored page carries, and what a published one carries: the check on a page
+// 08-stylesheet.md § Stored and published pages: the check on a page
 // refuses a link to a version that nobody cut. The finding carries the words below, and the hook
 // reads them to tell the one finding it refuses a write for.
 const UNCUT = "links a version of the shared styles that nobody cut";
@@ -1519,7 +1519,7 @@ export function uncutVersions(text: string, styles: string | null = ownStylesDir
   return [...new Set(linked)].filter((version) => !cut.includes(version)).map((version): Finding =>
     ["RULE", `the page ${UNCUT}: \`${version}\`. \`versions.json\` holds ${cut.map((one) => `\`${one}\``).join(" · ")}. ` +
       `Link a version that exists, or cut this one first with \`spn-devex docs styles cut ${version}\` ` +
-      "(08-stylesheet.md § One stylesheet, served in versions)"]);
+      "(08-stylesheet.md § Versioned stylesheet)"]);
 }
 
 /**

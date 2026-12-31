@@ -4,7 +4,7 @@
 //
 // Refuses a write under a repository's `src` or `tests` while a test command for that repository has
 // a start file under `.spndevex/.debug/sessions/<id>/pending/`, which `lib/bash-timing.ts` writes before a
-// timed Bash command. The design is in the hooks chapter, § A source edit waits while a test run is going.
+// timed Bash command. The design is in the hooks chapter, § Edits during tests.
 //
 // A whole suite run under the name `after-close-<NNN>-<n>` passes while workstream `<NNN>` is closed and holds a decided suggestion: a suggestion
 // decided after a close runs as an after-close batch with no arc and no go (RULE.DEVEX.WORKSPACE.496).

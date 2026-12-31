@@ -17,7 +17,7 @@ description: Write one of the four reports on a repository — progress (how far
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "section": "The masthead, and the opening",
+        "section": "Masthead and opening",
         "seen": "4c902a0f"
       },
       {
@@ -27,17 +27,17 @@ description: Write one of the four reports on a repository — progress (how far
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "section": "The header — two lines, six fields, produced from the block",
+        "section": "Page header",
         "seen": "c680717f"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "section": "Nothing is published unless the developer asks",
+        "section": "Publishing on request",
         "seen": "4d4898f1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
-        "section": "A page is written in two passes",
+        "section": "Two writing passes",
         "seen": "f07278bf"
       }
     ]
@@ -81,7 +81,7 @@ The block names the type with one `SPDevExDocReportType` value: `PROGRESS` · `S
 
 **A report is written in the workspace, never in the repository it is about.** Its records go into the workspace's insights dataset, and the workspace's Insights site draws them as data pages: a PRODUCT, TEAM, FUNCTION and REPO dashboard (the repository dashboard at `/repos/<repo>/`, one tile for each report), the Measures page, and the REPORT pages `progress`, `setup`, `code` and `docs` of each repository. The Insights page kinds are `INSIGHTS_HOME`, `INSIGHTS_DASHBOARD`, `INSIGHTS_REPORT`, `INSIGHTS_RUN` and `INSIGHTS_SEARCH`, and all are data pages whose fill-in templates do not exist (`RULE.DEVEX.WORKSPACE.720` · MUST · skill:spn-devex/build). **A page never holds a number, a unit or a band.** A data section names a source (`DVX.*`, or a product module's code) and a query, and the build fills the number from the records. A custom page of an Insights site stays Markdown. No repository keeps its own Insights site. A report kept because the moment mattered is a new page of its own and is never overwritten. A report may link into `public/`, and no public page links into a report (RULE.DEVEX.WORKSPACE.555, .556).
 
-**Write it as an analytics page** (`RULE.DEVEX.WORKSPACE.641` · MUST · skill:spn-devex/report). Before you write a report or a dashboard page, read the rule in `05-pages.md` § How a report looks, and where it goes, and the stat's fields in the components chapter. Each figure stands in a widget on an arrange, four across on a desktop, two on a tablet and one on a phone. A stat names its total as `targetMetricCode` and draws it as `SHARE`, *3 / 40* and a bar, never as a gap, shows `changeDisplay` against `PREVIOUS_PERIOD` and the runs as a sparkline. A ranking of packages is an inline `STATS` list, worst first, a split by state is one stacked bar, and a figure not measured yet says so in words through its `emptyText` (*Not measured yet*). The Progress report's source code is `DVX.PROGRESS`.
+**Write it as an analytics page** (`RULE.DEVEX.WORKSPACE.641` · MUST · skill:spn-devex/report). Before you write a report or a dashboard page, read the rule in `05-pages.md` § Report look, and the stat's fields in the components chapter. Each figure stands in a widget on an arrange, four across on a desktop, two on a tablet and one on a phone. A stat names its total as `targetMetricCode` and draws it as `SHARE`, *3 / 40* and a bar, never as a gap, shows `changeDisplay` against `PREVIOUS_PERIOD` and the runs as a sparkline. A ranking of packages is an inline `STATS` list, worst first, a split by state is one stacked bar, and a figure not measured yet says so in words through its `emptyText` (*Not measured yet*). The Progress report's source code is `DVX.PROGRESS`.
 
 **A behaviour proved by hand keeps its record across a refresh.** A record whose cause is `PROVED_BY_HAND` (short code `HAND`) names the behaviour, where it was proved, and one sentence ending "Decided by <person> because …". `report refresh write` carries each such record from the repository's newest earlier run into the new one, says how many in the run's facts, and never lets a measured line of another source overwrite it; the person who proved it takes the record out when the behaviour gains a test.
 
@@ -407,7 +407,7 @@ You never write this page. The site draws it for any run from the run's own file
 - **A repository has a dashboard, and Standards is only a section of it** (`RULE.DEVEX.WORKSPACE.717` · MUST · skill:spn-devex/report)
 - **Setup, Code and Docs are also the agent's repair list, and their target is no finding** (`RULE.DEVEX.WORKSPACE.718` · MUST · skill:spn-devex/report)
 - **Each dashboard type has its own sections, and a section that is neither Goals, Work nor evidence has no place on it** (`RULE.DEVEX.WORKSPACE.769` · MUST · skill:spn-devex/report)
-- **A measure whose source has not landed reads "not measured yet" and raises no card, as [RULE.DEVEX.FUNCTION.110](../../../01-devex/01-lifecycle/06-measure.md#every-measure-names-its-source) says** (`RULE.SUPPORT.ANALYTICS.022` · MUST · skill:spn-devex/report)
+- **A measure whose source has not landed reads "not measured yet" and raises no card, as [RULE.DEVEX.FUNCTION.110](../../../01-devex/01-lifecycle/06-measure.md#named-sources) says** (`RULE.SUPPORT.ANALYTICS.022` · MUST · skill:spn-devex/report)
 - **An organisation defines every KPI once, in one catalogue** (`RULE.SUPPORT.ANALYTICS.037` · MUST · skill:spn-devex/report)
 - **A reading is graded against the current bands, and a change of counting shows as a break** (`RULE.SUPPORT.ANALYTICS.038` · MUST · skill:spn-devex/report)
 - **A source code names its family, and REPO, NODE and TEAM are dimensions** (`RULE.SUPPORT.ANALYTICS.039` · MUST · skill:spn-devex/report)

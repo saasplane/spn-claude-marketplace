@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/02-constructs/01-devex/01-lifecycle/06-measure.md § Goals, sources and the time ledger
+// RESTATES: spn-foundation docs/02-constructs/01-devex/01-lifecycle/06-measure.md § Goals and time
 // (RULE.DEVEX.FUNCTION.123). The chapter is the source of truth; a rule change is edited there first, then here.
 //
 //     spn-devex debug time show <target> [--json]

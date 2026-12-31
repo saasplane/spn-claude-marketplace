@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § A workstream says what it is for
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § Workstream KPIs
 //           RULE.DEVEX.WORKSPACE.623, a workstream names the KPIs it expects to move, or why it moves none, and only a command writes them; the old shape's are this file, written by `workstream open` and `arc edit --kpis`
 //           RULE.DEVEX.WORKSPACE.624, the close gate refuses a workstream with no KPI and no `noKpi`, a KPI the catalogue no longer has, an arc KPI the workstream does not hold, and a KPI change after DECIDED with no words
 // The chapter is the source of truth; a rule change is edited there first, then here, in the same change.

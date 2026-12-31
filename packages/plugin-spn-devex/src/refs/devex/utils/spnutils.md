@@ -13,7 +13,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "section": "`infra` — the estate",
+        "section": "`infra` commands",
         "seen": "ebe55fb0"
       },
       {
@@ -23,7 +23,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/01-workspace/01-workspace.md",
-        "section": "The state file has a node for each owner",
+        "section": "State file nodes",
         "seen": "22362e31"
       }
     ],

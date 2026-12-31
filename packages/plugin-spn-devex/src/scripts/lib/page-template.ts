@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § Each page kind, and the template it starts from · § The templates — the pages, and the two seat files behind them
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § Page kind templates · § Page templates
 // The chapter is the source of truth. A rule change is edited there first, then here, in the same change.
 //
 // A source page of an artifact site read against the template of its kind, while it is written.

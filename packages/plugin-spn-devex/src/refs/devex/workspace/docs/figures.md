@@ -5,17 +5,17 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
-        "section": "The figures — what sits inside a block, and the closed set of them",
+        "section": "Closed figure set",
         "seen": "1d36d087"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
-        "section": "A rendered unit is written as a tree",
+        "section": "Rendered unit trees",
         "seen": "14736466"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
-        "section": "A render belongs on a surface sample page",
+        "section": "Renders on samples",
         "seen": "851bcff8"
       }
     ]

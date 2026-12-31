@@ -5,12 +5,12 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/04-launchpad/01-control-plane.md",
-        "section": "Partner estate — Launchpad hosts no partner infrastructure",
+        "section": "Partner estate",
         "seen": "613bcc27"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-        "section": "The consumer first, and the share of the way each lens carries",
+        "section": "Consumer and share",
         "seen": "8bfe1687"
       },
       {
@@ -31,7 +31,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/03-build.md",
-        "section": "A task has three possible fates, and promotion is only one of them",
+        "section": "Task fates",
         "seen": "67cc8024"
       },
       {

@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The header · § The blocks · § The shape of a section, on every page kind · § One stylesheet, served in versions
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § The header · § The blocks · § Section shape · § Versioned stylesheet
 //           docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md § Metadata
 // The chapters are the source of truth. A rule change is edited there first, then here, in the same change.
 //
@@ -336,7 +336,7 @@ const isBlank = (cell: string): boolean => /^(?:—|–|-|&mdash;)?$/.test(cell.
 const bold = (html: string): string => /^<strong>[\s\S]*<\/strong>$/.test(html) ? html : `<strong>${html}</strong>`;
 
 /**
- * An item cell (05-pages.md § The shape of a section, on every page kind): the title in the first
+ * An item cell (05-pages.md § Section shape): the title in the first
  * paragraph, the line under it, and the facts as `Key: value` pairs in the page's small type. A level
  * with nothing to say is left out. The stylesheet tones and spaces the levels, so the cell carries no style.
  */

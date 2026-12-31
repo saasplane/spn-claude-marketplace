@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/guides/test-and-verify-template.md",
         "section": null,
-        "seen": "de44140b"
+        "seen": "c8add40c"
       }
     ]
   },
@@ -79,7 +79,7 @@
 }
 -->
 
-<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § Guides — the site beside the tree
+<!-- RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § Guides site
      This file carries rules it does not own. The chapter above is the source of truth.
      A rule change is edited there first, then here, in the same change. Never add a rule here.
      restate-drift.ts reports this copy when its source moves. -->
@@ -121,7 +121,7 @@ for k in <KEY_ONE> <KEY_TWO>; do [[ -n ${(P)k} ]] && echo "$k set" || echo "$k M
 
 <Say what to do for a MISSING key: which section of ~/.spnenv it belongs in, and who has the value.>
 
-## Step 1 — <What the reader does, as a task>
+## Step 1 <reader's task>
 
 <One or two sentences: what this step does, and why it comes here — usually because a later step needs what it leaves behind.>
 
@@ -131,7 +131,7 @@ for k in <KEY_ONE> <KEY_TWO>; do [[ -n ${(P)k} ]] && echo "$k set" || echo "$k M
 
 <What they should see: the line, the count, or the page that proves it worked. Add how long it takes when it is more than a minute.>
 
-## Step 2 — <…>
+## Step 2 <…>
 
 <Continue until the whole repository has run. When a step writes something a later step reads, say so in both steps. When the run needs a server stopped or restarted in another mode, make that its own step.>
 
@@ -139,7 +139,7 @@ for k in <KEY_ONE> <KEY_TWO>; do [[ -n ${(P)k} ]] && echo "$k set" || echo "$k M
 
 <A server gets a block of its own, because it takes a terminal of its own. Say which port it holds, and give the check that shows it is ready as its own block.>
 
-## Step N — Stop the servers and record what the run proved
+## Step N Stop servers
 
 <The last step. What to stop, and how. Then say that each run left a file named for the run in its project's tests/.output/<tier>/runs/ folder, and that when you ask, the agent stamps the behaviour rows from the run you name and refreshes the Progress report from those rows.>
 

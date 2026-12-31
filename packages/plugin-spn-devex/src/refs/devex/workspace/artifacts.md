@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "section": "The sources of a site — data and artifacts",
+        "section": "Site sources",
         "seen": "34a4a840"
       }
     ],
@@ -15,7 +15,7 @@
 }
 -->
 
-<!-- This file states no rule of the book: it is how the agent prepares and keeps an artifact site, written from the contract's `saasplane/devex/artifact.ts` and from what `spnutils artifacts` refuses. The book's pages chapter holds the shape (§ The sources of a site — data and artifacts), and this file restates it. -->
+<!-- This file states no rule of the book: it is how the agent prepares and keeps an artifact site, written from the contract's `saasplane/devex/artifact.ts` and from what `spnutils artifacts` refuses. The book's pages chapter holds the shape (§ Site sources), and this file restates it. -->
 # Artifact sites — preparing one and keeping it current
 
 An artifact site is the presentation of what a repository knows, for one kind of reader. **A site is a dataset of the site contract**, kept in `data/sites/<code>/`, and **the agent writes records, and the site draws itself from them** (`RULE.DEVEX.WORKSPACE.725` · MUST · skill:spn-devex/build). There is no list of sites in the repository's manifest (`spn.devex.repo.json` carries no `artifacts` block): the sites are the folders of `data/sites/`. `spnutils data site` starts and checks the site's dataset, `spnutils data record` and `data asset` write its records, and nothing is built: the viewer compiles a site from its site dataset and the datasets its settings name, each served as its checked folder. A Docs or a Surface site names its `source`, and `spnutils data site refresh <code>` writes its derived records from it; `data validate` and `data validate` refuse a derived site whose sources changed since its refresh. Every `data` command works on a dataset in any of its three places, and `--in git|storage|service` names the place outright (`RULE.DEVEX.UTILS.545` · MUST · skill:spn-devex/build); without it the command finds the dataset from the workspace's env lines, and `git` is this checkout's `data/`.

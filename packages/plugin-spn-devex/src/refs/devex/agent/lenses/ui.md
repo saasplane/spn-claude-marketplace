@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
-        "section": "The consumer first, and the share of the way each lens carries",
+        "section": "Consumer and share",
         "seen": "8bfe1687"
       },
       {
@@ -14,12 +14,12 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/05-delivery/01-library/01-common/01-library.md",
-        "section": "Each shared state has one picture",
+        "section": "Shared state pictures",
         "seen": "1219f231"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/02-architecture/04-containers/01-common/01-container.md",
-        "section": "A frame is drawn once",
+        "section": "Single frame",
         "seen": "96757d5d"
       },
       {

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § Each page kind, and the template it starts from
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § Page kind templates
 // The chapter is the source of truth. A rule change is edited there first, then here, in the same change.
 //
 // A write of a source page is read against its template and told what it lacks, as SOFT advice. It never refuses.

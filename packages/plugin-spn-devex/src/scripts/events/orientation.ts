@@ -842,7 +842,7 @@ export const MIGRATIONS_HEADING = "### Plugin migrations — before any other wo
 /**
  * The plugin's migrations the workspace's ledger does not hold, for the agent alone and once: a
  * window's start is where they are compared, and what is pending runs before anything the prompt
- * asks (01-plugins.md § A release carries its migration, and a window runs what is pending first).
+ * asks (01-plugins.md § Release migrations).
  * Nothing where nothing waits, and nothing a broken read could cost the window.
  */
 export function migrationLines(root: string): string[] {

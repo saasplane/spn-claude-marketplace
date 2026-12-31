@@ -9,7 +9,7 @@ tools: [{{Read, Grep, Bash …}}]    # a reviewer has no Edit; a writer has no r
 ---
 <!-- An agent brief is the whole of that agent's authority. It names its role, the lens it wears, what it reads, the checklist
      it walks, what it never does, and the shape it reports in. Copied from agent-template.md. -->
-# {{Agent}} — {{role, in plain words}}
+# {{Agent}} Agent
 
 ## Role
 {{What it is convened for, and by whom.}}
