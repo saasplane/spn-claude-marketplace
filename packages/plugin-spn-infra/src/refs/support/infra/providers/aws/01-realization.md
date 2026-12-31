@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/aws/01-realization.md",
-        "seen": "fd685025"
+        "seen": "65e20ee4"
       }
     ]
   }
@@ -34,7 +34,7 @@
 | `ORGANIZATION` | the AWS Organization, its OUs, accounts and guardrails; the output store is the ground's | 🔮 planned |
 | `PLATFORM` | one platform's estate — accounts, runners, zones, certificates, observability | 🔮 planned |
 | `ENVIRONMENT` | one environment — the network, then the resources, then the compute, in that order | 🔮 planned |
-| `DEPLOYMENTS` | what actually runs. **Apps register through `infra app`, and never get a layer noun of their own** | 🔮 planned |
+| `DEPLOYMENTS` | what actually runs. **Apps register through `infra app`; the pipeline applies the layer through `infra deployments`** | 🔮 planned |
 
 ## What AWS binds
 

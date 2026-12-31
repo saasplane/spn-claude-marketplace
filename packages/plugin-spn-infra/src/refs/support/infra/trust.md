@@ -61,7 +61,7 @@ The company's identity provider feeds both the cloud and the repository host. Gr
 Every provisioning run names its own mode, and there is no default.
 
 - A **plan** reaches no account and changes nothing, so it needs no credential. Rehearse the riskiest path — the first cloud walk a new company takes — before any account exists.
-- An **apply** performs the change; against a cloud realization it also takes an explicit approval, and it is refused while no state backend is configured, because the driver initializes each layer without one (`RULE.SUPPORT.INFRA.069` · MUST · skill:spn-infra/implement). A plan is unaffected, and the refusal clears itself once a backend is declared.
+- An **apply** performs the change; against a cloud realization it also takes an explicit approval, and it is refused while no state backend is configured, so no estate's state ever sits on one machine (`RULE.SUPPORT.INFRA.069` · MUST · skill:spn-infra/implement). The driver passes the backend it stood for the estate's state. A plan is unaffected.
 - A run naming neither mode, or naming both, **MUST** be refused (`RULE.SUPPORT.INFRA.094` · MUST · skill:spn-infra/implement).
 
 **The credential check reads the provider the estate declared**, expects that provider's own session variables, and refuses by naming the provider when they are absent. Nothing in the driver names a vendor — a session holding a different provider's credentials reads as holding none. That fails safe, not dangerously, but it is still worth surfacing as a defect if you see it happen.
@@ -70,7 +70,13 @@ Every provisioning run names its own mode, and there is no default.
 
 You run as whoever invoked you. A developer who cannot assume a role cannot make you assume it either, and the refusal **MUST** come from the provider, never from a policy you consult yourself. A check you perform is advice; a role the caller cannot hold is enforcement, and only the provider can enforce it.
 
-What you add is failing early and by name: state the role a layer needs, the roles the caller can actually assume, and who to ask. Surface that before an apply runs for twenty minutes and fails at the end — never let a role gap surface only after the run has started.
+What you add is failing early and by name: name the provider, the session variables that are missing, the role the layer needs and who grants it. Do not list the roles the caller could assume: that would take a provider call before every cloud act. Surface that before an apply runs for twenty minutes and fails at the end — never let a role gap surface only after the run has started.
+
+## Who applies production
+
+**The acting role trusts the estate repository's pipeline role by name, and no other principal becomes it** (`RULE.SUPPORT.INFRA.145` · MUST · skill:spn-infra/implement). Where the estate declares a non-production door, a person's sign-in may assume a separate non-production apply role that reaches the non-production provisioning role alone. The founder's first organization apply is the one bootstrap exception.
+
+**The deployments layer is applied by the pipeline alone, from a push, by digest** (`RULE.SUPPORT.INFRA.146` · MUST · skill:spn-infra/implement). A laptop never applies a rollout: `infra environment up` from a person's sign-in stops after the `ENVIRONMENT` layer.
 
 ## Guardrails deny; they MUST NOT grant
 

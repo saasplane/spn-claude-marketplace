@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/03-blueprints.md",
-        "seen": "b7bfc0db"
+        "seen": "abca29bd"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/03-blueprints/",
@@ -37,7 +37,7 @@ The command surface **resolves and drives**; the blueprint library **creates**. 
 | # | Layer noun | Level | Stands up |
 | --- | --- | --- | --- |
 | 0 | `GROUND` | company | the estate's state store, its key, its bucket and its lock table, and nothing else — it checks what was brought and discovers its coordinates |
-| 1 | `ORGANIZATION` | company | provider accounts, root guardrails, billing boundaries, and the output store as its first act — and the organization level's own state: its static pair and, when declared, its database, and with the first organization app or module the organization cluster and `{org}-obs` |
+| 1 | `ORGANIZATION` | company | provider accounts, root guardrails, billing boundaries, and the organization level's own state: its static pair and, when declared, its database, and with the first organization app or module the organization cluster and `{org}-obs` |
 | 2 | `PLATFORM` | product | the product's containers, its two workload accounts, its control accounts and the trust graph between them, its policies, its zone — and what SaaS Plane installs into them: scanners, the runner fleet, and one observability stack per workload — and each workload's shared level: its static pair and, when declared, its database, in that workload's account |
 | 3 | `ENVIRONMENT` | environment | in order — the network, then the resources that sit in it, then the compute beside them, then under `CLUSTER` the engines on that compute, and last each world's users and published facts |
 | 4 | `DEPLOYMENTS` | environment | what actually runs |
@@ -48,7 +48,7 @@ The command surface **resolves and drives**; the blueprint library **creates**. 
 
 **Every layer above `GROUND` keeps its state in that store**, and a layer initialized with no shared backend is a conformance finding that refuses a cloud apply (`RULE.SUPPORT.INFRA.071` · MUST · skill:spn-infra/implement). `PLATFORM` creates a product's own organizational units and accounts, its control accounts and its two workload accounts, and then stands up what lives inside them; `ORGANIZATION` creates none of a product's accounts (`RULE.SUPPORT.INFRA.070` · MUST · skill:spn-infra/implement).
 
-**These five are the model's layer nouns — `GROUND`, never `BOOTSTRAP`.** `GROUND` has no principals of its own and rides the `organization` command noun; `DEPLOYMENTS` rides the `environment` command noun the same way, so the command surface speaks three nouns for five layers.
+**These five are the model's layer nouns — `GROUND`, never `BOOTSTRAP`.** Each has a command of its own (`spnutils infra ground|organization|platform|environment|deployments`), and only the pipeline applies `deployments`.
 
 **Ordering inside a layer is not a boundary.** `PLATFORM` builds its containers before its accounts before its policies; `ENVIRONMENT` builds its network before the resources that sit in it before the compute beside them before the engines on it. A sequence earns a boundary only where the two sides differ in blast radius or in cadence (`RULE.SUPPORT.INFRA.024` · MUST · skill:spn-infra/implement). Everything inside one environment goes up together and comes down together.
 

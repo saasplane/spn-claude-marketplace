@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/05-apps.md",
-        "seen": "d575a7ea"
+        "seen": "7adc3309"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/05-apps/",
-        "seen": "3fda3df4"
+        "seen": "8b3fe66a"
       }
     ]
   }
@@ -36,10 +36,12 @@ export interface SPInfraEstateApp {
   repo: CDTString | null;                  // one of the organization's own repositories, built by its pipeline …
   source: SPInfraEstateAppSource | null;   // … or an app SaaS Plane ships, { package, version }: exactly one of the two
   space: CDTString | null;                 // a binding: which space holds its data; absent is the environment resources
-  platform: CDTBoolean | null;             // a binding: the platform's settings beside its space's; absent is false
+  hasPlatformSettings: CDTBoolean | null;  // a binding: the platform's settings beside its space's; absent is false
   domain: CDTString;                       // a binding, required: which domain its hosts root at, by the code the organization registered
-  localOnly: CDTBoolean | null;            // true stands the app on a laptop only; the cloud leaves it out; absent is false
-  grants: SPInfraEstateAppGrantType[] | null;   // the cloud services its runtime may call as itself; absent is none
+  framedBy: SPInfraEstateAppFramedByType | null;   // which pages may frame its web hosts; absent is NONE
+  isLocalOnly: CDTBoolean | null;          // true stands the app on a laptop only; the cloud leaves it out; absent is false
+  grants: SPInfraEstateAppGrantType[];     // the cloud services its runtime may call as itself; empty is none
+  modules: CDTString[];                    // the modules whose settings its deployments are given, by code; empty is none
   deployments: SPInfraEstateAppDeployment[];    // the scheduled units this application runs
 }
 
@@ -55,7 +57,7 @@ export interface SPInfraEstateAppSource {
 - **A shared or an environment app binds `{spd}`**, the platform's own domain by its code (`"domain": "dmo"`), **unless its row's `domain` names another of the organization's domains**, such as a marketing app on the company domain.
 - A code the organization never registered in `providers.domains` is refused.
 
-**An app with `localOnly` true stands on a laptop and nowhere else.** An environment does not choose its apps, so this is a yes or no for the whole cloud, and not a list per environment. It is for what is not part of the product, such as a sample. The cloud plan and the deploy workflow leave the row out, and a row that stands in the cloud cannot bind a space that is `localOnly`. `null` reads as false.
+**An app with `isLocalOnly` true stands on a laptop and nowhere else.** An environment does not choose its apps, so this is a yes or no for the whole cloud, and not a list per environment. It is for what is not part of the product, such as a sample. The cloud plan and the deploy workflow leave the row out, and a row that stands in the cloud cannot bind a space that is `localOnly`. `null` reads as false.
 
 ## An app runs at the level that declares it
 
@@ -121,7 +123,7 @@ Notice that the cluster never pulls from SaaS Plane's registry: step 3 makes the
 
 The keys on a row besides its code and repository are of two kinds, and telling them apart is what keeps a review honest.
 
-| | A binding (`space`, `platform`, `domain`) | A grant (`grants`) |
+| | A binding (`space`, `hasPlatformSettings`, `domain`) | A grant (`grants`) |
 | --- | --- | --- |
 | Says | which settings the deployment is given, and which face it answers on | which cloud services the runtime may call as itself |
 | Names | a row the platform already declared | a value from a closed list in the contract |
@@ -137,10 +139,10 @@ A space and an application are two separate rows. The space owns no application.
 | --- | --- | --- |
 | the platform | no `space` key | the platform's settings, `{SPC}_…` |
 | a space only | `"space": "sas"` | the space's settings, `{SPC}_{SPACE}_…` |
-| the platform and a space | `"space": "sas"` and `"platform": true` | both sets, each under its own prefix |
+| the platform and a space | `"space": "sas"` and `"hasPlatformSettings": true` | both sets, each under its own prefix |
 
 - **Nothing is merged and nothing is given a second name.** The deployment loads the settings of both layers as they are; the application opens the connections it wants from each.
-- **`platform` is written only as `true`, and only on a row that names a space.** The rules refuse it on a row with no `space`, on a web application, and as `"platform": false` — an application that does not want the platform leaves the key out.
+- **`hasPlatformSettings` is written only as `true`, and only on a row that names a space.** The rules refuse it on a row with no `space`, on a web application, and as `"hasPlatformSettings": false` — an application that does not want the platform leaves the key out.
 - **The key is not a grant.** It says which settings the deployment is given. A grant says what the runtime may call as itself.
 - **An application that keeps the platform also holds the settings of the platform's database.** A module's data is still reached through that module's contract; the rule holds it, because the settings no longer do.
 
@@ -203,7 +205,7 @@ export interface SPInfraEstateAppDeploymentApi extends SPInfraEstateAppDeploymen
   mtype: SPInfraEstateAppDeploymentType.API;
   port: CDTInt;
   healthPort: CDTInt | null;       // the probe's own port, when it differs from the serving port
-  websocket: CDTBoolean;
+  hasWebsocket: CDTBoolean;
   scale: SPInfraEstateAppDeploymentScale | null;  // its size, copies and signals per workload; null takes the environment's size, fixed copies
   subdomains: CDTString[];         // every label it answers on, first is primary
   remotePort: CDTInt | null;       // the remote listener's port; null serves no contract to other services

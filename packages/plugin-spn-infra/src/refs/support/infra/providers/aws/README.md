@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/aws/README.md",
-        "seen": "0f2fc6bf"
+        "seen": "b4d04a51"
       }
     ]
   }
@@ -34,7 +34,7 @@ Every provider folder answers the same questions under the same file names, so t
 | [`06-organization.md`](06-organization.md) | rendering the organization layer |
 | [`07-platform.md`](07-platform.md) | rendering the platform layer — the control center |
 | [`08-environment.md`](08-environment.md) | rendering one environment |
-| [`09-deployments.md`](09-deployments.md) | what actually runs, and why it has no layer command |
+| [`09-deployments.md`](09-deployments.md) | what actually runs, and who may apply it |
 | [`10-library.md`](10-library.md) | what the AWS half of the blueprint library ships |
 | [`11-conformance.md`](11-conformance.md) | what this provider has to prove |
 

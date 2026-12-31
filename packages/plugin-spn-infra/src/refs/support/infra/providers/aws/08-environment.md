@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/aws/08-environment.md",
-        "seen": "7f79e4be"
+        "seen": "fabdc652"
       }
     ]
   }
@@ -34,7 +34,7 @@
 
 **Act 1 computes and does not ask.** If a step here is waiting for somebody to supply a CIDR, the addressing rule has been broken upstream — see [`04-addressing.md`](04-addressing.md).
 
-**The environment's row states its workload, hosting and size, and every name is derived.** The workload is `PROD` or `NP` and sets the posture. The hosting is `MANAGED` or `CLUSTER` and says who runs the engines; `CLUSTER` is refused under `PROD`. The size is one of `XS`, `SM`, `MD`, `LG` and `XL`. The cluster is `{env}-cluster`, and the second VPC is the data VPC, which has no route out.
+**The environment's row states its workload, hosting and size, and every name is derived.** The workload is `PROD` or `NP` and sets the posture. The hosting is `MANAGED` or `CLUSTER` and says who runs the engines; `CLUSTER` is refused under `PROD`. The size is a code of the open catalog: a built-in `XS` to `3XL`, or one the organization adds. The cluster is `{env}-cluster`, and the second VPC is the data VPC, which has no route out.
 
 **Act 3 stands three namespaces and two gateways, and no deployment has an ingress or a load balancer of its own** (`RULE.SUPPORT.INFRA.115` · MUST · skill:spn-infra/implement). The namespaces are `prd`, `plt` and `vnd`, and `prd` is the only one that may hold a `PUBLIC` deployment. Each namespace refuses every caller by default and admits only what a rule names.
 

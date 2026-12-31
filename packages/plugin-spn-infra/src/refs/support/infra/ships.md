@@ -52,7 +52,7 @@ The estate half publishes **groups**, one folder per capability, the way a per-s
 
 ## One repository, every provider beside the others, one version
 
-**A cloud, a repository host and the local target live in one repository and release as one version — MUST.** The estate ships one plugin, and a cloud is a folder inside it: nothing in the estate half is written against one cloud provider by name, and a cloud's own material stays under that provider's own folder rather than leaking into the shared parts.
+**A cloud, a repository host and the local target live in one repository and release as one version — MUST.** A cloud is a folder inside that repository: nothing in the estate half is written against one cloud provider by name, and a cloud's own material stays under that provider's own folder rather than leaking into the shared parts.
 
 The layers read each other's published outputs, so a version difference between providers inside the same release would be a defect, not something to manage around. Splitting providers across separate releases forces a consumer to reconstruct which combination of versions was ever actually tested together — one version answers *which release is this* for the whole set, and nothing else has to.
 
