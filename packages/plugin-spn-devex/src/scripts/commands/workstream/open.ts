@@ -178,7 +178,8 @@ export function run(args: string[]): number {
   const noKpi = words.given("no-kpi") ? words.value("no-kpi")!.trim() : null;
   if (words.given("kpis") && words.given("no-kpi")) return refuse("`--kpis` and `--no-kpi` are given together: a workstream moves a KPI, or says why it moves none, and never both");
   if (!kpis.length && !noKpi) return refuse("a workstream opens naming the KPIs it expects to move (`--kpis <CODE>,…`) or why it moves none (`--no-kpi \"<why>\"`); propose KPIs from the active goals and ask the developer");
-  try { assertKpis(root, kpis); } catch (thrown) { return refuse(`${(thrown as Error).message}`); }
+  // A workstream that names no KPI needs no catalogue: a new partner has none before its workspace repository holds one.
+  try { if (kpis.length) assertKpis(root, kpis); } catch (thrown) { return refuse(`${(thrown as Error).message}`); }
   let lines: KpiLine[] = [];
   try { lines = kpiLinesFrom(words, kpis); } catch (thrown) { return refuse(`${(thrown as Error).message}`); }
   const shape = words.value("shape")?.trim().toUpperCase() ?? "";

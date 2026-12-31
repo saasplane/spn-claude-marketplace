@@ -266,7 +266,11 @@ function branchGate(root: string, records: string, login: string, order: Order, 
   if (!(landing ? saysNoFiles(order) : said.noFiles)) {
     const named = order.steps.filter((one) => isDocsPass(one) && one.status === "DONE").flatMap((one) => docsNamed(one.proof ?? "", order.repo));
     const astray = docsFault(named, paths);
-    if (astray) throw new UsageFault(`refuses the ${landing ? "landing" : "review"}: ${astray}`);
+    if (astray) {
+      // The step is open again, so its proof can be given as it should be.
+      saved(records, { ...order, steps: order.steps.map((one) => (isDocsPass(one) && one.status === "DONE" ? { ...one, status: "TODO", by: null, at: null, proof: null, found: null } : one)) }, login, "docs step reopened", { reason: astray });
+      throw new UsageFault(`refuses the ${landing ? "landing" : "review"}: ${astray} The docs step is open again.`);
+    }
   }
   if (read<any>(records, "change", order.changeId)?.isFix) return;
   const branch = paths.map((path) => `${order.repo}:${path}`), named = filesOf(order.patch ?? []);
