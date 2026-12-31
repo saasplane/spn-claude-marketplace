@@ -97,6 +97,20 @@ disagree, the chapter wins and this file is wrong.
 **All levels are plain language** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check): everyday words, one idea a sentence, no numbers, no slogan, no figure of speech, and no book word the same sentence does not explain. **You write the Title and the Description of every page yourself and keep them current as the page grows** (`RULE.DEVEX.WORKSPACE.205` · MUST · check:doc-check): hold the draft against the kind's approved example, run the masthead check, and name the change in one line; nobody is asked to approve it. The only exemption from the plain rule is the foundation Concept page, whose Title and Description are fixed by `DEC.DEVEX.WORKSPACE.143`. What each level holds on the
 other page kinds is [`doc-sets.md`](doc-sets.md) § Every page opens on a masthead of three levels.
 
+## The site owns the layout, and you own the words
+
+**A site draws the page, and a writer fills its written parts** (`RULE.DEVEX.WORKSPACE.764` · MUST · skill:spn-devex/build). The head, the rail, the drawn sections and their order belong to the site, so never write a layout, a title, a status or a count into the words. The same block is spelled the same way in every place. What differs is how much a place can hold:
+
+| Where the words stand | What fits | How they get in |
+| --- | --- | --- |
+| a docs page | every block below | the file itself, `docs/**/*.md` |
+| a page or an article of a site | every block below | edit `body.md` in the record's folder, or `spnutils data record update <dataset> <record type> <id> --set body=@<file>`; then `spnutils data validate <dataset>` |
+| a workstream's Overview, its pages, a release's note | every block below; a note's headings are drawn two levels down | `spn-devex workstream overview write`, `workstream page write`, `workstream release write` |
+| a long text of a record, such as a question's words | paragraphs, lists, tables, quotes, code and links; no block that opens with `:::` or `::` | the command that writes the record |
+| a description or a summary | one or two sentences, with `**bold**`, `*emphasis*` and `` `code` `` | the command that writes the record, or the page's head |
+
+**The place a dataset is kept changes the command and never the words.** For one kept in a bucket or in a service, read the text first with `spnutils data record get … --in storage` or `--in service`, and write it back with the same `--in`. A record's JSON is never edited by hand.
+
 ## Most of a page is not a block
 
 Paragraphs, lists, numbered steps and subheadings are what a section is made of. Write them plainly
@@ -116,41 +130,10 @@ fit, by moving a sentence into the section below or splitting the paragraph at a
 **Write the text first, then give each subsection the block that shows it best** (rule RULE.DEVEX.WORKSPACE.533).
 The first pass is the page kind's sections and, under each subsection, its topic name, its claim and its content, in
 plain sentences with no block chosen. The second pass takes each subsection in turn, reads what its content is,
-picks the block from the table in *What you type, block by block*, and writes it in its own form. A seat file's blocks are the
+picks the block by its entry in *The blocks, one by one*, and writes it in its own form. A seat file's blocks are the
 spellings in this file, and `docs page write` renders them; an approach page and a preview take the same blocks
 as HTML from this chapter's table. Then run `docs page check` or `docs audit`, whose SOFT findings name each
 paragraph that should have been a block. The check runs on the saved file at every Stop and in `docs check`, not only on Write and Edit, so a page written any other way is checked too.
-
-## Every block has a rule
-
-**Each block has its own rule: when to reach for it, its parts, its limit and the check that holds it** (rule
-RULE.DEVEX.WORKSPACE.530). Where a limit has two numbers, the first is a preview's and an approach page's, and the
-second an explaining page's.
-
-| Block | Reach for it when | Its parts | Its limit | Held by |
-| --- | --- | --- | --- | --- |
-| **Paragraph** | one claim with its grounds | the claim, then the reason | 60 words beside another block, 120 alone · 120 and 200 | `doc-check` (531) |
-| **List** | a few loose points, no order | one line a point | 7 items, each under 25 words · 10, each under 60 | `doc-check` (522, 531) |
-| **Numbered list** | steps, the order is the content | one step a line | the list's limit; a path that turns is a flowchart | `doc-check` (530) |
-| **Callout** (`MUST`) | a rule somebody must follow | the rule, then its check | one sentence · three | `doc-check` (522, 531) |
-| **Table** | a record, or things compared down a column | a header, a row a thing | a column only where a reader compares down it | `doc-check` (259) |
-| **Item cells** | several things, each with facts | title, its line, its facts | three levels, no inline style | `doc-check` (259) |
-| **Comparison** | two states of one thing | a Today and a Proposed column | prose that sets them side by side is this table | `doc-check` (530) |
-| `CODE` | a literal | a fence tagged with its language | declarations only for a public shape; two code names in a sentence | `doc-check` (530) |
-| `file=` fence | code that is one file, or part of one | path as title, language as badge | the path from the repository's root | the page writer (532) |
-| `UNIT` | a unit of the design system shown as it draws, on a surface sample page only | a fence tagged `unit`, one tree | one tree; no raw element, no finding left; never on a docs page (`RULE.DEVEX.WORKSPACE.571` · GUIDE) | the page writer (538) |
-| **Skeleton of a built unit** | a unit made of parts a reader places, on a docs page | a `dg` skeleton, each part in its design-system name, and a line naming its showcase page | composites, widgets, containers, layouts and a page only; a single component has none | the page writer (571) |
-| `TREE` | a hierarchy easier read than drawn | a fence tagged `tree`, one path a line, a folder ending in `/`, its note after two spaces | paths and short notes, never sentences | `doc-check` (233, 238) |
-| `COMMAND` | something the reader runs, in a terminal or asks of the agent | a fence tagged `sh` (or `bash`), one command a line, `run=claude` after the tag for a step asked of the agent; in a guide, a step's command. Drawn in a frame: where it runs with a copy button, a quiet `$` never selected or copied, the step's What you see below | one command a line, never a script (a script stays `CODE`); its result is a line, not pasted output | the page script and `doc-check` |
-| `diff` fence | what a file says today and will say | a `diff` fence, `lang=ts` for its lines; the path stands in the sentence above it | a workstream's domain page, under *Proposed*, its custom page, or a release's *For developers*; in the old shape an arc page, an approach page or a preview | the page writer (532) |
-| **Figure** | a shape: parts, a path, participants, data | a sentence before, the drawing, a caption after | drawn from a `dg` spec, or an authored asset (629) | `docs figure check` |
-| **Items** | a set of named things, no order | an item: name, line, facts | one line an item | the page writer (532) |
-| **Dataset** | the records of a dataset, kept by somebody else | `::dataset{source=… view=…}`, no body | not for a set of named things you write by hand (use items) | `doc-check` (733) |
-| **Panel** | a named set with a head, or a box that leads somewhere | `:::panel[Name]{…}` over one `tabs` or `items`; `frame=card href` for a door | one block in its body, never nested (565) | the page writer (565) |
-| **Doors** | pages a reader might go to next | a link, its title and its line | one grid for a subsection | the page writer (532) |
-| **Pager** | the two pages either side | a title and a direction | two doors, no paragraph | the page writer (532) |
-| **Sample link** | a whole file of the work | a link into `samples/` | never framed in the page | read at review |
-| **Card** | a decision still open | options side by side, and the card | the card section of the book | `doc-check` |
 
 What `doc-check` flags, each as the block it should have been:
 
@@ -166,59 +149,17 @@ What `doc-check` flags, each as the block it should have been:
 
 **The book, a site's source and a workstream page are written in one Markdown dialect, and one reader reads it** (`RULE.DEVEX.WORKSPACE.626` · MUST · check:doc-check). Markdown for text, tables and code; a fence for a literal; a `dg` fence for a figure; a colon container for every block Markdown has no spelling for. The reader is `packages/support-ts/src/utils/markdown.ts`, and gen, the showcase and the viewer read through it.
 
-**A spelling the reader does not read is refused with its file and line** (`RULE.DEVEX.WORKSPACE.627` · MUST · check:doc-check). Write time reads a page's fences and containers the same way: one that is not in the table below is a finding naming what to write instead. The retired spellings are the `catalog` and `next` fences, the tilde fences `tabs`, `group` and `fold`, and the uppercase container `:::KIND {json}`.
+**A spelling the reader does not read is refused with its file and line** (`RULE.DEVEX.WORKSPACE.627` · MUST · check:doc-check). Write time reads a page's fences and containers the same way: one that has no entry below is a finding naming what to write instead. The retired spellings are the `catalog` and `next` fences, the tilde fences `tabs`, `group` and `fold`, and the uppercase container `:::KIND {json}`.
 
 **A mermaid fence is refused, and the refusal names `dg`** (`RULE.DEVEX.WORKSPACE.628` · MUST · check:doc-check). Every figure is a `dg` block of one of `map`, `chain`, `flowchart`, `sequence`, `skeleton`, `entities` or `system`, or an authored asset (`RULE.DEVEX.WORKSPACE.629` · MUST · check:doc-check).
 
 A container opens on a line of three or more colons and closes on a line of the same number; an outer container has more colons than the one inside it, and a box opens and closes once (`RULE.DEVEX.WORKSPACE.579` · MUST · check:doc-check).
 
-## What you type, block by block
+## Which block a content takes
 
-**Each block has one purpose, one moment to pick it and one spelling** (rule RULE.DEVEX.WORKSPACE.532 · GUIDE). The questions after this table choose among the data blocks.
-
-| Block | Pick it when | Its one spelling |
-| --- | --- | --- |
-| Heading | a section starts | `## Title`, `### Title`, `#### Title` |
-| Paragraph | an explanation, an argument, a part | a paragraph with `**bold**`, `*emphasis*`, `` `code` `` and `[links](page.md)` |
-| Quote | a sentence that is being stated | `> words`, then `>` and `> — Name, role` |
-| Callout | a rule, a warning or a note | `> [!IMPORTANT]` then the text; the words after the marker on that first line (`> [!NOTE] Title words`) are its title; the names are `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION` |
-| Divider | a change of subject in one section | `---` |
-| List | loose points, or steps in order | `- item`, `1. item` (a start number is kept), `- [ ]` and `- [x]`, `- ❌` |
-| Items | a set of things with a name, a line and facts | `:::items{view=rows\|grid\|table\|facts\|pager}` over bullets |
-| Dataset | a page shows a record type's records, as a table, items or facts | `::dataset{source="dataset:<dataset>/<TYPE>" view=table\|rows\|grid\|facts columns=… sort=… limit=… filter=…}`, no body; the rows are filled from the seam at build or read live |
-| Table | conditions, five or more things, numbers | a pipe table; `:---:` aligns a column; a line `Table: caption words` directly under it is its caption |
-| Facts | a record's head: status, owner, date | `:::items{view=facts display=line}` over `- Key: value` |
-| Doors | pages a reader might go to next | `:::items{view=grid}` over `- [**Title**](page.md) — line`; a `cards` fence (`Title \| line \| link`) reads as the same block |
-| Pager | the page before and after | `:::items{view=pager}` over `- [Previous: Title](a.md)`, `- [Next: Title](b.md)` |
-| Panel | a named set with a head; a box that leads somewhere | `:::panel[Name]{description="…" count=auto}`; `frame=card href="page.md"` for a door; `frame=widget` over `::::group[Name]` parts |
-| Card | a question or decision marked by its state | `:::card[Title]{accent=warning}`, no `accent` for none |
-| Tabs | whole alternatives, or one block in several forms | `::::tabs{look=pill\|line\|switch}` over `:::tab[Label]` |
-| Accordion | detail some readers want, a table past 20 rows | `<details>`, `<summary>Title</summary>`, the Markdown and `</details>`, each on a line of its own; `<details open>` to start open |
-| Columns | two things side by side | `::::columns{count=2}` over `:::col` |
-| Feature | the top of a marketing or help page | `:::feature[Title]{description="…"}` over bullets and an `::::actions` block |
-| Code | a literal | a fence tagged with its language (`ts` · `json` · `yaml` · `sql` · `sh` · `diff` · `md` are coloured) |
-| File | code that is one file, or part of one | `ts file=<path>`, with `lines=a-b`, `mark=a-b`, `fold` |
-| Command | something the reader runs | a `sh` fence, one `$ command` a line, the result in the line under it, `run=claude` for a step asked of the agent |
-| Diff | today and proposed, on a workstream's domain page or its custom page, or a release's *For developers* | a `diff` fence, `lang=md` for the lines' language; it takes no `file=`, so the sentence above names the path |
-| Tree | a hierarchy easier read than drawn | a `tree` fence, one path a line, a folder ending in `/`, a note after two spaces |
-| JSON | a data sample the reader may open | a `json inspect` fence |
-| Image | one picture | `![alt](assets/images/file.png "caption")` |
-| Figure | a shape: parts, a path, participants, data | a `dg` fence, or an authored SVG |
-| Video, audio, file | media and downloads | `::video[Title]{src=… poster=…}`, `::audio[Title]{src=…}`, `::file[Title]{src=…}` |
-| Gallery | pictures to browse | `:::gallery{type=grid}` over `- ![alt](assets/images/file.png "caption")` lines |
-| Surface unit, screen, tree | a built unit, a routed screen or a design not built yet, drawn on the dataset | `::surface-unit{name=…}`, `::surface-screen{app=… page=…}`, `::surface-tree{src=assets/trees/file.tree.json}`; a page of a surface site, or a sample page of an arc |
-| Actions | the call at the end of a section | `:::actions` over `- [**Primary**](/path)`, `- [Secondary](/path)` |
-| HTML | a rare embed | the HTML as written |
-| Markdown embed | text shared by several pages | `::markdown{src=content/shared/file.md}` |
-| Extension | an app's own block | an `ext` fence, `ext kind=APP.KIND fallback="words"`, its data as JSON |
-| Chart | a number drawn from an answer | a `chart` fence holding the block's JSON |
-| A note to yourself, never rendered | | `<!-- … -->` |
-
-A page's own sections come from its `##` headings, and a site's one marketing section is set in `site.json`; the arrangement blocks above are the only layouts a body writes. A whole file of the work is a link into `samples/`, never framed in the page.
+A page's own sections come from its `##` headings, and a site's one marketing section is set in `site.json`; the layout blocks below are the only layouts a body writes. A whole file of the work is a link into `samples/`, never framed in the page.
 
 **A fenced block with no language is never coloured**, so tag it. **Every figure has a sentence before it** saying what you are looking at and **a caption after it** saying what to notice.
-
-## Which block a content takes
 
 **Read down these questions to the first yes** (rule RULE.DEVEX.WORKSPACE.549 · GUIDE). Headings and fact keys are words, never sentences.
 
@@ -240,60 +181,6 @@ A page's own sections come from its `##` headings, and a site's one marketing se
 - **A Terms table with no contract term draws no Contract term column** (`RULE.DEVEX.WORKSPACE.574` · GUIDE).
 - **Order decides between a list and a figure:** steps in turn are a numbered list; a flow between named things is a `chain`; layers inside a boundary are a `system`; anything else that connects things is a `map`. A tree is for a hierarchy; flat paths stay a list or a table.
 - **A command a page shows is a form the command line accepts today** (`RULE.DEVEX.WORKSPACE.557` · MUST · check:doc-check), held to `refs/spnutils-commands.json` and the plugin tables.
-
-**When a block is in doubt, read its row: when to use it, what it is not for and what to take instead, and its limit** (`RULE.DEVEX.WORKSPACE.832` · GUIDE). The name is the contract's `SPContentBlockType`; the spelling of each is in the table above.
-
-| Block type | Use when | Not for | Its limit |
-| --- | --- | --- | --- |
-| `HEADING` | a section starts and needs a title and an anchor | big words that open no section (use PARAGRAPH) | levels 1 to 6; `#` is the page's own title, so a section starts at `##` |
-| `PARAGRAPH` | you make one claim with its grounds: an explanation, an argument, a part | four things after a colon (use LIST) or two states side by side (use TABLE) | 60 words beside another block, 120 as a part's only content; an explaining page may run to 120 and 200 |
-| `LIST` | you give a few loose points with no order, or steps where the order is the content | things that each carry facts (use TABLE or ITEMS) and a path that turns (use DIAGRAM) | 7 items, each under 25 words; a longer page kind allows 10, each under 60 |
-| `QUOTE` | you give words someone said, or a sentence that is stated rather than explained | a rule the reader must follow (use CALLOUT) | one speaker and a sentence or two |
-| `CALLOUT` | one thing must not be skimmed past: a rule, a warning or a note | ordinary explanation (use PARAGRAPH) or a decision still open (use CARD) | one sentence; a longer page kind allows three |
-| `FACTS` | a record needs a few labelled values read in one line, such as its status, owner and date | things compared down a column (use TABLE) or things with a title and a line each (use ITEMS) | a handful of pairs; a table cell's own facts stay on the cell |
-| `CODE` | the reader needs a literal read character by character: a contract, a manifest, a command's output | something the reader runs (use COMMAND) or what a file will become (use DIFF) | declarations only for a public shape; past 20 lines it folds with its first 10 showing |
-| `DIFF` | a file says one thing today and will say another, under *Proposed* on a workstream's domain page, on its custom page where a study compares, or in a release's *For developers* | a construct page or any page that states current truth (use CODE) | one file for each block |
-| `COMMAND` | the reader runs something in a terminal or asks the agent to | a script (use CODE) | one command a line, its result the line under it, never the whole output pasted |
-| `TREE` | a hierarchy of files and folders is easier read than drawn | the parts of something you build (use DIAGRAM) | paths and short notes, never sentences |
-| `JSON` | the reader may open a data sample that is too long to read inline | a public shape (use CODE) or a short value (use FACTS) | one document |
-| `TABLE` | a record is read down a column, or several things are compared | a few labelled values (use FACTS) or things with a title and a line each (use ITEMS) | a column only where a reader compares down it |
-| `IMAGE` | one picture earns its place: a screen, a photo, a mark | several pictures to browse (use GALLERY) or a shape that can be drawn from data (use DIAGRAM) | one picture, with its alt words and caption |
-| `VIDEO` | the reader plays a film | a few pictures in a row (use GALLERY) or a recording of sound alone (use AUDIO) | one film, with its caption |
-| `AUDIO` | the reader plays a recording of sound | a film (use VIDEO) or a file to keep (use FILE) | one recording, with its caption |
-| `FILE` | the reader fetches a file to open or save | a picture to look at (use IMAGE) or a page to go to (use ACTIONS) | one file, with its title |
-| `GALLERY` | several pictures or films are browsed together | one picture (use IMAGE) | every item at one height; a ratio crops every item to one shape |
-| `DIAGRAM` | a shape explains better drawn: parts, a path, participants, data | a hierarchy of files (use TREE) or a screen of the design system (use SURFACE_TREE) | the drawing's own scale, with a sentence before it and a caption after |
-| `SURFACE_UNIT` | a page of a surface site shows a built unit of its own repository on the dataset | a docs page, which draws the parts of a built unit as a diagram (use DIAGRAM) | one unit, its layer's frame and cases; no raw element |
-| `SURFACE_SCREEN` | a page of a surface site shows a routed page of an app of its own repository, in the app's shell | a screen not built yet (use SURFACE_TREE) | one routed page, signed in as a login row |
-| `SURFACE_TREE` | a page of any site, or an arc's sample page, shows a design not built yet, drawn from design-system units by name | a built unit or screen (use SURFACE_UNIT or SURFACE_SCREEN) | one tree, with its cases and numbered notes; no raw element |
-| `TABS` | whole alternatives, or one block in several forms, and each reader needs one | parts every reader needs (use ACCORDION or a run of sections) | two to six tabs, and no tabs inside a tab |
-| `ACCORDION` | only some readers want the detail, such as a long list or table a reader looks one row up in, past about 20 rows | alternatives of one thing (use TABS) or what every reader needs | one fold for each question; `open` for one that starts open |
-| `ARRANGE` | two or three short things stand side by side, a contrast | a set of named things with facts (use ITEMS) or a long text in a column (use PARAGRAPH) | three columns |
-| `CONTAINER` | a named set needs a head, a description and a count, or a section of a page needs a foot | one picture or one link that leads somewhere (use CARD) | one block in its body; containers never nest |
-| `CARD` | one thing carries a state, or a box leads somewhere, with a picture on top | a named set with a head and a count (use CONTAINER) or groups in one card (use WIDGET) | a body of any blocks but a box; the whole card is one link where `href` is set |
-| `WIDGET` | groups are read as one card, each with its own small head | one list with a name above it (use CONTAINER) or one thing with a state (use CARD) | groups one under another, no box inside |
-| `ITEMS` | you list named things with no order between them, each with a name, a line and facts | a record read down a column (use TABLE) or loose points (use LIST) | one line an item |
-| `FEATURE` | the top of a marketing or a help page needs its words, items and a call together | the middle of a docs page, where plain sections serve (use PARAGRAPH and ITEMS) | one feature to a section |
-| `ACTIONS` | buttons or links go somewhere, as the call at the end of a section | a link inside a sentence (use PARAGRAPH) or pages to go to next (use ITEMS) | one main action first, and a few beside it |
-| `DIVIDER` | the subject changes inside one section | a new section (use HEADING) | a line across, nothing in it |
-| `HTML` | a rare embed is needed that no other block covers, and never first | anything a block above draws (use that block) | raw HTML in a frame of its own, never the first choice |
-| `DATASET` | a page shows a record type's records, as a table, items or facts | a set of named things you write by hand (use ITEMS) | the rows are filled from the seam at build or read live; the block's own `view` picks the form |
-| `MARKDOWN` | text kept in a file of its own is shared by several pages | text only one page uses (use PARAGRAPH) | one file; CommonMark with GitHub's tables, raw HTML dropped |
-| `ANALYTICS` | a number is drawn from an answer: a trend, a share, a figure that asks for its own data | a value known when the page is written (use FACTS or TABLE) | follows only the filters of the boxes it stands in; a content page has no filter bar |
-| `EXTENSION` | an app has a block of its own kind that no block above draws, such as a calendar | a shape a block above already draws (use that block) | a fallback in words for every reader who has no drawer |
-
-**Every block is open to you on every page, and the content picks it by purpose** (`RULE.DEVEX.WORKSPACE.836` · GUIDE). A template fixes no block, except where its body holds one. A page refuses a block only where it cannot draw it or must not hold it, and these are all the cases:
-
-| Block | Where it is not taken | Why |
-| --- | --- | --- |
-| `DIFF` | any page but a workstream's domain page and custom page, a release, and the pages of an old workstream | every other page states what is true now |
-| `SURFACE_UNIT` · `SURFACE_SCREEN` | a site of any repository but the one that builds the unit or the screen | the site draws the built code, and it holds only its own |
-| `SURFACE_UNIT` · `SURFACE_SCREEN` | a workstream's custom page | a built unit or screen is a deliverable's, so it stands on its domain's page; a study may still draw a design with `SURFACE_TREE` |
-| `DATASET` · `ANALYTICS` | a page with no data behind it | there is nothing to draw |
-| `EXTENSION` | a site whose app does not have that kind | there is nothing that draws it |
-| any block but the hero and the doors | the home page of a Surface site | what the site holds is told on the pages behind the doors |
-| any block but a table | a construct's *Terms* | the glossary is read from its rows |
-| any written block | a drawn section, such as *Questions* or *Goals* | the site draws it from the records |
 
 ## Panels, tabs and the rows inside them
 
@@ -362,6 +249,8 @@ A word the reader does not know stops the build and is named in the error. A vie
 
 **A section earns a figure where its words walk through a shape** (`RULE.DEVEX.WORKSPACE.630` · GUIDE): three or more steps, relations, states or layers, a flow that turns, participants that exchange messages, or the parts of one thing. The passage keeps its words, every box is a thing it names, every link a relation it states. A section that explains no shape takes none.
 
+**A built unit made of parts a reader places is drawn on a docs page as a skeleton** (`RULE.DEVEX.WORKSPACE.571` · GUIDE): each part under its design-system name, with a line naming its showcase page. It is for a composite, a widget, a container, a layout or a page; a single component has none.
+
 ## A domain README is the overview
 
 **A domain's README is its overview: one hand-written section for each chapter, kept current with every chapter change as `CONCEPT.md` is** (`RULE.DEVEX.WORKSPACE.631` · GUIDE). In order: `## Overview`, the intro and the promise, in the reader's words (the readers are the page's `For` fact and no section of their own, and no *first session* section stands on any page); a map, a `map` or `chain` figure of the chapters in reading order; one section for each chapter, headed by the chapter's name alone (at most four words, with no dash, and never `Name: sentence`), 120 to 180 words: a lead sentence, one paragraph on what the chapter decides and why, one figure where it has a model or a flow, then `**Helps you decide:**` for what the reader settles there, written to the reader in the active voice, and the link; shared rules as a table (rule, where decided, where relied on), where the overview ends. A README opens on its first `##` and writes no `# Title` line, no lead paragraph and no `For:` or `Status:` line: the head block carries them. Where the chapters fall into reading paths, a `##` heading names each path and its chapters stand beneath it as `###`, each with two to four paragraphs, its `**Helps you decide:**` line and its door. A generated block of constructs may stand under the intro; the sections are written by hand and never generated. A chapter that changes moves its section in the same arc.
@@ -369,3 +258,959 @@ A word the reader does not know stops the build and is named in the error. A vie
 ## Generated surface blocks
 
 **The Surface Catalogue and a language's whole spec are generated blocks** (`RULE.DEVEX.WORKSPACE.578` · GUIDE): `docs face write --block surface-catalogue` writes the Foundation Catalogue from `docs/specs/surface/catalogue/`, its outline `spcatalogue.json` and each category's kinds; `--block surface-design-language` writes the spec its marker names (`spec=<path from docs/>`), each kind tagged PICKED, INHERITED, CUSTOMISED, NEW or NOT_USED. Never edit inside the markers: change the JSON and write again. `docs face check` exits 1 on a block that no longer matches its source.
+
+## The blocks, one by one
+
+Each entry has the same parts: when to use the block, what to take instead, its limit, its options, the pages that draw it, the Markdown to copy and a filled example. Open the one you need by its name (`RULE.DEVEX.WORKSPACE.832` · GUIDE · `RULE.DEVEX.WORKSPACE.836` · GUIDE). A name is the contract's `SPContentBlockType`. `DATASET` is the one that is not a type of its own: it fills a table, items or facts with a dataset's records.
+
+**`EXTENSION` has no entry, because nobody writes one by hand.** It draws a block of an app's own kind, and that app's page says how its `ext` fence is filled.
+
+## Text blocks
+
+### `HEADING` · Heading
+
+- **Use when** a section starts and needs a title and an anchor.
+- **Not for** big words that open no section (use PARAGRAPH).
+- **Its limit:** levels 1 to 6; `#` is the page's own title, so a section starts at `##`.
+- **Options:** the level: `##` for a section, `###` for a part of it, `####` for a part of that.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+## {Section}
+
+### {Part of it}
+```
+
+Filled:
+
+```markdown
+### Bringing in a school's teachers
+```
+
+### `PARAGRAPH` · Paragraph
+
+- **Use when** you make one claim with its grounds: an explanation, an argument, a part.
+- **Not for** four things after a colon (use LIST) or two states side by side (use TABLE).
+- **Its limit:** 60 words beside another block, 120 as a part's only content; an explaining page may run to 120 and 200.
+- **Options:** `**bold**`, `*emphasis*`, `` `code` `` and `[links](page.md)` inside the words.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+{One claim, then the reason for it}
+```
+
+Filled:
+
+```markdown
+A lead can invite a whole staff room in one go. Today each teacher is invited one at a time, so a school of eighteen fills the same form eighteen times.
+```
+
+### `LIST` · List
+
+- **Use when** you give a few loose points with no order, or steps where the order is the content.
+- **Not for** things that each carry facts (use TABLE or ITEMS) and a path that turns (use DIAGRAM).
+- **Its limit:** 7 items, each under 25 words; a longer page kind allows 10, each under 60.
+- **Options:** `-` for loose points, `1.` for steps, `- [ ]` and `- [x]` for a checklist, `- ❌` for a cross; a first number other than 1 is kept.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+- {A point}
+- {A point}
+```
+
+Filled:
+
+```markdown
+1. Open *Teachers* and choose *Invite teachers*.
+2. Paste up to twenty addresses, one a line.
+3. Check the list, then send.
+```
+
+### `QUOTE` · Quote
+
+- **Use when** you give words someone said, or a sentence that is stated rather than explained.
+- **Not for** a rule the reader must follow (use CALLOUT).
+- **Its limit:** one speaker and a sentence or two.
+- **Options:** the last line `> — Name, role` names the speaker.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+> {What was said}
+>
+> — {Name}, {role}
+```
+
+Filled:
+
+```markdown
+> I typed the same form eighteen times, and I still missed one teacher.
+>
+> — Mira, lead of Studio Mira
+```
+
+### `CALLOUT` · Callout
+
+- **Use when** one thing must not be skimmed past: a rule, a warning or a note.
+- **Not for** ordinary explanation (use PARAGRAPH) or a decision still open (use CARD).
+- **Its limit:** one sentence; a longer page kind allows three.
+- **Options:** the marker sets the tone: `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`; words after the marker on its line become the title.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+> [!{TONE}] {Title}
+> {The one thing the reader must not miss}
+```
+
+Filled:
+
+```markdown
+> [!WARNING] An invitation holds a place
+> A school of eighteen on a plan for twenty has room for two more names, whether they have answered or not.
+```
+
+### `FACTS` · Facts
+
+- **Use when** a record needs a few labelled values read in one line, such as its status, owner and date.
+- **Not for** things compared down a column (use TABLE) or things with a title and a line each (use ITEMS).
+- **Its limit:** a handful of pairs; a table cell's own facts stay on the cell.
+- **Options:** `display=line` for a row of pairs, `display=grid` for columns; a value in brackets is a badge, a value in backticks is code.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+:::items{view=facts display=line}
+- {Label}: {value}
+- {Label}: {value}
+:::
+```
+
+Filled:
+
+```markdown
+:::items{view=facts display=line}
+- Status: [Waiting]
+- Role: Teacher
+- Ends: 14 August
+:::
+```
+
+## Code blocks
+
+### `CODE` · Code
+
+- **Use when** the reader needs a literal read character by character: a contract, a manifest, a command's output.
+- **Not for** something the reader runs (use COMMAND) or what a file will become (use DIFF).
+- **Its limit:** declarations only for a public shape; past 20 lines it folds with its first 10 showing.
+- **Options:** the language after the fence; `file=` names the file, `lines=a-b` takes a part of it, `mark=a-b` shades lines, `fold` starts it closed; `view=` draws a contract, as *A code fence holds its code* says.
+- **Drawn on** every written page.
+
+Copy this:
+
+````markdown
+```{language} file={path/in/the/repository}
+{the code}
+```
+````
+
+Filled:
+
+````markdown
+```ts file=src/modules/academies/contract/invitations.ts mark=4
+export interface SendInvitationsCommand {
+  orgId: string; // the academy
+  role: InvitationRole; // one role for the whole list
+  emails: string[]; // 1 to 20
+}
+```
+````
+
+### `DIFF` · Diff
+
+- **Use when** a file says one thing today and will say another, under *Proposed* on a workstream's domain page, on its custom page where a study compares, or in a release's *For developers*.
+- **Not for** a construct page or any page that states current truth (use CODE).
+- **Its limit:** one file for each block.
+- **Options:** `lang=` colours the lines; `-` is today, `+` is proposed, and a line with neither is unchanged; it takes no `file=`.
+- **Drawn on** a workstream's domain page and its custom page, and a release's *For developers*.
+
+Copy this:
+
+````markdown
+In `{path/in/the/repository}`:
+
+```diff lang={language}
+ {a line that stays}
+-{a line that goes}
++{a line that comes}
+```
+````
+
+Filled:
+
+````markdown
+In `src/modules/academies/contract/invitations.ts`:
+
+```diff lang=ts
+ export interface AcademyInvitationService {
+-  inviteTeacher(academy: string, email: string): Promise<IInvitation>;
++  sendInvitations(command: SendInvitationsCommand): Promise<SendInvitationsResult>;
+ }
+```
+````
+
+### `COMMAND` · Command
+
+- **Use when** the reader runs something in a terminal or asks the agent to.
+- **Not for** a script (use CODE).
+- **Its limit:** one command a line, its result the line under it, never the whole output pasted.
+- **Options:** `run=claude` marks a step you ask of the agent; the line under a command is what the reader sees.
+- **Drawn on** every written page.
+
+Copy this:
+
+````markdown
+```sh
+$ {command}
+{what the reader sees}
+```
+````
+
+Filled:
+
+````markdown
+```sh
+$ spnutils apps dev atelier-studio-web
+The Teachers page opens with its four groups
+```
+````
+
+### `TREE` · Tree
+
+- **Use when** a hierarchy of files and folders is easier read than drawn.
+- **Not for** the parts of something you build (use DIAGRAM).
+- **Its limit:** paths and short notes, never sentences.
+- **Options:** a folder ends in `/`; a note stands after two spaces and may open on `new`, `changed` or `removed`.
+- **Drawn on** every written page.
+
+Copy this:
+
+````markdown
+```tree
+{folder}/
+  {file}  {a short note}
+```
+````
+
+Filled:
+
+````markdown
+```tree
+atelier-studio-web/
+  src/academy/
+    teachers/
+      TeachersPage.tsx         changed · the groups and the places left
+    invitations/
+      InvitationsList.tsx      removed · its rows stand in the page's groups
+      InviteTeachersSheet.tsx  new · paste, check, send
+```
+````
+
+### `JSON` · JSON
+
+- **Use when** the reader may open a data sample that is too long to read inline.
+- **Not for** a public shape (use CODE) or a short value (use FACTS).
+- **Its limit:** one document.
+- **Options:** `inspect` is what makes it open and close; without it the fence is plain code.
+- **Drawn on** every written page.
+
+Copy this:
+
+````markdown
+```json inspect
+{the data}
+```
+````
+
+Filled:
+
+````markdown
+```json inspect
+{ "email": "zara@zaramehta.in", "state": "SENT", "sentAt": "2026-08-07", "expiresAt": "2026-08-14" }
+```
+````
+
+## Data blocks
+
+### `TABLE` · Table
+
+- **Use when** a record is read down a column, or several things are compared.
+- **Not for** a few labelled values (use FACTS) or things with a title and a line each (use ITEMS).
+- **Its limit:** a column only where a reader compares down it.
+- **Options:** `:---:` centres a column and `---:` sets it right; a line `Table: …` right under it is its caption.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+| {What is looked up} | {What it holds} |
+| --- | --- |
+| {name} | {value} |
+Table: {what the table shows}
+```
+
+Filled:
+
+```markdown
+| The invitation is | Holds a place | The lead can |
+| --- | :---: | --- |
+| waiting | yes | withdraw it, or send it again |
+| expired | no | send it again |
+| withdrawn | no | invite the teacher again |
+Table: What each state means for the plan
+```
+
+### `DATASET` · Dataset
+
+- **Use when** a page shows a record type's records, as a table, items or facts.
+- **Not for** a set of named things you write by hand (use ITEMS).
+- **Its limit:** the rows are filled from the seam at build or read live; the block's own `view` picks the form.
+- **Options:** `source` names the record type; `view` is `table`, `rows`, `grid` or `facts`; `columns`, `sort=CODE:desc`, `limit`, `filter="CODE=A|B"` and `latest=CODE:DATE_CODE` narrow it.
+- **Drawn on** a page of a site that reads the dataset.
+
+Copy this:
+
+```markdown
+::dataset{source="dataset:{dataset}/{RECORD_TYPE}" view=table columns={code,code} sort={code} limit={10}}
+```
+
+Filled:
+
+```markdown
+::dataset{source="dataset:spn-atelier/INVITATION" view=table columns=email,state,expiresAt sort=expiresAt limit=10}
+```
+
+## Media blocks
+
+### `IMAGE` · Image
+
+- **Use when** one picture earns its place: a screen, a photo, a mark.
+- **Not for** several pictures to browse (use GALLERY) or a shape that can be drawn from data (use DIAGRAM).
+- **Its limit:** one picture, with its alt words and caption.
+- **Options:** the words in brackets say what the picture shows, for a reader who cannot see it; the words in quotes are its caption.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+![{What the picture shows}](assets/images/{file.png} "{caption}")
+```
+
+Filled:
+
+```markdown
+![The teachers of an academy, three of them waiting](assets/images/teachers-waiting.png "Waiting teachers stand above the ones who joined")
+```
+
+### `VIDEO` · Video
+
+- **Use when** the reader plays a film.
+- **Not for** a few pictures in a row (use GALLERY) or a recording of sound alone (use AUDIO).
+- **Its limit:** one film, with its caption.
+- **Options:** `poster` is the picture shown before it plays; the words in brackets are its caption.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+::video[{Caption}]{src=assets/{file.mp4} poster=assets/{file.png}}
+```
+
+Filled:
+
+```markdown
+::video[Inviting your teachers, in one minute]{src=assets/films/invite-teachers.mp4 poster=assets/films/invite-teachers.png}
+```
+
+### `AUDIO` · Audio
+
+- **Use when** the reader plays a recording of sound.
+- **Not for** a film (use VIDEO) or a file to keep (use FILE).
+- **Its limit:** one recording, with its caption.
+- **Options:** the words in brackets are its caption.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+::audio[{Caption}]{src=assets/{file.mp3}}
+```
+
+Filled:
+
+```markdown
+::audio[Mira on her first week with a whole school]{src=assets/sound/mira-first-week.mp3}
+```
+
+### `FILE` · File
+
+- **Use when** the reader fetches a file to open or save.
+- **Not for** a picture to look at (use IMAGE) or a page to go to (use ACTIONS).
+- **Its limit:** one file, with its title.
+- **Options:** the words in brackets are the name the reader sees.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+::file[{Name}]{src=assets/{file}}
+```
+
+Filled:
+
+```markdown
+::file[A sheet to collect your teachers' addresses]{src=assets/files/teachers.csv}
+```
+
+### `GALLERY` · Gallery
+
+- **Use when** several pictures or films are browsed together.
+- **Not for** one picture (use IMAGE).
+- **Its limit:** every item at one height; a ratio crops every item to one shape.
+- **Options:** `type=grid`; each line is a picture with its caption.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+:::gallery{type=grid}
+- ![{What it shows}](assets/images/{file.png} "{caption}")
+- ![{What it shows}](assets/images/{file.png} "{caption}")
+:::
+```
+
+Filled:
+
+```markdown
+:::gallery{type=grid}
+- ![The invitation email on a phone](assets/images/email-phone.png "The email")
+- ![The page that accepts it](assets/images/accept-phone.png "The page behind its link")
+:::
+```
+
+### `DIAGRAM` · Diagram
+
+- **Use when** a shape explains better drawn: parts, a path, participants, data.
+- **Not for** a hierarchy of files (use TREE) or a screen of the design system (use SURFACE_TREE).
+- **Its limit:** the drawing's own scale, with a sentence before it and a caption after.
+- **Options:** `kind` is `chain`, `map`, `flowchart`, `sequence`, `entities`, `system` or `skeleton`; the figures chapter has what each kind takes.
+- **Drawn on** every written page.
+
+Copy this:
+
+````markdown
+```dg
+{ "kind": "chain",
+  "title": "{What it draws}",
+  "caption": "{What to notice}",
+  "boxes": [{ "id": "{a}", "label": "{Name}", "note": "{a few words}" },
+            { "id": "{b}", "label": "{Name}", "note": "{a few words}" }] }
+```
+````
+
+Filled:
+
+````markdown
+```dg
+{ "kind": "chain",
+  "title": "The life of an invitation",
+  "caption": "A place is held from the moment it is sent, and given back when it expires.",
+  "boxes": [{ "id": "sent", "label": "Sent", "note": "a place is held" },
+            { "id": "accepted", "label": "Accepted", "note": "the teacher joins" }] }
+```
+````
+
+### `SURFACE_UNIT` · Surface unit
+
+- **Use when** a page of a surface site shows a built unit of its own repository on the dataset.
+- **Not for** a docs page, which draws the parts of a built unit as a diagram (use DIAGRAM).
+- **Its limit:** one unit, its layer's frame and cases; no raw element.
+- **Options:** `from` names the package, `dataset` the data it draws on, `size` is `inline` or `full`, `each` repeats it; a longer form holds `:::case[Label]{login= record= records= state= variant=}`.
+- **Drawn on** a Surface site of the repository that builds it, and a workstream's Surface page.
+
+Copy this:
+
+```markdown
+::surface-unit[{Title}]{name={UnitName}}
+```
+
+Filled:
+
+```markdown
+::surface-unit[An invitation in the list]{name=ACDInvitationRow}
+```
+
+### `SURFACE_SCREEN` · Surface screen
+
+- **Use when** a page of a surface site shows a routed page of an app of its own repository, in the app's shell.
+- **Not for** a screen not built yet (use SURFACE_TREE).
+- **Its limit:** one routed page, signed in as a login row.
+- **Options:** `record` opens one record, `dataset`, `size` and `each` as on a unit; the same `:::case` lines, each with the `login` it is seen as.
+- **Drawn on** a Surface site of the repository that builds it, and a workstream's Surface page.
+
+Copy this:
+
+```markdown
+::surface-screen[{Title}]{app={app} page={PAGE_KEY}}
+```
+
+Filled:
+
+```markdown
+::surface-screen[The teachers of an academy]{app=atelier-studio-web page=ACD_TEACHER_LIST}
+```
+
+### `SURFACE_TREE` · Surface tree
+
+- **Use when** a page of any site, or an arc's sample page, shows a design not built yet, drawn from design-system units by name.
+- **Not for** a built unit or screen (use SURFACE_UNIT or SURFACE_SCREEN).
+- **Its limit:** one tree, with its cases and numbered notes; no raw element.
+- **Options:** `case` names what is shown, in two or three words; `size` is `inline` or `full`; `records` fills its values from the dataset.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+::surface-tree[{Title}]{src=assets/trees/{file}.tree.json case={name}}
+```
+
+Filled:
+
+```markdown
+::surface-tree[Asking a whole school]{src=assets/trees/invite-sheet.tree.json case=five-names}
+```
+
+## Layout blocks
+
+### `TABS` · Tabs
+
+- **Use when** whole alternatives, or one block in several forms, and each reader needs one.
+- **Not for** parts every reader needs (use ACCORDION or a run of sections).
+- **Its limit:** two to six tabs, and no tabs inside a tab.
+- **Options:** `look` is `line`, `pill` or `switch`; `group=` keeps the reader's choice and gives each tab an address.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+::::tabs{look=pill}
+:::tab[{Label}]
+{what this reader needs}
+:::
+:::tab[{Label}]
+{what the other reader needs}
+:::
+::::
+```
+
+Filled:
+
+```markdown
+::::tabs{look=pill}
+:::tab[I lead an academy]
+Open *Teachers* and choose *Invite*.
+:::
+:::tab[I was invited]
+Open the link in the email. It works for seven days.
+:::
+::::
+```
+
+### `ACCORDION` · Accordion
+
+- **Use when** only some readers want the detail, such as a long list or table a reader looks one row up in, past about 20 rows.
+- **Not for** alternatives of one thing (use TABS) or what every reader needs.
+- **Its limit:** one fold for each question; `open` for one that starts open.
+- **Options:** `<details open>` starts it open; folds one after another become one accordion.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+<details>
+<summary>{The question it answers}</summary>
+
+{the detail}
+
+</details>
+```
+
+Filled:
+
+```markdown
+<details>
+<summary>What if a teacher already has an account?</summary>
+
+They sign in as they always do, and the academy appears beside their own pages.
+
+</details>
+```
+
+### `ARRANGE` · Arrange
+
+- **Use when** two or three short things stand side by side, a contrast.
+- **Not for** a set of named things with facts (use ITEMS) or a long text in a column (use PARAGRAPH).
+- **Its limit:** three columns.
+- **Options:** `count` is two or three; each part is a `:::col`.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+::::columns{count=2}
+:::col
+{the one side}
+:::
+:::col
+{the other side}
+:::
+::::
+```
+
+Filled:
+
+```markdown
+::::columns{count=2}
+:::col
+**A teacher alone** starts on a plan of their own and pays for it.
+:::
+:::col
+**A teacher of an academy** takes a place on the academy's plan.
+:::
+::::
+```
+
+### `CONTAINER` · Container
+
+- **Use when** a named set needs a head, a description and a count, or a section of a page needs a foot.
+- **Not for** one picture or one link that leads somewhere (use CARD).
+- **Its limit:** one block in its body; containers never nest.
+- **Options:** `description` is the line under the name, `count=auto` counts what is inside, `id` gives it an address.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+:::panel[{Name}]{description="{one line}" count=auto}
+{one block}
+:::
+```
+
+Filled:
+
+```markdown
+:::panel[Waiting]{description="asked, and not answered yet" count=auto}
+- **Zara Mehta** — asked three days ago, ends in four days
+- **Aanya Ahuja** — asked a week ago, ends today
+:::
+```
+
+### `CARD` · Card
+
+- **Use when** one thing carries a state, or a box leads somewhere, with a picture on top.
+- **Not for** a named set with a head and a count (use CONTAINER) or groups in one card (use WIDGET).
+- **Its limit:** a body of any blocks but a box; the whole card is one link where `href` is set.
+- **Options:** `accent` is a state colour such as `warning`, left out for none; `href` makes the whole card a link; `description` is the line under its title.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+:::card[{Title}]{accent={state colour}}
+{its words}
+:::
+```
+
+Filled:
+
+```markdown
+:::card[Two places left]{accent=warning}
+Five names are on the list. Take out three, or see the plans.
+:::
+```
+
+### `WIDGET` · Widget
+
+- **Use when** groups are read as one card, each with its own small head.
+- **Not for** one list with a name above it (use CONTAINER) or one thing with a state (use CARD).
+- **Its limit:** groups one under another, no box inside.
+- **Options:** each `::::group[Name]` may take a `description`.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+:::::panel[{Name}]{frame=widget}
+::::group[{Name}]
+{one block}
+::::
+::::group[{Name}]
+{one block}
+::::
+:::::
+```
+
+Filled:
+
+```markdown
+:::::panel[An academy's places]{frame=widget}
+::::group[Taken]
+Eighteen teachers have joined.
+::::
+::::group[Held]
+One invitation is waiting.
+::::
+:::::
+```
+
+### `ITEMS` · Items
+
+- **Use when** you list named things with no order between them, each with a name, a line and facts.
+- **Not for** a record read down a column (use TABLE) or loose points (use LIST).
+- **Its limit:** one line an item.
+- **Options:** `view` is `rows` for longer lines, `grid` for tiles, `table` for two to four things compared, `pager` for the pages before and after; `facts=end` sets up to three short facts as columns at the row's end, and `name=` heads the first; a linked name is a door.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+:::items{view=rows}
+- **{Name}** — {what it is, in one line}
+  - {Fact}: {value}
+- **{Name}** — {what it is, in one line}
+  - {Fact}: {value}
+:::
+```
+
+Filled:
+
+```markdown
+:::items{view=rows name=Teacher facts=end}
+- **Zara Mehta** — teaches portrait photography
+  - State: [Waiting]
+  - Asked: 7 August
+- **Indira Ahuja** — teaches block printing
+  - State: [Joined]
+  - Asked: 22 May
+:::
+```
+
+### `FEATURE` · Feature
+
+- **Use when** the top of a marketing or a help page needs its words, items and a call together.
+- **Not for** the middle of a docs page, where plain sections serve (use PARAGRAPH and ITEMS).
+- **Its limit:** one feature to a section.
+- **Options:** `description` is the line under its title; the bullets are its items, and `::::actions` holds its buttons.
+- **Drawn on** a help, marketing or custom page.
+
+Copy this:
+
+```markdown
+:::feature[{Title}]{description="{one sentence}"}
+- **{Name}** — {one line}
+::::actions
+- [**{Main action}**]({/path})
+::::
+:::
+```
+
+Filled:
+
+```markdown
+:::feature[One page for your whole school]{description="An academy gathers its teachers under one name on Atelier."}
+- **Bring everyone in at once** — paste up to twenty addresses and send once
+- **Pay once** — each teacher takes a place on the academy's plan
+::::actions
+- [**Start an academy**](/academies)
+::::
+:::
+```
+
+### `ACTIONS` · Actions
+
+- **Use when** buttons or links go somewhere, as the call at the end of a section.
+- **Not for** a link inside a sentence (use PARAGRAPH) or pages to go to next (use ITEMS).
+- **Its limit:** one main action first, and a few beside it.
+- **Options:** bold marks the main one.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+:::actions
+- [**{Main action}**]({/path})
+- [{Another action}]({/path})
+:::
+```
+
+Filled:
+
+```markdown
+:::actions
+- [**Invite your teachers**](/teachers/invite)
+- [See the plans](/plans)
+:::
+```
+
+### `DIVIDER` · Divider
+
+- **Use when** the subject changes inside one section.
+- **Not for** a new section (use HEADING).
+- **Its limit:** a line across, nothing in it.
+- **Options:** none.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+---
+```
+
+Filled:
+
+```markdown
+An invitation ends after seven days.
+
+---
+
+The rest of this section is for a teacher who was asked.
+```
+
+## Embed blocks
+
+### `HTML` · HTML
+
+- **Use when** a rare embed is needed that no other block covers, and never first.
+- **Not for** anything a block above draws (use that block).
+- **Its limit:** raw HTML in a frame of its own, never the first choice.
+- **Options:** none: it stands as you write it, in a frame of its own.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+{the embed's own HTML}
+```
+
+Filled:
+
+```markdown
+<iframe src="https://maps.example.com/embed/studio-mira" title="Where Studio Mira is"></iframe>
+```
+
+### `MARKDOWN` · Markdown embed
+
+- **Use when** text kept in a file of its own is shared by several pages.
+- **Not for** text only one page uses (use PARAGRAPH).
+- **Its limit:** one file; CommonMark with GitHub's tables, raw HTML dropped.
+- **Options:** none.
+- **Drawn on** every written page.
+
+Copy this:
+
+```markdown
+::markdown{src={path/of/the/shared/file.md}}
+```
+
+Filled:
+
+```markdown
+::markdown{src=content/shared/how-places-are-counted.md}
+```
+
+## Analytics blocks
+
+### `ANALYTICS` · Analytics
+
+- **Use when** a number is drawn from an answer: a trend, a share, a figure that asks for its own data.
+- **Not for** a value known when the page is written (use FACTS or TABLE).
+- **Its limit:** follows only the filters of the boxes it stands in; a content page has no filter bar.
+- **Options:** the JSON is the block's own: `STAT` for one figure, `CHART` for a drawing, `CONTAINER` to hold several with their filters. Copy one from the block's showcase page and change the source and the codes, and never type the shape from memory.
+- **Drawn on** a page with a source that answers it.
+
+Copy this:
+
+````markdown
+```chart
+{
+  "mtype": "STAT",
+  "code": "{code}",
+  "header": { "title": "{What it counts}" },
+  "stat": { "metricCode": "{metric}", "bands": [], "changeDisplay": "BADGE", "sparklinePlacement": "BOTTOM" },
+  "query": {the search over one source}
+}
+```
+````
+
+Filled:
+
+````markdown
+```chart
+{
+  "mtype": "STAT",
+  "code": "accepted",
+  "header": { "title": "Invitations accepted" },
+  "stat": { "metricCode": "accepted", "bands": [], "changeDisplay": "BADGE", "sparklinePlacement": "BOTTOM" },
+  "query": {
+    "parts": ["RECORDS"], "page": {}, "sorts": [], "filter": { "fields": [], "range": {} },
+    "sourceCode": "ATL.INVITATIONS",
+    "aggregate": {
+      "metrics": [{ "code": "accepted", "isCumulative": false }],
+      "dimensions": [{ "code": "month", "interval": "MONTH" }],
+      "comparison": { "mtype": "PREVIOUS_PERIOD" }, "hasTotals": true
+    }
+  }
+}
+```
+````
+
+## To be cut: the pages of an old workstream
+
+Only an approach page, an arc page and a preview of an old workstream take what stands here. Nothing here is for a page of a site or a docs page.
+
+**Each block has its own rule: when to reach for it, its parts, its limit and the check that holds it** (rule
+RULE.DEVEX.WORKSPACE.530). Where a limit has two numbers, the first is a preview's and an approach page's, and the
+second an explaining page's.
+
+| Block | Reach for it when | Its parts | Its limit | Held by |
+| --- | --- | --- | --- | --- |
+| **Paragraph** | one claim with its grounds | the claim, then the reason | 60 words beside another block, 120 alone · 120 and 200 | `doc-check` (531) |
+| **List** | a few loose points, no order | one line a point | 7 items, each under 25 words · 10, each under 60 | `doc-check` (522, 531) |
+| **Numbered list** | steps, the order is the content | one step a line | the list's limit; a path that turns is a flowchart | `doc-check` (530) |
+| **Callout** (`MUST`) | a rule somebody must follow | the rule, then its check | one sentence · three | `doc-check` (522, 531) |
+| **Table** | a record, or things compared down a column | a header, a row a thing | a column only where a reader compares down it | `doc-check` (259) |
+| **Item cells** | several things, each with facts | title, its line, its facts | three levels, no inline style | `doc-check` (259) |
+| **Comparison** | two states of one thing | a Today and a Proposed column | prose that sets them side by side is this table | `doc-check` (530) |
+| `CODE` | a literal | a fence tagged with its language | declarations only for a public shape; two code names in a sentence | `doc-check` (530) |
+| `file=` fence | code that is one file, or part of one | path as title, language as badge | the path from the repository's root | the page writer (532) |
+| `UNIT` | a unit of the design system shown as it draws, on a surface sample page only | a fence tagged `unit`, one tree | one tree; no raw element, no finding left; never on a docs page (`RULE.DEVEX.WORKSPACE.571` · GUIDE) | the page writer (538) |
+| `TREE` | a hierarchy easier read than drawn | a fence tagged `tree`, one path a line, a folder ending in `/`, its note after two spaces | paths and short notes, never sentences | `doc-check` (233, 238) |
+| `COMMAND` | something the reader runs, in a terminal or asks of the agent | a fence tagged `sh` (or `bash`), one command a line, `run=claude` after the tag for a step asked of the agent; in a guide, a step's command. Drawn in a frame: where it runs with a copy button, a quiet `$` never selected or copied, the step's What you see below | one command a line, never a script (a script stays `CODE`); its result is a line, not pasted output | the page script and `doc-check` |
+| `diff` fence | what a file says today and will say | a `diff` fence, `lang=ts` for its lines; the path stands in the sentence above it | a workstream's domain page, under *Proposed*, its custom page, or a release's *For developers*; in the old shape an arc page, an approach page or a preview | the page writer (532) |
+| **Figure** | a shape: parts, a path, participants, data | a sentence before, the drawing, a caption after | drawn from a `dg` spec, or an authored asset (629) | `docs figure check` |
+| **Items** | a set of named things, no order | an item: name, line, facts | one line an item | the page writer (532) |
+| **Dataset** | the records of a dataset, kept by somebody else | `::dataset{source=… view=…}`, no body | not for a set of named things you write by hand (use items) | `doc-check` (733) |
+| **Panel** | a named set with a head, or a box that leads somewhere | `:::panel[Name]{…}` over one `tabs` or `items`; `frame=card href` for a door | one block in its body, never nested (565) | the page writer (565) |
+| **Doors** | pages a reader might go to next | a link, its title and its line | one grid for a subsection | the page writer (532) |
+| **Pager** | the two pages either side | a title and a direction | two doors, no paragraph | the page writer (532) |
+| **Sample link** | a whole file of the work | a link into `samples/` | never framed in the page | read at review |
+| **Card** | a decision still open | options side by side, and the card | the card section of the book | `doc-check` |
