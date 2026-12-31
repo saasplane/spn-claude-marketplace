@@ -51,43 +51,53 @@
 
 ## Special handling
 
-### The folder moved to packages/, and this plugin's own payload and timing are gone
+### Move to packages
+
+The folder moved to `packages/`, and this plugin's own payload and timing are gone.
 
 **Why** — *the foundation's `04-plugins/02-shape.md` states a shared folder as the way two plugins hold one copy of a helper instead of two that can quietly drift*, and this plugin's `payload.ts` and `timing.ts` were byte-identical to `spn-apps`'s.
 **What** — this plugin's source now sits at `packages/plugin-spn-infra/src/`, moved from `packages/plugin-spn-infra/src/`. Both files were deleted from this plugin's own `scripts/lib/`; this plugin now imports the one copy of each from `packages/plugin-support-lib/src/lib/`, which carries no `package.json` and no name of its own. This plugin never held `kinds.ts`, `register.ts` or `runs.ts` — it ships no register-reading tool — so nothing of those three moves for it.
 **How** — by relative path, the way this plugin imports any other file in the checkout: `packages/plugin-spn-infra/src/`, `packages/plugin-support-lib/src/lib/`.
 
-### A committed build, further off than its siblings: no commands yet
+### Committed build
+
+This committed build is further off than its siblings, with no commands yet.
 
 **Why** — the foundation's `04-plugins/02-shape.md` states the target every plugin here realizes.
 **What** — this plugin carries a committed `dist/` that `hooks.json` runs instead of `src/scripts/events/pretooluse.ts`, with a test that refuses a bundle older than what it was built from — the same as its two siblings. **What it does not gain is a `cli.ts` or a `commands/` folder**: this plugin ships no `tools/` folder, only the write-time gate, so there is no flat list of tools for a `<group> [<subject>] <action>` entry to replace.
 **How** — read the standard chapter before reading anything built against it here.
 
-### The four plugins carry one number
+### Shared number
 
 **Why** — *a reader cannot tell four version numbers apart*. The plugins install as one set, by one command, and a session loads whichever of them its repository declares; four different numbers leave nobody able to say whether that is four deliberate versions or one release that half-landed.
 **What** — the four carry the same version, and a release moves all four. A plugin with nothing changed in it is released anyway, at the new number.
 **How** — the number is written into each manifest, because that is what a Claude marketplace reads, and the increment belongs to the set: after a release, the first edit to any of the four moves all four. `packages/plugin-spn-infra/src/.claude-plugin/plugin.json`.
 
-### The number names what is published
+### Published number
+
+The number names what is published.
 
 **Why** — *a cache directory is keyed by version*. A plugin edited without an increment installs over its own published bytes, and nothing then says which of the two is running.
 **What** — the release happens at the version the plugins already carry, and the count moves afterwards. So the field answers *which bytes are installed* rather than *what am I building*.
 **How** — the `version` field of the manifest, moved by the first edit after a release rather than before one.
 
-### The description decides whether the plugin is loaded at all
+### Description
+
+The description decides whether the plugin is loaded at all.
 
 **Why** — *a description is matched against the work at hand, not browsed by a person*. A short one leaves a session guessing, and a session that guesses wrong loads the wrong standard.
 **What** — it states in full what this plugin carries: the skills that change an estate, the cards holding the estate's vocabulary and the naming grammar, the per-cloud material, and the refusal a write meets.
 **How** — the marketplace entry carries a second description for a listing, and where the two disagree the manifest is the current side. `packages/plugin-spn-infra/src/.claude-plugin/plugin.json`.
 
-### It loads where a repository declares the estate world
+### INFRA loading
 
 **Why** — *the world is read from the repository, never typed by a workspace*. A plugin set somebody types is a set that drifts from what the repository actually is.
 **What** — a repository declaring `INFRA` loads this plugin, which covers the estate repository and the blueprint repository beside it, because both are edited under the estate's laws.
 **How** — the consuming repository's own `spn.devex.repo.json` is what the derivation reads; nothing in this plugin names a repository.
 
-### No agent brief, and the absence is the statement
+### No agents
+
+This plugin ships no agent brief, and the absence is the statement.
 
 **Why** — *an agent brief convenes a reviewer over a change*, and the estate's own review happens against a rendering through the tool's doors rather than against a diff.
 **What** — this plugin ships no `agents/` folder. Nothing stands in its place, and no empty folder suggests one is coming.

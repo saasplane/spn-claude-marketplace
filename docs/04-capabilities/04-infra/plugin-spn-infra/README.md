@@ -1,7 +1,7 @@
 <!-- spn:doc
 {
   "id": "spn-infra-capabilities",
-  "title": "Capabilities — spn-infra",
+  "title": "spn-infra Capabilities",
   "lenses": [
     "INFRA",
     "ARCHITECT"
@@ -20,7 +20,7 @@
 }
 -->
 
-# Capabilities — spn-infra
+# spn-infra Capabilities
 
 `For: DevOps engineer · Architect` · `Status: ✅ DONE`
 
@@ -32,7 +32,7 @@
 | [02 — Estate Skills](03-skills.md) | Four skills: declaring what the estate is, reading a plan, authoring a module, publishing a package |
 | [03 — Estate Refs](05-refs.md) | Four cards: the manifests, the layers and doors, the naming grammar, and the laws |
 
-## The rest of the domain
+## Rest of domain
 
 | Construct | Realized by |
 | --- | --- |

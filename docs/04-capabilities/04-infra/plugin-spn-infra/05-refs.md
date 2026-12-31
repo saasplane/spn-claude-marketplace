@@ -51,37 +51,45 @@ The cards sit under `packages/plugin-spn-infra/src/refs/support/infra/`. Each re
 
 ## Special handling
 
-### The laws card is written to be read before anything else
+### Laws card
 
 **Why** — *a law is only useful at the moment somebody is about to break it*. A list of principles read afterwards explains a mistake rather than preventing one.
 **What** — the laws card asks the reader to look for the checkable defect each law names and to raise it before doing anything else. Each law is numbered and states its own defect.
 **How** — every refusal message quotes one sentence pointing back at this card, so a denial and its reasoning are one hop apart. `packages/plugin-spn-infra/src/refs/support/infra/README.md`.
 
-### A node is found by its manifest, never by its folder name
+### Node lookup
+
+A node is found by its manifest, never by its folder name.
 
 **Why** — *the family-first folder name is checked against the manifest, not trusted as one*. Inferring a node's type from where it sits is how a package comes to be treated as something it is not.
 **What** — the card states the files every estate node carries and which of them answers which question: one marks the root, the other names the type.
 **How** — the path locator in the same card is what resolves a node from the current directory. `packages/plugin-spn-infra/src/refs/support/infra/packages.md`.
 
-### A name that cannot be composed from coordinates is a defect
+### Composed names
+
+A name that cannot be composed from coordinates is a defect.
 
 **Why** — *a name derived from a label carries a meaning nobody can read back*. The posture of an environment comes from its workload value alone, and never from the word in its setup name.
 **What** — the naming card gives the grammar and the closed vocabulary each part is drawn from, and states plainly that the provider's own region is a mapping on a cloud entry rather than a coordinate.
 **How** — the examples all use one sample platform, so no real coordinate appears. `packages/plugin-spn-infra/src/refs/support/infra/shape/naming.md`.
 
-### The layers are read in order, and the order explains most failures
+### Layer order
+
+The layers are read in order, and the order explains most failures.
 
 **Why** — *a lower layer that is missing is the usual reason a higher one will not start*, and that is a diagnosis rather than a rule.
 **What** — the card lists the layer nouns, gives each the same commands, and states the order they come up in.
 **How** — it names the tool's command that realizes each act, so the card can be read beside a command that is already running. `packages/plugin-spn-infra/src/refs/support/infra/shape/README.md`.
 
-### A cloud's vocabulary is a fact, so it is restated rather than run
+### Cloud vocabulary
+
+A cloud's vocabulary is a fact, so it is restated rather than run.
 
 **Why** — *what differs between clouds is what they call things*, and a name is a fact about a cloud rather than a procedure. A reader looking one up and a skill citing it should find the same file.
 **What** — each cloud has a card of its own, numbered subject by subject — realization, ground, session, addressing, tagging, organization, platform, environment, deployments, library, conformance.
 **How** — a cloud the plugin ships no validator for still has its entries here, because the words are true whether or not code reads them. `packages/plugin-spn-infra/src/refs/support/infra/providers/local/`.
 
-### A parenthesis restates the rule whole
+### Parenthesis restatements
 
 **Why** — *a ref that names a rule without its level lets the sentence around it soften the rule*, and nothing compared the two.
 **What** — every parenthesis a ref writes after a sentence restates the book's mark: the rule's id, its level and the check, skill or arc that holds it, as the book states them. A ref that drops a MUST is a finding.

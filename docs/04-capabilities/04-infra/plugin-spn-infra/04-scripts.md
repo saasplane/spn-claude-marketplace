@@ -58,49 +58,55 @@ Each rule carries its own name, so a refusal says which law it read rather than 
 
 ## Special handling
 
-### This plugin has no commands, and the absence is not a gap
+### No commands
+
+This plugin has no commands, and the absence is not a gap.
 
 **Why** — *a `<group> [<subject>] <action>` entry replaces a flat `tools/` folder*, and this plugin never had one: everything it ships is the write-time gate — `events/`, `checks/`, `lib/` — with nothing reached by a person or an agent typing a path.
 **What** — this plugin carries no `cli.ts` and no `commands/` folder. It carries what its two siblings carry: a committed `dist/` that `hooks.json` runs instead of `src/scripts/events/pretooluse.ts`.
 **How** — a command surface is added to this plugin the day it ships something meant to be reached by name rather than by a moment; until then, `spn-devex`'s `plugin` group is where a cross-plugin question about this one is answered — `spn-devex plugin paths check`, for instance, checks a path this plugin's own skills and refs name.
 
-### Unsure means allow, and every exit is zero
+### Unsure allows
 
 **Why** — *a hook that crashes or over-refuses is removed by the people it blocks*. The rules are narrow on purpose, and anything outside them is somebody else's business.
 **What** — unreadable input, or a call naming no file, ends the run in silence with the call allowed. A refusal prints the documented decision and still exits zero.
 **How** — the dispatcher returns as soon as it finds no file path, and the whole run is wrapped so that nothing reaches the harness as a failure. `packages/plugin-spn-infra/src/scripts/events/pretooluse.ts`.
 
-### A subject that throws is skipped, never fatal
+### Throwing subjects
 
 **Why** — *a gate that crashes the chain removes every other gate with it*, which is worse than any single miss.
 **What** — each subject is run inside its own catch, and one that fails is passed over while the rest still run. A subject a cloud ships no file for is simply not there.
 **How** — the loop catches per subject, and the import that resolves a cloud's validator catches on its own. `packages/plugin-spn-infra/src/scripts/checks/subjects.ts`.
 
-### It reads the text the call would add, not the file
+### Added text
+
+The gate reads the text the call would add, not the file.
 
 **Why** — *a refusal must be about what is being written*. Judging the file on disk would refuse an edit to a file that already carries the fault and miss the fault arriving now.
 **What** — a write carries its content and an edit carries its replacement text, and `written()` takes whichever is present. With no new text, only the subject that reads the path alone can run.
 **How** — the dispatcher skips any subject that needs text when there is none. `packages/plugin-spn-infra/src/scripts/checks/subjects.ts`.
 
-### Build output is refused by path alone
+### Build output
 
 **Why** — *the published artifact is staged whole by the release command*. A hand edit under the output folder is lost on the next build, and until then it is what is running.
 **What** — a path under a build output folder is refused before the text is read, and the message names the source folder to edit instead. An empty write there is still an edit to something the build owns.
 **How** — the rendering subject reads the path and needs no text, which is why the dispatcher never skips it for want of any. `packages/plugin-spn-infra/src/scripts/lib/laws/no-edits-to-built-output.ts`.
 
-### An identifier is refused only where a key names it
+### Identifier refusal
 
 **Why** — *a bare run of digits is not evidence of anything*. Refusing every one of them would block timestamps, sizes and identifiers with nothing to do with an account.
 **What** — the pinned-account rule fires where a key spelled as an account identifier is assigned a value of the right shape, and leaves a loose number alone. The credential rule is shaped the same way: it needs a credential-named key assigned a quoted literal of real length, and ignores a reference to a variable.
 **How** — the length threshold is eight characters, and both sides of that boundary are stated as test cases so nobody re-derives it from a regular expression. `packages/plugin-spn-infra/src/scripts/lib/laws/no-pinned-account-id.ts` · `lib/laws/no-secrets.ts`.
 
-### One rule reads only the estate manifest
+### Estate manifest
 
 **Why** — *a provider's own region string is legitimate in a small number of places*: the region mapping on a cloud entry, and a profile's capacity keys. Searching for such strings everywhere would refuse documentation and test fixtures.
 **What** — the provider-string rule fires only on a file named as an estate manifest. It blanks the sanctioned homes first, then searches what is left.
 **How** — the judgement is written once and each cloud's validator hands it that cloud's own patterns, so the rule carries no cloud at all. `packages/plugin-spn-infra/src/scripts/lib/laws/provider-strings-only-in-cloud-entry.ts`.
 
-### The clouds are discovered, and every one of them runs
+### Cloud discovery
+
+The clouds are discovered, and every one of them runs.
 
 **Why** — *running only the declared cloud's patterns would let an AWS region into a declaration whose cloud entry says Google*, which is the mistake somebody makes while moving an estate between clouds and the moment the gate is most worth having. A write-time gate cannot read a resolved estate anyway, because there may not be one yet.
 **What** — the gate names no cloud. It reads which folders the providers tree holds, sorted so the order is stable, and imports each one's validator per subject.

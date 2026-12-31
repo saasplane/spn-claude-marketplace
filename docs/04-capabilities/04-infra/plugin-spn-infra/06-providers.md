@@ -50,31 +50,39 @@
 
 ## Special handling
 
-### The rule is the domain's and the parse is the provider's
+### Rule and parse
+
+The rule is the domain's and the parse is the provider's.
 
 **Why** — *a rule says an account id is never pinned, which is true on every cloud*. What an account id looks like is that cloud's business, and keeping the two apart is what lets a cloud join by adding a folder rather than by copying a rule.
 **What** — each validator declares its own cloud's patterns and then runs the shared rule bodies over the text. The rules themselves sit above every provider.
 **How** — the text is parsed once and handed to every rule that applies, because four rules each masking the same text is four times the work at the moment a person is waiting. `packages/plugin-spn-infra/src/providers/aws/scripts/checks/manifest.ts`.
 
-### A cloud is registered by having a folder, and nothing else
+### Cloud registration
+
+A cloud is registered by having a folder, and nothing else.
 
 **Why** — *a list of clouds written anywhere is a list somebody has to keep current*, and the gate is the worst place for it to live.
 **What** — the gate reads which folders the providers tree holds, sorted so the order is stable, and imports each one's validator for each subject. A cloud with no file for a subject contributes nothing there.
 **How** — the import path is composed from the folder name and the subject name, so a third cloud needs no edit anywhere. `packages/plugin-spn-infra/src/scripts/checks/subjects.ts`.
 
-### `local` has no folder, and the absence is the statement
+### `local` folder
+
+`local` has no folder, and the absence is the statement.
 
 **Why** — *a stub that answers with silence teaches a reader that the write-time check works there*. An absent realization says what is true.
 **What** — no validator ships for the local cloud, so it has no folder under `providers/`. Its vocabulary is still restated, because those words are true whether or not code reads them.
 **How** — the entries sit in the refs tree beside every other cloud's. `packages/plugin-spn-infra/src/refs/support/infra/providers/local/`.
 
-### The vocabulary is stated, never executed
+### Stated vocabulary
+
+The vocabulary is stated, never executed.
 
 **Why** — *`providers/` executes and `refs/` states*. A cloud's spellings kept in a folder a gate dispatches into would be a fact nobody could look up without reading code.
 **What** — each cloud's words are restated subject by subject in the refs tree, where a reader and a skill both find them.
 **How** — the only cloud strings inside a provider folder are the patterns its own validator matches with. `packages/plugin-spn-infra/src/refs/support/infra/providers/`.
 
-### Every cloud's validators run, not the declared one's
+### Cloud discovery
 
 **Why** — *running only the declared cloud's patterns would let an AWS region into a declaration whose cloud entry says Google* — the mistake somebody makes while moving an estate between clouds, and the moment the gate is most worth having. A write-time gate cannot read a resolved estate anyway, because there may not be one yet.
 **What** — every cloud's validator runs for every write. The cost is a handful of regular expressions against text already in memory.

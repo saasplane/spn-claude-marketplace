@@ -15,17 +15,17 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/02-packages/01-manifests.md",
-        "section": "Providers are a pattern, at both scopes",
+        "section": "Providers at both scopes",
         "seen": "516bf5b9"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/02-packages/01-manifests.md",
-        "section": "One packages declaration; the registry derives",
+        "section": "Packages declaration",
         "seen": "84c4ee18"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/04-resources/02-vendors.md",
-        "section": "The blueprint is also a library, and a module's world is its own",
+        "section": "Blueprint library functions",
         "seen": "31aec928"
       }
     ]
