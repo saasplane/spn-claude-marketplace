@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/04-apps/08-agent-surface.md",
-        "seen": "6e132949"
+        "seen": "a71918ca"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/08-agent-surface/",
-        "seen": "e1720a42"
+        "seen": "bef5b53a"
       }
     ]
   }
@@ -136,7 +136,7 @@ The index is generated during the package's own build and travels inside the arc
 
 Read this beside the symbol index — both are **generated indexes of a surface**: one of what the code offers, one of what it says to a person. Neither is hand-curated.
 
-**Every user-facing string is produced by one translate capability, taking exactly three arguments:**
+**Every string a person reads on a surface is a translate call, written with its key and its message where it is drawn** (`RULE.SUPPORT.APPS.376` · MUST · skill:spn-apps/implement). The key takes the form of its family (`providers/ts/02-naming.md`, label keys), and a record's own words are data and take no key. The translate capability takes exactly three arguments:
 
 | Argument | Is | Rule |
 | --- | --- | --- |
