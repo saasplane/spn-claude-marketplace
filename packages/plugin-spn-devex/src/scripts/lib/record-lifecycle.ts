@@ -225,6 +225,21 @@ export function moveChange(records: string, order: Order, by: string): "RUNNING"
   return status;
 }
 
+/** A go of a workstream of records that is under way: an open workstream with an order RUNNING under a claim that still holds, or HELD by it. */
+export type RecordGo = { workstream: string; running: string[]; held: string[]; ready: string[] };
+
+export function recordGos(records: string, now: Date = new Date()): RecordGo[] {
+  return (all(records, "workstream") as any[]).filter((ws) => ws.status === "OPEN" && ws.isActive !== false).flatMap((ws) => {
+    const orders = ordersOf(records, ws.id).map((id) => readOrder(records, id)).filter((one): one is Order => one !== null && one.isActive !== false);
+    const running = orders.filter((one) => one.status === "RUNNING" && one.claimedUntil !== null && Date.parse(one.claimedUntil) > now.getTime()).map((one) => one.id);
+    const held = orders.filter((one) => one.status === "HELD").map((one) => one.id);
+    if (!running.length && !held.length) return [];
+    const landed = new Set(orders.filter((one) => one.status === "LANDED").map((one) => one.id));
+    const ready = orders.filter((one) => one.status === "PLANNED" && one.dependsOn.every((dep) => landed.has(dep))).map((one) => one.id);
+    return [{ workstream: ws.id as string, running, held, ready }];
+  });
+}
+
 /** Moves every order of the workstream that stands at `from` to `to` (hold: RUNNING to HELD; resume: HELD to RUNNING), each with its event line. Returns the ids moved. */
 export function moveOrders(records: string, workstream: string, from: "RUNNING" | "HELD", to: "RUNNING" | "HELD", by: string, reason: string | null): string[] {
   const moved: string[] = [];
