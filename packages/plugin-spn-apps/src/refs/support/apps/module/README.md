@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/04-apps/03-module.md",
-        "seen": "7367ae5f"
+        "seen": "47467339"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/",
-        "seen": "148b2439"
+        "seen": "07cb719d"
       }
     ]
   }
@@ -150,6 +150,13 @@ Enum values are stable and additive; tolerate unknown values from a newer produc
 ### Polymorphic shapes are a base plus extending variants
 
 Declare one discriminator, `mtype`, on a polymorphic family's base, typed as the family's closed enum, and redeclare `mtype` as its own literal on each variant. `mtype` is required and immutable for the life of the value — treat a change of kind as a new value, never a mutation. Select the variant schema named by `mtype` and validate the whole value against it before you treat it as that variant; fail validation on an unknown `mtype`, never let it pass through. Declare a family as a base plus extending variants — never a union alias listing the variants side by side, which gives generation nothing to name and leaves a consumer no shape to hold while the kind is still unknown.
+
+**A file, a stored record and a value each say their kind in one fixed place** (`RULE.SUPPORT.APPS.375` · MUST · skill:spn-apps/implement). A kind a database filters on is a column of its own.
+
+- **A `spn.*.json` file says its kind in `mtype` at the root**, with that kind's fields beside it. It holds no `config`, `type` or `kind`.
+- **A database row or a dataset record says its kind in `<entity>Type`**, a plain column (`datasetType`, `siteType`, `pageType`).
+- **What only some kinds of a stored entity have sits in `config`**, a family of variants extending one base by `mtype`. Kinds that share every field have no `config`; a kind with no field of its own holds `mtype` alone, or a null `config` where the contract declares it nullable.
+- **A value inside a file, a record or a request says its kind in `mtype`.**
 
 ## What only this module sees — the app layer
 
@@ -303,6 +310,7 @@ A page owns one screen and is the only thing an address lands on. It reads the a
 - **The menu is the app's own list, and an entry names a page by its key** (`RULE.SUPPORT.APPS.190` · MUST · skill:spn-apps/implement). Its order, groups, labels and icons are the app's.
 - **The entry in view is the one whose address the current address is at or under** (`RULE.SUPPORT.APPS.191` · MUST · skill:spn-apps/implement). So the page of one record marks the entry of its list.
 - **An app picks one base for each module it mounts, and every page of the module stands under it** (`RULE.SUPPORT.APPS.204` · MUST · skill:spn-apps/implement). The first word of an address is the app's choice, and an address never carries its place in the menu (`RULE.SUPPORT.APPS.192` · MUST · skill:spn-apps/implement). A module gives no name for itself; the app writes each page's full address in its own row (`APP_MOUNTS`, `prepareAppPages`).
+- **A module's page may declare itself public with an address of its own, outside the base of its mount** (`RULE.SUPPORT.APPS.316` · MUST · skill:spn-apps/implement). Its entry is marked `isPublic`, carries the absolute address and has no `needs`. The app lists it by key in its public group, nowhere else and at no other address.
 - **An app's own page, such as Home, takes a plain word of the app's own.** It may not put one of its own pages under the base of a mounted module.
 - **A Home is the app's own page, and a module takes no part in it beyond the reads it exports as hooks.** The app draws the page from them.
 - **An address that changes answers with a redirect** (`RULE.SUPPORT.APPS.193` · MUST · skill:spn-apps/implement). The redirect is the app's own, in the router of the app that had the address.
