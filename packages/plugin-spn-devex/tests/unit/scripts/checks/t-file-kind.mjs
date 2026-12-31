@@ -27,7 +27,8 @@ const write = (file_path, content) => ({ tool_name: "Write", cwd: root, session_
 
 console.log("=== which paths it reads");
 ok("a contract state is read", applies(STATE));
-ok("a path no kind names is not", !applies(join(root, "pkg", "notes.txt")));
+ok("a path no kind names is read for its folder", applies(join(root, "pkg", "notes.txt")));
+ok("a path that is never reported is not", !applies(join(root, "node_modules", "x", "notes.txt")));
 
 console.log("=== told once for a window");
 const first = checkFileKind(write(STATE, "/** A status. */\nexport enum SPOrderStatusType {}\n"));
@@ -55,7 +56,7 @@ ok("a symbol as part of a longer word is not matched", commentsNaming("// SPOlde
 
 console.log("=== a new file in the wrong place");
 const MISPLACED = join(root, "pkg", "src", "helpers", "JOBFooService.ts");
-ok("[RULE.DEVEX.AGENT.220] a path no kind names but a name only one kind has is read", applies(MISPLACED) && !applies(join(root, "pkg", "src", "helpers", "util.ts")));
+ok("[RULE.DEVEX.AGENT.220] a path no kind names but a name only one kind has is read", applies(MISPLACED));
 const wrong = checkFileKind(write(MISPLACED, "export class JOBFooService {}\n"));
 ok("a new service outside app/services gets one note naming the right place", wrong?.note?.includes("JOBFooService.ts is named like a service") && wrong.note.includes("src/app/services/JOBFooService.ts") && wrong.note.includes("rules place server-service --for JOBFoo"), wrong?.note);
 ok("it is a note and never a refusal", !wrong?.deny);
@@ -65,6 +66,24 @@ const OLD = join(root, "pkg", "src", "helpers", "JOBOldService.ts");
 writeFileSync(OLD, "export class JOBOldService {}\n");
 ok("a file that already exists is never judged by its place", checkFileKind(write(OLD, "export class JOBOldService {}\n")) === null);
 ok("an Edit is never judged by its place", checkFileKind({ tool_name: "Edit", cwd: root, session_id: "s1", tool_input: { file_path: join(root, "pkg", "src", "helpers", "JOBNewService.ts"), old_string: "a", new_string: "b" } }) === null);
+
+console.log("=== a folder no row names, and the name an export gives");
+mkdirSync(join(root, "repo", ".git"), { recursive: true });
+const ODD = join(root, "repo", "odd", "thing.xyz");
+const told = checkFileKind(write(ODD, "a\n"));
+ok("[RULE.DEVEX.AGENT.251] a new file in a folder no row names is told once, naming the folder", told?.note?.includes("repo/odd/") && !told.deny, told?.note);
+ok("[RULE.DEVEX.AGENT.251] a second file of the folder says nothing", checkFileKind(write(join(root, "repo", "odd", "other.xyz"), "a\n")) === null);
+ok("[RULE.DEVEX.AGENT.251] a file outside every repository says nothing", checkFileKind(write(join(root, "loose", "a.xyz"), "a\n")) === null);
+const SERVICE = join(root, "repo", "src", "app", "services", "JOBFooService.ts");
+const off = checkFileKind(write(SERVICE, "export class JOBBarService {}\n"));
+ok("[RULE.SUPPORT.APPS.237] a class file that does not export its own name is a note", off?.note?.includes("Rename JOBFooService.ts") && !off.deny, off?.note);
+const HELPER = join(root, "repo", "src", "helpers", "JOBHelpService.ts");
+const moved = checkFileKind(write(HELPER, "export class JOBHelpService {}\n"))?.note ?? "";
+ok("[RULE.DEVEX.AGENT.220] a general row still tells a service where it goes", moved.includes("rules place server-service"), moved);
+writeFileSync(join(root, "spn.devex.kinds.json"), JSON.stringify({ mtype: "WORKSPACE", kinds: [{ paths: ["**/repo/odd/**"], like: "package-source", lives: "Our own folder." }] }));
+const own = checkFileKind({ ...write(join(root, "repo", "odd", "more.ts"), "export const more = 1;\n"), session_id: "s2" });
+ok("[RULE.DEVEX.AGENT.253] a partner's row gives the folder its standard", own?.note?.includes("Our own folder."), own?.note);
+rmSync(join(root, "spn.devex.kinds.json"));
 
 console.log("=== its cost");
 const began = performance.now();

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // RESTATES: spn-foundation docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md § Write properly
-//           docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds.md § How an entry reads
+//           docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds/README.md § How a row reads, § A folder no row names,
+//           § A partner's own rows
 // The chapters are the source of truth. A rule change is edited there first, then here, in the same change.
 //
 // The standard of a kind of file, told as the file is written, and the checks a machine can answer without a model.
@@ -12,27 +13,29 @@
 //
 // WHAT IT SAYS. The first write of a kind in a window gets the kind's card (about nine lines, at most 900 bytes). A later write of
 // the kind says nothing unless a finding is made. Then, for a code file of a kind that asks for them, up to three findings:
-//   1  the file's name departs from its kind's pattern
+//   1  the file's name departs from its kind's pattern, or names no export of a file the standard names for one
 //   2  an exported declaration this write adds has no doc comment (contract states and web module pages only)
 //   3  a comment names an exported symbol that this same edit removed
 // And one more, for a file that is NEW and whose path no kind names:
 //   4  its name is one only a single kind can have (`JOBFooService.ts`), so the right place is named, from the same derivation
 //      `rules place` answers (`lib/workspace-places.ts`). It runs only for a Write of a file that does not exist yet.
+// A NEW file in a folder of a repository that no row names is told once for the folder. A partner's rows are read after ours.
 // A path of a built or never-touched kind gets its one-line note, and the loop stream counts it (`built-path`, `never-path`): that count
 // is the measure the book names for turning the note into a refusal.
 //
 // A NOTE, NEVER A REFUSAL, EXCEPT ONE. The one refusal is a hand edit of a command-written file, which names its command. Every finding
-// above is a note; a finding graduates to a refusal only after a count against the tree shows the tree clean of it. A path that matches
-// no kind and no name says nothing, and a missing index reads as no kinds. There is no model call and no read beyond the file being
-// written (the wrong-place note also reads the workspace's manifests, and only for a new file).
+// above is a note; a finding graduates to a refusal only after a count against the tree shows the tree clean of it. A missing index reads
+// as no kinds. There is no model call and no read beyond the file being written and the partner's rows (the wrong-place note also reads
+// the workspace's manifests, and only for a new file).
 //
 //   called by: events/pretooluse.ts, on a Write or Edit call
 
 import { existsSync, readFileSync, statSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
 import { emit, eventWorkspace, readPayload, runAlone, type Payload, type Verdict } from "../lib/payload.ts";
 import { alreadyTold, patchOf, takeTold } from "../lib/window.ts";
 import { loopEvent, workName } from "../lib/loop-log.ts";
-import { cardOf, kindOf, loadKinds, loadPlaceholders, misplacedKinds, nameFollows, placeOf, refusalOf, subjectOf, type FileKind } from "../lib/file-kinds.ts";
+import { cardOf, kindOf, kindsIn, loadKinds, loadPlaceholders, misplacedKinds, nameFault, neverReported, partnerRows, PARTNER_FILE, placeOf, refusalOf, subjectOf, type FileKind } from "../lib/file-kinds.ts";
 import { resolvePlace } from "../lib/workspace-places.ts";
 import { span } from "../../../../plugin-support-lib/src/lib/timing.ts";
 
@@ -48,11 +51,32 @@ const FREE_NAMES = /^(?:README\.md|index\.[a-z]+)$/;
 const CODE = /\.(?:ts|tsx)$/;
 const EXPORT = /^\s*export\s+(?:declare\s+)?(?:const|function|class|interface|type|enum|abstract class)\s+([A-Za-z_$][\w$]*)/;
 
-/** A path a kind names, or a new file whose name only one kind can have (it may stand in the wrong place). */
+/** A path a kind names, or any other the agent may be told about: a new file in the wrong place or in a folder no row names. */
 export function applies(path: string): boolean {
   if (!path.length) return false;
-  if (kindOf(path) !== null) return true;
-  return CODE.test(path) && misplacedKinds(path, loadKinds()).length > 0;
+  return kindOf(path) !== null || !neverReported(path);
+}
+
+/** The repository folder of the workspace that holds a path: the nearest folder above it, below the root, with a `.git`. */
+function repositoryOf(path: string, root: string): string | null {
+  for (let at = dirname(path); at.startsWith(`${root}/`); at = dirname(at)) if (existsSync(join(at, ".git"))) return at;
+  return null;
+}
+
+/**
+ * The note for a NEW file in a folder no row names (RULE.DEVEX.AGENT.251), with the folder it is about, or null. A file outside a
+ * repository of the workspace, and a path that is never reported, say nothing.
+ */
+export function unknownNote(path: string, cwd: string): { folder: string; note: string } | null {
+  if (existsSync(path) || neverReported(path)) return null;
+  const root = eventWorkspace(cwd);
+  if (!root || !repositoryOf(path, root)) return null;
+  const folder = relative(root, dirname(path));
+  const base = path.slice(path.lastIndexOf("/") + 1);
+  return {
+    folder,
+    note: `No file kind names the folder ${folder}/, so ${base} is written with no standard of its own. Nothing is refused: \`spn-devex rules show --unknown\` lists such files, and a row in ${PARTNER_FILE} at the workspace root gives the folder one.`,
+  };
 }
 
 /**
@@ -60,13 +84,13 @@ export function applies(path: string): boolean {
  * agent moves it before it is written and imported. A file that already exists is never judged (it may be old); a note and never a refusal.
  */
 export function wrongPlaceNote(path: string, cwd: string): string | null {
-  if (existsSync(path)) return null;
-  const kinds = misplacedKinds(path, loadKinds());
+  if (existsSync(path) || !CODE.test(path)) return null;
+  const root = eventWorkspace(cwd);
+  const kinds = misplacedKinds(path, kindsIn(root) ?? loadKinds());
   if (!kinds.length) return null;
   const kind = kinds[0];
   const base = path.slice(path.lastIndexOf("/") + 1);
   const subject = subjectOf(kind, path);
-  const root = eventWorkspace(cwd);
   const real = root ? resolvePlace(placeOf(kind) ?? "", root, loadPlaceholders(), { cwd, subject }) : null;
   const where = real ? real.path.slice(root!.length + 1) : placeOf(kind, subject);
   return `${base} is named like a ${kind.title.toLowerCase()} (${kind.id}), and no ${kind.id} stands at this path. ` +
@@ -115,8 +139,8 @@ export function commentsNaming(text: string, symbol: string): string[] {
 export function findings(kind: FileKind, path: string, written: { added: string; before: string; after: string }): string[] {
   const out: string[] = [];
   const base = path.slice(path.lastIndexOf("/") + 1);
-  if (!FREE_NAMES.test(base) && !nameFollows(kind, path))
-    out.push(`Rename ${base}: the ${kind.id} kind names its files ${kind.name.text || kind.name.pattern}`);
+  const misnamed = FREE_NAMES.test(base) ? null : nameFault(kind, path, written.after);
+  if (misnamed) out.push(`Rename ${base}: ${misnamed}`);
   if (!CODE.test(path)) return out;
   if (OWES_DOC_COMMENT.has(kind.id)) {
     const bare = undocumented(written.added, written.added === written.after).slice(0, 4);
@@ -136,17 +160,28 @@ export function checkFileKind(payload: Payload): Verdict {
   const tool = payload.tool_name;
   if (tool !== "Write" && tool !== "Edit") return null;
   const path = payload.tool_input?.file_path ?? "";
-  const kind = kindOf(path);
+  const cwd = payload.cwd ?? process.cwd();
+  const root = eventWorkspace(cwd);
+  const kind = kindOf(path, kindsIn(root));
+  const noted = (event: string): void => {
+    loopEvent(root, payload.session_id, workName(root && payload.session_id ? patchOf(root, payload.session_id).work?.anchors[0] : undefined), { step: "write", event: "note", kind: event, ms: Date.now() - startedAt });
+  };
   if (!kind) {
+    if (tool !== "Write") return null;
     // A NEW FILE IN THE WRONG PLACE: one note naming the right place. Said once for a path in a window, never a refusal.
-    const note = tool === "Write" ? wrongPlaceNote(path, payload.cwd ?? process.cwd()) : null;
-    const root = eventWorkspace(payload.cwd ?? process.cwd());
-    if (!note || (root && payload.session_id && alreadyTold(root, payload.session_id, `kind-place|${path}`, note))) return null;
-    loopEvent(root, payload.session_id, workName(root && payload.session_id ? patchOf(root, payload.session_id).work?.anchors[0] : undefined), { step: "write", event: "note", kind: "wrong-place", ms: Date.now() - startedAt });
-    return { note };
+    const wrong = wrongPlaceNote(path, cwd);
+    if (wrong) {
+      if (root && payload.session_id && alreadyTold(root, payload.session_id, `kind-place|${path}`, wrong)) return null;
+      noted("wrong-place");
+      return { note: wrong };
+    }
+    // A FOLDER NO ROW NAMES: said once for the folder in a window.
+    const unknown = unknownNote(path, cwd);
+    if (!unknown || (root && payload.session_id && alreadyTold(root, payload.session_id, `kind-unknown|${unknown.folder}`, "1"))) return null;
+    noted("unknown-folder");
+    return { note: unknown.note };
   }
   // A HAND EDIT OF A COMMAND-WRITTEN, A BUILT OR A NEVER-TOUCHED FILE IS REFUSED, naming the command, the source or the developer; the loop stream counts the last two.
-  const root = eventWorkspace(payload.cwd ?? process.cwd());
   const refused = refusalOf(kind, path);
   if (refused) {
     if (kind.family !== "command-written") {
@@ -158,6 +193,14 @@ export function checkFileKind(payload: Payload): Verdict {
   // Told once for a window: the first write of a kind gets the card. A later write of it says nothing, unless a check found something.
   const first = !(root && payload.session_id && alreadyTold(root, payload.session_id, `kind|${kind.id}`, "card"));
   const lines: string[] = first ? [cardOf(kind)] : [];
+  // A general row takes any name, so a new file named like another kind under it is still told where that kind goes.
+  if (kind.general && tool === "Write") {
+    const wrong = wrongPlaceNote(path, cwd);
+    if (wrong && !(root && payload.session_id && alreadyTold(root, payload.session_id, `kind-place|${path}`, wrong))) { lines.push(`  - ${wrong}`); noted("wrong-place"); }
+  }
+  // A partner's row that cannot be read is said once in a window, so it is not silently dropped.
+  const faults = root ? partnerRows(root, loadKinds()).faults : [];
+  if (faults.length && !(root && payload.session_id && alreadyTold(root, payload.session_id, "kind-partner", faults.join("\n")))) lines.push(...faults.map((one) => `  - ${one}.`));
   // The work context's purpose, one line, on the first write of a kind: what this write is for, so the file is brought up to date for it.
   const work = root && payload.session_id ? patchOf(root, payload.session_id).work : undefined;
   if (first && work?.purpose) lines.push(`Purpose of this work: ${work.purpose.slice(0, 120)}${work.anchors[1] ? ` (rests on: "${work.anchors[1].slice(0, 80)}")` : ""}`);
