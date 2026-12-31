@@ -235,6 +235,8 @@ The workspace folder carries two dot-homes: `.claude/` (settings — the marketp
 
 **The folder is a git repository with no remote, and that is what makes a mistake survivable.** `workspace init` starts its history; the record keeps its own versions locally and is never pushed anywhere. So a script that rewrote a page, part, decision, order or arc wrongly can be read back with `git -C .spndevex diff`, and a line somebody deleted is still there in the last commit. **Nothing else tracks this folder** — it sits above every checkout, so without that repository there is no yesterday to ask about. Its `.gitignore` carries two lines, `.debug/` and `.state.*`, so neither the machinery's notes nor the state file's lock and temporary file reach the history, and a re-run of `workspace init` adds a line it finds missing. `state.json` is in the history on purpose: a record of when telemetry was on is worth having beside the cost figures it explains. No command commits, so a change to it is in whatever commit is made there next.
 
+**A workstream opened now is a record of the `<org>-workstreams` dataset, and has no folder here.** Its pages, decisions, orders, briefs and reports are records, written by the workstream commands ([the new shape](workstream.md#the-new-shape-the-pages-the-number-the-patch-entries-and-the-usage-lines)). The folders, arcs and notes below are a workstream of the older format.
+
 **The container is a workstream, and it is named for its subject.** One folder holds everything a subject needs: the argument you read, the arcs the agent executes, and the brief behind every delegated run. Its name is a number and the subject; its parent folder is its state.
 
 ```
@@ -521,7 +523,7 @@ Plan one change across repos as an **arc**: ordered rows, each carrying **Repo �
 | --- | --- |
 | **shallow** — mechanical once decided | inline, in the workspace window, under the target's law |
 | **deep** — needs the repo's full context | **delegate** to a child session rooted in the target repo, the row file as its brief; fold the result back. The developer keeps one window |
-| **absent** — the repo is not in this workspace | the row itself is the deliverable: an order in the arc's `notes/N<nnn>/orders/`, handed to whoever holds that repo |
+| **absent** — the repo is not in this workspace | an order of the workstream for that repository (`workstream order add <change-id> --repo <repo>`), handed to whoever holds it; in the older format, an order in the arc's `notes/N<nnn>/orders/` |
 
 **The return path is unchanged.** Where work in any repo uncovers something contradicting the foundation, that comes home as a decision-register row. A convention corrected quietly in a sibling is a fork nobody declared.
 

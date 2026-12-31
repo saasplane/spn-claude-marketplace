@@ -15,7 +15,7 @@
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "9ccb9917"
+        "seen": "abbb2cc7"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -63,7 +63,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "5c9a61c1"
+        "seen": "4f93069d"
       }
     ]
   }
@@ -1208,6 +1208,8 @@ expires it, so a second window never takes the row over on its own: it asks the 
 old the line is.
 
 ## An order is one delegated execution, and every order follows the same rules
+
+**On a workstream of records, an order's folder holds its brief, its report and its `patch/`.** `workstream report write <order-id>` folds the report held there. What a helper needs only while it works stays in the session's scratch folder, outside every repository, and is never committed; what must outlive the work goes into the report or the patch. The rest of this section states the older format.
 
 **The rules an agent follows while it carries out an order are stated once, here — MUST**
 (`RULE.DEVEX.WORKSPACE.186` · GUIDE). An order cites this section by its name. The arc's

@@ -181,6 +181,9 @@ export function recordUsage(root: string | null, facts: Facts, transcript: strin
 
 const ORDER_PATH = new RegExp(`${workstreamPrefixSource()}(\\d{3}-[a-z0-9][a-z0-9-]*)/notes/(N\\d{3})[^/\\s'"\`]*/orders/([A-Za-z0-9][A-Za-z0-9._-]*?)\\.md`);
 
+/** The brief of an order of the dataset, `workstreams-order/<order-id>/brief.md`: the order's id, and the workstream number it opens with. */
+const ORDER_BRIEF = /workstreams-order\/(([1-9]\d*)-[a-z0-9][a-z0-9-]*-O\d+)\/brief\.md/;
+
 /** The text of a message's content: a string, or the text blocks of a list. */
 export function contentText(content: unknown): string {
   if (typeof content === "string") return content;
@@ -196,12 +199,12 @@ function frontMatter(text: string, key: string): string | null {
 }
 
 /**
- * The work a helper was launched for, read once from its transcript: the order its first prompt names under
- * `notes/N<nnn>/orders/`, with the part and arc that order's front matter holds (else the order's own name and the
+ * The work a helper was launched for, read once from its transcript: the order its first prompt names, by the brief in the
+ * order's own folder (no arc) or, in a workstream of the older format, under `notes/N<nnn>/orders/`, with the part and arc that order's front matter holds (else the order's own name and the
  * arc of its folder) and the work the part's id stands for. Null where the transcript cannot be read, holds no prompt,
  * or the prompt names no order. Never throws.
  */
-export function launchedWork(transcript: string | undefined): { workstream: string; arc: string; part: string | null; work: SPDevExWorkstreamWorkType | null } | null {
+export function launchedWork(transcript: string | undefined): { workstream: string; arc: string | null; part: string | null; work: SPDevExWorkstreamWorkType | null } | null {
   try {
     if (!transcript || !existsSync(transcript)) return null;
     const read = readFrom(transcript, 0, HEAD_BYTES);
@@ -211,6 +214,8 @@ export function launchedWork(transcript: string | undefined): { workstream: stri
       let entry: { type?: string; message?: { content?: unknown } };
       try { entry = JSON.parse(line); } catch { continue; }
       if (entry.type !== "user") continue;
+      const brief = ORDER_BRIEF.exec(contentText(entry.message?.content));
+      if (brief) return { workstream: brief[2], arc: null, part: brief[1], work: workOfPart(brief[1]) };
       const named = ORDER_PATH.exec(contentText(entry.message?.content));
       if (!named) return null;
       const [whole, workstream, folderArc, stem] = named;

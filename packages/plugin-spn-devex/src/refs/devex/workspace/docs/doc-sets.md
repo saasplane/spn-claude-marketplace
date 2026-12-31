@@ -772,7 +772,7 @@ page; a link inside the content, *Where to go next* included, may open a markdow
 **A preview shows, and an approach page argues** (`RULE.DEVEX.WORKSPACE.233` · MUST · check:doc-check). A preview's
 sections are *Overview*, *Today*, *Proposed* and *Where it lands*, and an *Open* only for the questions it
 raises: the same cards as the approach page's, rendered from the same records by the `open` block
-(`RULE.DEVEX.WORKSPACE.253` · MUST · check:split-plan). An arc has one page, `notes/<arc>/arc.html` (`RULE.DEVEX.WORKSPACE.254` · MUST · check:workstream-owner). *Overview* says what
+(`RULE.DEVEX.WORKSPACE.253` · MUST · check:split-plan). In a workstream of the older format an arc has one page, `notes/<arc>/arc.html` (`RULE.DEVEX.WORKSPACE.254` · MUST · check:workstream-owner). *Overview* says what
 the reader is asked to decide, what to look at first and what is not final. *Today* shows the thing as it is.
 *Proposed* shows it as it will be, with its options side by side where a decision is still open. It opens
 with *Shape*, which holds no code, and then holds one section for each layer set that changes, *Server*,

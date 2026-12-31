@@ -76,6 +76,8 @@ try {
   const bare = join(orders, "docs-spn-foundation-1.md");
   same("an order with no file to read gives the arc of its folder and its own name as the part",
     launchedWork(launched("b.jsonl", `Read ${bare}.`)), { workstream: "036-x", arc: "N017", part: "docs-spn-foundation-1", work: "DOCS" });
+  same("a prompt naming an order's brief in the dataset gives the workstream and the order, and no arc",
+    launchedWork(launched("d.jsonl", "Read /w/devex/data/datasets/spn-workstreams/records/workstreams-order/51-x-O1/brief.md and carry it out.")), { workstream: "51", arc: null, part: "51-x-O1", work: null });
   same("a prompt naming no order gives null", launchedWork(launched("c.jsonl", "fix the typo in the readme")), null);
   same("a transcript that is not there gives null", launchedWork(join(root, "none.jsonl")), null);
   same("and no transcript gives null", launchedWork(undefined), null);

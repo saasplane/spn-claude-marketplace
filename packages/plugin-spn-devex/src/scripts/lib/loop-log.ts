@@ -45,8 +45,13 @@ export const LOOP_LOG = "loop.jsonl";
 /** The size past which the log is renamed, as the other logs are. */
 export const ROTATE_AT = 20 * 1024 * 1024;
 
+/** An order's brief in the dataset, read as `<workstream>#<order-id>`. */
+const ORDER_BRIEF = /workstreams-order\/(([1-9]\d*)-[a-z0-9][a-z0-9-]*-O\d+)\/brief\.md$/;
+
 /** The work's name for a line: `<workstream>/<arc>#<order>` read from an order file's path, else the empty string. */
 export function workName(anchor: string | undefined): string {
+  const brief = ORDER_BRIEF.exec(anchor ?? "");
+  if (brief) return `${brief[2]}#${brief[1]}`;
   const found = ORDER_PATH.exec(anchor ?? "");
   return found ? `${found[1]}/${found[2]}#${found[3]}` : "";
 }

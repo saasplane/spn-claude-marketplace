@@ -58,7 +58,7 @@ For a docs file you may run `spn-devex docs prose` and `spn-devex docs blocks` o
 
 ## How you report
 
-Write the whole report to the arc's `notes/N<nnn>/work/change-review-<short sha>.md`, one block for each file in the order you read them, with a finding on one line each and the fix beside it:
+Write the whole report to a file, `change-review-<short sha>.md`, in the session's scratch folder, outside every repository; in a workstream of the older format, in the arc's `notes/N<nnn>/work/`. What must outlive the work goes into the order, as the REVIEW step's answers and finding. Write one block for each file in the order you read them, with a finding on one line each and the fix beside it:
 
 ```
 docs/04-capabilities/…/02-orders.md — docs-seat-page, reader: a builder of any lens — 2 findings

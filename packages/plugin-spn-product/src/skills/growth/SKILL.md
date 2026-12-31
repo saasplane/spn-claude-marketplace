@@ -13,11 +13,11 @@ description: Ideate stage - shape an idea from the growth view before it is desi
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/01-product/08-goals.md",
-        "seen": "b2a0dd52"
+        "seen": "a8c71f06"
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/05-measures.md",
-        "seen": "e8a66294"
+        "seen": "f83c7181"
       }
     ]
   }

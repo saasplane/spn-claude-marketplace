@@ -419,7 +419,7 @@ export function checkSymbolsAfterBuild(reply: string, ledger: Pick<Ledger, "comm
  */
 export function checkShownStep(shows: boolean, ledger: { turnAt?: number; proposalAt?: number }): { check: string; message: string }[] {
   if (!shows || ledger.turnAt === undefined || (ledger.proposalAt ?? 0) >= ledger.turnAt) return [];
-  return [{ check: "shown-step", message: "This reply shows a proposal, and its file was not written in this turn. Write each line shown into the workstream's one proposal file, `notes/<arc>/work/<subject>-proposal.md`, or the page of a workstream of records, marked with the decision, the quoted words, today or open; the go builds only from those lines (RULE.DEVEX.AGENT.248)." }];
+  return [{ check: "shown-step", message: "This reply shows a proposal, and its file was not written in this turn. Write each line shown into the workstream's overview or page (`workstream overview write` · `workstream page write`), or, in a workstream of the older format, into its one proposal file, `notes/<arc>/work/<subject>-proposal.md`, marked with the decision, the quoted words, today or open; the go builds only from those lines (RULE.DEVEX.AGENT.248)." }];
 }
 
 /** A file no reviewer reads: generated, built or locked. */

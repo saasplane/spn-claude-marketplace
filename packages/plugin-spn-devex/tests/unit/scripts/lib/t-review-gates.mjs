@@ -224,6 +224,7 @@ console.log("=== the commands a window ran, and the pages it looked at");
 console.log("=== the loop stream");
 const L = await import(join(LIB, "loop-log.ts"));
 ok("a work's name is read from an order's path", L.workName("/w/.spndevex/workstreams/open/042-restructure/notes/N031/orders/review-gates-158.md") === "042-restructure/N031#review-gates-158");
+ok("a work's name is read from an order's brief in the dataset", L.workName("/w/devex/data/datasets/spn-workstreams/records/workstreams-order/51-x-O1/brief.md") === "51#51-x-O1");
 ok("a path that is no order has no work name", L.workName("/x/y.md") === "");
 
 console.log("\n=== the whole work is done after its audit, a showcase after its symbol index, a proposal in its file");

@@ -353,6 +353,7 @@ export function briefText(order: Order, opts: { model: string; limits: string; r
     opts.limits,
     "",
     "## The report",
+    "What you need only while you work stays in the session's scratch folder, outside every repository, and is never committed; what must outlive the work goes into this report or the order's patch.",
     `Write the report as a Markdown file whose front matter names \`part\`, \`outcome\`, \`proof\`, \`commits\`, \`followUps\` and \`unnamed\` (a name, a shape or a construct no entry holds: stop and list it there). The order's claimant folds it with \`spn-devex workstream order report write ${order.id} <file>\` before any new work, and a REVIEW step reads it.`,
     "",
   ].join("\n");
