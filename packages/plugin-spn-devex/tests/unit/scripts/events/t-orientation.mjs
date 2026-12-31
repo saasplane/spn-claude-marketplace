@@ -1114,6 +1114,21 @@ console.log("\n=== orientation — the running go at the session start");
     goes.length === 3 && many.includes("And 3 more running") && many.length <= SESSION_START_CEILING, `${goes.length} · ${many.length}`);
 }
 
+// ── the chat blocks are in context at every start and after a compaction (RULE.DEVEX.AGENT.260) ──
+console.log("\n=== orientation — the chat blocks, at every start and after a compaction");
+{
+  const says = (label, ok, detail = "") => { n += 1; if (!ok) failed += 1; console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}${ok || !detail ? "" : `\n        ${String(detail).slice(0, 400)}`}`); };
+  const hooks = JSON.parse(readFileSync(`${HOOKS}/src/hooks/hooks.json`, "utf8")).hooks.SessionStart;
+  const entry = hooks.find((one) => one.hooks.some((hook) => hook.command.includes("--chat-blocks")));
+  for (const source of ["startup", "resume", "clear", "compact"])
+    says(`[RULE.DEVEX.AGENT.260] a ${source} runs the chat blocks`, !!entry && new RegExp(`^(?:${entry.matcher})$`).test(source));
+  const out = execFileSync("node", [`${HOOKS}/src/scripts/events/orientation.ts`, "--chat-blocks"], { input: JSON.stringify({ source: "compact" }), encoding: "utf8", env: { ...process.env, SPN_TELEMETRY: "off" } });
+  const { hookEventName, additionalContext } = JSON.parse(out).hookSpecificOutput;
+  says("[RULE.DEVEX.AGENT.260] what lands is the list of blocks", hookEventName === "SessionStart" && additionalContext.startsWith("# Chat blocks")
+    && ["`tree` fence", "`diff` tree", "checklist", "text mockup", "card:", "`shell` fence", "Contract, inline (chat only"].every((word) => additionalContext.includes(word)), additionalContext);
+  says("it stays short and far under one hook's ceiling", additionalContext.split("\n").length <= 45 && additionalContext.length < 3_500, `${additionalContext.split("\n").length} lines, ${additionalContext.length}`);
+}
+
 // ── the whole welcome for every new window; a compaction or a resume is the status line and the one Go line (036 N011, N018) ──
 console.log("\n=== orientation — the short welcome, and the whole one for every new window");
 {

@@ -129,6 +129,10 @@ ok("[RULE.DEVEX.AGENT.235] a short card as Markdown passes, and fenced is told",
 ok("a status in a fence is told", checkProseInFence("```\nDone      a\nRunning   b\nNeeds you nothing\n```")[0]?.message.includes("a status"));
 ok("review links in a fence are told", checkProseInFence("```\n| What to look at | Where |\n| --- | --- |\n```")[0]?.message.includes("review links"));
 ok("code, a tree and the handover block stay fenced without a note", checkProseInFence("```ts\nlet a = 1\n```\n```diff\n+ a/b.ts   new\n```\n```\ncontinue:     x\nmodel:        y\n```").length === 0);
+const FLAT = "```\n042 now\n├── ✅ standards against the commands   ten of twelve settled\n├── ⏳ Support's last fixes             holds the release\n└── ⏳ cloud settings fault             holds nothing\n```";
+ok("[RULE.DEVEX.AGENT.260] a one-level tree of states is told it is a checklist", checkProseInFence(FLAT)[0]?.message.includes("checklist"));
+ok("a nested tree with states, a folder tree and a checklist are left alone", checkProseInFence("```\n042\n├── ✅ book\n│   └── ⏳ chapter\n└── ⏳ guides\n```").length === 0
+  && checkProseInFence("```tree\nsrc/\n├── index.ts\n└── remote/\n```").length === 0 && checkProseInFence("- ✅ **Book**: done.\n- ⏳ **Guides**: running.").length === 0);
 
 console.log(`\n${total - failed}/${total} passed`);
 process.exit(failed ? 1 : 0);
