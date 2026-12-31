@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/01-product/09-ships.md",
-        "seen": "4aa76b61"
+        "seen": "76b4738b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/09-ships/",
-        "seen": "7050f594"
+        "seen": "8997bf19"
       }
     ]
   }
@@ -36,7 +36,7 @@ The Product domain ships no package. It ships a repository of pages that a team 
 
 **Build starts from approved pages, and never from a page still being written, as `RULE.DEVEX.FUNCTION.114` says** (`RULE.SUPPORT.PRODUCT.024` · MUST · skill:spn-product/review).
 
-**A page is reviewed in the workspace repository by the deciders the organization model seats for its area** (`RULE.SUPPORT.PRODUCT.025` · MUST · skill:spn-product/review). There is no unreviewed push. The review is Ideate's last part.
+**A page is reviewed in the workspace repository by the deciders the organization model seats for its function** (`RULE.SUPPORT.PRODUCT.025` · MUST · skill:spn-product/review). There is no unreviewed push. The review is Ideate's last part.
 
 ## How a product ships, and who consumes it
 

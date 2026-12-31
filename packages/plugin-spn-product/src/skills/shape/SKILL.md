@@ -9,11 +9,11 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/",
-        "seen": "12701358"
+        "seen": "12893a81"
       }
     ]
   }
@@ -87,7 +87,7 @@ description: Ideate stage - write a product's purpose, people, domains, journeys
 - **Never decide for the partner.** Propose with the reason; a choice the book does not make is asked, and written as not decided yet until answered.
 - **Never retype brand, legal or contact facts** (`RULE.SUPPORT.PRODUCT.006` · MUST · skill:spn-product/brief); read them from the org's node.
 - **Never define a measure inside a goal** (`RULE.SUPPORT.PRODUCT.021` · MUST · skill:spn-product/brief).
-- **Never call a page approved.** Approval is `review`'s, by the deciders the organization model seats for the area.
+- **Never call a page approved.** Approval is `review`'s, by the deciders the organization model seats for the function.
 - **Never name a past organization or product**; describe its shape.
 
 ## The rules this step holds
