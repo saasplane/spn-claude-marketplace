@@ -14,6 +14,7 @@ import { DOMAINS, all, nextId, oneOf, ownerFault, read, save, today, writer } fr
 import { missingNote, whereItLandsFaults } from "../../lib/workstream-trees.ts";
 import { shapeNote } from "../../lib/page-notes.ts";
 import { sampleNote } from "../../lib/page-template.ts";
+import { planPieces } from "../../checks/workstream-shape.ts";
 import { bodyFile, headingFaults } from "./overview.ts";
 
 export const describe = "a page of a workstream, one for each domain or a custom one, written to the workstreams dataset";
@@ -23,8 +24,9 @@ export const DOMAIN_PAGE_HEADINGS = ["Today", "Proposed", "Where it lands"] as c
 
 /** What refuses a page's body: a domain page's three headings checked as the Overview's are, and a folder tree in a plain fence under Where it lands; a custom page needs only one heading of its own. */
 export function pageFaults(domain: string, text: string): string[] {
-  if (domain !== "CUSTOM") return [...headingFaults(text, DOMAIN_PAGE_HEADINGS), ...whereItLandsFaults(text)];
-  return /^##\s+\S/m.test(text) ? [] : ["has no `##` heading of its own"];
+  const plan = domain === "INFRA" ? [] : planPieces(text).map((line) => `uses \`#### Plan\` at line ${line}, and only an Infra page holds that piece: what an apply does`);
+  if (domain !== "CUSTOM") return [...headingFaults(text, DOMAIN_PAGE_HEADINGS), ...whereItLandsFaults(text), ...plan];
+  return [.../^##\s+\S/m.test(text) ? [] : ["has no `##` heading of its own"], ...plan];
 }
 
 /** The notes a written body earns, which refuse nothing: a repository the Overview's tree misses, a contract or a screen told in words alone, a line kept from the sample. */

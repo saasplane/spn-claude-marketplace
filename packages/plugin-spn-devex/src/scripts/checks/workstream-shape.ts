@@ -1,5 +1,6 @@
 // A workstream kept as records is written in the words of its own shape: domain, page, part, decision, change, order, release, Overview, Delivery, step, patch.
 // The words of the arc shape (arc, row, ideate arc, follow-ups arc, go part, and Plan, Topic, Area, Lens or Progress as a page heading) are refused with the line and the word to use.
+// `#### Plan` under `## Proposed` is no old section: it says what an apply does, and page.ts takes it on an Infra page alone.
 // An arc-shaped workstream keeps every word; this check is read only where a text goes into a record workstream.
 //
 //   called by: commands/workstream/overview.ts (bodyFile, which page.ts shares), before a body is written; deliverable.ts, decision.ts and order.ts, before the agent's own title or
@@ -15,11 +16,22 @@ const RETIRED: ReadonlyArray<{ found: RegExp; use: string }> = [
   { found: /^#{1,6}\s*(?:Plan|Topic|Area|Lens|Progress)\s*$/im, use: "a page named for its domain, or Overview or Delivery" },
 ];
 
+/** The lines of a text that hold `#### Plan` under `## Proposed`: what an apply does, a piece of an Infra page. The old shape's Plan was a page section of its own. */
+export function planPieces(text: string): number[] {
+  let section = "";
+  return text.replace(/```[\s\S]*?```/g, (block) => block.replace(/[^\n]/g, " ")).split("\n").flatMap((line, at) => {
+    section = /^##\s+(.+?)\s*$/.exec(line)?.[1] ?? section;
+    return section === "Proposed" && /^####\s+Plan\s*$/.test(line) ? [at + 1] : [];
+  });
+}
+
 /** What a text uses of the retired words: one finding for each line and word, as `<label>:<line>: "<word>" — use <word>`. */
 export function retiredWords(text: string, label: string): string[] {
   const out: string[] = [];
+  const pieces = new Set(planPieces(text));
   const lines = text.replace(/```[\s\S]*?```/g, (block) => block.replace(/[^\n]/g, " ")).split("\n");
   lines.forEach((line, at) => {
+    if (pieces.has(at + 1)) return;
     for (const { found, use } of RETIRED) {
       const hit = line.match(found);
       if (hit) { out.push(`${label}:${at + 1}: "${hit[0].trim()}" — use ${use}`); break; }
