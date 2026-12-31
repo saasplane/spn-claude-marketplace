@@ -732,7 +732,7 @@ Wear the spn-devex plugin's `refs/devex/agent/lenses/ux.md` while you place the 
 - **A token has one name, the book's, written in small letters with dashes** (`RULE.SUPPORT.SURFACE.298` · MUST · skill:spn-surface/design)
 - **A control's value is the type of the attribute it edits** (`RULE.SUPPORT.SURFACE.299` · MUST · skill:spn-surface/design)
 - **A step of the open entry stands the same contrast off its bar's fill in dark as in light** (`RULE.SUPPORT.SURFACE.301` · MUST · skill:spn-surface/design)
-- **The showcase's toolbar opens on a way back to its site, and the site's bar names the showcase Showcase** (`RULE.SUPPORT.SURFACE.302` · MUST · skill:spn-surface/design)
+- **The showcase's toolbar opens on a way back to its site, under the site's name** (`RULE.SUPPORT.SURFACE.302` · MUST · skill:spn-surface/design)
 - **An icon takes `tone` as a text does, and `tone` wins over `color`** (`RULE.SUPPORT.SURFACE.303` · MUST · skill:spn-surface/design)
 - **A bare icon of an item line that the page gives no `color` and no `tone` draws in the title's colour over or under the words, and in the muted tone beside them** (`RULE.SUPPORT.SURFACE.304` · MUST · skill:spn-surface/design)
 - **A bare icon beside the words stands in the box a mark takes there, and over or under them at its own size** (`RULE.SUPPORT.SURFACE.310` · MUST · skill:spn-surface/design)

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "488a580a"
+    "commit": "62afe653"
   },
   "rules": [
     {
@@ -9160,7 +9160,7 @@
       "level": "GUIDE",
       "params": {},
       "class": "guidance",
-      "sentence": "Four areas carry it",
+      "sentence": "Four domains carry it",
       "chapter": "04-capabilities/README.md",
       "heading": "Capabilities",
       "decision": null,
@@ -47925,7 +47925,7 @@
         "skill": "spn-surface/design"
       },
       "class": "stated in a skill",
-      "sentence": "The showcase's toolbar opens on a way back to its site, and the site's bar names the showcase Showcase",
+      "sentence": "The showcase's toolbar opens on a way back to its site, under the site's name",
       "chapter": "04-capabilities/02-support/03-surface/05-delivery/02-showcase/01-common/01-showcase.md",
       "heading": "Layers and groups",
       "decision": null,
