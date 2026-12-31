@@ -164,7 +164,7 @@ How says the parts in three to five lines, each a part in bold and what it is re
 <org>-<product>-ts/
   docs/                  changed · the first module's behaviours, built
   packages/
-    contract-<code>-ts/  new · the first module's contract
+    module-contract-<code>-ts/  new · the first module's contract
     module-server-<code>-ts/  new · its service
     module-web-<code>-ts/  new · its pages
   apps/
@@ -395,7 +395,7 @@ The acts run in 002, after 001 has made the product's repository. **Read that re
 | 5 | The dataset the pages run on | `spnutils data dataset add <org>-<spc>-<name>` with its records, then `spnutils data validate` | The pages come before the service, so they read records checked against the contract |
 | 6 | Each web app the concept names | `spnutils apps scaffold kind app-web -u <app> -c <XXXXW> --name "<App>" --categories <CATEGORY>` | The concept decides which apps exist. Scaffolding first is deciding by accident |
 | 7 | **The gate**, C.4: a person finishes each journey in the running pages | the domain plugin's run skill | No service is built before it (`RULE.DEVEX.FUNCTION.147` · MUST · skill:spn-devex/bootstrap) |
-| 8 | The service that mounts the module, and a module only it needs | `spnutils apps scaffold kind app-server -u api -c <XXXXS> --name "<Service>"`; `spnutils apps scaffold app-module <host app> -u <name> -c <CODE> --name "<Module>"` | The service goes behind the same client, so the pages stay |
+| 8 | The service that mounts the module, and a module only it needs | `spnutils apps scaffold kind app-server -u api -c <XXXXS> --name "<Service>"`; `spnutils apps scaffold app-module <host app> -u <name> -c <CODE> --name "<Module>"` | The service goes behind the same client, so the pages stay. Then mount each module by one line, which no command writes: `{ moduleManager: new <CODE>RuntimeModuleManager() }` in the service's `src/index.ts`, the web module's pages in the web app's `src/modules/boot/entry/ui/components/AppRouter.tsx`, and each one's package in that app's `package.json` |
 | 9 | What the estate must know | `implement` in the estate repository: the legal name and country, the cloud and its home region, the platform's domain and its owner's email; then `spnutils infra validate` | These are choices and not accounts, and the layers refuse to come up while one is empty |
 | 10 | The provider keys | you name them and write each key empty; they fill the values | The provider registry fails fast at boot when a type or key is missing. A walk that ends in a running stack cannot defer this |
 | 11 | Bring the organization up, then the platform | `spnutils infra organization up --apply`, then `spnutils infra platform up <spc> --apply` | The platform layer reads what the organization layer wrote. `--plan` prints what it would do |
