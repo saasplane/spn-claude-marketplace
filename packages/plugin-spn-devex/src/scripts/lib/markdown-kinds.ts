@@ -137,9 +137,12 @@ export function markdownKindOf(path: string): FileKind | null {
   return norm.endsWith(".md") ? FILE_KINDS.find((one) => one.path.test(norm)) ?? null : null;
 }
 
+/** A record a command writes whole that still has a template: the file is JSON, so no path of the map reaches it. */
+const COMMAND_RECORDS = [{ write: "the organization record", template: `${POCKET.artifacts}/data/organization-record-template.md` }];
+
 /** Every template the map names, by its file below the templates folder. */
 export function namedTemplates(): string[] {
-  return [...new Set([...PAGE_KINDS, ...FILE_KINDS].flatMap((one) => one.templates ?? []))].sort();
+  return [...new Set([...[...PAGE_KINDS, ...FILE_KINDS].flatMap((one) => one.templates ?? []), ...COMMAND_RECORDS.map((one) => one.template)])].sort();
 }
 
 const WORDS: Record<PageWords, string> = { WRITTEN: "written", WRITTEN_AND_DRAWN: "written and drawn", DRAWN: "drawn" };
@@ -184,6 +187,14 @@ export function renderKinds(files: string[]): string[] {
     "| File | Lives | How it comes to be | Template | Sample | Note |",
     "| --- | --- | --- | --- | --- | --- |",
     ...FILE_KINDS.map((one) => `| ${one.kind} | ${one.lives} | ${HOW[one.how]} | ${code(one.templates ?? [])} | ${samples(one.templates ?? [])} | ${one.from ?? ""} |`),
+    "",
+    "## A record written by a command",
+    "",
+    "A command writes the record, so there is no page to copy. Its template shows every member and what to ask before writing it.",
+    "",
+    "| You write | Template |",
+    "| --- | --- |",
+    ...COMMAND_RECORDS.map((one) => `| ${one.write} | \`${one.template}\` |`),
     "",
     "## Samples with no template",
     "",
