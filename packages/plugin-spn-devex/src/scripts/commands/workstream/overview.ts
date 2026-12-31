@@ -17,7 +17,7 @@ import { assertKpis } from "../../lib/workstream-value.ts";
 import { all, nextId, ownerFault, read, save, today, workstreamOf, writer } from "../../lib/workstream-records.ts";
 import { missingNote, whatChangesWhereFaults } from "../../lib/workstream-trees.ts";
 import { sampleNote } from "../../lib/page-template.ts";
-import { kpiLinesFrom, listOf } from "./_shared.ts";
+import { kpiLinesFrom, listOf, productFault } from "./_shared.ts";
 
 export const describe = "a workstream's Overview: its goal, done when, the KPIs it moves or why none, and its body under Why, What, How and Risks";
 
@@ -79,6 +79,9 @@ export function writeOverview(records: string, root: string, login: string, work
     const missing = lines.filter((line) => !line.how.trim()).map((line) => line.kpi);
     if (missing.length) throw new UsageFault(`needs \`--how ${missing[0]}="A … so …"\` for each KPI it names.`);
   }
+  const products = words.given("products") ? listOf(words, "products") ?? [] : null;
+  const unknownProduct = productFault(root, products ?? []);
+  if (unknownProduct) throw new UsageFault(`${unknownProduct}.`);
   const file = words.value("file");
   const body = file ? bodyFile(file, "Overview", overviewFaults) : null;
   const overview = { id: workstream, isActive: true, goal, doneWhen, noKpi: lines !== null ? null : noKpi ?? held?.noKpi ?? null };
@@ -92,16 +95,16 @@ export function writeOverview(records: string, root: string, login: string, work
         expected: line.expected ?? null, expectedText: line.expectedText ?? null, basis: line.basis ?? null }, login, old ? "measure write" : "measure add");
     }
   }
-  // The Overview's head draws the workstream's own title, description, summary and keywords, so they are written here.
+  // The Overview's head draws the workstream's own title, description, summary, keywords and products, so they are written here.
   const one = workstreamOf(records, workstream);
   const head = { ...(words.given("description") ? { description: words.value("description")?.trim() || null } : {}), ...(words.given("summary") ? { summary: words.value("summary")?.trim() || null } : {}),
-    ...(words.given("keywords") ? { keywords: listOf(words, "keywords") ?? [] } : {}) };
+    ...(words.given("keywords") ? { keywords: listOf(words, "keywords") ?? [] } : {}), ...(products !== null ? { productIds: products } : {}) };
   if (one && (held || Object.keys(head).length)) save(records, "workstream", { ...one, ...head, updatedAt: today() }, login, "overview write");
   return `ok · ${workstream} Overview written${body ? " with its body" : ""} · ${lines !== null ? (lines.length ? lines.map((line) => line.kpi).join(", ") : "no measure") : overview.noKpi ? `no KPI: ${overview.noKpi}` : "measures kept"}${body ? `${missingNote(records, workstream)}${sampleNote("workstreams/workstream-template.md", readFileSync(body, "utf8"))}` : ""}`;
 }
 
 function write(args: string[]): number {
-  const words = readWords(args, { description: VALUE, summary: VALUE, keywords: VALUE, file: VALUE, goal: VALUE, "done-when": VALUE, kpis: VALUE, how: VALUE, expected: VALUE, "expected-text": VALUE, basis: VALUE, "no-kpi": VALUE });
+  const words = readWords(args, { description: VALUE, summary: VALUE, keywords: VALUE, products: VALUE, file: VALUE, goal: VALUE, "done-when": VALUE, kpis: VALUE, how: VALUE, expected: VALUE, "expected-text": VALUE, basis: VALUE, "no-kpi": VALUE });
   const [workstream, ...more] = words.paths;
   if (!workstream || more.length) throw new UsageFault("needs one workstream, as its dataset id.");
   const { root, records, login } = writer();
@@ -113,8 +116,8 @@ function write(args: string[]): number {
 
 export const actions: Record<string, Action> = {
   write: {
-    describe: "write the Overview (the owner's): its head's description, summary and keywords, its goal, done when, the KPIs it moves as Measures or why none, and its body under Why, What, How and Risks",
-    usage: "<workstream> [--goal <text>] [--done-when <text>] [--description <text>] [--summary <text>] [--keywords <word>,…] [--file <body.md>] [--kpis <CODE>,… --how <CODE>=\"A … so …\" [--expected <CODE>=<n> | --expected-text <CODE>=\"…\"] [--basis <CODE>=\"…\"] | --no-kpi \"…\"]",
+    describe: "write the Overview (the owner's): its head's description, summary, keywords and the products it is for, its goal, done when, the KPIs it moves as Measures or why none, and its body under Why, What, How and Risks",
+    usage: "<workstream> [--goal <text>] [--done-when <text>] [--description <text>] [--summary <text>] [--keywords <word>,…] [--products <id>,…] [--file <body.md>] [--kpis <CODE>,… --how <CODE>=\"A … so …\" [--expected <CODE>=<n> | --expected-text <CODE>=\"…\"] [--basis <CODE>=\"…\"] | --no-kpi \"…\"]",
     run: write,
   },
 };

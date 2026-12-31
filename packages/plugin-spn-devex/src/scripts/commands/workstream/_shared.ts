@@ -6,6 +6,7 @@
 import { basename } from "node:path";
 import { workstreamOf } from "../../lib/workstream-records.ts";
 import { UsageFault, type Words } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { workspaceRecords, workspaceRepoOf } from "../../lib/kpis.ts";
 import { type KpiLine, kpiLineFaults } from "../../lib/workstream-value.ts";
 import { checkWorkstream } from "../../checks/workstream-state.ts";
 import { refreshViews } from "../docs/cycles.ts";
@@ -36,6 +37,14 @@ export function listOf(words: Words, name: string): string[] | null {
   if (!words.given(name)) return null;
   const items = words.values(name).flatMap((value) => value.split(",")).map((item) => item.trim()).filter(Boolean);
   return items.length === 1 && items[0] === "none" ? [] : items;
+}
+
+/** Why a product cannot be named, or null: the ids are the workspace's `WORKSPACE_PRODUCT` records. A workspace that gives no products to read is not held to them. */
+export function productFault(root: string, ids: readonly string[]): string | null {
+  const repo = ids.length ? workspaceRepoOf(root) : null;
+  const held = repo ? workspaceRecords(repo, root, "WORKSPACE_PRODUCT") : null;
+  const unknown = held ? ids.filter((id) => !held.some((one) => String(one.id) === id)) : [];
+  return unknown.length ? `finds no product ${unknown.map((id) => `\`${id}\``).join(", ")} in the workspace; it holds ${held!.map((one) => `\`${one.id}\` (${one.name ?? one.title ?? one.id})`).join(", ") || "none"}` : null;
 }
 
 /**
