@@ -298,6 +298,7 @@ A change is not done when it compiles. It is done when three things hold. The do
 - **An area is drawn by the site type from records, by `DSArtifactSite`, and it is never stored in a dataset or a bundle** (`RULE.DEVEX.WORKSPACE.728` · MUST · skill:spn-devex/build)
 - **Each site has one purpose, and the repository's kind decides what it covers** (`RULE.DEVEX.WORKSPACE.730` · MUST · skill:spn-devex/build)
 - **The workstreams of the devex repository are records of the known dataset `<org>-workstreams`, written only by the workstream commands through the seam, and the check refuses a hand edit.** (`RULE.DEVEX.WORKSPACE.732` · MUST · skill:spn-devex/build)
+- **A site appears when its facts exist, and you advise when to open one** (`RULE.DEVEX.WORKSPACE.815` · MUST · skill:spn-devex/build): make no site with nothing to say, and nobody outside reaches one until you have said what a visitor would read and what is missing, and the developer or the partner says yes.
 - **A site appears inside any app, or on its own subdomain as the artifact app** (`RULE.DEVEX.WORKSPACE.734` · MUST · skill:spn-devex/build)
 - **CONCEPT.md is generated from the pages and never written** (`RULE.DEVEX.WORKSPACE.742` · MUST · skill:spn-devex/build)
 - **A fact is written once and every other place reads it; each folder has one writer, a person, the agent or one named command, never two** (`RULE.DEVEX.WORKSPACE.763` · MUST · skill:spn-devex/build)

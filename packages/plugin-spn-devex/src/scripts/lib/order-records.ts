@@ -13,7 +13,15 @@ import { devexRepoOf } from "./kpis.ts";
 import { priceOf } from "./model-prices.ts";
 import type { Line } from "./cost.ts";
 
-export const DATASET = join("data", "datasets", "spn-workstreams");
+const DATASETS = join("data", "datasets");
+
+/** The workstreams dataset a devex repository holds, `<org>-workstreams` (SaaS Plane's own `spn-workstreams` first); null where it holds none. */
+function datasetOf(devex: string): string | null {
+  let names: string[] = [];
+  try { names = readdirSync(join(devex, DATASETS)).filter((name) => name.endsWith("-workstreams")).sort(); } catch { return null; }
+  if (names.includes("spn-workstreams")) return "spn-workstreams";
+  return names.find((name) => existsSync(join(devex, DATASETS, name, "dataset.json"))) ?? null;
+}
 /** The folders of Support's `WORKSTREAMS_ORDER` and `WORKSTREAMS_WORKSTREAM` record types: each code in lowercase with dashes. */
 export const ORDER_FOLDER = "workstreams-order";
 export const WORKSTREAM_FOLDER = "workstreams-workstream";
@@ -59,8 +67,11 @@ const SHA = /^[0-9a-f]{7,40}$/;
 /** The dataset's records folder of the devex repository beside (or at) `root`, or null where there is none. */
 export function recordsOf(root: string): string | null {
   const devex = devexRepoOf(root);
-  const folder = devex === null ? null : join(devex, DATASET, "records");
-  return folder !== null && existsSync(folder) ? folder : null;
+  const code = devex === null ? null : datasetOf(devex);
+  if (devex === null || code === null) return null;
+  const dataset = join(devex, DATASETS, code);
+  // A dataset just made holds no record yet, so it has its `dataset.json` and no `records/` folder.
+  return existsSync(join(dataset, "records")) || existsSync(join(dataset, "dataset.json")) ? join(dataset, "records") : null;
 }
 
 export const orderFile = (records: string, id: string): string => join(records, ORDER_FOLDER, `${id}.json`);

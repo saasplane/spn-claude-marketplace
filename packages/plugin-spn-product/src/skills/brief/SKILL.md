@@ -9,11 +9,11 @@ description: Ideate stage - research a partner's industry lens by lens from name
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "d6afc946"
+        "seen": "2f05ff25"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/02-purpose/",
-        "seen": "828f5777"
+        "seen": "fea6cd3e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/10-providers/",
@@ -42,6 +42,10 @@ description: Ideate stage - research a partner's industry lens by lens from name
 **A partner's own lists map to CUSTOM record types.** When the brief names the lists the partner keeps for itself (suppliers, assets, members), record each as a candidate CUSTOM record type, beside the standard workflows that become journeys; `shape` places it by the SYSTEM or CUSTOM rule (`refs/support/data/records.md`, spn-apps) and never makes a module of it.
 
 **A pricing lens comes before any price is proposed.** Research how the industry prices what the partner sells, from named, dated sources: who pays, which plans similar products offer, what each includes and what it costs (`offer.md`). Write it into the brief as sourced facts and hand `shape` the proposals for its offer step; a price is the partner's to decide, and a figure you cannot source is a question, never a guess (`RULE.SUPPORT.PRODUCT.028` · MUST · skill:spn-product/brief).
+
+## Defaults to propose
+
+**The brief proposes defaults, each with its source** (`RULE.SUPPORT.PRODUCT.063` · MUST · skill:spn-product/brief). The partner answers yes or no to a proposal rather than start from an empty page. Propose four: the contract's states and terms, each record's states in their order and the industry's word for each thing; the design language's variants and styles, the states a variant draws, the density, the tone and the words; the business model, who pays, for what, and the model options; and drafts of the legal pages. Each default names a research source and the date it was read, or says that it is your own reading and why. A default is a proposal the partner changes, never a fact stated for them. A legal draft says on the page that it is a draft and that a lawyer reads it before it is published.
 
 ## What the parts must hold
 

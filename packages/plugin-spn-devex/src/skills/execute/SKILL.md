@@ -9,11 +9,11 @@ description: Carry out a go. Use the moment the developer gives the go on one ar
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "d6afc946"
+        "seen": "2f05ff25"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "83c60489"
+        "seen": "e9ce3259"
       }
     ]
   }

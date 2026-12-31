@@ -9,7 +9,7 @@ description: Design a page of a SaaS Plane app from the blocks of the design sys
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "d6afc946"
+        "seen": "2f05ff25"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
@@ -44,7 +44,7 @@ description: Design a page of a SaaS Plane app from the blocks of the design sys
 
 Take the scope from the argument: one page, or a flow of pages. A flow is several pages, and each page gets a tree of its own.
 
-**Figma is optional.** A tree and a mock need no connector, so a design is complete without one. Where the window holds the connector and the person asks for the drawing, step 7 draws it from the published libraries; where something the drawing needs is missing, say what, and offer the tree and the mock. This plugin does not change the design system's Figma library: a new unit goes construct, then code, then showcase.
+**Figma is optional.** No connector is needed, so a design is complete without one. Where the window holds the connector and the person asks for the drawing, step 7 draws it from the published libraries; where something the drawing needs is missing, say what, and offer the tree and the mock. This plugin does not change the design system's Figma library: a new unit goes construct, then code, then showcase.
 
 **Where the ask is to review the pages of a site or an app that exist, or a running site's re-check, the `review` skill does it** (`skills/review/steps/page-preview.md` for the copies and the surface preview, `skills/review/steps/site-review.md` and its walk for the live site). This skill designs a page before it exists; the `review` skill reads one that does.
 
@@ -54,7 +54,9 @@ Take the scope from the argument: one page, or a flow of pages. A flow is severa
 
 **A page of the work, a hand page or a mock's index, is written by the devex runbook:** a page the developer will open is written by `refs/devex/workspace/docs/writing-a-page.md` of `spn-devex`: pick the template, start it, fill every slot and section, check, look, hand on (RULE.DEVEX.WORKSPACE.560).
 
-**Your output is one tree for each page**: every block by the name the book gives it, with its props and the case each follows. The build reads it; the reply shows the picture of the page, and the tree in full only when the developer asks. In a partner's repository, write only the draft rows the partner accepts, in its behaviours, and each kept line as a comment in the code at the line it keeps; the tree itself is not written there. In a workstream, write it where the running arc names. A mock is the same tree drawn on a page (step 8): the render draws each unit the design system builds, and a skeleton stands only for what it does not build yet. You write no code here.
+**Once the contract exists, the design is the real units** (`RULE.DEVEX.AGENT.194` · MUST · skill:spn-devex/ideate). Run steps 0 to 5 to choose the blocks, then write the page as code: a thin page file composing units, with every task state, against the contract's generated client, a dataset standing in for the service, its header naming the person, the step of the journey and the facts of the data. Write it by the apps plugin's `implement` skill, its `ui` step. The person reads the running page, and a journey is accepted when they finish it there. No tree file is kept beside the units, so there is no drift to check, and Figma, where the window holds its connector, is synced from the units and is never the source. Steps 6 to 8 are for a page asked for before its contract exists, and for a drawing the person asks for.
+
+**Before the contract, your output is one tree for each page**, a working note: every block by the name the book gives it, with its props and the case each follows. The units are written from it; the reply shows the picture of the page, and the tree in full only when the developer asks. In a partner's repository, write only the draft rows the partner accepts, in its behaviours, and each kept line as a comment in the code at the line it keeps; the tree itself is never written there. In a workstream, write it where the running arc names. A mock is the same tree drawn on a page (step 8): the render draws each unit the design system builds, and a skeleton stands only for what it does not build yet. Before the contract you write no code here.
 
 The decisions run in one order. Each level of a page owns one thing, and the level above it decides first. Who the app is for comes before all of them, and a block is the last thing chosen.
 
@@ -457,7 +459,7 @@ A mock is the tree drawn without Figma, and it needs no connector. **A unit the 
 
 - **Convene the `ux` and `ui` lenses over the tree at the design gate**, and over the drawing where one exists, and `marketing` as well on a marketing page. Run each through the `spn-panel` subagent, with the spn-devex plugin's `refs/devex/agent/lenses/ux.md`, `ui.md` and `marketing.md`. The context that designed the page does not review it.
 - **Report** the kind of person and where it was read, the flow, the purpose, the facts, the pattern with its *For* line and its spec (or the patterns a page no pattern fits is derived from), for a site's page the app's design language and each section's case line, the picture of each page, the tasks with their task states, and what is missing; the tree of each page is written for the build and shown in full when the developer asks. In the given-design mode, the reply is the one `steps/given-design.md` orders, and it stops before any code. Say which rule a choice rests on where that rule is proposed. For a drawing, add the read-back and each difference from the tree. For a mock, add its files in the flow's order, each with its views. Then give the findings of each lens.
-- **Hand off by name.** The `implement` skill builds the page, in its `ui` step.
+- **Hand off by name.** The `implement` skill writes the page in real units in its `ui` step, and builds the service behind the same client once the journey is finished in them.
 
 ## Lenses
 

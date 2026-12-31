@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/02-purpose/",
-        "seen": "828f5777"
+        "seen": "fea6cd3e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
@@ -45,6 +45,8 @@ Write or check a purpose page: the one every other page of a product leans on, w
 **Brand, legal and contact facts are held once, in the org's node in the estate, and a page reads them** (`RULE.SUPPORT.PRODUCT.006` · MUST · skill:spn-product/brief). Legal name, address, contacts and social profiles are never retyped on a page.
 
 A purpose also says what sets the product apart from what a person could use instead, and who pays for it, which may differ from who uses it. Map the partner's industry onto these words from named, dated sources and propose them. What is sold, in which plans and at what price is not written here: it is the product's offer, which the Product domain's Offer chapter holds.
+
+**The industry brief proposes defaults, each with its source** (`RULE.SUPPORT.PRODUCT.063` · MUST · skill:spn-product/brief): the contract's states and terms, the design language's variants and styles, the business model, and drafts of the legal pages. A default is a proposal the partner changes, never a stated fact, and a legal draft says it is a draft that a lawyer reads before it is published.
 
 ## The levels, and the template each takes
 

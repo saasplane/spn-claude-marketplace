@@ -9,11 +9,11 @@ description: Open the door of an empty workspace and start a partner's new platf
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "d6afc946"
+        "seen": "2f05ff25"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/00-bootstrap.md",
-        "seen": "09007e5a"
+        "seen": "3850b115"
       }
     ]
   }
@@ -44,7 +44,7 @@ Scan the workspace root, find no `spn.devex.repo.json` anywhere, and you are on 
 
 ## The ground — checked, never decided
 
-The ground is what must exist before you can create a repository or stand an estate up, and that no tool can create for them. **You check each item and never decide it** (`RULE.DEVEX.FUNCTION.106` · MUST · skill:spn-devex/bootstrap). The layout data's `ground` lists them, each with its check and what it blocks; they are the Ground section of the organization workstream's ideate preview.
+The ground is what must exist before you can create a repository or stand an estate up, and that no tool can create for them. **You check each item and never decide it** (`RULE.DEVEX.FUNCTION.106` · MUST · skill:spn-devex/bootstrap). The layout data's `ground` lists them, each with its check and what it blocks; they are a Ground page of the organization workstream.
 
 - **An item turns Done only when its check passes.** `gh auth status`, `spnutils workspace status`, a registry read as the person, `spnutils workspace env show` for the keys. Their word that it is done is not the check.
 - **A cloud read waits for their yes at that step.** The cloud account, Organizations, the quota case and the identity seat are read only, each on the developer's approval at that step, and no AWS read happens before it. Ask each time.
@@ -59,7 +59,7 @@ The ground is what must exist before you can create a repository or stand an est
 1. **001, the organization and the first product, always made.** A conversation with no Docker: the purpose (written into the workspace's starter README, `refs/devex/workspace/docs/templates/docs/purpose/starter-template.md`, with Why › Industry the industry brief that the product plugin's `brief` skill writes from named, dated sources), the map of products with each one's planned repository, the industry brief, the brand basics, the team, the goals blueprint, and who pays with the model options. The first product is shaped in the same first conversation, because the industry and the product are understood together: its purpose and people, journeys and planned behaviours, domains with their boundaries, regulated data, plans and limits, and the design language once the founder has named two sites they like and one they do not.
 2. **002, that product's first build.** The repositories created from the product map, each concept written from the domains 001 decided, the contract, the dataset checked against it, the apps and the web module, the website draft and legal drafts, then the service, its migrations and the local estate, where Docker and the keys are checked, and a journey test. Each decided part lands as a commit, and only the sites it feeds are drawn again; alpha, beta and launch are release marks, never workstreams.
 
-After them the partner opens small workstreams and you suggest each next one; never lay the whole foundation out ahead of the answers. **Each workstream reads only its own part of the layout data.** Write each site's estate row with the exposure it will keep, public for a customer-facing site and private for the team's; nothing is reachable until the cloud apply pushes it, and customer-facing sites go live at beta, with sign-up closed until the partner decides otherwise. The walk below, the parts, the read-back and the first build's acts, is the material those workstreams take from the layout data.
+After them the partner opens small workstreams and you suggest each next one; never lay the whole foundation out ahead of the answers. **Each workstream reads only its own part of the layout data.** Write each site's estate row with the exposure it will keep, public for a customer-facing site and private for the team's; nothing is reachable until the cloud apply pushes it, and a site appears when its facts exist, and you advise when to open one: at beta you propose the customer-facing ones, with sign-up closed until the partner decides otherwise, and they open on the partner's yes (`RULE.DEVEX.WORKSPACE.815` · MUST · skill:spn-devex/build). The walk below, the parts, the read-back and the first build's acts, is the material those workstreams take from the layout data.
 
 ### The chat questions, before anything is written
 
@@ -75,37 +75,35 @@ spnutils workspace init <code> --name "<Name>" [--github <org>]
 
 ### Write the workstream from the layout data
 
-**Read the number, never type one.** `spnutils workspace status` prints `next free number NNN`. The subject is the part's: `organization` for 001, then `first-build` for 002 when the partner takes it.
+**A workstream is a record of the workspace's workstreams dataset, so make the dataset before the first one opens.** In the devex repository, once, where `data/datasets/<org>-workstreams/` is not there:
 
-```
-.spndevex/workstreams/open/{NNN}-organization/
-  approach.html                     the page, written by `workstream open`: masthead, Why, What, Plan, Open
-  arcs/
-    ideate/                         the flow: its layout.json holds every section of the part, and the answers
-      layout.json                   written by `workstream layout write`, changed only by the layout commands
-    N001/ … N003/                   the decide-only arcs of the part, each opened from the layout data
-    follow-ups/                     what the arcs leave for the next workstreams
-  notes/
-    ideate/arc.html                 the Ground, the flow round by round, the read-back
-    N001/ … N003/arc.html           each arc's tree of where it lands
+```sh
+mkdir -p data/datasets
+spnutils data dataset add <org>-workstreams --known workstreams --name "<Name> workstreams"
 ```
 
-Write these in order, before the founder is asked anything more (`RULE.DEVEX.FUNCTION.108` · MUST · skill:spn-devex/bootstrap):
+**Never type a number.** `spn-devex workstream open` takes the next one and prints it. The subject is the part's: `organization` for the first, then `first-build` when the partner takes it.
 
-1. **The page.** `spn-devex workstream open` writes `approach.html`. Its masthead reads `{NNN} - Organization`; its Why quotes the product sentence; its What has one entry per arc.
+Do these in order, before the founder is asked anything more (`RULE.DEVEX.FUNCTION.108` · MUST · skill:spn-devex/bootstrap):
+
+1. **The workstream.** Write the six things as one block, `subject`, `goal`, `whyNow` (the product sentence, in their words), `reaches`, `seeFirst` and `limits`, then:
+
+   ```sh
+   spn-devex workstream open --file <block.json> --note "<the founder's words>" --no-kpi "the organization's goals are not decided yet"
+   ```
+
 2. **The sections**, with what the chat questions told as Known:
 
    ```sh
    spn-devex workstream layout write {NNN} --part organization --known "1.1=<who it is for, in their words>" --known "1.2=<the product sentence>"
    ```
 
-   Every other section is written `PENDING` with its Needed and its Waits on. The layout is kept beside the workstream's record, and the command prints one `spn-devex workstream page add {NNN} --domain CUSTOM --title … --summary …` line for each part of the layout: a custom page, until its text moves into a domain's page.
-3. **The pages**, by the lines it printed, each run as printed. A domain's page is added with `workstream page add {NNN} --domain <DOMAIN> --title <text>`, and each thing it delivers after by `workstream deliverable add <page-id> --kind <kind> --title <text>`. A partner's older arc-shaped workstream, which `open` still reads, prints `arc edit` lines instead, and those are run the old way.
-4. **The decisions**, one `spn-devex workstream decision add {NNN} --kind QUESTION --answered --words <text> --binds <page-id>` for each page, saying the layout opened it, which is the ideate proposal (`RULE.DEVEX.WORKSPACE.539` · MUST · skill:spn-devex/bootstrap). None of them is empty, because every section names what it waits on.
-5. **The previews.** The ideate preview holds the Ground table and the flow round by round, each section with Known, Needed and Waits on; each arc's preview holds its tree of where it lands, each leaf `— not yet decided`. Start each with `spn-devex docs page add arc <path>` and take out every slot it does not fill.
-6. **The Plan rows**: `spn-devex docs cycles write {NNN}`. No stamp is kept on a Plan row, and `spn-devex workstream state check {NNN}` then reads no finding.
+   Every other section is written `PENDING` with its Needed and its Waits on. The layout is kept beside the workstream's record, and the command prints one `spn-devex workstream page add {NNN} --domain CUSTOM --title … --summary …` line for each part of the layout.
+3. **The pages**, by the lines it printed, each run as printed. A page says what that part will decide and where it lands, each leaf `not yet decided`. Once a part's decisions belong to a domain, add that domain's page with `workstream page add {NNN} --domain <DOMAIN> --title <text>`, and each thing it delivers with `workstream deliverable add <page-id> --kind <kind> --title <text>`.
 
-**The second workstream, 002, is written the same way**, when the partner takes it, with `--part first-build` and its own subject. **The layout is read-only.** The parts, rounds, sections, views and arcs come from the data, never from you; a change to them is a change to the book and the plugins (`RULE.DEVEX.WORKSPACE.540` · MUST · skill:spn-devex/bootstrap). A part that does not apply is struck, not deleted.
+**The second workstream is written the same way**, when the partner takes it, with `--part first-build` and its own subject. **The layout is read-only.** The parts, rounds, sections and views come from the data, never from you; a change to them is a change to the book and the plugins (`RULE.DEVEX.WORKSPACE.540` · MUST · skill:spn-devex/bootstrap). A part that does not apply is dropped by the founder's words, never deleted.
+
+**The founder is never asked to switch a skill or to find somebody else.** A founder working alone is the product person, and you are the architect, the designer and the engineer: say which of those you are taking, and leave that role's decisions with them (`RULE.DEVEX.AGENT.249` · MUST · skill:spn-devex/ideate). For each industry default the brief proposes, with its source, ask for a yes or a change (`RULE.SUPPORT.PRODUCT.063` · MUST · skill:spn-product/brief).
 
 ### The rounds, one section at a time
 
@@ -121,8 +119,10 @@ Write these in order, before the founder is asked anything more (`RULE.DEVEX.FUN
 | | C The design language · UX, UI, PRODUCT · MARKETING, VOICE | the design language |
 | | R Read-back · LEAD, ARCHITECT | the read-back |
 | First build (002) | B The contract · PRODUCT, ARCHITECT, DATA · TRUST, PARTNER, AI, FINANCE | the contract, a dataset checked against it |
-| | C The units · UX, UI, PRODUCT · MARKETING, VOICE, WEB_DEV, PARTNER | the apps and the web module, a website draft and legal drafts |
+| | C The units · UX, UI, PRODUCT · MARKETING, VOICE, WEB_DEV, PARTNER | the apps and the web module in real units, a website draft and legal drafts, the gate |
 | | F The first build · ARCHITECT, SERVER_DEV, INFRA · TRUST, FINANCE, PARTNER, AI | the service, migrations and stores, the local estate, the dataset swapped for the service, a journey test, release 0.1 |
+
+**The product's shape runs from high level, to contract, to real units, and the service waits on the gate** (`RULE.DEVEX.FUNCTION.147` · MUST · skill:spn-devex/bootstrap). Section `C.4` is the gate: the person finishes each journey in the running units, on a dataset checked against the contract, before any section of round F is asked. The service then goes behind the same client.
 
 **The founder's own words come first.** Take the next section whose Waits on is answered, in the round's order, and bring the views the round starts with; a view that joins comes in when the section's question reaches it. No round convenes all of them.
 
@@ -135,7 +135,7 @@ spn-devex workstream layout drop {NNN} 4.1 --words "<their words>"   # a part th
 spn-devex workstream layout change {NNN} D002 --said "<their new words>"   # reopens every section citing D002
 ```
 
-Name every section the answer fills, across rounds and arcs, so it is cited where it lands and never typed twice. Bring the section's preview current in the same step. A window that closes picks up at the next Pending section: `spn-devex workstream layout show {NNN}` says where.
+Name every section the answer fills, across rounds, so it is cited where it lands and never typed twice. Bring the part's page current in the same step, with `workstream page write`. A window that closes picks up at the next Pending section: `spn-devex workstream layout show {NNN}` says where.
 
 **Unfold the partner's idea in the order their own words lead** (`RULE.DEVEX.FUNCTION.098` · MUST · skill:spn-devex/ideate). Each step waits for the one before it:
 
@@ -258,7 +258,7 @@ The organization's workstream, 001, ends on its read-back, which covers the firs
 
 **The names are derived and read back, never typed.** `{spc}` is permanent — three lowercase letters, never renamed — and the repository name inherits that permanence. Showing it is how a wrong `{spc}` gets caught while it still costs nothing.
 
-**The go is refused while a section is Pending or out of date** (`RULE.DEVEX.WORKSPACE.542` · MUST · skill:spn-devex/execute). Run `spn-devex workstream layout check {NNN}`; it names each section still `PENDING`, and each citing a decision newer than itself, and `workstream go write` refuses the same way. Once it passes and the founder says yes, record the go on each decision with `spn-devex workstream decision decide <decision-id> --decided "<their words>"`, open the change with `workstream change open {NNN} --decision <id>`, then follow the `execute` skill: the orders are written from the changes and the plan derives the running order itself, estate packages and pins first.
+**The go is refused while a section is Pending or out of date** (`RULE.DEVEX.WORKSPACE.542` · MUST · skill:spn-devex/execute). Run `spn-devex workstream layout check {NNN}`; it names each section still `PENDING`, and each citing a decision newer than itself, and `workstream go write` refuses the same way. Once it passes and the founder says yes, answer each decision with `spn-devex workstream decision answer <decision-id> --words "<their words>"`, open the change with `workstream change open {NNN} --words "<their words>" --impact ADDITIVE --decision <id>`, then follow the `execute` skill: the orders are written from the changes and the plan derives the running order itself, estate packages and pins first.
 
 ## The first build's acts, and their order is forced rather than chosen
 
@@ -369,7 +369,7 @@ Then say, in plain words, what they are looking at:
 
 **Ask one question: where the team lives** — its GitHub organization, or its estate repository (`RULE.DEVEX.FUNCTION.107` · MUST · skill:spn-devex/bootstrap). Then, stopping after each step to say what it produced:
 
-1. **Mint the workspace** where `.spndevex/` is not yet the workspace's, with the name they gave, and open a joining workstream, `{NNN}-joining`, with its role arcs.
+1. **Mint the workspace** where `.spndevex/` is not yet the workspace's, with the name they gave, and open a workstream with the subject `joining`.
 2. **Clone the repositories the estate declares**, each beside the others, and wire each with `spnutils repo agent-sync`, then `spnutils workspace agent-sync`.
 3. **Walk the sign-ins and the keys**: GitHub and the registry as the ground checks them, then the provider keys the team keeps, named and filled as act 11 says.
 4. **Bring the local stack up from the pinned versions**, `spnutils infra organization up`, then `spnutils infra platform up <spc>`, and run it with the domain plugin's run skill.
@@ -384,7 +384,7 @@ Day zero is not a switch. It is the first rung of a ladder, and you work out whi
 | Rung | What the ground shows | What you offer next |
 | --- | --- | --- |
 | 0 · empty | No `spn.devex.repo.json` anywhere, no open organization workstream | The door |
-| 0b · organization open | An `open/{NNN}-organization` folder with sections still Pending | The next Pending section, from `layout show`; never question one again |
+| 0b · organization open | An open `organization` workstream with sections still Pending | The next Pending section, from `layout show`; never question one again |
 | 1 · estate only | One `INFRA` repo. Packages present, nothing released | Finish the organization package, then the platform one, then release and stage the pins |
 | 2 · repos, no concept | An `APPS` repo exists. No `CONCEPT.md` at its root | `ideate` — boundary, domains, surfaces, one agreed block at a time |
 | 3 · concept, few projects | `CONCEPT.md` present. Very few `spn.apps.kind.json` below it | `new` — the projects the concept implies, each kind from the closed set |

@@ -36,6 +36,7 @@ Every row below is declared and none is claimed: a run writes the last two cells
 | MKT.SKILLS.32 | Developer | be told by the scm and deliver skills that the pipeline stays agent-free | The scm and deliver skills say the pipeline stays agent-free | POSITIVE | UNIT | PLANNED | — |
 | MKT.SKILLS.33 | Developer | be told by the operate skill that declaring on-call in the estate is proposed | The operate skill says declaring on-call in the estate is proposed, not done | POSITIVE | UNIT | PLANNED | — |
 | MKT.SKILLS.34 | Developer | be told by the operate skill what an alert names | The operate skill says an alert names its dashboard, its runbook and the version it concerns | POSITIVE | UNIT | PLANNED | — |
+| MKT.SKILLS.35 | Partner Integrator | have the skills write one design, assign every role and propose defaults | The design and implement skills write a page in real units once the contract exists, with no tree file; the ideate and bootstrap skills name the skills of each role and fill one nobody holds; the brief proposes defaults with their sources; the build skill makes a site only when its facts exist and opens it on a yes | POSITIVE | UNIT | PLANNED | — |
 
 ## Retired ids
 
