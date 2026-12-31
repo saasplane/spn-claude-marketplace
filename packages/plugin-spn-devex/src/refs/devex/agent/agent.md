@@ -6,17 +6,17 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "One agent",
-        "seen": "13616e6f"
+        "seen": "45acb33c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Opening welcome",
-        "seen": "d5417609"
+        "seen": "b8162d01"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Teammate voice",
-        "seen": "e5e6bea0"
+        "seen": "07840892"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -26,12 +26,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Full speed",
-        "seen": "add5fd3f"
+        "seen": "8def7417"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Prompt reading",
-        "seen": "004e72e5"
+        "seen": "314e9475"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -41,12 +41,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Front desk",
-        "seen": "722c381e"
+        "seen": "3b04a2ea"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Placement by cost",
-        "seen": "9e053383"
+        "seen": "0112faaf"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -56,7 +56,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Token levers",
-        "seen": "a161e492"
+        "seen": "52a19dce"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
@@ -66,7 +66,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Standards on demand",
-        "seen": "b2dcc05e"
+        "seen": "7e1b8259"
       }
     ]
   }

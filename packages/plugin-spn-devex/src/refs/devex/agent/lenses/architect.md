@@ -6,31 +6,31 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
         "section": "Consumer and share",
-        "seen": "8bfe1687"
+        "seen": "0a6008b6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/01-shape/README.md",
-        "seen": "4e8a4d6d"
+        "seen": "24901635"
       },
       {
         "path": "spn-foundation/docs/02-constructs/README.md",
-        "seen": "b0eb75f6"
+        "seen": "9e698e9a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/README.md",
-        "seen": "5ee04f84"
+        "seen": "c486cbd1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/README.md",
-        "seen": "f5b3d0c2"
+        "seen": "d5339928"
       },
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/01-core/04-data-and-trust.md",
-        "seen": "e5b325ec"
+        "seen": "5213e941"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/01-server/02-app/01-services.md",
-        "seen": "e8046f41"
+        "seen": "73042670"
       }
     ]
   }
