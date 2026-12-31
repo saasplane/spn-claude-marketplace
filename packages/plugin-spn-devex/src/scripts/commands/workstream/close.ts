@@ -10,10 +10,11 @@
 // Runs the retrospective, then the close gate, stamps the approach page DONE and moves the folder into `closed/`. A go that `go check` finds
 // anything in refuses the close before the gate runs, and a refused close leaves the page and the folder as they were.
 // A working tree still pointing into a local build of the workstream refuses it too. Once closed, its builds are listed
-// and swept by `spnutils` (`lib/local-builds.ts`); a refused close sweeps nothing, and the command has no dry run.
+// and swept by `spnutils` (`lib/local-builds.ts`), then its worktrees that are clean and merged and its folders under
+// the machine's cache (`lib/close-sweep.ts`). A refused close sweeps nothing, and the command has no dry run.
 
 import { execFileSync } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { workstreamsDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
@@ -33,6 +34,7 @@ import { closeFaults } from "../../lib/record-lifecycle.ts";
 import { recordsOf } from "../../lib/order-records.ts";
 import { ownerFault, save as saveRecord, today, workstreamOf, writer } from "../../lib/workstream-records.ts";
 import { setOf } from "../../lib/worktree-owner.ts";
+import { sweepCache, sweepLines, sweepWorktrees } from "../../lib/close-sweep.ts";
 import { pinRefusal, sweepWorkstreamBuilds, workstreamBuilds, type StoreBuild } from "../../lib/local-builds.ts";
 
 export const describe = "close a workstream: run the close gate, stamp the approach page DONE, and move the folder into closed/";
@@ -301,43 +303,49 @@ function retrospective(ws: string, root: string): string[] {
 }
 
 /** One worktree of the workstream's set: its folder, and what it holds that a removal would lose. */
-export type WorktreeState = { path: string; dirty: boolean; unpushed: boolean };
+export type WorktreeState = { path: string; dirty: boolean; unpushed: boolean; unmerged: boolean };
+
+/** The permanent branches: a commit one of them holds on the remote is merged. */
+const PERMANENT = /^\s*origin\/(?:main|uat|qa|develop)$/m;
 
 const gitOut = (cwd: string, args: string[]): string | null => {
   try { return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; }
 };
 
 /**
- * THE WORKTREES OF A WORKSTREAM ARE REMOVED BEFORE IT CLOSES (F12.43). The set stands in `<workspace>/.worktrees/<workstream folder>/<repository>`.
+ * THE WORKTREES OF A WORKSTREAM GO WHEN IT CLOSES (F12.43, RULE.DEVEX.WORKSPACE.819). The set stands in `<workspace>/.worktrees/<workstream folder>/<repository>`.
  * Each member is read: `git status --porcelain` for uncommitted work, and whether its HEAD is reachable from a remote branch
  * (`git branch -r --contains HEAD`); no remote holding it means the commits are unpushed. A member that is clean and pushed is merged work that
- * only needs removing. Nothing here removes anything and nothing is forced: removal is `spnutils workspace worktree remove <number>`.
+ * only needs removing once a permanent branch holds it. Nothing here removes anything and nothing is forced: the close removes a set
+ * whose every member is clean and merged, by `spnutils workspace worktree remove <number>`, and refuses any other.
  */
 export function worktreesOf(root: string, ws: string): WorktreeState[] {
   const set = join(root, ".worktrees", basename(ws));
   if (!existsSync(set)) return [];
   return readdirSync(set)
     .map((name) => join(set, name))
-    .filter((path) => existsSync(join(path, ".git")))
+    // A link in the set is a sibling checkout the set reads, never a worktree of its own.
+    .filter((path) => !lstatSync(path).isSymbolicLink() && existsSync(join(path, ".git")))
     .map((path) => ({
       path,
       dirty: (gitOut(path, ["status", "--porcelain"]) ?? "x") !== "",
       unpushed: (gitOut(path, ["branch", "-r", "--contains", "HEAD"]) ?? "") === "",
+      unmerged: !PERMANENT.test(gitOut(path, ["branch", "-r", "--contains", "HEAD"]) ?? ""),
     }));
 }
 
 /** The refusal naming each worktree still standing and what it holds, or null where none stands. */
 export function worktreeRefusal(root: string, ws: string): string | null {
-  const standing = worktreesOf(root, ws);
+  const standing = worktreesOf(root, ws).filter((one) => one.dirty || one.unpushed || one.unmerged);
   if (!standing.length) return null;
   const number = basename(ws).split("-")[0];
   const what = (one: WorktreeState): string =>
     one.dirty ? "has uncommitted changes: save them as a patch under the arc's work folder, commit or drop them first"
       : one.unpushed ? "holds commits no remote branch has: push them first"
-        : "is merged and clean";
+        : "holds commits no permanent branch has: merge them first";
   return `${standing.length === 1 ? "a worktree of this workstream still stands" : `${standing.length} worktrees of this workstream still stand`}: ` +
-    `${standing.map((one) => `${one.path} ${what(one)}`).join(" · ")}. Remove the set with \`spnutils workspace worktree remove ${number}\` once each one is clean and pushed; ` +
-    "it never forces, and a recursive delete is never the way (F12.43)";
+    `${standing.map((one) => `${one.path} ${what(one)}`).join(" · ")}. Once each one is clean and merged the close removes the set, ` +
+    `by \`spnutils workspace worktree remove ${number}\`; it never forces, and a recursive delete is never the way (F12.43)`;
 }
 
 /** A repository's newest landed full run, with when it started, and the workstream's newest commit there; a stale run is the first older one. */
@@ -423,6 +431,12 @@ function storeGate(root: string, name: string): { builds: StoreBuild[]; refusal:
   return { builds, refusal: pinRefusal(name, builds) };
 }
 
+/** What the closed workstream left on this machine, swept in the order that keeps each step safe: builds, worktrees, cache. */
+function sweepLeft(root: string, name: string, builds: readonly StoreBuild[]): void {
+  sweepWorkstreamBuilds(root, name, builds);
+  for (const line of [...sweepLines(sweepWorktrees(root, name)), ...sweepLines(sweepCache(root, name))]) console.log(line);
+}
+
 /** `close` on a DOMAINS workstream: its owner's; the gate reads the records, and where it holds, the record is stamped CLOSED with the day and shared. */
 function closeRecord(ref: string): number {
   const { root, records, login } = writer();
@@ -439,7 +453,7 @@ function closeRecord(ref: string): number {
   const day = today();
   saveRecord(records, "workstream", { ...held, status: "CLOSED", closedAt: day, updatedAt: day }, login, "close");
   console.log(`ok · ${ref} closed`);
-  sweepWorkstreamBuilds(root, folder, store.builds);
+  sweepLeft(root, folder, store.builds);
   return 0;
 }
 
@@ -464,7 +478,7 @@ export function run(args: string[]): number {
   const undecided = openRefusal(ws);
   if (undecided) return refuse(undecided);
 
-  // A WORKTREE LEFT STANDING IS SPACE NOBODY WILL CLAIM BACK (F12.43): the close names each one and the command that removes the set.
+  // NO WORK IS LOST TO A CLOSE (F12.43): a worktree holding uncommitted, unpushed or unmerged work holds it, and is named.
   const standing = worktreeRefusal(root, ws);
   if (standing) return refuse(standing);
 
@@ -520,8 +534,8 @@ export function run(args: string[]): number {
   mkdirSync(dirname(target), { recursive: true });
   renameSync(ws, target);
   console.log(`ok · ${basename(ws)} closed · approach page stamped DONE · moved from ${held}/ into closed/`);
-  // THE STORE IS CLEANED AT THE CLOSE (RULE.DEVEX.FUNCTION.136), after the folder has moved and nothing can refuse it.
-  sweepWorkstreamBuilds(root, basename(ws), store.builds);
+  // THE MACHINE IS CLEANED AT THE CLOSE (RULE.DEVEX.FUNCTION.136, RULE.DEVEX.WORKSPACE.819), after the folder has moved and nothing can refuse it.
+  sweepLeft(root, basename(ws), store.builds);
   // A CLOSE IS A MILESTONE (RULE.DEVEX.WORKSPACE.206): the message is written right now, and the Stop hook sends back a reply that lacks it.
   console.log("Next: write the closing message now: a `# 🚀 <workstream> (<title>) is closed` heading, a line reading `&nbsp;`, one paragraph, " +
     "`### 📦 What we delivered` with bullets, `### 🧠 What we learned` with bullets, `Thank you 👍`, and one sentence that this window is done and can be retired (RULE.DEVEX.WORKSPACE.206).");

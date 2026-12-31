@@ -177,7 +177,7 @@ export const STAND_IN_BIN = resolve(import.meta.dirname, "bin");
 export function cli(root, args, env = {}) {
   try {
     const out = execFileSync(process.execPath, [CLI, ...args], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
-      env: { ...process.env, PATH: `${STAND_IN_BIN}:${process.env.PATH ?? ""}`, SPN_TELEMETRY: "off", SPN_WORKSPACE: root, CLAUDE_CODE_SESSION_ID: "", GH_CONFIG_DIR: join(root, ".no-gh"), ...env } });
+      env: { ...process.env, PATH: `${STAND_IN_BIN}:${process.env.PATH ?? ""}`, SPN_TELEMETRY: "off", SPN_MACHINE_HOME: join(root, ".machine"), SPN_WORKSPACE: root, CLAUDE_CODE_SESSION_ID: "", GH_CONFIG_DIR: join(root, ".no-gh"), ...env } });
     return { code: 0, out };
   } catch (error) {
     return { code: error.status ?? 1, out: `${error.stdout ?? ""}${error.stderr ?? ""}` };
