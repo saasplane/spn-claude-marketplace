@@ -157,6 +157,11 @@ function approve(args: string[]): number {
   const audit = auditFaults(changes, all<any>(records, "decision").filter((d) => d.workstreamId === one.workstreamId),
     { changes: all<any>(records, "change").filter((c) => c.workstreamId === one.workstreamId), orders: ordersOf(records, one.workstreamId).map((id) => readOrder(records, id)).filter(Boolean) });
   if (audit.length) throw new UsageFault(`refuses the approval: the audit of the decisions ${one.id} covers finds ${audit.length} unexplained — ${audit.join("; ")}. Build, answer, park or drop each first.`);
+  // A RELEASE IS APPROVED ONLY AFTER ITS CHANGES' REVIEWS (RULE.DEVEX.WORKSPACE.485): no REVIEW step of an order of its changes is still open.
+  const rides = new Set(changes.map((change: any) => change.id));
+  const unread = ordersOf(records, one.workstreamId).map((id) => readOrder(records, id)).filter((order): order is NonNullable<typeof order> => !!order && order.isActive !== false && order.status !== "STOPPED" && rides.has(order.changeId))
+    .flatMap((order) => order.steps.flatMap((step, at) => (step.kind === "REVIEW" && step.status === "TODO" ? [`step ${at + 1} of ${order.id}`] : [])));
+  if (unread.length) throw new UsageFault(`refuses the approval of ${one.id}: a review is still open — ${unread.join(", ")}.`);
   const unnoted = noteFault(changes, one.note != null);
   if (unnoted) throw new UsageFault(`refuses the approval of ${one.id}: ${unnoted}.`);
   stampChanges(records, login, changes, proofsOf(words.values("proof")), pullRequests, true, "proved");

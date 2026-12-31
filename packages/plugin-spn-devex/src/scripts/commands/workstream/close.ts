@@ -13,6 +13,8 @@
 // and swept by `spnutils` (`lib/local-builds.ts`), then its worktrees that are clean and merged and its folders under
 // the machine's cache (`lib/close-sweep.ts`). A refused close sweeps nothing, and the command has no dry run.
 
+import { staleShipFaults } from "../../lib/record-close.ts";
+import { decisionRecord } from "./decision.ts";
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -33,7 +35,7 @@ import { workstreamNamed } from "./_shared.ts";
 import { closeFaults } from "../../lib/record-lifecycle.ts";
 import { kpiCatalogue } from "../../lib/kpis.ts";
 import { recordsOf } from "../../lib/order-records.ts";
-import { ownerFault, save as saveRecord, today, workstreamOf, writer } from "../../lib/workstream-records.ts";
+import { all, ownerFault, save as saveRecord, today, workstreamOf, writer } from "../../lib/workstream-records.ts";
 import { setOf } from "../../lib/worktree-owner.ts";
 import { sweepCache, sweepLines, sweepWorktrees } from "../../lib/close-sweep.ts";
 import { pinRefusal, sweepWorkstreamBuilds, workstreamBuilds, type StoreBuild } from "../../lib/local-builds.ts";
@@ -391,8 +393,8 @@ const PINS_FILE = /(?:^|\/)(?:package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml
  * A commit that only moves the manifests and the lockfile is the switch-back the final phase makes after its full run
  * (RULE.DEVEX.FUNCTION.143), so it is no change the full run had to prove.
  */
-export function newestCommit(root: string, repo: string, workstream: string): { sha: string; at: string } | null {
-  const lines = gitOut(join(root, repo), ["log", "--all", "--format=%h %cI", "--fixed-strings", `--grep=${workstream}`]);
+export function newestCommit(root: string, repo: string, workstream: string, more: readonly string[] = []): { sha: string; at: string } | null {
+  const lines = gitOut(join(root, repo), ["log", "--all", "--format=%h %cI", "--fixed-strings", `--grep=${workstream}`, ...more]);
   for (const line of (lines ?? "").split("\n").filter(Boolean)) {
     const [sha, at] = line.split(" ");
     if (!sha || !at) continue;
@@ -439,13 +441,35 @@ function sweepLeft(root: string, name: string, builds: readonly StoreBuild[]): v
 }
 
 /** `close` on a DOMAINS workstream: its owner's; the gate reads the records, and where it holds, the record is stamped CLOSED with the day and shared. */
+/**
+ * The retrospective of a workstream of records: its telemetry rows beside the earlier workstreams' `retro.json`, which each keeps beside its own record, and one OPEN
+ * suggestion for each pattern that stands out, once.
+ */
+function recordRetrospective(records: string, root: string, workstream: string, login: string): string[] {
+  const folder = join(records, "workstreams-workstream");
+  const earlier = (existsSync(folder) ? readdirSync(folder) : []).filter((name) => name !== workstream && /^\d+$/.test(name))
+    .map((name) => readJson(join(folder, name, "retro.json")) as Retro | null).filter((one): one is Retro => one !== null && one.v === 1);
+  const now = retroOf(workstream, root);
+  writeWhole(join(folder, workstream, "retro.json"), `${JSON.stringify(now, null, 2)}\n`);
+  const held = new Set(all<any>(records, "decision").filter((one) => one.workstreamId === workstream).map((one) => one.title));
+  return findingsOf(now, earlier).map((finding) => `${RETRO_PREFIX}${finding}`).filter((title) => !held.has(title)).map((title) => {
+    const one = decisionRecord(records, login, workstream, { kind: "SUGGESTION", title, words: title, raisedBy: "agent" });
+    saveRecord(records, "decision", one, login, "raise", { workstream });
+    return `S${one.id} ${title}`;
+  });
+}
+
 function closeRecord(ref: string): number {
   const { root, records, login } = writer();
   const foreign = ownerFault(records, ref, login, "a close");
   if (foreign) return refuse(foreign.replace(/\.$/, ""));
   const held = workstreamOf(records, ref);
-  const faults = closeFaults(records, ref, kpiCatalogue(root));
   const folder = basename(setOf(root, ref, held.subject) ?? ref);
+  // THE LOOK BACK COMES FIRST (RULE.DEVEX.WORKSPACE.483): what it raises is an open suggestion, which the gate below holds until it is decided.
+  for (const line of recordRetrospective(records, root, ref, login)) console.log(`raised · ${line}`);
+  const faults = closeFaults(records, ref, kpiCatalogue(root));
+  // NO COMMIT SINCE THE LAST SHIP (RULE.DEVEX.WORKSPACE.778). A landing merge and the switch-back of the pins are no change a run had to prove.
+  faults.push(...staleShipFaults(records, ref, (repo) => newestCommit(root, repo, `Order: ${ref}-O`, ["--no-merges"])));
   const standing = worktreeRefusal(root, folder);
   if (standing) faults.push(standing);
   const store = storeGate(root, folder);
@@ -454,6 +478,7 @@ function closeRecord(ref: string): number {
   const day = today();
   saveRecord(records, "workstream", { ...held, status: "CLOSED", closedAt: day, updatedAt: day }, login, "close");
   console.log(`ok · ${ref} closed`);
+  console.log(splitLine(splitOf(root, ref)));
   sweepLeft(root, folder, store.builds);
   return 0;
 }
