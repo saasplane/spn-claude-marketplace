@@ -44,7 +44,7 @@ ok("[MKT.SCRIPTS.768] green: the devex repository merges event logs by union, ea
 console.log("\n=== layout is kept beside the record");
 const dir = join(records, "workstreams-workstream", "52");
 r = cli(root, ["workstream", "layout", "write", "52", "--known", "1.1=customers outside the company"], env);
-ok("[MKT.SCRIPTS.769] layout write keeps layout.json beside the record and prints page add lines", r.code === 0 && existsSync(join(dir, "layout.json")) && /workstream page add 52 --domain CUSTOM/.test(r.out), r.out);
+ok("[MKT.SCRIPTS.769] layout write keeps layout.json beside the record and prints page add lines", r.code === 0 && existsSync(join(dir, "layout.json")) && /workstream page add 52 --domain INFRA --title "Organization estate"/.test(r.out), r.out);
 r = cli(root, ["workstream", "layout", "answer", "52", "1.2", "--said", "retail"], env);
 const held = JSON.parse(readFileSync(join(dir, "layout.json"), "utf8"));
 ok("[MKT.SCRIPTS.769] an answer is a decision the section cites, and an event line is kept", r.code === 0 && held.sections.find((s) => s.id === "1.2").state === "PROPOSED" && /layout answered/.test(readFileSync(join(dir, "events.jsonl"), "utf8")), r.out);
