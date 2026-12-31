@@ -1138,7 +1138,7 @@ export function checkApprovalPatches(reply: string, root: string, mine: Readonly
     "A proposal that changes changes its rows the same day, and an item it supersedes is closed as CHANGED with the decision that changed it. The close gate refuses while a row is open (RULE.DEVEX.WORKSPACE.762)." }];
 }
 
-export function gateClose(payload: Payload): Verdict {
+export function gateClose(payload: Payload, { sweepsSet = false }: { sweepsSet?: boolean } = {}): Verdict {
   const supplied = payload.tool_input ?? {};
   const command = supplied.command ?? "";
   const written = supplied.file_path;
@@ -1317,9 +1317,9 @@ export function gateClose(payload: Payload): Verdict {
     }
 
     // THE THIRD CHECK, AFTER THE MASTHEAD AND THE ROWS: THE WORKTREE SET IS NOT ON DISK (RULE.DEVEX.WORKSPACE.325).
-    // The gate names the command and never removes, because a plugin script never runs `spnutils`
-    // (RULE.DEVEX.UTILS.076). There is no override; the way through is the command.
-    if (!empty.length && !stopped.length && !running.length && !held.length && isDir(join(setsRoot(root), WORKTREES, subject))) {
+    // The gate names the command and never removes: a folder moved by hand sweeps nothing. `workstream close` passes
+    // `sweepsSet`, because it has refused any worktree holding work and removes the clean set itself (RULE.DEVEX.WORKSPACE.819).
+    if (!sweepsSet && !empty.length && !stopped.length && !running.length && !held.length && isDir(join(setsRoot(root), WORKTREES, subject))) {
       const number = /^(\d+)-/.exec(subject)?.[1] ?? subject;
       return {
         note: `Close gate — \`${subject}\` cannot close yet: its worktree set is still on disk.`,
