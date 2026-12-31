@@ -31,7 +31,7 @@ Before you touch a node's folders, find its kind. A node declares one fact about
 | Stack | `SPAppsKindStackType` | the language ecosystem a node is built in; a stack declares which runtimes it joins, and kinds exist only for the runtimes it covers |
 | Kind manifest | `SPAppsKind` | the file `spn.apps.kind.json` at a node's root, the only file the kind system reads |
 | Kind fields | — | the fields a kind adds beside `mtype` and `name`, at the root of the manifest; a kind that needs none adds none |
-| Mnemonic | `code` | the word a module declares, exactly three capitals for a SaaS Plane module and four for a partner's (`RULE.SUPPORT.APPS.253` · MUST · skill:spn-apps/implement), inherited by every class, permission and configuration key it owns |
+| Mnemonic | `code` | the word a module declares, exactly three capitals for a SaaS Plane module and four for a partner's (`RULE.SUPPORT.APPS.272` · MUST · skill:spn-apps/implement), inherited by every class, permission and configuration key it owns |
 | App code | `code` | the word an application declares, naming the code the estate's own rows grant a place to run |
 | Layer | — | one of `contract`, `app`, `entry` — the three standard folders a contract-publishing node is built from |
 | Util | — | a function that takes input and gives output, needing only its input and the app's global object in order to run |
