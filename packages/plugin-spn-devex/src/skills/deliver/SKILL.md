@@ -116,7 +116,7 @@ Report: which gates ran with their actual output, what version was produced, wha
 - **A local pin lives only in the working tree** (`RULE.DEVEX.FUNCTION.133` · MUST · skill:spn-devex/deliver)
 - **Five guards keep a local build out of everything that ships** (`RULE.DEVEX.FUNCTION.134` · MUST · skill:spn-devex/deliver)
 - **The book names the stack's operations, and each stack's adapter implements them** (`RULE.DEVEX.FUNCTION.135` · MUST · skill:spn-devex/deliver)
-- **The store is cleaned at two points, and never while work is under way** (`RULE.DEVEX.FUNCTION.136` · MUST · skill:spn-devex/deliver)
+- **The store drops a build as work moves on, and never one a tree points into** (`RULE.DEVEX.FUNCTION.136` · MUST · skill:spn-devex/deliver)
 - **A plugin has a local release too** (`RULE.DEVEX.FUNCTION.144` · MUST · skill:spn-devex/deliver)
 - **A command-line build is installed from the store, and put back from the registry, by one command each** (`RULE.DEVEX.FUNCTION.145` · MUST · skill:spn-devex/deliver)
 - **A rename lands in one Support major with its move guide, with no alias and no old spelling kept** (`RULE.DEVEX.UTILS.572` · MUST · skill:spn-devex/deliver)
