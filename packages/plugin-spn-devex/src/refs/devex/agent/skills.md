@@ -74,11 +74,11 @@ packages/plugin-spn-infra/src/skills/implement/     →  INFRA_IMPLEMENT
 
 **Each role on a team is served by the skills of its own work, and the agent fills every role that nobody holds** (`RULE.DEVEX.AGENT.249` · MUST · skill:spn-devex/ideate). The founder or product person is served by `PRODUCT_BRIEF`, `PRODUCT_SHAPE` and `DEVEX_IDEATE`; the architect by `DEVEX_IDEATE`, `DEVEX_BUILD` and a provider's `IMPLEMENT` for its contract step; the designer by `SURFACE_LANGUAGE`, `SURFACE_DESIGN` and a provider's `IMPLEMENT` for its web steps; the engineer by a provider's `IMPLEMENT`, `RUN` and `VERIFY` and the estate's `IMPLEMENT`. A person is never asked to switch a skill. The agent says which role it is taking and leaves that role's decisions with the person.
 
-## The set is 28, and the product skills are Ideate's
+## The set is closed, and the product skills are Ideate's
 
-**The skill set is 28 across five plugins, and the ideate skill hands the product's parts to the product skills and its pages to the surface skills** (`RULE.DEVEX.AGENT.183` · MUST · skill:spn-devex/ideate). Nine are DEVEX, three PRODUCT, four SURFACE, six APPS and six INFRA. The product skills brief the industry, write the product's shape and read it back before Build takes the approved pages. The ideate skill runs the shaping and stays the one door: it never writes the product's parts or draws its pages itself.
+**The skill set is one closed list across five plugins, and the ideate skill hands the product's parts to the product skills and its pages to the surface skills** (`RULE.DEVEX.AGENT.183` · MUST · skill:spn-devex/ideate). The product skills brief the industry, write the product's shape and read it back before Build takes the approved pages, shape growth, write the product's words and draw its business documents. The ideate skill runs the shaping and stays the one door: it never writes the product's parts or draws its pages itself.
 
-**Growth and a content skill are not skills yet** (`RULE.DEVEX.AGENT.188` · GUIDE). They are parked, and building the analytics module triggers them. A request for either is answered by the lenses, and the set stays 28 until that module decides their shape.
+**Growth and content are product skills, and neither waits for the Analytics module** (`RULE.DEVEX.AGENT.188` · GUIDE). A request for either is answered by its skill, `PRODUCT_GROWTH` or `PRODUCT_CONTENT`. Neither is linked to the Analytics module for now, so a figure is one read by hand from a named source on a named day.
 
 ## What a skill may never do
 
