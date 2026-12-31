@@ -8,53 +8,11 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/workstream/arc-record-template.md",
         "section": null,
-        "seen": "e20af5aa"
+        "seen": "1f55b1d0"
       }
     ]
   },
-  "template": {
-    "pages": [
-      "WORKSTREAM_ARC_RECORD"
-    ],
-    "head": null,
-    "rail": false,
-    "sections": [
-      {
-        "heading": "Open it — the commands write `arcs/{{arc}}/`",
-        "required": true,
-        "note": "The commands that open the arc, one for each fact it needs.",
-        "depth": {
-          "lines": 3,
-          "block": "code"
-        }
-      },
-      {
-        "heading": "What the commands keep — `arcs/{{arc}}/state.json`",
-        "required": true,
-        "note": "The file's shape, with a sample.",
-        "depth": {
-          "lines": 3,
-          "block": "code"
-        }
-      },
-      {
-        "heading": "What the agent writes — `notes/{{arc}}/`",
-        "required": true,
-        "note": "The agent's own files for the arc, one line each.",
-        "depth": {
-          "lines": 3
-        }
-      },
-      {
-        "heading": "Before the rows work out LANDED",
-        "required": false,
-        "note": "What must hold before a row's state reads LANDED.",
-        "depth": {
-          "lines": 2
-        }
-      }
-    ]
-  },
+  "template": null,
   "page": null
 }
 -->
