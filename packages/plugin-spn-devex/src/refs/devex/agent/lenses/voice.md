@@ -6,29 +6,29 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
         "section": "Consumer and share",
-        "seen": "8bfe1687"
+        "seen": "0a6008b6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/01-core/01-common/01-standards.md",
         "section": "Words by purpose",
-        "seen": "f1c261fb"
+        "seen": "42560512"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
-        "seen": "aad94066"
+        "seen": "7f81029d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-        "seen": "69344599"
+        "seen": "6830bf00"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
-        "seen": "413d1df1"
+        "seen": "39ce9fdf"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Masthead and opening",
-        "seen": "4c902a0f"
+        "seen": "7e989125"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -43,17 +43,17 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
         "section": "Structure rules",
-        "seen": "b2ef8dcf"
+        "seen": "1b3d580d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
         "section": "The readability bar",
-        "seen": "3bb79d79"
+        "seen": "8fc77d14"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
         "section": "The behaviour row",
-        "seen": "519db269"
+        "seen": "0d90ccdc"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
@@ -62,8 +62,8 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-        "section": "Division by area",
-        "seen": "b3da8612"
+        "section": "Division by domain",
+        "seen": "0a133afb"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -159,6 +159,7 @@
   - **A term names its area, and a generic word is not a name** (`RULE.DEVEX.WORKSPACE.146` · MUST · short). A second word only where the first collides head-on.
   - **A construct is prose, read to Parts**: Overview, Terms, Model, Parts, Boundary, Binds; nothing but the head above the first heading; a construct types no proof.
   - **The masthead is three levels, all plain language** (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check): Title, one-sentence Description, one-paragraph Summary; a number, slogan, figure of speech or unexplained book word is a finding. On a Docs page the head is its own: eyebrow, title, one-sentence `description`, head facts (Status, Updated), the optional one-paragraph `summary`, then the facts grid, each read from the head block and never from the body; the body opens on `## Overview`, with no `# Title` line, no lead paragraph and no `For:` or `Status:` line before the first `##`. A first-time line is not a section on any page. The foundation Concept page's Title and Description are fixed (DEC.DEVEX.WORKSPACE.143), and a Title or Description that no longer covers what the page holds is a finding (`RULE.DEVEX.WORKSPACE.205` · MUST · check:doc-check).
+  - **A capability page names a type and never writes it out**: it says what the type is for and keeps only the advice the code does not give; a standard's own example stands (`RULE.DEVEX.WORKSPACE.816` · MUST · skill:spn-devex/build).
   - **A report uses plain words — MUST**: *docs folder*, *design topic*, *project type*, *worked out from*, *implement*, *folder*, *test*; the book's term only in `code`; the unit defined before it is counted.
   - **A behaviour row is a record with a shape, and two of its cells are not yours to write** (`RULE.DEVEX.WORKSPACE.128` · GUIDE). The agent writes `Status` and `Updated at` from a named run; `Sees` is never empty; a status is a reading, never a claim.
   - **A foundation row is a promise of five cells, and a built repository's row carries all ten** (`RULE.DEVEX.WORKSPACE.131` · GUIDE) (`RULE.DEVEX.WORKSPACE.132` · MUST · check:corpus); a foundation row claiming a status is refused.
