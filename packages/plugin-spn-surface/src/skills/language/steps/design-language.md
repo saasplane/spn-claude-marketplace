@@ -6,12 +6,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",
         "section": "How one is made",
-        "seen": "3884f8e2"
+        "seen": "e8539a4e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",
         "section": "Media size by placement",
-        "seen": "cadf3c0f"
+        "seen": "295f7b32"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/04-language/01-design-language/01-common/01-design-language.md",

@@ -5,24 +5,24 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/03-surface/01-standards/04-patterns.md",
-        "seen": "88d464a6"
+        "seen": "b8f175d2"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/04-patterns/",
-        "seen": "3d3762cc"
+        "seen": "650cae1a"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
-        "seen": "18499f2e"
+        "seen": "cae7f5ce"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/02-web/01-app-page-kinds.md",
-        "seen": "d569b1e0"
+        "seen": "03f5fb56"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/07-figures.md",
         "section": "`SKELETON` layout mock",
-        "seen": "26be0de2"
+        "seen": "71d4eb56"
       }
     ]
   }

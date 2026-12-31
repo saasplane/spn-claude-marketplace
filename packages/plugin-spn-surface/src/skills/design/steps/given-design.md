@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/03-app-page-kinds.md",
         "section": "Partner designs",
-        "seen": "ce49c188"
+        "seen": "1a968b6f"
       }
     ]
   }
