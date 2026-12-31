@@ -45,7 +45,7 @@ import { readSplit } from "../debug/cost.ts";
 import { refusalsOf } from "./close.ts";
 
 /** An order's id in the dataset, `<workstream>-O<n>`. */
-const ORDER_ID = /^\d+-[a-z0-9-]+-O\d+$/;
+const ORDER_ID = /^\d+(-[a-z0-9-]+)?-O\d+$/;
 
 export const describe = "a child's hand-back, folded into its row from the report's front matter";
 

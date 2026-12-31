@@ -355,8 +355,13 @@ function usageRun(): number {
   const state = readJsonSafe(join(root, ".spndevex", "state.json"));
   const dayOf = dayIn(state?.developer?.timezone ?? null);
   const today = dayOf(new Date().toISOString());
+  // A turn is tagged with its window's workstream folder (`042-restructure`); where the dataset holds a workstream of that number, the line is that record's.
+  const recorded = (tag: string | null): string | null => {
+    const number = /^(\d+)-/.exec(tag ?? "")?.[1];
+    return number !== undefined && read(records, "workstream", String(Number(number))) !== null ? String(Number(number)) : tag;
+  };
   const own = readLines(root).filter((one) => one.workstream !== null)
-    .map((one) => ({ ...one, stage: usageStage(one, one.part !== null && /-O\d+$/.test(one.part) ? "BUILD" : "IDEATE") }));
+    .map((one) => ({ ...one, workstream: recorded(one.workstream), stage: usageStage(one, one.part !== null && /-O\d+$/.test(one.part) ? "BUILD" : "IDEATE") }));
   ensureUnion(records);
   // A finished day is written once; a turn that arrives after its day was written is appended as the difference, so a day can still grow. Today is never written.
   const fresh = freshUsage(readUsage(usageFile(records, login)), usageLines(own, login, "IDEATE", dayOf), today);
