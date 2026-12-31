@@ -9,7 +9,7 @@ import { PLUGIN } from "../../../../helpers/harness.mjs";
 // dispatcher `spn-devex docs face` runs through), and reads what changed on disk rather than what
 // the command printed — a tool that reports a write it did not make, and one that makes a write it
 // did not report, both have to fail.
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, cpSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
@@ -556,6 +556,29 @@ console.log("\n=== an overview's HTML page is never given a generated glossary")
   one("and the face beside it gains none either", readAt(root, `docs/${SEAT.constructs}/01-core/README.md`), lacks("\"kind\":\"glossary\""));
 }
 
+
+// ---------------------------------------------------------------- a product's language, against the shipped catalogue
+
+{
+  const language = (name, parent) => ({ name, extends: parent, domain: { product: `${name} product`, records: [], reads: "r" }, references: [], shared: {}, categories: {},
+    gaps: { notInTheLanguage: [], designSystemGaps: [], whatTheAgentMustAsk: [] } });
+  const seat = `docs/${SEAT.constructs}/01-core/look.md`;
+  const marker = `<!-- spn:region {"type":"GENERATED","kind":"surface-design-language","by":"docs.ts face","spec":"../data/look/spdl.json"} -->`;
+  // What a design system's package ships: the book's catalogue and base language, as the spn-surface plugin carries them.
+  const book = resolve(PLUGIN, "..", "plugin-spn-surface", "src", "refs", "specs", "surface");
+  const ship = (root, from, to) => cpSync(join(book, from), join(root, "node_modules/@saasplane/support-web-ds-ts/language", to), { recursive: true });
+  const files = {
+    [seat]: doc({ id: "look", variant: "construct", parentId: "c", dependsOn: [], title: "Look", lenses: ["UI"], status: "PLANNING" }, `## Spec\n\n${marker}\nold\n<!-- /spn:region -->\n`, "x"),
+    "data/look/spdl.json": JSON.stringify(language("shop", "base")),
+  };
+  const held = repo(files);
+  ship(held, "catalogue", "catalogue");
+  ship(held, "languages/base", "base");
+  run(held, ["face", "write", "docs", "--block", "surface-design-language"]);
+  one("a repository with no catalogue draws its language against the one its design system ships", readAt(held, seat), has("shop product"));
+  const bare = repo(files);
+  one("and with neither, the block says the catalogue is missing", run(bare, ["face", "check", "docs", "--block", "surface-design-language"]), has("cannot be drawn"));
+}
 
 // ---------------------------------------------------------------- the grammar: an action, a path, a block
 

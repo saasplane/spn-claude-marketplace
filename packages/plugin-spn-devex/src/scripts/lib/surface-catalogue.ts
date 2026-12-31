@@ -518,7 +518,7 @@ export function renderLanguage(catalogue: Catalogue, resolved: Resolved, opts: {
   const { spec } = resolved;
   const out: string[] = [];
   const parent = spec.extends === null ? "none, this language is a root" : opts.parentPage ? `[${spec.extends}](${opts.parentPage})` : spec.extends;
-  const refs = spec.references.map((r) => clean((r.id ?? r.url ?? JSON.stringify(r)) as string));
+  const refs = spec.references.map((r) => clean((r.name ?? r.url ?? JSON.stringify(r)) as string));
   // The panel's title carries the language's name and its line who reads the product (RULE.DEVEX.WORKSPACE.576).
   const product = clean(spec.domain.product) + (spec.domain.reads ? `, read by ${clean(spec.domain.reads)}` : "");
   const panel = [ITEMS, record(spec.name, product), fact("Extends", parent),

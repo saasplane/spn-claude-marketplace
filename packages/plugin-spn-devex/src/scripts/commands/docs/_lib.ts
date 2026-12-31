@@ -2227,7 +2227,8 @@ const surfaceWhat = (json: string, kind: string): string => {
 /**
  * The surface blocks: each marker in a seat names what it draws, and a marker that cannot be resolved is a finding, never a skip.
  * `surface-catalogue` is drawn from the folder `docs/specs/surface/catalogue/`, `surface-page-templates` from `docs/specs/surface/templates/`
- * (RULE.SUPPORT.SURFACE.719), and `surface-design-language` from the spec its `spec=` names.
+ * (RULE.SUPPORT.SURFACE.719), and `surface-design-language` from the spec its `spec=` names. A repository
+ * with no catalogue of its own reads the one its installed design system ships, and the base language beside it.
  */
 function surfaceBlocks(tree: string, write: boolean, scope: FaceScope, touched: string[], findings: Finding[]): void {
   const carriers: Array<{ file: string; src: string; markers: Array<{ block: string; what: string; spec: string | null }> }> = [];
@@ -2237,7 +2238,11 @@ function surfaceBlocks(tree: string, write: boolean, scope: FaceScope, touched: 
     const markers = [...src.matchAll(SURFACE_MARKER)].map((m) => { const what = surfaceWhat(m[1], m[2]); return { block: m[2], what, spec: /(?:^| )spec=(\S+)/.exec(what)?.[1] ?? null }; });
     if (markers.length) carriers.push({ file, src, markers });
   }
-  const catalogueFile = join(tree, "specs", "surface", "catalogue", "spcatalogue.json");
+  // The book holds the catalogue and the base language itself; a product's repository reads the ones its design system ships.
+  const ownCatalogue = join(tree, "specs", "surface", "catalogue", "spcatalogue.json");
+  const shipped = join(dirname(tree), "node_modules", "@saasplane", "support-web-ds-ts", "language");
+  const shippedCatalogue = join(shipped, "catalogue", "spcatalogue.json");
+  const catalogueFile = !existsSync(ownCatalogue) && existsSync(shippedCatalogue) ? shippedCatalogue : ownCatalogue;
   const templatesFolder = join(tree, "specs", "surface", "templates");
   const asked = (b: string): boolean => scope.blocks.includes(b);
   const problem = (file: string, message: string) => findings.push({ check: "face", grade: "RULE", file, message });
@@ -2264,7 +2269,7 @@ function surfaceBlocks(tree: string, write: boolean, scope: FaceScope, touched: 
       } else {
         if (!marker.spec || marker.what !== `surface-design-language spec=${marker.spec}`) { problem(file, `\`${marker.what}\`: a surface-design-language marker names its spec as \`spec=<path from docs/>\` and nothing else`); continue; }
         const specFile = join(tree, marker.spec);
-        const { chain, problems } = readChain(specFile, read.catalogue.outline, [join(tree, "specs", "surface"), join(tree, "specs", "surface", "languages")]);
+        const { chain, problems } = readChain(specFile, read.catalogue.outline, [join(tree, "specs", "surface"), join(tree, "specs", "surface", "languages"), shipped]);
         if (problems.length) { problem(file, `\`${marker.what}\` cannot be drawn:\n         ${problems.join("\n         ")}`); continue; }
         const resolved = resolveLanguage(read.catalogue, chain);
         for (const m of resolved.problems) problem(file, `\`${marker.what}\`: ${m}`);
