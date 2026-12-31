@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/changelog/release-template.md",
         "section": null,
-        "seen": "56b0d8ce"
+        "seen": "750b5c4b"
       }
     ]
   },
