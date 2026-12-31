@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/01-product/08-goals.md",
-        "seen": "4c136e5e"
+        "seen": "b2a0dd52"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/08-goals/",
-        "seen": "50bc9a83"
+        "seen": "ba167c85"
       }
     ]
   }
@@ -46,7 +46,7 @@ Write or check a product's Goals page. A purpose says where a product is going. 
 
 **The full scorecard exists from day one as a blueprint** (`RULE.SUPPORT.PRODUCT.045` · MUST · skill:spn-product/shape). It is the seven areas below across five levels: organization, function, team, product and repository. It shows how SaaS Plane helps run organizations and products whatever stage they are in. You propose it from SaaS Plane's own set, tune it with the industry brief, and the organization confirms it in Organization.
 
-**Every KPI of the blueprint carries a definition, a direction, an owner, the stage it becomes active and its source** (`RULE.SUPPORT.PRODUCT.046` · MUST · skill:spn-product/shape). The stage is alpha, beta or open. The source is the work ledger, Analytics, Payments, a CRM, a tagged bill or monitoring.
+**Every KPI of the blueprint carries a definition, a direction, an owner, the stage it becomes active and its source** (`RULE.SUPPORT.PRODUCT.046` · MUST · skill:spn-product/shape). The stage is alpha, beta or open. The source is the work ledger, Analytics, Payments, a CRM, a tagged bill or monitoring. The owner is a function, named on the KPI's record by `functionId`.
 
 **The stage decides what is measured and in front, not what exists** (`RULE.SUPPORT.PRODUCT.047` · MUST · skill:spn-product/shape). A KPI that is not active yet shows what it will be, such as "starts at beta, from Analytics", and is never an empty cell.
 
@@ -69,9 +69,9 @@ Write or check a product's Goals page. A purpose says where a product is going. 
 
 Start from seven areas, in the order a leader reads them: the north star, growth (reach, activation, retention, trial to paid), revenue (recurring revenue, net revenue retention, expansion, churn), efficiency (cost to serve, gross margin, value share, agent cost per value), customers (tickets per customer, time to resolve, satisfaction), delivery (lead time, releases, change failure rate, time to restore) and reliability (availability, latency, error rate). Define only what the standard measures do not cover: the measures the product adds, the events behind them, the commercial lines they divide by and the cost tags.
 
-**A product's goals are records in the workspace's goals dataset, and its Goals page shows them in a part the docs build generates from those records, never retyped** (`RULE.SUPPORT.PRODUCT.033` · MUST · skill:spn-product/shape). The workspace repository's `data/<org>-workspace` dataset holds them under the record type `WORKSPACE_GOAL`, in the shape `SPDSTWorkspaceGoal`, read through Support's dataset providers and written once. The page's kind declares the generated part, so the page's Markdown holds only the written parts, and no `:::items` or `::dataset` block is written by hand on a generated part.
+**A product's goals are records in the workspace's goals dataset, and its Goals page shows them in a part the docs build generates from those records, never retyped** (`RULE.SUPPORT.PRODUCT.033` · MUST · skill:spn-product/shape). The workspace repository's `data/datasets/<org>-org` dataset holds them under the record type `WORKSPACE_GOAL`, in the shape `SPDSTWorkspaceGoal`, read through Support's dataset providers and written once. The page's kind declares the generated part, so the page's Markdown holds only the written parts, and no `:::items` or `::dataset` block is written by hand on a generated part.
 
-A goal's record holds `node` (the product or function it sits at), `owner` (the function that answers for it), `period` (such as `2027-Q1`), `title`, `aim` and `why`, `kpis` (each with a target where a number is held), `wrongIf`, and `level` and `state` (DRAFT, ACTIVE, MET, MISSED or DROPPED).
+A goal's record holds `node` (the product or function it sits at), `functionId` (the function that answers for it, by its code), `period` (such as `2027-Q1`), `title`, `aim` and `why`, `kpis` (each with a target where a number is held), `wrongIf`, and `level` and `status` (DRAFT, ACTIVE, MET, MISSED or DROPPED).
 
 **A goal's title is a noun of one to three words, its `aim` is one sentence, and its `level` is `ORGANIZATION` or `INTERNAL`** (`RULE.SUPPORT.PRODUCT.054` · MUST · skill:spn-product/shape). A Goals page and a dashboard show the title with the aim beneath it. An INTERNAL goal never reaches the organization's dashboard.
 

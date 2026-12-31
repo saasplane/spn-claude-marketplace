@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/06-analytics/05-measures.md",
-        "seen": "789be61b"
+        "seen": "e8a66294"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/05-measures/",
-        "seen": "b718ceff"
+        "seen": "531f54cb"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/06-analytics/07-providers/",
-        "seen": "e58af636"
+        "seen": "9dce6e16"
       }
     ]
   }

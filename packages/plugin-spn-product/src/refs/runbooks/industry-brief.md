@@ -2,7 +2,7 @@
 {
   "id": "industry-brief",
   "type": "RUNBOOK",
-  "title": "Write or refresh the industry brief",
+  "title": "Industry Brief",
   "stage": "ideate",
   "owner": "spn-product",
   "version": 2,
@@ -55,14 +55,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/industry-brief.md",
         "section": null,
-        "seen": "e482d18f"
+        "seen": "41449d4b"
       }
     ]
   }
 }
 -->
 
-# Write or refresh the industry brief
+# Industry Brief
 
 `Runbook: ideate · spn-product · v1`
 

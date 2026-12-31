@@ -5,15 +5,15 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/01-product/12-readings.md",
-        "seen": "c0afa845"
+        "seen": "1731907b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/12-readings/",
-        "seen": "95cdcf38"
+        "seen": "007bad6e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
-        "seen": "ef8c506c"
+        "seen": "3e1ddaca"
       }
     ]
   }

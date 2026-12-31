@@ -9,7 +9,7 @@ description: Render a business document of a product - a pitch, a plan, a page f
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "2f05ff25"
+        "seen": "24100fd8"
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/01-product/13-documents.md",
@@ -17,7 +17,7 @@ description: Render a business document of a product - a pitch, a plan, a page f
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/13-documents/",
-        "seen": "0843c510"
+        "seen": "e145ef71"
       }
     ]
   }

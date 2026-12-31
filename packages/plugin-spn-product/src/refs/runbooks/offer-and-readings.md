@@ -2,7 +2,7 @@
 {
   "id": "offer-and-readings",
   "type": "RUNBOOK",
-  "title": "Write the offer from the readings",
+  "title": "Offer from Readings",
   "stage": "ideate",
   "owner": "spn-product",
   "version": 1,
@@ -49,14 +49,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/offer-and-readings.md",
         "section": null,
-        "seen": "f03b1844"
+        "seen": "98ec2c27"
       }
     ]
   }
 }
 -->
 
-# Write the offer from the readings
+# Offer from Readings
 
 `Runbook: ideate · spn-product · v1`
 

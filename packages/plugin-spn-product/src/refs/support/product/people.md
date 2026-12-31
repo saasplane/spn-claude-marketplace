@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/01-product/03-people.md",
-        "seen": "4227a120"
+        "seen": "4a67379c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/03-people/",
-        "seen": "86bef5f5"
+        "seen": "cac38096"
       }
     ]
   }
@@ -74,7 +74,7 @@ Three rules hold across both trees. **Down:** the catalogue and the standards ba
 
 ### What the workspace records
 
-The organization model is the records of the workspace repository's `data/datasets/<org>-org/` dataset. `workspace-person.json` gives each person an `id` that never changes beside the GitHub `login`; `workspace-function.json` is the function tree; each team in `workspace-team.json` may name `under`; a repository record in `workspace-repo.json` may list `parts`, each a module or path with its team. A goal is one record of the `WORKSPACE_GOAL` type: the node it belongs to (a product, a function or a team), its team, its owner function, the period and the date it is by, a title, the why, its KPIs each with a target, what would prove it wrong, its state (DRAFT, ACTIVE, MET, MISSED or DROPPED) and its result. The standards bars live in the organization's `data/company/bars.data.json`, one share from 0 to 1 for each of COVERAGE, TESTS, AUDIT, CODE and DOCS (defaults 0.9, 0.8, 1.0, 0.95 and 0.9); a bar not set is drawn as "No bar set", never as a failure. Each catalogue measure has a `version`, and a changed definition is a new version, so a reading made under an old one still resolves.
+The organization model is the records of the workspace repository's `data/datasets/<org>-org/` dataset. `workspace-person.json` gives each person an `id` that never changes beside the GitHub `login`; `workspace-function.json` is the function tree; each team in `workspace-team.json` may name `under`; a repository record in `workspace-repo.json` may list `parts`, each a module or path with its team. A goal is one record of the `WORKSPACE_GOAL` type: the node it belongs to (a product, a function or a team), its team, its `functionId` (the function that answers for it), the period and the date it is by, a title, the why, its KPIs each with a target, what would prove it wrong, its status (DRAFT, ACTIVE, MET, MISSED or DROPPED) and its result. The standards bars live in the organization's `data/company/bars.data.json`, one share from 0 to 1 for each of COVERAGE, TESTS, AUDIT, CODE and DOCS (defaults 0.9, 0.8, 1.0, 0.95 and 0.9); a bar not set is drawn as "No bar set", never as a failure. Each catalogue measure has a `version`, and a changed definition is a new version, so a reading made under an old one still resolves.
 
 ### Codes and time
 

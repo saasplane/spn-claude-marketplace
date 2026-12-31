@@ -2,7 +2,7 @@
 {
   "id": "review-before-build",
   "type": "RUNBOOK",
-  "title": "Review a product before Build takes it",
+  "title": "Review Before Build",
   "stage": "ideate",
   "owner": "spn-product",
   "version": 1,
@@ -49,14 +49,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/review-before-build.md",
         "section": null,
-        "seen": "c3de3f45"
+        "seen": "a15063c2"
       }
     ]
   }
 }
 -->
 
-# Review a product before Build takes it
+# Review Before Build
 
 `Runbook: ideate · spn-product · v1`
 

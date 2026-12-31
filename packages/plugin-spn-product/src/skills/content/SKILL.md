@@ -9,15 +9,15 @@ description: Write a product's words for the people outside the team - site copy
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "2f05ff25"
+        "seen": "24100fd8"
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/01-product/05-journeys.md",
-        "seen": "f907771b"
+        "seen": "5ee53a3d"
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/02-data/04-datasets.md",
-        "seen": "5f59e5db"
+        "seen": "729242a9"
       }
     ]
   }
