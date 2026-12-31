@@ -91,7 +91,8 @@ export const WORKSTREAM_TEMPLATES: Record<string, string> = {
   DELIVERY: "artifacts/workstreams/delivery-template.md", CUSTOM: "artifacts/common/custom-template.md",
 };
 
-const GUIDES = ["docs/guides/guide-template.md", "docs/guides/move-template.md", "docs/guides/test-and-verify-template.md"];
+/** The templates a guide may be written from: a task, a move to a release, and the one that says how to test and verify. */
+export const GUIDE_TEMPLATES = ["docs/guides/guide-template.md", "docs/guides/move-template.md", "docs/guides/test-and-verify-template.md"];
 
 /**
  * The templates of each items record type whose text is a written page (RULE.SUPPORT.APPS.351): its `body.md` sits in the record's folder,
@@ -99,7 +100,7 @@ const GUIDES = ["docs/guides/guide-template.md", "docs/guides/move-template.md",
  * a body does not hold, so it is read against no template here.
  */
 export const RECORD_TEMPLATES: Record<string, string[]> = {
-  "help-article": ["artifacts/help/article-template.md"], "guide-task": GUIDES, "blog-post": ["artifacts/blog/post-template.md"],
+  "help-article": ["artifacts/help/article-template.md"], "guide-task": GUIDE_TEMPLATES, "blog-post": ["artifacts/blog/post-template.md"],
   "changelog-release": ["artifacts/changelog/release-template.md"], "custom-page": [WORKSTREAM_TEMPLATES.CUSTOM], "workstreams-overview": [WORKSTREAM_TEMPLATES.OVERVIEW],
 };
 
