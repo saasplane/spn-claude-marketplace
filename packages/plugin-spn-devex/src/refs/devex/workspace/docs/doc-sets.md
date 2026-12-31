@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "5c9a61c1"
+        "seen": "4f93069d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -23,11 +23,11 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-        "seen": "54de6165"
+        "seen": "e1026cdb"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-        "seen": "6830bf00"
+        "seen": "e346e486"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/04-docs.md",
@@ -194,10 +194,10 @@ A docs tree has one pocket, `registers/`, and no artifacts seat. **A release is 
 | `01-purpose/*.md` | the Purpose pages (the book and a workspace repository only) | Purpose |
 | `03-behaviors/personas.md` | *Who it's for*: each person is an item, and each person has a page listing every promise made to them, by domain | Purpose › Who it's for |
 | `03-behaviors/README.md` | *Behaviors*: how a promise reads, the reader's parts only | Purpose |
-| `02-constructs/<area>/README.md` | the domain overview of this book | Domain |
-| `02-constructs/<area>/<domain>/README.md` | the domain overview, with no counted line for the promises: the Behaviors entry in its menu carries the link | Domain › Subdomain |
-| `02-constructs/…/NN-x.md` | the construct page, with no Behaviors section: the domain's Behaviors entry in the menu holds its promises | Domain › Subdomain › x |
-| `03-behaviors/<area>/<domain>/` | one *Behaviors* page for each domain, last in its menu: a section for each construct, and each promise drawn as an item | Domain › Subdomain |
+| `02-constructs/<domain>/README.md` | the domain overview | Domain |
+| `02-constructs/<domain>/<subdomain>/README.md` | the subdomain overview, with no counted line for the promises: the Behaviors entry in its menu carries the link | Domain › Subdomain |
+| `02-constructs/…/NN-x.md` | the construct page, with no Behaviors section: the subdomain's Behaviors entry in the menu holds its promises | Domain › Subdomain › x |
+| `03-behaviors/<domain>/<subdomain>/` | one *Behaviors* page for each subdomain, last in its menu: a section for each construct, and each promise drawn as an item | Domain › Subdomain |
 | a `CHANGELOG_RELEASE` record | one changelog page, drawn from its record by the viewer | Changelog site |
 | a move guide | on the guide site, in its Moves group | Guide site |
 | `04-capabilities/`, `registers/` | capability pages are on no docs site, they are for building; the Rules and Decisions pages are drawn from them, under Reference, by `data site refresh`: the Rules page lists every rule id the book states with its weight and one line, grouped by domain and subdomain, and the Decisions page lists every resolved row of `registers/decisions.md` | Reference › Rules, Decisions |
