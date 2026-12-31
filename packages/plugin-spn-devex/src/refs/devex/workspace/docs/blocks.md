@@ -6,12 +6,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Masthead and opening",
-        "seen": "7e989125"
+        "seen": "787679c7"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Blocks over prose",
-        "seen": "69e830c7"
+        "seen": "151e4338"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
@@ -26,7 +26,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Block type guidance",
-        "seen": "87b137fe"
+        "seen": "431a9172"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",

@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/01-common/04-site-container-kinds.md",
-        "seen": "cb238ff4"
+        "seen": "c994d8ab"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/01-standards/03-surface-catalogue/02-web/02-site-container-kinds.md",
