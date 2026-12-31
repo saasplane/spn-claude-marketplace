@@ -394,7 +394,7 @@ The acts run in 002, after 001 has made the product's repository. **Read that re
 | 4 | Its web module, and its pages designed and written | `spnutils apps scaffold kind module-web -u <code> -c <CODE> --name "<Module>"` | It pins the contract act 2 wrote |
 | 5 | Each web app the first build holds, never every app the concept names | `spnutils apps scaffold kind app-web -u <app> -c <XXXXW> --name "<App>" --categories <CATEGORY>` | The concept decides which apps exist. Scaffolding first is deciding by accident |
 | 6 | **The gate**, C.4: a person finishes each journey in the running pages | the domain plugin's run skill | No service is built before it (`RULE.DEVEX.FUNCTION.147` · MUST · skill:spn-devex/bootstrap) |
-| 7 | The module's service written, the app that mounts it, and a module only that app needs | `spnutils apps scaffold kind app-server -u api -c <XXXXS> --name "<Service>"`; `spnutils apps scaffold app-module <host app> -u <name> -c <CODE> --name "<Module>"` | The service goes behind the same client, so the pages stay. Then mount each module by one line, which no command writes: `{ moduleManager: new <CODE>RuntimeModuleManager() }` in the service's `src/index.ts`, the web module's pages in the web app's `src/modules/boot/entry/ui/components/AppRouter.tsx`, and each one's package in that app's `package.json` |
+| 7 | The module's service written, the app that mounts it, and a module only that app needs | `spnutils apps scaffold kind app-server -u api -c <XXXXS> --name "<Service>"`; `spnutils apps scaffold app-module <host app> -u <name> -c <CODE> --name "<Module>"` | The service goes behind the same client, so the pages stay. Then mount each module by one line, which no command writes: `{ moduleManager: new <CODE>RuntimeModuleManager() }` in the service's `src/index.ts`, the web module's pages in the web app's `src/modules/boot/entry/ui/components/AppRouter.tsx`, and each one's package in that app's `package.json`. Platform's own modules and its sign-in app need more: [Mounting Platform](#mounting-platform-and-its-sign-in-app) |
 | 8 | What the estate must know | `implement` in the estate repository: the legal name and country, the cloud and its home region, the platform's domain and its owner's email; then `spnutils infra validate` | These are choices and not accounts, and the layers refuse to come up while one is empty |
 | 9 | The provider keys | you name them and write each key empty; they fill the values | The provider registry fails fast at boot when a type or key is missing. A walk that ends in a running stack cannot defer this |
 | 10 | Bring the organization up, then the platform | `spnutils infra organization up --apply`, then `spnutils infra platform up <spc> --apply` | The platform layer reads what the organization layer wrote. `--plan` prints what it would do |
@@ -404,6 +404,28 @@ The acts run in 002, after 001 has made the product's repository. **Read that re
 - **A later version is a small workstream of its own.** `spnutils apps pins switch --to registry <repo>@<version>` takes it, and the changelog between the two says what a breaking change asks for. A new module of SaaS Plane arrives this way, and the partner mounts it when they want it.
 - **A fault or a wish for SaaS Plane is written where it was met**, as a suggestion on the open workstream: the package, its version, what happened and what was expected. Give the partner those words to send. Never patch an installed package.
 - **Before the first push**, release the two estate packages with `spnutils infra release <package>`, organization first, and pin them by version in place of the paths.
+
+### Mounting Platform and its sign-in app
+
+**Platform mounts only in part by command today.** The packages, the mount lines and each module's own instructions exist. The wiring around identity and access has no command and no ready package. Say this to the partner before act 7, never after.
+
+**In the service that act 7 wrote**, in this order:
+
+1. In `apps/<service>/`, `pnpm add @saasplane/module-server-iam-ts @saasplane/module-server-mdm-ts`. Identity and access needs master data beside it. Where pnpm reports a missing peer, such as `@saasplane/support-server-domain-ts`, add it the same way.
+2. In `apps/<service>/src/index.ts`, add one line each to `modules`: `{ moduleManager: new MDMRuntimeModuleManager() }` and `{ moduleManager: new IAMRuntimeModuleManager() }`, each imported from its package.
+3. Read `node_modules/@saasplane/module-server-iam-ts/README.md`, § Mount it and § Environment. It names every key: write each one empty in `apps/<service>/envs/local.env` for the partner to fill. On a machine, `<APP>_IAM_EDGE_DEBUG=true` with `<APP>_IAM_EDGE_ROUTE_DIR` stands in for the edge. Each other module of Platform is added the same way, from its own README.
+4. **Not possible by command yet.** The service that mounts identity and access must build `SPAuthProviderIAMIssuer` in its `<APP>AppManager.ts`, in place of the `SPAuthProviderDefault` the scaffold writes, with a handler that asks the mounted module. SaaS Plane's own apps also wire the platform provider there (`PlatformRuntimeModuleManager`, `preparePlatformAppConfig`). No command writes this, and no package ships a ready handler. Write it as a suggestion on the open workstream, and tell the partner that the service signs nobody in until it is done.
+5. Once the layers are up, `spnutils apps migrate up <service>` runs the migrations.
+
+**The sign-in app** is a web app of the product's own, never one installed whole:
+
+1. `spnutils apps scaffold kind app-web -u identity -c <XXXXW> --name "Identity" --categories PORTAL`
+2. In `apps/web-identity-ts/`, `pnpm add @saasplane/module-web-iam-ts @saasplane/support-web-ui-ts @saasplane/client-platform-api-ts`.
+3. Read `node_modules/@saasplane/module-web-iam-ts/README.md`, § Mount it. The sign-in routes are one set, `IAMPublicRoutes`, and only this app mounts it. The person's own pages are `IAM_WEB_UNITS`.
+4. **Not possible by command yet.** SaaS Plane's identity apps boot through `createSPWebApp` of `@saasplane/support-web-ui-ts`, and list what they mount in their own `utils/pages.ts`. The scaffold writes an app that boots another way, with its own `AppRouter.tsx`, and no command changes one into the other. Mounting the set in the scaffolded router has not been proved. Write it as a suggestion on the open workstream, and say so.
+5. In every other web app's `envs/local.env`, `VITE_AUTH_IDENTITY_URL` is the identity app's address. In the identity app it stays empty.
+
+`spnutils apps installed list` shows which of these packages the repository can reach.
 
 ### The two estate files, by level
 
