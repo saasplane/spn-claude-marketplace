@@ -97,5 +97,141 @@ ok("a kind that states no place gives none", placeOf(by("concept")) === null);
 ok("the shipped index has no two kinds that claim one path", overlaps(shippedKinds).length === 0, overlaps(shippedKinds).join("; "));
 ok("two kinds that claim one path are found", overlaps([{ ...shippedKinds[0], id: "a", paths: ["**/x/*.ts"] }, { ...shippedKinds[0], id: "b", paths: ["**/x/**/*.ts"] }]).length > 0);
 
+console.log("=== a real file and a look-alike for each row");
+// Each line: the row, a path its row holds, and a path that looks like it and is another row's, or no row's.
+const ROWS = `
+docs-seat-page          r/docs/01-purpose/01-why.md                                   r/notes/01-why.md
+workstream-order        r/data/datasets/spn-workstreams/records/workstreams-order/1-O1/brief.md   r/orders/1-O1/brief.md
+site-page               r/data/sites/x-docs/records/site-page/home/body.md            r/data/sites/x-docs/records/site-menu.json
+domain-readme           r/docs/03-behaviors/02-wsp/README.md                          r/src/wsp/README.md
+approach-page           w/.spndevex/workstreams/open/1-x/approach.html                w/site/approach.html
+arc-preview             w/.spndevex/workstreams/open/1-x/notes/N001/arc.html          w/site/arc.html
+arc-plan                w/.spndevex/workstreams/open/1-x/notes/N001/plan.md           w/site/plan.md
+runbook                 r/src/refs/runbooks/door.md                                   r/src/refs/door.md
+script                  r/scripts/counts.mjs                                          r/src/counts.mjs
+repo-manifest           r/spn.devex.repo.json                                         r/spn.json
+concept                 r/CONCEPT.md                                                  r/concepts.md
+workstream-state        w/.spndevex/workstreams/open/1-x/arcs/N001/log.jsonl          r/logs/N001/log.jsonl
+workstream-records      w/.spndevex/workstreams/open/1-x/questions.jsonl              r/src/questions.jsonl
+generated-rules         r/CLAUDE.md                                                   r/claude-notes.md
+built-dist              r/dist/cli.mjs                                                r/distance/cli.mjs
+secrets                 r/allowed-signers                                             r/signers.md
+personal-settings       w/.claude/settings.local.json                                 w/.claude/settings.json
+pipeline                r/.github/workflows/plan.yml                                  r/workflows/plan.yml
+drawn-figure            r/docs/assets/figures/027918566c93a1a0.svg                    r/docs/assets/images/units.svg
+agent-settings          r/.claude/settings.json                                       r/config/settings.json
+contract-state          r/packages/module-contract-hir-ts/src/contract/states/fee.ts  r/packages/module-contract-hir-ts/src/contract/constants.ts
+contract-service        r/src/contract/services/IUserService.ts                       r/src/app/services/UserService.ts
+contract-constants      r/src/contract/constants.ts                                   r/src/constants.ts
+server-service          r/src/app/services/HIRJobService.ts                           r/src/app/repositories/HIRJobRepository.ts
+server-repository       r/src/app/repositories/HIRJobRepository.ts                    r/src/app/entities/HIRJobEntity.ts
+server-entity           r/src/app/entities/HIRJobEntity.ts                            r/src/entities/HIRJobEntity.ts
+server-entry            r/src/entry/api/controllers/HIRJobController.ts               r/src/entry/cli/jobs.ts
+server-command-entry    r/src/entry/cli/apps.ts                                       r/src/cli/apps.ts
+migration               r/src/migrations/1780000002000-iam-org.ts                     r/src/migrations/support/hooks.ts
+migration-contribution  r/src/migrations/support/hooks.ts                             r/src/migrations/1780000002000-iam-org.ts
+web-module-page         r/packages/module-web-hir-ts/src/entry/ui/pages/JobListPage.tsx   r/packages/support-web-ds-ts/src/ui/app/DSApp.tsx
+web-hook                r/packages/module-web-crs-ts/src/entry/ui/hooks/useCourse.ts  r/packages/module-web-crs-ts/src/entry/ui/utils/course.ts
+web-menu                r/apps/web-www-ts/src/modules/boot/entry/ui/utils/nav.ts      r/packages/support-ts/src/site/nav.ts
+test-spec               r/tests/unit/coverage.spec.ts                                 r/tests/helpers/db.ts
+test-support            r/tests/helpers/db.ts                                         r/src/helpers/db.ts
+package-manifest        r/package.json                                                r/data/package.jsonc
+env-file                r/apps/web-www-ts/envs/cloud.env                              r/apps/web-www-ts/envs.md
+dataset-files           r/data/datasets/spn-org/assets.json                           r/data/assets.json
+generated-validators    r/src/contract/validators/fee.ts                              r/src/validators/fee.ts
+generated-openapi       r/packages/client-hiring-api-ts/openapi.json                  r/site/openapi.md
+app-boot                r/apps/utility-ts/src/index.ts                                r/packages/support-ts/src/index.ts
+generated-barrel        r/packages/support-ts/src/index.ts                            r/apps/utility-ts/src/index.ts
+record-unit             r/src/modules/showcase/entry/ui/pages/data/Overview.stories.tsx   r/src/modules/showcase/entry/ui/pages/data/Overview.tsx
+design-language         r/docs/specs/surface/languages/base/spdl.json                 r/docs/specs/surface/spdl.md
+web-style               r/apps/web-www-ts/src/index.css                               r/apps/web-www-ts/src/index.scss.md
+drawing                 r/docs/assets/images/docs-look-units.svg                      r/docs/assets/figures/027918566c93a1a0.svg
+estate-manifest         r/packages/infra-module-idp/spn.infra.package.json            r/packages/infra-module-idp/package.json
+estate-terraform        r/packages/infra-blueprints/src/common/tags/main.tf           r/packages/infra-blueprints/src/common/tags/main.md
+estate-test             r/packages/infra-module-idp/tests/run.sh                      r/tests/run.sh
+product-page            w/spn-workspace/docs/02-constructs/01-products/02-support.md  w/spn-workspace/docs/02-constructs/02-teams/02-support.md
+plugin-agent            r/packages/plugin-spn-devex/src/agents/spn-panel.md           r/site/agents/spn-panel.md
+plugin-skill            r/packages/plugin-spn-apps/src/skills/new/SKILL.md            r/site/skills/SKILL.md
+plugin-ref              r/packages/plugin-spn-apps/src/refs/README.md                 r/refs/README.md
+plugin-manifest         r/.claude-plugin/marketplace.json                             r/marketplace.yaml
+plugin-command          r/packages/plugin-spn-devex/src/scripts/commands/check.ts     r/src/commands/check.ts
+plugin-library          r/packages/plugin-support-lib/src/lib/runs.ts                 r/packages/support-ts/src/lib/runs.ts
+plugin-hook-wiring      r/packages/plugin-spn-apps/src/hooks/hooks.json               r/src/hooks/hooks.json
+guide-page              r/docs/05-guides/test-and-verify.md  r/docs/05-notes/test-and-verify.md
+site-files              r/data/sites/x-docs/records/site-menu.json  r/data/sites/x-docs/menu.json
+workstream-sample       w/notes/N001/samples/a.ts  w/notes/samples/a.ts
+telemetry               w/.debug/telemetry/loop.jsonl  w/telemetry/loop.jsonl
+built-artifacts         r/artifacts/generated/a.json  r/artifacts/a.json
+window-sessions         w/.debug/sessions/s1/window.json  w/sessions/s1/window.json
+machine-cache           w/.saasplane/state/a.json  w/saasplane/state/a.json
+workstream-record       r/data/datasets/spn-workstreams/records/workstreams-page/1.json  r/data/datasets/spn-org/records/workstreams-page/1.json
+test-fixture            r/tests/fixtures/a.json  r/fixtures/a.json
+workspace-state         w/.spndevex/state.json  w/state.json
+figure-spec             r/refs/app-home.dg.json  r/refs/app-home.json
+readme                  r/CHANGELOG.md  r/changes.md
+dataset-record          r/data/datasets/spn-x/records/page/1/body.md  r/data/spn-x/records/page/1/body.md
+asset                   r/data/datasets/spn-x/assets/a.csv  r/assets/a.csv
+dataset-listing         r/data/datasets/spn-x/records/hold/files.jsonl  r/records/hold/files.jsonl
+server-support          r/src/app/providers/thing.ts  r/src/providers/thing.ts
+module-wiring           r/src/ORDModule.ts  r/src/ORDThing.ts
+web-page-declaration    r/src/entry/ui/surface/pages.ts  r/src/entry/surface/pages.ts
+web-module-helper       r/src/entry/ui/utils/job.ts  r/src/entry/utils/job.ts
+web-library-helper      r/src/ui/format.ts  r/src/format.ts
+web-app-entry           r/apps/web-www-ts/index.html  r/apps/api-www-ts/index.html
+vendored                r/src/_shadcn/lib/utils.ts  r/src/shadcn/lib/utils.ts
+dataset-record-json     r/data/datasets/spn-x/records/doc.json  r/data/records/doc.json
+package-config          r/tsconfig.json  r/config.json
+package-source          r/packages/support-ts/src/site/a.ts  r/packages/other-ts/src/site/a.ts
+page-words              r/src/entry/ui/shell/rail.data.ts  r/src/shell/rail.data.ts
+showcase-unit           r/src/entry/ui/pages/a/A.samples.ts  r/src/entry/samples/A.samples.ts
+unit-example            r/src/ui/_examples/DSA.example.tsx  r/src/ui/_examples/DSA.tsx
+web-library-unit        r/src/ui/app/DSApp.tsx  r/src/app/DSApp.tsx
+surface-language-files  r/docs/specs/surface/languages/base/types.json  r/docs/specs/surface/types.json
+estate-module           r/packages/infra-module-idp/src/stack.ts  r/packages/module-idp/src/stack.ts
+estate-blueprint-asset  r/packages/infra-blueprints/src/aws/policy.json  r/packages/blueprints/src/aws/policy.json
+plugin-hook             r/packages/plugin-spn-apps/src/tiers.json  r/src/tiers.json
+plugin-test             r/packages/plugin-spn-apps/tests/run.mjs  r/packages/apps/tests/run.mjs
+plugin-provider         r/packages/plugin-spn-apps/src/providers/ts/scripts/lib/cases.ts  r/src/providers/ts/scripts/lib/cases.ts
+`.trim().split("\n").map((line) => line.trim().split(/\s+/));
+const unsampled = loadKinds().filter((one) => !ROWS.some(([id]) => id === one.id)).map((one) => one.id);
+ok("every row of the index has a sample", unsampled.length === 0, unsampled.join(" "));
+for (const [id, real, alike] of ROWS) {
+  const got = kindOf(`/${real}`)?.id, other = kindOf(`/${alike}`)?.id;
+  ok(`${id}: holds ${real.split("/").pop()} and not its look-alike`, got === id && other !== id, `real -> ${got}, look-alike -> ${other}`);
+}
+
+console.log("=== which row wins, a deeper folder, a folder no row names, a partner's row");
+const idOf = (path, kinds) => kindOf(path, kinds)?.id ?? null;
+ok("[RULE.DEVEX.AGENT.250] a folder no hand writes beats a deeper row", idOf("/r/src/contract/validators/states/a.ts") === "generated-validators" && idOf("/r/dist/src/app/services/XYService.js") === "built-dist");
+ok("[RULE.DEVEX.AGENT.250] a copied folder beats the row it was copied from", idOf("/r/src/_shadcn/lib/utils.ts") === "vendored");
+ok("[RULE.DEVEX.AGENT.250] a named file beats a folder", idOf("/r/src/modules/x/entry/ui/pages/A.stories.tsx") === "record-unit" && idOf("/r/tests/unit/app/services/XY.spec.ts") === "test-spec", `${idOf("/r/src/modules/x/entry/ui/pages/A.stories.tsx")} ${idOf("/r/tests/unit/app/services/XY.spec.ts")}`);
+ok("[RULE.DEVEX.AGENT.250] the nearest folder a row names wins", idOf("/r/apps/utility-ts/src/app/services/a.ts") === "server-service" && idOf("/r/apps/utility-ts/src/helpers/a.ts") === "package-source");
+ok("a folder deeper than a row names has that row", idOf("/r/src/contract/states/core/deep/er/order.ts") === "contract-state");
+ok("a folder no row names has none", idOf("/r/odd/place/thing.xyz") === null);
+const { partnerRows, nameFault, layoutTree, PARTNER_FILE } = await import(join(LIB, "file-kinds.ts"));
+const { mkdtempSync, writeFileSync, rmSync } = await import("node:fs");
+const { tmpdir } = await import("node:os");
+const PARTNER = mkdtempSync(join(tmpdir(), "spn-partner-"));
+writeFileSync(join(PARTNER, PARTNER_FILE), JSON.stringify({ mtype: "WORKSPACE", kinds: [{ paths: ["**/odd/**"], like: "package-source" }, { paths: ["**/x/**"], like: "no-such-kind" }, { like: "package-source" }] }));
+const theirs = partnerRows(PARTNER, loadKinds());
+ok("[RULE.DEVEX.AGENT.253] a partner's row borrows one of ours and holds their folder", idOf("/r/odd/place/thing.xyz", [...loadKinds(), ...theirs.rows]) === "package-source" && theirs.rows.length === 1, JSON.stringify(theirs.faults));
+ok("[RULE.DEVEX.AGENT.253] a row like no kind, and a row with no paths, are said", theirs.faults.length === 2, theirs.faults.join("; "));
+rmSync(PARTNER, { recursive: true, force: true });
+
+console.log("=== the name a row's pattern and export give");
+const fault = (path, text) => nameFault(kindOf(path), path, text);
+ok("[RULE.SUPPORT.APPS.237] a class file is named for its class", fault("/r/src/app/services/HIRJobService.ts", "export class HIRJobService {}\n") === null && /exports no/.test(fault("/r/src/app/services/HIRJobService.ts", "export class HIRBarService {}\n") ?? ""));
+ok("[RULE.SUPPORT.APPS.237] a helper with one class takes its name, and the well-known names stand", /HIRThing\.ts/.test(fault("/r/apps/utility-ts/src/helpers/thing.ts", "export class HIRThing {}\n") ?? "") && fault("/r/apps/utility-ts/src/helpers/utils.ts", "export const a = 1;\nexport const b = 2;\n") === null);
+ok("a pattern fault names the kind and no link", /server-service kind/.test(fault("/r/src/app/services/helper.ts") ?? "") && !/\]\(/.test(fault("/r/src/app/services/helper.ts") ?? ""));
+ok("a row that states no name claims none", fault("/r/docs/assets/images/Any Name.svg") === null);
+ok("the layout tree is drawn from the rows", layoutTree(loadKinds()).includes("server-service"));
+
+console.log("=== three past misses: the card a reviewer reads names what was missed");
+const card = (path) => cardOf(kindOf(path));
+const PAGES = "/r/apps/web-www-ts/src/modules/website/entry/ui";
+ok("[RULE.DEVEX.AGENT.255] the home page's card names the design language its order rests on", /look: the design language/.test(card(`${PAGES}/pages/home/HomePage.tsx`)));
+ok("[RULE.DEVEX.AGENT.255] a drawing's card names the page it illustrates and who sees it", /Reader: the person who sees the page/.test(card("/r/docs/assets/images/team.svg")) && /Facts: the page it illustrates/.test(card("/r/docs/assets/images/team.svg")));
+ok("[RULE.DEVEX.AGENT.255] a page title's card names its reader", /Reader: the person the app names/.test(card(`${PAGES}/pages/devex/DevexPage.tsx`)));
+
 console.log(`\n${total - failed}/${total} passed`);
 process.exit(failed ? 1 : 0);
