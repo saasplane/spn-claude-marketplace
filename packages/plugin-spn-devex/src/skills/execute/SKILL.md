@@ -13,7 +13,7 @@ description: Carry out a go. Use the moment the developer gives the go - on a wo
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "44559ba3"
+        "seen": "de3e7b17"
       }
     ]
   }
@@ -116,7 +116,7 @@ A helper told to write a page writes it by [`refs/devex/workspace/docs/writing-a
 - **A reader's document says what is built and what is planned, and never names a workstream, its number or an arc** (`RULE.DEVEX.WORKSPACE.677` · MUST · skill:spn-devex/execute)
 - **While work is under way, the agent runs the files of what it touched, and no whole tier** (`RULE.DEVEX.WORKSPACE.712` · MUST · skill:spn-devex/execute)
 - **An arc's `PROOF` row is the one place inside an arc where the whole tiers are asked for** (`RULE.DEVEX.WORKSPACE.714` · MUST · skill:spn-devex/execute)
-- **When you have said *all approved*, the agent works at full speed and misses no step, and the push gate runs the whole proof once for each head** (`RULE.DEVEX.WORKSPACE.755` · MUST · skill:spn-devex/execute)
+- **When you have said *all approved*, the agent works at full speed and misses no step, and the push gate runs the whole proof once for each head** (`RULE.DEVEX.WORKSPACE.827` · MUST · skill:spn-devex/execute)
 - **A helper does the work it is given, and nothing around it** (`RULE.DEVEX.WORKSPACE.758` · MUST · skill:spn-devex/execute)
 - **The agent stops only the programs it started, and leaves the rest running** (`RULE.DEVEX.WORKSPACE.760` · MUST · skill:spn-devex/execute)
 - **The agent does not run again what already passed on the same code** (`RULE.DEVEX.WORKSPACE.761` · MUST · skill:spn-devex/execute)
