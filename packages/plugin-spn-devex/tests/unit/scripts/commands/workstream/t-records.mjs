@@ -7,6 +7,7 @@ import { branchRepo, workspace } from "../../../../helpers/fixture.mjs";
 import { STAND_IN_BIN, cli, writeCatalogue } from "../../../../helpers/workstream-fixture.mjs";
 import { DELIVERABLE_KINDS, deciderFault, parseTold, nextId, supportAtLeast, writeWords, folderOf, isDigitId, SUPPORT_PIN } from "../../../../../src/scripts/lib/workstream-records.ts";
 import { overviewFaults } from "../../../../../src/scripts/commands/workstream/overview.ts";
+import { missingRepositories } from "../../../../../src/scripts/lib/workstream-trees.ts";
 import { pageFaults } from "../../../../../src/scripts/commands/workstream/page.ts";
 import { proofsOf } from "../../../../../src/scripts/commands/workstream/release.ts";
 
@@ -28,6 +29,18 @@ ok("[MKT.SCRIPTS.760] red: an Overview out of order, or with a heading empty, is
 ok("[MKT.SCRIPTS.760] green: a domain page reads Today, Proposed and Where it lands; a custom page needs a heading of its own",
   pageFaults("APPS", "## Today\nx\n## Proposed\n### Orders\nx\n## Where it lands\nx\n").length === 0 && pageFaults("CUSTOM", "## A study\nx\n").length === 0 && pageFaults("APPS", "## A study\nx\n").length > 0);
 ok("[RULE.DEVEX.WORKSPACE.800] red: an Overview or a domain page not written under its template's headings is refused", overviewFaults("## Why\nx\n").length > 0 && pageFaults("SURFACE", "## Today\nx\n").length > 0);
+{
+  const how = (inside) => body.replace("Pieces.", `Pieces.\n\n${inside}`);
+  const tree = (lines, lang = "tree") => `### What changes where\n\n\`\`\`${lang}\n${lines.join("\n")}\n\`\`\``;
+  const good = ["spn-foundation/   changed · its own chapter", "spn-platform-ts/", "  packages/", "    module-server-sch-ts/   new · the module", "  apps/   changed · mounted"];
+  const page = (lang) => `## Today\nx\n## Proposed\nx\n## Where it lands\nOne line.\n\n\`\`\`${lang}\nspn-hiring-ts/\n  packages/\n    index.ts  new · jobs\n\`\`\`\n`;
+  ok("[RULE.DEVEX.WORKSPACE.800] green: How holds What changes where with a folder tree, and any other heading of its own", overviewFaults(how(tree(good))).length === 0 && overviewFaults(how("### The parts\n\nx")).length === 0, overviewFaults(how(tree(good))).join("; "));
+  ok("[RULE.DEVEX.WORKSPACE.800] red: What changes where with no tree, a file, a third level, or a note that says neither new, changed nor removed is refused",
+    [how("### What changes where\n\nWords."), how(tree(["spn-a/", "  package.json   changed · x"])), how(tree(["spn-a/", "  b/", "    c/", "      d/   new · x"])), how(tree(["spn-a/   gone · x"]))].every((one) => overviewFaults(one).length === 1));
+  ok("[RULE.DEVEX.WORKSPACE.238] red: a folder tree in a text fence is refused on an Overview and on a page", /```tree/.test(overviewFaults(how(tree(good, "text"))).join()) && /```tree/.test(pageFaults("APPS", page("text")).join()));
+  ok("[RULE.DEVEX.WORKSPACE.238] green: a page's tree fence stands, and so does a text fence that is no folder tree", pageFaults("APPS", page("tree")).length === 0 && pageFaults("APPS", page("tree").replace("One line.", "```text\na record is saved\n  ↓\n```")).length === 0);
+  ok("[RULE.DEVEX.WORKSPACE.800] green: a repository the pages name and the Overview's tree misses is named", missingRepositories(how(tree(good)), [page("tree")]).join() === "spn-hiring-ts" && missingRepositories(how(tree([...good, "spn-hiring-ts/   new · jobs"])), [page("tree")]).length === 0);
+}
 {
   // The one domain template's table is what a `###` may be, so the kinds a deliverable takes are read against it, domain by domain.
   const template = readFileSync(new URL("../../../../../src/refs/devex/workspace/docs/templates/artifacts/workstreams/domain-template.md", import.meta.url), "utf8");

@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/artifacts/workstreams/workstream-template.md",
         "section": null,
-        "seen": "67f5d6d0"
+        "seen": "e01bf6e1"
       }
     ]
   },
@@ -55,15 +55,16 @@
         "heading": "How",
         "required": true,
         "source": "WRITTEN",
-        "note": "How it works: the pieces and how they fit; never the order the work lands in.",
+        "note": "Three to five lines, each a part in bold and what it is responsible for; a diagram only where how the parts talk is hard to say in words; never steps, and never the order the work lands in. Then `### What changes where`, one `tree` fence, folders only: each repository in the order a reader understands them, with one level of main folders under it, a few words after `new`, `changed` or `removed`; about 20 lines at most. Left out where the workstream changes no repository.",
         "blocks": [
           "PARAGRAPH",
           "LIST",
           "TABLE",
-          "DIAGRAM"
+          "DIAGRAM",
+          "TREE"
         ],
         "depth": {
-          "lines": 3
+          "lines": 5
         }
       },
       {
@@ -150,7 +151,22 @@
 
 ## How
 
-<!-- WRITTEN · PARAGRAPH, LIST, TABLE, DIAGRAM. How it works: the pieces and how they fit; never the order the work lands in. About 3 lines. -->
+<!-- WRITTEN · PARAGRAPH, LIST, TABLE, DIAGRAM, then the TREE below. Three to five lines, each a part in bold and what it is responsible for; a diagram only where how the parts talk is hard to say in words; never steps, and never the order the work lands in. -->
+
+### What changes where
+
+<!-- WRITTEN · TREE, one `tree` fence and never a `text` one. The whole change at a glance: every repository a page's "Where it lands" names, in the order a reader understands them. Under a repository, ONE level of main folders (docs, packages, apps, data). One level deeper only where a new package, module or app is created, naming it, or where two folders under one parent change for different reasons. Never a third level, never a file. A repository with one change is one line. About 20 lines at most: past that, merge folders before dropping a repository. A note is `new`, `changed` or `removed`, then what in a few words. When a page's "Where it lands" changes, this tree is brought in step in the same change. Leave the heading out where the workstream changes no repository.
+
+```tree
+spn-foundation/   changed · Search gets its own chapter
+spn-support-ts/
+  packages/       changed · search provider, record changes, matched words
+  docs/           changed · the search family
+spn-platform-ts/
+  packages/       new · contract, server and web for Search
+  apps/           changed · Search is mounted
+```
+-->
 
 ## Risks
 
