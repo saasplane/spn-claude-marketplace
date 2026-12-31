@@ -2,7 +2,7 @@
 {
   "id": "surface-review-walk",
   "type": "RUNBOOK",
-  "title": "Walk the pages of a running site or app",
+  "title": "Running Page Walk",
   "stage": "ideate",
   "owner": "spn-surface",
   "version": 2,
@@ -55,14 +55,14 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/runbooks/surface-review-walk.md",
         "section": null,
-        "seen": "d357ecad"
+        "seen": "bbbaa824"
       }
     ]
   }
 }
 -->
 
-# Walk the pages of a running site or app
+# Running Page Walk
 
 `Runbook: ideate · spn-surface · v2`
 
