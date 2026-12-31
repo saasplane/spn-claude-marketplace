@@ -590,7 +590,7 @@ function heldRecords(folder: string, type: string): any[] {
 
 /** The latest day a KPI holds a reading for, or null. */
 const lastKpiDay = (held: any[], kpi: string): string | null =>
-  held.filter((one) => one.kpi === kpi).map((one) => String(one.dimensions?.DAY ?? "")).filter(Boolean).sort().pop() ?? null;
+  held.filter((one) => one.kpiId === kpi).map((one) => String(one.dimensions?.DAY ?? "")).filter(Boolean).sort().pop() ?? null;
 
 // ---------------------------------------------------------------------------- what a repo holds beyond its measure
 
@@ -603,7 +603,7 @@ function releaseTagsOf(root: string): Tag[] {
   for (const row of text.split("\n")) {
     const [tag, object, peeled, date] = row.trim().split("|");
     if (!tag || !/^v\d+\.\d+\.\d+$/.test(tag) || !date) continue;
-    tags.push({ tag, commit: peeled || object, releasedAt: date });
+    tags.push({ tag, commit: peeled || object, releasedAt: new Date(date).toISOString() });
   }
   return tags.sort((a, b) => a.releasedAt.localeCompare(b.releasedAt));
 }
@@ -693,7 +693,8 @@ function run(args: string[], write: boolean): number {
   const named = words.value("repo");
   if (named !== null && !map.includes(named)) { console.error(`${named}: no product page and no active company repo record names this repo`); return 1; }
   const repos = named === null ? map : [named];
-  const at = withOffset(new Date());
+  const now = new Date();
+  const at = now.toISOString();
   const caller = git(workspace, "config", "user.name") || process.env.USER || "unknown";
   const dataCommit = git(workspace, "rev-parse", "HEAD");
   // The work readings go to the worklog where the workspace holds one, each carrying the workspace's branch and commit.
@@ -755,7 +756,7 @@ function run(args: string[], write: boolean): number {
   const unreachable = ledgerReachable(workspace) ?? (ledgerFolder === null ? "no workspace root (a folder with the workspace's `.spndevex`) above the workspace repository, so there is no ledger to read" : null);
   if (unreachable !== null || ledgerFolder === null) notes.push(`! DVX.WORK: not written; ${unreachable}`);
   else {
-    const today = at.slice(0, 10);
+    const today = withOffset(now).slice(0, 10);
     // A reading is one person's day on a workstream, a deliverable and a stage (Support's `SPDSTInsightsWorkReading`). This machine's ledger gives the signed-in
     // person's days; the shared usage log adds the other logins' days, each with the workstream and the deliverable its line names (MKT.SCRIPTS.759).
     const shared = recordsOf(ledgerFolder);
@@ -779,7 +780,7 @@ function run(args: string[], write: boolean): number {
     ];
     const bad = checkRows(kpis);
     if (bad.length) notes.push(`! KPI readings not written; ${bad[0]}`);
-    else add(KPI_READING, ...kpis.map((row) => ({ id: idOf(row.metricCode, row.dimensions.DAY), isActive: true, kpi: row.metricCode, measuredAt: at, caller, value: row.value, dimensions: { DAY: row.dimensions.DAY },
+    else add(KPI_READING, ...kpis.map((row) => ({ id: idOf(row.metricCode, row.dimensions.DAY), isActive: true, kpiId: row.metricCode, measuredAt: at, caller, value: row.value, dimensions: { DAY: row.dimensions.DAY },
       audience: audienceOf(row.metricCode), buildOrigin: null, folded: null })));
     const unread = KPI_METRICS.filter((code) => !kpis.some((row) => row.metricCode === code) && last(code) === null);
     if (unread.length) notes.push(`! KPI: no reading yet for ${unread.join(", ")}; they stay "Not measured yet"`);

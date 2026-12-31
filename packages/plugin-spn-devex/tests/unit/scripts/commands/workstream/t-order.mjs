@@ -19,7 +19,7 @@ console.log("\n=== entries name their form and why");
 ok("[MKT.SCRIPTS.755] red: an entry with no kind is refused", entryFaults({ formReason: "x" }).length > 0);
 ok("[MKT.SCRIPTS.755] red: an entry with no formReason is refused", entryFaults({ kind: "GENERATE", command: "c" }).some((f) => /formReason/.test(f)));
 ok("[MKT.SCRIPTS.755] red: a TRANSFORM with no dry-run report is refused", entryFaults({ kind: "TRANSFORM", formReason: "x", script: "s.mjs", scope: "a", inputs: ["i"] }).some((f) => /dryRunReport/.test(f)));
-ok("[MKT.SCRIPTS.755] red: a field of another kind is refused", entryFaults({ kind: "WRITTEN", formReason: "x", repo: "r", path: "p", branch: "feat/051-x", baseCommit: "abcdef1", headCommit: "abcdef2", script: "s.mjs" }).some((f) => /leaves out `script`/.test(f)));
+ok("[MKT.SCRIPTS.755] red: a field of another kind is refused", entryFaults({ kind: "WRITTEN", formReason: "x", repo: "r", path: "p", branch: "feat/051-x", baseCommit: "abcdef1", headCommit: "abcdef2", script: "s.mjs" }).some((f) => /leaves out `branch`/.test(f)));
 ok("[MKT.SCRIPTS.755] green: a PLANNED entry with its fields stands", entryFaults({ kind: "PLANNED", formReason: "one file", repo: "r", path: "p", operation: "MODIFY", reason: "why" }).length === 0);
 
 ok("[MKT.SCRIPTS.755] green: a PLANNED entry names its deliverable, and no other kind does", entryFaults({ kind: "PLANNED", formReason: "x", repo: "r", path: "p", operation: "MODIFY", reason: "why", deliverableId: "3" }).length === 0
@@ -38,15 +38,15 @@ ok("[MKT.SCRIPTS.756] red: another's order takes no write without a take", /orde
 ok("[MKT.SCRIPTS.756] green: the claimant writes", claimantFault(held, "ana") === null);
 
 console.log("\n=== REVIEW before LAND");
-const done = { proof: "p", by: "ana", at: "2026-12-28T10:00:00Z" };
+const done = { proof: "read the branch", found: "nothing wrong", by: "ana", at: "2026-12-28T10:00:00Z" };
 const wrote = stepDone(held, 1, done).order;
 ok("[MKT.SCRIPTS.757] red: LAND with REVIEW undone is refused", /REVIEW/.test(stepDone(wrote, 3, { ...done, merge: "abcdef1" }).fault ?? ""));
 const unformed = { ...wrote, patch: [{ kind: "GENERATE", formReason: "" }] };
-ok("[MKT.SCRIPTS.757] red: REVIEW refuses an entry with no form reason", /no kind or no/.test(stepDone(unformed, 2, { ...done, lens: "qa", result: "ok" }).fault ?? ""));
-ok("[MKT.SCRIPTS.757] red: REVIEW refuses an entry still PLANNED", /still PLANNED/.test(stepDone({ ...wrote, patch: [{ kind: "PLANNED", formReason: "x" }] }, 2, { ...done, lens: "qa", result: "ok" }).fault ?? ""));
-const reviewed = stepDone(wrote, 2, { ...done, by: "bo", lens: "qa", result: "found nothing" }).order;
-ok("[RULE.DEVEX.WORKSPACE.812] red: a review by the order's holder is refused", /did not do the work/.test(stepDone(wrote, 2, { ...done, lens: "qa", result: "found nothing" }).fault ?? ""));
-ok("[MKT.SCRIPTS.757] green: REVIEW records the review", reviewed.review?.lens === "QA");
+ok("[MKT.SCRIPTS.757] red: REVIEW refuses an entry with no form reason", /no kind or no/.test(stepDone(unformed, 2, { ...done, lens: "qa" }).fault ?? ""));
+ok("[MKT.SCRIPTS.757] red: REVIEW refuses an entry still PLANNED", /still PLANNED/.test(stepDone({ ...wrote, patch: [{ kind: "PLANNED", formReason: "x" }] }, 2, { ...done, lens: "qa" }).fault ?? ""));
+const reviewed = stepDone(wrote, 2, { ...done, by: "bo", lens: "qa" }).order;
+ok("[RULE.DEVEX.WORKSPACE.812] red: a review by the order's holder is refused", /did not do the work/.test(stepDone(wrote, 2, { ...done, lens: "qa" }).fault ?? ""));
+ok("[MKT.SCRIPTS.757] green: REVIEW records the review", reviewed.steps[1].lens === "QA" && reviewed.steps[1].found === "nothing wrong" && reviewed.review === undefined);
 ok("[MKT.SCRIPTS.757] red: LAND refuses a merge commit whose message is unread", /message/.test(stepDone(reviewed, 3, { ...done, merge: "abcdef1" }).fault ?? ""));
 ok("[MKT.SCRIPTS.757] red: LAND refuses a merge commit with no Order trailer", /Order: 51-x-O1/.test(stepDone(reviewed, 3, { ...done, merge: "abcdef1", message: "merge\n\nChange: 51-x-C1\n" }).fault ?? ""));
 ok("[MKT.SCRIPTS.757] red: LAND refuses a merge commit with no Change trailer", /Change: 51-x-C1/.test(trailersFault(reviewed, "merge\n\nOrder: 51-x-O1\n") ?? ""));
@@ -77,14 +77,14 @@ const appendUsage = (records, login, lines, before) => {
 const line = (at, stage, agent, model = null) => ({ at, stage, agent, ms: 1_800_000, input: 10, cacheWrite: 5, output: 7, model });
 const dayOf = (at) => at.slice(0, 10);
 const rolled = usageLines([line("2026-12-27T01:00:00Z", "build", null), line("2026-12-27T02:00:00Z", "build", "h1"), line("2026-12-28T02:00:00Z", null, null)], "ana", "IDEATE", dayOf);
-ok("[MKT.SCRIPTS.758] green: lines roll up by day and stage with hours, tokens and helper runs", rolled.length === 2 && rolled[0].agentHours === 1 && rolled[0].tokensIn === 30 && rolled[0].tokensOut === 14 && rolled[0].helperRuns === 1
+ok("[MKT.SCRIPTS.758] green: lines roll up by day and stage with hours, tokens and helper runs", rolled.length === 2 && rolled[0].agentMinutes === 60 && rolled[0].tokensIn === 30 && rolled[0].tokensOut === 14 && rolled[0].helperRuns === 1
   && rolled[1].stage === "IDEATE", JSON.stringify(rolled));
 ok("[MKT.SCRIPTS.758] green: a line holds the contract's fields and no other, and an unpriced model's cost is a number, never null",
-  rolled.every((one) => Object.keys(one).sort().join() === "agentHours,cost,day,deliverable,helperRuns,login,order,stage,tokensIn,tokensOut,unpricedTurns,workstream") && rolled[0].cost === 0, JSON.stringify(rolled[0]));
+  rolled.every((one) => Object.keys(one).sort().join() === "agentMinutes,cost,day,deliverableId,helperRuns,login,orderId,stage,tokensIn,tokensOut,unpricedTurns,workstreamId") && rolled[0].cost.amount === 0 && rolled[0].cost.currencyCode === "USD", JSON.stringify(rolled[0]));
 const owned = (at, ws, part, model) => ({ ...line(at, "build", null, model), workstream: ws, part });
 const split = usageLines([owned("2026-12-27T01:00:00Z", "42", "42-x-O1", null), owned("2026-12-27T02:00:00Z", "42", "42-x-O1", null), owned("2026-12-27T03:00:00Z", "42", null, null), owned("2026-12-27T04:00:00Z", "7", null, null), owned("2026-12-27T05:00:00Z", "7", "12", null)], "ana", "IDEATE", dayOf);
 ok("[MKT.SCRIPTS.758] green: a day is a line for each workstream (its digit-string id), deliverable and order, with the unpriced turns counted",
-  split.length === 4 && split.some((one) => one.workstream === "42" && one.order === "42-x-O1" && one.unpricedTurns === 2 && one.cost === 0) && split.some((one) => one.workstream === "42" && one.order === null) && split.some((one) => one.workstream === "7" && one.deliverable === null) && split.some((one) => one.workstream === "7" && one.deliverable === "12"), JSON.stringify(split));
+  split.length === 4 && split.some((one) => one.workstreamId === "42" && one.orderId === "42-x-O1" && one.unpricedTurns === 2 && one.cost.amount === 0) && split.some((one) => one.workstreamId === "42" && one.orderId === null) && split.some((one) => one.workstreamId === "7" && one.deliverableId === null) && split.some((one) => one.workstreamId === "7" && one.deliverableId === "12"), JSON.stringify(split));
 const splitRoot = workspace("order-usage-split");
 const splitRecords = join(splitRoot, "data", "records");
 mkdirSync(splitRecords, { recursive: true });
@@ -95,7 +95,7 @@ const olderRoot = workspace("order-usage-older");
 const olderRecords = join(olderRoot, "data", "records");
 mkdirSync(join(olderRecords, "workstreams-usage"), { recursive: true });
 writeFileSync(join(olderRoot, "data", "definitions.json"), "[]");
-const whole = { day: "2026-12-27", login: "ana", stage: "BUILD", agentHours: 2, tokensIn: 60, tokensOut: 28, cost: 0, helperRuns: 0 };
+const whole = { day: "2026-12-27", login: "ana", stage: "BUILD", agentMinutes: 120, tokensIn: 60, tokensOut: 28, cost: { amount: 0, currencyCode: "USD" }, helperRuns: 0 };
 writeFileSync(usageFile(olderRecords, "ana"), `${JSON.stringify(whole)}\n`);
 ok("[MKT.SCRIPTS.758] green: a day written before 30.0.1 is not counted again under its workstream", appendUsage(olderRecords, "ana", usageLines([owned("2026-12-27T01:00:00Z", "42", "42-x-O1", null), owned("2026-12-27T02:00:00Z", "42", "42-x-O1", null), owned("2026-12-27T03:00:00Z", "42", "42-x-O1", null), owned("2026-12-27T04:00:00Z", "42", "42-x-O1", null)], "ana", "IDEATE", dayOf), "2026-12-28").length === 0);
 const datasetRoot = workspace("order-usage");
@@ -108,10 +108,10 @@ ok("[MKT.SCRIPTS.758] green: today is not appended and a second append adds noth
 const outside = usageLines([{ ...line("2026-12-27T05:00:00Z", "build", null), workstream: "042-old", part: null }], "ana", "IDEATE", dayOf);
 const mixed = usageLines([{ ...line("2026-12-27T05:00:00Z", "build", null), workstream: "042-old", part: null }, owned("2026-12-27T06:00:00Z", "55", null, null)], "ana", "IDEATE", dayOf);
 ok("[MKT.SCRIPTS.758] green: a line of work outside a workstream stands beside a workstream's of the same day and stage, and neither is counted twice",
-  outside[0].workstream === null && freshUsage(outside, mixed, "2026-12-28").length === 1 && freshUsage(outside, mixed, "2026-12-28")[0].workstream === "55" && freshUsage(mixed, mixed, "2026-12-28").length === 0);
+  outside[0].workstreamId === null && freshUsage(outside, mixed, "2026-12-28").length === 1 && freshUsage(outside, mixed, "2026-12-28")[0].workstreamId === "55" && freshUsage(mixed, mixed, "2026-12-28").length === 0);
 const grown = usageLines([line("2026-12-27T01:00:00Z", "build", null), line("2026-12-27T02:00:00Z", "build", "h1"), line("2026-12-27T23:00:00Z", "build", null)], "ana", "IDEATE", dayOf);
 const more = appendUsage(records0, "ana", grown, "2026-12-28");
-ok("[MKT.SCRIPTS.758] green: a turn that arrives after its day was written is appended as the difference", more.length === 1 && more[0].agentHours === 0.5 && allUsage(records0).reduce((sum, one) => sum + one.agentHours, 0) === 1.5, JSON.stringify(more));
+ok("[MKT.SCRIPTS.758] green: a turn that arrives after its day was written is appended as the difference", more.length === 1 && more[0].agentMinutes === 30 && allUsage(records0).reduce((sum, one) => sum + one.agentMinutes, 0) === 90, JSON.stringify(more));
 
 console.log("\n=== the command writes the dataset");
 {
@@ -129,9 +129,9 @@ console.log("\n=== the command writes the dataset");
   ok("[MKT.SCRIPTS.755] red: entry add with no form reason is refused and writes nothing", refused.code !== 0 && /formReason/.test(refused.out) && !read().patch, refused.out);
   const added = run("entry", "add", "51-x-O1", "--kind", "GENERATE", "--command", "build", "--form-reason", "generated");
   ok("[MKT.SCRIPTS.755] green: entry add writes the entry", added.code === 0 && read().patch.length === 1, added.out);
-  const early = run("step", "done", "51-x-O1", "3", "--proof", "p", "--merge", "abcdef1");
+  const early = run("step", "done", "51-x-O1", "3", "--proof", "merged the branch", "--found", "trailers both there", "--merge", "abcdef1");
   ok("[MKT.SCRIPTS.757] red: step done on LAND with REVIEW undone is refused", early.code !== 0 && /REVIEW/.test(early.out), early.out);
-  ok("[MKT.SCRIPTS.757] green: step done on WRITE is recorded", run("step", "done", "51-x-O1", "1", "--proof", "p").code === 0 && read().steps[0].status === "DONE");
+  ok("[MKT.SCRIPTS.757] green: step done on WRITE is recorded", run("step", "done", "51-x-O1", "1", "--proof", "wrote and read it", "--found", "nothing wrong").code === 0 && read().steps[0].status === "DONE");
 
   const report = join(root, "report.md");
   writeFileSync(report, "---\npart: \"51-x-O1\"\noutcome: \"landed\"\nproof: \"unit green\"\ncommits: [\"abcdef1\"]\nfollowUps: []\nunnamed: [\"the Offers construct\"]\n---\n# Report\n");
@@ -165,14 +165,14 @@ console.log("\n=== an order reads each file's row");
   const read = () => JSON.parse(readFileSync(join(records, "workstreams-order", "51-x-O1.json"), "utf8"));
   run("claim", "51-x-O1");
   const PAGE = "packages/module-web-ord-ts/src/entry/ui/pages/OrderListPage.tsx";
-  const added = run("entry", "add", "51-x-O1", "--kind", "WRITTEN", "--repo", "shop", "--path", PAGE, "--branch", "feat/051-x", "--base", "abcdef1", "--head", "abcdef2", "--form-reason", "one page");
+  const added = run("entry", "add", "51-x-O1", "--kind", "WRITTEN", "--repo", "shop", "--path", PAGE, "--form-reason", "one page");
   console.log(added.out);
   ok("[RULE.DEVEX.AGENT.254] entry add prints the file's kind, its reader and a companion the order does not hold", added.code === 0 && /kind · web-module-page · checks: /.test(added.out) && /goes with, not in this order: .*test-spec/.test(added.out), added.out);
   run("brief", "51-x-O1", "--model", "sonnet", "--limits", "this repo only");
   const brief = readFileSync(join(records, "workstreams-order", "51-x-O1", "brief.md"), "utf8");
   console.log(brief);
   ok("[RULE.DEVEX.AGENT.254] the brief carries the file's row and the questions", /## Files and their rows/.test(brief) && /OrderListPage\.tsx`: web-module-page/.test(brief) && /- words: do its words suit their reader\?/.test(brief), brief);
-  const review = ["step", "done", "51-x-O1", "2", "--proof", "read", "--lens", "qa", "--by", "spn-change-reviewer", "--result", "one finding"];
+  const review = ["step", "done", "51-x-O1", "2", "--proof", "read every file", "--lens", "qa", "--by", "spn-change-reviewer", "--found", "one finding"];
   const none = run(...review);
   ok("[RULE.DEVEX.AGENT.254] red: a REVIEW step with no answers is refused and shows the form", none.code !== 0 && /--review/.test(none.out) && /## shop:/.test(none.out) && read().steps[1].status === "TODO", none.out);
   const file = join(root, "review.md");
@@ -182,7 +182,7 @@ console.log("\n=== an order reads each file's row");
   ok("[RULE.DEVEX.AGENT.254] red: a finding with no answer keeps the step open", open.code !== 0 && /finding with no answer/.test(open.out) && read().steps[1].status === "TODO", open.out);
   writeFileSync(file, `## shop:${PAGE}\n- place: ok\n- rules: ok\n- words: "Entity persisted" speaks to a builder → now "Order saved"\n- related: n/a\n`);
   const done = run(...review, "--review", file, "--branch", "feat/051-x", "--base", "abcdef1", "--head", "abcdef2");
-  ok("[RULE.DEVEX.AGENT.254] green: answered findings close the step and stay in the review's result", done.code === 0 && read().steps[1].status === "DONE" && /Order saved/.test(read().review.result), done.out + JSON.stringify(read().review));
+  ok("[RULE.DEVEX.AGENT.254] green: answered findings close the step and stay in the review's result", done.code === 0 && read().steps[1].status === "DONE" && /Order saved/.test(read().steps[1].found), done.out + JSON.stringify(read().steps[1]));
 }
 
 console.log("\n=== the readings come from the shared records");
@@ -190,18 +190,18 @@ console.log("\n=== the readings come from the shared records");
   const root = workspace("order-readings");
   const records = join(root, "records");
   const put = (path, body) => { mkdirSync(join(records, path, ".."), { recursive: true }); writeFileSync(join(records, path), typeof body === "string" ? body : JSON.stringify(body)); };
-  const usage = (login, extra) => JSON.stringify({ day: "2026-12-20", login, stage: "BUILD", agentHours: 1, tokensIn: 10, tokensOut: 5, cost: 0.5, helperRuns: 0, ...extra });
+  const usage = (login, extra) => JSON.stringify({ day: "2026-12-20", login, stage: "BUILD", agentMinutes: 60, tokensIn: 10, tokensOut: 5, cost: { amount: 0.5, currencyCode: "USD" }, helperRuns: 0, ...extra });
   put("workstreams-usage/ana.jsonl", `${usage("ana", {})}\n`);
-  put("workstreams-usage/bo.jsonl", `${usage("bo", { stage: "IDEATE", agentHours: 0.5, tokensIn: 1, tokensOut: 1, cost: 0 })}\n${usage("bo", { agentHours: 0.5, cost: 0.25 })}\n`);
+  put("workstreams-usage/bo.jsonl", `${usage("bo", { stage: "IDEATE", agentMinutes: 30, tokensIn: 1, tokensOut: 1, cost: { amount: 0, currencyCode: "USD" } })}\n${usage("bo", { agentMinutes: 30, cost: { amount: 0.25, currencyCode: "USD" } })}\n`);
   const readings = datasetWorkReadings(records, "2026-12-28", "ana");
   const one = (person, stage) => readings.find((r) => r.person === person && r.stage === stage);
   ok("[MKT.SCRIPTS.759] green: the other logins' days are readings of their own, naming no workstream, and the signed-in person's are left to the machine's ledger",
-    readings.length === 2 && !readings.some((r) => r.person === "ana") && one("bo", "IDEATE").agentMinutes === 30 && one("bo", "BUILD").agentMinutes === 30 && one("bo", "BUILD").workstream === null
+    readings.length === 2 && !readings.some((r) => r.person === "ana") && one("bo", "IDEATE").agentMinutes === 30 && one("bo", "BUILD").agentMinutes === 30 && one("bo", "BUILD").workstreamId === null
     && one("bo", "BUILD").id === "2026-12-20-bo-build" && one("bo", "BUILD").month === "2026-12", JSON.stringify(readings));
   ok("[MKT.SCRIPTS.759] green: a day not yet finished is no reading", datasetWorkReadings(records, "2026-12-20", null).length === 0);
-  put("workstreams-usage/bo.jsonl", `${usage("bo", {})}\n${usage("bo", { cost: 0.25 })}\n`);
+  put("workstreams-usage/bo.jsonl", `${usage("bo", {})}\n${usage("bo", { cost: { amount: 0.25, currencyCode: "USD" } })}\n`);
   const summed = datasetWorkReadings(records, "2026-12-28", "ana").find((r) => r.person === "bo");
-  ok("[MKT.SCRIPTS.759] green: two lines of one day and stage add into one reading", summed.agentMinutes === 120 && summed.tokens === 30 && summed.cost === 0.75, JSON.stringify(summed));
+  ok("[MKT.SCRIPTS.759] green: two lines of one day and stage add into one reading", summed.agentMinutes === 120 && summed.tokens === 30 && summed.cost.amount === 0.75, JSON.stringify(summed));
   const machine = machineWorkReadings([
     { metricCode: "DVX.WORK.AGENT_MINUTES", value: 45, dimensions: { DAY: "2026-12-21", WORKSTREAM: "7", STAGE: "DESIGN" }, labels: null },
     { metricCode: "DVX.WORK.TOKENS", value: 900, dimensions: { DAY: "2026-12-21", WORKSTREAM: "7", STAGE: "DESIGN" }, labels: null },
@@ -213,11 +213,11 @@ console.log("\n=== the readings come from the shared records");
     { metricCode: "DVX.WORK.AGENT_MINUTES", value: 5, dimensions: { DAY: "2026-12-21", WORKSTREAM: "55", STAGE: "BUILD", DELIVERABLE: "3" }, labels: null },
     { metricCode: "DVX.WORK.AGENT_MINUTES", value: 7, dimensions: { DAY: "2026-12-21", WORKSTREAM: "55", STAGE: "BUILD" }, labels: null },
   ], "cy");
-  ok("[MKT.SCRIPTS.759] green: this machine's days are cut by deliverable too", cut.length === 2 && cut.find((r) => r.deliverable === "3")?.agentMinutes === 5 && cut.find((r) => r.deliverable === null)?.agentMinutes === 7, JSON.stringify(cut));
+  ok("[MKT.SCRIPTS.759] green: this machine's days are cut by deliverable too", cut.length === 2 && cut.find((r) => r.deliverableId === "3")?.agentMinutes === 5 && cut.find((r) => r.deliverableId === null)?.agentMinutes === 7, JSON.stringify(cut));
   put("workstreams-decision/1.json", { id: "1", status: "ANSWERED", decidedAt: "2026-12-10T00:00:00Z" });
-  put("workstreams-change/1.json", { id: "1", decisionIds: ["1"], foundIn: null });
+  put("workstreams-change/1.json", { id: "1", decisionIds: ["1"], foundIn: null, releaseId: "1" });
   put("workstreams-change/2.json", { id: "2", decisionIds: [], foundIn: "1" });
-  put("workstreams-release/1.json", { id: "1", status: "SHIPPED", shippedAt: "2026-12-14T00:00:00Z", changeIds: ["1"], versions: [{ repo: "spn-x", version: "1.0.0" }] });
+  put("workstreams-release/1.json", { id: "1", status: "SHIPPED", shippedAt: "2026-12-14T00:00:00Z", versions: [{ repo: "spn-x", version: "1.0.0" }] });
   const delivery = datasetDeliveryRows(records);
   ok("[MKT.SCRIPTS.759] green: lead time and a failed release come from the shipped release's records",
     delivery.find((r) => r.metricCode === "DVX.DELIVERY.LEAD_TIME")?.value === 4 && delivery.find((r) => r.metricCode === "DVX.DELIVERY.FAILED_RELEASES")?.value === 1, JSON.stringify(delivery));

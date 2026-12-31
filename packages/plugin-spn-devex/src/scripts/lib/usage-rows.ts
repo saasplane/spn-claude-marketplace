@@ -8,7 +8,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { LEDGER_METRICS, type LedgerRow } from "./work-ledger.ts";
-import { allUsage } from "./order-records.ts";
+import { allUsage, type Money, usd } from "./order-records.ts";
 
 const [, AGENT_MINUTES, TOKENS, COST] = LEDGER_METRICS;
 
@@ -17,15 +17,15 @@ export const numberOf = (id: string): string => String(Number(id.split("-")[0]))
 
 /** One day of one person's agent work on a workstream at a stage: the record of the Insights dataset's `INSIGHTS_WORK_READING` (Support's `SPDSTInsightsWorkReading`). */
 export type WorkReading = {
-  id: string; isActive: true; month: string; on: string; person: string; workstream: string | null; arc: string | null; deliverable: string | null; stage: string | null;
-  agentMinutes: number; tokens: number; cost: number | null;
+  id: string; isActive: true; month: string; on: string; person: string; workstreamId: string | null; deliverableId: string | null; stage: string | null;
+  agentMinutes: number; tokens: number; cost: Money | null;
 };
 
 const READING_STAGES: readonly string[] = ["IDEATE", "DESIGN", "BUILD", "TEST", "DELIVER", "MEASURE", "OPERATE"];
 
-/** The id of a reading: `<on>-<person>-<workstream>-<arc>-<deliverable>-<stage>` with each part the entry has (a part it has none of is left out). */
-export const readingId = (one: Pick<WorkReading, "on" | "person" | "workstream" | "arc" | "stage"> & { deliverable?: string | null }): string =>
-  [one.on, one.person, one.workstream, one.arc, one.deliverable, one.stage?.toLowerCase()].filter((part) => part !== null && part !== undefined && part !== "").join("-");
+/** The id of a reading: `<on>-<person>-<workstream>-<deliverable>-<stage>` with each part the entry has (a part it has none of is left out). */
+export const readingId = (one: Pick<WorkReading, "on" | "person" | "workstreamId" | "stage"> & { deliverableId?: string | null }): string =>
+  [one.on, one.person, one.workstreamId, one.deliverableId, one.stage?.toLowerCase()].filter((part) => part !== null && part !== undefined && part !== "").join("-");
 
 const round = (value: number, places = 2): number => Math.round(value * 10 ** places) / 10 ** places;
 
@@ -38,15 +38,15 @@ export function datasetWorkReadings(records: string, today: string, except: stri
   const sums = new Map<string, WorkReading>();
   for (const one of allUsage(records)) {
     if (one.day >= today || one.login === except) continue;
-    const entry = { on: one.day, person: one.login, workstream: one.workstream === null || one.workstream === undefined ? null : String(one.workstream), arc: null,
-      deliverable: one.deliverable ?? null, stage: READING_STAGES.includes(one.stage) ? one.stage : null };
+    const entry = { on: one.day, person: one.login, workstreamId: one.workstreamId === null || one.workstreamId === undefined ? null : String(one.workstreamId),
+      deliverableId: one.deliverableId ?? null, stage: READING_STAGES.includes(one.stage) ? one.stage : null };
     const key = readingId(entry);
     const held = sums.get(key);
     if (held) {
-      held.agentMinutes = round(held.agentMinutes + one.agentHours * 60);
+      held.agentMinutes = round(held.agentMinutes + one.agentMinutes);
       held.tokens += one.tokensIn + one.tokensOut;
-      held.cost = round((held.cost ?? 0) + one.cost, 4);
-    } else sums.set(key, { id: key, isActive: true, month: one.day.slice(0, 7), ...entry, agentMinutes: round(one.agentHours * 60), tokens: one.tokensIn + one.tokensOut, cost: one.cost });
+      held.cost = usd(round((held.cost?.amount ?? 0) + one.cost.amount, 4));
+    } else sums.set(key, { id: key, isActive: true, month: one.day.slice(0, 7), ...entry, agentMinutes: round(one.agentMinutes), tokens: one.tokensIn + one.tokensOut, cost: one.cost });
   }
   return [...sums.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
@@ -57,12 +57,12 @@ export function machineWorkReadings(rows: readonly LedgerRow[], person: string):
   for (const row of rows) {
     const { DAY, WORKSTREAM, STAGE, DELIVERABLE } = row.dimensions;
     if (![AGENT_MINUTES, TOKENS, COST].includes(row.metricCode as never)) continue;
-    const entry = { on: DAY, person, workstream: /^\d+$/.test(WORKSTREAM) ? String(Number(WORKSTREAM)) : null, arc: null, deliverable: DELIVERABLE ?? null, stage: READING_STAGES.includes(STAGE) ? STAGE : null };
+    const entry = { on: DAY, person, workstreamId: /^\d+$/.test(WORKSTREAM) ? String(Number(WORKSTREAM)) : null, deliverableId: DELIVERABLE ?? null, stage: READING_STAGES.includes(STAGE) ? STAGE : null };
     const key = readingId(entry);
     const held = sums.get(key) ?? { id: key, isActive: true as const, month: DAY.slice(0, 7), ...entry, agentMinutes: 0, tokens: 0, cost: null };
     if (row.metricCode === AGENT_MINUTES) held.agentMinutes = round(row.value);
     else if (row.metricCode === TOKENS) held.tokens = Math.round(row.value);
-    else held.cost = round(row.value, 4);
+    else held.cost = usd(round(row.value, 4));
     sums.set(key, held);
   }
   return [...sums.values()].sort((a, b) => a.id.localeCompare(b.id));
@@ -90,7 +90,7 @@ export function datasetDeliveryRows(records: string): DeliveryRow[] {
   const failedIds = new Set([...changes.values()].map((one) => one.foundIn).filter(Boolean));
   for (const release of releases) {
     const repos: string[] = (release.versions ?? []).map((one: { repo: string }) => one.repo);
-    for (const id of release.changeIds ?? []) {
+    for (const id of [...changes.values()].filter((one) => one.releaseId === release.id).map((one) => one.id)) {
       const said = ((changes.get(id)?.decisionIds ?? []) as string[]).map((d) => decisions.get(d)).filter((d) => d?.status === "ANSWERED" && d.decidedAt).map((d) => new Date(d.decidedAt).getTime());
       if (!said.length) continue;
       const lead = (new Date(release.shippedAt).getTime() - Math.min(...said)) / 86_400_000;

@@ -77,7 +77,7 @@ function add(args: string[]): number {
     id: nextId(records, "sample"), isActive: true, deliverableId: deliverable.id, decisionIds: listFrom(words.value("decision")), status: "DRAFT", landedIn: null, group,
     order: Math.max(0, ...held.map((one) => Number(one.order) || 0)) + 1, title: needed(words, "title", "what it shows"), description: words.value("description")?.trim() || null,
     keywords: listFrom(words.value("keywords")), siteType: needed(words, "site-type", "the site type it is drawn as").toUpperCase(),
-    pageType: needed(words, "page-type", "the page type it is drawn as within that site type").toUpperCase(), fields: fieldsOf(words, {}), found: null, fix: null,
+    pageType: needed(words, "page-type", "the page type it is drawn as within that site type").toUpperCase(), fields: fieldsOf(words, {}), 
   });
   save(records, "sample", sample, login, "add", { deliverable: deliverable.id }, textsOf(words));
   console.log(`ok · sample ${sample.id} · ${group} ${sample.order} · ${sample.title} · DRAFT`);

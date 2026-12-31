@@ -56,7 +56,7 @@ ok("[MKT.SCRIPTS.761] red: a decision on a workstream the dataset lacks is refus
   && ana("decision", "raise", "99", "--kind", "QUESTION", "--title", "t", "--words", "w").code !== 0);
 
 console.log("\n=== a planned change, its order and its steps");
-const asked = ana("change", "add", ws, "--words", "add the search module", "--impact", "BREAKING", "--deliverable", deliverable);
+const asked = ana("change", "add", ws, "--reach", "PRODUCT", "--words", "add the search module", "--impact", "BREAKING", "--deliverable", deliverable);
 const change = idOf(asked.out, "change");
 good("[MKT.SCRIPTS.762] green: an ask is a change before its decisions are answered", asked, () => rec("workstreams-change", change).status === "ASKED");
 good("[MKT.SCRIPTS.762] green: it is planned on the answered decision", ana("change", "state", "set", change, "PLANNED", "--decision", decision), () => rec("workstreams-change", change).status === "PLANNED");
@@ -68,14 +68,14 @@ good("[MKT.SCRIPTS.756] green: go starts before any release is approved", ana("g
 good("[MKT.SCRIPTS.756] green: the order is claimed", ana("order", "claim", order), () => rec("workstreams-change", change).status === "RUNNING");
 good("[MKT.SCRIPTS.764] green: its brief is a text of the record", ana("order", "brief", order, "--model", "sonnet", "--limits", "spn-x only"), () => /one index for each record type/.test(readFileSync(join(records, "workstreams-order", order, "brief.md"), "utf8")));
 good("[MKT.SCRIPTS.755] green: a patch entry is one the contract takes", ana("order", "entry", "add", order, "--kind", "GENERATE", "--command", "build", "--form-reason", "generated"));
-for (const n of ["1", "2"]) good(`[MKT.SCRIPTS.757] green: step ${n} is done`, ana("order", "step", "done", order, n, "--proof", "exit 0"));
+for (const n of ["1", "2"]) good(`[MKT.SCRIPTS.757] green: step ${n} is done`, ana("order", "step", "done", order, n, "--proof", "ran it, exit 0", "--found", "nothing wrong"));
 
 console.log("\n=== a review by someone who did not do the work");
-const own = ana("order", "step", "done", order, "3", "--proof", "read whole", "--lens", "architect", "--result", "nothing found");
+const own = ana("order", "step", "done", order, "3", "--proof", "read it whole", "--found", "nothing wrong", "--lens", "architect", "--result", "nothing found");
 ok("[RULE.DEVEX.WORKSPACE.812] red: the order's holder does not review it", own.code !== 0 && /did not do the work/.test(own.out), own.out);
-good("[RULE.DEVEX.WORKSPACE.812] green: another person's review is recorded by their name, its lens as the contract names it", ana("order", "step", "done", order, "3", "--proof", "read whole", "--by", "bo", "--lens", "server-dev", "--result", "nothing found"),
-  () => rec("workstreams-order", order).review.by === "bo" && rec("workstreams-order", order).review.lens === "SERVER_DEV");
-good("[MKT.SCRIPTS.757] green: the reviewed order takes its next write", ana("order", "step", "done", order, "4", "--proof", "12 passed"));
+good("[RULE.DEVEX.WORKSPACE.812] green: another person's review is recorded by their name, its lens as the contract names it", ana("order", "step", "done", order, "3", "--proof", "read it whole", "--found", "nothing wrong", "--by", "bo", "--lens", "server-dev", "--result", "nothing found"),
+  () => rec("workstreams-order", order).steps[2].by === "bo" && rec("workstreams-order", order).steps[2].lens === "SERVER_DEV");
+good("[MKT.SCRIPTS.757] green: the reviewed order takes its next write", ana("order", "step", "done", order, "4", "--proof", "ran the specs", "--found", "12 passed"));
 
 console.log("\n=== land, release, ship");
 // The merge commit stands in the workstream's worktree set, `.worktrees/001-search/`, and in no other checkout.
@@ -83,7 +83,7 @@ const set = join(root, ".worktrees", "001-search", "spn-x");
 mkdirSync(set, { recursive: true });
 git(set, "init", "-q"); git(set, "commit", "-q", "--allow-empty", "-m", `merge\n\nChange: ${change}\nOrder: ${order}`);
 const merge = git(set, "rev-parse", "HEAD");
-good("[MKT.SCRIPTS.757] green: LAND reads the merge commit from the workstream's own set, and the last step lands the change", ana("order", "step", "done", order, "5", "--proof", "merged", "--merge", merge, "--commit", `spn-x=${merge}`),
+good("[MKT.SCRIPTS.757] green: LAND reads the merge commit from the workstream's own set, and the last step lands the change", ana("order", "step", "done", order, "5", "--proof", "merged the branch", "--found", "trailers both there", "--merge", merge, "--commit", `spn-x=${merge}`),
   () => rec("workstreams-order", order).status === "LANDED" && rec("workstreams-change", change).status === "LANDED");
 good("[MKT.SCRIPTS.779] green: a fact is pinned to the set's commit", ana("fact", "add", ws, "--source", "spn-x/src/a.ts:1", "--fact", "the module has no index", "--deliverable", deliverable),
   () => { const line = JSON.parse(readFileSync(join(records, "workstreams-fact", `${ws}.jsonl`), "utf8").trim()); return merge.startsWith(line.commit) && line.id === "1"; });
@@ -110,7 +110,7 @@ console.log("\n=== the close, and the whole dataset");
 // The other person closes from the same checkout, so nothing of theirs is shared: their branch is their own.
 const foreign = cli(root, ["workstream", "close", ws], { GIT_CONFIG_GLOBAL: join(root, "gitconfig-bo"), PATH, SPN_DEVEX_NO_SHARE: "1" });
 ok("[MKT.SCRIPTS.772] red: only the owner closes", foreign.code !== 0 && /owner/.test(foreign.out), foreign.out);
-const late = ana("change", "open", ws, "--words", "rank by date", "--impact", "ADDITIVE", "--decision", decision);
+const late = ana("change", "open", ws, "--reach", "PRODUCT", "--words", "rank by date", "--impact", "ADDITIVE", "--decision", decision);
 const early = ana("close", ws);
 ok("[MKT.SCRIPTS.772] red: a planned change, and the worktree set still standing, hold the close", late.code === 0 && early.code !== 0 && /still PLANNED/.test(early.out) && /001-search/.test(early.out), early.out);
 let read = "", code = 0;

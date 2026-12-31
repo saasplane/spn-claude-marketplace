@@ -62,6 +62,30 @@ export function auditFaults(changes: any[], decisions: any[], every: { changes: 
   });
 }
 
+/** The changes that ride a release: each change holds the release it rides, and no release lists them. */
+const changesOf = (records: string, release: string): any[] => all<any>(records, "change").filter((one) => one.releaseId === release && one.isActive !== false);
+
+/** `release move`: a change that has not shipped moves to another release that has not shipped, or out of any with `none`. */
+function move(args: string[]): number {
+  const words = readWords(args, { to: VALUE });
+  const { records, login } = writer();
+  const change = read<any>(records, "change", words.paths[0] ?? "");
+  if (!change) throw new UsageFault("needs the id of a change of the dataset.");
+  if (change.status === "SHIPPED") throw new UsageFault(`change ${change.id} has shipped.`);
+  const to = words.value("to")?.trim();
+  if (!to) throw new UsageFault("needs `--to <release-id>|none`.");
+  if (to !== "none") {
+    const target = read<any>(records, "release", to);
+    if (!target || target.workstreamId !== change.workstreamId) throw new UsageFault(`finds no release \`${to}\` of workstream ${change.workstreamId}.`);
+    if (target.status !== "PLANNED") throw new UsageFault(`${target.id} is ${target.status}; a change joins a release before it is approved.`);
+  }
+  const from = change.releaseId ? read<any>(records, "release", change.releaseId) : null;
+  if (from && from.status !== "PLANNED") throw new UsageFault(`${from.id} is ${from.status}; its changes are what was approved.`);
+  save(records, "change", { ...change, releaseId: to === "none" ? null : to }, login, "moved", { from: change.releaseId, to });
+  console.log(`ok · change ${change.id} · ${to === "none" ? "rides no release" : `rides ${to}`}`);
+  return 0;
+}
+
 /** Refuses a breaking release with no note: the note holds the move its consumers make. */
 const noteFault = (changes: any[], hasNote: boolean): string | null =>
   !hasNote && changes.some((one) => one.impact === "BREAKING") ? "it breaks, and has no note: `release write <release-id> --note <file.md>` says the move its consumers make" : null;
@@ -108,10 +132,10 @@ function plan(args: string[]): number {
   const taken = changes.find((one) => one.releaseId !== null);
   if (taken) throw new UsageFault(`${taken.id} already rides ${taken.releaseId}.`);
   const open = all<any>(records, "release").filter((one) => one.workstreamId === workstream && one.status !== "SHIPPED" && one.isActive);
-  if (open.length && !(changes.every((one) => one.isFix) && open.every((one) => one.changeIds.every((id: string) => read<any>(records, "change", id)?.isFix))))
+  if (open.length && !(changes.every((one) => one.isFix) && open.every((one) => changesOf(records, one.id).every((each) => each.isFix))))
     throw new UsageFault(`${open[0].id} is still ${open[0].status}; one release is open at a time (a release of fix changes alone may ship beside it).`);
   const number = all<any>(records, "release").filter((one) => one.workstreamId === workstream).length + 1;
-  const release = { id: nextId(records, "release"), isActive: true, workstreamId: workstream, number, status: "PLANNED", changeIds: ids, versions: [], pullRequests: [], approvedBy: null, approvedAt: null,
+  const release = { id: nextId(records, "release"), isActive: true, workstreamId: workstream, number, status: "PLANNED", versions: [], packages: [], pullRequests: [], approvedBy: null, approvedAt: null,
     shippedAt: null };
   save(records, "release", release, login, "plan", { workstream }, noteOf(words));
   for (const one of changes) save(records, "change", { ...one, releaseId: release.id }, login, "rides", { release: release.id });
@@ -128,7 +152,8 @@ function approve(args: string[]): number {
   if (fault) throw new UsageFault(fault);
   if (one.status !== "PLANNED") throw new UsageFault(`${one.id} is ${one.status}.`);
   const pullRequests = mergePullRequests(one.pullRequests ?? [], pairs(words.values("pr"), "a pull request").map(({ repo, value }) => ({ repo, url: value })));
-  const changes = one.changeIds.map((id: string) => read<any>(records, "change", id)).filter(Boolean);
+  const changes = changesOf(records, one.id);
+  if (!changes.length) throw new UsageFault(`refuses the approval: no change rides ${one.id}.`);
   const audit = auditFaults(changes, all<any>(records, "decision").filter((d) => d.workstreamId === one.workstreamId),
     { changes: all<any>(records, "change").filter((c) => c.workstreamId === one.workstreamId), orders: ordersOf(records, one.workstreamId).map((id) => readOrder(records, id)).filter(Boolean) });
   if (audit.length) throw new UsageFault(`refuses the approval: the audit of the decisions ${one.id} covers finds ${audit.length} unexplained — ${audit.join("; ")}. Build, answer, park or drop each first.`);
@@ -174,7 +199,8 @@ function ship(args: string[]): number {
   const one = read<any>(records, "release", words.paths[0] ?? "");
   if (!one) throw new UsageFault("needs the id of a release.");
   if (one.status !== "APPROVED") throw new UsageFault(`${one.id} is ${one.status}; the owner approves it first.`);
-  const changes = one.changeIds.map((id: string) => read<any>(records, "change", id));
+  const changes = changesOf(records, one.id);
+  if (!changes.length) throw new UsageFault(`${one.id} carries no change.`);
   const open = changes.filter((c: any) => c.status !== "LANDED");
   if (open.length) throw new UsageFault(`${open.map((c: any) => c.id).join(", ")} ${open.length === 1 ? "is" : "are"} not LANDED; a release ships landed changes.`);
   const versions = pairs(words.values("version"), "a version").map(({ repo, value }) => ({ repo, version: value }));
@@ -196,13 +222,14 @@ function ship(args: string[]): number {
     catch { throw new UsageFault(`stopped at \`${shown(step)}\`: it failed, and ${one.id} stays APPROVED. Fix it and ship again.`); }
   }
   const { note: _note, ...release } = one;
-  save(records, "release", { ...release, status: "SHIPPED", shippedAt: new Date().toISOString(), versions, pullRequests }, login, "ship");
+  save(records, "release", { ...release, status: "SHIPPED", shippedAt: new Date().toISOString(), versions, packages: packages.map(({ repo, value }) => ({ package: repo, version: value })), pullRequests }, login, "ship");
   stampChanges(records, login, changes, proofs, pullRequests, false, "shipped", { status: "SHIPPED", releaseId: one.id });
   console.log(`ok · ${one.id} is SHIPPED · ${versions.map((v) => `${v.repo} ${v.version}`).join(", ")}`);
   return 0;
 }
 
 export const actions: Record<string, Action> = {
+  move: { describe: "move a change to another release not yet approved, or out of any", usage: "<change-id> --to <release-id>|none", run: move },
   plan: { describe: "plan a release of changes", usage: "<workstream> --change <id>[,<id>] [--note <file.md>]", run: plan },
   write: { describe: "write a release's note; one that breaks says the move its consumers make", usage: "<release-id> --note <file.md>", run: write },
   approve: { describe: "approve a planned release (the workstream's owner), with each change's proof and the release's pull requests", usage: "<release-id> --proof <change-id>=<passed>/<total>… [--pr <repo>=<url>…]", run: approve },

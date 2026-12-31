@@ -61,7 +61,7 @@ console.log("\n=== the commands write the dataset");
 
   const overview = ana("overview", "write", "51", "--goal", "Find a record fast", "--done-when", "p95 under 300 ms", "--kpis", "SRC.LATENCY", "--how", "SRC.LATENCY=A search reads one index so it answers fast", "--file", file("ov.md", body));
   ok("[MKT.SCRIPTS.760] green: overview write writes the Overview under the workstream's id, its body by reference, and one Measure", overview.code === 0
-    && rec("workstreams-overview", "51").goal === "Find a record fast" && rec("workstreams-overview", "51").body === "file:body.md" && rec("workstreams-measure", "1").kpi === "SRC.LATENCY", overview.out);
+    && rec("workstreams-overview", "51").goal === "Find a record fast" && rec("workstreams-overview", "51").body === "file:body.md" && rec("workstreams-measure", "1").kpiId === "SRC.LATENCY", overview.out);
   ok("[MKT.SCRIPTS.760] red: only the owner writes the Overview", bo("overview", "write", "51", "--goal", "g").code !== 0);
   ok("[MKT.SCRIPTS.760] red: a KPI the catalogue lacks is refused", ana("overview", "write", "51", "--kpis", "NOPE.X", "--how", "NOPE.X=A b so c").code !== 0);
 
@@ -91,14 +91,16 @@ console.log("\n=== the commands write the dataset");
   ok("[RULE.DEVEX.AGENT.242] green: each lens's finding is recorded on the decision, and an unknown lens is refused", ["architect", "server-dev", "web-dev"].every((lens) => ana("finding", "add", decId, "--lens", lens, "--words", "nothing found").code === 0)
     && ana("finding", "add", decId, "--lens", "poet", "--words", "x").code !== 0);
   ok("[MKT.SCRIPTS.761] green: the owner answers, in the decider's words", ana("decision", "answer", decId, "--words", "OpenSearch").code === 0 && rec("workstreams-decision", decId).status === "ANSWERED" && rec("workstreams-decision", decId).answer === "OpenSearch");
+  ok("[RULE.DEVEX.AGENT.242] red: an answered decision is said to need no work only with a reason of three words", ana("decision", "no-work", decId, "--reason", "fine").code !== 0 && !rec("workstreams-decision", decId).noWork);
+  ok("[RULE.DEVEX.AGENT.242] green: an answered decision that needs no work holds its reason", ana("decision", "no-work", decId, "--reason", "keeps what is there").code === 0 && rec("workstreams-decision", decId).noWork === "keeps what is there");
   const open = /Q(\d+)/.exec(ana("decision", "raise", "51", "--kind", "QUESTION", "--title", "t", "--words", "something").out)?.[1];
-  ok("[MKT.SCRIPTS.762] red: a change from an OPEN decision is refused", /only from an ANSWERED/.test(ana("change", "open", "51", "--words", "w", "--impact", "ADDITIVE", "--decision", open).out));
-  ok("[MKT.SCRIPTS.762] red: a change names its impact", ana("change", "open", "51", "--words", "w", "--decision", decId).code !== 0);
-  ok("[MKT.SCRIPTS.762] red: a change's KPIs are among its workstream's Measures", ana("change", "open", "51", "--words", "w", "--impact", "ADDITIVE", "--decision", decId, "--kpis", "SRC.OTHER").code !== 0);
+  ok("[MKT.SCRIPTS.762] red: a change from an OPEN decision is refused", /only from an ANSWERED/.test(ana("change", "open", "51", "--reach", "PRODUCT", "--words", "w", "--impact", "ADDITIVE", "--decision", open).out));
+  ok("[MKT.SCRIPTS.762] red: a change names its impact", ana("change", "open", "51", "--reach", "PRODUCT", "--words", "w", "--decision", decId).code !== 0);
+  ok("[MKT.SCRIPTS.762] red: a change's KPIs are among its workstream's Measures", ana("change", "open", "51", "--reach", "PRODUCT", "--words", "w", "--impact", "ADDITIVE", "--decision", decId, "--kpis", "SRC.OTHER").code !== 0);
   const foreignId = /Q(\d+)/.exec(ana("decision", "add", "52", "--kind", "QUESTION", "--answered", "--words", "of the other workstream").out)?.[1];
-  const other = ana("change", "open", "51", "--words", "w", "--impact", "ADDITIVE", "--decision", foreignId, "--deliverable", delId);
+  const other = ana("change", "open", "51", "--reach", "PRODUCT", "--words", "w", "--impact", "ADDITIVE", "--decision", foreignId, "--deliverable", delId);
   ok("[MKT.SCRIPTS.762] red: a change takes no decision, deliverable or release of another workstream", other.code !== 0 && /not 51's/.test(other.out), other.out);
-  const opened = ana("change", "open", "51", "--words", "add the search module", "--impact", "ADDITIVE", "--decision", decId, "--deliverable", delId, "--kpis", "SRC.LATENCY");
+  const opened = ana("change", "open", "51", "--reach", "PRODUCT", "--words", "add the search module", "--impact", "ADDITIVE", "--decision", decId, "--deliverable", delId, "--kpis", "SRC.LATENCY");
   const changeId = idOf(opened.out, "change");
   ok("[MKT.SCRIPTS.762] green: a change opens from an ANSWERED decision with its impact, no proof and no pull request yet", opened.code === 0
     && rec("workstreams-change", changeId).impact === "ADDITIVE" && rec("workstreams-change", changeId).proof === null && rec("workstreams-change", changeId).pullRequests.length === 0, opened.out);
@@ -116,7 +118,7 @@ console.log("\n=== the commands write the dataset");
   ok("[MKT.SCRIPTS.757] red: an order names its repository, a change the dataset holds and orders of its workstream", [ana("order", "add", changeId), ana("order", "add", "99", "--repo", "spn-y"), ana("order", "add", changeId, "--repo", "spn-y", "--after", "51-O9")].every((one) => one.code !== 0)
     && !existsSync(join(records, "workstreams-order", "51-O3.json")));
   const lined = ana("order", "step", "add", "51-O2", "--words", "one index for each record type", "--decision", decId);
-  ok("[RULE.DEVEX.WORKSPACE.811] green: an approved line is a step of the order, with its words and its decision, before the review", lined.code === 0 && o2().steps[1].text === `one index for each record type · decision ${decId}`
+  ok("[RULE.DEVEX.WORKSPACE.811] green: an approved line is a step of the order, with its words and its decision, before the review", lined.code === 0 && o2().steps[1].text === "one index for each record type" && o2().steps[1].decisionId === decId
     && o2().steps[1].kind === "WRITE" && o2().steps[1].status === "TODO" && o2().steps[2].kind === "REVIEW", lined.out);
   ok("[RULE.DEVEX.WORKSPACE.811] red: the same line twice, a line of an OPEN decision, and a line with no decision are refused", [[decId, "one index for each record type"], [open, "x"], ["", "x"]]
     .every(([id, said]) => ana("order", "step", "add", "51-O2", "--words", said, "--decision", id).code !== 0) && o2().steps.length === 5);
@@ -125,8 +127,8 @@ console.log("\n=== the commands write the dataset");
   ok("[RULE.DEVEX.WORKSPACE.814] red: an order is not claimed before the one it comes after has landed", early.code !== 0 && /51-O1/.test(early.out) && o2().runner === null, early.out);
   ok("[RULE.DEVEX.WORKSPACE.814] green: an order freed from the one before it is claimed", ana("order", "after", "51-O2", "--on", "none", "--words", "the index does not wait").code === 0 && ana("order", "claim", "51-O2").code === 0);
   ok("[RULE.DEVEX.WORKSPACE.811] red: a held order takes a line from its claimant only", bo("order", "step", "add", "51-O2", "--words", "y", "--decision", decId).code !== 0);
-  for (const n of [1, 2]) ana("order", "step", "done", "51-O2", String(n), "--proof", "p");
-  bo("order", "step", "done", "51-O2", "3", "--proof", "p", "--lens", "qa", "--result", "nothing found");
+  for (const n of [1, 2]) ana("order", "step", "done", "51-O2", String(n), "--proof", "wrote and read it", "--found", "nothing wrong");
+  bo("order", "step", "done", "51-O2", "3", "--proof", "read the branch", "--found", "nothing found", "--lens", "qa");
   const late = ana("order", "step", "add", "51-O2", "--words", "late", "--decision", decId);
   ok("[RULE.DEVEX.WORKSPACE.811] red: a reviewed order takes no new line, since its review did not read it", late.code !== 0 && /reviewed/.test(late.out), late.out);
 
@@ -139,16 +141,16 @@ console.log("\n=== the commands write the dataset");
   ok("[MKT.SCRIPTS.760] green: a sample lands where the real thing stands, and show lists it", ana("sample", "write", sampleId, "--status", "LANDED", "--landed-in", "spn-x:src/search.tsx").code === 0
     && /Search results · SURFACE SCREEN · LANDED · spn-x:src\/search.tsx/.test(ana("sample", "show", delId).out));
   ok("[MKT.SCRIPTS.762] red: a change, a fix and a release name a workstream the dataset holds, never an old-shape folder",
-    [ana("change", "open", "042-old", "--words", "w", "--impact", "ADDITIVE", "--decision", decId), ana("change", "fix", "042-old", "--deliverable", delId, "--words", "w", "--impact", "ADDITIVE"), ana("release", "plan", "042-old", "--change", changeId)]
+    [ana("change", "open", "042-old", "--reach", "PRODUCT", "--words", "w", "--impact", "ADDITIVE", "--decision", decId), ana("change", "fix", "042-old", "--deliverable", delId, "--words", "w", "--impact", "ADDITIVE"), ana("release", "plan", "042-old", "--change", changeId)]
       .every((one) => one.code !== 0 && /old shape/.test(one.out)));
   const merged = join(root, "spn-x");
   mkdirSync(merged, { recursive: true });
   execFileSync("git", ["-C", merged, "init", "-q"]);
   execFileSync("git", ["-C", merged, "-c", "user.email=a@b.c", "-c", "user.name=a", "commit", "-q", "--allow-empty", "-m", `merge\n\nChange: ${fixId}\nOrder: 51-O1`]);
   const merge = execFileSync("git", ["-C", merged, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-  const done = (n, ...more) => ana("order", "step", "done", "51-O1", String(n), "--proof", "p", ...more);
+  const done = (n, ...more) => ana("order", "step", "done", "51-O1", String(n), "--proof", "wrote and read it", "--found", "nothing wrong", ...more);
   ana("order", "claim", "51-O1");
-  done(1); done(2, "--by", "spn-change-reviewer", "--lens", "qa", "--result", "nothing found");
+  done(1); done(2, "--by", "spn-change-reviewer", "--lens", "qa", "--found", "nothing found");
   const midway = done(4, "--merge", merge);
   ok("[MKT.SCRIPTS.757] red: a change is not LANDED while a step of its order is open", midway.code === 0 && rec("workstreams-order", "51-O1").status === "RUNNING" && rec("workstreams-change", fixId).status === "RUNNING", midway.out);
   const last = done(3);

@@ -131,7 +131,7 @@ function add(args: string[]): number {
   if (!supportAtLeast(30, 0, 1)) throw new UsageFault(`the correction record type arrives with Support 30.0.1, and nothing is written until the plugin pins it (it pins ${SUPPORT_PIN}).`);
   const { records, login } = writer();
   if (!all(records, "workstream").some((one: { id: string }) => one.id === workstream)) throw new UsageFault(`finds no workstream \`${workstream}\` in the dataset.`);
-  const [id] = appendLog(records, "correction", [{ v: RECORD_VERSION, workstreamId: workstream, said, answeredBy: by.toUpperCase(), ref, work, decisionId: words.value("decision"), owner: owner ?? null, reason: reason ?? null,
+  const [id] = appendLog(records, "correction", [{ workstreamId: workstream, said, answeredBy: by.toUpperCase(), ref, work, decisionId: words.value("decision"), ownerPath: owner ?? null, reason: reason ?? null,
     scope: scope ?? null, strength: strength ?? null, breaks: breaks ? breaks.split(",").map((one) => one.trim()).filter(Boolean) : [], at: new Date().toISOString() }]);
   console.log(by === "none" ? `${id} · decided by nothing written · does not count` : `${id} · answered by the ${by} · counts as 1${scope === "NONE" ? ` · a decision of ${owner}, nothing suggested for the book or the plugins` : ""}`);
   return 0;

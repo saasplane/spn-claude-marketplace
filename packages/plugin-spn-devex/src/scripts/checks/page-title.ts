@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// A subsection heading is a topic name: at most five words and no comma. The sentence moves to the lead
+// A subsection heading is a topic name: at most four words and no comma. The sentence moves to the lead
 // line under it. A card keeps its question as its heading, so a heading inside `div.sds-open` is left alone.
 //
 // WHAT IT READS. The `<h3>` and `<h4>` of an `.html` write, and the `###` and `####` lines of a `.md` write,
@@ -9,13 +9,17 @@ import { readFileSync } from "node:fs";
 import { DEVEX_WORKSTREAMS } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { emit, readPayload, runAlone, type Payload, type Verdict } from "../lib/payload.ts";
 
-const MOST_WORDS = 5;
+const MOST_WORDS = 4;
 const SHOWN = 4;
 
 export function applies(path: string): boolean {
   if (!/\.(?:md|html)$/.test(path)) return false;
   return path.includes("/docs/") || path.includes("/refs/") || path.includes(`/${DEVEX_WORKSTREAMS}/`);
 }
+
+const ENTITY = /&#?\w+;/g;
+/** How many words a heading holds: a mark that stands alone, such as a middle dot or an arrow, is no word. */
+const wordsOf = (title: string): number => title.replace(ENTITY, " ").split(/\s+/).filter((word) => /[\p{L}\p{N}{]/u.test(word)).length;
 
 const plain = (html: string): string => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 
@@ -32,11 +36,11 @@ function headings(path: string, text: string): string[] {
   return found;
 }
 
-/** THE ONE READING OF RULE 451, shared by the Write/Edit hook and the page read from disk: the headings of `text` that run past five words or hold a comma. */
+/** THE ONE READING OF RULE 451, shared by the Write/Edit hook and the page read from disk: the headings of `text` that run past four words or hold a comma. */
 export function longHeadings(path: string, text: string): string[] {
   if (!applies(path)) return [];
   return headings(path, text)
-    .filter((title) => title.split(/\s+/).filter(Boolean).length > MOST_WORDS || title.includes(","));
+    .filter((title) => wordsOf(title) > MOST_WORDS || title.replace(ENTITY, " ").includes(","));
 }
 
 /** The refusal's words for the headings found, as the hook prints them. */

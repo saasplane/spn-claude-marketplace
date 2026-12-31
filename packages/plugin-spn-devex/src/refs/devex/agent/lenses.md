@@ -135,11 +135,29 @@ The lenses that sit at a partner's leadership table are read as seats, and each 
 | What is being decided | The views to start from | The skill it brings |
 | --- | --- | --- |
 | direction, boundaries, who owns what | `LEAD` · `ARCHITECT` · `PARTNER` · `PRODUCT` | `spn-devex:ideate` |
-| the shape of a contract, a name | `ARCHITECT` · `SERVER_DEV` or `WEB_DEV` · `PARTNER` | the stack's `implement` skill, such as `spn-apps:implement` |
-| how it is built and proved | `ARCHITECT` · `SERVER_DEV` · `QA` · `INFRA` · `TRUST` | the stack's `implement` skill, and `spn-devex:test` |
-| an estate: a layer, a region, a release of infrastructure | `INFRA` · `TRUST` · `ARCHITECT` | `spn-infra:implement` |
-| what a person reads or sees | `VOICE` · `UX` · `UI`, `MARKETING` on a marketing page, and `ARCHITECT` when a boundary moves | `spn-surface:design` for a page or a screen |
-| the book's prose, a document | `VOICE`, and the view that owns the chapter | the `spn-prose-rewriter` agent, for a batch of flagged paragraphs, and the `spn-block-rewriter` agent, for the form of a section's blocks (`spn-devex docs blocks units <file>`) |
+| work in one area or more | the views of each area's row below | the row's skill |
+
+### Planning by area
+
+**Work is planned by the areas its files fall in: for each, the plan says what the area's row asks, and a helper's order carries the rows of its files** (`RULE.DEVEX.AGENT.257` · MUST · check:workstream-state). The areas come from the files the change will touch, so a change that touches a page and a service gets both rows. Every plan also says who it is for: one product, or everyone. A small fix, such as a label, needs no plan.
+
+`order entry add` reads this table and adds a step for each pass the file's area owes, one for each `;` item of *Owed before ready*. A backticked span of *Its files* that holds a `/` is a path and wins over a file kind's work id.
+
+| Area | Its files | Views · skill | The plan says | Owed before ready |
+| --- | --- | --- | --- | --- |
+| **Website or marketing page** | a website app's pages, `apps/web-www-*` | `UX` `UI` `MARKETING` `VOICE` · `spn-surface:design` | who reads it; the sections in order, each with the data it reads and its rough size; the units reused and new; the main words | a copy pass by `MARKETING` and `VOICE`; a design pass by `UX` and `UI` on the built page at desktop and phone; a review run that passed |
+| **Artifact site page** | the records of a site built from data, `data/sites/` and `data/datasets/` | `VOICE` `UX` `UI` · `spn-surface:design` | the page kind; the sections in order and the records each reads | a copy pass by `VOICE`; the built page looked at against its template; a review run that passed |
+| **App screen** | an app's pages, `web-module` | `UX` `UI` `VOICE` · `spn-surface:design` | who uses it and for what task; the page kind, the sections in order and their data | a design pass by `UX` and `UI` on the built screen at desktop and phone; a copy pass by `VOICE`; every word a translate call; a review run that passed; tests once the look is confirmed |
+| **Design system unit** | the design system's units and their showcase pages, `packages/support-web-ds*/src/` | `UI` `UX` `WEB_DEV` `ARCHITECT` · `spn-surface:design` | which layer it belongs to, what it reuses, and every page and unit that reads it | a design pass by `UI` and `UX` on its showcase page; the pages that read it, checked as they now draw |
+| **Backend service** | a server's services, entries and boot, `server-app` `server-entry` | `ARCHITECT` `SERVER_DEV` `QA` `TRUST` · `spn-apps:implement` | the contract it serves; data and migration; who may call it and what is audited; what each refusal returns; the behaviour rows it proves | the contract review where the contract changed; the touched specs, run where the plan runs its tests |
+| **Contract** | the contract states, services and constants, `server-contract` | `ARCHITECT` `SERVER_DEV` `PARTNER` `TRUST` · `spn-apps:implement` | what changes in the published surface, and what it breaks; a renamed or removed name goes in the same change | the contract review, `spn-apps:review contract` |
+| **Data** | migrations and entities, `server-data` | `ARCHITECT` `SERVER_DEV` `TRUST` `DATA` · `spn-apps:implement` | the table and its migration; the cached readers to clear | the contract review where a shape a reader sees changed; the touched specs on a reset stack |
+| **Infrastructure** | estate manifests and modules, `estate` | `INFRA` `TRUST` `ARCHITECT` · `spn-infra:implement` | each choice of the declaration that changes, one line each; what the plan read back must name | the plan read back before any apply, `spn-infra:review` |
+| **Docs** | the book, a docs tree, a runbook or a concept, `doc-page` | `VOICE` and the view that owns the chapter · the `spn-prose-rewriter` agent for a batch | which page changes, and who reads it | a reader's pass over the whole file, against the readability bar |
+
+**Work is not called ready while a pass its areas owe is missing** (`RULE.DEVEX.AGENT.258` · MUST · check:workstream-state). Each pass is a step of the order, and the order does not land while one is open; dropping one needs a reason. Each pass is made once, over the whole of the work, before the reply that says ready. That reply names the passes that ran, any still open and any dropped with its reason. A change to a page's words owes its area's copy pass, read for that page's reader. A fix change owes no pass beyond the checks that run on a write.
+
+**A page a person approved is changed only where they ask** (`RULE.DEVEX.AGENT.259` · MUST · skill:spn-surface/design). A new standard or a new pass does not reopen it. What a pass finds there is said to the person, and nothing is changed until they ask.
 
 **The area a request touches brings its views and its skill before the agent answers it, in chat as well as on a card** (`RULE.DEVEX.AGENT.177` · MUST · check:prompt). The area is read from what the request names and the paths it touches: the book's prose, a stack's code, a site page, an estate, a release, a direction. The prompt check finds the area's row in the table above and names its views and its skill in the turn's context, so the agent says which views it brought, and wears or convenes them, before it settles a shape. A view is never something the developer has to ask for, and a reply that settles the design without the views its area names is sent back by the turn-end check.
 
