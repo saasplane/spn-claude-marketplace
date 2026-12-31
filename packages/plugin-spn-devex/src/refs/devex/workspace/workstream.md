@@ -19,7 +19,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "8ef623a7"
+        "seen": "d39fa2f6"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -191,8 +191,8 @@ Decide what a message asks before anything moves. **Not every message is an inst
 | --- | --- | --- |
 | **create** | a workstream, `OPEN`, or `BACKLOG` with its blocker | `workstream open` |
 | **an answer**, or **yes** to a proposal | the decision, `ANSWERED`, and the page that states it | `decision answer` |
-| **go** | the decisions they named are answered, the change opens on them and its orders may start | `change open`, `go plan`, `order claim` |
-| **approve** | the one release it names | `release approve`, then `go start` |
+| **go** | the decisions they named are answered, the change opens on them and its orders may start | `change open`, `go plan`, `go start`, `order claim` |
+| **approve** | the one release it names | `release approve`, once every change carries its proof |
 | **wait**, **stop** | the running orders, `HELD` with their words | `go hold <workstream> --reason "…"` |
 | **go on** | the held orders | `go resume <workstream>` |
 | **a change** | the decision that replaces the old one, and the orders it reaches | `decision add … --replaces` |
@@ -201,7 +201,7 @@ Decide what a message asks before anything moves. **Not every message is an inst
 | **a version** | the release's version | `release ship --version <repo>=<x.y.z>` |
 | **ship**, **close** | the release `SHIPPED`; the workstream `CLOSED` through its gate | `release ship`, `workstream close` |
 
-A go answers only what it names: words that name nothing while several things wait move nothing, and you ask which. The reply says in one line what it moved and what stays open: *the menu's release approved, building started; the question about the footer is still open.*
+A go answers only what it names: words that name nothing while several things wait move nothing, and you ask which. The reply says in one line what it moved and what stays open: *the menu's change is open and its first order runs; the question about the footer is still open.*
 
 **The developer's standing grants are acted on without asking, in every window and through every handover** (`RULE.DEVEX.WORKSPACE.425` · MUST · check:workstream-state). **Once they say go, keep going or finish, you carry the work to its end in the same turn** (`RULE.DEVEX.WORKSPACE.426` · MUST · check:workstream-state): never end a turn on a promise, a list of needs or a stop while unblocked work remains.
 
@@ -357,7 +357,7 @@ which bootstrap writes — opens all its pages at once, and none is empty.
 
 ## A card is only for what the rules leave open
 
-**Before a card or a suggestion is raised, three questions are asked** (see `refs/devex/workspace/docs/decision-cards.md`): is it already answered, is the premise true, and does the answer change what a person sees or pays for, a boundary, a promise or a real trade-off. An engineering call with a clear recommendation is the agent's, logged by `workstream decision write` and reported in one line the developer can reverse.
+**Before a card or a suggestion is raised, three questions are asked** (see `refs/devex/workspace/docs/decision-cards.md`): is it already answered, is the premise true, and does the answer change what a person sees or pays for, a boundary, a promise or a real trade-off. An engineering call with a clear recommendation is the agent's, logged by `workstream decision write` and reported in one line the developer can reverse. (🚧 `decision write` logs on an arc only: in a workstream of records write the call and its reason on the page it changes, or in what the step it settles found, `--found`.)
 
 **An answered card binds every later workstream** (`RULE.DEVEX.WORKSPACE.498` · MUST · short). Before you settle a doubt, or amend a register row to match what the code does, search the decisions already answered, in this workstream and in the closed ones, with `workstream decision list <workstream> --state answered`. An answer found there stands. Code that drifted from an answer goes back to the answer, or comes to the developer as a card that cites it. A card the developer answered once is never asked again, and never quietly undone.
 
@@ -792,7 +792,7 @@ long walk on it is slow, and what it serves is not what ships.
 
 ## Release
 
-**One release runs at a time, and the owner approves it once.** `release plan` names its changes, `release write` its note, `release approve <release>` records the approval with each change's proof and pull request, `go start <workstream>` starts it and prints the first orders, and `release ship` ships it once every change has landed. A fix may ship alone.
+**One release runs at a time, and the owner approves it once.** The orders start on the go, and the approval comes after the work: `go start <workstream>` checks the plan and prints the first orders to claim, `release plan` names the release's changes, `release write` its note, `release approve <release>` records the owner's approval with each change's proof and pull request, and `release ship` ships it once every change has landed. The approval is refused while a decision it covers is not built, parked or dropped. A fix may ship alone.
 
 **The records say who a change is for, what was dropped or replaced, and what a release shipped** (`RULE.DEVEX.WORKSPACE.826` · MUST · check:workstream-state). A change holds its `reach` and its release, or `DROPPED` with the reason (`change drop`, `change pr`). A release holds a version for each repository and package and no list of changes (`release move` while it is planned). A decision holds the option chosen (`--choice`) and the ones it replaces (`--replaces`). A day is the developer's local day, a moment is UTC, and money carries its currency.
 
