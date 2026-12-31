@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/01-tenancy/",
-        "seen": "d949b200"
+        "seen": "33ebdc6c"
       }
     ]
   }

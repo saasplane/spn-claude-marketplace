@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/03-platform/02-modules/03-notifications.md",
-        "seen": "b545e904"
+        "seen": "39064d08"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/03-notifications/",
-        "seen": "131b14b4"
+        "seen": "1ddac748"
       }
     ]
   }

@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/10-providers/ts/06-service.md",
-        "seen": "eea781b5"
+        "seen": "6ea8a385"
       }
     ]
   }
@@ -274,7 +274,7 @@ The context's accessors follow the fields: `getContextOrgType()` returns one of 
 
 **Publish after commit.** Never emit a cross-module event for work that may still roll back, and never block the request on a slow broker. The publish is kept with the transaction, done after commit and retried until it succeeds, so a broker failure delays the event and does not lose it.
 
-**The queues carry the writes a module asks for and does not wait on; a write it needs the answer of goes through the owning module's contract service.** A module that asks for a notification, an audit record or a schedule never calls that module's services to write it. It publishes a request event on a platform queue and the owning module consumes it. The producer gets fire-and-forget; the consumer owns the record.
+**The queues carry the writes a module asks for and does not wait on; a write it needs the answer of goes through the owning module's contract service.** An audit record is not one of them: it is kept in the caller's transaction and written before the commit. A module that asks for a notification or a schedule never calls that module's services to write it. It publishes a request event on a platform queue and the owning module consumes it. The producer gets fire-and-forget; the consumer owns the record.
 
 **Every request event carries a request key, and the consumer looks it up before writing.** That is what makes at-least-once delivery safe. Choose a semantic key for a once-per-fact send and a fresh identifier where each attempt is its own fact. A key that is too broad suppresses a legitimate resend; one that is too narrow double-sends on redelivery.
 

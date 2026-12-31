@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/01-core/04-data-and-trust/",
-        "seen": "617b24c6"
+        "seen": "f76c03c6"
       }
     ]
   }
@@ -99,7 +99,7 @@ Put the authorization check **before** the service runs, never after — MUST. A
 
 ## The trail is evidence, not a claim
 
-Every authorized mutation, and every attempt at one, lands on one append-only trail. Its contract has no update and no delete — a record you can edit is not evidence, it is a claim wearing the shape of one. Do not build an audit table your own module can update; write into the shared trail instead, fire-and-forget or through the idempotent queue seam.
+Every authorized mutation, and every attempt at one, lands on one append-only trail. Its contract has no update and no delete — a record you can edit is not evidence, it is a claim wearing the shape of one. Do not build an audit table your own module can update; write into the shared trail instead. Your service keeps the record in its own transaction, and it is written before the commit, so no work commits without its record.
 
 The trail exists so one sentence is always answerable from evidence rather than reconstructed after the fact: *which principal performed which action, in which organization, under which policy — and was it allowed?* Read that sentence as the acceptance test for every capability you build on this foundation.
 
@@ -202,7 +202,7 @@ A capability that ships without asking these first has its answer retrofitted un
 | If you are about to build | Stop — the platform already has it |
 | --- | --- |
 | a second permission check inside a service body, beside the declared gate | one gate, declared once on the contract service method |
-| a custom `audit_events` table your own module writes and updates | the shared append-only trail, written fire-and-forget or through the queue seam |
+| a custom `audit_events` table your own module writes and updates | the shared append-only trail, written with the work it records |
 | a home-grown "sensitivity" enum per module | `DataSensitivityType`, applied at the field |
 | a per-module retention constant | the organization's effective data policy, read fresh each time |
 | an error response that echoes an internal exception message | a disclosure-safe failure — tell the caller what to do, never what broke |

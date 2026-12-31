@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/03-platform/02-modules/",
-        "seen": "1ae41cfd"
+        "seen": "a52fab44"
       }
     ]
   }
@@ -40,7 +40,7 @@ The seven are numbered in dependency order in the foundation's own construct cha
 | Documents | Data and Trust, Tenancy (outside the set) | a file's record kept apart from its bytes, uploaded through a lifecycle that survives an interrupted transfer, and derived into variants that are generated rather than uploaded |
 | Records | Reference Data, Documents | the patterns almost every record needs — custom fields, tags, metadata, comments, attachments, activity history, per-record sharing — attached to any record by its type and its identifier, and an organization's own record types, served from its own datasets |
 | Jobs | Tenancy (outside the set) | scheduled work the platform fires on its own, delivered to one or more destinations in order, each with its own retry policy and its own recorded outcome |
-| Audit Log | Data and Trust (outside the set) | the append-only trail that proves what happened, written only through a queue seam and never editable once written |
+| Audit Log | Data and Trust (outside the set) | the append-only trail that proves what happened, written in the transaction of the work it records and never editable once written |
 
 Tenancy, Identity, Data and Trust and Surfaces are platform core, not part of this set — named here only because a module reads one of them. This ref does not restate what they are.
 
@@ -60,7 +60,7 @@ Adopting a module is not free of obligation. You inherit each one's rule the mom
 | Documents | registering a file's record before its bytes exist, never mutating it once written, and never reclassifying its access class | an interrupted upload leaves nothing to resume or clean up, and a mutated record silently repoints every reference that was checked against the old bytes |
 | Records | declaring what a record type accepts once, in the record-type registry, rather than building the opt-in per pattern | the question "does this type accept a tag" gets a different answer everywhere it is asked, and the answers drift apart |
 | Jobs | putting a destination's retry policy on the destination, not the schedule, and recording a run with a per-destination outcome for every firing | a schedule that silently stopped firing looks identical to one whose work produced nothing |
-| Audit Log | passing the actor and the organization explicitly on every write, even where no session exists behind the event, and writing only through the queue seam | the trail is missing exactly the events it exists to prove — a failed sign-in, a denied request, a scheduled task with nobody behind it |
+| Audit Log | passing the actor and the organization explicitly on every write, even where no session exists behind the event, and writing the record in the transaction of the work it records | the trail is missing exactly the events it exists to prove — a failed sign-in, a denied request, a scheduled task with nobody behind it |
 
 ## What each module requires, not just what it costs to skip
 
@@ -81,7 +81,7 @@ The table above compresses each module to one commitment. Here is what actually 
 
 **Notifications**
 - Trigger a catalog action by name. Do not compose a message at the call site.
-- A sending module hands Notifications its own group, its actions and their default emails, and Notifications applies them (`RULE.PLATFORM.MODULES.033` · MUST · skill:spn-apps/implement). Do not write Notifications' tables from a module's migration, and do not expect Notifications to seed a catalog for a product. Today the contribution type is empty and Notifications refuses anything else; the hook grows to accept a group, actions and default templates. A contribution is applied once for each module and version, so a repeat changes nothing, and a module in another service sends it through the remote-migration route, the same way for HIR, IAM, ORG and a partner's module.
+- A sending module hands Notifications its own group, its actions and their default emails, and Notifications applies them (`RULE.PLATFORM.MODULES.033` · MUST · skill:spn-apps/implement). Do not write Notifications' tables from a module's migration, and do not expect Notifications to seed a catalog for a product. The contribution, `NTFMigrationContribution`, holds `groups`, `actions` and `defaultConfigs`. A contribution is applied once for each module and version, so a repeat changes nothing, and a module in another service sends it through the remote-migration route, the same way for HIR, IAM, ORG and a partner's module.
 - A configuration is drafted, then published, and only the published version renders. Do not let a draft take effect.
 - A locked action serves the platform's own wording to everybody, and that is the owning module's decision — independent of whether an organization's category is enabled for customization at all. Do not reword a locked action because customization happens to be on.
 - Reach every channel through the vendor seam. Do not call a vendor's own library.
@@ -117,7 +117,7 @@ The table above compresses each module to one commitment. Here is what actually 
 - Carry category, severity and result, each from a closed vocabulary, so the trail can be searched rather than only archived.
 - Keep `DENIED`, `FAILURE` and `ERROR` separate. Do not collapse a refusal, an unsuccessful attempt and a platform break into one result.
 - Carry retention on the record itself. Do not compute it at read time.
-- Write only through the queue seam. Do not call the trail directly from a module just to record a side effect.
+- Record with `recordAuditLog` or `requestAuditLog` inside the service's transaction. Do not write the trail's table from a module.
 
 ## What a module leaves open to extend, and what is not open at all
 

@@ -99,7 +99,23 @@ const AUTHZ_BAD = "const E = WSPEnablementType;\nexport const WSP_AUTHZ = { list
 one("a gate member not beginning MANAGE_", {
   script: "enablement-grammar", root: tree({ [AUTHZ]: AUTHZ_BAD }),
   input: { file_path: AUTHZ, content: AUTHZ_BAD },
-  expect: "deny", says: "does not begin `MANAGE_`",
+  expect: "deny", says: "does not begin `MANAGE_` or `LIMIT_`",
+});
+
+const GATE_LIMIT = "const E = WSPEnablementType;\nexport const WSP_AUTHZ = { add: E.LIMIT_SEATS };\n";
+const GATE_CONTRIBUTIONS = "packages/module-server-prj-api/src/migrations/support/contributions.ts";
+const limitDefinition = (fieldType) => seed("WSP_LIMIT_SEATS", "    fieldType: '" + fieldType + "',\n");
+
+one("[MKT.PROVIDERS.33] a gate member LIMIT_ whose definition is a NUMBER passes", {
+  script: "enablement-grammar", root: tree({ [AUTHZ]: GATE_LIMIT, [GATE_CONTRIBUTIONS]: limitDefinition("NUMBER") }),
+  input: { file_path: AUTHZ, content: GATE_LIMIT },
+  expect: "",
+});
+
+one("[MKT.PROVIDERS.33] a gate member LIMIT_ whose definition is not a NUMBER is denied [VERB]", {
+  script: "enablement-grammar", root: tree({ [AUTHZ]: GATE_LIMIT, [GATE_CONTRIBUTIONS]: limitDefinition("BOOLEAN") }),
+  input: { file_path: AUTHZ, content: GATE_LIMIT },
+  expect: "deny", says: "its definition is not a `NUMBER`",
 });
 
 const AUTHZ_OK = "const E = WSPEnablementType;\nexport const WSP_AUTHZ = { list: E.MANAGE_CHANNELS };\n";

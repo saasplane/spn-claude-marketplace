@@ -11,6 +11,8 @@
 //   1 PREFIX    an enablement code starts with its OWNING module's prefix — `{MOD}_MANAGE_…`.
 //               A code carrying another module's prefix collides in the shared catalog.
 //   2 VERB      the code's second segment is `MANAGE` for an offer and `LIMIT` for a `NUMBER` definition.
+//               At the gate site the same holds for a member name: `LIMIT_` passes where the module's
+//               contributions define it as a `NUMBER`, or where no definition of it can be read.
 //               That position is the whole discriminator: a permission is `{MOD}_{FAMILY}_{TIER}`,
 //               so a new verb makes the two unreadable.
 //   3 NOUN      a multi-value definition is named for its OPTIONS, never its area. Name it for the
@@ -38,7 +40,7 @@
 //   hook :  enablement-grammar.ts --stdin       (PreToolUse JSON on stdin; denies with the rule named)
 //   scan :  enablement-grammar.ts <path> …      (any folder or repo; prints every finding it can see)
 
-import { basename, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import type { Payload, ToolInput, Verdict } from "../../../../../../../plugin-support-lib/src/lib/payload.ts";
 import { emit, payload, runAlone } from "../../../../../../../plugin-support-lib/src/lib/payload.ts";
 import { inComment, mask, read, resultingText } from "../../../../../../../plugin-support-lib/src/lib/source.ts";
@@ -225,7 +227,28 @@ export function seedFindings(path: string, source: string, masked: string, modul
 }
 
 /**
- * Rule 2 at the gate site — an enablement enum MEMBER begins `MANAGE_`.
+ * Whether the module's own contributions define this member as something other than a `NUMBER`.
+ *
+ * The gate table cannot say a definition's field type, so it is read from the contributions file of the same
+ * module. A definition that cannot be found there is not called wrong: a check that cannot tell allows.
+ */
+function definedWithoutNumber(path: string, member: string): boolean {
+  const source = read(join(dirname(path), "../../migrations/support/contributions.ts"));
+  if (source === null) return false;
+  const masked = mask(source);
+  for (const match of source.matchAll(CODE_DEFINITION)) {
+    if (inComment(masked, match.index)) continue;
+    if (match[1] === undefined ? match[3] !== member : !match[1].endsWith(`_${member}`)) continue;
+    const obj = enclosingObject(masked, match.index);
+    if (obj === null) continue;
+    const body = source.slice(obj[0], obj[1]);
+    if (/\borgTypes\s*:/.test(body)) return !FIELD_NUMBER.test(body);
+  }
+  return false;
+}
+
+/**
+ * Rule 2 at the gate site — an enablement enum MEMBER begins `MANAGE_`, or `LIMIT_` for a `NUMBER` definition.
  *
  * The gate table names members through an alias (`const E = WSPEnablementType`), so the aliases are
  * resolved from the file rather than assumed.
@@ -242,11 +265,15 @@ export function authzFindings(path: string, source: string, masked: string): Fin
     if (inComment(masked, match.index)) continue;
     const member = match[2];
     if (member.startsWith("MANAGE_")) continue;
+    const limit = member.startsWith("LIMIT_");
+    if (limit && !definedWithoutNumber(path, member)) continue;
     out.push(finding("VERB", [match.index, match.index + match[0].length],
-      `Enablement member \`${match[1]}.${member}\` does not begin \`MANAGE_\`, so its code ` +
-      "does not read `{MOD}_MANAGE_{NOUN}`. `MANAGE` in the second position is what tells " +
-      "an enablement from a permission (`{MOD}_{FAMILY}_{TIER}`). Rename the member and " +
-      "its code together, and fold the rename into the seed migration rather than adding one."));
+      (limit
+        ? `Enablement member \`${match[1]}.${member}\` begins \`LIMIT_\`, and its definition is not a \`NUMBER\`. `
+        : `Enablement member \`${match[1]}.${member}\` does not begin \`MANAGE_\` or \`LIMIT_\`. `) +
+      "An offer reads `{MOD}_MANAGE_{NOUN}` and a `NUMBER` limit reads `{MOD}_LIMIT_{NOUN}`: the second " +
+      "position is what tells an enablement from a permission (`{MOD}_{FAMILY}_{TIER}`). Rename the member " +
+      "and its code together, and fold the rename into the seed migration rather than adding one."));
   }
   return out;
 }
