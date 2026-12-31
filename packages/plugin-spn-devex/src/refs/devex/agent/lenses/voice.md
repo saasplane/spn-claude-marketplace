@@ -15,20 +15,20 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
-        "seen": "10d2e54c"
+        "seen": "9db9e4fd"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
-        "seen": "434635f9"
+        "seen": "618d41ef"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
-        "seen": "39ce9fdf"
+        "seen": "fcea6ec5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Masthead and opening",
-        "seen": "787679c7"
+        "seen": "016a0f07"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -38,12 +38,12 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
         "section": "Voice discipline",
-        "seen": "bfb9fe2b"
+        "seen": "ac6a51be"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
         "section": "Structure rules",
-        "seen": "1b3d580d"
+        "seen": "b3e4a200"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/01-corpus.md",
@@ -53,17 +53,17 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
         "section": "The behaviour row",
-        "seen": "d47436d3"
+        "seen": "eb9d6549"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
         "section": "Naming rules",
-        "seen": "c8b9941e"
+        "seen": "94d60173"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
         "section": "Division by domain",
-        "seen": "0a133afb"
+        "seen": "bc4839ab"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -78,7 +78,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/04-discipline.md",
         "section": "Counting discipline",
-        "seen": "04b29370"
+        "seen": "2a404c37"
       }
     ],
     "decisions": [
@@ -156,7 +156,7 @@
   - **A page speaks to you, never about "the developer".** Say *you*, *your team* or *SaaS Plane's team*, and name the role that acts when a role matters (*the architect signs off*).
   - **A reader never meets a rule id in running text.** A rule's tag stays in the source, where a check, a test and a restatement find it, and a sentence a person reads says the rule in words. A drawn page holds no rule id, except the pages that name their entries by it: Every Block and the Reference Rules and Decisions pages.
   - **A house word is explained where a page first uses it, and the list of house words is data.** *Seam*, *port*, *estate*, *lens*, *construct*, *register*, *enablement*, *seat*, *arc*, *tier*, *node* and *kind* each get a clause at first use. A new house word enters the list in the change that first uses it.
-  - **A term names its area, and a generic word is not a name** (`RULE.DEVEX.WORKSPACE.146` · MUST · short). A second word only where the first collides head-on.
+  - **A term names its domain, and a generic word is not a name** (`RULE.DEVEX.WORKSPACE.146` · MUST · short). A second word only where the first collides head-on.
   - **A construct is prose, read to Parts**: Overview, Terms, Model, Parts, Boundary, Binds; nothing but the head above the first heading; a construct types no proof.
   - **The masthead is three levels, all plain language** (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check): Title, one-sentence Description, one-paragraph Summary; a number, slogan, figure of speech or unexplained book word is a finding. On a Docs page the head is its own: eyebrow, title, one-sentence `description`, head facts (Status, Updated), the optional one-paragraph `summary`, then the facts grid, each read from the head block and never from the body; the body opens on `## Overview`, with no `# Title` line, no lead paragraph and no `For:` or `Status:` line before the first `##`. A first-time line is not a section on any page. The foundation Concept page's Title and Description are fixed (DEC.DEVEX.WORKSPACE.143), and a Title or Description that no longer covers what the page holds is a finding (`RULE.DEVEX.WORKSPACE.205` · MUST · check:doc-check).
   - **A capability page names a type and never writes it out**: it says what the type is for and keeps only the advice the code does not give; a standard's own example stands (`RULE.DEVEX.WORKSPACE.816` · MUST · skill:spn-devex/build).

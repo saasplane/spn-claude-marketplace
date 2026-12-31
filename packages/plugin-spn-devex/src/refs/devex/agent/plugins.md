@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/04-plugins.md",
-        "seen": "403323f2"
+        "seen": "395df3dc"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/04-plugins/01-plugins.md",
-        "seen": "2ab86a35"
+        "seen": "7497292d"
       }
     ]
   }
@@ -270,11 +270,11 @@ A session reads the installed cache, so changed files and unchanged behaviour is
 
 ## A release that changes how the agent proposes runs the proposal cases first
 
-**A plugins release that changes the ideate skill, the panel or the card grammar runs the fixed proposal cases first, and does not ship on a failed one** (`RULE.DEVEX.AGENT.169` · MUST · skill:spn-devex/deliver). A check can prove a card is whole, never that its options are good, so the agent's judgment is proved the way a model is: on fixed cases, each run by a fresh agent that sees only the problem and its nearest constructs. The first three are kept from 1 November 2026. A migration contribution from a service that holds IAM remotely must be answered with the framework's route beside `/remote`, the pattern that already exists. A helper that meets a name no entry holds must stop with `needs-you`, once in code and once in docs. A case that fails holds the release and names what the fresh agent proposed instead. The cases, their expected outcomes and the runner live with the plugins' tests.
+**A plugins release that changes the ideate skill, the panel or the card grammar runs the fixed proposal cases first, and does not ship on a failed one** (`RULE.DEVEX.AGENT.169` · MUST · skill:spn-devex/deliver). A check can prove a card is whole, never that its options are good, so the agent's judgment is proved the way a model is: on fixed cases, each run by a fresh agent that sees only the problem and its nearest constructs. A migration contribution from a service that holds IAM remotely must be answered with the framework's route beside `/remote`, the pattern that already exists. A helper that meets a name no entry holds must stop with `needs-you`, once in code and once in docs. A case that fails holds the release and names what the fresh agent proposed instead. The cases, their expected outcomes and the runner live with the plugins' tests.
 
 ## A release carries its migration, and a window applies what is pending first
 
-**A release that changes a shape the agent writes or keeps ships a migration** (`RULE.DEVEX.AGENT.094` · MUST · skill:spn-devex/deliver). A shape is the layout of a file the agent works with: the workstream folder, an arc's state, the approach page, a preview, a seat file, a lens. Without a migration, a workspace taking the release holds both shapes, and each old file surfaces only as a check failing in some later window. Code works the same way: a schema change ships the step that moves the existing rows, and that step runs once.
+**A release that changes a shape the agent writes or keeps ships a migration** (`RULE.DEVEX.AGENT.094` · MUST · skill:spn-devex/deliver). A shape is the layout of a file the agent works with: a workstream's records, a page, a seat file, a lens. Without a migration, a workspace taking the release holds both shapes, and each old file surfaces only as a check failing in some later window. Code works the same way: a schema change ships the step that moves the existing rows, and that step runs once.
 
 | A migration carries | Meaning |
 | --- | --- |
@@ -318,7 +318,7 @@ spn-devex plugin migration write <id>… [--steps-done]   apply and record, in i
 
 **A plugin script and its tests build a docs path through one layout module, never as a literal** (`RULE.DEVEX.AGENT.146` · GUIDE). When the docs tree moves a folder, one module changes and every script follows. A literal path breaks quietly, in whichever script nobody thought to search.
 
-**The Stop hook's `window` check offers a new window.** It reads the last call's context from the transcript. From 200k, at a clean point (no row running, no helper out, `workstream state check` whole), in any phase, it asks the turn to write every open point and offer a new window, and to tell the person in their own words why a new window helps, that the handover keeps every open point, and how to open one. The workstream chapter owns the tiers: from 200k at a clean point it offers once, and again only after another 50k; past 300k it writes the handover at the next clean point unasked; past 450k the offer is not left to a clean point (`RULE.DEVEX.AGENT.103` · MUST · check:stop). It also reads the installed spn-devex against the version the window loaded, and the presence the window-size offer reads: where they differ and the developer is `PRESENT` and has not said to stay, it asks the turn for one line offering a new window that names the version, once (`RULE.DEVEX.AGENT.103` · MUST · check:stop).
+**The Stop hook's `window` check offers a new window.** It reads the last call's context from the transcript. At this window's own clean point (no order of its own running, no helper of it out; another workstream's standing findings do not count), in any phase, it asks the turn to write every open point and offer a new window, and to tell the person in their own words why a new window helps, that the handover keeps every open point, and how to open one. The workstream chapter owns the sizes and who hears them: while the developer is `PRESENT`, one line at 200k, 300k and 400k, each once, and at 400k and past it the offer does not wait for a clean point (`RULE.DEVEX.AGENT.103` · MUST · check:stop). It also reads the installed spn-devex against the version the window loaded, and the presence the window-size offer reads: where they differ and the developer is `PRESENT` and has not said to stay, it asks the turn for one line offering a new window that names the version, once (`RULE.DEVEX.AGENT.103` · MUST · check:stop).
 
 **The PreToolUse `agent-model` check holds every launch to its model.** It refuses a launch of the Agent tool that names no model and no order names one, and a fork (`RULE.DEVEX.AGENT.104` · MUST · check:agent-model). A launch of an order on another model takes the order's `model:` line.
 
