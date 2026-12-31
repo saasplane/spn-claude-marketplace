@@ -26,7 +26,7 @@ import { basename, dirname, join, relative, resolve } from "node:path";
 import { UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { isDir, isFile, read, workspaceRoot } from "../../lib/payload.ts";
 import { capabilitiesDir, decisionsRegister, docsOf } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
-import { type Block, check, declaresASource, isEmptyStamp, headerSources, nameIndex, namedSources, parenFindings, parse, resolveSource, ruleMarks, undeclared,
+import { type Block, check, declaresASource, isEmptyStamp, headerSources, nameIndex, namedSources, parenFindings, parse, resolveSource, ruleMarks, doubledRules, undeclared,
   writeRulesIndex } from "../../lib/restates.ts";
 
 /** The build writes the rules index through this bundle, as it writes `refs/commands.md` through `cli.mjs`. */
@@ -409,6 +409,14 @@ export function main(argv: string[], root: string): number {
     console.log();
     console.log(`LEVEL       ${parens.length} parenthes(es) restate a rule other than as the book states it, field by field:`);
     for (const finding of parens) console.log(`              ${finding}`);
+  }
+
+  // AN ID GIVEN TO TWO RULES. Reported and not yet counted: the book holds some today, and counting them would refuse every release until each is renumbered.
+  const doubled = doubledRules(dirname(book));
+  if (doubled.length) {
+    console.log();
+    console.log(`DOUBLED     ${doubled.length} second statement(s) give one rule id to another rule; only the first is read (SOFT):`);
+    for (const finding of doubled) console.log(`              ${finding}`);
   }
 
   // THE CODE'S OWN HEADERS, which no run had ever read. Reported apart from a document's drift,

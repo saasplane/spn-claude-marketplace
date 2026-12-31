@@ -612,6 +612,43 @@ export function ruleMarks(workspace: string): Map<string, StatedRule> {
   return out;
 }
 
+/**
+ * ONE ID, ONE RULE. `ruleMarks` keeps the first statement of an id, so a second rule given the same id is otherwise dropped in silence. A STATEMENT is a bold sentence with the
+ * full parenthesis behind it, its level included. A parenthesis with no level or no bold sentence is a CITATION. A construct and a capability both stating a rule is how the
+ * book is written, and the same sentence twice is one rule, so two statements are one id given twice only where they sit in one repository's one seat and say different things.
+ * One line for each second statement, naming both places.
+ */
+export function doubledRules(workspace: string): string[] {
+  const first = new Map<string, Map<string, string>>();
+  const out: string[] = [];
+  const words = (sentence: string): string => sentence.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  for (const repository of readdirSync(workspace).sort()) {
+    const docs = join(workspace, repository, "docs");
+    if (!isDir(docs)) continue;
+    const walk = (dir: string): void => {
+      for (const entry of readdirSync(dir).sort()) {
+        const full = join(dir, entry);
+        if (statSync(full).isDirectory()) { walk(full); continue; }
+        if (!entry.endsWith(".md")) continue;
+        const path = full.slice(docs.length + 1);
+        for (const mark of readMarks(read(full), "book").marks) {
+          if (mark.level === null || !mark.sentence) continue;
+          const seat = `${repository}/${path.split("/")[0]}`;
+          const held = first.get(`${seat} ${mark.id}`) ?? new Map<string, string>();
+          first.set(`${seat} ${mark.id}`, held);
+          const said = words(mark.sentence);
+          if (held.has(said)) continue;
+          const at = `${repository}/docs/${path}:${mark.line}`;
+          if (held.size) out.push(`\`${mark.id}\` — stated at ${[...held.values()][0]} and again, as another rule, at ${at}`);
+          held.set(said, at);
+        }
+      }
+    };
+    walk(docs);
+  }
+  return out;
+}
+
 /** Each parenthesis in one plugin file that the book does not state, or states with another level or holder. */
 export function parenFindings(shown: string, text: string, stated: Map<string, StatedRule>): string[] {
   const { marks, faults } = readMarks(text, "ref");
