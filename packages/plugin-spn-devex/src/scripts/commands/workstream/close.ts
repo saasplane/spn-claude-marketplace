@@ -525,7 +525,7 @@ export function run(args: string[]): number {
   const target = `${workstreamsDir(root, "closed")}/${basename(ws)}`;
   const original = page ? readFileSync(page, "utf8") : null;
   if (page && original !== null) writeFileSync(page, stamped(original), "utf8");
-  const verdict = gateClose({ tool_name: "Bash", tool_input: { command: `mv '${ws}' '${target}'` }, cwd: root });
+  const verdict = gateClose({ tool_name: "Bash", tool_input: { command: `mv '${ws}' '${target}'` }, cwd: root }, { sweepsSet: true });
   if (verdict?.deny) {
     if (page && original !== null) writeFileSync(page, original, "utf8");
     console.log(verdict.deny);

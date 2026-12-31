@@ -12,6 +12,7 @@ import { existsSync, symlinkSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { WORKSTREAMS, docsOf } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { OWN_COPY, linesFor } from "../../../../../plugin-support-lib/src/lib/page-styles.ts";
+import { gateClose } from "../../../../src/scripts/checks/split-plan.ts";
 
 const HOOKS = PLUGIN;
 const SCRIPTS = resolve(HOOKS, "scripts");
@@ -277,6 +278,8 @@ const closeSet = (root, cwd = root) => {
   const [none] = closeSet(build("sp-set-none"));
   const onDisk = build("sp-set-on-disk", { extra: SET_FILES });
   const [held, said] = closeSet(onDisk);
+  // `workstream close` asks the same gate and removes a clean set itself, so for it the set is no refusal.
+  const asked = gateClose({ tool_name: "Bash", cwd: onDisk, tool_input: move(`.spndevex/${WORKSTREAMS}/open/001-a-subject`, `.spndevex/${WORKSTREAMS}/closed/`) }, { sweepsSet: true });
   // A WINDOW INSIDE THE SET STANDS ON IT AS ITS ROOT: the set holds `.spndevex` as a link to the one store.
   const within = build("sp-set-from-within", { extra: SET_FILES });
   const inSet = join(within, ".worktrees", "001-a-subject");
@@ -286,6 +289,7 @@ const closeSet = (root, cwd = root) => {
     ["no set on disk: the close goes on to the rows and passes", none === "silent", none],
     ["a set on disk refuses the close", held === "deny", held],
     ["and the refusal is the three lines, word for word", said.includes(SET_REFUSAL), said],
+    ["for the close command, which removes a clean set itself, the set is no refusal", !asked?.deny, asked?.deny ?? ""],
     ["and the gate removes nothing", existsSync(join(onDisk, ".worktrees/001-a-subject/probe-repo/README.md")), "the set was removed"],
     ["a window inside the set is refused the same way", fromSet === "deny" && saidFromSet.includes(SET_REFUSAL), `${fromSet} ${saidFromSet}`],
   ]) {
