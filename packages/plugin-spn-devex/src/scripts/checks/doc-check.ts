@@ -576,7 +576,7 @@ export function approachShape(text: string, exempt = false, closed = false): Fin
   const missing = ["why", "what", "how"].filter((s) => !heads.includes(s));
   if (missing.length)
     return [["RULE", "carries no " + missing.join(" + ") + " — this explains rather than argues, so " +
-      `it is an overview: ${POCKET.artifacts}/${VISIBILITY.public}/${ARTIFACT.docs}/<domain>/<name>${OVERVIEW_PAGE_SUFFIX} (RULE.DEVEX.WORKSPACE.102 / 040). An approach ` +
+      `it is an overview: the README of the domain it expands, which the docs site draws (RULE.DEVEX.WORKSPACE.102 / 040). An approach ` +
       "is an opening, then Why > What > Plan > How > Open > Deferred"]];
   if (exempt) return [];
 
@@ -2020,8 +2020,8 @@ export function checkDoc(payload: Payload): Verdict {
       "`node doc-check.ts <path>`."
     : "";
   const note = `Doc standard — ${subject} bars the book states:\n${body}${moves}${limits}` +
-    "\n  Load `refs/devex/workspace/docs/doc-sets.md` (One voice / Every surface / The artifacts " +
-    `pocket).`;
+    "\n  Load `refs/devex/workspace/docs/doc-sets.md` (One voice / Every surface / What " +
+    "a site holds).";
   // THE ONE FINDING THIS HOOK REFUSES A WRITE FOR. A page that links a version nobody cut loads no
   // styles at all, and every other finding here is advice about a page a reader can still open.
   const uncut = found.filter(([, message]) => message.includes(UNCUT));

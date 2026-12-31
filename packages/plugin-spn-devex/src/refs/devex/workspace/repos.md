@@ -30,7 +30,7 @@ export enum SPDevExRepoType {
   APPS = 'APPS',              // realizes them — its nodes declare a kind, and `apps` commands act
   INFRA = 'INFRA',            // provisions for them — its nodes declare an estate type
   WORKSPACE = 'WORKSPACE',    // an organization's own documents; it names the organization in `org`
-  DEVEX = 'DEVEX',            // an organization's workstreams and the review site built from them; no docs tree
+  DEVEX = 'DEVEX',            // an organization's workstreams and the site that draws them, with a docs tree of its purpose and its guides
   CLAUDE_MARKETPLACE = 'CLAUDE_MARKETPLACE',        // no nodes and one docs tree; `apps` and `infra` refuse it by name
   GENERAL = 'GENERAL',        // datasets, sites and docs with no SaaS Plane role; no claims, no nodes
 }
@@ -57,7 +57,7 @@ export interface SPDevExRepoWorkspace extends SPDevExRepo { mtype: SPDevExRepoTy
 | `APPS` | **realizes** them as one repository holding a stack's projects | an apps node manifest, naming one of the declared kinds |
 | `INFRA` | **provisions** for the stacks — an estate, or the shared material behind one | an estate node manifest, naming one of the estate types |
 | `WORKSPACE` | **holds** an organization's own documents: its purpose, product docs, domain maps, journeys and decisions | nothing; the root is one docs tree, and its manifest names the organization in `org` |
-| `DEVEX` | **keeps** an organization's workstreams and the review site built from them; it carries no docs tree | nothing; the root holds `workstreams/`, the site's `data/sites/` and `data/datasets/`, and its built `artifacts/` |
+| `DEVEX` | **keeps** an organization's workstreams and the site that draws them, with a small docs tree of its purpose and its guides | nothing; the root holds the workstreams dataset, `data/datasets/<org>-workstreams/`, and the site that draws it in `data/sites/` |
 | `CLAUDE_MARKETPLACE` | is a plugin marketplace: it grants **no nodes and one docs tree**, loads spn-devex and spn-product and no stack plugin, and answers to no stack | nothing beneath it declares a kind |
 | `GENERAL` | **holds** datasets, sites and docs and has no SaaS Plane role; a sample repository is one | nothing; it declares `mtype` and `name` alone, and it grants no nodes |
 
@@ -136,11 +136,11 @@ You change a pin by editing this one file, and the one-line difference is the wh
 | `APPS` | the deployable projects, everything else a node may be, the repository's own operations, the journeys that cross projects, and one docs tree — plus the stack's workspace manifest, lockfile and build graph |
 | `INFRA` | self-declaring estate nodes, the repository's own operations, and one docs tree; **no workspace manifest, no lockfile, no build graph** |
 | `WORKSPACE` | the manifest, `README.md`, `CONCEPT.md` and one docs tree (purpose, constructs, behaviors, capabilities and the registers pocket), with its sites in `data/sites/` and its datasets at the root, and nothing built |
-| `DEVEX` | the manifest, `README.md`, `workstreams/`, the workstreams site, `data/sites/<code>/`, that the viewer draws from the workstreams dataset; no docs tree |
+| `DEVEX` | the manifest, `README.md`, the workstreams dataset, `data/datasets/<org>-workstreams/`, and the workstreams site, `data/sites/<code>/`, that the viewer draws from it; and a docs tree of its purpose and its guides |
 | `CLAUDE_MARKETPLACE` | the manifest, the plugins, and whatever shape that source takes |
 | `GENERAL` | the manifest and what its datasets, sites and docs need; no nodes |
 
-**Every root shares exactly two things: the manifest and the docs tree.** Nothing else has to agree, because nothing else is shared work — an apps root builds and ships, an estate root provisions, a foundation root publishes, and a `GENERAL` root does whatever it is for.
+**Every root shares the manifest and one docs tree, and the tree is as large as the world needs.** A foundation root's tree is the book. An apps, an estate, a workspace and a marketplace root each keep the numbered seats their work fills. A devex root keeps its purpose and its guides, since its work is records. A general root keeps the seats it has something to say in. Nothing else has to agree, because nothing else is shared work — an apps root builds and ships, an estate root provisions, a foundation root publishes, and a `GENERAL` root does whatever it is for.
 
 **Two absences are deliberate.** An apps root carries no estate file anywhere, because the estate is its own repository and is reached only through the reference in the manifest. An estate root carries no workspace manifest, lockfile or build graph, because nothing in it is a language package — each node declares itself instead of joining a shared toolchain root.
 

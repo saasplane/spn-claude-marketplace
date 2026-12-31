@@ -240,7 +240,7 @@ Each section carries its status beside its heading, and the person reviewing it 
 | Were options weighed and one chosen? | The expansion | Where it lives |
 | --- | --- | --- |
 | yes — a design was argued and a cost accepted | a page of the workstream | the workstream that argues it, as a record beside its decisions |
-| no — a section was expanded so it can be read | an overview | the node's own artifacts pocket |
+| no — a section was expanded so it can be read | an overview | the README of the domain it expands, which the docs site draws |
 
 A page with no options, no recommendation and no accepted cost is an overview whichever folder holds it. Either way the section names the file and the file names the section back. **An expansion is offered and never started unasked**, and one is never written to make a concept look finished — a concept whose sections have none is the ordinary case.
 

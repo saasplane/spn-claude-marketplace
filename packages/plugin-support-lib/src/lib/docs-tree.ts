@@ -1,5 +1,5 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § The four seats · § The two pockets · § `templates/` folder
-//           docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § What the pocket holds · § Approach document
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md § The four seats · § The pockets · § `templates/` folder
+//           docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md § What a site holds · § Approach document
 // The chapters are the source of truth; a rule change is edited there first, then here.
 //
 // The docs layout, stated once: every plugin script builds and recognizes a docs path through this
@@ -11,7 +11,8 @@
 //   <repo>/docs/                                     a repository's docs tree
 //     01-purpose/ … 04-capabilities/                 the four seats, numbered in reading order
 //     registers/decisions.md                         the pocket holding the repository's own rules
-//     artifacts/                                     the pocket holding what a node produced
+//     artifacts/                                     THE OLD LAYOUT. A site draws a page from its source, so no docs tree keeps one now; the
+//                                                    paths below are read so the pages still standing pass until 042 closes
 //       public/index.html · private/index.html       the two index pages, one over each half
 //       public/docs/concept-overview.html            the Concept page, and each overview that belongs to no one domain
 //       public/docs/<domain>/<name>-overview.html    a domain's overviews, in the folder named as its seat folder
@@ -104,19 +105,19 @@ export function purposePages(): Array<[file: string, content: string]> {
   });
 }
 
-/** The two pockets, unnumbered because a pocket is consulted rather than read (03-tree.md § The two pockets). */
+/** The registers pocket, unnumbered because a pocket is consulted rather than read (03-tree.md § The pockets), and the old layout's `artifacts/`, read and never started. */
 export const POCKET = { registers: "registers", artifacts: "artifacts" } as const;
 export type Pocket = keyof typeof POCKET;
 
 /**
- * The artifacts pocket's folder set, which is fixed (05-pages.md § What the pocket holds). The
+ * The folder set of the old layout's `artifacts/`, which is fixed. The
  * index of artifacts sits beside the three, directly in the pocket.
  */
 export const ARTIFACT = { docs: "docs", guides: "guides", reports: "reports", surface: "surface" } as const;
 export const ARTIFACT_FOLDERS: readonly string[] = Object.values(ARTIFACT);
 
 /**
- * The two halves of the pocket (05-pages.md § What the pocket holds, rule 221): `public/` holds `docs/`, `guides/` and `surface/`, and
+ * The two halves of the old layout's `artifacts/`: `public/` holds `docs/`, `guides/` and `surface/`, and
  * `private/` holds `reports/`. A repository that still holds the earlier layout keeps `docs/`, `guides/` and `reports/` directly in the
  * pocket until the rewrite pass moves its pages.
  */
@@ -163,7 +164,7 @@ export function registersDir(docs: string): string { return pocketDir(docs, "reg
 /** The decision log, `<docs>/registers/decisions.md`. */
 export function decisionsRegister(docs: string): string { return join(registersDir(docs), DECISIONS); }
 export function artifactsDir(docs: string): string { return pocketDir(docs, "artifacts"); }
-/** What the earlier layout keeps directly in the pocket: `docs/`, `guides/` and `reports/`, beside one index (05-pages.md § What the pocket holds). */
+/** What the earlier layout keeps directly in the pocket: `docs/`, `guides/` and `reports/`, beside one index. */
 export const EARLIER_FOLDERS: readonly string[] = [ARTIFACT.docs, ARTIFACT.guides, ARTIFACT.reports];
 /**
  * Which layout a docs tree's pocket has, decided once here for every writer, check and hook. A pocket that holds `public/docs/` is
@@ -306,7 +307,7 @@ export function domainDirOf(seatFolder: string): string | null {
 }
 
 /**
- * The construct page a seat file is produced as (05-pages.md § What the pocket holds):
+ * The construct page a seat file was produced as in the old layout:
  * `<docs>/02-constructs/01-x/a.md` gives `<docs>/artifacts/public/docs/01-x/constructs/a-construct.html`.
  */
 export function producedPageOf(seatFile: string): string {

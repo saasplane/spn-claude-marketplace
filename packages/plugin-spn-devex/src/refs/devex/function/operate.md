@@ -61,7 +61,7 @@ Correlation is carried from the entry through every call, log line and queued me
 
 **Closing an incident owes something back.** An incident that changes nothing but a dashboard will happen again. Closing one produces at least one of these:
 
-- an **incident record** in the owning node's artifacts pocket, kept and dated, because one that is overwritten is not a record;
+- an **incident record**, dated and kept, because one that is overwritten is not a record;
 - a **behaviour row**, when the gap was a capability nobody had specified;
 - a **register row**, when a standard turned out to be wrong, because patching the instance and leaving the standard is how the same incident returns;
 - a **case carrying the behaviour id**, as the proof; a fix with no case is a claim.
