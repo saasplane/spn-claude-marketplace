@@ -28,7 +28,7 @@
         }
       },
       {
-        "heading": "Problem",
+        "heading": "Why",
         "required": true,
         "note": "What goes wrong without the node: a lead sentence, a short paragraph in the reader's words, and one link to where it is argued.",
         "depth": {
@@ -44,15 +44,15 @@
         }
       },
       {
-        "heading": "The Way",
+        "heading": "Who",
         "required": true,
-        "note": "How it is done, in the order a reader meets the steps: a lead sentence, a short paragraph, at most one figure, and the link to the book's page.",
+        "note": "Who it serves: a lead sentence, a short paragraph, and one link to the People page.",
         "depth": {
           "lines": 2
         }
       },
       {
-        "heading": "Approach",
+        "heading": "What",
         "required": true,
         "note": "What it owns and what it refuses, as one short list, and its place in the chain: a lead sentence, a short paragraph, the list, and one link.",
         "depth": {
@@ -61,9 +61,9 @@
         }
       },
       {
-        "heading": "People",
+        "heading": "How",
         "required": true,
-        "note": "Who it serves: a lead sentence, a short paragraph, and one link to the People page.",
+        "note": "How it is done, in the order a reader meets the steps: a lead sentence, a short paragraph, at most one figure, and the link to the book's page.",
         "depth": {
           "lines": 2
         }
@@ -153,7 +153,7 @@
 <!-- COLLECT: read these before writing.
      | Read | Gives |
      | --- | --- |
-     | the repository's docs/01-purpose/ pages | the Overview, Problem, Vision, People and Goals leads |
+     | the repository's docs/01-purpose/ pages | the Overview, Why, Vision, Who, What, How and Goals leads |
      | the repository's docs/02-constructs/ domain READMEs | the Domains map and one card for each domain |
      | the repository's release and conformance records | the shipping block |
 -->
@@ -164,7 +164,7 @@
 
 {{A short paragraph: why it matters.}} Read [{{Purpose}}]({{link}}).
 
-## Problem
+## Why
 
 {{A lead sentence: the gap, in the reader's words.}}
 
@@ -176,13 +176,13 @@
 
 {{A short paragraph.}} Read [{{Holds}}]({{link}}).
 
-## The Way
+## Who
 
-{{A lead sentence: how the node works the SaaS Plane Way, in the order a reader meets the steps.}}
+{{A lead sentence: who consumes the node and who it is not for.}}
 
-{{A short paragraph, and at most one figure.}} Read [The Way](https://foundation.saasplane.ai/purpose/how).
+{{A short paragraph.}} Read [People]({{link}}).
 
-## Approach
+## What
 
 {{A lead sentence: what the node owns and what it refuses, and its place in the chain.}}
 
@@ -192,11 +192,11 @@
 
 Read [{{Approach page}}]({{link}}).
 
-## People
+## How
 
-{{A lead sentence: who consumes the node and who it is not for.}}
+{{A lead sentence: how the node works the SaaS Plane Way, in the order a reader meets the steps.}}
 
-{{A short paragraph.}} Read [People]({{link}}).
+{{A short paragraph, and at most one figure.}} Read [The Way](https://foundation.saasplane.ai/purpose/how).
 
 ## Goals
 
