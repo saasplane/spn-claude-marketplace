@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
         "section": "The correction",
-        "seen": "65f85e46"
+        "seen": "8c814161"
       }
     ]
   }

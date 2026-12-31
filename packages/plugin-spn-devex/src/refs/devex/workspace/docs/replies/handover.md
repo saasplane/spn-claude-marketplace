@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
         "section": "Construct-owned shapes",
-        "seen": "02bb1865"
+        "seen": "55ca511d"
       }
     ]
   }
@@ -21,8 +21,10 @@ A handover is the construct's handover moment: `## ✈️ Handing over <arc> (<t
 ## ✈️ Handing over <arc> (<title>)
 ### 📦 What we delivered
 ### 🧠 What we learned
+&nbsp;
 <the fenced handover block>
-<where the next window picks up. Thank you 👍>
+&nbsp;
+<where the next window picks up, and the ask to retire this window. Thank you 👍>
 ```
 
 The construct's shapes are used as they stand: spn-foundation/docs/02-constructs/01-devex/03-agent/01-agent.md, the welcome (§ The welcome opens) and § Closing moments, and the agent reference (agent.md) for the icon set.

@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/04-replies.md",
         "section": "The question",
-        "seen": "8fba781b"
+        "seen": "6e6ec742"
       }
     ]
   }
