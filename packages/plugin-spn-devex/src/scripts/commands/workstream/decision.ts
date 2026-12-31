@@ -1,4 +1,4 @@
-// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § One grammar for the plugin's commands
+// RESTATES: spn-foundation docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md § Command grammar
 //           RULE.DEVEX.WORKSPACE.791, one `workstream decision` command with two kinds, QUESTION and SUGGESTION, whatever the workstream's age
 //           RULE.DEVEX.WORKSPACE.792, a card is raised from a template and one refusal names every missing part
 //           RULE.DEVEX.WORKSPACE.790, a name ends in an action, `drop --words` is the one removing verb, and `state set` the one way to change a state
@@ -27,6 +27,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { type Action, FLAG, VALUE, UsageFault, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { arcIdsOf, findWorkstream, logEvent, logLinesOf, workspaceOf, workstreamsOf } from "../../lib/workstream.ts";
+import { linesFault } from "../../checks/workstream-shape.ts";
 import { BECAUSE, DECIDED_KIND, type LogLine } from "../../lib/workstream-schema.ts";
 import { windowWorkstreams } from "../../lib/window.ts";
 import { recordsOf } from "../../lib/order-records.ts";
@@ -126,6 +127,8 @@ function raiseRecord(args: string[]): number {
   const card = words.value("file") ? cardOf(words.value("file")!) : { title: words.value("title")?.trim() ?? "", words: words.value("words")?.trim() ?? "" };
   if (!card.title || !card.words) throw new UsageFault("needs `--title` and `--words`, or `--file <card.json>`: what the decision is called and the words it is raised in.");
   const { records, login } = writer();
+  const retired = linesFault("decision", { title: card.title, words: card.words });
+  if (retired) throw new UsageFault(retired);
   if (!words.value("kind")) throw new UsageFault(`needs \`--kind\`: ${DECISION_KINDS.join(", ")}.`);
   const kind = oneOf(words.value("kind"), DECISION_KINDS, "a kind");
   const deliverables = listFrom(words.value("deliverable"));

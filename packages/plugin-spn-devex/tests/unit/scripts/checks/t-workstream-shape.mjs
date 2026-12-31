@@ -1,5 +1,5 @@
 // `checks/workstream-shape.ts` — a record workstream's text uses its own shape's words, and the arc shape's words are refused with file:line (MKT.SCRIPTS.780).
-const { retiredWords, shapeFault, runbookShapeFaults } = await import("../../../../src/scripts/checks/workstream-shape.ts");
+const { retiredWords, shapeFault, lineFault, linesFault, runbookShapeFaults } = await import("../../../../src/scripts/checks/workstream-shape.ts");
 
 let total = 0, failed = 0;
 const ok = (label, condition, detail = "") => {
@@ -16,6 +16,11 @@ ok("[MKT.SCRIPTS.780] red: \"ideate arc\" names a part or a change", /part, or a
 ok("[MKT.SCRIPTS.780] green: a page in the record shape's words passes", shapeFault("# Overview\nThe domain, its parts and its orders.\n", "o.md") === null);
 ok("[MKT.SCRIPTS.780] green: a word inside a code block is not read", shapeFault("```\narc 3 row 2\n```\n", "o.md") === null);
 ok("[MKT.SCRIPTS.780] a fault names the first five and counts the rest", /and 2 more/.test(shapeFault("arc\nrow\narc\nrow\narc\nrow\narc\n", "o.md") ?? ""));
+
+ok("[MKT.SCRIPTS.813] red: a title that names an arc is refused with the word to use", /"arc".*use domain/.test(lineFault("Close the arc", "title") ?? ""));
+ok("[MKT.SCRIPTS.813] red: a numbered row is refused", /"row 12".*use step/.test(lineFault("Land row 12", "title") ?? ""));
+ok("[MKT.SCRIPTS.813] green: a table's rows are an ordinary word", lineFault("Rows behind a figure", "title") === null && lineFault("one row for each reading", "words") === null);
+ok("[MKT.SCRIPTS.813] a refusal names what is not written and the field", /^writes no order: it uses .* in its summary/.test(linesFault("order", { title: "Search", summary: "the ideate arc" }) ?? "") && linesFault("order", { title: "Search", summary: null }) === null);
 
 // Every runbook the plugins ship (P22): no retired word outside the old-shape paragraph. The behaviour-row runbooks are not read.
 import { readdirSync, readFileSync } from "node:fs";

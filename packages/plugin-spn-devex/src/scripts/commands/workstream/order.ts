@@ -21,6 +21,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { type Action, UsageFault, VALUE, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
+import { linesFault } from "../../checks/workstream-shape.ts";
 import { readLines } from "../../lib/cost.ts";
 import { currentPerson } from "../../lib/person.ts";
 import { readFileSync } from "node:fs";
@@ -90,6 +91,8 @@ function addRun(args: string[]): number {
   if (change.status === "LANDED" || change.status === "SHIPPED") throw new UsageFault(`change ${change.id} is ${change.status}; a landed change is never reopened, so the work is a new change.`);
   const repo = words.value("repo")?.trim();
   if (!repo) throw new UsageFault("needs `--repo`: the one repository the order writes in.");
+  const retired = linesFault("order", { title: words.value("title"), summary: words.value("summary") });
+  if (retired) throw new UsageFault(retired);
   const held = ordersOf(records, change.workstreamId), after = listFrom(words.value("after"));
   const outside = after.filter((id) => !held.includes(id));
   if (outside.length) throw new UsageFault(`\`--after\` names ${outside.join(", ")}, no order of ${change.workstreamId}.`);
@@ -105,6 +108,8 @@ function stepAddRun(args: string[]): number {
   const { records, login } = where();
   const order = orderNamed(records, words.paths[1]);
   if (order.runner !== null) claimedBy(order, login);
+  const retired = linesFault("step", { words: words.value("words") });
+  if (retired) throw new UsageFault(retired);
   const id = words.value("decision")?.trim() ?? "";
   const change = read<any>(records, "change", order.changeId), decision = id ? read<any>(records, "decision", id) : null;
   if (!decision || decision.workstreamId !== change?.workstreamId) throw new UsageFault(`needs \`--decision\`: the decision of the workstream the line comes from${id ? `; it finds no \`${id}\`` : ""}.`);

@@ -121,7 +121,9 @@ console.log("\n=== the commands write the dataset");
   ok("[RULE.DEVEX.WORKSPACE.811] red: the same line twice, a line of an OPEN decision, and a line with no decision are refused", [[decId, "one index for each record type"], [open, "x"], ["", "x"]]
     .every(([id, said]) => ana("order", "step", "add", "51-O2", "--words", said, "--decision", id).code !== 0) && o2().steps.length === 5);
   ok("[RULE.DEVEX.WORKSPACE.811] red: a REVIEW step is no approved line", ana("order", "step", "add", "51-O2", "--words", "x", "--decision", decId, "--kind", "REVIEW").code !== 0);
-  ana("order", "claim", "51-O2");
+  const early = ana("order", "claim", "51-O2");
+  ok("[RULE.DEVEX.WORKSPACE.814] red: an order is not claimed before the one it comes after has landed", early.code !== 0 && /51-O1/.test(early.out) && o2().runner === null, early.out);
+  ok("[RULE.DEVEX.WORKSPACE.814] green: an order freed from the one before it is claimed", ana("order", "after", "51-O2", "--on", "none", "--words", "the index does not wait").code === 0 && ana("order", "claim", "51-O2").code === 0);
   ok("[RULE.DEVEX.WORKSPACE.811] red: a held order takes a line from its claimant only", bo("order", "step", "add", "51-O2", "--words", "y", "--decision", decId).code !== 0);
   for (const n of [1, 2]) ana("order", "step", "done", "51-O2", String(n), "--proof", "p");
   bo("order", "step", "done", "51-O2", "3", "--proof", "p", "--lens", "qa", "--result", "nothing found");
