@@ -48,10 +48,10 @@ This plugin ships no `agents/` and no `providers/`, and the absence is the state
 <!-- spn:region {"type":"GENERATED","kind":"contents","by":"docs.ts face"} -->
 | Chapter | Realizes | Carries | Status |
 | --- | --- | --- | --- |
-| [01-plugin.md](01-plugin.md) | `surface-plugin` | How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder,… | 🔮 |
-| [02-hooks.md](02-hooks.md) | `surface-hooks` | One PreToolUse entry for the Figma connector's script runner and for a write to Surface code, behind which one process reads the script or the file before the… | 🔮 |
+| [01-plugin.md](01-plugin.md) | `surface-plugin` | How this domain's delivery unit is realized — the manifest that claims its name and describes what it carries, the marketplace entry that names its folder. | 🔮 |
+| [02-hooks.md](02-hooks.md) | `surface-hooks` | One PreToolUse entry for the Figma connector's script runner and for a write to Surface code. | 🔮 |
 | [03-skills.md](03-skills.md) | `surface-skills` | The one skill a Surface question answers to — the design skill, its stage, and the two steps it reads only where the window holds the connector. | 🔮 |
-| [04-scripts.md](04-scripts.md) | `surface-scripts` | Everything this plugin executes — the process behind the wired entry, the connector check, the Surface check, the command line that scans Surface code, and… | 🔮 |
+| [04-scripts.md](04-scripts.md) | `surface-scripts` | Everything this plugin executes — the process behind the wired entry, the connector check, the Surface check, the command line that scans Surface code. | 🔮 |
 | [05-refs.md](05-refs.md) | `surface-refs` | What this plugin carries from the foundation book — the Surface standards, patterns, architecture and delivery, and the two folders of specs a page starts from. | 🔮 |
 | [06-tests.md](06-tests.md) | `surface-tests` | How this plugin proves itself — one tier, mirrored on its own source, behind a runner that walks and judges on an exit code. | 🔮 |
 <!-- /spn:region -->
