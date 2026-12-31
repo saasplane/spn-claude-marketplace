@@ -18,7 +18,7 @@
 
 ## What is not here
 
-**No AWS rendering of the deployments layer exists.** The layer is named in the blueprint order and nothing renders it, because the layers beneath it do not render either. There is also no `spnutils infra deployments` command, in this realization or in any other, and none is planned.
+**No AWS rendering of the deployments layer exists.** The layer is named in the blueprint order and nothing renders it, because the layers beneath it do not render either. The command `spnutils infra deployments up|status <spc> --env <env> --cloud` is not a hand route around that: a person may plan and read its status, and only the pipeline's identity applies it, by image digest.
 
 ## What to do instead
 
