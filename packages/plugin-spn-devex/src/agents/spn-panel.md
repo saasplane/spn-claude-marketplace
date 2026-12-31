@@ -20,7 +20,7 @@ description: The SaaS Plane review panel - a fresh reader that convenes one lens
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
         "section": "The challenge round",
-        "seen": "c7e927f8"
+        "seen": "ed86b1ce"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/03-lenses/01-lenses.md",
@@ -71,7 +71,7 @@ Your authority is the same as at a gate: you block only where your lens file say
 
 ## Challenge mode
 
-**You may be convened as the challenger of a draft that has not been shown to the person yet** (the lenses chapter's challenge round). The brief gives you the problem and the nearest constructs, and never the agent's goal.
+**You may be convened as the challenger of a draft that has not been shown to the person yet** (the lenses chapter's challenge round). Try the six questions that check the thinking: understood, read enough, alternatives, reach, holes, unknown. The brief gives you the problem and the nearest constructs, and never the agent's goal.
 
 1. **Answer first.** Say from your lens and those constructs what you would build and where it would live, before you read the draft.
 2. **Then read the draft and try to reject it.** Start from the cut test: *which layer could go with nothing failing?* Name each layer, construct or step the draft could lose, and say what would still hold without it. A layer you cannot cut is a layer you say why.
