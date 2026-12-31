@@ -23,7 +23,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/03-tree.md",
-        "seen": "831c131e"
+        "seen": "5253957b"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
@@ -153,7 +153,7 @@ docs/02-constructs/01-products/01-<product>.md · 02-…      one page for each 
 docs/03-behaviors/README.md · docs/04-capabilities/README.md   one paragraph each, linking the repositories that hold them
 ```
 
-A product page has six sections: Overview, Realized by, Domains, Sites, Boundary and Binds. Its Overview links the product's purpose in the lead repository. Its **Realized by** table has one row for each repository that realizes the product, and each row names where the thing lives, never its detail. A repository that realizes part of a product, such as an infrastructure repository, carries one `01-purpose/README.md` page named *This repository* (Scope, Holds, Refuses, Built, Proved, Product), and its Product section links the lead repository.
+A product page has six sections it always carries: Overview, Realized by, Domains, Sites, Boundary and Binds. It takes six more where it has something to say, each in its place: **Terms** and **Where it stands** after the Overview, and **Team and deciders**, **Goals and KPIs**, **Key decisions** and **How it relates** after Sites. A short **Run** section, where the page has one, stands before Realized by. Its Overview links the product's purpose in the lead repository. Its **Realized by** table has one row for each repository that realizes the product, and each row names where the thing lives, never its detail. A repository that realizes part of a product, such as an infrastructure repository, carries one `01-purpose/README.md` page named *This repository* (Scope, Holds, Refuses, Built, Proved, Product), and its Product section links the lead repository.
 
 The workspace repository's sites and datasets sit at its root, in `data/sites/` and `data/datasets/`, as in every repository. It has one docs site: Products › product page. The product's own domains are read from the lead repository, and two products that share a platform each say so (`repos.md` holds the table).
 

@@ -388,7 +388,10 @@ export function checkBlock(file: string, src: string, block: any, err: string | 
  * (`spn-foundation` 04-docs/03-tree.md § Products as constructs). Its six sections are read in place of the construct outline, and it
  * keeps a short Run section (RULE.DEVEX.WORKSPACE.683).
  */
-const PRODUCT_OUTLINE = { order: ["Overview", "Run", "Realized by", "Domains", "Sites", "Boundary", "Binds"], optional: ["Run"] };
+const PRODUCT_OUTLINE = {
+  order: ["Overview", "Terms", "Where it stands", "Run", "Realized by", "Domains", "Sites", "Team and deciders", "Goals and KPIs", "Key decisions", "How it relates", "Boundary", "Binds"],
+  optional: ["Terms", "Where it stands", "Run", "Team and deciders", "Goals and KPIs", "Key decisions", "How it relates"],
+};
 export function isProductPage(file: string): boolean {
   const path = slashes(resolve(file));
   return /\/docs\/02-[^/]+\/\d+-products\/(?!README\.md$)[^/]+\.md$/.test(path) && worldOf(file) === "WORKSPACE";
