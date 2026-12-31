@@ -92,7 +92,7 @@ export function sweep(repo: string, kinds: readonly FileKind[]): Swept | null {
   for (const file of files) {
     const kind = kindOf(`/${basename(repo)}/${file}`, kinds);
     // Written by a command, built, never touched or never reported: nobody writes it by hand, so it is in none of the numbers.
-    if ((kind && kind.family !== "hand-written") || (!kind && neverReported(file))) { out.left += 1; continue; }
+    if ((kind && kind.family !== "hand-written") || (!kind && neverReported(`/${basename(repo)}/${file}`))) { out.left += 1; continue; }
     if (!kind) { out.loose.push(file); continue; }
     out[kind.general ? "general" : "own"] += 1;
     if (nameFault(kind, file, kind.named ? textOf(join(repo, file)) : undefined)) out.misnamed.push(`${file} (${kind.id})`);
