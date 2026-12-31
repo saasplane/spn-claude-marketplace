@@ -74,5 +74,24 @@ put("order", "52-O1", { changeId: "9", order: 1, title: "o", repo: "spn-web", ru
 r = cli(root, ["workstream", "release", "approve", "2", "--proof", "9=1/1"], { GIT_CONFIG_GLOBAL: git, SPN_DEVEX_NO_SHARE: "1" });
 ok("[RULE.DEVEX.WORKSPACE.485] red: a release whose change's review is open is not approved", r.code !== 0 && r.out.includes("a review is still open") && r.out.includes("52-O1"), r.out);
 
+// RULE.DEVEX.WORKSPACE.624: a change's KPIs are altered after it opened only with the developer's words.
+put("workstream", "53", { subject: "z", owner: "ana", status: "OPEN" });
+put("measure", "3", { workstreamId: "53", kpiId: "LEAD_TIME" });
+put("measure", "4", { workstreamId: "53", kpiId: "REWORK" });
+const opened = (kpiIds) => put("change", "11", { workstreamId: "53", words: "w", status: "PLANNED", impact: "ADDITIVE", reach: "PRODUCT", decisionIds: [], deliverableIds: [], isFix: false, foundIn: null, releaseId: null, kpiIds, proof: null, pullRequests: [] });
+const altered = () => closeFaults(records, "53").filter((one) => one.includes("altered after it opened"));
+opened(["LEAD_TIME"]);
+mkdirSync(join(records, "workstreams-change", "11"), { recursive: true });
+writeFileSync(join(records, "workstreams-change", "11", "events.jsonl"), `${JSON.stringify({ by: "ana", what: "open", kpis: ["LEAD_TIME"] })}\n`);
+ok("[RULE.DEVEX.WORKSPACE.624] green: KPIs as the change opened with them are no fault", altered().length === 0, altered().join());
+opened(["REWORK"]);
+ok("[RULE.DEVEX.WORKSPACE.624] red: KPIs altered after opening with no words are named", altered().length === 1, closeFaults(records, "53").join("; "));
+opened(["LEAD_TIME"]);
+const kpis = (...more) => cli(root, ["workstream", "change", "state", "set", "11", "PLANNED", "--kpis", "REWORK", ...more], { GIT_CONFIG_GLOBAL: git, SPN_DEVEX_NO_SHARE: "1" });
+r = kpis();
+ok("[RULE.DEVEX.WORKSPACE.624] red: the command alters none without the words", r.code !== 0 && r.out.includes("--words"), r.out);
+r = kpis("--words", "count rework instead");
+ok("[RULE.DEVEX.WORKSPACE.624] green: with the words it writes them, and the close holds nothing against it", r.code === 0 && altered().length === 0, `${r.out} | ${altered().join()}`);
+
 console.log(`\n${failed ? `${failed} of ${total} FAILED` : `all ${total} passed`}`);
 process.exit(failed ? 1 : 0);

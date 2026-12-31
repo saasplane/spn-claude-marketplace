@@ -9,7 +9,7 @@ import { all, decisionName, nameOfDecision, read, save } from "./workstream-reco
 import { type Order, briefFault, briefText, decisionOfStep, ordersOf, readOrder, writeOrder } from "./order-records.ts";
 import { domainBriefRows, rowsOfFiles } from "./domain-table.ts";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { kindsIn } from "./file-kinds.ts";
@@ -123,6 +123,22 @@ export function uncarried(records: string, workstream: string): any[] {
   });
 }
 
+/**
+ * A CHANGE'S KPIS ARE ALTERED AFTER IT OPENED ONLY WITH THE DEVELOPER'S WORDS (RULE.DEVEX.WORKSPACE.624). The event that opened it holds what it expected to move,
+ * a later `kpis` event with words moves that, and a record that holds anything else was altered with none. A change with no such event is not judged.
+ */
+function alteredKpis(records: string, workstream: string): string[] {
+  return all<any>(records, "change").filter((one) => one.workstreamId === workstream && one.isActive !== false && one.status !== "DROPPED" && one.status !== "ASKED").flatMap((one) => {
+    let events: any[] = [];
+    try { events = readFileSync(join(records, "workstreams-change", String(one.id), "events.jsonl"), "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line)); } catch { return []; }
+    let held: string[] | null = null;
+    for (const line of events) if (Array.isArray(line.kpis) && (held === null || (typeof line.words === "string" && line.words.trim()))) held = line.kpis;
+    const now: string[] = one.kpiIds ?? [];
+    if (held === null || [...held].sort().join() === [...now].sort().join()) return [];
+    return [`change ${one.id}'s KPIs were altered after it opened with no words from you: \`change state set ${one.id} PLANNED --kpis <code,…> --words "…"\``];
+  });
+}
+
 /** What stops a close, one line each: an OPEN decision, a change not shipped or LANDED and in no SHIPPED release, an order neither landed nor stopped, an ANSWERED decision no step carries, a workstream whose Overview names no measure and no reason for none, a change's KPI no Measure holds, and a Measure's code the catalogue no longer has, where the workspace gives a catalogue. */
 export function closeFaults(records: string, workstream: string, catalogue: Catalogue | null = null): string[] {
   const faults: string[] = [];
@@ -148,6 +164,7 @@ export function closeFaults(records: string, workstream: string, catalogue: Cata
   for (const one of all<any>(records, "change").filter((c) => c.workstreamId === workstream && c.isActive !== false && c.status !== "DROPPED"))
     for (const kpi of (one.kpiIds ?? []).filter((code: string) => !measured.has(code))) faults.push(`change ${one.id}'s KPI ${kpi} is no Measure of this workstream: \`overview write --kpis\``);
   if (catalogue) faults.push(...codeFaults([...measured], catalogue));
+  faults.push(...alteredKpis(records, workstream));
   return faults;
 }
 

@@ -49,6 +49,7 @@ const refused = (reply, results, word) => { const found = say(reply, results); r
 ok("[MKT.HOOKS.475] an order landing owes its message, and it passes in its shape", refused("Done.", ORDER, "✅") && say(order, ORDER).length === 0, JSON.stringify(say(order, ORDER)));
 ok("[MKT.HOOKS.475] a change landing owes its message over the order's, and it passes in its shape", refused("Done.", CHANGE, "🏁") && say(change, CHANGE).length === 0, JSON.stringify(say(change, CHANGE)));
 ok("[MKT.HOOKS.475] a records close owes the 🚀 message, and it passes in its shape", refused("Closed.", CLOSE, "🚀") && say(closed, CLOSE).length === 0, JSON.stringify(say(closed, CLOSE)));
+ok("[MKT.HOOKS.475] red: a helper whose step lands an order is never asked for the closing message", checkCloseMessage("Done.", ORDER, true).length === 0 && checkCloseMessage("Done.", CLOSE, true).length === 0);
 ok("[MKT.HOOKS.475] red: a step that lands nothing owes no message", say("Done.", ["ok · 51-O1 step 3 DONE"]).length === 0);
 for (const [what, line, word] of [["an order id", "- 51-O1 is in", "never by number"], ["an order number", "- order 3 is in", "never by number"], ["a step number", "- step 2 is in", "never by number"],
   ["a change number with no title", "- change 2 is in", "in parentheses"], ["a table", "| it | landed |", "no table"], ["a commit hash", "- in 4f3a9c1", "no commit hash"]])
