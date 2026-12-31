@@ -6,55 +6,55 @@
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/01-agent.md",
         "section": "Warm line",
-        "seen": "88307311"
+        "seen": "c820f623"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Progress replies",
-        "seen": "f688b508"
+        "seen": "2d4252c1"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/05-workspace/02-workstream.md",
-        "seen": "5272f349"
+        "seen": "9ccb9917"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "32acafcc"
+        "seen": "05ac5c28"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Findings and corrections",
-        "seen": "698f4b01"
+        "seen": "1154b50d"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Row columns",
-        "seen": "52b1dc7a"
+        "seen": "e132e258"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Closing a workstream",
-        "seen": "d1b4b3b6"
+        "seen": "6e4d930e"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Order rules",
-        "seen": "a256980a"
+        "seen": "fab56e23"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Arc specification",
-        "seen": "85f2ecae"
+        "seen": "8e5bb162"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Placing something new",
-        "seen": "b1ea763e"
+        "seen": "42ce54c7"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
         "section": "Prompts during arcs",
-        "seen": "3bbdd275"
+        "seen": "d611d6d1"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
@@ -63,7 +63,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
-        "seen": "4f1d39c3"
+        "seen": "5c9a61c1"
       }
     ]
   }
@@ -311,8 +311,8 @@ developer as soon as the batch lands.
 
 | What the map reads | From | Gives |
 | --- | --- | --- |
-| Its world | the `type` in its `spn.devex.repo.json`: `FOUNDATION` states the standards, `APPS` realizes them in one stack, `INFRA` provisions an estate or its shared material, and `CLAUDE_MARKETPLACE` holds plugins and their docs | which passes it has, and which plugin serves it |
-| Its nodes | each `APPS` project's kind in `spn.apps.kind.json` and each estate node's type in `spn.infra.package.json` with `src/spn.infra.estate.json` | the passes inside it, and whether it has a surface to design |
+| Its world | the `mtype` in its `spn.devex.repo.json`: `FOUNDATION` states the standards, `APPS` realizes them in one stack, `INFRA` provisions an estate or its shared material, `WORKSPACE` holds an organization's docs, `DEVEX` its workstreams, and `CLAUDE_MARKETPLACE` holds plugins and their docs | which passes it has, and which plugin serves it |
+| Its nodes | each `APPS` project's `mtype` in `spn.apps.kind.json` and each estate node's type in `spn.infra.package.json` with `src/spn.infra.estate.json` | the passes inside it, and whether it has a surface to design |
 | What it consumes | its package pins, including other services' clients, its estate couplings, and the book text it restates | which repositories are upstream of it, inside or outside the workspace |
 
 The map is workspace state and never a rule. It is rebuilt from these files on every plan, so it cannot drift from the code, and it is written to no file, since a fact the tree already shows is not stored. A repository whose world or consumption cannot be read is reported as a finding and is never placed by a guess.
@@ -610,7 +610,7 @@ and the choice is the developer's. When the answer can
 change an order that is running or still to run, you:
 
 1. let the tool call in flight finish, then stop the rows the answer can change;
-2. make each of those rows wait on the card: `workstream row edit <arc> <row> --blocked-by q<n>`;
+2. set each of those rows `stopped`, waiting on the card: `workstream row edit <arc> <row> --blocked-by q<n>`;
 3. write the card, and **help the developer think it through to an answer, instead of choosing one**;
 4. record the answer, then resume the held rows.
 
@@ -959,7 +959,7 @@ or two plain lines, and none of them is a system report.
 | you put a card to them | the choice, its recommendation, and what waits on it meanwhile — in full once, at the top of that reply, and in one line only in a reply that ends the work or stops it; the page keeps the same card |
 | you hand them a page | the full path to the file, to open in a browser; you publish nothing unless they ask |
 | you ask to close a workstream | the close in the shape the agent's table of closing moments gives it, with no table: `# 🚀 <workstream> (<title>) is closed`, with *What we delivered*, *What we learned* and *Thank you*. Then the question |
-| a session ends | what landed, what is next, and thanks, with no handover unless they ask for one |
+| a session ends | the closing message of its moment, in the shape the agent's table of closing moments gives it |
 
 A reply written as a list of tool output has stopped talking to the developer, and a reader who
 meets two of those stops reading the third.
@@ -1335,6 +1335,8 @@ by the fact's id. Where
 no run on that commit exists, run the gate once before you change anything. **Run the gates once, at
 the end of each row.** Inside a row, run only the files of what you touched (`RULE.DEVEX.WORKSPACE.712` · MUST · skill:spn-devex/execute): `spnutils repo prove --node <package> --tier <tier>`, and the write loop already runs the tests of each file you write.
 
+**The agent stops only the programs it started** (`RULE.DEVEX.WORKSPACE.760` · MUST · skill:spn-devex/execute), by the id it was given; the local infrastructure and the showcase on port 9448 stay up, and a running script is never edited. **What already passed on the same code is not run again** (`RULE.DEVEX.WORKSPACE.761` · MUST · skill:spn-devex/execute): between steps only the touched spec file and a type check run, no test runs during a desk review until it stops, and a failure that also fails on the baseline is recorded and not fixed.
+
 **An agent launches no child agent — MUST.** A child can go on writing after its parent has reported,
 so the coordinator reads a tree that is still moving. Every order says so under *Never*.
 
@@ -1452,7 +1454,7 @@ The index is `notes/<arc>/samples/index.html`, the same frame as a repository's 
 one page open at a time, grouped by what each is for. The arc's preview links the index once, says what each group holds, and keeps
 the decisions and any detail that is the arc's alone. An arc of one page, or with no drawn page, keeps everything on its preview.
 Writing, naming, grouping and retiring the pages is the agent's job, and a page a decision has overtaken leaves the index.
-`spn-devex docs index write` writes the index from the pages on disk, so the tree is never typed. **A page whose sidebar lists other pages is the index page, built from `templates/docs/pages/index-template.html`, and it never has a sidebar of its own** (`RULE.DEVEX.WORKSPACE.550` · MUST · skill:spn-devex/ideate): a samples home, a set of previews and a set of reports are each an index of that template. A design language's samples are one such home, each sample in a surface preview, in the repository that owns the language. A sample draws the changes
+`spn-devex docs index write` writes the index from the pages on disk, so the tree is never typed. **A set of previews, samples or reports is a site too: it uses the site's menu and home, and a page whose sidebar lists other pages is that menu and never has a sidebar of its own** (`RULE.DEVEX.WORKSPACE.550` · MUST · skill:spn-devex/ideate). A design language's samples are one such home, each sample in a surface preview, in the repository that owns the language. A sample draws the changes
 already decided on its arcs, and never today's code as it stands. A few surface previews are linked from the arc's preview, and many go in a group folder of the samples under the one index (`docs/…/05-pages.md § The surface preview`).
 
 **A sheet entry, one a landed row holds included, may name the case ids its runner credits** (`RULE.DEVEX.WORKSPACE.529` · MUST · check:split-plan). `sheet edit <E> --credits <ids>` writes them, and a CODE or PROOF row lands on a credited id as on a case the run proved, where a tier id of the entry is in no case of the run. Crediting changes none of the work the entry plans, so it flags no landed part stale.
@@ -1838,7 +1840,7 @@ Nothing above is enforced by good intentions. Every transition that can be check
 | a row started before the go or against a wait, a stored status moved without the developer's words, `RUNNING` written, and a row added to an arc that reads `LANDED` | `workstream arc edit`, `row add` and `row state` refuses it; `workstream state check` names a row running on an arc not `DECIDED` or holding a wait |
 | an arc ever decided deleted, or one never decided dropped | `workstream arc delete` and `arc edit`, which name the other |
 | a close while an arc is `PROPOSED` or `DECIDED`, or before the `follow-ups` arc has landed, while `go check` finds anything, or while a part of the plan has not landed and was not dropped on the developer's words by `go drop` | `split-plan.ts --gate close` |
-| a close while the workstream's worktree set is on disk | `split-plan.ts --gate close` |
+| a close while a worktree of the workstream's set holds uncommitted or unmerged work | `split-plan.ts --gate close` |
 | a running row of an arc the window wrote named with the age of its log line, never called runnable | `stop.ts`, when a turn ends |
 | a row waiting on a card open in `questions.jsonl` never called runnable | `stop.ts`, when a turn ends |
 | a card raised in full once, under **Needs you** at the top of its reply, and named in one line in a reply that ends the work or stops it | `stop.ts`, when a turn ends |
@@ -1875,7 +1877,7 @@ The workstream records of the new shape live in the `<org>-workstreams` dataset.
 
 **A done step says how it was checked and what was found** (`RULE.DEVEX.WORKSPACE.822` · MUST · check:workstream-state). `order step done <order> <n> --proof "…" --found "…"`, a line or two of each. You choose how to check: a command, a test or your own reading. An empty answer or a bare "done" is refused, and a run or commit the proof names is looked up. A step not needed is dropped with a reason, and your "ready" reply names it with that reason. The code review and the landing are never dropped.
 
-**The passes an area owes are steps.** `order entry add` adds one when an entry first falls in an area ([planning by area](../agent/lenses.md#planning-by-area)), and prints it. The branch's own files are read again at the code review (`--branch --base --head`) and at landing, so a file no entry holds still brings its passes; a branch this machine cannot read is refused, and an order that changes no repository file records its review with `--no-files`. A fix owes none. Each `REVIEW` step is done by a reader who did not do the work, with `--lens`, `--by` and `--found`.
+**The passes an area owes are steps.** `order entry add` adds one when an entry first falls in an area ([planning by area](../agent/lenses.md#planning-by-area)), and prints it. The branch's own files are read again at the code review (`--branch --base --head`) and at landing, so a file no entry holds still brings its passes; a branch this machine cannot read is refused, and an order that changes no repository file records its review with `--no-files`. A fix owes none. Each `REVIEW` step is done by a reader who did not do the work, with `--lens`, `--by` and `--found`; the worker's own name is refused.
 
 **A feature is built only when the person asked for it in their own words** (`RULE.DEVEX.WORKSPACE.824` · MUST · skill:spn-devex/ideate). Your own idea is asked once, as a suggestion, and where it is not taken up it is gone. `change open` refuses a change resting only on your own suggestions until the decider's own words are the recorded answer to one. **A workstream opened to review holds the review only** (`RULE.DEVEX.WORKSPACE.825` · MUST · skill:spn-devex/ideate): no feature and no leftovers.
 
@@ -1886,6 +1888,10 @@ The workstream records of the new shape live in the `<org>-workstreams` dataset.
 **The reply check holds a turn to the list** (`RULE.DEVEX.WORKSPACE.823` · MUST · check:stop). A turn does not stop on a promise while a step waits and no decision is open, and a reply saying ready or done names each open step, and each dropped one with its reason. A reply that names more than three open decisions is sent back once with the ones to hold (`RULE.DEVEX.WORKSPACE.544` · MUST · check:stop).
 
 **The records say who a change is for, what was dropped or replaced, and what a release shipped** (`RULE.DEVEX.WORKSPACE.826` · MUST · check:workstream-state). A change holds its `reach` and its release, or `DROPPED` with the reason (`change drop`, `change pr`). A release holds a version for each repository and package and no list of changes (`release move` while it is planned). A decision holds the option chosen (`--choice`) and the ones it replaces (`--replaces`). A day is the developer's local day, a moment is UTC, and money carries its currency.
+
+**The close gate reads the records.** It refuses an `OPEN` decision, an answered one that no step carries and that records no reason it needs no work, a landed change in no shipped release, a failing KPI check, a worktree still standing, and a running or unshipped change. `workstream handover` lists every open order, every open decision and every decision that stands in no step, so the next window reads the list and misses nothing. A close then removes the workstream's local builds, its clean merged worktrees and its own folders under `~/.saasplane/cache/`, and leaves what is in doubt (`RULE.DEVEX.WORKSPACE.819` · MUST · skill:spn-devex/build), so name a review or temporary folder for the workstream: `cache/<workstream folder>-<purpose>/`.
+
+**For SaaS Plane's own builders, an agreed change to how the agent works ships first** (`RULE.DEVEX.WORKSPACE.821` · MUST · skill:spn-devex/execute). A change in `spn-foundation`, `spn-support-ts` or `spn-claude-marketplace` is core: it is planned first, as its own release in that repository order; each other order stops at its next commit and is `HELD` with the reason; once the core release is installed, hand over to a new window, which takes the held orders up. A core wish raised there is recorded for the next core release unless the running work cannot be right without it, and claiming a non-core order is refused while a core one of the workstream has not shipped. A fix still goes alone. A partner's workstream never meets this.
 
 **The next workstream number is the highest number in the `<org>-workstreams` dataset on origin plus one, and no counter lives on the machine** (`RULE.DEVEX.WORKSPACE.356` · MUST · skill:spn-devex/build). `workstream open` fetches, reads the highest number (the folders of workstreams opened before 43 count too), writes the record and pushes at once; a push that collides is refused, and the command renumbers, says so and pushes again. `.spndevex/` keeps scratch, sessions, telemetry and presence, and no number. `state.json` has no `workstreams` node.
 
