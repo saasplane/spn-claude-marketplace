@@ -1,10 +1,12 @@
 {
-  "version": "1.0.0",
   "code": "spn-claude-marketplace-guides",
   "name": "Marketplace guides items",
+  "datasetType": "CONTRACT",
+  "version": "1.0.0",
   "description": "The items of the guides site: GUIDE_TASK, GUIDE_CATEGORY. The site itself is data/sites/spn-claude-marketplace-guides-site.",
   "referenceDate": null,
   "owner": "FOUNDATION",
   "isActive": true,
+  "createdAt": "2026-12-23T16:38:50.000Z",
   "updatedAt": "2026-12-28T18:48:12.425Z"
 }

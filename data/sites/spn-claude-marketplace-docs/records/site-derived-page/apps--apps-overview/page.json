@@ -11,7 +11,7 @@
   "title": "spn-apps",
   "description": "The apps world made concrete for TypeScript: the stack's own write rules, the tools that read its registers, and the skills that build in it.",
   "tagCodes": [],
-  "personaCodes": [],
+  "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
   "readingMinutes": 1,

@@ -11,7 +11,7 @@
   "title": "spn-infra",
   "description": "The plugin every estate repository loads: the guard between an edit and an estate file, the skills that change an estate, and its vocabulary cards.",
   "tagCodes": [],
-  "personaCodes": [],
+  "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
   "readingMinutes": 1,

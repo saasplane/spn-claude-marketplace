@@ -11,7 +11,7 @@
   "title": "Skills",
   "description": "The commands an apps repository can be asked to run, one folder each.",
   "tagCodes": [],
-  "personaCodes": [],
+  "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
   "readingMinutes": 7,

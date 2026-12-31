@@ -2,7 +2,7 @@
   {
     "id": "site",
     "isActive": true,
-    "mtype": "DOCS",
+    "siteType": "DOCS",
     "identity": {
       "product": null,
       "brand": null
@@ -63,6 +63,9 @@
       "kind": "DOCS",
       "folder": "docs",
       "language": null
+    },
+    "config": {
+      "mtype": "DOCS"
     }
   }
 ]

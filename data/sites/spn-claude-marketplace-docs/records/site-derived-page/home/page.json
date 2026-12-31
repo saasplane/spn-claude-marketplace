@@ -11,7 +11,7 @@
   "title": "Claude marketplace docs",
   "description": "The plugins every SaaS Plane repository loads, spn-devex, spn-surface, spn-apps and spn-infra, for the builders whose agent works with them.",
   "tagCodes": [],
-  "personaCodes": [],
+  "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
   "keywords": [],

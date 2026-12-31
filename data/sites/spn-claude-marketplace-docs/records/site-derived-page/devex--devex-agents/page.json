@@ -11,7 +11,7 @@
   "title": "Agents",
   "description": "A second reader, convened for just one turn, who holds only what its own file grants it.",
   "tagCodes": [],
-  "personaCodes": [],
+  "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
   "readingMinutes": 8,

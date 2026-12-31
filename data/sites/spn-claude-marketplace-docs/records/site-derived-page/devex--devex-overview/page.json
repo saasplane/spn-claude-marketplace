@@ -11,7 +11,7 @@
   "title": "spn-devex",
   "description": "The plugin every SaaS Plane repository loads: its folder, its code, its commands, its page production, and the skills and personas a session reads.",
   "tagCodes": [],
-  "personaCodes": [],
+  "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
   "readingMinutes": 3,

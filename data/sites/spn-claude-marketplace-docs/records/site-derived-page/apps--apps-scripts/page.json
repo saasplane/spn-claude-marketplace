@@ -11,7 +11,7 @@
   "title": "Scripts",
   "description": "Every file this plugin runs, sorted by what calls it and what stack it serves.",
   "tagCodes": [],
-  "personaCodes": [],
+  "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
   "readingMinutes": 10,

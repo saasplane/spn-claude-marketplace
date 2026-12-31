@@ -11,7 +11,7 @@
   "title": "Tests",
   "description": "A suite sits at the same path as the file it proves, so nothing has to be searched for.",
   "tagCodes": [],
-  "personaCodes": [],
+  "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
   "readingMinutes": 8,

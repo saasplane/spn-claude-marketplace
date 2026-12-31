@@ -11,7 +11,7 @@
   "title": "Why",
   "description": "Why the standards ship as plugins: a rule that lives only in a book chapter reaches nobody, because an agent session never opens the book.",
   "tagCodes": [],
-  "personaCodes": [],
+  "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
   "readingMinutes": 2,

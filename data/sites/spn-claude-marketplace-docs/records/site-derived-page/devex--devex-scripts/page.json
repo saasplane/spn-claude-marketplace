@@ -11,7 +11,7 @@
   "title": "Scripts",
   "description": "Every file a plugin can run lives in one folder, sorted by what calls it.",
   "tagCodes": [],
-  "personaCodes": [],
+  "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
   "readingMinutes": 11,

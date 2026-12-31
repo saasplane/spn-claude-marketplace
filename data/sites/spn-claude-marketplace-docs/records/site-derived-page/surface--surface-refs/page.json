@@ -11,7 +11,7 @@
   "title": "Refs",
   "description": "The foundation book's Surface rules, carried inside this plugin for a reader with no other copy.",
   "tagCodes": [],
-  "personaCodes": [],
+  "personaIds": [],
   "authorCodes": [],
   "relatedCodes": [],
   "readingMinutes": 5,

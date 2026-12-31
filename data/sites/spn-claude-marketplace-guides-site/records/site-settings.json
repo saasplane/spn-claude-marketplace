@@ -2,7 +2,7 @@
   {
     "id": "site",
     "isActive": true,
-    "mtype": "GUIDE",
+    "siteType": "GUIDE",
     "identity": {
       "product": null,
       "brand": null
@@ -58,6 +58,9 @@
     "footer": {
       "showsLegal": true
     },
-    "search": null
+    "search": null,
+    "config": {
+      "mtype": "GUIDE"
+    }
   }
 ]
