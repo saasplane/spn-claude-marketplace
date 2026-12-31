@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/05-infra/06-modules.md",
-        "seen": "e6a62a63"
+        "seen": "3169ac84"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/06-modules/",
@@ -124,8 +124,13 @@ src/local/
 | `LI_PROJECT` | the compose project and container-name prefix — `{org}-{spc}-mod-{code}` |
 | `LI_NETWORK` | the platform's shared network |
 | `LI_DOMAIN` | the platform's local domain; the module composes its own host under it |
+| `LI_ORG` · `LI_SPC` | the organization's and the platform's codes |
+| `LI_MODULE` | the module's code |
+| `LI_ENV_PREFIX` | the prefix of its published keys, `{SPC}_{CODE}` |
 | `LI_CERT_DIR` | the machine CA and shared certificates, read-only |
 | `LI_OUT_DIR` | a host directory the module writes `publish.env` into |
+| `LI_RUN_DIR` · `LI_TARGETS_FILE` | the run folder with each server's lines, and the scrape targets beside them |
+| `LI_DASHBOARDS_DIR` · `LI_ALERTS_DIR` | the dashboards and alert rules the cloud stack shows |
 | `LI_PORT_{NAME}` | one per port the row declares, derived inside the platform's five hundred local ports |
 
 **Ports are declared on the row, not the compose file** — usage lives on the referencing row, so two products may stand the same module at different ports without forking the package. On a machine, a module's port derives inside the five hundred its platform declares, in the modules' own part of it (`+400`–`449`), in module-row order from `+400`, unless the row overrides it (`RULE.SUPPORT.INFRA.062` · MUST · skill:spn-infra/implement). **Readiness is the compose file's own** `healthcheck` plus `--wait`; a module that never becomes healthy fails by its own definition, and neither side writes a probe.
@@ -180,6 +185,7 @@ the standard block
       → /platform/vars
         → /platform/modules/{code}/vars       — each platform module the row names
           → /shared/{workload}/vars           — the environment's workload's shared facts, as globals
+          → /shared/{workload}/modules/{code}/vars   — each shared module the row names
           → the application's world rungs — the platform's, the bound space's, or both
             → /environments/{env}/modules/{code}/vars   — each environment module the row names
               → /environments/{env}/apps/{app}/vars
@@ -227,7 +233,7 @@ Every resource key follows one shape, and the middle token names the **connectio
 
 **Families are consumed by declaration, opted out by a present-but-empty marker** (`RULE.SUPPORT.INFRA.046` · MUST · skill:spn-infra/implement). An application's `connections` block names the families it opens; a family not stood publishes no record and no keys, so a missing key at boot names exactly what was never declared. **Worlds are per-need within a family** — a read-only database consumer declares no `MIGRATION` world and holds the `ro` pair alone. `SEAL` is one of the family tokens: an application whose estate row lists the `SEAL` grant receives the seal block, and its workload role receives the right to use the environment's key for stored secrets (`RULE.SUPPORT.INFRA.110` · MUST · skill:spn-infra/implement); an application whose row does not list it receives neither.
 
-**A space's family lands under its own prefix, one level further down** (`RULE.SUPPORT.INFRA.112` · MUST · skill:spn-infra/implement). The platform's prefix is `{SPC}_` and a space's is `{SPC}_{SPACE}_`: `DMO_RESOURCE_DB_APP_POSTGRESQL_HOST` for the platform `dmo`, `DMO_SAS_RESOURCE_DB_APP_POSTGRESQL_HOST` for its space `sas`. **A prefix is one word for a platform and two for a space — MUST** (`RULE.SUPPORT.INFRA.127` · MUST · skill:spn-infra/implement). The blueprint refuses a key under a world's path that does not start with that world's prefix. The world token in a host name matches the prefix (`{spc}-{space}`), a space's code differs from the other spaces' of its platform, and a service in a space reads its own facts under its app's code, as every service does. An application bound to no space composes the platform's blocks; bound to a space, that space's; bound to a space with `"platform": true`, both, each under its own prefix. No other application reads across a world boundary by composition, because the derivation never offers it those keys.
+**A space's family lands under its own prefix, one level further down** (`RULE.SUPPORT.INFRA.112` · MUST · skill:spn-infra/implement). The platform's prefix is `{SPC}_` and a space's is `{SPC}_{SPACE}_`: `DMO_RESOURCE_DB_APP_POSTGRESQL_HOST` for the platform `dmo`, `DMO_SAS_RESOURCE_DB_APP_POSTGRESQL_HOST` for its space `sas`. **A prefix is one word for a platform and two for a space — MUST** (`RULE.SUPPORT.INFRA.127` · MUST · skill:spn-infra/implement). The blueprint refuses a key under a world's path that does not start with that world's prefix. The world token in a host name matches the prefix (`{spc}-{space}`), a space's code differs from the other spaces' of its platform, and a service in a space reads its own facts under its app's code, as every service does. An application bound to no space composes the platform's blocks; bound to a space, that space's; bound to a space with `"hasPlatformSettings": true`, both, each under its own prefix. No other application reads across a world boundary by composition, because the derivation never offers it those keys.
 
 **The remote channel publishes three kinds of key** (`RULE.SUPPORT.INFRA.114` · MUST · skill:spn-infra/implement). A service that serves its modules' contracts to the other services of its platform listens a second time, on a remote port, and the services that call it need its address:
 
@@ -288,4 +294,4 @@ A setting the estate does not publish stays the module's own and is written as a
 | a `{SCHEMA}` block with no declaration behind it | the store claims a world nobody reviewed |
 | a health probe answered on the API's serving port | the dedicated-listener rule was bypassed |
 
-Try it: `spnutils infra config render dmo in-dev api` — it composes and prints one application's environment without reaching a running deployment.
+Try it: `spnutils infra config render dmo in-dev PLATS` — it composes and prints one application's environment without reaching a running deployment.
