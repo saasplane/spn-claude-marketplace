@@ -6,7 +6,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/01-agent.md",
         "section": "Standards on demand",
-        "seen": "7e1b8259"
+        "seen": "660bae82"
       }
     ]
   }

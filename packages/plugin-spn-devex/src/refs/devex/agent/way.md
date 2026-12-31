@@ -10,7 +10,7 @@
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/03-lenses.md",
         "section": "The ask router",
-        "seen": "1c7d4f65"
+        "seen": "f7f3a09f"
       }
     ]
   }
@@ -53,7 +53,7 @@ Read which kind of ask the developer brought, then wear the owning lens, or conv
 - Should we build this, now, and how big? → `LEAD`
 - Is the paved road still the easiest way? → `LEAD`
 - Where does this go, who owns it, and how do I name it? → `ARCHITECT`
-- What order should the work run in, and what does each file need? → `ARCHITECT`
+- What order should the steps run in, and what does each file need? → `ARCHITECT`
 - How do I write this contract, service, queue or error? → `SERVER_DEV`
 - Does this page meet web standards: accessible, fast, findable, shareable? → `WEB_DEV`
 - How do I wire this screen to the service? → `WEB_DEV`
