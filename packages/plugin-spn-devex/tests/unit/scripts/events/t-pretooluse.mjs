@@ -1,9 +1,9 @@
 import { PLUGIN } from "../../../helpers/harness.mjs";
 // `pretooluse` — the dispatcher. Its job is not to decide anything itself but to make sure every
-// check's verdict SURVIVES, which is exactly what the Python one failed at.
+// check's verdict SURVIVES.
 //
-// So the known-bad set here is one refusal per check routed through the chain, plus the two the
-// Python dropped on the floor, plus the generated-file guard it absorbed from a shell script.
+// So the known-bad set here is one refusal per check routed through the chain, plus the
+// generated-file guard the dispatcher holds itself.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, realpathSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -12,13 +12,12 @@ import { workspace } from "../../../helpers/fixture.mjs";
 import { ARCS, DEVEX_WORKSTREAMS, DOCS, SEAT, capabilitiesDir, docsOf, workstreamsDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { linesFor } from "../../../../../plugin-support-lib/src/lib/page-styles.ts";
 
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const TRAILER = "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>";
 const PR_LINE = "🤖 Generated with [Claude Code]";
 const HOOKS = PLUGIN;
-const SCRIPTS = resolve(HOOKS, "scripts");
 const EVENTS = resolve(HOOKS, "src", "scripts", "events");
 
 // An arc's data as the `workstream` commands keep it: `state.json` at `status`, and `log.jsonl` holding the
@@ -51,12 +50,6 @@ const PROBE_REPO = join(WORKSPACE, "probe-repo");
   }
 }
 
-// THE PARITY ARM IS THE INCUMBENT, AND THE INCUMBENT IS GOING AWAY. Until the plugin reinstall
-// deletes `hooks/scripts/`, every case runs both implementations and requires them to agree. After
-// that the Python is not there to run, and each case still asserts what the port itself must decide
-// — which is the half that outlives the port.
-const hasPython = (name) => existsSync(resolve(SCRIPTS, name));
-
 function verdict(out) {
   if (!out) return ["silent", ""];
   try {
@@ -73,16 +66,15 @@ function run(cmd, args, payload, cwd) {
 }
 
 let n = 0, failed = 0;
-function one(label, payload, expect, { says, cwd = `${WORKSPACE}`, parity = true, why = "" } = {}) {
+function one(label, payload, expect, { says, cwd = `${WORKSPACE}` } = {}) {
   n += 1;
   const [ts, tsWhy] = run("node", [`${HOOKS}/src/scripts/events/pretooluse.ts`], payload, cwd);
-  const [py] = hasPython("pretooluse.py") ? run("python3", [`${SCRIPTS}/pretooluse.py`], payload, cwd) : [null];
   const saysOk = !says || tsWhy.toLowerCase().includes(says.toLowerCase());
   // The page-template check advises on any source page it reads, and advice is not what a case that expects silence is about.
   const adviceOnly = expect === "silent" && ts === "note" && tsWhy.startsWith("This page departs from its template");
-  const ok = (ts === expect || adviceOnly) && saysOk && (py === null || !parity || ts === py || adviceOnly);
+  const ok = (ts === expect || adviceOnly) && saysOk;
   if (!ok) failed += 1;
-  console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}\n        expect ${expect} · ts ${ts} · py ${py}${says ? ` · names "${says}" ${saysOk}` : ""}${parity ? "" : ` (parity waived: ${why})`}`);
+  console.log(`  ${ok ? "PASS" : "FAIL"}  ${label}\n        expect ${expect} · ts ${ts}${says ? ` · names "${says}" ${saysOk}` : ""}`);
   if (!ok) console.log(`        ts said: ${tsWhy.slice(0, 340)}`);
 }
 
@@ -109,13 +101,13 @@ one("the generated-file guard, folded in from the shell script",
 const PAGE = ".spndevex/workstreams/open/041-improvements/notes/N009/preview.html";
 one("[RULE.DEVEX.WORKSPACE.523] [MKT.HOOKS.516] a shell command that writes a workstream page is refused, and sent to Write or Edit",
   { tool_name: "Bash", tool_input: { command: `cat > ${PAGE} <<'EOF'\n<h2>Overview</h2>\nEOF` } },
-  "deny", { says: "write it with Write or Edit, so the page checks run", parity: false, why: "the Python never read a page written through the shell" });
+  "deny", { says: "write it with Write or Edit, so the page checks run" });
 one("[MKT.HOOKS.516] a script that opens a workstream page and writes it is refused the same way",
   { tool_name: "Bash", tool_input: { command: `python3 -c "open('${PAGE}', 'a').write('<li>x</li>')"` } },
-  "deny", { says: "write it with Write or Edit, so the page checks run", parity: false, why: "the Python never read a page written through the shell" });
+  "deny", { says: "write it with Write or Edit, so the page checks run" });
 one("[MKT.HOOKS.516] a shell write of a sample page is left alone: a sample is the work's own file",
   { tool_name: "Bash", tool_input: { command: "cat > .spndevex/workstreams/open/041-improvements/notes/N009/samples/one.html <<'EOF'\n<p>x</p>\nEOF" } },
-  "silent", { parity: false, why: "a case of the new check only" });
+  "silent");
 
 one("generated build output is refused too",
   { tool_name: "Write", tool_input: { file_path: join(PROBE_REPO, "dist", "generated", "thing.ts"), content: "x" } },
@@ -182,15 +174,14 @@ function onceForAFile(shown) {
 }
 
 {
-  // F9 — the one the Python dropped on the floor every single time.
+  // F9 — a refusal that must never be dropped between the check and the reply.
   const root = workspace("dispatch-confirmed", {
     ...arcAt("001-a-subject", "PROPOSED", false),
     "probe-repo/src/existing.ts": "export const x = 1;\n",
   });
   one("[MKT.HOOKS.100] F9: confirmed's refusal now reaches the turn",
     { tool_name: "Write", cwd: root, session_id: "d1", tool_input: { file_path: "probe-repo/src/probe.ts", content: "x" } },
-    "deny", { says: "no open workstream records a go", cwd: root,
-              parity: false, why: "the Python dispatcher discarded it — this is finding F9" });
+    "deny", { says: "no open workstream records a go", cwd: root });
 }
 
 {
@@ -200,11 +191,10 @@ function onceForAFile(shown) {
   writeFileSync(transcript, `${JSON.stringify({ type: "user", message: { content: "looks right, build it" } })}\n`);
   const edit = (note) => ({ tool_name: "Bash", cwd: root, session_id: "arc-status", transcript_path: transcript,
     tool_input: { command: `spn-devex workstream arc edit 001-a-subject/N001 --status DECIDED --note "the developer: '${note}'"` } });
-  const waived = { parity: false, why: "the Python dispatcher never carried this check" };
   one("the window reads the `workstream` usage", { tool_name: "Bash", cwd: root, session_id: "arc-status", tool_input: { command: "spn-devex workstream" } },
-    "silent", { cwd: root, ...waived });
-  one("[MKT.HOOKS.102] arc-status's refusal survives the chain", edit("all good"), "deny", { says: "quotes 'all good'", cwd: root, ...waived });
-  one("[MKT.HOOKS.102] a go quoting the developer's own words passes the chain", edit("looks right, build it"), "silent", { cwd: root, ...waived });
+    "silent", { cwd: root });
+  one("[MKT.HOOKS.102] arc-status's refusal survives the chain", edit("all good"), "deny", { says: "quotes 'all good'", cwd: root });
+  one("[MKT.HOOKS.102] a go quoting the developer's own words passes the chain", edit("looks right, build it"), "silent", { cwd: root });
 }
 
 {
@@ -212,16 +202,14 @@ function onceForAFile(shown) {
   const root = workspace("dispatch-command-shape", {
     ".claude/settings.json": `${JSON.stringify({ permissions: { allow: ["Bash(git status:*)", "Bash(ls:*)"], ask: ["Bash(git commit:*)"] } })}\n`,
   });
-  const waived = { parity: false, why: "the Python dispatcher never carried this check" };
   one("[MKT.HOOKS.121] command-shape's refusal survives the chain",
-    { tool_name: "Bash", cwd: root, tool_input: { command: `git status --short && git commit -m "x\n\n${TRAILER}" -- a.ts` } }, "deny", { says: "Run a write as a call of its own", cwd: root, ...waived });
+    { tool_name: "Bash", cwd: root, tool_input: { command: `git status --short && git commit -m "x\n\n${TRAILER}" -- a.ts` } }, "deny", { says: "Run a write as a call of its own", cwd: root });
   one("[MKT.HOOKS.121] one plain command passes the chain",
-    { tool_name: "Bash", cwd: root, tool_input: { command: "git status --short" } }, "silent", { cwd: root, ...waived });
+    { tool_name: "Bash", cwd: root, tool_input: { command: "git status --short" } }, "silent", { cwd: root });
 }
 
 {
-  // STEP 7 — the mirror nudge, reached through the chain. It is not a port, so there is nothing to
-  // compare against: the Python dispatcher never carried it.
+  // STEP 7 — the mirror nudge, reached through the chain.
   const root = workspace("dispatch-mirror", {
     // The face lives once, in the repository's tree; the node's README is what reaches it.
     [join(capabilitiesDir(DOCS), "01-domain", "01-server", "README.md")]:
@@ -234,13 +222,12 @@ function onceForAFile(shown) {
   one("the mirror nudge reaches the turn through the dispatcher",
     { tool_name: "Edit", cwd: root, session_id: "m1",
       tool_input: { file_path: `${root}/pkg/src/app/Service.ts`, new_string: "export const x = 2;" } },
-    "note", { says: "is the mirror of `src/app/`", cwd: root,
-              parity: false, why: "step 7 is new work, and the Python dispatcher never carried it" });
+    "note", { says: "is the mirror of `src/app/`", cwd: root });
 
   one("an edit under a src/ no mirror governs gets the work note and no mirror nudge",
     { tool_name: "Edit", cwd: root, session_id: "m2",
       tool_input: { file_path: `${root}/pkg/src/migrations/001.ts`, new_string: "x" } },
-    "note", { says: "Work: server-data", cwd: root, parity: false, why: "the work note is new" });
+    "note", { says: "Work: server-data", cwd: root });
 }
 
 {
@@ -251,13 +238,13 @@ function onceForAFile(shown) {
     { tool_name: "Write",
       tool_input: { file_path: join(PROBE_REPO, "packages", "pkg", "src", "app", "Session.ts"),
                     content: "/**\n * The live sessions. This used to be a regular expression.\n */\nexport const sessionsOf = (id) => id;\n" } },
-    "deny", { says: "history word", parity: false, why: "the Python dispatcher never carried this check" });
+    "deny", { says: "history word" });
 
   one("and a source write whose comments are right passes, with its kind's card",
     { tool_name: "Write",
       tool_input: { file_path: join(PROBE_REPO, "packages", "pkg", "src", "app", "Session.ts"),
                     content: "/**\n * Every session an identity holds, across devices.\n */\nexport const sessionsOf = (id) => id;\n" } },
-    "note", { says: "File kind: server-support", parity: false, why: "the Python dispatcher never carried this check" });
+    "note", { says: "File kind: server-support" });
 }
 
 console.log("\n=== pretooluse — a source edit waits while a test run for that repository is going");
@@ -275,10 +262,10 @@ console.log("\n=== pretooluse — a source edit waits while a test run for that 
     found: [{ repo: "spn-x", call: { program: "spnutils", group: "apps", action: "test" }, suite: true }] }));
   one("[MKT.HOOKS.31] the test-run refusal survives the chain, naming the run's program, group and action (never its arguments)",
     { tool_name: "Edit", cwd: root, tool_input: { file_path: join(root, "spn-x/apps/api/src/a.ts"), old_string: "1", new_string: "2" } },
-    "deny", { says: "spnutils apps test", cwd: root, parity: false, why: "a new guard" });
+    "deny", { says: "spnutils apps test", cwd: root });
   one("[MKT.HOOKS.32] a write outside src and tests passes the same chain",
     { tool_name: "Write", cwd: root, tool_input: { file_path: join(root, "spn-x/notes.txt"), content: "x" } },
-    "silent", { cwd: root, parity: false, why: "a new guard" });
+    "silent", { cwd: root });
 }
 
 console.log("\n=== pretooluse — a push waits for a whole run of its tree, and a permanent branch takes no commit");
@@ -300,26 +287,25 @@ console.log("\n=== pretooluse — a push waits for a whole run of its tree, and 
   git("commit", "-q", "-m", "change");
   one("[MKT.HOOKS.64] the push refusal survives the chain, naming the command to run",
     { tool_name: "Bash", cwd: repo, tool_input: { command: "git push" } },
-    "deny", { says: "spnutils apps test unit commit-unit pkg", cwd: root, parity: false, why: "a new guard" });
+    "deny", { says: "spnutils apps test unit commit-unit pkg", cwd: root });
   one("[MKT.HOOKS.63] a Bash call that is not a push or a commit passes the same chain",
     { tool_name: "Bash", cwd: repo, tool_input: { command: "git status" } },
-    "silent", { cwd: root, parity: false, why: "a new guard" });
+    "silent", { cwd: root });
   one("[MKT.HOOKS.70] a commit on the workstream's branch passes the same chain, with the commit note and no refusal",
     { tool_name: "Bash", cwd: repo, tool_input: { command: `git commit -m "x\n\n${TRAILER}" -- pkg/src/a.ts` } },
-    "note", { says: "Work: commit-pr", cwd: root, parity: false, why: "a new guard" });
+    "note", { says: "Work: commit-pr", cwd: root });
   git("checkout", "-q", "-b", "develop");
   one("[MKT.HOOKS.69] a commit on develop is refused by the chain, naming the pull request",
     { tool_name: "Bash", cwd: repo, tool_input: { command: `git commit -m "x\n\n${TRAILER}" -- pkg/src/a.ts` } },
-    "deny", { says: "pull request", cwd: root, parity: false, why: "a new guard" });
+    "deny", { says: "pull request", cwd: root });
 }
 
 console.log("\n=== pretooluse — a long foreground command is met with a note to run it in the background");
 one("[MKT.HOOKS.53] `pnpm test` in the foreground gets a note through the chain",
   { tool_name: "Bash", tool_input: { command: "pnpm test" } }, "note",
-  { says: "background shell", parity: false, why: "a new guard" });
+  { says: "background shell" });
 one("[MKT.HOOKS.54] the same command with run_in_background:true passes the chain silently",
-  { tool_name: "Bash", tool_input: { command: "pnpm test", run_in_background: true } }, "silent",
-  { parity: false, why: "a new guard" });
+  { tool_name: "Bash", tool_input: { command: "pnpm test", run_in_background: true } }, "silent");
 
 console.log("\n=== pretooluse — a block `spnutils` writes is never edited by hand");
 {
@@ -331,48 +317,47 @@ console.log("\n=== pretooluse — a block `spnutils` writes is never edited by h
   const managed = join(PROBE_REPO, "CLAUDE.md");
   mkdirSync(PROBE_REPO, { recursive: true });
   writeFileSync(managed, BLOCK + "\n" + OWN);
-  const waived = { parity: false, why: "a new guard" };
 
   one("[MKT.HOOKS.33] an Edit whose old_string sits between the markers is refused, naming both commands",
     { tool_name: "Edit", tool_input: { file_path: managed, old_string: "The plugins carry every rule.", new_string: "The plugins carry most rules." } },
-    "deny", { says: "spnutils workspace agent-sync", ...waived });
+    "deny", { says: "spnutils workspace agent-sync" });
   one("[MKT.HOOKS.33] and the refusal names the repository's command too",
     { tool_name: "Edit", tool_input: { file_path: managed, old_string: "@docs/README.md", new_string: "@docs/OTHER.md" } },
-    "deny", { says: "spnutils repo agent-sync", ...waived });
+    "deny", { says: "spnutils repo agent-sync" });
   one("[MKT.HOOKS.33] an Edit that takes out a marker line is refused",
     { tool_name: "Edit", tool_input: { file_path: managed, old_string: `${END}\n`, new_string: "" } },
-    "deny", { says: "agent-sync", ...waived });
+    "deny", { says: "agent-sync" });
   one("[MKT.HOOKS.33] an Edit that starts below the block and reaches into it is refused",
     { tool_name: "Edit", tool_input: { file_path: managed, old_string: `@docs/README.md\n${END}\n\n## Notes of my own`, new_string: "## Notes" } },
-    "deny", { says: "agent-sync", ...waived });
+    "deny", { says: "agent-sync" });
   one("[MKT.HOOKS.33] a Write whose text between the markers differs from the file on disk is refused",
     { tool_name: "Write", tool_input: { file_path: managed, content: BLOCK.replace("every rule", "no rule") + "\n" + OWN } },
-    "deny", { says: "agent-sync", ...waived });
+    "deny", { says: "agent-sync" });
   one("[MKT.HOOKS.33] a Write that drops the block is refused",
     { tool_name: "Write", tool_input: { file_path: managed, content: OWN } },
-    "deny", { says: "agent-sync", ...waived });
+    "deny", { says: "agent-sync" });
 
   one("[MKT.HOOKS.34] an Edit below the end marker passes",
     { tool_name: "Edit", tool_input: { file_path: managed, old_string: "A line a person wrote.", new_string: "A line a person changed." } },
-    "note", { ...waived, says: "File kind: readme" });
+    "note", { says: "File kind: readme" });
   one("[MKT.HOOKS.34] a Write that keeps the block's bytes passes",
     { tool_name: "Write", tool_input: { file_path: managed, content: BLOCK + "\n\n## Other notes\n\nAnother line.\n" } },
-    "note", { ...waived, says: "File kind: readme" });
+    "note", { says: "File kind: readme" });
   const plain = join(PROBE_REPO, "NOTES.txt");
   writeFileSync(plain, "one\ntwo\nthree\n");
   one("[MKT.HOOKS.34] an Edit of a file with no marker passes",
-    { tool_name: "Edit", tool_input: { file_path: plain, old_string: "two", new_string: "2" } }, "silent", waived);
+    { tool_name: "Edit", tool_input: { file_path: plain, old_string: "two", new_string: "2" } }, "silent");
   // A file that names the markers inside a line, as source code and a plan do, holds no block.
   const quoting = join(PROBE_REPO, "markers.txt");
   writeFileSync(quoting, `const begin = '${BEGIN}';\nconst between = 1;\nconst end = '${END}';\n`);
   one("[MKT.HOOKS.34] a file that only quotes a marker inside a line holds no block",
     { tool_name: "Edit", tool_input: { file_path: quoting, old_string: "const between = 1;", new_string: "const between = 2;" } },
-    "silent", waived);
+    "silent");
   one("[MKT.HOOKS.34] a Write of a file that is not on disk yet passes",
-    { tool_name: "Write", tool_input: { file_path: join(PROBE_REPO, "fresh.txt"), content: BLOCK } }, "silent", waived);
+    { tool_name: "Write", tool_input: { file_path: join(PROBE_REPO, "fresh.txt"), content: BLOCK } }, "silent");
   one("[MKT.HOOKS.34] a Bash call that runs the command which writes the block is not judged by the agent-block guard",
     { tool_name: "Bash", tool_input: { command: "spnutils workspace agent-sync" } }, "note",
-    { ...waived, says: "background shell" });
+    { says: "background shell" });
 }
 
 // UNTOUCHED — the ordinary calls that must stay silent and cheap.
@@ -387,21 +372,19 @@ console.log("\n=== 2l — a publish is met by a reminder (RULE.DEVEX.WORKSPACE.1
 const APPROACH = join(WORKSPACE, ".spndevex", "workstreams", "open", "041-probe", "probe-approach.html");
 one("2l: publishing an approach page reminds that nothing is published unless the developer asks",
   { tool_name: "Artifact", tool_input: { file_path: APPROACH, icon: "plan" } }, "note",
-  { says: "unless the developer asks", parity: false, why: "a new check" });
+  { says: "unless the developer asks" });
 one("2l: the reminder names the full path to hand over instead",
   { tool_name: "Artifact", tool_input: { action: "publish", file_path: APPROACH } }, "note",
-  { says: APPROACH, parity: false, why: "a new check" });
+  { says: APPROACH });
 one("2l: a publish of a report reminds too",
   { tool_name: "Artifact", tool_input: { file_path: join(PROBE_REPO, "docs", "artifacts", "reports", "coverage-report.html") } }, "note",
-  { says: "RULE.DEVEX.WORKSPACE.117", parity: false, why: "a new check" });
+  { says: "RULE.DEVEX.WORKSPACE.117" });
 one("2l: reading an artifact is not a publish, so it is silent",
-  { tool_name: "Artifact", tool_input: { action: "read", url: "https://claude.ai/artifact/x" } }, "silent",
-  { parity: false, why: "a new check" });
+  { tool_name: "Artifact", tool_input: { action: "read", url: "https://claude.ai/artifact/x" } }, "silent");
 one("2l: listing artifacts is silent",
-  { tool_name: "Artifact", tool_input: { action: "list" } }, "silent", { parity: false, why: "a new check" });
+  { tool_name: "Artifact", tool_input: { action: "list" } }, "silent");
 one("2l: an asset upload to a page already published is silent",
-  { tool_name: "Artifact", tool_input: { url: "https://claude.ai/artifact/x", asset: true, file_path: "/tmp/a.png" } }, "silent",
-  { parity: false, why: "a new check" });
+  { tool_name: "Artifact", tool_input: { url: "https://claude.ai/artifact/x", asset: true, file_path: "/tmp/a.png" } }, "silent");
 {
   // KNOWN-BAD: a stored page, which loads its version's stylesheet and script from the shared address.
   const reports = join(PROBE_REPO, "docs", "artifacts", "reports");
@@ -411,16 +394,16 @@ one("2l: an asset upload to a page already published is silent",
   writeFileSync(stored, `<!doctype html>\n${linesFor("1.0.0").stylesheet}\n${BODY}${linesFor("1.0.0").script}\n`);
   one("[MKT.HOOKS.46] known-bad: a publish of a page that links the shared address is refused through the chain",
     { tool_name: "Artifact", tool_input: { file_path: stored, icon: "chart" } }, "deny",
-    { says: `spn-devex docs styles bundle ${stored}`, parity: false, why: "a new check" });
+    { says: `spn-devex docs styles bundle ${stored}` });
   one("[MKT.HOOKS.46] and the refusal names the copy to publish instead",
     { tool_name: "Artifact", tool_input: { action: "publish", file_path: stored } }, "deny",
-    { says: join(reports, "tests-report.bundled.html"), parity: false, why: "a new check" });
+    { says: join(reports, "tests-report.bundled.html") });
   // UNTOUCHED: the bundled copy carries its styles and its script inside it.
   const bundled = join(reports, "tests-report.bundled.html");
   writeFileSync(bundled, `<!doctype html>\n<style>.sds-masthead{margin:0}</style>\n${BODY}<script>document.documentElement.classList.add("sds-has-script");</script>\n`);
   one("[MKT.HOOKS.46] untouched: the bundled copy is reminded and not refused",
     { tool_name: "Artifact", tool_input: { file_path: bundled } }, "note",
-    { says: "unless the developer asks", parity: false, why: "a new check" });
+    { says: "unless the developer asks" });
 }
 {
   n += 1;
@@ -439,15 +422,14 @@ console.log("\n=== pretooluse — a launch of a helper agent names its model, an
   const order = join(orders, "01-the-thing.md");
   const launch = (extra, tool = "Agent") => ({ tool_name: tool, session_id: "agent-model", cwd: WORKSPACE,
     tool_input: { description: "a helper", prompt: "Do the work.", ...extra } });
-  const waived = { parity: false, why: "the Python has no Agent branch" };
-  one("agent-model: a launch with no model runs, with the model filled in", launch({ subagent_type: "general-purpose" }), "note", waived);
-  one("agent-model: the same under the name Task", launch({}, "Task"), "note", waived);
-  one("agent-model: a fork is refused", launch({ subagent_type: "fork", model: "sonnet" }), "deny", { says: "fork", ...waived });
+  one("agent-model: a launch with no model runs, with the model filled in", launch({ subagent_type: "general-purpose" }), "note");
+  one("agent-model: the same under the name Task", launch({}, "Task"), "note");
+  one("agent-model: a fork is refused", launch({ subagent_type: "fork", model: "sonnet" }), "deny", { says: "fork" });
   one("agent-model: an order saying sonnet, launched on sonnet, is allowed",
-    launch({ model: "sonnet", prompt: `Carry out the order at ${order} exactly.` }), "silent", waived);
+    launch({ model: "sonnet", prompt: `Carry out the order at ${order} exactly.` }), "silent");
   one("agent-model: a full model name in the same family is allowed",
-    launch({ model: "claude-sonnet-5-5", prompt: `Carry out the order at ${order} exactly.` }), "silent", waived);
-  one("agent-model: a prompt naming no order, with a model, is allowed", launch({ model: "haiku" }), "silent", waived);
+    launch({ model: "claude-sonnet-5-5", prompt: `Carry out the order at ${order} exactly.` }), "silent");
+  one("agent-model: a prompt naming no order, with a model, is allowed", launch({ model: "haiku" }), "silent");
   // A LAUNCH WITH NO MODEL TAKES THE ORDER'S `model:` LINE: the hook puts it in the call rather than refusing it.
   const raw = (payload) => {
     const out = execFileSync("node", [`${HOOKS}/src/scripts/events/pretooluse.ts`], { input: JSON.stringify(payload), encoding: "utf8", cwd: WORKSPACE }).trim();
@@ -477,13 +459,12 @@ console.log("\n=== pretooluse — a launch of a helper agent names its model, an
 console.log("\n=== pretooluse — usage-first is unwired: the first write of a command group is not refused for its shape");
 {
   const root = workspace("dispatch-no-usage-first", { ...arcAt("001-a-subject", "PROPOSED", false) });
-  const waived = { parity: false, why: "the Python dispatcher never carried this check" };
   one("[MKT.HOOKS.325] a first `workstream` write, with no usage read before it, is not refused",
     { tool_name: "Bash", cwd: root, session_id: "no-usage-first", tool_input: { command: "spn-devex workstream arc edit 001-a-subject/N001 --title x" } },
-    "silent", { cwd: root, ...waived });
+    "silent", { cwd: root });
   one("[MKT.HOOKS.325] nor a first `spnutils` write of another group",
     { tool_name: "Bash", cwd: root, session_id: "no-usage-first-2", tool_input: { command: "spnutils workspace status" } },
-    "silent", { cwd: root, ...waived });
+    "silent", { cwd: root });
 }
 
 console.log("\n=== pretooluse — a launch of an order is read through its row to the sheet's entries");
@@ -502,14 +483,13 @@ console.log("\n=== pretooluse — a launch of an order is read through its row t
   arc("N003", [{ ...row("1", "CODE"), parent: "N003" }], null);
   const order = (name, text, arcName = "N002") => { const path = join(base, "notes", arcName, "orders", name); writeFileSync(path, text); return path; };
   const launch = (path) => ({ tool_name: "Agent", session_id: "order-entries", cwd: WORKSPACE, tool_input: { description: "a", model: "sonnet", prompt: `Carry out the order at ${path} exactly.` } });
-  const waived = { parity: false, why: "the Python has no Agent branch" };
-  one("order-entries: a row naming an entry the sheet does not hold is denied", launch(order("1.md", '---\nrow: "1"\nmodel: sonnet\n---\n')), "deny", { says: "E6, which arcs/N002/sheet.json does not hold", ...waived });
-  one("order-entries: a CODE row of a sheet arc naming no entry is denied", launch(order("2.md", '---\nrow: "2"\nmodel: sonnet\n---\n')), "deny", { says: "names no entry", ...waived });
-  one("order-entries: a docs row with no entry is not judged", launch(order("3.md", '---\nrow: "3"\nmodel: sonnet\n---\n')), "silent", waived);
-  one("order-entries: a row whose entries the sheet holds is allowed", launch(order("4.md", '---\nrow: "4"\nmodel: sonnet\n---\n')), "silent", waived);
-  one("order-entries: an arc with no sheet is judged as today", launch(order("1.md", '---\nrow: "1"\nmodel: sonnet\n---\n', "N003")), "silent", waived);
-  one("order-entries: an order with no row is not judged", launch(order("5.md", "---\nmodel: sonnet\n---\n")), "silent", waived);
-  one("order-entries: an order that cannot be read is not judged", launch(join(base, "notes", "N002", "orders", "9.md")), "silent", waived);
+  one("order-entries: a row naming an entry the sheet does not hold is denied", launch(order("1.md", '---\nrow: "1"\nmodel: sonnet\n---\n')), "deny", { says: "E6, which arcs/N002/sheet.json does not hold" });
+  one("order-entries: a CODE row of a sheet arc naming no entry is denied", launch(order("2.md", '---\nrow: "2"\nmodel: sonnet\n---\n')), "deny", { says: "names no entry" });
+  one("order-entries: a docs row with no entry is not judged", launch(order("3.md", '---\nrow: "3"\nmodel: sonnet\n---\n')), "silent");
+  one("order-entries: a row whose entries the sheet holds is allowed", launch(order("4.md", '---\nrow: "4"\nmodel: sonnet\n---\n')), "silent");
+  one("order-entries: an arc with no sheet is judged as today", launch(order("1.md", '---\nrow: "1"\nmodel: sonnet\n---\n', "N003")), "silent");
+  one("order-entries: an order with no row is not judged", launch(order("5.md", "---\nmodel: sonnet\n---\n")), "silent");
+  one("order-entries: an order that cannot be read is not judged", launch(join(base, "notes", "N002", "orders", "9.md")), "silent");
 }
 
 console.log("\n=== pretooluse — a helper is launched only from a part of the go's plan");
@@ -530,23 +510,22 @@ console.log("\n=== pretooluse — a helper is launched only from a part of the g
     parts: [part(1, E1, "ready"), part(2, E2, "held"), part(3, E3, "ready")] }));
   const brief = (name, front) => { const path = join(base, "notes", "N004", "orders", name); writeFileSync(path, `---\n${front}\nmodel: sonnet\n---\n# Part\n`); return path; };
   const launch = (path) => ({ tool_name: "Agent", session_id: "launch", cwd: WORKSPACE, tool_input: { description: "a", model: "sonnet", prompt: `Carry out the order at ${path} exactly.` } });
-  const waived = { parity: false, why: "the Python has no Agent branch" };
   one("[MKT.HOOKS.300] an order with no go, in a workstream whose go has a plan, is refused",
-    launch(brief("8c.md", 'row: "8"')), "deny", { says: "orders/8c.md belongs to N004, and 042's go for N004 (lead N004) has a plan", ...waived });
+    launch(brief("8c.md", 'row: "8"')), "deny", { says: "orders/8c.md belongs to N004, and 042's go for N004 (lead N004) has a plan" });
   mkdirSync(join(base, "arcs", "N005"), { recursive: true });
   mkdirSync(join(base, "notes", "N005", "orders"), { recursive: true });
   writeFileSync(join(base, "arcs", "N005", "state.json"), JSON.stringify({ schemaVersion: 2, arc: "N005", subject: "probe", title: "t", goal: null, status: "DECIDED", reason: null, preview: "preview.html", rows: [] }));
   const early = join(base, "notes", "N005", "orders", "sheet-order.md");
   writeFileSync(early, "---\nrow: \"1\"\nmodel: sonnet\n---\n# Sheet\n");
-  one("[MKT.HOOKS.415] a sheet or preview order for an arc with no go yet is let through, though another arc keeps a go.json", launch(early), "silent", waived);
+  one("[MKT.HOOKS.415] a sheet or preview order for an arc with no go yet is let through, though another arc keeps a go.json", launch(early), "silent");
   one("[MKT.HOOKS.300] a part the plan does not hold is refused",
-    launch(brief("code-probe-repo-9.md", 'go: "N004"\npart: "code-probe-repo-9"')), "deny", { says: "holds no part code-probe-repo-9", ...waived });
+    launch(brief("code-probe-repo-9.md", 'go: "N004"\npart: "code-probe-repo-9"')), "deny", { says: "holds no part code-probe-repo-9" });
   one("[MKT.HOOKS.303] a held part is refused",
-    launch(brief("code-probe-repo-2.md", 'go: "N004"\npart: "code-probe-repo-2"')), "deny", { says: "code-probe-repo-2 is held", ...waived });
+    launch(brief("code-probe-repo-2.md", 'go: "N004"\npart: "code-probe-repo-2"')), "deny", { says: "code-probe-repo-2 is held" });
   one("[MKT.HOOKS.303] a part whose entries changed since the plan is refused, naming them",
-    launch(brief("code-probe-repo-3.md", 'go: "N004"\npart: "code-probe-repo-3"')), "deny", { says: "N004/E3 changed after 042's plan was written", ...waived });
+    launch(brief("code-probe-repo-3.md", 'go: "N004"\npart: "code-probe-repo-3"')), "deny", { says: "N004/E3 changed after 042's plan was written" });
   one("[MKT.HOOKS.302] a ready part is launched",
-    launch(brief("code-probe-repo-1.md", 'go: "N004"\npart: "code-probe-repo-1"')), "silent", waived);
+    launch(brief("code-probe-repo-1.md", 'go: "N004"\npart: "code-probe-repo-1"')), "silent");
   const states = Object.fromEntries(JSON.parse(readFileSync(goFile, "utf8")).parts.map((one) => [one.id, one.state]));
   const marked = states["code-probe-repo-1"] === "running" && states["code-probe-repo-2"] === "held" && states["code-probe-repo-3"] === "ready";
   n += 1;
@@ -568,20 +547,20 @@ console.log("\n=== pretooluse — a helper is launched only from a part of the g
   const briefOf = (name, front) => { const path = join(base, "notes", "N006", "orders", name); writeFileSync(path, `---\n${front}\nmodel: sonnet\n---\n# Part\n`); return path; };
   const partStates = () => Object.fromEntries(JSON.parse(readFileSync(entriesGo, "utf8")).parts.map((one) => [one.id, one.state]));
   one("[MKT.HOOKS.502] an order with no go or part, whose entries all sit in one ready part, is allowed with the 'Launched from part' note",
-    launch(briefOf("by-entries.md", 'entries: ["N006/E1", "N006/E2"]')), "note", { says: "Launched from part code-probe-repo-pair of N006", ...waived });
+    launch(briefOf("by-entries.md", 'entries: ["N006/E1", "N006/E2"]')), "note", { says: "Launched from part code-probe-repo-pair of N006" });
   const byEntries = partStates();
   const running = byEntries["code-probe-repo-pair"] === "running" && byEntries["code-probe-repo-single"] === "ready";
   n += 1;
   if (!running) failed += 1;
   console.log(`  ${running ? "PASS" : "FAIL"}  [MKT.HOOKS.502] and that part is marked running, the other as it was\n        ${JSON.stringify(byEntries)}`);
   one("[MKT.HOOKS.502] an order whose entries no part holds is refused with the plan has no part for this pass",
-    launch(briefOf("no-part.md", 'entries: ["N006/E1", "N006/E3"]')), "deny", { says: "the plan has no part for this pass", ...waived });
+    launch(briefOf("no-part.md", 'entries: ["N006/E1", "N006/E3"]')), "deny", { says: "the plan has no part for this pass" });
   one("[MKT.HOOKS.502] an order whose entries are not in the sheet at all is refused the same way",
-    launch(briefOf("unknown.md", 'entries: ["N006/E9"]')), "deny", { says: "carries entries no part of 042's go holds (N006/E9)", ...waived });
+    launch(briefOf("unknown.md", 'entries: ["N006/E9"]')), "deny", { says: "carries entries no part of 042's go holds (N006/E9)" });
   one("[MKT.HOOKS.502] an order naming go and part is judged as before: its part is launched with no note",
-    launch(briefOf("named.md", 'go: "N006"\npart: "code-probe-repo-single"\nentries: ["N006/E1"]')), "silent", waived);
+    launch(briefOf("named.md", 'go: "N006"\npart: "code-probe-repo-single"\nentries: ["N006/E1"]')), "silent");
   one("[MKT.HOOKS.502] an order naming only a part is refused as before",
-    launch(briefOf("half.md", 'part: "code-probe-repo-single"')), "deny", { says: "A helper is briefed from a part", ...waived });
+    launch(briefOf("half.md", 'part: "code-probe-repo-single"')), "deny", { says: "A helper is briefed from a part" });
 }
 
 console.log("\n=== pretooluse — an order asks for no screenshot unless the developer asked to see a look");
@@ -590,27 +569,26 @@ console.log("\n=== pretooluse — an order asks for no screenshot unless the dev
   mkdirSync(orders, { recursive: true });
   const write = (name, content, tool = "Write") => ({ tool_name: tool, session_id: "order-picture", cwd: WORKSPACE,
     tool_input: { file_path: join(orders, name), ...(tool === "Write" ? { content: `From order-template.md.\n${content}` } : { old_string: "x", new_string: content }) } });
-  const waived = { parity: false, why: "the Python has no order-picture check" };
   one("order-picture: a step asking for screenshots is refused, naming the probe",
-    write("03-look.md", "# Order\n\n1. Open the page and take a screenshot of the card.\n"), "deny", { says: "browser probe", ...waived });
-  one("order-picture: a `.png` in a step is refused", write("03-look.md", "Save the result to card.png.\n"), "deny", { says: "277", ...waived });
+    write("03-look.md", "# Order\n\n1. Open the page and take a screenshot of the card.\n"), "deny", { says: "browser probe" });
+  one("order-picture: a `.png` in a step is refused", write("03-look.md", "Save the result to card.png.\n"), "deny", { says: "277" });
   one("order-picture: a `.png` the step captures is refused",
-    write("03-look.md", "1. Capture the card in dark as `card-dark.png`.\n"), "deny", { says: "277", ...waived });
+    write("03-look.md", "1. Capture the card in dark as `card-dark.png`.\n"), "deny", { says: "277" });
   one("order-picture: an image file imported as media is allowed",
-    write("16-feature.md", "1. Import `Welcome.page-tour-light.png` and `Welcome.page-tour-dark.png` from `SC/pages/start/` as the feature's media.\n"), "silent", waived);
+    write("16-feature.md", "1. Import `Welcome.page-tour-light.png` and `Welcome.page-tour-dark.png` from `SC/pages/start/` as the feature's media.\n"), "silent");
   one("order-picture: a `.png` named as a file the page shows is allowed",
-    write("16-feature.md", "The hero's media is `hero.png`, already in the repository.\n"), "silent", waived);
-  one("order-picture: `page.screenshot` is refused under the name Edit too", write("03-look.md", "Run page.screenshot on it.\n", "Edit"), "deny", { says: "browser probe", ...waived });
+    write("16-feature.md", "The hero's media is `hero.png`, already in the repository.\n"), "silent");
+  one("order-picture: `page.screenshot` is refused under the name Edit too", write("03-look.md", "Run page.screenshot on it.\n", "Edit"), "deny", { says: "browser probe" });
   one("order-picture: a screenshot with the developer's ask cited is allowed",
-    write("03-look.md", "The developer asked to see the card in dark.\n\n1. Take a screenshot of the card.\n"), "silent", waived);
+    write("03-look.md", "The developer asked to see the card in dark.\n\n1. Take a screenshot of the card.\n"), "silent");
   one("order-picture: a quoted ask with a time is allowed",
-    write("03-look.md", 'The developer: "show me the card" 2026-10-19 17:10.\n\n1. Take a screenshot.\n'), "silent", waived);
-  one("order-picture: a line saying never to take one is allowed", write("03-look.md", "Never take a screenshot; read the values.\n"), "silent", waived);
-  one("order-picture: a Do not section naming screenshots is allowed", write("03-look.md", "## Do not\n\nTake any screenshot.\n"), "silent", waived);
-  one("order-picture: an order that asks for values only is allowed", write("03-look.md", "1. Run `spn-devex browser probe <url> --select .card`.\n"), "silent", waived);
-  one("order-picture: a report is not judged", write("03-look.report.md", "I took a screenshot.\n"), "silent", waived);
+    write("03-look.md", 'The developer: "show me the card" 2026-10-19 17:10.\n\n1. Take a screenshot.\n'), "silent");
+  one("order-picture: a line saying never to take one is allowed", write("03-look.md", "Never take a screenshot; read the values.\n"), "silent");
+  one("order-picture: a Do not section naming screenshots is allowed", write("03-look.md", "## Do not\n\nTake any screenshot.\n"), "silent");
+  one("order-picture: an order that asks for values only is allowed", write("03-look.md", "1. Run `spn-devex browser probe <url> --select .card`.\n"), "silent");
+  one("order-picture: a report is not judged", write("03-look.report.md", "I took a screenshot.\n"), "silent");
   one("order-picture: a file outside orders is not judged", { tool_name: "Write", session_id: "order-picture", cwd: WORKSPACE,
-    tool_input: { file_path: join(WORKSPACE, "notes.md"), content: "take a screenshot\n" } }, "silent", waived);
+    tool_input: { file_path: join(WORKSPACE, "notes.md"), content: "take a screenshot\n" } }, "silent");
 }
 
 console.log("\n=== pretooluse — a Skill call carries its skill's value and never its arguments (MKT.SCRIPTS.325, .330)");
@@ -639,43 +617,42 @@ console.log("\n=== pretooluse — a Skill call carries its skill's value and nev
 console.log("\n=== pretooluse — the refusals of signature, runbook-form, shell-refusals, helper-template, dataset-cap and decided-anchor reach the turn (RULE.DEVEX.WORKSPACE.756, .776, .758, .554, .733, RULE.DEVEX.AGENT.100)");
 {
   const C = "git " + "commit";
-  const none = { parity: false, why: "a check the Python never held" };
   // A commit that names its path passes the commit-by-path refusal, so only the signature check can stop this one.
   one("[MKT.HOOKS.601] [RULE.DEVEX.WORKSPACE.756] signature's refusal survives the chain: a commit message with no trailer",
-    { tool_name: "Bash", tool_input: { command: `${C} -m "feat: a" -- a.ts` } }, "deny", { says: "Co-Authored-By", ...none });
+    { tool_name: "Bash", tool_input: { command: `${C} -m "feat: a" -- a.ts` } }, "deny", { says: "Co-Authored-By" });
   one("[MKT.HOOKS.601] [RULE.DEVEX.WORKSPACE.756] a commit message that ends with the trailer is let through, with only the commit work note",
-    { tool_name: "Bash", tool_input: { command: `${C} -m "feat: a\n\n${TRAILER}" -- a.ts` } }, "note", { says: "commit-pr", ...none });
+    { tool_name: "Bash", tool_input: { command: `${C} -m "feat: a\n\n${TRAILER}" -- a.ts` } }, "note", { says: "commit-pr" });
   one("[MKT.HOOKS.602] [RULE.DEVEX.WORKSPACE.756] signature's refusal survives the chain: a pull request body without its closing line",
-    { tool_name: "Bash", tool_input: { command: `spnutils repo pr open --base develop --title t --body "x"` } }, "deny", { says: "Generated with", ...none });
+    { tool_name: "Bash", tool_input: { command: `spnutils repo pr open --base develop --title t --body "x"` } }, "deny", { says: "Generated with" });
   one("[MKT.HOOKS.640] [RULE.DEVEX.WORKSPACE.776] runbook-form's refusal survives the chain: a merge with no number",
-    { tool_name: "Bash", tool_input: { command: "spnutils repo pr merge --dry-run" } }, "deny", { says: "`<n>` is missing", ...none });
+    { tool_name: "Bash", tool_input: { command: "spnutils repo pr merge --dry-run" } }, "deny", { says: "`<n>` is missing" });
   one("[MKT.HOOKS.655] [RULE.DEVEX.FUNCTION.146] runbook-form's refusal survives the chain: a raw gh merge names the spnutils form",
-    { tool_name: "Bash", tool_input: { command: "gh pr merge 602 --repo saasplane/x --merge --admin" } }, "deny", { says: "spnutils repo pr merge <n>", ...none });
+    { tool_name: "Bash", tool_input: { command: "gh pr merge 602 --repo saasplane/x --merge --admin" } }, "deny", { says: "spnutils repo pr merge <n>" });
   one("[MKT.HOOKS.655] [RULE.DEVEX.FUNCTION.146] and a raw aws call names spnutils infra",
-    { tool_name: "Bash", tool_input: { command: "aws s3 ls" } }, "deny", { says: "`spnutils infra`", ...none });
+    { tool_name: "Bash", tool_input: { command: "aws s3 ls" } }, "deny", { says: "`spnutils infra`" });
 
   one("[MKT.HOOKS.620] [RULE.DEVEX.WORKSPACE.758] shell-refusals' refusal survives the chain: an in-place sed",
-    { tool_name: "Bash", tool_input: { command: "sed " + "-i s/a/b/ src/a.ts" } }, "deny", { says: "editor tools", ...none });
+    { tool_name: "Bash", tool_input: { command: "sed " + "-i s/a/b/ src/a.ts" } }, "deny", { says: "editor tools" });
   one("[MKT.HOOKS.620] [RULE.DEVEX.WORKSPACE.318] shell-refusals' refusal survives the chain: a script that holds a push, written with Write",
-    { tool_name: "Write", tool_input: { file_path: join(PROBE_REPO, "scripts", "ship.sh"), content: "#!/bin/sh\ngit " + "push origin x\n" } }, "deny", { says: "inside a script", ...none });
+    { tool_name: "Write", tool_input: { file_path: join(PROBE_REPO, "scripts", "ship.sh"), content: "#!/bin/sh\ngit " + "push origin x\n" } }, "deny", { says: "inside a script" });
 
   const ORDERS = join(workstreamsDir(WORKSPACE, "open"), "041-probe", "notes", "N001", "orders");
   one("[MKT.HOOKS.621] [RULE.DEVEX.WORKSPACE.554] helper-template's refusal survives the chain: an order's brief that names no template",
-    { tool_name: "Write", tool_input: { file_path: join(ORDERS, "part.md"), content: "# Brief\n\nWrite the page.\n" } }, "deny", { says: "names no template", ...none });
+    { tool_name: "Write", tool_input: { file_path: join(ORDERS, "part.md"), content: "# Brief\n\nWrite the page.\n" } }, "deny", { says: "names no template" });
   one("[MKT.HOOKS.621] [RULE.DEVEX.WORKSPACE.554] a brief that names its template passes the chain",
-    { tool_name: "Write", tool_input: { file_path: join(ORDERS, "part.md"), content: "# Brief\n\ntemplate: order-template.md\n" } }, "silent", none);
+    { tool_name: "Write", tool_input: { file_path: join(ORDERS, "part.md"), content: "# Brief\n\ntemplate: order-template.md\n" } }, "silent");
 
   const SITE_PAGE = join(WORKSPACE, "data", "sites", "x", "records", "site-page", "p", "body.md");
   one("[MKT.HOOKS.622] [RULE.DEVEX.WORKSPACE.733] dataset-cap's refusal survives the chain: a site page that maps a dataset with no cap",
-    { tool_name: "Write", tool_input: { file_path: SITE_PAGE, content: "## Orders\n\n::dataset{source=orders}\n" } }, "deny", { says: "no cap", ...none });
+    { tool_name: "Write", tool_input: { file_path: SITE_PAGE, content: "## Orders\n\n::dataset{source=orders}\n" } }, "deny", { says: "no cap" });
   one("[MKT.HOOKS.622] [RULE.DEVEX.WORKSPACE.733] the same section with a limit is let through, with only the file-kind note",
-    { tool_name: "Write", tool_input: { file_path: SITE_PAGE, content: "## Orders\n\n::dataset{source=orders limit=12}\n" } }, "note", { says: "File kind: site-page", ...none });
+    { tool_name: "Write", tool_input: { file_path: SITE_PAGE, content: "## Orders\n\n::dataset{source=orders limit=12}\n" } }, "note", { says: "File kind: site-page" });
 
   const DECIDED = "The structure was decided with the developer and is final.";
   one("[MKT.HOOKS.623] [RULE.DEVEX.AGENT.100] decided-anchor's refusal survives the chain: a helper launch whose prompt cites no decision",
-    { tool_name: "Agent", tool_input: { subagent_type: "general-purpose", prompt: DECIDED } }, "deny", { says: "decided with the developer", ...none });
+    { tool_name: "Agent", tool_input: { subagent_type: "general-purpose", prompt: DECIDED } }, "deny", { says: "decided with the developer" });
   one("[MKT.HOOKS.623] [RULE.DEVEX.AGENT.100] decided-anchor's refusal survives the chain: an order's brief written with the same claim",
-    { tool_name: "Write", tool_input: { file_path: join(ORDERS, "part.md"), content: `# Brief\n\ntemplate: order-template.md\n\n${DECIDED}\n` } }, "deny", { says: "decided with the developer", ...none });
+    { tool_name: "Write", tool_input: { file_path: join(ORDERS, "part.md"), content: `# Brief\n\ntemplate: order-template.md\n\n${DECIDED}\n` } }, "deny", { says: "decided with the developer" });
 }
 
 console.log("\n=== pretooluse — the chain's cost per call");
@@ -711,16 +688,15 @@ console.log("\n=== pretooluse — the chain's cost per call");
 {
   // THE WORK NOTE (MKT.HOOKS.493 to .497): the map's row for what a call starts, once for each kind of work in a window, and never a refusal.
   console.log("\n=== the work note");
-  const why = "the work note is new";
   const room = workspace("dispatch-work-note", { "packages/m/src/contract/states/job.ts": "export {};\n", "readme.txt": "x\n" });
   const preview = join(room, ".spndevex", "workstreams", "open", "041-probe", "notes", "N001", "preview.html");
   const at = { cwd: room };
   const skill = { tool_name: "Skill", session_id: "w493", cwd: room, tool_input: { skill: "spn-devex:ideate" } };
-  one("[MKT.HOOKS.493] a skill opening gives the note of its kind of work, with the search to run", skill, "note", { says: "precedent find", parity: false, why, ...at });
-  one("[MKT.HOOKS.496] the same skill opened again in the window gives none: a told row is told once", skill, "silent", { parity: false, why, ...at });
+  one("[MKT.HOOKS.493] a skill opening gives the note of its kind of work, with the search to run", skill, "note", { says: "precedent find", ...at });
+  one("[MKT.HOOKS.496] the same skill opened again in the window gives none: a told row is told once", skill, "silent", { ...at });
   const layered = { tool_name: "Write", session_id: "w494", cwd: room, tool_input: { file_path: preview,
     content: '<section id="s3"><h2>Proposed</h2><h3 id="s3-server" data-layer="server-contract">Server</h3><p>x</p></section>' } };
-  one("[MKT.HOOKS.494] a write to a preview that draws a server contract gives the preview note and the server-contract note", layered, "note", { says: "Work: preview, server-contract", parity: false, why, ...at });
+  one("[MKT.HOOKS.494] a write to a preview that draws a server contract gives the preview note and the server-contract note", layered, "note", { says: "Work: preview, server-contract", ...at });
   const again = run("node", [`${HOOKS}/src/scripts/events/pretooluse.ts`], layered, room);
   n += 1;
   if (again[1].includes("Work:")) failed += 1;
@@ -729,8 +705,8 @@ console.log("\n=== pretooluse — the chain's cost per call");
   n += 1;
   if (!widened[1].includes("Work: preview, web-module")) failed += 1;
   console.log(`  ${widened[1].includes("Work: preview, web-module") ? "PASS" : "FAIL"}  [MKT.HOOKS.494] a layer the preview did not draw before is told, and the row already told is not\n        ${widened[1].slice(0, 120)}`);
-  one("[MKT.HOOKS.495] a commit gives the commit row", { tool_name: "Bash", session_id: "w495", cwd: room, tool_input: { command: `git commit -m "x\n\n${TRAILER}" -- a.ts` } }, "note", { says: "Work: commit-pr", parity: false, why, ...at });
-  one("[MKT.HOOKS.495] and a pull request gives it too, in another window", { tool_name: "Bash", session_id: "w495b", cwd: room, tool_input: { command: `spnutils repo pr open --base develop --title x --body "x\n\n${PR_LINE}"` } }, "note", { says: "Work: commit-pr", parity: false, why, ...at });
+  one("[MKT.HOOKS.495] a commit gives the commit row", { tool_name: "Bash", session_id: "w495", cwd: room, tool_input: { command: `git commit -m "x\n\n${TRAILER}" -- a.ts` } }, "note", { says: "Work: commit-pr", ...at });
+  one("[MKT.HOOKS.495] and a pull request gives it too, in another window", { tool_name: "Bash", session_id: "w495b", cwd: room, tool_input: { command: `spnutils repo pr open --base develop --title x --body "x\n\n${PR_LINE}"` } }, "note", { says: "Work: commit-pr", ...at });
   {
     // THE TOLD MARK clears after a compaction or a resume (E79): the session start continues the window and the note is said again.
     const sid = "w496r";
@@ -744,9 +720,9 @@ console.log("\n=== pretooluse — the chain's cost per call");
     if (!right) failed += 1;
     console.log(`  ${right ? "PASS" : "FAIL"}  [MKT.HOOKS.496] after a compaction the told note is told again, once: ${sequence.join(" ")}`);
   }
-  one("[MKT.HOOKS.497] a write that opens no row gives no note", { tool_name: "Write", session_id: "w497", cwd: room, tool_input: { file_path: join(room, "readme.txt"), content: "x" } }, "silent", { parity: false, why, ...at });
+  one("[MKT.HOOKS.497] a write that opens no row gives no note", { tool_name: "Write", session_id: "w497", cwd: room, tool_input: { file_path: join(room, "readme.txt"), content: "x" } }, "silent", { ...at });
   const contract = { tool_name: "Edit", session_id: "w497c", cwd: room, tool_input: { file_path: join(room, "packages", "m", "src", "contract", "states", "job.ts"), new_string: "isActive: CDTBoolean;" } };
-  one("[MKT.HOOKS.494] a write under a contract's states folder opens the server-contract row", contract, "note", { says: "Work: server-contract", parity: false, why, ...at });
+  one("[MKT.HOOKS.494] a write under a contract's states folder opens the server-contract row", contract, "note", { says: "Work: server-contract", ...at });
   const triggers = [{ ...skill, session_id: "d0" }, { ...layered, session_id: "d1" }, { ...skill, session_id: "d2", tool_input: { skill: "spn-apps:implement" } },
     { ...contract, session_id: "d3" }, { tool_name: "Bash", session_id: "d4", cwd: room, tool_input: { command: `git commit -m "x\n\n${TRAILER}" -- a.ts` } },
     { tool_name: "Bash", session_id: "d5", cwd: room, tool_input: { command: `spnutils repo pr open --base develop --title x --body "x\n\n${PR_LINE}"` } }, { ...skill, session_id: "d6", tool_input: { skill: "spn-apps:release" } }];
@@ -759,24 +735,6 @@ console.log("\n=== pretooluse — the chain's cost per call");
   const sizes = verdicts.filter((_, index) => triggers[index].tool_name !== "Write").map(([, said]) => Buffer.byteLength(said));
   if (sizes.some((size) => size > 1800)) failed += 1;
   console.log(`  ${sizes.some((size) => size > 1800) ? "FAIL" : "PASS"}  [MKT.HOOKS.497] a note stays within its cap (1,800 bytes shared by a kind's card and the work note): ${sizes.join(", ")}`);
-}
-
-{
-  const RUNS = 15;
-  const median = (fn) => {
-    const times = [];
-    for (let i = 0; i < RUNS; i += 1) { const t0 = performance.now(); fn(); times.push(performance.now() - t0); }
-    return times.sort((a, b) => a - b)[Math.floor(RUNS / 2)];
-  };
-  const cases = {
-    "an ordinary Bash call": { tool_name: "Bash", tool_input: { command: "git status --short" } },
-    "an edit to a source file": { tool_name: "Edit", tool_input: { file_path: join(PROBE_REPO, "src", "a.ts"), new_string: "x" } },
-  };
-  for (const [label, payload] of Object.entries(cases)) {
-    const py = median(() => run("python3", [`${SCRIPTS}/pretooluse.py`], payload, `${WORKSPACE}`));
-    const ts = median(() => run("node", [`${HOOKS}/src/scripts/events/pretooluse.ts`], payload, `${WORKSPACE}`));
-    console.log(`  ${label.padEnd(26)} python3 ${py.toFixed(1).padStart(6)} ms   node ${ts.toFixed(1).padStart(6)} ms   (whole chain, start-up included)`);
-  }
 }
 
 console.log(failed ? `\n  ${failed} FAILED` : `\n  all ${n} passed`);
