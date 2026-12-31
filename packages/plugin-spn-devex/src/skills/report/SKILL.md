@@ -9,17 +9,17 @@ description: Write one of the four reports on a repository — progress (how far
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "2f05ff25"
+        "seen": "24100fd8"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Masthead and opening",
-        "seen": "4c902a0f"
+        "seen": "7e989125"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Reports and templates",
-        "seen": "41fa6443"
+        "seen": "63b3fb75"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
@@ -29,12 +29,12 @@ description: Write one of the four reports on a repository — progress (how far
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Publishing on request",
-        "seen": "4d4898f1"
+        "seen": "cb8bdf54"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Two writing passes",
-        "seen": "f07278bf"
+        "seen": "7d369bd2"
       }
     ]
   }
