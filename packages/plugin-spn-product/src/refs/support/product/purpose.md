@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/01-product/02-purpose.md",
-        "seen": "190133fe"
+        "seen": "55f45cd0"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/02-purpose/",
@@ -14,7 +14,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/02-document.md",
         "section": "The Purpose pages",
-        "seen": "08b2e9fb"
+        "seen": "ccaa1ee4"
       }
     ]
   }

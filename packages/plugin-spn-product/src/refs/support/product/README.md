@@ -5,19 +5,19 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/02-support/01-product/README.md",
-        "seen": "64409983"
+        "seen": "7d6e776d"
       },
       {
         "path": "spn-foundation/docs/02-constructs/02-support/01-product/01-shape.md",
-        "seen": "29ddebd4"
+        "seen": "2a546ecb"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/README.md",
-        "seen": "6ab4b3c6"
+        "seen": "8a7eb5fc"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/01-product/01-shape/",
-        "seen": "1c3133ac"
+        "seen": "3af3269f"
       }
     ]
   }
@@ -57,7 +57,7 @@ Write, read back or check any page of a product. This is the entry to the Produc
 | requirements | [`requirements.md`](requirements.md) | `shape` |
 | design | [`design.md`](design.md) | `shape`, then the surface plugin's `design` |
 | goals | [`goals.md`](goals.md) | `shape` |
-| the repository, review and Build's gate | [`ships.md`](ships.md) | `review` |
+| the repository, review and Build's gate, and the form a product ships in and who consumes it | [`ships.md`](ships.md) | `review` |
 | trackers, research and operating tools | [`providers.md`](providers.md) | `brief` |
 | offer | [`offer.md`](offer.md) | `shape` |
 | readings | [`readings.md`](readings.md) | `shape` |
