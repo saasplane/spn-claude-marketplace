@@ -9,31 +9,31 @@ description: Decide what a node IS, and design a requirement inside that shape -
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/03-agent/02-skills.md",
-        "seen": "24100fd8"
+        "seen": "f49a4906"
       },
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "e88b8dd5"
+        "seen": "081e5c24"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
         "section": "The challenge round",
-        "seen": "ed86b1ce"
+        "seen": "0cdd3d65"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/05-pages.md",
         "section": "Masthead and opening",
-        "seen": "787679c7"
+        "seen": "016a0f07"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/08-stylesheet.md",
         "section": "Argument and explanation outlines",
-        "seen": "2c6b68b6"
+        "seen": "306396fa"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/06-blocks.md",
         "section": "Two writing passes",
-        "seen": "e966f0cc"
+        "seen": "e8e06567"
       }
     ]
   }
@@ -145,7 +145,7 @@ One section: **preview it, wait, then write it.** Never two at once, never the w
 
 - **Ask; do not fill** — when ideating. A section the person has not decided stays `DRAFT` with three lines. **Inventing plausible detail is the failure mode**, because it reads as agreement and gets built on. When *harvesting*, the seats are the source and filling from them is the job. What stays banned in both directions is writing a sentence no person and no seat has said.
 - **Status is theirs to set.** `DRAFT` while being ideated · `AGREED` once reviewed and safe to build against · `REALIZED` once the seats and code carry it. Nothing becomes `AGREED` because it reads well.
-- **Draw the shape where the section is a shape.** A repository's projects and their dependencies; a module's seams. Use the approach-document diagram grammar so a concept diagram and an approach diagram read as one system.
+- **Draw the shape where the section is a shape.** A repository's projects and their dependencies; a module's seams. Use the diagram grammar a workstream's pages use, so a concept diagram and a workstream's diagram read as one system.
 - **Stay at concept altitude.** A field list, a table schema, a method signature — all of these mean you have left ideation. Say so and stop.
 
 ### 4 · Open
@@ -156,8 +156,8 @@ Every unanswered question is a card with **real options and a recommendation**. 
 
 - **Before a card is raised, at any number of signs, ask whether what the developer already said in this exchange answers it** (`RULE.DEVEX.FUNCTION.116` · MUST · skill:spn-devex/ideate). Where it does, record the answer with their words quoted and raise no card.
 - **The stage ends when the questions are answered, not when they run out.**
-- **An expansion is made on request, and which kind it is depends on what was asked.** A question too large for an Open card needs somewhere to be **argued** — that is an approach document, `approach.html` in the open workstream's folder, never in a repository. A section too big to review in place needs somewhere to be **read** — that is an overview, `artifacts/public/docs/<folder>/<section>-overview.html`, in the folder of its domain. A concept states shape, so someone wanting the detail is asking for the expansion, not for a longer concept. The routing test is whether options were weighed and one chosen (`RULE.DEVEX.WORKSPACE.102` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.103` · MUST · check:doc-check). Either way the section names the file and the file names the section back. **Offer; never start one unasked**, and never write one to make a concept look finished. A concept whose sections have none is the normal case, not an incomplete one.
-- **An approach page or an overview opens on a masthead of three levels, and each is plain language** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check). Copy the page from its template, which holds only the page's structure and the two lines that load the shared stylesheet and script. Keep those two lines, and add no `<style>` block and no inline script: every page links one version of the shared files, so a fault in the styles is fixed once (`RULE.DEVEX.WORKSPACE.214` · MUST · check:doc-check). The approved masthead for each kind, a poor example for each level and the check before saving are in [`refs/devex/workspace/docs/doc-sets.md`](../../refs/devex/workspace/docs/doc-sets.md) § Every page opens on a masthead of three levels. An approach page's masthead carries no project shorthand — an arc number, a question number or a release name the sentence does not explain — and the workstream number that opens its `h1` is not part of the Title.
+- **An expansion is made on request, and which kind it is depends on what was asked.** A question too large for an Open card needs somewhere to be **argued** — that is a page of the workstream, whose Overview argues under *Why*, *What*, *How* and *Risks* (an old-shape workstream's page is `approach.html`), never a file of a repository. A section too big to review in place needs somewhere to be **read** — that is an overview, written in the README of the domain it expands, which the docs site draws. A concept states shape, so someone wanting the detail is asking for the expansion, not for a longer concept. The routing test is whether options were weighed and one chosen (`RULE.DEVEX.WORKSPACE.102` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.103` · MUST · check:doc-check). Either way the section names the file and the file names the section back. **Offer; never start one unasked**, and never write one to make a concept look finished. A concept whose sections have none is the normal case, not an incomplete one.
+- **An approach page or an overview opens on a masthead of three levels, and each is plain language** (`RULE.DEVEX.WORKSPACE.182` · MUST · check:doc-check) (`RULE.DEVEX.WORKSPACE.187` · MUST · check:doc-check). A page template is one head, for you alone, and the clean page below it. Start a hand page with `docs page add`, which writes the two lines that load the shared stylesheet and script. Keep those two lines, and add no `<style>` block and no inline script: every page links one version of the shared files, so a fault in the styles is fixed once (`RULE.DEVEX.WORKSPACE.214` · MUST · check:doc-check). The approved masthead for each kind, a poor example for each level and the check before saving are in [`refs/devex/workspace/docs/doc-sets.md`](../../refs/devex/workspace/docs/doc-sets.md) § Every page opens on a masthead of three levels. An approach page's masthead carries no project shorthand — an arc number, a question number or a release name the sentence does not explain — and the workstream number that opens its `h1` is not part of the Title.
 
   | Page | Title | Description, one plain sentence | Summary, one paragraph |
   | --- | --- | --- | --- |
@@ -165,7 +165,7 @@ Every unanswered question is a card with **real options and a recommendation**. 
   | preview | the preview's name | what you are asked to decide from the page | what the page shows · why look at it · how the page runs |
   | concept overview | the domain's benefit line | the domain's what line | what this domain covers · why read on · what the pages below cover |
 
-  Plain means everyday words, one idea a sentence, no numbers, no slogan, no figure of speech, and no book word the same sentence does not explain. The argument starts in the first section: for an approach page that is `Why`, then `What`, `How`, `Open` and `Deferred`, with no `Terms` section. **Write the Title and the Description yourself, from the kind's row and its approved example, and keep them current as the page grows** (`RULE.DEVEX.WORKSPACE.205` · MUST · check:doc-check); do not ask the developer to approve one. The foundation Concept page's Title and Description are the one exemption, fixed by `DEC.DEVEX.WORKSPACE.143`.
+  Plain means everyday words, one idea a sentence, no numbers, no slogan, no figure of speech, and no book word the same sentence does not explain. The argument starts in the first section: for an old-shape approach page that is `Why`, then `What`, `How`, `Open` and `Deferred`, with no `Terms` section. **Write the Title and the Description yourself, from the kind's row and its approved example, and keep them current as the page grows** (`RULE.DEVEX.WORKSPACE.205` · MUST · check:doc-check); do not ask the developer to approve one. The foundation Concept page's Title and Description are the one exemption, fixed by `DEC.DEVEX.WORKSPACE.143`.
 - **A page of every kind is written in two passes, the text first and the blocks second.** The first pass writes the page kind's sections, and under each subsection a topic name, its claim and its content in plain sentences, with no block chosen. The second pass takes each subsection in turn, reads what its content is, and picks the block that shows it best. A page shown to the developer holds no placeholder and no empty section. A page of the Docs site is the exception to the masthead above: its head is its own (eyebrow, title, one-sentence description, head facts, summary, facts grid), read from the page's head block, and its body opens on `## Overview` with nothing between the head and that heading.
 - A question deliberately not answered is **deferred with a trigger** — what would bring it back.
 
@@ -227,7 +227,7 @@ The full text of all three is in [`refs/devex/workspace/workstream.md`](../../re
 ## The file itself
 
 - **A root marker, not a corpus document.** No metadata block, no tag line — found by its fixed name, like `README.md`. No validator walks it.
-- **It links to its pockets and to the outside world, and to nothing below a pocket.** The pockets are the Purpose pages, each domain's overview, the guides and the approach documents that argue it. A concept sits above what realizes it, so it never links to a seat, a chapter, or a node `README`. Cite a decision by id, never by link.
+- **It links to its pockets and to the outside world, and to nothing below a pocket.** The pockets are the Purpose pages, each domain's overview, the guides and the workstream pages that argue it. A concept sits above what realizes it, so it never links to a seat, a chapter, or a node `README`. Cite a decision by id, never by link.
 - **Sections carry status inline**, beside the heading.
 - **It is never deleted once realized.** It stays as the standing one-page view; the seats hold the depth.
 
@@ -264,7 +264,7 @@ The full text of all three is in [`refs/devex/workspace/workstream.md`](../../re
 - **Write a page by the runbook:** a page the developer will open is written by [`refs/devex/workspace/docs/writing-a-page.md`](../../refs/devex/workspace/docs/writing-a-page.md): pick the template, start it with `docs page write` or `docs page add`, fill every slot and section, check, look, hand on (RULE.DEVEX.WORKSPACE.560). Its Pick table has a row for every kind of page you write here, `CONCEPT.md`, a domain or subdomain README, a seat chapter, a guide, a register and a workstream file among them, each with its template, the command that starts it and where it lives.
 - **A go on a decision that is not decided is recorded first.** The patches and the preview come first, then each decision is decided (`workstream decision answer <decision-id> --words "…"`; `decision add <workstream> --file <file>` records every direction of a reply at once as a question already answered) and the change is opened (`workstream change open <workstream> --decision <id>`), then `execute` runs. An old arc-shaped workstream is decided by `workstream arc edit --status DECIDED` instead, and `go write` refuses an arc that is PROPOSED.
 - **A proposal carries its settled choices and ends with its open questions in full** (`RULE.DEVEX.WORKSPACE.711` · MUST · check:stop). Write each choice you settled as *decided in this proposal: X, because …*. End with an **Open questions** section holding each card the developer must answer, in full: its `Q<n>`, why, the views, the lettered options with what each does and costs, and your recommendation with its reason, then the question asked once. Approving the recommendations answers every listed card, or the developer picks a letter per card. The cards are still raised as `Q<n>` first; never put a separate list of open questions beside the proposal or reduce a card to a one-line mention.
-- **Place the proposal where it is read** (`RULE.DEVEX.FUNCTION.097` · MUST · skill:spn-devex/ideate). The chat holds what was asked for, the approach page one line a part, the preview what is judged.
+- **Place the proposal where it is read** (`RULE.DEVEX.FUNCTION.097` · MUST · skill:spn-devex/ideate). The chat holds what was asked for, the workstream's Overview one line a part, its other pages what is judged.
 - **A proposal shown in chat is laid out by a preview's layers, and its flow shows its steps** (`RULE.DEVEX.WORKSPACE.504` · MUST · skill:spn-devex/ideate). Answer in the order the preview reads: *Shape* first, then *Server* by module, *Web*, *Surface*, *Plugins* and *Estate* for the layers that change. Each block names its file and shows today's code beside the proposed. Draw a flow as a figure with its steps, never as prose alone, so the chat reads as the preview will.
 - **A change agreed on an arc reaches that arc's preview before any handover** (`RULE.DEVEX.WORKSPACE.505` · MUST · skill:spn-devex/ideate). When a change is settled in discussion, apply it to the arc's preview first. Write the handover, or ask for a new window, only after the preview shows what the developer agreed; a saved note is not enough.
 - **Decide the figure while you write the What** (`RULE.DEVEX.WORKSPACE.497` · MUST · check:doc-check). A What past about 6,000 characters opens on a figure, or carries one line, `<!-- no figure: … -->`, that says why prose is clearer there.
