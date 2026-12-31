@@ -288,9 +288,12 @@ export function checkBlock(file: string, src: string, block: any, err: string | 
   if (typeof block.description === "string" && block.description.length > 160) add("RULE", `\`description\` is ${block.description.length} characters, and one sentence is at most 160: keep the first sentence and move the rest to \`summary\``);
   if (block.summary !== undefined && block.summary !== null && typeof block.summary !== "string") add("RULE", "`summary` is a paragraph or left out");
   const variant: Variant | undefined = block.variant;
+  // A COMPASS IS A PAGE OF ADDRESSES WITH A HEAD OF ITS OWN (05-pages.md § Compass): its title, description and product are its
+  // block, so it names no reader and carries no status.
+  const compass = block.type === "WORKSPACE_COMPASS";
   // THE INDEX NAMES NO READER. It is a frame around the other pages, and each page it opens carries
   // its own lenses, so `lenses` is asked of every kind but the index.
-  if (variant === "index" && block.lenses === undefined) { /* an index has no lenses */ }
+  if ((variant === "index" || compass) && block.lenses === undefined) { /* an index and a Compass have no lenses */ }
   else if (!Array.isArray(block.lenses) || block.lenses.length === 0) add("RULE", "`lenses` is missing or empty");
   else for (const l of block.lenses) if (!(l in LENS_LABEL)) add("RULE", `\`${l}\` is not a lens`);
 
@@ -340,7 +343,7 @@ export function checkBlock(file: string, src: string, block: any, err: string | 
   // header it renders — where there had been one, and a count that size is a count nobody reads.
   if (variant === "overview") {
     if ("status" in block) add("RULE", "an overview carries no `status` — a face is either current or a defect");
-  } else if (carriesStatus(file, block) && !(block.status in STATUS_WORD)) {
+  } else if (!compass && carriesStatus(file, block) && !(block.status in STATUS_WORD)) {
     add("RULE", "`status` must be PLANNING · IMPLEMENTING · DONE");
   }
 
@@ -380,17 +383,29 @@ export function checkBlock(file: string, src: string, block: any, err: string | 
   return f;
 }
 
+/**
+ * A product's page in an organization's workspace repository: a construct of the Products domain, with a form of its own
+ * (`spn-foundation` 04-docs/03-tree.md § Products as constructs). Its six sections are read in place of the construct outline, and it
+ * keeps a short Run section (RULE.DEVEX.WORKSPACE.683).
+ */
+const PRODUCT_OUTLINE = { order: ["Overview", "Run", "Realized by", "Domains", "Sites", "Boundary", "Binds"], optional: ["Run"] };
+export function isProductPage(file: string): boolean {
+  const path = slashes(resolve(file));
+  return /\/docs\/02-[^/]+\/\d+-products\/(?!README\.md$)[^/]+\.md$/.test(path) && worldOf(file) === "WORKSPACE";
+}
+
 export function checkOutline(file: string, src: string, block: any): Finding[] {
   const f: Finding[] = [];
   const variant: Variant | undefined = block?.variant;
-  const spec = variant ? OUTLINE[variant] : undefined;
+  const product = variant === "construct" && isProductPage(file);
+  const spec = product ? PRODUCT_OUTLINE : variant ? OUTLINE[variant] : undefined;
   const got = sections(file, src, "h2").map(sectionName);
   if (!spec) return f;
 
   // UNTIL N13 MOVES THE CORPUS, a construct in the v1 shape (Boundary before Model, a Relations
   // section) is reported softly rather than refused: the rule binds every new page now, and the 177
   // existing pages are re-shaped by the arc that merges them, not by a gate that fires on all of them.
-  if (variant === "construct" && got.includes("Relations")) {
+  if (variant === "construct" && !product && got.includes("Relations")) {
     const v1 = ["Terms", "Boundary", "Model", "Parts", "Relations", "Binds", "Proof"];
     const missing1 = v1.slice(1).filter((w) => !got.includes(w));
     f.push({ check: "outline", grade: "SOFT", file, message: `carries the v1 outline (Boundary · Model · Parts · Relations · Binds · Proof); the construct outline is now Terms → Model → Parts → Boundary → Binds → Proof, and N13 re-shapes it${missing1.length ? ` — and it is missing ${missing1.join(" · ")}` : ""}` });
@@ -404,7 +419,7 @@ export function checkOutline(file: string, src: string, block: any): Finding[] {
   const grade: Grade = SOFT_OUTLINES.has(variant!) ? "SOFT" : "RULE";
 
   if (missing.length) f.push({ check: "outline", grade, file, message: `missing section${missing.length > 1 ? "s" : ""}: ${missing.join(" · ")}` });
-  if (extra.length) f.push({ check: "outline", grade, file, message: `section${extra.length > 1 ? "s" : ""} the ${variant} outline does not have: ${extra.join(" · ")}` });
+  if (extra.length) f.push({ check: "outline", grade, file, message: `section${extra.length > 1 ? "s" : ""} the ${product ? "product page" : variant} outline does not have: ${extra.join(" · ")}` });
 
   // Order, over the sections that belong — a swapped pair is the fault this catches.
   const order = spec.order;
@@ -413,7 +428,7 @@ export function checkOutline(file: string, src: string, block: any): Finding[] {
   const ranked = older ? [] : seen.map((s) => order.indexOf(s));
   for (let i = 1; i < ranked.length; i++) {
     if (ranked[i] < ranked[i - 1]) {
-      f.push({ check: "outline", grade, file, message: `\`${seen[i - 1]}\` comes before \`${seen[i]}\`; the ${variant} outline is ${order.join(" → ")}` });
+      f.push({ check: "outline", grade, file, message: `\`${seen[i - 1]}\` comes before \`${seen[i]}\`; the ${product ? "product page" : variant} outline is ${order.join(" → ")}` });
       break;
     }
   }
@@ -661,7 +676,7 @@ export function writeTagLines(tree: string, write: boolean, paths: readonly stri
  * A Docs page's opening: nothing between its head block and its first `##` (05-pages.md § Masthead and opening). Its title,
  * description, readers and status are the head, which the site draws, so a `# Title`, a `For:` or `Status:` line, a lead paragraph or
  * a code block before the first `##` is refused, and none of them is asked for. The same test as Support's `findDocsOpeningFault`, so
- * the audit and the build agree on every page. A Compass carries its own Markdown and is not a Docs page.
+ * the audit and the build agree on every page. A Compass opens the same way: its head is its block.
  */
 export function checkDocsOpening(file: string, src: string): Finding[] {
   // The body starts on the line after the head's `-->`; a finding names its line in the file, as an editor counts it.
@@ -683,7 +698,7 @@ export function checkDocsOpening(file: string, src: string): Finding[] {
 export function checkSeatHeader(file: string, src: string, block: any): Finding[] {
   // A PAGE THE DOCS SITE BUILDS HAS NO TITLE LINE AND NO TAG LINE TO CHECK. Asking every such page for both is what made `docs
   // audit check` fail on every call once order 82 moved the Docs pages to their new opening (12-29 telemetry, 101 calls).
-  if (isDocsSitePage(file) && block?.type !== "WORKSPACE_COMPASS") return checkDocsOpening(file, src);
+  if (isDocsSitePage(file)) return checkDocsOpening(file, src);
   const f: Finding[] = [];
   const add = (grade: Grade, message: string) => f.push({ check: "header", grade, file, message });
 
