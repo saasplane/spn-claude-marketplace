@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/02-constructs/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "0d24a1da"
+        "seen": "e88b8dd5"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/01-lifecycle/01-ideate.md",
-        "seen": "a355967c"
+        "seen": "a12ff49d"
       }
     ]
   }
@@ -41,7 +41,7 @@ What the `IDEATE` stage decides, where the decision lives, how a partner platfor
 
 ## What the concept holds, and how it is agreed
 
-**A concept opens with a head and a boundary.** The head is the punchline, the statement and the description a site draws as the masthead. The boundary comes first and shortest, in the Approach section: what the node owns and what it deliberately does not, with a refusal as specific as the inclusion ("not payments", never "we will keep it focused"). The outline is the nine shared sections (Overview, Problem, Vision, The Way, Approach, People, Goals, Domains, Start here), each a glance that links its pocket, and what varies sits in Domains and the shipping sections. The concept is one file and a repository's, so its own outline follows the repository's world (a foundation repository names what it standardizes and refuses; an apps repository its domains, surfaces and why each project is separate; an infra repository the estate it declares and the packages it publishes; a general repository what its own work is, naming no nodes), while the sections about a node inside it follow that node's kind (a support package, a domain module, an application). A toolchain and a generated client have nothing to ideate, and saying so is the answer. The shape is drawn in the same diagram grammar the approach documents use, and open questions are written out with real options and a recommendation; a concept with open questions is normal, one that hides them is not.
+**A concept opens with a head and a boundary.** The head is the punchline, the statement and the description a site draws as the masthead. The boundary comes first and shortest, and lands in the `What` section: what the node owns and what it deliberately does not, with a refusal as specific as the inclusion ("not payments", never "we will keep it focused"). The outline is the nine shared sections (Overview, Why, Vision, Who, What, How, Goals, Domains, Start here), each a glance that links its pocket, and what varies sits in Domains and the shipping sections. The concept is one file and a repository's, so its own outline follows the repository's world (a foundation repository names what it standardizes and refuses; an apps repository its domains, surfaces and why each project is separate; an infra repository the estate it declares and the packages it publishes; a general repository what its own work is, naming no nodes), while the sections about a node inside it follow that node's kind (a support package, a domain module, an application). A toolchain and a generated client have nothing to ideate, and saying so is the answer. The shape is drawn in the same diagram grammar the approach documents use, and open questions are written out with real options and a recommendation; a concept with open questions is normal, one that hides them is not.
 
 **A concept is agreed in four steps, each a gate.** Boundary (until the refusal is as specific as the inclusion), then outline (until the set of sections is agreed, so nobody writes one that should not exist), then one section at a time as a glance, previewed and written (until the reviewer says so), then the open questions (each answered, deferred with a trigger, or escalated to an approach document).
 
