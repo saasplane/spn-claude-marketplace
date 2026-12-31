@@ -14,9 +14,9 @@ export const KINDS = ["type", "export", "ref", "card", "decision", "rule"] as co
 /** One thing that speaks to a subject: its id, its words and where it is read in full (`line` where it has one). */
 export type Precedent = { kind: (typeof KINDS)[number]; id: string; text: string; where: string; line?: number };
 
-/** A register line that is a decision: a table row led by an id, or a card heading `### D<n> — …`. */
+/** A register line that is a decision: a table row led by an id, or a card heading `### D<n> <name>`, whose question is the line under it. */
 const ROW_ID = /^\|\s*\**((?:DEC|RD)\.[A-Z_]+\.[A-Z_]+\.\d+)\**\s*\|(.*)$/;
-const CARD = /^###\s+(D\d+)\s+—\s+(.*)$/;
+const CARD = /^###\s+(D\d+)\s+(?:—\s+)?(.*)$/;
 /** Words too common to say what a subject is about. */
 const COMMON = new Set(["the", "and", "for", "with", "from", "that", "this", "when", "what", "how", "into", "every", "each", "its", "are", "not"]);
 
@@ -39,11 +39,14 @@ function speaksTo(text: string, words: readonly string[]): boolean {
 /** The decisions a register's text holds, each as its id and the words that follow it. */
 export function decisionsIn(text: string, where: string): Precedent[] {
   const found: Precedent[] = [];
-  for (const line of text.split("\n")) {
+  const lines = text.split("\n");
+  for (const [at, line] of lines.entries()) {
     const row = ROW_ID.exec(line);
     if (row) { found.push({ kind: "decision", id: row[1], text: row[2].replace(/\|/g, " ").replace(/\s+/g, " ").trim(), where }); continue; }
     const card = CARD.exec(line);
-    if (card) found.push({ kind: "decision", id: card[1], text: card[2].trim(), where });
+    if (!card) continue;
+    const under = lines.slice(at + 1).find((one) => one.trim()) ?? "";
+    found.push({ kind: "decision", id: card[1], text: `${card[2].trim()} ${/^[#|<`]/.test(under) ? "" : under.trim()}`.trim(), where });
   }
   return found;
 }

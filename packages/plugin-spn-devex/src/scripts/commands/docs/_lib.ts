@@ -657,7 +657,7 @@ export function writeTagLines(tree: string, write: boolean, paths: readonly stri
 }
 
 /**
- * A Docs page's opening: nothing between its head block and its first `##` (05-pages.md § The masthead, and the opening). Its title,
+ * A Docs page's opening: nothing between its head block and its first `##` (05-pages.md § Masthead and opening). Its title,
  * description, readers and status are the head, which the site draws, so a `# Title`, a `For:` or `Status:` line, a lead paragraph or
  * a code block before the first `##` is refused, and none of them is asked for. The same test as Support's `findDocsOpeningFault`, so
  * the audit and the build agree on every page. A Compass carries its own Markdown and is not a Docs page.
@@ -1186,7 +1186,7 @@ export function worldOf(file: string): string | null {
  * FOUNDATION repository's construct states a standard, and its behaviour rows are `PROMISE` — five
  * columns, no `Status` and no `Tier` — so there is no run to roll up and no proof state to name. A
  * word written there would be a claim somebody typed once, which is exactly what `05-pages.md`
- * § *A construct's status is derived, never typed* forbids. A report is a snapshot, and the next run
+ * § *Derived construct status* forbids. A report is a snapshot, and the next run
  * replaces it rather than moving it through states.
  */
 export function carriesStatus(file: string, block: any): boolean {
@@ -2263,7 +2263,7 @@ function surfaceBlocks(tree: string, write: boolean, scope: FaceScope, touched: 
       } else {
         if (!marker.spec || marker.what !== `surface-design-language spec=${marker.spec}`) { problem(file, `\`${marker.what}\`: a surface-design-language marker names its spec as \`spec=<path from docs/>\` and nothing else`); continue; }
         const specFile = join(tree, marker.spec);
-        const { chain, problems } = readChain(specFile, read.catalogue.outline, [join(tree, "specs", "surface")]);
+        const { chain, problems } = readChain(specFile, read.catalogue.outline, [join(tree, "specs", "surface"), join(tree, "specs", "surface", "languages")]);
         if (problems.length) { problem(file, `\`${marker.what}\` cannot be drawn:\n         ${problems.join("\n         ")}`); continue; }
         const resolved = resolveLanguage(read.catalogue, chain);
         for (const m of resolved.problems) problem(file, `\`${marker.what}\`: ${m}`);
