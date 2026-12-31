@@ -867,16 +867,16 @@
             "hero": {
               "unit": "DSFeature",
               "pageLevel": "PAGE",
-              "type": "SPLIT_END",
+              "mediaPlacement": "END",
               "textAlign": "START",
-              "verticalAlign": "CENTER",
+              "mediaAlign": "CENTER",
               "actionsPlacement": "AFTER_ITEMS",
               "factsPlacement": "AFTER_DESCRIPTION"
             },
             "band": {
               "unit": "DSFeature",
               "pageLevel": "CONTAINER",
-              "type": "MEDIA_BOTTOM",
+              "mediaPlacement": "BOTTOM",
               "textAlign": "CENTER"
             }
           },
@@ -987,7 +987,7 @@
             "card": {
               "unit": "DSFeature",
               "pageLevel": "WIDGET",
-              "type": "MEDIA_TOP"
+              "mediaPlacement": "TOP"
             }
           },
           "alignmentAndItems": {
@@ -1005,7 +1005,8 @@
             "claimCarrier": "ITEMS_OR_THE_MEDIUMS_LABELS_NEVER_BOTH",
             "itemsBesideAMedium": {
               "words": "START",
-              "items": "ITEMS_SPLIT_END",
+              "mediaPlacement": "END",
+              "isMediaBesideItems": true,
               "medium": "CENTRED_ON_THE_ITEMS"
             },
             "gridOfPeers": "NO_DRAWING_BESIDE_IT"
@@ -1045,7 +1046,7 @@
             "heroScene": {
               "placedOn": "SECTION",
               "through": "mediaNode, edge to edge",
-              "type": "BACKDROP"
+              "mediaPlacement": "BACKDROP"
             },
             "closeUpOrSheet": {
               "placedOn": "FEATURE",
@@ -1055,8 +1056,8 @@
               "placedOn": "ITEM",
               "through": "item media"
             },
-            "onePicture": "SPLIT_END",
-            "widePictureOrTwoPanes": "MEDIA_BOTTOM",
+            "onePicture": "END",
+            "widePictureOrTwoPanes": "BOTTOM",
             "colors": "DESIGN_SYSTEM_TOKENS_ONLY"
           },
           "sizeByPlacement": {
@@ -1650,16 +1651,16 @@
             "hero": {
               "unit": "DSFeature",
               "pageLevel": "PAGE",
-              "type": "SPLIT_END",
+              "mediaPlacement": "END",
               "textAlign": "START",
-              "verticalAlign": "CENTER",
+              "mediaAlign": "CENTER",
               "actionsPlacement": "AFTER_ITEMS",
               "factsPlacement": "AFTER_DESCRIPTION"
             },
             "band": {
               "unit": "DSFeature",
               "pageLevel": "CONTAINER",
-              "type": "MEDIA_BOTTOM",
+              "mediaPlacement": "BOTTOM",
               "textAlign": "CENTER"
             }
           },
@@ -1770,7 +1771,7 @@
             "card": {
               "unit": "DSFeature",
               "pageLevel": "WIDGET",
-              "type": "MEDIA_TOP"
+              "mediaPlacement": "TOP"
             }
           },
           "alignmentAndItems": {
@@ -1788,7 +1789,8 @@
             "claimCarrier": "ITEMS_OR_THE_MEDIUMS_LABELS_NEVER_BOTH",
             "itemsBesideAMedium": {
               "words": "START",
-              "items": "ITEMS_SPLIT_END",
+              "mediaPlacement": "END",
+              "isMediaBesideItems": true,
               "medium": "CENTRED_ON_THE_ITEMS"
             },
             "gridOfPeers": "NO_DRAWING_BESIDE_IT"
@@ -1828,7 +1830,7 @@
             "heroScene": {
               "placedOn": "SECTION",
               "through": "mediaNode, edge to edge",
-              "type": "BACKDROP"
+              "mediaPlacement": "BACKDROP"
             },
             "closeUpOrSheet": {
               "placedOn": "FEATURE",
@@ -1838,8 +1840,8 @@
               "placedOn": "ITEM",
               "through": "item media"
             },
-            "onePicture": "SPLIT_END",
-            "widePictureOrTwoPanes": "MEDIA_BOTTOM",
+            "onePicture": "END",
+            "widePictureOrTwoPanes": "BOTTOM",
             "colors": "DESIGN_SYSTEM_TOKENS_ONLY"
           },
           "sizeByPlacement": {
@@ -2857,16 +2859,16 @@
             "hero": {
               "unit": "DSFeature",
               "pageLevel": "PAGE",
-              "type": "SPLIT_END",
+              "mediaPlacement": "END",
               "textAlign": "START",
-              "verticalAlign": "CENTER",
+              "mediaAlign": "CENTER",
               "actionsPlacement": "AFTER_ITEMS",
               "factsPlacement": "AFTER_DESCRIPTION"
             },
             "band": {
               "unit": "DSFeature",
               "pageLevel": "CONTAINER",
-              "type": "MEDIA_BOTTOM",
+              "mediaPlacement": "BOTTOM",
               "textAlign": "CENTER"
             }
           },
@@ -2977,7 +2979,7 @@
             "card": {
               "unit": "DSFeature",
               "pageLevel": "WIDGET",
-              "type": "MEDIA_TOP"
+              "mediaPlacement": "TOP"
             }
           },
           "alignmentAndItems": {
@@ -2995,7 +2997,8 @@
             "claimCarrier": "ITEMS_OR_THE_MEDIUMS_LABELS_NEVER_BOTH",
             "itemsBesideAMedium": {
               "words": "START",
-              "items": "ITEMS_SPLIT_END",
+              "mediaPlacement": "END",
+              "isMediaBesideItems": true,
               "medium": "CENTRED_ON_THE_ITEMS"
             },
             "gridOfPeers": "NO_DRAWING_BESIDE_IT"
@@ -3035,7 +3038,7 @@
             "heroScene": {
               "placedOn": "SECTION",
               "through": "mediaNode, edge to edge",
-              "type": "BACKDROP"
+              "mediaPlacement": "BACKDROP"
             },
             "closeUpOrSheet": {
               "placedOn": "FEATURE",
@@ -3045,8 +3048,8 @@
               "placedOn": "ITEM",
               "through": "item media"
             },
-            "onePicture": "SPLIT_END",
-            "widePictureOrTwoPanes": "MEDIA_BOTTOM",
+            "onePicture": "END",
+            "widePictureOrTwoPanes": "BOTTOM",
             "colors": "DESIGN_SYSTEM_TOKENS_ONLY"
           },
           "sizeByPlacement": {
@@ -3881,7 +3884,7 @@
           "why": null
         },
         {
-          "what": "Does the picture show the claim, the items or stand wide, so SPLIT_END, ITEMS_SPLIT_END or MEDIA_BOTTOM?",
+          "what": "Does the picture show the claim, the items or stand wide, so mediaPlacement END, END with isMediaBesideItems, or BOTTOM?",
           "why": null
         },
         {

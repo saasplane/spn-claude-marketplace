@@ -1652,12 +1652,12 @@
             "role": "feature",
             "props": {
               "pageLevel": "PAGE",
-              "type": "SPLIT_END",
+              "mediaPlacement": "END",
               "textAlign": "START",
-              "verticalAlign": "CENTER",
-              "otherTypes": [
+              "mediaAlign": "CENTER",
+              "otherPlacements": [
                 "BACKDROP",
-                "MEDIA_BOTTOM"
+                "BOTTOM"
               ],
               "centerWordsOnlyWhen": "nothing stands beside or under them"
             }
@@ -1692,8 +1692,8 @@
             "units": [],
             "placement": {
               "feature": {
-                "type": "SPLIT_END",
-                "phone": "MEDIA_BOTTOM"
+                "mediaPlacement": "END",
+                "phone": "BOTTOM"
               }
             },
             "style": {},
@@ -1740,7 +1740,6 @@
             "placement": {
               "media": "the section's mediaNode, edge to edge, never the feature's: a DSCarousel with overlay, its arrows and dots over the slides",
               "feature": {
-                "type": "NONE",
                 "media": "NONE",
                 "position": "START"
               },
@@ -5856,8 +5855,8 @@
             "role": "feature",
             "props": {
               "textAlign": "CENTER",
-              "otherTypes": [
-                "SPLIT_END"
+              "otherPlacements": [
+                "END"
               ]
             }
           }
@@ -5903,8 +5902,8 @@
             "units": [],
             "placement": {
               "feature": {
-                "type": "SPLIT_END",
-                "phone": "MEDIA_BOTTOM"
+                "mediaPlacement": "END",
+                "phone": "BOTTOM"
               }
             },
             "style": {},
@@ -6369,7 +6368,7 @@
             "part": "COMPONENT",
             "role": "feature",
             "props": {
-              "type": "SPLIT_END_WITH_A_PICTURE",
+              "mediaPlacement": "END_WITH_A_PICTURE",
               "items": {
                 "type": "LIST",
                 "numbered": true,
@@ -6419,7 +6418,7 @@
             ],
             "placement": {
               "feature": {
-                "type": "MEDIA_BOTTOM"
+                "mediaPlacement": "BOTTOM"
               },
               "items": {
                 "type": "GRID",
@@ -7305,9 +7304,9 @@
           {
             "unit": null,
             "part": null,
-            "role": "type",
+            "role": "mediaPlacement",
             "props": {
-              "value": "MEDIA_TOP"
+              "value": "TOP"
             }
           }
         ],
@@ -7326,7 +7325,8 @@
           "claimCarrier": "ITEMS_OR_THE_MEDIUMS_LABELS_NEVER_BOTH",
           "itemsBesideAMedium": {
             "words": "START",
-            "items": "ITEMS_SPLIT_END",
+            "mediaPlacement": "END",
+            "isMediaBesideItems": true,
             "medium": "CENTRED_ON_THE_ITEMS"
           },
           "gridOfPeers": "NO_DRAWING_BESIDE_IT"
