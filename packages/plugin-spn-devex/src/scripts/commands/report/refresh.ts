@@ -47,7 +47,7 @@ import { withOffset } from "../../lib/clock.ts";
 import { KPI_METRICS, checkRows, describeNotes, ledgerReachable, ledgerRoot, ledgerRows, provingRows, readLines, readReleaseTags, releaseRows } from "../../lib/work-ledger.ts";
 import { datasetDeliveryRows, datasetWorkReadings, machineWorkReadings } from "../../lib/usage-rows.ts";
 import { recordsOf } from "../../lib/order-records.ts";
-import { audienceOfSource, datasetDefining, kpiCollectors, workspaceRecords } from "../../lib/kpis.ts";
+import { audienceOfSource, datasetDefining, datasetsRootOf, kpiCollectors, workspaceRecords } from "../../lib/kpis.ts";
 import { currentPerson } from "../../lib/person.ts";
 import { PROVED_BY_HAND, withManualProofs } from "../../lib/manual-proofs.ts";
 import { foundationAbsence as testsAbsence, measure as measureTests } from "../behaviours/coverage.ts";
@@ -160,7 +160,7 @@ const duplicateOf = (message: string): string | null => /^(\S+) is declared by \
 // ---------------------------------------------------------------------------- the measurements
 
 const sum = (values: number[]): number => values.reduce((all, one) => all + one, 0);
-const kindOf = (root: string, path: string): string => readJSON(join(root, path, "spn.apps.kind.json"))?.kind ?? "UNDECLARED";
+const kindOf = (root: string, path: string): string => readJSON(join(root, path, "spn.apps.kind.json"))?.mtype ?? "UNDECLARED";
 const tablesOf = (levels: Array<{ path: string } & MeasuredRow>, folder: string, noun: string): Table => {
   const rows = levels.filter((level) => level.path.startsWith(`${folder}/`)).map(({ member, labels, counts }) => ({ member, labels, counts }));
   return { dimension: "NODE", rows, total: { member: `TOTAL.${folder.toUpperCase()}`, labels: { NAME: `All ${rows.length} ${noun}` }, counts: totalOf(rows) } };
@@ -456,15 +456,11 @@ function productRepos(workspace: string): string[] {
 /** The active repositories of the organization's company data: the records of the workspace dataset (the one that defines `WORKSPACE_REPO`), `workspace-repo.json` or a `repos/` folder. */
 function companyRepos(workspace: string): string[] {
   const out: string[] = [];
-  for (const base of [join(workspace, "data", "datasets"), join(workspace, "data")]) {
-    const found = datasetDefining(base, "WORKSPACE_REPO", "-workspace");
-    for (const name of found === null ? [] : [found]) {
-      const records = join(base, name, "records");
-      if (!existsSync(records)) continue;
-      const rows = readJSON(join(records, "workspace-repo.json"));
-      for (const row of Array.isArray(rows) ? rows : []) if (row?.isActive !== false && typeof row?.id === "string" && !out.includes(row.id)) out.push(row.id);
-    }
-  }
+  const base = datasetsRootOf(workspace);
+  const found = datasetDefining(base, "WORKSPACE_REPO");
+  if (found === null) return out;
+  const rows = readJSON(join(base, found, "records", "workspace-repo.json"));
+  for (const row of Array.isArray(rows) ? rows : []) if (row?.isActive !== false && typeof row?.id === "string" && !out.includes(row.id)) out.push(row.id);
   return out;
 }
 
@@ -491,10 +487,10 @@ function progressNumbers(root: string, repo: string): Numbers {
 /** The workspace a command was run from, or the refusal naming the workspace. */
 function workspaceOf(): string {
   const here = repositoryOf(process.cwd());
-  if (here !== null && readJSON(join(here, "spn.devex.repo.json"))?.type === "WORKSPACE") return here;
-  let named = "the workspace repo (its `spn.devex.repo.json` declares the type `WORKSPACE`)";
+  if (here !== null && readJSON(join(here, "spn.devex.repo.json"))?.mtype === "WORKSPACE") return here;
+  let named = "the workspace repo (its `spn.devex.repo.json` says the mtype `WORKSPACE`)";
   if (here !== null) {
-    const sibling = readdirSync(dirname(here)).find((name) => readJSON(join(dirname(here), name, "spn.devex.repo.json"))?.type === "WORKSPACE");
+    const sibling = readdirSync(dirname(here)).find((name) => readJSON(join(dirname(here), name, "spn.devex.repo.json"))?.mtype === "WORKSPACE");
     if (sibling) named = `the workspace repo \`${sibling}\``;
   }
   throw new UsageFault(`runs from ${named} and nowhere else. Run it from there.`);
@@ -553,13 +549,11 @@ const idOf = (...parts: string[]): string => parts.join("-").replace(/[^A-Za-z0-
 /** A moment as an id carries it: `2026-12-16T17:54+05:30` is `2026-12-16T17-54-0530`. */
 const stampOf = (at: string): string => at.replace(/[+-](\d\d):(\d\d)$/, "-$1$2").replace(/:/g, "-");
 
-/** The workspace's insights dataset: the folder of `data/datasets/` (or of `data/` before the folders moved) that defines `INSIGHTS_REPORT_RUN`, `spn-metrics` for SaaS Plane. Null where there is none. */
+/** The workspace's insights dataset: the folder of `data/datasets/` that defines `INSIGHTS_REPORT_RUN`, `spn-metrics` for SaaS Plane. Null where there is none. */
 function insightsDataset(workspace: string): { code: string; folder: string } | null {
-  for (const base of [join(workspace, "data", "datasets"), join(workspace, "data")]) {
-    const name = datasetDefining(base, "INSIGHTS_REPORT_RUN", "-insights");
-    if (name !== null) return { code: name, folder: join(base, name) };
-  }
-  return null;
+  const base = datasetsRootOf(workspace);
+  const name = datasetDefining(base, "INSIGHTS_REPORT_RUN");
+  return name === null ? null : { code: name, folder: join(base, name) };
 }
 
 /**
@@ -579,7 +573,7 @@ export function prepareWorkBatch<T extends { id: string }>(
 
 /** The workspace's worklog: the folder beside the insights dataset that defines `WORKLOG_ENTRY`, `spn-worklog` for SaaS Plane. Null where there is none. */
 function worklogDataset(dataDir: string): { code: string; folder: string } | null {
-  const name = datasetDefining(dataDir, WORKLOG_ENTRY, "-worklog");
+  const name = datasetDefining(dataDir, WORKLOG_ENTRY);
   return name === null ? null : { code: name, folder: join(dataDir, name) };
 }
 

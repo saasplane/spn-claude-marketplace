@@ -38,7 +38,7 @@ const looksLikeAPath = (span: string): boolean =>
 export const kindOf = (folder: string): string | null => {
   const text = read(join(folder, "spn.apps.kind.json"));
   if (text === null) return null;
-  try { return (JSON.parse(text) as { kind?: string }).kind ?? null; } catch { return null; }
+  try { return (JSON.parse(text) as { mtype?: string }).mtype ?? null; } catch { return null; }
 };
 
 /**

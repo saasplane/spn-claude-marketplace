@@ -8,7 +8,7 @@ let failed = 0;
 let total = 0;
 const ok = (label, condition, detail = "") => { total += 1; if (condition) console.log(`  PASS  ${label}`); else { failed += 1; console.log(`  FAIL  ${label}${detail ? `\n        ${detail}` : ""}`); } };
 
-const root = workspace("open-records", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) });
+const root = workspace("open-records", { "devex/spn.devex.repo.json": JSON.stringify({ mtype: "DEVEX" }) });
 writeCatalogue(root, [{ code: "PLT.MODULES" }]);
 const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
 mkdirSync(join(records, "workstreams-workstream"), { recursive: true });
@@ -52,7 +52,7 @@ r = cli(root, ["workstream", "layout", "check", "52"], env);
 ok("[MKT.SCRIPTS.769] check refuses while a section is Pending", r.code !== 0 && /Pending/.test(r.out), r.out);
 
 console.log("\n=== another organization's dataset, just made");
-const theirs = workspace("open-records-abc", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }), "devex/data/datasets/abc-workstreams/dataset.json": JSON.stringify({ code: "abc-workstreams", name: "ABC workstreams", version: "1.0.0", description: null, referenceDate: null, owner: null, isActive: true, createdAt: "2026-01-01T00:00:00.000Z", updatedAt: "2026-01-01T00:00:00.000Z" }), "devex/data/datasets/abc-workstreams/definitions.json": "[]", "devex/data/datasets/abc-workstreams/assets.json": "[]" });
+const theirs = workspace("open-records-abc", { "devex/spn.devex.repo.json": JSON.stringify({ mtype: "DEVEX" }), "devex/data/datasets/abc-workstreams/dataset.json": JSON.stringify({ code: "abc-workstreams", name: "ABC workstreams", version: "1.0.0", description: null, referenceDate: null, owner: null, isActive: true, createdAt: "2026-01-01T00:00:00.000Z", updatedAt: "2026-01-01T00:00:00.000Z" }), "devex/data/datasets/abc-workstreams/definitions.json": "[]", "devex/data/datasets/abc-workstreams/assets.json": "[]" });
 writeCatalogue(theirs, [{ code: "PLT.MODULES" }]);
 r = cli(theirs, ["workstream", "open", "--file", block, "--note", "go", "--no-kpi", "day zero"], env);
 ok("[MKT.SCRIPTS.814] a workspace whose dataset is its own organization's, with no record yet, opens a record and no old folder", !existsSync(join(theirs, ".spndevex", "workstreams", "open")) && /spnutils|abc-workstreams|opened in open/.test(r.out) && r.code === 0, r.out);

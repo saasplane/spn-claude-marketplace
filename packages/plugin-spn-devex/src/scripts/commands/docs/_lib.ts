@@ -1175,7 +1175,7 @@ export function repoOf(file: string): string | null {
 export function worldOf(file: string): string | null {
   const repo = repoOf(file);
   if (!repo) return null;
-  try { return JSON.parse(readFileSync(join(repo, "spn.devex.repo.json"), "utf8")).type ?? null; }
+  try { return JSON.parse(readFileSync(join(repo, "spn.devex.repo.json"), "utf8")).mtype ?? null; }
   catch { return null; }
 }
 
@@ -2350,7 +2350,7 @@ export function face(tree: string, write: boolean, scope: FaceScope = { paths: [
   // it (03-tree.md, *Number what is ordered*) — there is no source folder for a row to name, and
   // generating one invents a `src/` the repository does not have.
   const authored = (() => {
-    try { return JSON.parse(readFileSync(join(tree, "..", "spn.devex.repo.json"), "utf8")).type === "FOUNDATION"; }
+    try { return JSON.parse(readFileSync(join(tree, "..", "spn.devex.repo.json"), "utf8")).mtype === "FOUNDATION"; }
     catch { return false; }
   })();
 

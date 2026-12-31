@@ -51,7 +51,7 @@ const isBlankCell = (cell: string): boolean => /^[\s`—–-]*$/.test(cell);
 const kindOf = (folder: string): string | null => {
   const text = read(join(folder, "spn.apps.kind.json"));
   if (text === null) return null;
-  try { return (JSON.parse(text) as { kind?: string }).kind ?? null; } catch { return null; }
+  try { return (JSON.parse(text) as { mtype?: string }).mtype ?? null; } catch { return null; }
 };
 
 /**
@@ -83,7 +83,7 @@ export function foundationAbsence(root: string): Record<string, unknown> | null 
   const text = read(join(root, "spn.devex.repo.json"));
   if (text === null) return null;
   let type: string | undefined;
-  try { type = (JSON.parse(text) as { type?: string }).type; } catch { return null; }
+  try { type = (JSON.parse(text) as { mtype?: string }).mtype; } catch { return null; }
   if (type !== "FOUNDATION") return null;
   const name = basename(root);
   const measured = {

@@ -12,11 +12,11 @@ import { delimiter, dirname, join } from "node:path";
 
 const json = (path: string): any => { try { return JSON.parse(readFileSync(path, "utf8")); } catch { return null; } };
 
-/** The repository inside (or at) the root whose `spn.devex.repo.json` declares the type, such as `WORKSPACE` or `DEVEX`. Null where none. */
+/** The repository inside (or at) the root whose `spn.devex.repo.json` says the mtype, such as `WORKSPACE` or `DEVEX`. Null where none. */
 export function repoOfType(root: string, type: string): string | null {
   const names = (() => { try { return readdirSync(root); } catch { return []; } })();
   for (const dir of [root, ...names.map((name) => join(root, name))])
-    if (json(join(dir, "spn.devex.repo.json"))?.type === type) return dir;
+    if (json(join(dir, "spn.devex.repo.json"))?.mtype === type) return dir;
   return null;
 }
 
@@ -74,15 +74,14 @@ const memo = new Map<string, Catalogue | null>();
 /** Why the last read of a dataset gave no catalogue, by the same key as `memo`. */
 const faults = new Map<string, string>();
 
-/** The folder that holds a repository's dataset folders: `data/datasets/`, and the earlier `data/` of a repository not yet moved. */
-export const datasetsRootOf = (repo: string): string => existsSync(join(repo, "data", "datasets")) ? join(repo, "data", "datasets") : join(repo, "data");
+/** The folder that holds a repository's dataset folders: `data/datasets/`. */
+export const datasetsRootOf = (repo: string): string => join(repo, "data", "datasets");
 
 /**
  * The dataset folder of `root` that defines a record type: a code leads with its level and names its purpose
- * (`spn-org`, `spn-metrics`), so a dataset is found by what it holds first. Where none defines it, a folder is found by
- * the suffix codes carried before codes by level (`<org>-workspace`, `<org>-insights`).
+ * (`spn-org`, `spn-metrics`), so a dataset is found by what it holds. Null where none defines it.
  */
-export const datasetDefining = (root: string, recordType: string, suffix: string | null): string | null => {
+export const datasetDefining = (root: string, recordType: string): string | null => {
   const names = (() => { try { return readdirSync(root).sort(); } catch { return []; } })();
   const defines = (name: string): boolean => {
     try {
@@ -92,13 +91,11 @@ export const datasetDefining = (root: string, recordType: string, suffix: string
       return false;
     }
   };
-  return names.find((name) => existsSync(join(root, name, "dataset.json")) && defines(name))
-    ?? (suffix === null ? undefined : names.find((name) => name.endsWith(suffix) && (existsSync(join(root, name, "dataset.json")) || existsSync(join(root, name, "records")))))
-    ?? null;
+  return names.find((name) => existsSync(join(root, name, "dataset.json")) && defines(name)) ?? null;
 };
 
 /** The workspace's dataset folder: the one of the workspace repository that defines `WORKSPACE_KPI` (`spn-org`). Null where there is none. */
-export const workspaceDataset = (repo: string): string | null => datasetDefining(datasetsRootOf(repo), "WORKSPACE_KPI", "-workspace");
+export const workspaceDataset = (repo: string): string | null => datasetDefining(datasetsRootOf(repo), "WORKSPACE_KPI");
 
 /** Every KPI the catalogue holds, by code, one for each `WORKSPACE_KPI` record, read from the workspace's dataset through `SPDatasetProviderFile`; null where the workspace has no dataset or Support 27.1.0 is not installed. */
 export function kpiCatalogue(root: string): Catalogue | null {
@@ -151,7 +148,7 @@ const provider = new SPDatasetProviderFile({ root: data });
  * 27.1.0 is not installed, or the read fails.
  */
 export function workspaceRecords(repo: string, root: string, recordType: string): any[] | null {
-  const dataset = datasetDefining(datasetsRootOf(repo), recordType, null);
+  const dataset = datasetDefining(datasetsRootOf(repo), recordType);
   if (!dataset) return null;
   const pkg = providerPackage(repo, root);
   if (!pkg) return null;

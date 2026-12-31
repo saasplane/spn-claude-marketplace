@@ -53,7 +53,7 @@ function fixture(name, files = {}, repos = ["repo-a"]) {
   mkdirSync(join(root, ".spndevex"), { recursive: true });
   for (const repo of repos) {
     mkdirSync(join(root, repo, "docs"), { recursive: true });
-    writeFileSync(join(root, repo, "spn.devex.repo.json"), `{ "world": "GENERAL", "name": "${repo}" }\n`, "utf8");
+    writeFileSync(join(root, repo, "spn.devex.repo.json"), `{ "mtype": "GENERAL", "name": "${repo}" }\n`, "utf8");
   }
   // THE DECOY IS LOAD-BEARING. A folder holding `docs/` is not a member of the workspace; a folder
   // declaring `spn.devex.repo.json` is. Without this the check would happily walk anything.
@@ -339,7 +339,7 @@ console.log("\n=== corpus — the trigger, against a known-bad corpus");
   const worktree = (root, files = {}) => {
     const place = join(root, ".worktrees", "035-org-shape", "repo-a");
     mkdirSync(join(place, "docs"), { recursive: true });
-    writeFileSync(join(place, "spn.devex.repo.json"), `{ "world": "GENERAL", "name": "repo-a" }\n`, "utf8");
+    writeFileSync(join(place, "spn.devex.repo.json"), `{ "mtype": "GENERAL", "name": "repo-a" }\n`, "utf8");
     for (const [name, body] of Object.entries(files)) writeFileSync(join(place, "docs", name), body, "utf8");
   };
   emptyStore();
@@ -382,7 +382,7 @@ console.log("\n=== corpus — the trigger, against a known-bad corpus");
   const place = (workstream, name) => {
     const dir = join(root, ".worktrees", workstream, name);
     mkdirSync(join(dir, "docs"), { recursive: true });
-    writeFileSync(join(dir, "spn.devex.repo.json"), `{ "world": "GENERAL", "name": "repo-a" }\n`, "utf8");
+    writeFileSync(join(dir, "spn.devex.repo.json"), `{ "mtype": "GENERAL", "name": "repo-a" }\n`, "utf8");
     return join(dir, "docs");
   };
   const own = place("035-org-shape", "repo-a");

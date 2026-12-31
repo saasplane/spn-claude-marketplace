@@ -36,7 +36,7 @@ console.log("=== coverage check command — the stack pick");
 {
   const root = mkdtempSync(join(tmpdir(), "check-command-"));
   kept.push(root);
-  writeFileSync(join(root, "spn.devex.repo.json"), JSON.stringify({ type: "APPS", config: { mtype: "APPS", stack: "TS" } }));
+  writeFileSync(join(root, "spn.devex.repo.json"), JSON.stringify({ mtype: "APPS", stack: "TS" }));
   writeFileSync(join(root, "jest.config.cjs"),
     "module.exports = {\n  displayName: 'x',\n  coverageDirectory: 'cov',\n  coveragePathIgnorePatterns: [\n    '/src/hard/',\n  ],\n};\n");
   const { out, code } = run(root);
@@ -47,7 +47,7 @@ console.log("=== coverage check command — the stack pick");
 {
   const root = mkdtempSync(join(tmpdir(), "check-command-clean-"));
   kept.push(root);
-  writeFileSync(join(root, "spn.devex.repo.json"), JSON.stringify({ type: "APPS", config: { mtype: "APPS", stack: "TS" } }));
+  writeFileSync(join(root, "spn.devex.repo.json"), JSON.stringify({ mtype: "APPS", stack: "TS" }));
   writeFileSync(join(root, "jest.config.cjs"),
     "module.exports = {\n  displayName: 'x',\n  coverageDirectory: 'cov',\n  coveragePathIgnorePatterns: [\n    '/src/ok/',  // a vendor round trip\n  ],\n};\n");
   const { out, code } = run(root);
@@ -67,7 +67,7 @@ console.log("\n=== coverage check command — its paths, and what it refuses");
   const EXCLUDE = "module.exports = {\n  displayName: 'x',\n  coverageDirectory: 'cov',\n  coveragePathIgnorePatterns: [\n    '/src/hard/',\n  ],\n};\n";
   const root = mkdtempSync(join(tmpdir(), "check-command-paths-"));
   kept.push(root);
-  writeFileSync(join(root, "spn.devex.repo.json"), JSON.stringify({ type: "APPS", config: { mtype: "APPS", stack: "TS" } }));
+  writeFileSync(join(root, "spn.devex.repo.json"), JSON.stringify({ mtype: "APPS", stack: "TS" }));
   for (const folder of ["apps/api", "apps/web"]) mkdirSync(join(root, folder), { recursive: true });
   writeFileSync(join(root, "apps", "api", "jest.config.cjs"), EXCLUDE);
   writeFileSync(join(root, "apps", "web", "jest.config.cjs"), EXCLUDE.replace("'/src/hard/',", "'/src/ok/',  // a vendor round trip"));

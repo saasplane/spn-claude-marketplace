@@ -37,7 +37,7 @@ export function releaseCommand(dir: string): string | null {
     const repo = join(at, "spn.devex.repo.json");
     if (existsSync(repo)) {
       try {
-        const type = (JSON.parse(readFileSync(repo, "utf8")) as { type?: string }).type;
+        const type = (JSON.parse(readFileSync(repo, "utf8")) as { mtype?: string }).mtype;
         if (type === "APPS") return "spnutils apps release";
         if (type === "INFRA") return "spnutils infra release";
       } catch { /* an unreadable declaration names no command */ }

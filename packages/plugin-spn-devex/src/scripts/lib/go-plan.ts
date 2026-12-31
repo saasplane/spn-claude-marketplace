@@ -71,9 +71,9 @@ export function workspaceMapOf(root: string): WorkspaceMap {
     const manifest = jsonAt(join(top, "spn.devex.repo.json"));
     const out: WorkspaceRepo = { repo, world: null, stack: null, nodes: [], consumes: [], unread: null };
     if (!manifest) { out.unread = "spn.devex.repo.json unreadable"; repos.push(out); continue; }
-    if (!(WORLDS as readonly unknown[]).includes(manifest.type)) out.unread = manifest.type ? `spn.devex.repo.json type ${String(manifest.type)} is not one of ${WORLDS.join(", ")}` : "spn.devex.repo.json has no type";
-    else out.world = manifest.type;
-    out.stack = typeof manifest.config?.stack === "string" ? manifest.config.stack : null;
+    if (!(WORLDS as readonly unknown[]).includes(manifest.mtype)) out.unread = manifest.mtype ? `spn.devex.repo.json mtype ${String(manifest.mtype)} is not one of ${WORLDS.join(", ")}` : "spn.devex.repo.json has no mtype";
+    else out.world = manifest.mtype;
+    out.stack = typeof manifest.stack === "string" ? manifest.stack : null;
     const consume = (target: string | undefined, because: string): void => {
       if (target && target !== repo && !out.consumes.some((one) => one.repo === target)) out.consumes.push({ repo: target, because });
     };
@@ -87,7 +87,7 @@ export function workspaceMapOf(root: string): WorkspaceMap {
       }
     }
     if (out.world === "APPS") for (const side of ["organization", "platform"]) {
-      const pin = manifest.config?.infra?.[side]?.package;
+      const pin = manifest.infra?.[side]?.package;
       if (typeof pin === "string") consume(packageOf.get(pin) ?? members.find((one) => /^[./]/.test(pin) && join(top, pin).startsWith(join(root, one))), `its ${side} infrastructure package ${pin}`);
     }
     if (out.world !== "FOUNDATION" && out.world !== null) {

@@ -162,7 +162,7 @@ export function foundationAbsence(root: string): Record<string, unknown> | null 
   const text = read(join(root, "spn.devex.repo.json"));
   if (text === null) return null;
   let type: string | undefined;
-  try { type = (JSON.parse(text) as { type?: string }).type; } catch { return null; }
+  try { type = (JSON.parse(text) as { mtype?: string }).mtype; } catch { return null; }
   if (type !== "FOUNDATION") return null;
   const name = basename(root);
   return {

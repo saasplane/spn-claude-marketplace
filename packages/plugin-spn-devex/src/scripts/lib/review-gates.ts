@@ -340,8 +340,8 @@ export function checkActClaims(reply: string, ledger: Ledger & { acts?: Readonly
 /** The shapes of a known kind that a block can show: the kind it is, and the keys or words that tell it. */
 const SHAPES: ReadonlyArray<{ kind: string; label: string; test: (code: string) => boolean }> = [
   { kind: "site-files", label: "a site settings record (SITE_SETTINGS)", test: (code) => ["identity", "look", "serving", "guard"].filter((key) => new RegExp(`"${key}"\\s*:`).test(code)).length >= 3 },
-  { kind: "repo-manifest", label: "a node manifest (spn.apps.kind.json)", test: (code) => /"kind"\s*:\s*"[A-Z_]{4,}"/.test(code) && /"config"\s*:/.test(code) },
-  { kind: "repo-manifest", label: "a repository manifest (spn.devex.repo.json)", test: (code) => /"type"\s*:\s*"(?:FOUNDATION|WORKSPACE|DEVEX|APPS|INFRA|CLAUDE_MARKETPLACE|GENERAL)"/.test(code) },
+  { kind: "repo-manifest", label: "a node manifest (spn.apps.kind.json)", test: (code) => /"mtype"\s*:\s*"(?:TOOLCHAIN|CONTRACT|SUPPORT_[A-Z]+|MODULE_[A-Z]+|CLIENT_API|APP_[A-Z]+)"/.test(code) && /"name"\s*:/.test(code) },
+  { kind: "repo-manifest", label: "a repository manifest (spn.devex.repo.json)", test: (code) => /"mtype"\s*:\s*"(?:FOUNDATION|WORKSPACE|DEVEX|APPS|INFRA|CLAUDE_MARKETPLACE|GENERAL)"/.test(code) },
   { kind: "contract-state", label: "a contract state", test: (code) => /export\s+(?:interface|type|enum|class)\s+SP[A-Z]\w+/.test(code) },
 ];
 const FENCE = /```(json|jsonc|ts|tsx|typescript)[^\n]*\n([\s\S]*?)```/g;

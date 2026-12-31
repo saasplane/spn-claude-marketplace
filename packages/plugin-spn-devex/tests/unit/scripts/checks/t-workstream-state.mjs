@@ -466,7 +466,7 @@ console.log("\n=== RULE.DEVEX.WORKSPACE.183 — an arc's build rows carry a repo
   const { root, ws } = await dataWorkspace("state-chain", { placed: true });
   // The workspace map orders the repositories (MKT.SCRIPTS.571): spn-foundation is placed beside spn-x, and the map puts it first.
   mkdirSync(join(root, "spn-foundation"), { recursive: true });
-  writeFileSync(join(root, "spn-foundation", "spn.devex.repo.json"), JSON.stringify({ type: "FOUNDATION", config: {} }));
+  writeFileSync(join(root, "spn-foundation", "spn.devex.repo.json"), JSON.stringify({ mtype: "FOUNDATION" }));
   writeFileSync(join(root, "spn-foundation", "package.json"), JSON.stringify({ name: "spn-foundation" }));
   const wrote = cli(root, ["workstream", "row", "add", "031/N001", "the book again", "--kind", "change", "--repo", "spn-foundation", "--work", "DOCS"]);
   ok("known-bad: `row add` prints the finding in a note line after the write, and still writes",

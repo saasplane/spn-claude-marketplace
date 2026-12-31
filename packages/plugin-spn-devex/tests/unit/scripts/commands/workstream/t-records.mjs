@@ -46,7 +46,7 @@ ok("[MKT.SCRIPTS.761] green: a told line is the quote and what it binds", parseT
 
 console.log("\n=== the commands write the dataset");
 {
-  const root = workspace("records-cli", { "devex/spn.devex.repo.json": JSON.stringify({ type: "DEVEX" }) });
+  const root = workspace("records-cli", { "devex/spn.devex.repo.json": JSON.stringify({ mtype: "DEVEX" }) });
   writeCatalogue(root, [{ code: "SRC.LATENCY" }]);
   const records = join(root, "devex", "data", "datasets", "spn-workstreams", "records");
   mkdirSync(join(records, "workstreams-workstream"), { recursive: true });

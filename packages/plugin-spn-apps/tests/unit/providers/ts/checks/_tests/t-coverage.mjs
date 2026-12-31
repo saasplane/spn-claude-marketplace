@@ -1,9 +1,9 @@
 // `coverage` — route-e2e, spec-restore and foreign-double.
 import { one, done, tree } from "../../../../../helpers/harness.mjs";
 
-const REPO = { "spn.devex.repo.json": '{"world":"APPS","stacks":["spn-apps"]}\n' };
-const APP = (dir) => ({ [dir + "/spn.apps.kind.json"]: '{"kind":"APP_SERVER","config":null}\n' });
-const MODULE = (dir) => ({ [dir + "/spn.apps.kind.json"]: '{"kind":"MODULE_SERVER","config":null}\n' });
+const REPO = { "spn.devex.repo.json": '{"mtype":"APPS"}\n' };
+const APP = (dir) => ({ [dir + "/spn.apps.kind.json"]: '{"mtype":"APP_SERVER"}\n' });
+const MODULE = (dir) => ({ [dir + "/spn.apps.kind.json"]: '{"mtype":"MODULE_SERVER"}\n' });
 
 const CTRL = "apps/api/src/controllers/UserController.ts";
 const controller = (route) =>

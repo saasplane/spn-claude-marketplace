@@ -16,7 +16,7 @@ const putBackConfig = ownPlugins();
 // (spn.devex.repo.json and package.json, committed beside its first file), so the world pass table of the devex plugin plans its parts.
 const dataWorkspace = async (name, options) => {
   const world = await bareWorkspace(name, options);
-  put(world.root, "spn-x/spn.devex.repo.json", JSON.stringify({ type: "GENERAL", config: {} }));
+  put(world.root, "spn-x/spn.devex.repo.json", JSON.stringify({ mtype: "GENERAL" }));
   put(world.root, "spn-x/package.json", JSON.stringify({ name: "spn-x" }));
   world.git(["add", "-A"]);
   world.git(["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "placed"]);
@@ -703,7 +703,7 @@ console.log("\n=== E35: a stale patch, the format line, go propose, write refusa
   // .503: format line by repository type
   const briefOf = async (name, type) => {
     const w = await dataWorkspace(name, { rows: [row("1", "CODE", { entries: ["E1"] })] });
-    put(w.root, "spn-x/spn.devex.repo.json", JSON.stringify({ type, config: type === "APPS" ? { stack: "TS" } : {} }));
+    put(w.root, "spn-x/spn.devex.repo.json", JSON.stringify({ mtype: type, ...(type === "APPS" ? { stack: "TS" } : {}) }));
     put(w.root, "spn-x/apps/billing/src/b.ts", "export const b = 1;\n");
     execFileSync("git", ["add", "-A"], { cwd: w.repo });
     execFileSync("git", ["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "x"], { cwd: w.repo });

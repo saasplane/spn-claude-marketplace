@@ -17,10 +17,10 @@ const { readJsx } = await import(resolve(PLUGIN, "src", "providers", "ts", "scri
 const root = realpathSync(mkdtempSync(join(tmpdir(), "spn-surface-check-")));
 process.on("exit", () => rmSync(root, { recursive: true, force: true }));
 const put = (path, body) => { mkdirSync(join(root, path, ".."), { recursive: true }); writeFileSync(join(root, path), body, "utf8"); };
-put("spn.devex.repo.json", JSON.stringify({ type: "APPS", name: "Sample", config: { mtype: "APPS", stack: "TS" } }));
+put("spn.devex.repo.json", JSON.stringify({ mtype: "APPS", name: "Sample", stack: "TS" }));
 put(".git/HEAD", "ref: refs/heads/main\n");
-put("packages/module-web-x-ts/spn.apps.kind.json", JSON.stringify({ kind: "MODULE_WEB" }));
-put("packages/module-server-x-ts/spn.apps.kind.json", JSON.stringify({ kind: "MODULE_SERVER" }));
+put("packages/module-web-x-ts/spn.apps.kind.json", JSON.stringify({ mtype: "MODULE_WEB" }));
+put("packages/module-server-x-ts/spn.apps.kind.json", JSON.stringify({ mtype: "MODULE_SERVER" }));
 const WEB = join(root, "packages/module-web-x-ts/src/entry/ui/components");
 mkdirSync(WEB, { recursive: true });
 const SERVER = join(root, "packages/module-server-x-ts/src/entry/ui");

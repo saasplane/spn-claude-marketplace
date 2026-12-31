@@ -29,7 +29,7 @@ writeFileSync(join(templates, "marketing-home.json"), JSON.stringify({
 const node = (name, kind) => {
   const folder = join(BASE, name);
   mkdirSync(folder, { recursive: true });
-  writeFileSync(join(folder, "spn.apps.kind.json"), JSON.stringify({ kind }));
+  writeFileSync(join(folder, "spn.apps.kind.json"), JSON.stringify({ mtype: kind }));
   return folder;
 };
 const plan = { kind: "MARKETING_HOME", sections: [

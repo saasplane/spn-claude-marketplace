@@ -51,15 +51,15 @@ const write = (rel, text = "{}") => {
   // A node is a folder whose `spn.apps.kind.json` sits beside a `package.json`.
   if (rel.endsWith("/spn.apps.kind.json")) writeFileSync(join(ROOT, rel, "..", "package.json"), JSON.stringify({ name: rel.split("/")[2] }));
 };
-write("spn-apps-ts/spn.devex.repo.json", JSON.stringify({ type: "APPS", config: { stack: "TS" } }));
+write("spn-apps-ts/spn.devex.repo.json", JSON.stringify({ mtype: "APPS", stack: "TS" }));
 write("spn-apps-ts/package.json", JSON.stringify({ name: "apps" }));
-write("spn-apps-ts/packages/module-server-bbb-ts/spn.apps.kind.json", JSON.stringify({ kind: "MODULE_SERVER" }));
-write("spn-apps-ts/packages/module-server-aaa-ts/spn.apps.kind.json", JSON.stringify({ kind: "MODULE_SERVER" }));
-write("spn-apps-ts/packages/module-contract-aaa-ts/spn.apps.kind.json", JSON.stringify({ kind: "CONTRACT" }));
-write("spn-apps-ts/packages/support-contract-ts/spn.apps.kind.json", JSON.stringify({ kind: "CONTRACT" }));
+write("spn-apps-ts/packages/module-server-bbb-ts/spn.apps.kind.json", JSON.stringify({ mtype: "MODULE_SERVER" }));
+write("spn-apps-ts/packages/module-server-aaa-ts/spn.apps.kind.json", JSON.stringify({ mtype: "MODULE_SERVER" }));
+write("spn-apps-ts/packages/module-contract-aaa-ts/spn.apps.kind.json", JSON.stringify({ mtype: "CONTRACT" }));
+write("spn-apps-ts/packages/support-contract-ts/spn.apps.kind.json", JSON.stringify({ mtype: "CONTRACT" }));
 mkdirSync(join(ROOT, "spn-apps-ts/packages/module-server-aaa-ts/src/app/services"), { recursive: true });
 mkdirSync(join(ROOT, "spn-apps-ts/packages/module-contract-aaa-ts/src/contract/states"), { recursive: true });
-write("spn-book/spn.devex.repo.json", JSON.stringify({ type: "FOUNDATION" }));
+write("spn-book/spn.devex.repo.json", JSON.stringify({ mtype: "FOUNDATION" }));
 mkdirSync(join(ROOT, "spn-book/docs/02-constructs"), { recursive: true });
 mkdirSync(join(ROOT, "spn-book/docs/04-capabilities"), { recursive: true });
 mkdirSync(join(ROOT, "spn-book/data/datasets/guides/records/guide-task"), { recursive: true });

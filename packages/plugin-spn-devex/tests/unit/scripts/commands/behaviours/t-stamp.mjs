@@ -403,7 +403,7 @@ console.log("\n=== behaviours stamp — a narrow path stamps the registers under
     { id: "IAM.LOGIN.01", tier: "CONTRACT", status: "FAILED", title: "t", detail: "x" },
     { id: "PAY.CARD.01", tier: "CONTRACT", status: "FAILED", title: "t", detail: "x" },
   ]);
-  writeFileSync(join(root, "spn.devex.repo.json"), '{"type":"APPS","config":{"mtype":"APPS","stack":"TS"}}\n', "utf8");
+  writeFileSync(join(root, "spn.devex.repo.json"), '{"mtype":"APPS","stack":"TS"}\n', "utf8");
   const other = join(root, "docs", SEAT.behaviors, "pay", "card.md");
   mkdirSync(dirname(other), { recursive: true });
   writeFileSync(other, REGISTER.split("IAM.LOGIN").join("PAY.CARD"), "utf8");

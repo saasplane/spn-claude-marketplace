@@ -1411,7 +1411,7 @@ function runPlaces(ws: string, repo: string): string[] {
   const set = join(base, ".worktrees", basename(ws));
   const repos = [join(base, repo), ...listdir(set).filter((name) => name.startsWith(repo)).map((name) => join(set, name))].filter(isDir);
   const general = (place: string): boolean => {
-    try { return JSON.parse(readFileSync(join(place, "spn.devex.repo.json"), "utf8")).type === "CLAUDE_MARKETPLACE" || JSON.parse(readFileSync(join(place, "spn.devex.repo.json"), "utf8")).type === "GENERAL"; } catch { return false; }
+    try { return JSON.parse(readFileSync(join(place, "spn.devex.repo.json"), "utf8")).mtype === "CLAUDE_MARKETPLACE" || JSON.parse(readFileSync(join(place, "spn.devex.repo.json"), "utf8")).mtype === "GENERAL"; } catch { return false; }
   };
   const runs = repos.filter(general).flatMap((place) =>
     listdir(join(place, "packages")).map((name) => join(place, "packages", name, "tests", ".output", "unit", "runs")).filter(isDir));

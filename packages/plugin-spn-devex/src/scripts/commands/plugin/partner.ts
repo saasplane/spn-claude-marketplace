@@ -33,8 +33,8 @@ export type PluginHome = { name: string; root: string; installed: boolean };
 const HERE = resolve(import.meta.dirname);
 
 const FIXTURE: Record<string, string> = {
-  "spn.devex.repo.json": '{"world":"APPS","stacks":["spn-devex","spn-surface","spn-apps"]}\n',
-  "spn.apps.kind.json": '{"kind":"APP_WEB","config":null}\n',
+  "spn.devex.repo.json": '{"mtype":"APPS","name":"Sample","stack":"TS","infra":{"organization":{"version":null},"platform":null}}\n',
+  "spn.apps.kind.json": '{"mtype":"APP_WEB","name":"Web"}\n',
   "CONCEPT.md": "# Partner Platform — Concept\n\n## What this is\n\n" +
     "A partner platform built on SaaS Plane. You read this to learn its shape.\n\n" +
     "### Boundary\n\nOne deployable, one API face, one browser face.\n",

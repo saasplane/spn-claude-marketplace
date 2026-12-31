@@ -29,9 +29,9 @@ const [pkg, data, dataset] = process.argv.slice(1);
 const { SPDatasetProviderFile } = createRequire(pkg + "/package.json")("./index.cjs");
 const provider = new SPDatasetProviderFile({ root: data });
 (async () => {
-  const found = await provider.searchDatasetRecords({ dataset, recordType: "WORKSPACE_PERSON", fieldCodes: [], facetCodes: [], parts: ["RECORDS"], page: { page: 1, records: null },
-    filter: { activeState: "ACTIVE", fields: [], ids: [] }, sorts: [] });
-  process.stdout.write(JSON.stringify(found.records.map((one) => one.fields.login?.value).filter((login) => typeof login === "string" && login)));
+  // As the files hold them: a record type a State types declares no fields, so a typed row would carry its id and nothing else.
+  const records = await provider.getDatasetRawRecords({ dataset, recordType: "WORKSPACE_PERSON" });
+  process.stdout.write(JSON.stringify(records.filter((one) => one.isActive !== false).map((one) => one.login).filter((login) => typeof login === "string" && login)));
 })().catch((fault) => { process.stderr.write(String(fault && fault.message || fault)); process.exit(1); });
 `;
 

@@ -31,11 +31,11 @@ ok("known-bad: a plain-quoted title with a dollar is not built from data",
 console.log("\n=== boundTier and boundCases — which folders bind an id");
 const root = mkdtempSync(join(tmpdir(), "spn-ids-"));
 const put = (path, text) => { mkdirSync(join(root, path, ".."), { recursive: true }); writeFileSync(join(root, path), text); };
-put("apps/api/spn.apps.kind.json", JSON.stringify({ kind: "APP_SERVER" }));
+put("apps/api/spn.apps.kind.json", JSON.stringify({ mtype: "APP_SERVER" }));
 put("apps/api/tests/integration/login.int.spec.ts", "it('a plain integration case', () => {});");
-put("packages/client/spn.apps.kind.json", JSON.stringify({ kind: "CLIENT_API" }));
+put("packages/client/spn.apps.kind.json", JSON.stringify({ mtype: "CLIENT_API" }));
 put("packages/client/tests/contract/iam/login.contract.spec.ts", "it('IAM.LOGIN.01 a', () => {}); it('b', () => {});");
-put("packages/lib/spn.apps.kind.json", JSON.stringify({ kind: "SUPPORT_SERVER" }));
+put("packages/lib/spn.apps.kind.json", JSON.stringify({ mtype: "SUPPORT_SERVER" }));
 put("packages/lib/tests/integration/cache.int.spec.ts", "it('a plain integration case', () => {});");
 put("packages/lib/tests/unit/x.spec.ts", "it('a unit case', () => {});");
 put("apps/web/tests/component/Card.ct.spec.tsx", "test('paints', () => {});");
@@ -74,7 +74,7 @@ ok("[MKT.SCRIPTS.111] a path where the action belongs is refused the same way", 
 ok("[MKT.SCRIPTS.174] an option the command does not take is refused with exit 2",
   typed("check", root, "--json"), { out: USAGE + "`behaviours ids check` does not take `--json`.\n", code: 2 });
 // The folder becomes a repository, so a path inside it is narrowed and never read as a tree of its own.
-put("spn.devex.repo.json", JSON.stringify({ type: "APPS", config: { mtype: "APPS", stack: "TS" } }));
+put("spn.devex.repo.json", JSON.stringify({ mtype: "APPS", stack: "TS" }));
 const narrow = typed("check", join(root, "apps", "web"));
 ok("[MKT.SCRIPTS.164] a run narrowed to one project names the case files under it, and counts no case beside it",
   [narrow.code, narrow.out.includes("✗ component  apps/web/tests/component/Card.ct.spec.tsx  1 case(s) with no id"), narrow.out.includes("contract 0 of 0 · component 1 of 1 · journey 0 of 0")],
