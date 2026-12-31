@@ -7,7 +7,7 @@
 // `.spndevex/.debug/sessions/<id>/window.json`, swept with the window's folder. The reader returns the empty
 // set, never "everything", for a window with no binding, and a workstream that has left `open/` drops out of its answer.
 
-import { recordsOf } from "./order-records.ts";
+import { heldRecords } from "./held-records.ts";
 import { isRecordName, openRecordWorkstreams } from "./record-gates.ts";
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
@@ -393,7 +393,7 @@ const isOpen = (root: string, name: string): boolean => {
   if ([workstreamsDir(root, "open"), legacyWorkstreamsDir(root, "open")].some((dir) => {
     try { return statSync(join(dir, name)).isDirectory(); } catch { return false; }
   })) return true;
-  const records = isRecordName(name) ? recordsOf(root) : null;
+  const records = isRecordName(name) ? heldRecords(root) : null;
   return records !== null && openRecordWorkstreams(records).some((one) => String(one.id) === name);
 };
 
