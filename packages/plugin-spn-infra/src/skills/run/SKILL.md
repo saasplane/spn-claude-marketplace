@@ -75,6 +75,8 @@ spnutils infra app down <package> [--clean]
 
 `infra artifacts deploy` runs the pipeline's steps locally at every level, and each artifact site then answers at its own `{subdomain}.lc-{domain}` host from the level's local static pair (`refs/support/infra/providers/local/06-organization.md`).
 
+`infra artifacts up`, run in the estate's repository, points those hosts at the checkouts instead, so an edited site shows when its page is loaded again. A later deploy copies into the pair and leaves the hosts on the checkouts, unless it is run with `--serve`. A docs site also draws records made from its pages, so after an edit to a page run `spnutils data site refresh <code>` yourself; the developer only reloads.
+
 `--reset-certs` belongs to the local `organization up` and is for one situation: the machine CA was lost. `trust-ca` trusts that CA in the system keychain on its own — what `up` already does as part of its bootstrap.
 
 ## Down never takes the data
