@@ -286,6 +286,10 @@
       "signature": "spnutils data site page add [options] <site>"
     },
     {
+      "command": "data site record",
+      "signature": "spnutils data site record [options] <code>"
+    },
+    {
       "command": "data site refresh",
       "signature": "spnutils data site refresh [options] [code]"
     },
