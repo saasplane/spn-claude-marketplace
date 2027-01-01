@@ -12,7 +12,8 @@ const BASE = join(PLUGIN, "src/refs/specs/surface/languages/base");
 const SOURCE = "spn-surface language samples site";
 
 let failed = 0;
-const ok = (id, label, held) => { if (!held) failed += 1; console.log(`  ${held ? "PASS" : "FAIL"}  [${id}] ${label}`); };
+let total = 0;
+const ok = (id, label, held) => { total += 1; if (!held) failed += 1; console.log(`  ${held ? "PASS" : "FAIL"}  [${id}] ${label}`); };
 
 const root = mkdtempSync(join(tmpdir(), "site-trees-"));
 try {
@@ -61,4 +62,4 @@ try {
   rmSync(root, { recursive: true, force: true });
 }
 if (failed) { console.log(`\n${failed} failed`); process.exit(1); }
-console.log("\nall passed");
+console.log(failed ? `\n  ${failed} of ${total} FAILED` : `\n  all ${total} passed`);
