@@ -17,7 +17,7 @@ description: Review the pages of a site or an app that exist. Use when the user 
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "0f7b0708"
+        "seen": "b6c9aa6c"
       }
     ]
   }
@@ -34,14 +34,14 @@ A review has two halves, and one is not the other: a copy shows what a section w
 
 **A review, a recipe, a template or a height budget never removes, shortens, moves or reshapes a page the developer has seen.** It reports the difference: the page, the section, what the standard asks and what the page holds. The developer decides, and only then does a page change. A page nobody has seen yet is brought to its template before it is shown.
 
-- **Where a page and its recipe differ on a site the developer approved, the recipe follows the site.** The website keeps the order it was approved in. Enhance a section inside its place; its drawings, its height and its place stay.
+- **A page's approved look lives on that page, and the design language does not follow it.** Never write a recipe, a list or a value into a language to record one page. The page keeps the order it was approved in: enhance a section inside its place; its drawings, its height and its place stay.
 - **A fix is one the finding names and changes nothing a person chose**: a broken link, an overflow, text too small to read, a missing head tag. Anything that changes what is on the page or in which order is a finding, never a fix.
 
 **A fix made on one site or page of a type reaches every one of that type** (`RULE.SUPPORT.SURFACE.745` · MUST · skill:spn-surface/review). For each fix, name the type, the site's kind and the page's kind, and read every other site and page of it, the samples that stand for partners' sites among them. A fault still standing on one of them is a finding, and a fix is not reported done until each has been read.
 
 ## A partner's own kinds are read beside SaaS Plane's
 
-**Defaults, not walls.** A page kind, a part and a block are defaults. Read the partner's own, each with when to choose it, from the design language the node resolves (`spn-surface language resolve <name>`: a part's `add` and `customize` cases) beside the catalogue's, and judge a page against the kind it names, whichever of the two it comes from. **A page that departs from its template passes when its facts line says why**; one that departs and says nothing is a finding that asks for the reason, never one that asks for the template back.
+**Defaults, not walls.** A page kind, a part and a block are defaults. Read the partner's own, each with when to choose it, from the design language the node resolves (`spn-surface language resolve <name>`: a part's `add` and `customize` cases) beside the catalogue's, and judge a page against the kind it names, whichever of the two it comes from. **A page's parts, their order and a recipe's height budgets are advice, and never fail it** (`RULE.SUPPORT.SURFACE.754` · MUST · skill:spn-surface/review). A page that departs from its template says why in its facts line; one that says nothing gets the advice with a question for the reason, never a demand for the template back. Accessibility, cut text, overflow, spacing and the template's craft still fail a page.
 
 **A module's units are read from its declaration, `<MOD>_WEB_UNITS`** (`refs/support/surface/architecture-components.md`), one list for each layer, a unit not built yet with `load: null`. A unit the page draws that no declaration, design system or language names is a finding.
 
@@ -77,3 +77,4 @@ Convene the `ux` and `ui` lenses over what was reviewed, through the `spn-panel`
 - **A page's review template is one JSON file of `docs/specs/surface/templates/`, read against its contract state, and the table below is drawn from the files** (`RULE.SUPPORT.SURFACE.719` · MUST · skill:spn-surface/review)
 - **A public site is ready to go live when its pages write their head, its build writes the crawler's files, and everything private says noindex** (`RULE.SUPPORT.SURFACE.723` · MUST · skill:spn-surface/review)
 - **A fix made on one site or page of a type is made on every site and page of that type, samples included** (`RULE.SUPPORT.SURFACE.745` · MUST · skill:spn-surface/review)
+- **A review reports a page's parts and their order as advice, and fails a page on its craft** (`RULE.SUPPORT.SURFACE.754` · MUST · skill:spn-surface/review)

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "167b9073"
+    "commit": "2494f736"
   },
   "rules": [
     {
@@ -22417,7 +22417,7 @@
         "skill": "spn-devex/build"
       },
       "class": "stated in a skill",
-      "sentence": "A docs site that ships an installed library shows its majors, and every other site shows one current version",
+      "sentence": "A docs, guides or Surface site of an installed library shows its majors, and every other site shows one current version",
       "chapter": "02-constructs/01-devex/05-workspace/04-docs.md",
       "heading": "Docs by release",
       "decision": null,
@@ -25315,7 +25315,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "An AUTOCOMPLETE custom field's source is the code of a registered record type that opted into `LOOKUP`.",
+      "sentence": "An AUTOCOMPLETE custom field's source is the code of a registered record type that opted into `OPTION_SOURCE`.",
       "chapter": "04-capabilities/03-platform/02-modules/05-records/01-records.md",
       "heading": "Autocomplete field sources",
       "decision": null,
@@ -30503,7 +30503,7 @@
         "skill": "spn-apps/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A type registered with `LOOKUP` owes its web module two exports",
+      "sentence": "A type registered with `OPTION_SOURCE` owes its web module two exports",
       "chapter": "04-capabilities/02-support/04-apps/10-providers/ts/02-naming.md",
       "heading": "Web module units",
       "decision": null,
@@ -38508,7 +38508,7 @@
         "skill": "spn-infra/implement"
       },
       "class": "stated in a skill",
-      "sentence": "A docs site opts in to a menu of its majors with `\"versions\": { \"keep\": 2 }` on its estate row, and deploy writes `versions.json` beside the pointer",
+      "sentence": "A docs, guides or Surface site opts in to a menu of its majors with `\"versions\": { \"keep\": 2 }` on its estate row, and deploy writes `versions.json` beside the pointer",
       "chapter": "04-capabilities/02-support/05-infra/08-operate/01-deployments.md",
       "heading": "Release snapshots",
       "decision": null,
@@ -57725,6 +57725,38 @@
           "plugin": "spn-surface",
           "path": "skills/design/SKILL.md",
           "heading": "The rules this step holds"
+        }
+      ]
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.753",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/language"
+      },
+      "class": "stated in a skill",
+      "sentence": "A design language is the base an agent picks from, and it speaks of kinds of pages, roles and rules",
+      "chapter": "02-constructs/02-support/03-surface/04-language/01-design-language.md",
+      "heading": "Language contents",
+      "decision": "DEC.SUPPORT.SURFACE.753",
+      "restated": []
+    },
+    {
+      "id": "RULE.SUPPORT.SURFACE.754",
+      "level": "MUST",
+      "params": {
+        "skill": "spn-surface/review"
+      },
+      "class": "stated in a skill",
+      "sentence": "A review reports a page's parts and their order as advice, and fails a page on its craft",
+      "chapter": "02-constructs/02-support/03-surface/01-standards/03-surface-catalogue.md",
+      "heading": "Reviewing a page",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/review/SKILL.md",
+          "heading": "A partner's own kinds are read beside SaaS Plane's"
         }
       ]
     }
