@@ -8,7 +8,7 @@
   "owner": "FOUNDATION",
   "isActive": true,
   "createdAt": "2026-12-23T16:38:50.000Z",
-  "updatedAt": "2026-12-31T23:32:38.663Z",
+  "updatedAt": "2027-01-01T06:26:36.811Z",
   "sources": [
     {
       "path": "CONCEPT.md",
@@ -232,7 +232,7 @@
     },
     {
       "path": "docs/03-behaviors/02-surface/04-scripts.md",
-      "hash": "0981783175013cfa5a147d6730ff6d6c00aaa53c077e825d2a87cd932ba68e6c"
+      "hash": "5989e4970293a04826506b788c299cb19360e5726b5f47fb134bb49c9389ba7b"
     },
     {
       "path": "docs/03-behaviors/02-surface/05-refs.md",
