@@ -39,7 +39,7 @@
     },
     {
       "path": "docs/03-behaviors/02-surface/04-scripts.md",
-      "seen": "2cb93d86646a904c57990a0104e23dd8c74b6472"
+      "seen": "6defa9cfa1a3fbbb3d8813ec9551b9d398ce0d46"
     },
     {
       "path": "docs/03-behaviors/02-surface/05-refs.md",
@@ -4412,7 +4412,7 @@
                     {
                       "text": "Have a page plan read against its kind's template before I write its code",
                       "id": "MKT.SCRIPTS.799",
-                      "description": "Spn-surface plan check  names each required part the plan leaves out, a part the kind has no place for, a section out of the template's order, a section with no unit or a new unit with no reason, items and predicted screens past a section's budget, a section with no predicted screens and a head taller than the kind allows; it exits 1 on any and says plan holds on none",
+                      "description": "Spn-surface plan check  says as advice each required part the plan leaves out, a part the kind has no place for, a section out of the template's order and items or predicted screens past a section's budget, and names as a fault a section with no unit or a new unit with no reason, a section with no predicted screens and a head taller than the kind allows; it exits 1 on any and says plan holds on none",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
