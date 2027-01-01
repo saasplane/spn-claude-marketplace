@@ -9,7 +9,7 @@
   "categoryCode": "SURFACE",
   "language": "en-US",
   "title": "Behaviors in spn-surface",
-  "description": "What you can count on from spn-surface: 87 behaviors, 0 proven, 87 planned.",
+  "description": "What you can count on from spn-surface: 90 behaviors, 0 proven, 90 planned.",
   "tagCodes": [],
   "personaIds": [],
   "authorCodes": [],
@@ -23,7 +23,7 @@
     "QA"
   ],
   "type": "BEHAVIORS",
-  "docStatus": "PLANNING",
+  "docStatus": "IMPLEMENTING",
   "restates": [
     {
       "path": "docs/03-behaviors/02-surface/01-plugin.md",
@@ -39,7 +39,7 @@
     },
     {
       "path": "docs/03-behaviors/02-surface/04-scripts.md",
-      "seen": "6defa9cfa1a3fbbb3d8813ec9551b9d398ce0d46"
+      "seen": "e13a5cd861cae65cc2125fa34119dd0ad3bfa69f"
     },
     {
       "path": "docs/03-behaviors/02-surface/05-refs.md",
@@ -57,7 +57,7 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "0 proven, 87 planned, 0 pending."
+            "text": "0 proven, 88 planned, 2 pending."
           }
         ]
       },
@@ -1174,7 +1174,7 @@
         "size": "MD",
         "items": [
           {
-            "title": "Web Developer · 67 promises",
+            "title": "Web Developer · 70 promises",
             "isOpen": true,
             "facts": [
               {
@@ -1182,8 +1182,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 0,
-                "max": 67,
-                "text": "0/67",
+                "max": 70,
+                "text": "0/70",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -4458,6 +4458,102 @@
                   ],
                   [
                     {
+                      "text": "Draw the category pages of a language's own Surface site",
+                      "id": "MKT.SCRIPTS.800",
+                      "description": "Language samples site  --site  writes a drawing for each layout, page kind and case, container, widget, media, motion and words page the design system can draw, copies the pictures they name, lists both in the site's assets.json beside the site's own, removes a drawing no kind names, and says so where the design system's version is not in the registry to try them",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.800"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Automated",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "plugin-spn-surface · tests/unit/scripts/commands/language/t-site-trees.mjs",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Read each drawing of a language's site as the page reads it",
+                      "id": "MKT.SCRIPTS.801",
+                      "description": "Each drawing is the contract's tree: units with their children, words as TEXT nodes, placements as ROW, COLUMN and GRID, pictures as SLOT, and navigation entries by their mtype",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.801"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Automated",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "plugin-spn-surface · tests/unit/scripts/commands/language/t-site-trees.mjs",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
                       "text": "Have a built dashboard page read against its page kind's template through its facts line",
                       "id": "MKT.SCRIPTS.810",
                       "description": "Spn-surface check facts reads the page's // Page · · · … comment, names a page kind no template holds, a record home with no or an unknown category and a part option the template lacks, then reads the code for a status chosen in a select where the facts say tabs, panes apart in an attached frame, a fixed set with paging, a title over a table's bar and a harmful action beside the main one in the head; a departs: that states a reason is passed, and the command exits 1 on any finding (,.737)",
@@ -4514,6 +4610,54 @@
                           "mtype": "CODE",
                           "label": "",
                           "text": "MKT.SCRIPTS.816"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Have the words and the markup of a change checked before the commit",
+                      "id": "MKT.SCRIPTS.839",
+                      "description": "The checker runs the word checks on the lines a change adds, and notes a story order or a Surface slip only where the file did not have it before",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.839"
                         }
                       ],
                       "facts": [],

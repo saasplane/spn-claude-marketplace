@@ -9,7 +9,7 @@
   "categoryCode": "DEVEX",
   "language": "en-US",
   "title": "Behaviors in spn-devex",
-  "description": "What you can count on from spn-devex: 886 behaviors, 10 proven, 876 planned.",
+  "description": "What you can count on from spn-devex: 890 behaviors, 10 proven, 880 planned.",
   "tagCodes": [],
   "personaIds": [],
   "authorCodes": [],
@@ -32,7 +32,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/02-hooks.md",
-      "seen": "17fb655283a205fc2d00963e684c00c357786f1e"
+      "seen": "8eede5108f5b7a8298283bac4840c384907cd570"
     },
     {
       "path": "docs/03-behaviors/01-devex/03-agents.md",
@@ -44,7 +44,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/05-scripts.md",
-      "seen": "e70c0f39e383a3a03aa613f3c8f4a2a9f990bae5"
+      "seen": "2e0060b7300f87a502899b36f9b6679e8d855f5b"
     },
     {
       "path": "docs/03-behaviors/01-devex/06-refs.md",
@@ -66,7 +66,7 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "10 proven, 871 planned, 5 pending; the newest stamp is 2026-12-31."
+            "text": "10 proven, 875 planned, 5 pending; the newest stamp is 2026-12-31."
           }
         ]
       },
@@ -2244,9 +2244,9 @@
                   ],
                   [
                     {
-                      "text": "Have the format, the check and the tests my write reaches run in the background",
+                      "text": "Have the format, the check and my file's own tests run in the background, without slowing the machine",
                       "id": "MKT.HOOKS.95",
-                      "description": "A written source file of a node starts Prettier on the file, spnutils apps lint  and spnutils repo prove --node  --tier unit,component (--suite  for a test file) from the repository's top and the call returns at once; a document, a file outside every node, a call that writes no file and a repository whose stack has no repo prove start nothing and say nothing — proven in tests/unit/scripts/checks/t-write-loop.mjs",
+                      "description": "A written source file of a node starts Prettier on the file, then spnutils apps lint  and spnutils repo prove --suite  for each test that mirrors it (a test file is its own) from the repository's top, and the call returns at once; one check runs at a time on the machine, and a file or a package saved again while it waits is checked once, by the newest save; a document, a file outside every node, a call that writes no file and a repository whose stack has no repo prove start nothing and say nothing — proven in tests/unit/scripts/checks/t-write-loop.mjs",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -2294,7 +2294,7 @@
                     {
                       "text": "Read how the write loop came out in one line",
                       "id": "MKT.HOOKS.96",
-                      "description": "The outcome comes back on a later write as one line naming the file: passed, failed with each step that failed (format, check, tests) and its first line, or a step not run because its tool is not there yet, and each line is said once — proven in tests/unit/scripts/checks/t-write-loop.mjs",
+                      "description": "The outcome comes back on a later write as one line naming the file: passed, failed with each step that failed (format, check, tests) and its first line, or a step not run because its tool is not there yet, its time ran out or the machine was busy; a save whose steps a newer save took over says nothing, and each line is said once — proven in tests/unit/scripts/checks/t-write-loop.mjs",
                       "titleFacts": [
                         {
                           "mtype": "CODE",
@@ -8732,7 +8732,7 @@
             ]
           },
           {
-            "title": "Engineering Leader · 132 promises",
+            "title": "Engineering Leader · 133 promises",
             "isOpen": false,
             "facts": [
               {
@@ -8740,8 +8740,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 0,
-                "max": 132,
-                "text": "0/132",
+                "max": 133,
+                "text": "0/133",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -15327,6 +15327,59 @@
                   ],
                   [
                     {
+                      "text": "Have every file of a commit verified, however it was written",
+                      "id": "MKT.HOOKS.669",
+                      "description": "Commit-verify runs the verify step on the files a git commit carries: a refusal refuses the commit, anything else is a note, a commit in order is told nothing, files the command stages or changes itself are said to be unread, and a step that fails or runs past the one deadline of the command says it did not check and lets the commit go on",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.HOOKS.669"
+                        },
+                        {
+                          "mtype": "BADGE",
+                          "label": "Promise",
+                          "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
                       "text": "Find what I decided in the list",
                       "id": "MKT.HOOKS.665",
                       "description": "The stop hook sends back, once, a reply whose turn answered a decision of an OPEN workstream that no change and step carries, to add it or to say why it needs no work",
@@ -19376,7 +19429,7 @@
         "size": "MD",
         "items": [
           {
-            "title": "Engineering Leader · 253 promises",
+            "title": "Engineering Leader · 255 promises",
             "isOpen": true,
             "facts": [
               {
@@ -19384,8 +19437,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 1,
-                "max": 253,
-                "text": "1/253",
+                "max": 255,
+                "text": "1/255",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -23802,6 +23855,102 @@
                           "mtype": "CODE",
                           "label": "",
                           "text": "MKT.SCRIPTS.809"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Verify the files that changed, whatever wrote them",
+                      "id": "MKT.SCRIPTS.835",
+                      "description": "Spn-devex check reads the change from git: what is staged, the files named, or a branch since it left its base, a moved file as one file, and a large file, a binary one, a link and a named path with no change each named as unread with why; it exits 1 on a refusal and 2 where it checked less than it owes",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.835"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Read one result for each changed file",
+                      "id": "MKT.SCRIPTS.836",
+                      "description": "Each file has its kind and one of ok, found, not checked by machine, unknown kind and not hand-written; each installed plugin brings its own checker, the refusals of a write are asked again, every readable file is searched for a secret, those the kinds leave out with them, and a check that breaks or runs out of time is named, refuses nothing and never leaves a file ok",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.836"
                         }
                       ],
                       "facts": [],
@@ -36482,7 +36631,7 @@
             ]
           },
           {
-            "title": "Backend Developer · 57 promises",
+            "title": "Backend Developer · 58 promises",
             "isOpen": false,
             "facts": [
               {
@@ -36490,8 +36639,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 1,
-                "max": 57,
-                "text": "1/57",
+                "max": 58,
+                "text": "1/58",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -38302,6 +38451,54 @@
                           "mtype": "BADGE",
                           "label": "Promise",
                           "text": "Refused"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Answer only for what my change brings",
+                      "id": "MKT.SCRIPTS.837",
+                      "description": "A fault on a line the change leaves alone is not reported, a second fault of the same words is, a name is judged only where the path is new, and a check whose fault the tree still holds notes until one setting lets it refuse",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.837"
                         }
                       ],
                       "facts": [],
