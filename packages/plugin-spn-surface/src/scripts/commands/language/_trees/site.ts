@@ -432,10 +432,10 @@ function footer(b: Brief, c: string): Tree {
   const kids: unknown[] = [brand];
   if (c !== "SHORT") {
     const lists = b.groups.map(([k, t, pages]) => list(t, [["Overview", `#${k}`], ...pages.map((p): [string, string] => [p, `#${p.toLowerCase().replace(/ /g, "-")}`])]));
-    const contact = col([list("Contact", b.emails.map((a): [string, string] => [a, `mailto:${a}`])), row([U("DSButton", { label: "Get in touch", variant: "OUTLINE", size: "SM", anchor: { href: "#contact" } })])], "LG");
-    // one column for each group the language names and one for the contact, across the whole width; a group never stands under another
-    const cells = [...lists, contact];
-    kids.push({ place: "grid", gap: "LG", columns: { desktop: Math.min(cells.length, 6), tablet: 3, mobile: 2 }, children: cells });
+    // the contact stands under the brand, then one column for each group the language names across the whole width; a group never stands under another
+    const mails = b.emails.map((a) => U("DSLink", { label: a, size: "SM", tone: "MUTED", anchor: { href: `mailto:${a}` } }));
+    kids.push(row([U("DSButton", { label: "Get in touch", variant: "OUTLINE", size: "SM", anchor: { href: "#contact" } }), ...mails], "MD"));
+    kids.push({ place: "grid", gap: "LG", columns: { desktop: Math.min(lists.length, 5), tablet: 3, mobile: 2 }, children: lists });
   }
   kids.push(U("DSSeparator", {}), legal);
   return U("DSSectionContainer", { size: "XS", color: "BASE" }, [col(kids, "LG")]);
