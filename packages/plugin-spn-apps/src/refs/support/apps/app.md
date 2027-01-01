@@ -9,7 +9,7 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/05-app/",
-        "seen": "32d092c8"
+        "seen": "f7fd9c45"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/04-apps/03-module/02-web/03-entry/01-pages.md",
@@ -169,7 +169,7 @@ The split of ignorance is the point: the boot manager never knows business domai
 
 **Entries MUST mount only after every module has initialized.** The HTTP entry mounts each mounted module's controllers, and registers its contract services to serve other services on the remote route, on a listener of its own; a remote module contributes no entry. An entry executes contract services, and nothing it invokes may still be assembling. Before the HTTP entry starts, boot collects every module's contract schemas and publishes each Command and State as a named OpenAPI component — the source the generated API clients read.
 
-**Migrations never run beside serving traffic.** They execute in a run mode of their own: boot phases 1 and 2 run identically, no entry starts, the run works over the migration connection — the only DDL-capable credential the application ever holds — in four steps: preflight (each owner validates the contributions it receives, checksums of frozen migrations are compared, all findings reported together), the pending migrations of every module, each owner applying its contributions (an owner held remotely receives them on the framework's `POST /remote-migration` route, never as a contract method), and a stamp of the contributions, which API boot compares and refuses on a mismatch. Then the process exits. **A module's code is exactly three capital letters for a SaaS Plane module and exactly four for a partner's, starts with a letter and has no underscore — MUST**; boot refuses a code off the grammar and two managers that answer one code, `MIGRATE` included. A key that only the first run reads is named `{SPC}_PLATFORM_SEED_*` — MUST.
+**Migrations never run beside serving traffic.** They execute in a run mode of their own: boot phases 1 and 2 run identically, no entry starts, the run works over the migration connection — the only DDL-capable credential the application ever holds — in four steps: preflight (each owner validates the contributions it receives, checksums of frozen migrations are compared, all findings reported together), the pending migrations of every module, each owner applying its contributions (an owner held remotely receives them on the framework's `POST /remote-migration` route, never as a contract method), and a stamp of the contributions, which API boot compares and refuses on a mismatch. An unchanged stamp skips the apply, but an owner held remotely is sent its contribution on every run, since only it knows what it has applied, and a rollback clears the stamp, so the next run applies the contributions again. Then the process exits. **A module's code is exactly three capital letters for a SaaS Plane module and exactly four for a partner's, starts with a letter and has no underscore — MUST**; boot refuses a code off the grammar and two managers that answer one code, `MIGRATE` included. A key that only the first run reads is named `{SPC}_PLATFORM_SEED_*` — MUST.
 
 ### Cross-module collaboration goes through contracts
 

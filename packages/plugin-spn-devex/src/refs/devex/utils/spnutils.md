@@ -9,12 +9,12 @@
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
-        "seen": "84d07bb6"
+        "seen": "8a47777c"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
         "section": "`infra` commands",
-        "seen": "91e33e73"
+        "seen": "740e35b3"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/04-utils/01-spnutils/01-utils.md",
@@ -112,7 +112,7 @@ you whether to read the message or go hunting for a bug.
 | `check` | reads live state against what is declared | `infra config check`, `workspace env check` |
 | `version bump` | writes the next version into the version file only | `apps version bump`, `infra version bump <package>`, `data version bump <code>` |
 | `release` | checks, proves what is owed and makes a version immutable and available | `apps release`, `infra release <package>`, `infra bases release`, `data release <code>` (git), `data publish <dataset>` (dataset service) |
-| `deploy` and `rollback` | land a released version at a level, and go back | `infra deployments up` and `rollback`, `infra artifacts deploy` and `rollback` |
+| `deploy` and `rollback` | land a released version at a level, and go back | `infra deployments up` and `rollback`, `infra artifacts deploy` and `rollback`; on a laptop a deploy leaves the sites on the checkouts unless it takes `--serve`, and `infra artifacts up` puts them back |
 | `up` and `down` | start and stop a thing, or register and remove it | `infra app`, `infra domain`, each layer |
 | `gen <what>` | writes a generated file, one group | `apps gen validators`, `barrel`, `labels`, `symbols`, `client` |
 | `show`, `tail` | read one thing, or follow a stream | `workspace clock show`, `infra logs tail` |

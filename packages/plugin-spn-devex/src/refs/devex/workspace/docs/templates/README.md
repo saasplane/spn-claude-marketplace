@@ -7,7 +7,7 @@
     "files": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates",
-        "seen": "63bc0a54"
+        "seen": "8b52f9fa"
       }
     ]
   }
@@ -104,14 +104,6 @@ Written means you write it, from its template where it has one. Made means a com
 | a list a package's code cites | `packages/<package>/docs/` | written, no template |  |  | its first paragraph says what a row is and when one leaves; the code that follows a row names the file |
 | a page a command copies out | `assets/` of the app that ships the command | written, no template |  |  | it is written for the person who finds it where the command puts it: what the folder is, and what may be changed in it |
 | sample words a showcase draws | `public/content/`, or beside the showcase's example | written, no template |  |  | it shows a block at work, in the words of the sample brand; the template of the page it stands for says how it reads |
-
-## A record written by a command
-
-A command writes the record, so there is no page to copy. Its template shows every member and what to ask before writing it.
-
-| You write | Template |
-| --- | --- |
-| the organization record | `artifacts/data/organization-record-template.md` |
 
 ## Samples with no template
 
