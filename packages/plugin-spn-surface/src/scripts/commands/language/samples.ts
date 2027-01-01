@@ -12,7 +12,7 @@
 // and path is copied beside the pages (RULE.SUPPORT.SURFACE.644). A unit the design system has not built is drawn as the planned mark, and its note says
 // which unit it needs. It writes each page in the surface page template, its index and the home's `index.html` under `--out`, which is
 // `docs/artifacts/public/surface/<language>/` of the book unless named. The same spec and catalogue write the same files, so a second run changes nothing.
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { DOCS, surfacePagesDir } from "../../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { type Action, FLAG, UsageFault, VALUE, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
@@ -21,7 +21,8 @@ import { surfaceShell } from "../page/copy.ts";
 import { bookFrom, datasetFolder, findLanguage, loadData, type LanguageData } from "./_folder.ts";
 import { unnamedTypes } from "./_trees/data.ts";
 import { INDEX_SHELL } from "./_trees/index-shell.ts";
-import { type Catalogue, type Spec, localize, pagesOf, run as draw, screensOf, wrapperOf } from "./_trees/draw.ts";
+import { type Catalogue, type Spec, localize, pagesOf, probe, run as draw, screensOf, wrapperOf } from "./_trees/draw.ts";
+import { picturesOf, siteTrees } from "./_trees/site-trees.ts";
 import { setDs } from "./_trees/kit.ts";
 import { setMedia, memberOf } from "./_trees/media.ts";
 import { APP_WORDS, useWords } from "./_trees/words.ts";
@@ -178,4 +179,88 @@ function trees(args: string[]): number {
   return 0;
 }
 
-export const actions: Record<string, Action> = { write: { describe, usage, run: write }, trees: { describe: treesDescribe, usage: treesUsage, run: trees } };
+export const siteDescribe = "Draw the category pages of a language's own Surface site: a stored tree for each layout, page kind and case, container, widget, media, motion and words, and the pictures they name, as assets of the site";
+export const siteUsage = "<language> --site <site folder> [--words <file>] [--book <folder>] [--spec <file>] [--catalogue <folder>] [--ds <version>]";
+
+/** The folders of the site this command owns whole: a file here that no drawing names any more is removed. */
+const SITE_TREES = "assets/trees/catalogue";
+const SITE_PICTURES = "assets/language";
+const SITE_SOURCE = "spn-surface language samples site";
+
+const filesBelow = (dir: string): string[] => (existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).flatMap((one) => (one.isDirectory() ? filesBelow(join(dir, one.name)) : [join(dir, one.name)])) : []);
+
+/**
+ * `language samples site`: the drawings of the site's category pages (RULE.SUPPORT.SURFACE.643), each written as the contract's tree to
+ * `assets/trees/catalogue/<category>/<part>/<kind>/<n>-<case>.tree.json`, each picture to `assets/language/<language>/<path>`, and both listed in
+ * the site's `assets.json`. `spnutils data site refresh <code>` then places each on its page. The same inputs write the same files.
+ */
+function site(args: string[]): number {
+  const words = readWords(args, { site: VALUE, words: VALUE, book: VALUE, spec: VALUE, catalogue: VALUE, ds: VALUE, quiet: FLAG });
+  if (words.paths.length !== 1 || !/^[a-z][a-z0-9-]*$/.test(words.paths[0])) throw new UsageFault("takes one language, by its name, such as `base`.");
+  if (!words.value("site")) throw new UsageFault("needs `--site <site folder>`.");
+  const siteDir = resolve(words.value("site") as string);
+  const listFile = join(siteDir, "assets.json");
+  if (!existsSync(listFile)) throw new UsageFault(`${relative(process.cwd(), siteDir)} is no site: it holds no assets.json.`);
+  const repoRoot = repositoryOfSite(siteDir);
+  const book = words.value("book") ? resolve(words.value("book") as string) : bookFrom(repoRoot);
+  const located = findLanguage(words.paths[0], book ?? repoRoot, words.value("spec"));
+  if (!located || !existsSync(located.spec)) throw new UsageFault(`found no spec for \`${words.paths[0]}\`; name it with \`--spec <file>\` or the book with \`--book <folder>\`.`);
+  const catalogueFolder = words.value("catalogue") ? resolve(words.value("catalogue") as string) : join(specsRoot(), "catalogue");
+  const catalogue = readCarriedCatalogue(catalogueFolder) as unknown as Catalogue | null;
+  if (!catalogue) throw new UsageFault(`found no catalogue at ${catalogueFolder}; name its folder with \`--catalogue <folder>\`.`);
+  const spec = JSON.parse(readFileSync(located.spec, "utf8")) as Spec;
+  const ds = words.value("ds") ?? installedVersion();
+  const held = located.folder && (existsSync(join(located.folder, "data")) || existsSync(join(located.folder, "dataset.json"))) ? loadData(located.folder).data : null;
+  const log = (line: string): void => { if (!words.given("quiet")) console.log(line); };
+  setDs(ds);
+  setMedia(located.name, located.folder, held);
+  useWords(readWordsFile(words.value("words")));
+  const options = { indexShell: "", language: located.name, catalogue, spec, out: "", template: "", ds, theme: { app: null, theme: null }, assets: null, place: "", only: null, log, languageFolder: located.folder, data: held } as Parameters<typeof draw>[0];
+  const pages = pagesOf(options).filter((page) => page.category !== "SHARED");
+  for (const page of pages) if (page.family === "app") {
+    const org = APP_WORDS[page.category]?.org ?? "";
+    const person = memberOf(org);
+    const from: Array<[string, string]> = [["Lumen Labs", org], ["lumenlabs.example", `${org.toLowerCase().replace(/[^a-z0-9]+/g, "")}.example`], ["Dana Lee", person], ["Dana", person.split(" ")[0] ?? ""]];
+    for (const screen of screensOf(page)) for (const entry of screen.entries) entry.node = localize(entry.node, from);
+  }
+  // Each section is drawn once, so a unit that will not draw never reaches a page. Before a version is released the render cannot read
+  // it: the drawings are written all the same, and the line says they were not tried.
+  try { probe(pages, options); } catch (error) {
+    if (!/cannot be read from the registry/.test(String(error))) throw error;
+    console.log(`the design system ${ds} is not in the registry, so the drawings were not tried: look at each page of the site`);
+  }
+  const { trees: made, skipped } = siteTrees(pages, catalogue);
+  const pictures = picturesOf(made);
+  const listed: Array<{ id: string; path: string; source: string; licence: string | null; caption: string | null; isActive: boolean }> = [];
+  const counts = new Map<string, number>();
+  const wanted = new Set<string>();
+  for (const one of made) {
+    const folder = [one.category, one.part, one.kind].map(keyOf).join("/");
+    const n = (counts.get(folder) ?? 0) + 1;
+    counts.set(folder, n);
+    const path = `${SITE_TREES}/${folder}/${String(n).padStart(2, "0")}-${keyOf(one.case)}.tree.json`;
+    mkdirSync(dirname(join(siteDir, path)), { recursive: true });
+    writeFileSync(join(siteDir, path), `${JSON.stringify(one.tree)}\n`, "utf8");
+    wanted.add(join(siteDir, path));
+    listed.push({ id: `catalogue-${folder.split("/").join("-")}-${String(n).padStart(2, "0")}`, path, source: SITE_SOURCE, licence: null, caption: null, isActive: true });
+  }
+  for (const picture of pictures) {
+    // The language's own pictures stand beside the spec that was read; another language's are found as its packages are.
+    const folder = picture.language === located.name ? dirname(located.spec) : resolveLanguage(picture.language, book, installedNodes(book ?? process.cwd())).found;
+    const from = folder ? join(folder, "assets", picture.path) : "";
+    if (!from || !existsSync(from)) { log(`asset not found: ${picture.language}/${picture.path}`); continue; }
+    const path = `${SITE_PICTURES}/${picture.language}/${picture.path}`;
+    mkdirSync(dirname(join(siteDir, path)), { recursive: true });
+    copyFileSync(from, join(siteDir, path));
+    wanted.add(join(siteDir, path));
+    listed.push({ id: `language-${keyOf(`${picture.language}/${picture.path}`)}`, path, source: SITE_SOURCE, licence: `as the LICENSES.md of the ${picture.language} language records it`, caption: null, isActive: true });
+  }
+  for (const file of [SITE_TREES, SITE_PICTURES].flatMap((dir) => filesBelow(join(siteDir, dir)))) if (!wanted.has(file)) unlinkSync(file);
+  const others = (JSON.parse(readFileSync(listFile, "utf8")) as Array<{ source?: string | null }>).filter((one) => one.source !== SITE_SOURCE);
+  writeFileSync(listFile, `${JSON.stringify([...others, ...listed], null, 2)}\n`, "utf8");
+  console.log(`OK ${relative(process.cwd(), siteDir)}: ${made.length} drawings, ${pictures.length} pictures, ${skipped.length} not drawn`);
+  for (const one of skipped) log(`  not drawn: ${one}`);
+  return 0;
+}
+
+export const actions: Record<string, Action> = { write: { describe, usage, run: write }, trees: { describe: treesDescribe, usage: treesUsage, run: trees }, site: { describe: siteDescribe, usage: siteUsage, run: site } };

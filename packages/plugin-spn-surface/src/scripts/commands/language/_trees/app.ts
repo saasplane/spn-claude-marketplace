@@ -1,6 +1,7 @@
 // The recipes of the app categories (DASHBOARD for a team, PORTAL for an individual): panels, lists, forms and the widgets of an app, with the
 // words of a sample product, Lumen Labs. A page of an app is a layout holding panels; a recipe returns the panels, and the layout is the kind's.
 import { U, badge, btn, codeOf, col as column, dateFilter, dsAtLeast, dsHas, filters, grid, item, link, muted, numberFilter, optionFilter, row, sec, slot, table as plainTable, textFilter, txt, vl, yesFilter } from "./kit.ts";
+import { barsChart, funnelChart, shareChart, trendChart } from "./charts.ts";
 import { BRIEFS } from "./words.ts";
 import { siteContainer } from "./site.ts";
 import type { Tree } from "./types.ts";
@@ -233,10 +234,20 @@ export function appPage(code: string, c: string, w: W): Drawn {
     case "RECORD_HOME": return recordHome(w, c);
     case "RECORD_VIEW": return recordView(w, c);
     case "RECORD_ENTRY": return recordEntry(w, c);
+    case "ANALYTICS_HOME": return { layout: null, children: [col([pageHead("Analytics", "How Lumen Labs grew this half year", btn("Export", undefined, "OUTLINE")), grid(statsOf(w), 4, 2, 2), ...appContainer("MEASURE_CHART", "TREND", w) ?? [], grid([...appContainer("MEASURE_CHART", "SHARE", w) ?? [], ...appContainer("MEASURE_CHART", "BARS", w) ?? []], 2, 1, 1)], "LG")] };
+    case "ANALYTICS_REPORT": return { layout: null, children: [col([pageHead("From sign-up to finish", "Learners who signed up from June to November", btn("Export", undefined, "OUTLINE")), ...appContainer("MEASURE_FUNNEL", "", w) ?? [], panel("Each step", "The number behind each bar", [plainTable(["Step", "Learners", "Of the step before"], [["Signed up", "7,850", "—"], ["Enrolled", "5,799", "74%"], ["Paid", "5,296", "91%"], ["Started", "5,210", "98%"], ["Completed", "4,458", "86%"]])], { full: true })], "LG")] };
     case "AUTH_FLOW": return { layout: "CANVAS", children: [col([authPanel(w, c)])] };
     default: return drawing(code, c, w);
   }
 }
+
+/** What happened to a record, newest first: who, what and when, a person's comment in the same order. */
+const timeline = (w: W, hasComment: boolean): Tree => U("DSTimeline", {
+  entries: (D(w)
+    ? [["24 Nov 2026, 09:12", "Ravi Shah is now an Admin", "Changed by Dana Lee"], ...(hasComment ? [["23 Nov 2026, 17:40", "“Ravi takes over billing from Monday”", "Comment by Priya Nair"]] : []), ["21 Nov 2026, 11:05", "Owner changed to Dana Lee", "Changed by Mei Tan"], ["3 Mar 2024, 10:00", "App created", "By Mei Tan"]]
+    : [["27 Nov 2026, 14:20", "Handed to the courier", "Arrives on 29 Nov"], ...(hasComment ? [["27 Nov 2026, 09:31", "“Please leave it with the neighbour”", "Comment by Dana Lee"]] : []), ["26 Nov 2026, 18:02", "Packed", "1 item"], ["26 Nov 2026, 16:45", "Order placed", "$18.00, paid by card"]]
+  ).map(([when, title, description], at) => ({ key: `e${at}`, stamp: [{ mtype: "TEXT", label: "When", text: when }], bodyNode: item(title, description) })),
+});
 
 /** The part of a page an app container kind draws, or null where no piece of the language fits it. */
 export function appContainer(code: string, c: string, w: W): Tree[] | null {
@@ -255,6 +266,13 @@ function containerNodes(code: string, c: string, w: W): Tree[] | null {
     case "HOME_WAITING": return [waiting(w)];
     case "HOME_SETUP": return [checklist(3)];
     case "HOME_AREAS": return [grid(["Orders", "Invoices", "Help"].map((t, i) => U("DSCardWidget", { header: { title: t, description: ["What you bought", "What you paid", "Ask us anything"][i] }, groups: [{ mtype: "FREE", key: "go", node: U("DSLink", { label: `Open ${t.toLowerCase()}`, anchor: { href: `#${t.toLowerCase()}` }, size: "SM" }) }] })), 3, 2, 1)];
+    case "MEASURE_CHART":
+      if (c === "SHARE") return [panel("Enrolments by subject", "Each subject's part of this half year", [shareChart()])];
+      if (c === "BARS") return [panel("Seats sold by city", "Workshops in the room, June to November", [barsChart()])];
+      return [panel("Enrolments", c === "TREND" ? "Each month, against the half year before" : "Each month, June to November", [trendChart()])];
+    case "MEASURE_FUNNEL": return [panel("From sign-up to finish", "How many learners take each step", [funnelChart()])];
+    case "SUMMARY_RECORD": return [panel("Team plan", "$49 a month, billed yearly", [grid([["Seats", "24 of 50 used"], ["Storage", "14 of 20 GB used"], ["Renews", "12 Mar 2027"]].map(([label, node]) => U("DSDataUnit", { label, node })), 3, 3, 1)], { end: btn("Change plan", undefined, "OUTLINE") })];
+    case "LISTING_TIMELINE": return [panel("History", D(w) ? "What happened to the Billing app" : "What happened to order #1052", [col([timeline(w, c === "WITH_COMMENT_BOX"), ...(c === "WITH_COMMENT_BOX" ? [U("DSTextarea", { valueLink: vl(""), rows: 3, placeholder: "Write a comment" })] : [])], "MD")], c === "WITH_COMMENT_BOX" ? { footer: [btn("Post comment", "PRIMARY", "SOLID")] } : {})];
     case "MEASURE_TILES": return [grid(statsOf(w), 4, 2, 2)];
     case "MEASURE_RANKED": return [panel(D(w) ? "Most active" : "Most bought", D(w) ? "Changes made this week" : "Since you joined in 2024", [U("DSList", { divided: true }, (D(w) ? [["Ravi Shah", "Admin · 42 changes", 100, "Today"], ["Mei Tan", "Editor · 31 changes", 74, "Today"], ["Priya Nair", "Admin · 18 changes", 43, "Yesterday"], ["Dana Lee", "Owner · 9 changes", 21, "Today"]] : [["Lumen Bulb", "4 bought · $76.00", 100, "Last: 3 Oct 2026"], ["Lumen Lamp", "3 bought · $131.80", 75, "Last: 12 Nov 2026"], ["Lumen Cable", "2 bought · $36.00", 50, "Last: 26 Nov 2026"], ["Lumen Desk", "1 bought · $212.50", 25, "Last: 29 Oct 2026"]]).map(([t, d, v, when]) => U("DSList.Item", { content: lineItem(String(t), String(d), "CONTENT", row([U("DSProgress", { value: v as number, max: 100, size: "SM" }), muted(String(when))], "MD"), D(w) ? { media: avatarOf(String(t)) } : {}) })))])];
     case "MEASURE_PROGRESS": return [panel("Storage", "14 of 20 GB used", [U("DSProgress", { value: 14, max: 20, size: "SM" })])];

@@ -82,7 +82,7 @@ export const screensOf = (page: Page): PageCase[] => page.cases ?? [{ code: "DEF
 const drawnIn = (page: Page): string => (page.category === "SHARED" ? "MARKETING" : page.category);
 
 /** Draw the entries the design system cannot draw as the planned mark, and say which unit each needs. */
-function probe(pages: Array<Page & { family: string }>, options: Options): number {
+export function probe(pages: Array<Page & { family: string }>, options: Options): number {
   const spots: Array<{ entry: Entry; page: Page & { family: string }; layout: string }> = [];
   for (const page of pages) for (const screen of screensOf(page)) for (const entry of screen.entries) {
     if (entry.planned || entry.heading) continue;
