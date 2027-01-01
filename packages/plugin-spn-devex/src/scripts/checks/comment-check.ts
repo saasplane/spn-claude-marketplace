@@ -8,9 +8,7 @@
 //
 // The comments group states the standard and names this check by name: *every rule on this page is
 // read at write time by `comment-check`, which fires on a source write and reports before the file
-// lands*. It did not exist. Three arc files recorded it as landed and no file under either plugin
-// carried it under any name, which is why the header below says what it covers rather than leaving a
-// reader to assume it covers the page.
+// lands*. It covers a part of the page, and the list below says which.
 //
 // WHAT IT READS. The fragment being written — `content` for a `Write`, `new_string` for an `Edit` —
 // and nothing else. It never opens the file on disk. That is the honest bound of a write-time check:
