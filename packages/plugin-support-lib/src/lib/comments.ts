@@ -139,7 +139,7 @@ function nextCode(lines: string[], from: number): string {
 // ---------------------------------------------------------------------------- the findings
 
 // FINDING 1 — a history word. `02-rationale.md` § Wrong forms: *changelog prose —
-// "previously this used…", "changed to fix…"*. History is in the history, and a comment states
+// `previously this used…`, `changed to fix…`*. History is in the history, and a comment states
 // present truth.
 //
 // NARROWED, TWICE, and each narrowing names the sentence it protects:
