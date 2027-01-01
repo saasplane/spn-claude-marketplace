@@ -431,7 +431,8 @@ function footer(b: Brief, c: string): Tree {
   const legal = col([txt(b.legal, "CONTENT_MD", { tone: "MUTED" }), { place: "row", gap: "MD", children: legalLinks }], "SM");
   const kids: unknown[] = [brand];
   if (c !== "SHORT") {
-    const lists = b.groups.map(([k, t, pages]) => list(t, [["Overview", `#${k}`], ...pages.map((p): [string, string] => [p, `#${p.toLowerCase().replace(/ /g, "-")}`])]));
+    // a titled list hands its title and its rows to the grid apart, so each stands in a column of its own
+    const lists = b.groups.map(([k, t, pages]) => col([list(t, [["Overview", `#${k}`], ...pages.map((p): [string, string] => [p, `#${p.toLowerCase().replace(/ /g, "-")}`])])], "SM"));
     // the contact stands under the brand, then one column for each group the language names across the whole width, five at most in a line
     const mails = b.emails.map((a) => U("DSLink", { label: a, size: "SM", tone: "MUTED", anchor: { href: `mailto:${a}` } }));
     kids.push(row([U("DSButton", { label: "Get in touch", variant: "OUTLINE", size: "SM", anchor: { href: "#contact" } }), ...mails], "MD"));
