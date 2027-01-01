@@ -31,9 +31,9 @@ const COMMENT_LINE = /^\s*(?:\/\/|\/?\*)/;
 /** A symbol as a whole word. */
 const wordOf = (symbol: string): RegExp => new RegExp(`(?<![\\w$])${symbol.replace(/\$/g, "\\$")}(?![\\w$])`);
 
-/** Comment lines of the text that mention a symbol as a whole word. */
+/** Comment lines of the text that mention a symbol as a whole word. A symbol that is a plain word, such as `first`, counts only in a code span or as a call. */
 export function commentsNaming(text: string, symbol: string): string[] {
-  const word = wordOf(symbol);
+  const word = /^[a-z]+$/.test(symbol) ? new RegExp(`\`[^\`]*\\b${symbol}\\b[^\`]*\`|\\b${symbol}\\(`) : wordOf(symbol);
   return text.split("\n").filter((line) => COMMENT_LINE.test(line) && word.test(line)).map((line) => line.trim().slice(0, 80));
 }
 

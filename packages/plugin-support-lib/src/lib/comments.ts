@@ -296,14 +296,15 @@ export function findings(fragment: string, isPublished = true): CommentFinding[]
 
   for (const block of blocks(fragment)) {
     if (!block.text) continue;
+    const own = block.text.replace(/`[^`\n]+`/g, "``"); // a word in a code span is named, not used
 
-    if (DEPRECATED.test(block.text))
+    if (DEPRECATED.test(own))
       out.push({ deny: true, line: block.line, end: block.end, message:
         `Line ${block.line} — a \`@deprecated\` tag keeps an old name alive. A rename changes every ` +
         `place at once, so delete the old name and update its callers (${WHERE}, and the no-legacy rule).` });
 
     for (const [pattern, name] of HISTORY)
-      if (pattern.test(block.text)) {
+      if (pattern.test(own)) {
         out.push({ deny: true, line: block.line, end: block.end, message:
           `Line ${block.line} — a history word (\`${name}\`). A comment states current truth; what ` +
           `the code was is in the history, and a reader who needs it runs \`git log\`. Say what is ` +
