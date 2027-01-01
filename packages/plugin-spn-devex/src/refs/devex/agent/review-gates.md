@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
-        "seen": "3715a563"
+        "seen": "35a71073"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds/README.md",
-        "seen": "51c43f91"
+        "seen": "631c276d"
       }
     ]
   }
@@ -95,7 +95,7 @@ A proposal that adds, changes or removes files shows them as a **tree**, never a
 
 The first write of a kind in a window gets the kind's card (place, name, header and comments, template, up to five rule ids) and the work's purpose; a later write says nothing unless a note fires. The index is `refs/file-kinds.json`, written from the book's file-kinds chapter, and each kind names the work-map row it belongs to. `spn-devex rules show --path <file>` prints the whole entry. A new file in a folder no row names gets one line for the folder. The three notes: a file name that departs from its pattern or from the export that names it, an exported declaration with no doc comment (contract states and web module pages), and a comment that names a symbol your edit removed. A fourth, for a NEW file whose name only one kind can have (`JOBFooService.ts`) and whose path no kind names: the right place, from `rules place`. A built or never-touched path gets one line, and the loop stream counts it. None refuses; the one refusal of the families is a hand edit of a command-written file.
 
-**Every file a commit carries is verified before the commit, however it was written** (`RULE.DEVEX.AGENT.261` · MUST · check:commit-verify). The hook runs `spn-devex check` on the files a `git commit` names, else on what is staged; run it yourself with `--staged`, `--files <path>…`, or `--base <ref>` for a branch. Each file gets its kind and one result: `ok`, `found`, `not checked by machine`, `unknown kind` or `not hand-written`. Only what the change adds or touches is judged. A published name with no line saying what it is for and a file name off its kind's pattern are notes; a fault marked REFUSED stops the commit, so fix it and commit again. Name the files on the commit, after `--`: what the same command stages itself is not read. *Not checked by machine* is never a pass: that file waits for the reader below.
+**Every file a commit carries is verified before the commit, however it was written** (`RULE.DEVEX.AGENT.261` · MUST · check:commit-verify). The hook runs `spn-devex check` on the files a `git commit` names, else on what is staged; run it yourself with `--staged`, `--files <path>…`, or `--base <ref>` for a branch (no workflow runs it on a pull request). By hand it has no time limit, and it exits 1 on a refusal and 2 where it checked less than it owes. Each file gets its kind and one result: `ok`, `found`, `not checked by machine`, `unknown kind` or `not hand-written`. Only what the change adds or touches is judged, and a check that refuses a file at the write refuses it here too (a history word and a long subsection heading only note), except where it asks who wrote the file (a dataset record, generated output) or what the window did first. A published name with no line saying what it is for and a file name off its kind's pattern are notes; a fault marked REFUSED stops the commit, so fix it and commit again. Name the files on the commit, after `--`, and run a `git mv` or a `git apply` in a command of its own before it: what the same command stages or changes is not read, and the note says so. *Not checked by machine* is never a pass, and the line says why (no checker, no text, past 1 MB, out of time, a check that broke): that file waits for the reader below. Every readable text is searched for a secret, templates and lock files too.
 
 After a commit, start `spn-devex:spn-change-reviewer` in the background with the patch's files and the work context (for a page, sample data or showcase cases, also the writer's list of what was known), and go on. Its whole report goes to a file in the session's scratch folder, outside every repository, and what must outlive the work goes into the order as the REVIEW step's answers and finding; it hands back at most 300 words. It runs on `sonnet` for every patch; after twenty reviews compare cost (`debug cost show`) with escapes (`debug loop show`), and move docs-only patches to a smaller model only if their escape rate holds. One runs at a time; a commit made meanwhile joins the next patch.
 
@@ -123,7 +123,7 @@ Only an order whose check passed closes.
 
 ## What each check may cost
 
-Lookup at a write 1 ms median, 5 ms slowest 1 in 100; write notes 3 ms and 20 ms (at most 256 KB read, a 50 ms deadline); the verify step at a commit 300 ms and 3 s (at most 1 MB a file, an 8-second deadline); a ledger append under 1 ms; the stop check 1 ms and 10 ms, reading the ledger only; the reviewer 1 to 3 minutes in the background, about 60,000 tokens in. A check that fails or times out passes, and the verify step then says that it did not check.
+Lookup at a write 1 ms median, 5 ms slowest 1 in 100; write notes 3 ms and 20 ms (at most 256 KB read, a 50 ms deadline); the verify step at a commit 300 ms and 3 s (at most 1 MB a file, an 8-second deadline for all the commits of one command); a ledger append under 1 ms; the stop check 1 ms and 10 ms, reading the ledger only; the reviewer 1 to 3 minutes in the background, about 60,000 tokens in. A check that fails or times out passes, and the verify step then says that it did not check.
 
 ## The loop stream
 

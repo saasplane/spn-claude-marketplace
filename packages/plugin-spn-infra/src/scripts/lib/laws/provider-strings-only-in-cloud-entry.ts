@@ -37,7 +37,7 @@ export type ProviderStrings = {
  */
 const SANCTIONED = [
   /"region"\s*:\s*"[a-z0-9-]+"/g,
-  /"portal"\s*:\s*"https:\/\/[^"]*"/g,
+  /"portal"\s*:\s*"https:\/\/[a-z0-9.-]+\/?(?:start\/?)?"/g,
   /"(database|cache|queue|compute)"\s*:\s*"[^"]*"/g,
 ];
 

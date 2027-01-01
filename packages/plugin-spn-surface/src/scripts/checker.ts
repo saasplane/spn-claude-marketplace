@@ -3,6 +3,8 @@
 //
 // The door the verify step opens in this plugin: a changed file in, the faults its checks find out. It runs the checks the write hook runs,
 // each on the lines the change adds, and hands Surface code to the reader of the stack the repository declares.
+import { existsSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
 import type { ChangedFile, Checked, CheckFinding } from "../../../plugin-support-lib/src/lib/checker.ts";
 import { findingsOf } from "../../../plugin-support-lib/src/lib/checker.ts";
 import { stackOf } from "../../../plugin-support-lib/src/lib/stack.ts";
@@ -18,6 +20,10 @@ const WORDS = [GUIDANCE, WORDING, PRODUCT_NAME];
 /** The notes of a stack's reader that the text after a change holds and the text before it did not. */
 type Reader = { introduced?: (before: string | null, after: string) => Array<{ rule: string; line: number; text: string }> };
 
+/** Whether a stack ships a reader. One that is there and does not load throws, so the step names this plugin as one that did not run. */
+const ships = (stack: string): boolean =>
+  basename(stack) === stack && existsSync(join(dirname(import.meta.dirname), "providers", stack, "scripts", "checks", "surface.ts"));
+
 /** The faults a change brings to one file, or null where no check of this plugin reads its shape. */
 export async function check(file: ChangedFile): Promise<Checked> {
   const found: CheckFinding[] = [];
@@ -27,13 +33,12 @@ export async function check(file: ChangedFile): Promise<Checked> {
   if (STORY_ORDER.watched(file.path)) {
     read = true;
     const was = file.before === null ? null : STORY_ORDER.run({ file_path: file.path, content: file.before });
-    found.push(...findingsOf(STORY_ORDER.name, STORY_ORDER.run({ file_path: file.path, content: file.after }), was));
+    found.push(...findingsOf(STORY_ORDER.name, STORY_ORDER.run({ file_path: file.path, content: file.after }), { was }));
   }
   const stack = isWebSource(file.path) ? stackOf(file.path) : null;
-  if (stack) {
-    let reader: Reader = {};
+  if (stack && ships(stack)) {
     // The path is composed from the declaration: a static import would be this file naming a stack.
-    try { reader = await import(`../providers/${stack}/scripts/checks/surface.ts`); } catch { reader = {}; }
+    const reader: Reader = await import(`../providers/${stack}/scripts/checks/surface.ts`);
     if (typeof reader.introduced === "function") {
       read = true;
       for (const note of reader.introduced(file.before, file.after)) found.push({ check: note.rule, refuse: false, line: note.line, message: note.text });

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { LIB } from "../../../helpers/harness.mjs";
 import { repository, tally } from "../../../helpers/change-fixture.mjs";
 
-const { ONLY_NOTES, refused, render, verify } = await import(join(LIB, "verify.ts"));
+const { isWhole, ONLY_NOTES, refused, render, verify } = await import(join(LIB, "verify.ts"));
 const { neighbours, pluginsOn } = await import(join(LIB, "neighbour-checkers.ts"));
 const { ok, done } = tally("verify");
 const EACH = "[MKT.SCRIPTS.836]", BROUGHT = "[MKT.SCRIPTS.837]";
@@ -61,6 +61,45 @@ console.log("\n=== a secret, in a file of any kind");
   ok(`${EACH} it is a note where that plugin is off`, row(noted, "odd/place.xyz").faults.length === 1 && !refused(noted), told(noted.rows));
 }
 
+console.log("\n=== what nobody read is said");
+{
+  const key = ["AKIA", "ABCDEFGHIJKLMNOP"].join("");
+  const repo = repository("unread", {});
+  const report = await staged(repo, { "logo.png": "a\0b", "src/templates/a.ts": "export const a = 1;\n", "src/templates/b.ts": `export const b = "${key}";\n`, "web/public/x.txt": "x\n", "pnpm-lock.yaml": `a: ${key}\n` });
+  const image = row(report, "logo.png");
+  ok(`${EACH} red: a file with no text is unchecked, with why, in the short report too`, image?.result === "not checked by machine" && image.why === "no text" && render(report, true).includes("logo.png (no text)"), told(image));
+  ok(`${EACH} red: a file the kinds leave out is searched for a secret`, row(report, "src/templates/b.ts")?.faults[0]?.check === "secret" && row(report, "pnpm-lock.yaml")?.faults[0]?.check === "secret", told(report.rows));
+  const text = render(report);
+  ok(`${EACH} red: the ones with no secret are counted by the pattern that leaves them out`, /left out .*templates.*: 1 file/.test(text) && /left out .*public.*: 1 file/.test(text) && /2 left out, searched for a secret alone/.test(text), text);
+}
+
+console.log("\n=== the refusals of a write, at the commit");
+{
+  const TABLE = '::dataset{source="dataset:spn-atelier/COURSE" view=table}';
+  const DRAWING = '<figure><svg class="sds-drawing" viewBox="0 0 400 200"><rect x="20" y="20" width="160" height="60"/><text class="sds-label" x="184" y="56">Turn end</text></svg></figure>\n';
+  const CLOSED = ".spndevex/workstreams/closed/001-old/notes.md";
+  const PAGE = "docs/02-constructs/01-core/01-thing.md", DRAWN = "docs/02-constructs/01-core/02-drawn.md";
+  const COURSES = "content/website/pages/courses.md";
+  const OLD_TITLE = "### What the agent misses most, by kind\n";
+  const repo = repository("writes", { [PAGE]: `# Thing\n\nOne.\n\n${OLD_TITLE}`, [COURSES]: `## Courses\n\n${TABLE}\n`, [CLOSED]: "x\n", ".spndevex/workstreams/open/002-new/notes.md": "one\ntwo\nthree\n" });
+  const kept = await staged(repo, { [PAGE]: `# Thing\n\nOne more.\n\n${OLD_TITLE}`, [COURSES]: `## Courses\n\nMore.\n\n${TABLE}\n` });
+  ok(`${BROUGHT} a fault of a page's shape that the page already had is not named`, !told(kept.rows).includes("page-title") && !told(kept.rows).includes("dataset-cap"), told(kept.rows));
+  repo.git("mv", ".spndevex/workstreams/open/002-new", ".spndevex/workstreams/closed/002-new");
+  const report = await staged(repo, {
+    [PAGE]: `# Thing\n\nThis page was renamed from the old one.\n\n${OLD_TITLE}\n### What the agent reads first, by kind\n`,
+    [COURSES]: `## Courses\n\n${TABLE}\n\n## Teachers\n\n${TABLE}\n`,
+    [DRAWN]: `# Drawn\n\n${DRAWING}`,
+    "content/guides/01-test.md": "Run:\n\n```\nnpx nx test api\n```\n",
+    "packages/a/migrations/002.sql": "ALTER TABLE a ADD COLUMN b text;\n",
+    "packages/a/scripts/run.sh": "#!/bin/sh\ngit push origin main\n",
+    [CLOSED]: "x\ny\n",
+  });
+  const by = (rel, check) => row(report, rel)?.faults.some((one) => one.check === check && one.refuse !== ONLY_NOTES.has(check)) ?? false;
+  for (const [rel, check] of [[PAGE, "no-history"], [PAGE, "page-title"], [COURSES, "dataset-cap"], [DRAWN, "figure-spacing"], ["content/guides/01-test.md", "guide-commands"], ["packages/a/migrations/002.sql", "alter-migration"], ["packages/a/scripts/run.sh", "shell-refusals"], [CLOSED, "kept-paths"]])
+    ok(`${EACH} red: \`${check}\` ${ONLY_NOTES.has(check) ? "notes" : "refuses"} at the commit what it refuses at the write`, by(rel, check), told(row(report, rel)));
+  ok(`${EACH} a workstream moved into closed/ as it closes is not refused`, !by(".spndevex/workstreams/closed/002-new/notes.md", "kept-paths"), told(report.rows));
+}
+
 console.log("\n=== only what the change brings");
 {
   const repo = repository("brought", { ...APPS, [`${STATES}/old.ts`]: OLD, "packages/thing-ts/src/contract/states/plain.ts": "/** A. */\nexport type SPPlain = string;\n" });
@@ -77,7 +116,7 @@ console.log("\n=== only what the change brings");
   const moved = row(report, `${STATES}/PlainThing.ts`);
   ok(`${BROUGHT} a file moved to a name off its kind's pattern is noted, though no line of it changed`, moved?.faults.some((one) => one.check === "file-name" && !one.refuse), told(report.rows));
   ok(`${BROUGHT} a file that already had such a name is left alone`, row(report, `${STATES}/BadName.ts`)?.result === "ok", told(report.rows));
-  ok(`${BROUGHT} both new checks note, and one setting says so`, ONLY_NOTES.has("file-name") && ONLY_NOTES.has("published-name") && !refused(report));
+  ok(`${BROUGHT} the checks whose fault the tree still holds note, and one setting says so`, [...ONLY_NOTES].sort().join() === "file-name,no-history,page-title,published-name" && !refused(report));
 }
 
 {
@@ -88,8 +127,13 @@ console.log("\n=== only what the change brings");
   ok(`${BROUGHT} a block whose opening line alone changed is read whole, so it is closed`, opened && !told(opened).includes("never closed"), told(opened));
   const left = row(await staged(repo, { [PAGE]: BOX.replace("One line.\n:::\n", "One line.\n") }), PAGE);
   ok(`${BROUGHT} red: a block the change leaves open is named`, told(left).includes("never closed"), told(left));
+  await staged(repo, { [`${STATES}/one.ts`]: "/** A. */\nexport const first = 1;\n/** B. */\nexport const second = 2;\n" });
+  repo.git("commit", "-q", "-m", "no comment names it");
   const wrote = row(await staged(repo, { [`${STATES}/one.ts`]: "/** The first of the other module is `first`. */\nexport const second = 2;\n" }), `${STATES}/one.ts`);
   ok(`${BROUGHT} a comment this change writes may name what it removes`, !told(wrote).includes("stale-comment"), told(wrote));
+  repo.git("reset", "-q", "--hard", "HEAD~1");
+  const reworded = row(await staged(repo, { [`${STATES}/one.ts`]: "/** Look at `first` instead. */\nexport const second = 2;\n" }), `${STATES}/one.ts`);
+  ok(`${BROUGHT} red: one the change reworded and left naming it is noted`, told(reworded).includes("stale-comment"), told(reworded));
   const stale = row(await staged(repo, { [`${STATES}/one.ts`]: "/** See `first`. */\nexport const second = 2;\n" }), `${STATES}/one.ts`);
   ok(`${BROUGHT} red: a comment left from before that names it is noted`, told(stale).includes("stale-comment"), told(stale));
 }
@@ -104,11 +148,16 @@ console.log("\n=== a checker that fails, one that is slow, and one that is off")
   const throws = await verify(repo.dir, { from: "staged" }, { checkers: [{ ...good, load: async () => ({ check: async () => { throw new Error("broken"); } }) }] });
   ok(`${EACH} red: a checker that throws refuses nothing, and the closing line says it did not run`, !refused(throws) && row(throws, "packages/x/package.json").result === "not checked by machine" && render(throws).includes("DID NOT RUN: spn-a"), render(throws));
   const unloaded = await verify(repo.dir, { from: "staged" }, { checkers: [{ ...good, load: async () => { throw new Error("no file"); } }] });
-  ok(`${EACH} red: a checker that cannot be loaded is named the same way`, !refused(unloaded) && unloaded.failed.join() === "spn-a", told(unloaded));
+  ok(`${EACH} red: a checker that cannot be loaded is named the same way`, !refused(unloaded) && [...unloaded.failed.keys()].join() === "spn-a", told(unloaded));
   const off = await verify(repo.dir, { from: "staged" }, { checkers: [{ ...good, plugin: "spn-b" }] });
   ok(`${EACH} the checker of a plugin the repository turns off is not asked`, row(off, "packages/x/package.json").result === "not checked by machine", told(off.rows));
-  const late = await verify(repo.dir, { from: "staged" }, { checkers: [good], softMs: -1 });
-  ok(`${EACH} a file the time ran out on is said to be unchecked`, row(late, "packages/x/package.json").why === "out of time" && render(late).includes("(out of time)"), render(late));
+  const late = await verify(repo.dir, { from: "staged" }, { checkers: [good], withinMs: -1 });
+  ok(`${EACH} a file the time ran out on is said to be unchecked`, row(late, "packages/x/package.json").why === "out of time" && render(late, true).includes("(out of time)") && late.late === 1 && render(late).includes("1 OUT OF TIME") && !isWhole(late), render(late));
+  const partly = await verify(repo.dir, { from: "staged" }, { checkers: [good, { ...good, load: async () => ({ check: async () => { throw new Error("broken"); } }) }] });
+  ok(`${EACH} red: a file one check read and another broke on is never ok, and its line says which`, row(partly, "packages/x/package.json").result === "not checked by machine" && row(partly, "packages/x/package.json").why === "did not run: spn-a", told(partly.rows));
+  ok(`${EACH} red: a run with no plugin that searches for secrets says so`, render(passes).includes("NO SECRET SEARCH") && !isWhole(passes), render(passes));
+  const part = await verify(repo.dir, { from: "staged" }, { checkers: [{ ...good, load: async () => ({ check: async () => null, everywhere: async () => [] }) }] });
+  ok(`${EACH} an answer about a part of the file alone never makes it ok`, row(part, "packages/x/package.json").result === "not checked by machine", told(part.rows));
 }
 
 console.log("\n=== the checkers beside this plugin");

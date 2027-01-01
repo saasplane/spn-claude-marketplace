@@ -241,6 +241,14 @@ one("a register row citing another document's phrase in italics",
     "A number written **four ways**, and the section's own *seven yours and two the agent's* again |\n"),
   "silent");
 
+const LONG_QUOTE = "a row may quote a long line and that line " + "runs on past any length that a reader could hold in mind ".repeat(3) + "until it ends";
+one("the developer's own words in a rule row count as one word",
+  write(REGISTER, `# A register\n\n| id | ruling |\n| --- | --- |\n| DEC.SUPPORT.EVENTS.099 | A row stays short. The developer: "${LONG_QUOTE}". |\n`),
+  "silent");
+one("red: a long sentence inside any other quotation marks is counted whole",
+  write(REGISTER, `# A register\n\n| id | ruling |\n| --- | --- |\n| DEC.SUPPORT.EVENTS.099 | A page says "${LONG_QUOTE}". |\n`),
+  "reports", "words");
+
 one("a register row quoting a string in double quotes",
   write(REGISTER, "# A register\n\n| id | ruling |\n| --- | --- |\n| DEC.SUPPORT.EVENTS.099 | " +
     "The Concept page shows a neutral \"taking you to your provider\" state until the redirect leaves |\n"),

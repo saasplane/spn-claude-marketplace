@@ -12,20 +12,26 @@ import { emit, readPayload, runAlone, type Payload, type Verdict } from "../lib/
 const DRAWING = /<svg\b[^>]*\bclass="(?:[^"]*\s)?(?:dl-svg|sds-drawing)(?:\s[^"]*)?"[\s\S]*?<\/svg>/g;
 const SHOWN = 4;
 
+/** What each drawing of a text breaks of the spacing contract. */
+export const drawingFaults = (text: string): string[] =>
+  [...text.matchAll(DRAWING)].flatMap((one, index) => checkFigures(one[0]).map((fault) => `drawing ${index + 1}: ${fault.message}`));
+
+/** The refusal's words for the faults found. */
+export function spacingRefusal(found: string[]): string {
+  return `Denied: a drawing in this write is below the spacing contract.\n\n` +
+    `${found.slice(0, SHOWN).map((one) => `  • ${one}`).join("\n")}` +
+    (found.length > SHOWN ? `\n  • and ${found.length - SHOWN} more` : "") +
+    `\n\nLeave the clearance the figure contract sets, then write the page again.`;
+}
+
 export function checkFigureSpacing(payload: Payload): Verdict {
   const tool = payload.tool_name ?? "";
   if (tool !== "Write" && tool !== "Edit" && tool !== "MultiEdit") return null;
   const supplied = payload.tool_input ?? {};
   if (!/\.(?:md|html)$/.test(supplied.file_path ?? "")) return null;
 
-  const drawings = [...(supplied.content ?? supplied.new_string ?? "").matchAll(DRAWING)].map((one) => one[0]);
-  const found = drawings.flatMap((svg, index) => checkFigures(svg).map((one) => `drawing ${index + 1}: ${one.message}`));
-  if (!found.length) return null;
-  return { deny:
-    `Denied: a drawing in this write is below the spacing contract.\n\n` +
-    `${found.slice(0, SHOWN).map((one) => `  • ${one}`).join("\n")}` +
-    (found.length > SHOWN ? `\n  • and ${found.length - SHOWN} more` : "") +
-    `\n\nLeave the clearance the figure contract sets, then write the page again.` };
+  const found = drawingFaults(supplied.content ?? supplied.new_string ?? "");
+  return found.length ? { deny: spacingRefusal(found) } : null;
 }
 
 if (runAlone("figure-spacing.ts")) {

@@ -20,12 +20,12 @@ const WHOLE = new Set(["organization-names", "test-tree-shape", "harness-manifes
 export async function check(file: ChangedFile): Promise<Checked> {
   const found: CheckFinding[] = [];
   const secret = new Set(secrets(file).map((one) => one.message));
-  for (const subject of await subjects()) {
+  for (const subject of await subjects(true)) {
     if (subject.group === "rendering") continue;
     const whole = WHOLE.has(subject.name);
     const now = subject.validate(file.path, whole ? file.after : file.added);
     const was = whole && file.before !== null ? subject.validate(file.path, file.before) : null;
-    found.push(...findingsOf(subject.name, now, was).filter((one) => !secret.has(one.message)));
+    found.push(...findingsOf(subject.name, now, { was }).filter((one) => !secret.has(one.message)));
   }
   return found.length || ESTATE.test(file.path) ? found : null;
 }

@@ -306,8 +306,21 @@ export function readCommand(command: string, cwd: string, programs: Program[], r
   } catch { return []; }
 }
 
+/** A git call, as its subcommand and the words after it. */
+export type GitCall = { dir: string; subcommand: string; args: string[] };
+
 /** One `git commit` as the command typed it. */
-export type CommitCall = { dir: string; all: boolean; pathspecs: string[] };
+export type CommitCall = {
+  dir: string;
+  all: boolean;
+  pathspecs: string[];
+  /** Whether it takes what is staged beside the paths it names (`--include`). */
+  include: boolean;
+  /** Whether it takes its files from a place the command does not show: a file of paths, or a choice made while it runs. */
+  isChosenElsewhere: boolean;
+  /** The git calls the command makes before this commit, in the same folder or one that holds it or sits in it. */
+  before: GitCall[];
+};
 
 /** Options of `git commit` that take the next word as their value. */
 const COMMIT_VALUED_LONG = new Set(["--message", "--file", "--author", "--date", "--reuse-message", "--reedit-message",
@@ -322,6 +335,8 @@ const GIT_VALUED = new Set(["-C", "-c", "--git-dir", "--work-tree", "--namespace
  */
 export function readCommits(command: string, cwd: string): CommitCall[] {
   const out: CommitCall[] = [];
+  const ran: GitCall[] = [];
+  const meets = (one: string, other: string): boolean => one === other || one.startsWith(`${other}/`) || other.startsWith(`${one}/`);
   let dir = cwd;
   for (const words of segments(command)) {
     let at = 0;
@@ -334,8 +349,8 @@ export function readCommits(command: string, cwd: string): CommitCall[] {
       if (words[at] === "-C" && words[at + 1]) where = resolve(where, words[at + 1]);
       at += GIT_VALUED.has(words[at]) ? 2 : 1;
     }
-    if (words[at] !== "commit") continue;
-    const call: CommitCall = { dir: where, all: false, pathspecs: [] };
+    if (words[at] !== "commit") { if (words[at]) ran.push({ dir: where, subcommand: words[at], args: words.slice(at + 1) }); continue; }
+    const call: CommitCall = { dir: where, all: false, pathspecs: [], include: false, isChosenElsewhere: false, before: ran.filter((one) => meets(resolve(one.dir), resolve(where))) };
     let dryRun = false;
     let afterDashes = false;
     for (let index = at + 1; index < words.length; index += 1) {
@@ -345,6 +360,8 @@ export function readCommits(command: string, cwd: string): CommitCall[] {
       if (word.startsWith("--")) {
         if (word === "--all") call.all = true;
         if (word === "--dry-run") dryRun = true;
+        if (word === "--include") call.include = true;
+        if (/^--(?:pathspec-from-file(?:=|$)|patch$|interactive$)/.test(word)) call.isChosenElsewhere = true;
         if (COMMIT_VALUED_LONG.has(word)) index += 1;
         continue;
       }
@@ -352,6 +369,8 @@ export function readCommits(command: string, cwd: string): CommitCall[] {
         for (let letter = 1; letter < word.length; letter += 1) {
           const flag = word[letter];
           if (flag === "a") call.all = true;
+          if (flag === "i") call.include = true;
+          if (flag === "p") call.isChosenElsewhere = true;
           if (COMMIT_VALUED_SHORT.has(flag)) { if (letter === word.length - 1) index += 1; break; }
         }
         continue;

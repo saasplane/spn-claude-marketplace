@@ -19,7 +19,7 @@
 // **THE CLOUDS ARE DISCOVERED, NOT LISTED.** This file names no cloud: it reads which folders
 // `providers/` holds and imports each one's subjects. A third cloud joins by adding a folder, and
 // the gate that would otherwise have needed four new import lines needs none.
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import type { Verdict } from "../../../../plugin-support-lib/src/lib/payload.ts";
 import { validate as testTreeShape } from "../lib/test-file-outside-tier-folder.ts";
@@ -96,17 +96,22 @@ function instances(): string[] {
  *
  * A provider that ships no file for a subject contributes nothing for it, which is the same
  * statement as a cloud with no folder: a realization that is absent says so.
+ *
+ * `strict` throws for a file that is there and does not load. The verify step asks with it, so a broken provider is named and never
+ * passed over; the write hook asks without it, since a broken check never stops a write.
  */
-export async function subjects(): Promise<Subject[]> {
+export async function subjects(strict = false): Promise<Subject[]> {
   const found: Subject[] = [...CORE_SUBJECTS];
   for (const name of SUBJECT_NAMES) {
     for (const instance of instances()) {
+      const file = join(PROVIDERS, instance, "scripts", "checks", `${name}.ts`);
+      if (!existsSync(file)) continue;
       try {
-        const module = await import(join(PROVIDERS, instance, "scripts", "checks", `${name}.ts`));
+        const module = await import(file);
         if (typeof module.validate === "function")
           found.push({ name: `${name}:${instance}`, group: name, action: instance, validate: module.validate });
-      } catch {
-        // A subject a provider does not ship is a subject that does not run for that cloud.
+      } catch (error) {
+        if (strict) throw error;
       }
     }
   }

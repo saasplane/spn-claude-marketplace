@@ -1341,6 +1341,9 @@ export function supersession(rid: string, body: string, raw: string): Finding[] 
   return out;
 }
 
+/** A cell that names the developer as the one who speaks: "The developer: …", "The developer said …". */
+const SPOKEN = /\bthe developer\b(?:'s words)?\s*(?::|,|said|asked|wrote|answered|chose|approved)/i;
+
 /**
  * RULE.DEVEX.WORKSPACE.106 § Rows — a register row takes the plain substrate and stays a record.
  *
@@ -1373,8 +1376,9 @@ export function rows(text: string): [Finding[], Metrics] {
     for (const cell of body) {
       const own = cell.replace(/[*`]/g, "");
       sents.push(...sentences(own));
-      // WORDS A ROW QUOTES ARE THE SPEAKER'S: a quotation is kept whole, so it counts as one word of the row's own sentence.
-      for (const [sent, n] of sentences(own.replace(/"[^"]*"|“[^”]*”/g, "“quoted”")))
+      // THE DEVELOPER'S WORDS ARE KEPT WHOLE, so a quotation in a cell that names them as the speaker counts as one word of the row's own
+      // sentence. Any other quotation is the row's own writing and is counted word for word.
+      for (const [sent, n] of sentences(SPOKEN.test(own) ? own.replace(/"[^"]*"|“[^”]*”/g, "“quoted”") : own))
         if (n > ROW_LONG)
           out.push(["RULE", `row ${rid}: a sentence of ${n} words, "${opening(sent)}" — a row states ` +
             `one clause a sentence, none past twenty-five (RULE.DEVEX.WORKSPACE.106 § Rows) · split it`]);
