@@ -8,7 +8,7 @@
   "owner": "FOUNDATION",
   "isActive": true,
   "createdAt": "2026-12-23T16:38:50.000Z",
-  "updatedAt": "2027-01-01T06:26:36.811Z",
+  "updatedAt": "2027-01-01T16:23:11.074Z",
   "sources": [
     {
       "path": "CONCEPT.md",
@@ -188,7 +188,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/02-hooks.md",
-      "hash": "a2454a5e432b1da8f39af32f00a62348cd4cd4cb033a0929a279b2068420b520"
+      "hash": "541436219f33c755effbd9d87e480c36206604d5802d06c2b8f55f77fddc882e"
     },
     {
       "path": "docs/03-behaviors/01-devex/03-agents.md",
@@ -200,7 +200,7 @@
     },
     {
       "path": "docs/03-behaviors/01-devex/05-scripts.md",
-      "hash": "db28e51ba6eef0a2edd6a798b1e753c7eb8b631cf5bd4e02faa1d1bd3c507c5b"
+      "hash": "8c4f75824eb5c35b2630e705ff744f2b15cb95542eebc956e4f08e40d3d05224"
     },
     {
       "path": "docs/03-behaviors/01-devex/06-refs.md",
@@ -232,7 +232,7 @@
     },
     {
       "path": "docs/03-behaviors/02-surface/04-scripts.md",
-      "hash": "5989e4970293a04826506b788c299cb19360e5726b5f47fb134bb49c9389ba7b"
+      "hash": "58a1fed8a52c485ad11c23a99ec47cec0345d1990610ce753ea1e875073f0239"
     },
     {
       "path": "docs/03-behaviors/02-surface/05-refs.md",
@@ -260,7 +260,7 @@
     },
     {
       "path": "docs/03-behaviors/03-apps/04-scripts.md",
-      "hash": "884ded4b9bd54a8d466d54bdca999a0d37f69f02837c7c5488519380356b10d2"
+      "hash": "ed7db649316f2412b12a5643b7518b04a8d6c599969abf37267e6f2a8d5c2d9a"
     },
     {
       "path": "docs/03-behaviors/03-apps/05-refs.md",
@@ -292,7 +292,7 @@
     },
     {
       "path": "docs/03-behaviors/04-infra/04-scripts.md",
-      "hash": "384d33566f579ed30a2d5c9c02ececfea4542a1503d4329b213e221dcae692de"
+      "hash": "7216f89c49ef3d929014647adcbf4712080c14cab2ebaba7860a521f1d59a3f2"
     },
     {
       "path": "docs/03-behaviors/04-infra/05-refs.md",
@@ -320,7 +320,7 @@
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/02-hooks.md",
-      "hash": "fc3b28904b79c08fcf7fc0a1d00c0c60047299dbb2bfb30f76261658386b737d"
+      "hash": "b9c75cce341c10a5af5ffa1f3bd4a6ae6f6850b3d01ba62e357e9e85ecc86823"
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/03-agents.md",
@@ -332,7 +332,7 @@
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/05-scripts.md",
-      "hash": "8ac6ff8d9a34784a50df51d3658803dbf6fa8679a355befc57f37bb912922467"
+      "hash": "a591c6fa4387340350e78a63c523f50f42a28b69a2b86fa5cdd0bfa0ed74a21e"
     },
     {
       "path": "docs/04-capabilities/01-devex/plugin-spn-devex/06-refs.md",
@@ -364,7 +364,7 @@
     },
     {
       "path": "docs/04-capabilities/02-surface/plugin-spn-surface/04-scripts.md",
-      "hash": "20a225c20cc68d6a7fbfbe833732826defb1a523eb53752fb7baefb8a09d10ba"
+      "hash": "a8fe5989ae870f428f225bce868b53fe007d9f6687b0894c5dcb5d0d9c9f3bbc"
     },
     {
       "path": "docs/04-capabilities/02-surface/plugin-spn-surface/05-refs.md",
@@ -392,7 +392,7 @@
     },
     {
       "path": "docs/04-capabilities/03-apps/plugin-spn-apps/04-scripts.md",
-      "hash": "7714c7ef8e20867719ef4bd70489faaa2d1dffbf22280581c1362b820228d1c3"
+      "hash": "97ae56c7be605fd0fb197b60f07b9cc7eec5705ea6c97ddca9b1d699afc835ee"
     },
     {
       "path": "docs/04-capabilities/03-apps/plugin-spn-apps/05-refs.md",
@@ -424,7 +424,7 @@
     },
     {
       "path": "docs/04-capabilities/04-infra/plugin-spn-infra/04-scripts.md",
-      "hash": "ce06278b33eec1a8bf81daa5c955d8784d898a0d1b4bb6ba69cccbcd01e6e9a0"
+      "hash": "cc70e9730c71fadf8657cc3a290a5288fe6edf212aa9a95fbce47dc1bea867a5"
     },
     {
       "path": "docs/04-capabilities/04-infra/plugin-spn-infra/05-refs.md",

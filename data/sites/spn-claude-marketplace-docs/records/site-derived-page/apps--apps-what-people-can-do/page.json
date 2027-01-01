@@ -9,7 +9,7 @@
   "categoryCode": "APPS",
   "language": "en-US",
   "title": "Behaviors in spn-apps",
-  "description": "What you can count on from spn-apps: 76 behaviors, 14 proven, 62 planned.",
+  "description": "What you can count on from spn-apps: 77 behaviors, 14 proven, 63 planned.",
   "tagCodes": [],
   "personaIds": [],
   "authorCodes": [],
@@ -40,7 +40,7 @@
     },
     {
       "path": "docs/03-behaviors/03-apps/04-scripts.md",
-      "seen": "5ee833fb493a615d1f437befd1ee9e8ecd6a1e73"
+      "seen": "692702e5934e0c5930e18e1d9e2113d90bdb8768"
     },
     {
       "path": "docs/03-behaviors/03-apps/05-refs.md",
@@ -62,7 +62,7 @@
         "textParts": [
           {
             "mtype": "TEXT",
-            "text": "14 proven, 62 planned, 0 pending; the newest stamp is 2026-12-20."
+            "text": "14 proven, 63 planned, 0 pending; the newest stamp is 2026-12-20."
           }
         ]
       },
@@ -2242,7 +2242,7 @@
         "size": "MD",
         "items": [
           {
-            "title": "Backend Developer · 7 promises",
+            "title": "Backend Developer · 8 promises",
             "isOpen": true,
             "facts": [
               {
@@ -2250,8 +2250,8 @@
                 "label": "Proven",
                 "labelDisplay": "TOOLTIP",
                 "value": 1,
-                "max": 7,
-                "text": "1/7",
+                "max": 8,
+                "text": "1/8",
                 "grading": {
                   "better": "UP",
                   "basis": "SHARE"
@@ -2554,6 +2554,54 @@
                           "mtype": "CODE",
                           "label": "",
                           "text": "MKT.SCRIPTS.60"
+                        }
+                      ],
+                      "facts": [],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "UNIT"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [
+                        {
+                          "mtype": "BADGE",
+                          "label": "Status",
+                          "text": "Planned",
+                          "color": "DEFAULT",
+                          "variant": "SUBTLE"
+                        }
+                      ],
+                      "blocks": []
+                    },
+                    {
+                      "text": "",
+                      "titleFacts": [],
+                      "facts": [],
+                      "blocks": []
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Have a changed source file or test checked by my stack before the commit",
+                      "id": "MKT.SCRIPTS.838",
+                      "description": "The checker runs the source and test rules of the stack the repository declares on the lines the change adds, and names each published name with no line saying what it is for, read from the package's entry; a stack with no provider has no check, which is never a pass, a provider that does not load fails aloud, and the comments and export names of a language are read in every repository",
+                      "titleFacts": [
+                        {
+                          "mtype": "CODE",
+                          "label": "",
+                          "text": "MKT.SCRIPTS.838"
                         }
                       ],
                       "facts": [],
