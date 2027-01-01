@@ -73,7 +73,8 @@ export function verifyOnce(dir: string, words: string[], cli: string = entry(), 
   const not = (why: string): Said => ({ outcome: "not-checked", text: `verify · nothing was checked: ${why}. The commit goes on.` });
   if (!existsSync(dir)) return not(`${dir} is no folder`);
   if (deadline < LEAST_MS) return not(`the step's ${DEADLINE_MS / 1000} seconds were spent on the commits before it`);
-  const ran = spawnSync(process.execPath, [cli, "check", "--brief", "--within", String(Math.floor(deadline * OWN_PART)), ...words], { cwd: dir, encoding: "utf8", timeout: deadline, maxBuffer: 1 << 26 });
+  // The commit is the one timed call: the check it starts writes no row of its own.
+  const ran = spawnSync(process.execPath, [cli, "check", "--brief", "--within", String(Math.floor(deadline * OWN_PART)), ...words], { cwd: dir, encoding: "utf8", timeout: deadline, maxBuffer: 1 << 26, env: { ...process.env, SPN_TELEMETRY: "off" } });
   if ((ran.error as NodeJS.ErrnoException | undefined)?.code === "ETIMEDOUT") return not(`the step ran past ${Math.round(deadline / 100) / 10} seconds`);
   const text = (ran.stdout ?? "").trimEnd();
   // THE CLOSING LINE IS THE PROOF THAT THE STEP RAN TO ITS END: an exit code alone may be a crash.

@@ -314,6 +314,10 @@
       "signature": "spnutils infra artifacts rollback [options] [spc] [env]"
     },
     {
+      "command": "infra artifacts up",
+      "signature": "spnutils infra artifacts up [options]"
+    },
+    {
       "command": "infra bases release",
       "signature": "spnutils infra bases release [options] <version>"
     },
@@ -616,14 +620,6 @@
     {
       "command": "workspace init",
       "signature": "spnutils workspace init [options] <code>"
-    },
-    {
-      "command": "workspace local off",
-      "signature": "spnutils workspace local off [options]"
-    },
-    {
-      "command": "workspace local on",
-      "signature": "spnutils workspace local on [options] <repo>"
     },
     {
       "command": "workspace scaffold devex",
