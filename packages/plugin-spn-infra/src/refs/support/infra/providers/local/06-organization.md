@@ -5,7 +5,7 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/05-infra/10-providers/local/06-organization.md",
-        "seen": "a81b5ec8"
+        "seen": "770cb2d1"
       }
     ]
   }
@@ -40,7 +40,7 @@
 - **A private site** is read as the cloud's private origin reads it, with the engine's credentials: the ingress signs each read, and nothing under `private/` is ever readable anonymously (`RULE.SUPPORT.INFRA.080` · MUST · skill:spn-infra/implement).
 - **`apps.organization` and `modules.organization`** run on the organization's ports, `9500`–`9999`, by the platform part map ([addressing](04-addressing.md)): services from `9600` (health +50, remote +100), web apps from `9800`, modules from `9900`. Their `lc-` hosts are registered with the ingress.
 - **The pipeline, simulated by the cloud's own code path.** `spnutils infra artifacts deploy` copies a generated bundle into the level's local static pair under `{root}/artifacts/{sites|datasets}/{code}/{version}/`, writes the release pointer and logs the audit line. An app's local deploy runs the deployments layer's steps: resolve, verify, migrate, start. Only the target differs.
-- **Artifact websites by host.** After a local deploy each site answers at `{subdomain}.lc-{domain}`, from the level's local static pair through the ingress, as the CDN serves it in the cloud.
+- **Artifact websites by host.** Each listed site answers at `{subdomain}.lc-{domain}` through the ingress, from its repository's checkout, so an edit shows on the next load. `infra artifacts deploy --serve` makes it answer from the level's local static pair instead, as the CDN serves it in the cloud, until `infra artifacts up`, run in the estate's repository, puts it back.
 - **The local registry for `source` apps.** A local image registry runs beside the other containers. A `source` row resolves its image there first, where a local build is pushed marked `LOCAL`, then from SaaS Plane's registry. Verify accepts a `LOCAL` image and says so; a `LOCAL` image is never a release.
 
 ## The layer below converges on its own
