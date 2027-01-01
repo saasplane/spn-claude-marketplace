@@ -432,11 +432,10 @@ function footer(b: Brief, c: string): Tree {
   const kids: unknown[] = [brand];
   if (c !== "SHORT") {
     const lists = b.groups.map(([k, t, pages]) => list(t, [["Overview", `#${k}`], ...pages.map((p): [string, string] => [p, `#${p.toLowerCase().replace(/ /g, "-")}`])]));
-    const contact = [list("Contact", b.emails.map((a): [string, string] => [a, `mailto:${a}`])), row([U("DSButton", { label: "Get in touch", variant: "OUTLINE", size: "SM", anchor: { href: "#contact" } })])];
-    // four columns of the groups the language names, a fifth group under the third, and the contact under the fourth; a
-    // language with fewer groups fills fewer columns, and never draws an empty one
-    const cellsOf = [[lists[0]], [lists[1]], [lists[2], lists[4]], [lists[3], ...contact]].map((cell) => cell.filter((one): one is Tree => one !== undefined)).filter((cell) => cell.length > 0);
-    kids.push({ place: "grid", gap: "LG", columns: { desktop: 4, tablet: 2, mobile: 2 }, children: cellsOf.map((cell) => col(cell, "LG")) });
+    const contact = col([list("Contact", b.emails.map((a): [string, string] => [a, `mailto:${a}`])), row([U("DSButton", { label: "Get in touch", variant: "OUTLINE", size: "SM", anchor: { href: "#contact" } })])], "LG");
+    // one column for each group the language names and one for the contact, across the whole width; a group never stands under another
+    const cells = [...lists, contact];
+    kids.push({ place: "grid", gap: "LG", columns: { desktop: Math.min(cells.length, 6), tablet: 3, mobile: 2 }, children: cells });
   }
   kids.push(U("DSSeparator", {}), legal);
   return U("DSSectionContainer", { size: "XS", color: "BASE" }, [col(kids, "LG")]);
