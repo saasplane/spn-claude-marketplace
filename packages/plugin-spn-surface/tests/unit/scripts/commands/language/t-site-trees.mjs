@@ -36,6 +36,7 @@ try {
   const list = JSON.parse(text);
   const made = list.filter((one) => one.source === SOURCE);
   ok("MKT.SCRIPTS.800", "every drawing and picture is a file listed once in assets.json, and the site's own assets stay", list[0].id === "own-picture" && made.length > 100 && new Set(list.map((one) => one.id)).size === list.length && made.every((one) => existsSync(join(site, one.path))));
+  ok("MKT.SCRIPTS.800", "the pictures the drawings name are copied and listed with them", made.some((one) => !one.path.endsWith(".tree.json")));
   ok("MKT.SCRIPTS.800", "a drawing no kind names any more is removed", !existsSync(stale));
 
   const faults = [];

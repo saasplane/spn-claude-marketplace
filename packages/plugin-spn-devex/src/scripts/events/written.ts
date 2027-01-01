@@ -5,7 +5,7 @@
 // <the file's tests>` in the background and says, in one line, how the earlier writes' proving came out. It never blocks
 // a write and exits zero whatever happens.
 //
-// THE SAME FILE IS THE WORKER. `--work <outcome> <top> <written> <tests…>` is the detached process the event starts: it runs
+// THE SAME FILE IS THE WORKER. `--work <outcome> <top> <written> <node folder> <tests…>` is the detached process the event starts: it runs
 // the proving and leaves one line for a later call, then ends.
 
 import { fileURLToPath } from "node:url";
