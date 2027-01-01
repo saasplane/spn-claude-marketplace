@@ -6,18 +6,18 @@ import type { Brief } from "./words.ts";
 import type { Tree } from "./types.ts";
 
 export function siteLayout(b: Brief, kind: string, children: Tree[], selected?: string): Tree {
-  const config: Tree = { mtype: kind, body: { width: "XWIDE" } };
+  const config: Tree = { mtype: kind, size: "SM", body: { width: "XWIDE" } };
   if (kind === "TOPNAV" || kind === "RAIL") {
-    config.nav = b.nav.map(([label, key]) => ({ type: "ITEM", key, label, anchor: { href: `#${key}` }, ...(key === selected ? { selected: true } : {}) }));
+    config.nav = b.nav.map(([label, key]) => ({ mtype: "ITEM", key, label, anchor: { href: `#${key}` }, ...(key === selected ? { selected: true } : {}) }));
     config.startNode = wideOf(orgNamed(b.org) ?? brandOrg(), 40) ?? slot(`${b.org} wide logo`, "4:1");
   }
   if (kind === "RAIL") { config.collapsible = false; config.defaultOpen = true; }
-  return U("DSLayout", { size: "SM", config }, [U("DSSiteLayout", {}, children)]);
+  return U("DSLayout", { config }, [U("DSSiteLayout", {}, children)]);
 }
 
 export type AppWords = { org: string; nav: Array<[string, string, string]>; dock: Array<[string, string, string]>; selected: string };
 const navOf = (items: Array<[string, string, string]>, selected: string): Tree[] =>
-  items.map(([key, label, icon]) => ({ type: "ITEM", key, label, startIcon: icon, anchor: { href: `#${key}` }, ...(key === selected ? { selected: true } : {}) }));
+  items.map(([key, label, icon]) => ({ mtype: "ITEM", key, label, startIcon: icon, anchor: { href: `#${key}` }, ...(key === selected ? { selected: true } : {}) }));
 
 export function appLayout(w: AppWords, kind: string, children: Tree[]): Tree {
   let config: Tree;
