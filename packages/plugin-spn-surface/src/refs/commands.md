@@ -41,7 +41,7 @@ spn-surface language write <app> [--construct <construct.md>] — Fill a design-
 
 spn-surface page copy <url> <folder> [--notes <notes.json>] [--name <name>] [--ds <version>] [--app-css <path>] [--template <file>] — Copy one running page into a folder as a surface page: the surface page template holding the copy's markup, with a hidden note for each section
 
-spn-surface plan check <plan.json> [--templates <folder>] [--json] — Read a page plan against its page kind's template: the required parts, the order, the items, screens, data and words of each section, the head's height
+spn-surface plan check <plan.json> [--templates <folder>] [--json] — Read a page plan against its page kind's template: its units, data, words and head as faults; its parts, order and budgets as advice
 
 spn-surface plan write <plan.json> --page <Name> --out <folder> --tests <folder> [--templates <folder>] — Generate a page from a plan that holds: its skeleton in the plan's order, its data wiring and its component test
 

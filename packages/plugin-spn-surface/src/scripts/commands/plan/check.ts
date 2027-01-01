@@ -18,14 +18,19 @@
 // slot's words, and is `{}` where the section holds none; a slot the template budgets under `text` stays within its `maxChars`.
 // `plan write` generates the page from a plan that holds.
 //
+// The page's parts, their order and the budgets of items and screens are where a page of the kind starts, so what differs from
+// them is advice, said on its own line and failing nothing (RULE.SUPPORT.SURFACE.754). A fault is what the plan leaves unsaid
+// (a unit, why a new one, its screens, its data and words), words longer than their slot, and a head taller than the kind allows.
+//
 // The template is the kind's file of `refs/specs/surface/templates/`, the book's `docs/specs/surface/templates/` copied at every build;
-// `--templates` names another folder. A finding is one line; the command exits 1 on any and says `plan holds` on none. It reads only.
+// `--templates` names another folder. A fault is one line and the command exits 1 on any; with none it says
+// `plan holds`, whatever it advises. It reads only.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { FLAG, UsageFault, VALUE, readWords } from "../../../../../plugin-support-lib/src/lib/command.ts";
 import { specsRoot } from "../catalogue/show.ts";
 
-export const describe = "Read a page plan against its page kind's template: the required parts, the order, the items, screens, data and words of each section, the head's height";
+export const describe = "Read a page plan against its page kind's template: its units, data, words and head as faults; its parts, order and budgets as advice";
 export const usage = "<plan.json> [--templates <folder>] [--json]";
 
 /** One section of a template, as `docs/specs/surface/templates/` writes it. */
@@ -73,8 +78,8 @@ function contentFindings(section: PlanSection, where: string, text: Template["te
   return out;
 }
 
-/** The findings of a plan against its template, one line each, in the plan's order. Empty when the plan holds. */
-export function planFindings(plan: Plan, templates: Map<string, Template>): string[] {
+/** The faults of a plan against its template, one line each, in the plan's order; empty when the plan holds. What is only advice goes into `advice`. */
+export function planFindings(plan: Plan, templates: Map<string, Template>, advice: string[] = []): string[] {
   const kind = typeof plan.kind === "string" ? plan.kind : "";
   if (!kind) return ["the plan names no `kind`: name the page kind its template is read for"];
   const template = templates.get(kind);
@@ -85,24 +90,24 @@ export function planFindings(plan: Plan, templates: Map<string, Template>): stri
   const order = template.sections.map((one) => one.part);
   const parts = sections.map((one) => (typeof one.part === "string" ? one.part : ""));
   for (const part of template.requiredParts)
-    if (!parts.includes(part)) out.push(`the plan has no \`${part}\`, which a ${kind} page must hold`);
+    if (!parts.includes(part)) advice.push(`the plan has no \`${part}\`, which a ${kind} page usually holds`);
   let last = -1;
   sections.forEach((section, at) => {
     const part = parts[at];
     const where = `section ${at + 1}${part ? ` (\`${part}\`)` : ""}`;
     if (!part) { out.push(`${where} names no \`part\``); return; }
     const place = order.indexOf(part);
-    if (place < 0) { out.push(`${where} is no part of a ${kind} page: its parts are ${order.join(", ")}`); return; }
-    if (place < last) out.push(`${where} stands after \`${order[last]}\`, and the template puts it before`);
+    if (place < 0) advice.push(`${where} is no part of a ${kind} page's template: its parts are ${order.join(", ")}`);
+    else if (place < last) advice.push(`${where} stands after \`${order[last]}\`, and the template puts it before`);
     last = Math.max(last, place);
     if (typeof section.unit !== "string" || !section.unit.trim()) out.push(`${where} names no \`unit\`: the unit it reuses, or the new one it needs`);
     else if (section.isNew === true && (typeof section.why !== "string" || !section.why.trim()))
       out.push(`${where} needs a new unit, \`${section.unit}\`, and gives no \`why\`: say why no unit of its layer fits`);
-    const budget = template.sections[place];
+    const budget = template.sections[place] ?? { maxItems: null, maxScreens: null };
     if (isNumber(budget.maxItems) && isNumber(section.items) && section.items > budget.maxItems)
-      out.push(`${where} holds ${section.items} items, and a ${kind} page's ${part} holds at most ${budget.maxItems}`);
+      advice.push(`${where} holds ${section.items} items, and a ${kind} page's ${part} holds at most ${budget.maxItems}`);
     if (isNumber(budget.maxScreens) && isNumber(section.screens) && section.screens > budget.maxScreens)
-      out.push(`${where} is predicted at ${section.screens} screens, and its budget is ${budget.maxScreens}`);
+      advice.push(`${where} is predicted at ${section.screens} screens, and its budget is ${budget.maxScreens}`);
     if (isNumber(budget.maxScreens) && !isNumber(section.screens))
       out.push(`${where} predicts no \`screens\`: its budget is ${budget.maxScreens}, read from the units' size models`);
     out.push(...contentFindings(section, where, template.text));
@@ -122,9 +127,14 @@ export function run(args: string[]): number {
   try { plan = JSON.parse(readFileSync(resolve(process.cwd(), file), "utf8")) as Plan; }
   catch (thrown) { throw new UsageFault(`reads \`${file}\` as no JSON: ${(thrown as Error).message}.`); }
   const folder = resolve(process.cwd(), words.value("templates") ?? join(specsRoot(), "templates"));
-  const findings = planFindings(plan, readTemplates(folder));
-  if (words.given("json")) console.log(JSON.stringify({ plan: file, templates: folder, findings }, null, 2));
-  else if (!findings.length) console.log(`plan holds — ${file} against ${folder}`);
-  else { for (const line of findings) console.log(line); console.log(`${findings.length} finding${findings.length === 1 ? "" : "s"} · exit 1`); }
+  const advice: string[] = [];
+  const findings = planFindings(plan, readTemplates(folder), advice);
+  if (words.given("json")) console.log(JSON.stringify({ plan: file, templates: folder, findings, advice }, null, 2));
+  else {
+    for (const line of findings) console.log(line);
+    for (const line of advice) console.log(`advice: ${line}`);
+    if (findings.length) console.log(`${findings.length} finding${findings.length === 1 ? "" : "s"} · exit 1`);
+    else console.log(`plan holds — ${file} against ${folder}`);
+  }
   return findings.length ? 1 : 0;
 }

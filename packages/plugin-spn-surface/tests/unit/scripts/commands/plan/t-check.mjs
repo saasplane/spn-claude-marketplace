@@ -1,8 +1,9 @@
 // `plan check` — a page plan read against its page kind's template before any code (RULE.SUPPORT.SURFACE.721).
 //
-// Against a fixture template folder it proves a plan that holds passes, and that each fault is named on its own line: a required part
-// missing, a part the kind has no place for, a section out of the template's order, a section with no unit, a new unit with no reason,
-// items and screens past their budget, a section with no predicted screens, and a head taller than its kind allows. Then the refusals.
+// Against a fixture template folder it proves a plan that holds passes, and that each fault is named on its own line: a section with no
+// unit, a new unit with no reason, a section with no predicted screens, and a head taller than its kind allows. A required part missing,
+// a part the kind has no place for, a section out of the template's order, and items and screens past their budget are advice, which
+// alone leaves the plan holding (RULE.SUPPORT.SURFACE.754). Then the refusals.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -63,14 +64,18 @@ console.log("\n=== plan check — a plan read against its kind's template");
   ] });
   const lines = bad.out.split("\n");
   const has = (text) => lines.some((line) => line.includes(text));
-  ok(`${R} known-bad: a required part the plan leaves out is named`, has("the plan has no `footer`, which a MARKETING_HOME page must hold"), bad.out);
+  ok(`${R} known-bad: a required part the plan leaves out is named`, has("advice: the plan has no `footer`, which a MARKETING_HOME page usually holds"), bad.out);
   ok(`${R} items and screens past their section's budget are each named`, has("holds 9 items, and a MARKETING_HOME page's faq holds at most 6") && has("is predicted at 1.6 screens, and its budget is 1.2"), bad.out);
-  ok(`${R} a section the template puts earlier, standing later, is named`, has("section 2 (`hero`) stands after `faq`, and the template puts it before"), bad.out);
-  ok(`${R} a part the page kind has no place for is named with the kind's parts`, has("section 3 (`pricing`) is no part of a MARKETING_HOME page: its parts are hero, claim, faq, footer"), bad.out);
+  ok(`${R} a section the template puts earlier, standing later, is named`, has("advice: section 2 (`hero`) stands after `faq`, and the template puts it before"), bad.out);
+  ok(`${R} a part the page kind has no place for is named with the kind's parts`, has("advice: section 3 (`pricing`) is no part of a MARKETING_HOME page's template: its parts are hero, claim, faq, footer"), bad.out);
   ok(`${R} a section with no unit, and a new unit with no reason, are named`, has("section 4 (`claim`) names no `unit`") && has("needs a new unit, `DSClaimGrid`, and gives no `why`"), bad.out);
   ok(`${R} a section with a screen budget and no prediction is named`, has("section 5 (`claim`) predicts no `screens`: its budget is 1.2"), bad.out);
   ok(`${R} a head taller than its kind allows is named`, has("the head is predicted at 980 px at 1440, and a MARKETING_HOME head stands at most 900"), bad.out);
   ok(`${R} the run exits 1 and counts its findings`, bad.code === 1 && has("findings · exit 1"), bad.out);
+
+  const other = check({ ...good, sections: [good.sections[2], good.sections[0], { ...good.sections[1], items: 9, screens: 2 }] });
+  ok(`${R} [RULE.SUPPORT.SURFACE.754] another order, a part left out and a budget passed are advice, and the plan holds`,
+    other.code === 0 && other.out.includes("plan holds") && other.out.includes("advice: the plan has no `footer`") && other.out.includes("stands after `faq`") && other.out.includes("holds 9 items"), other.out);
 
   const json = check(good, "--json");
   let parsed = null; try { parsed = JSON.parse(json.out); } catch { /* not JSON */ }

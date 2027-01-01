@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "2494f736"
+    "commit": "d7582ea4"
   },
   "rules": [
     {
@@ -52639,11 +52639,6 @@
         },
         {
           "plugin": "spn-surface",
-          "path": "skills/language/SKILL.md",
-          "heading": "The rules this step holds"
-        },
-        {
-          "plugin": "spn-surface",
           "path": "skills/language/steps/design-language.md",
           "heading": "The rules this step holds"
         }
@@ -57739,7 +57734,13 @@
       "chapter": "02-constructs/02-support/03-surface/04-language/01-design-language.md",
       "heading": "Language contents",
       "decision": "DEC.SUPPORT.SURFACE.753",
-      "restated": []
+      "restated": [
+        {
+          "plugin": "spn-surface",
+          "path": "skills/language/SKILL.md",
+          "heading": "The rules this step holds"
+        }
+      ]
     },
     {
       "id": "RULE.SUPPORT.SURFACE.754",
@@ -57755,8 +57756,23 @@
       "restated": [
         {
           "plugin": "spn-surface",
+          "path": "refs/support/surface/site-patterns.md",
+          "heading": "The kinds of page, by level — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "refs/support/surface/site-patterns.md",
+          "heading": "The kinds of page, by level — 🔮"
+        },
+        {
+          "plugin": "spn-surface",
           "path": "skills/review/SKILL.md",
           "heading": "A partner's own kinds are read beside SaaS Plane's"
+        },
+        {
+          "plugin": "spn-surface",
+          "path": "skills/review/SKILL.md",
+          "heading": "The rules this step holds"
         }
       ]
     }

@@ -179,7 +179,9 @@ export function run(args: string[]): number {
   let plan: Plan;
   try { plan = JSON.parse(readFileSync(resolve(process.cwd(), file), "utf8")) as Plan; }
   catch (thrown) { throw new UsageFault(`reads \`${file}\` as no JSON: ${(thrown as Error).message}.`); }
-  const findings = planFindings(plan, readTemplates(resolve(process.cwd(), words.value("templates") ?? join(specsRoot(), "templates"))));
+  const advice: string[] = [];
+  const findings = planFindings(plan, readTemplates(resolve(process.cwd(), words.value("templates") ?? join(specsRoot(), "templates"))), advice);
+  for (const line of advice) console.log(`advice: ${line}`);
   if (findings.length) {
     for (const line of findings) console.log(line);
     console.log(`nothing written: the plan does not hold · ${findings.length} finding${findings.length === 1 ? "" : "s"} · exit 1`);

@@ -2596,7 +2596,7 @@
                 {
                   "part": "hero",
                   "kind": "INTRO_HERO",
-                  "job": "what Surface Web is, for whom, and the two ways in, beside the six layers it draws",
+                  "job": "what the design system is, for whom, and the ways in, beside the layers it draws",
                   "budget": {
                     "maxScreens": 1.4,
                     "slots": [
@@ -2622,7 +2622,7 @@
                 {
                   "part": "features",
                   "kind": "EXPLAIN_FEATURES",
-                  "job": "Base's layers, drawn as one screen",
+                  "job": "the layers of its core package, drawn as one screen",
                   "budget": {
                     "slots": [
                       "itemTitle",
@@ -2633,7 +2633,7 @@
                 {
                   "part": "doors",
                   "kind": "EXPLAIN_DOORS",
-                  "job": "the four packages beside Base, each a door",
+                  "job": "the packages beside the core one, each a door",
                   "budget": {
                     "items": {
                       "max": 4
@@ -2647,7 +2647,7 @@
                 {
                   "part": "features",
                   "kind": "EXPLAIN_FEATURES",
-                  "job": "states from data, the standard behind the names, and what a coding agent gets, a section each",
+                  "job": "what sets the design system apart, a section each",
                   "budget": {
                     "slots": [
                       "itemTitle",
@@ -2669,7 +2669,7 @@
                 {
                   "part": "doors",
                   "kind": "EXPLAIN_DOORS",
-                  "job": "where to start: Get started, Base and the sample apps",
+                  "job": "where to start: the first steps, the core package and the sample apps",
                   "budget": {
                     "items": {
                       "max": 3
@@ -2699,7 +2699,7 @@
                   "budget": {}
                 }
               ],
-              "why": "A builder deciding on Surface Web reads what it is and the problem it ends, sees its layers and packages, then picks a way in; the head stays within 0.6 screen so the problem starts in the first screen. Its section titles are claims of a page that leads, so the recipe reads the hero's words and every item's, and leaves the sections' titles to the page."
+              "why": "A builder deciding on a design system reads what it is and the problem it ends, sees its layers and packages, then picks a way in; the head stays within 0.6 screen so the problem starts in the first screen. Its section titles are claims of a page that leads, so the recipe reads the hero's words and every item's, and leaves the sections' titles to the page."
             },
             "SHOWCASE_OVERVIEW": {
               "pageKind": "DOCS_CATEGORY_INDEX",
@@ -2752,7 +2752,7 @@
                   "budget": {}
                 }
               ],
-              "why": "An overview is a list to choose from, each door shown as it draws: the site's Packages, Sample apps and Resource sites, a package's Home and a group's or a unit's Overview."
+              "why": "An overview is a list to choose from, each door shown as it draws: such as the packages, the samples, a package's home or the overview of a group or a unit."
             },
             "SHOWCASE_SAMPLE": {
               "pageKind": "DOCS_TOPIC",
