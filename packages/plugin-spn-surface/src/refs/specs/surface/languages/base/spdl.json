@@ -3327,8 +3327,7 @@
                   "hero",
                   "footer"
                 ],
-                "element": "HEADING",
-                "name": "BEFORE_DASH"
+                "element": "HEADING"
               },
               "words": {
                 "max": 4,
@@ -3344,7 +3343,7 @@
                 "max": 2
               },
               "clip": "NEVER",
-              "basis": "RULE.DEVEX.WORKSPACE.518 (05-pages.md): every heading a rail shows reads as a name of at most three words before its dash; four words warn, five or a sentence are refused, and a 'Name: sentence' heading is the same fault. So the words and characters are read on the name before ' — ' (warn past 3 words, refuse past 4), and the whole heading stands in one line at 1440 and two at 390. A heading with no dash is read whole."
+              "basis": "RULE.DEVEX.WORKSPACE.518 (05-pages.md): every heading is a short name with no dash, and never a sentence. It holds at most four words: four are warned and five or more are refused, and a 'Name: sentence' heading is the same fault. The whole heading is read, and it stands in one line at 1440 and two at 390."
             },
             "sectionLine": {
               "role": "DESCRIPTION",
