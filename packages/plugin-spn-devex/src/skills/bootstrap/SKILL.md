@@ -407,14 +407,14 @@ The acts run in 002, after 001 has made the product's repository. **Read that re
 
 ### Mounting Platform and its sign-in app
 
-**Platform mounts only in part by command today.** The packages, the mount lines and each module's own instructions exist. The wiring around identity and access has no command and no ready package. Say this to the partner before act 7, never after.
+**No command mounts Platform; its packages carry everything the mount needs.** The modules, the mount lines and the functions that build sign-in are all in the packages, and each package's own README holds the lines to write. Say this to the partner before act 7, never after.
 
 **In the service that act 7 wrote**, in this order:
 
 1. In `apps/<service>/`, `pnpm add @saasplane/module-server-iam-ts @saasplane/module-server-mdm-ts`. Identity and access needs master data beside it. Where pnpm reports a missing peer, such as `@saasplane/support-server-domain-ts`, add it the same way.
 2. In `apps/<service>/src/index.ts`, add one line each to `modules`: `{ moduleManager: new MDMRuntimeModuleManager() }` and `{ moduleManager: new IAMRuntimeModuleManager() }`, each imported from its package.
 3. Read `node_modules/@saasplane/module-server-iam-ts/README.md`, § Mount it and § Environment. It names every key: write each one empty in `apps/<service>/envs/local.env` for the partner to fill. On a machine, `<APP>_IAM_EDGE_DEBUG=true` with `<APP>_IAM_EDGE_ROUTE_DIR` stands in for the edge. Each other module of Platform is added the same way, from its own README.
-4. **Not possible by command yet.** The service that mounts identity and access must build `SPAuthProviderIAMIssuer` in its `<APP>AppManager.ts`, in place of the `SPAuthProviderDefault` the scaffold writes, with a handler that asks the mounted module. SaaS Plane's own apps also wire the platform provider there (`PlatformRuntimeModuleManager`, `preparePlatformAppConfig`). No command writes this, and no package ships a ready handler. Write it as a suggestion on the open workstream, and tell the partner that the service signs nobody in until it is done.
+4. In `<APP>AppManager.ts`, build sign-in from the functions `@saasplane/module-server-iam-ts` exports, in place of the `SPAuthProviderDefault` the scaffold writes: `prepareIAMAuthProvider(config)` is the auth provider, `prepareIAMEntryConfig(platformConfig.entry)` the entry config and `prepareIAMLimitProvider(moduleManagers)` the limit provider. `platformConfig` is `preparePlatformAppConfig(config)` of `@saasplane/support-server-domain-ts`, which reads the platform's own domain and names. The app manager stays the product's own and still writes its own `app` object. A service that reaches identity and access over the network takes the same names from `@saasplane/module-server-iam-ts/remote`. There, a service with a `PUBLIC` update must also replace `prepareDataReachScope`, as that README shows, or a visitor of the platform's own `www` could write. A rule of the product's own replaces one answer of `prepareIAMAuthProviderHandler()`, as the README shows. Until this is written, the service signs nobody in.
 5. Once the layers are up, `spnutils apps migrate up <service>` runs the migrations.
 
 **The sign-in app** is a web app of the product's own, never one installed whole:
@@ -422,7 +422,7 @@ The acts run in 002, after 001 has made the product's repository. **Read that re
 1. `spnutils apps scaffold kind app-web -u identity -c <XXXXW> --name "Identity" --categories PORTAL`
 2. In `apps/web-identity-ts/`, `pnpm add @saasplane/module-web-iam-ts @saasplane/support-web-ui-ts @saasplane/client-platform-api-ts`.
 3. Read `node_modules/@saasplane/module-web-iam-ts/README.md`, § Mount it. The sign-in routes are one set, `IAMPublicRoutes`, and only this app mounts it. The person's own pages are `IAM_WEB_UNITS`.
-4. **Not possible by command yet.** SaaS Plane's identity apps boot through `createSPWebApp` of `@saasplane/support-web-ui-ts`, and list what they mount in their own `utils/pages.ts`. The scaffold writes an app that boots another way, with its own `AppRouter.tsx`, and no command changes one into the other. Mounting the set in the scaffolded router has not been proved. Write it as a suggestion on the open workstream, and say so.
+4. The scaffold writes an app that boots on Support alone. Keep its files and their names, and change what they hold as `node_modules/@saasplane/support-web-ui-ts/README.md` § Boot an app through it shows: `index.tsx` takes its config from `preparePlatformWebAppConfig`, with `hasIdentity: false` in this app; `<CODE>AppManager.ts` builds its auth from `preparePlatformWebAuthProvider`; `AppRouter.tsx` is `preparePlatformAppRouter(…)` over what the app mounts; and `utils/pages.ts` lists each page with its address. Every other web app of the product boots the same way, without `hasIdentity`.
 5. In every other web app's `envs/local.env`, `VITE_AUTH_IDENTITY_URL` is the identity app's address. In the identity app it stays empty.
 
 `spnutils apps installed list` shows which of these packages the repository can reach.
