@@ -1,11 +1,11 @@
-// `checks/write-loop.ts` — after the agent writes a source file, Prettier, `spnutils apps lint` and the tests its key reaches
-// (`spnutils repo prove --node <package> --tier unit`, then `--tier component` — the CLI takes one tier at a time — or `--suite <file>` for a test file written) run in the
-// background, and the outcome comes back as one line (RULE.DEVEX.WORKSPACE.712, RULE.DEVEX.UTILS.542).
+// `checks/write-loop.ts` — after the agent writes a source file, Prettier, `spnutils apps lint` and the file's own tests
+// (`spnutils repo prove --suite <file>`) run in the background, one check at a time on the machine, and the outcome comes back
+// as one line (RULE.DEVEX.WORKSPACE.712, RULE.DEVEX.UTILS.542).
 //
 // Each case builds a throwaway TypeScript repository with a node in it and puts a stand-in `spnutils`
 // first on the PATH. The stand-in logs the call it got, so a case sees what ran, where, and whether
 // anything ran at all. The loop starts a detached worker, so a case waits for the outcome line.
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
@@ -114,8 +114,8 @@ console.log("\n=== a written file is checked, and the tests its key reaches run,
   const note = await outcome(top, first.session_id);
   ok("[MKT.HOOKS.96] the outcome comes back as one line naming the file and the result", typeof note === "string" && !note.includes("\n") && note.includes("pkg/src/app/tested.ts") && /passed/.test(note), String(note));
   const calls = logOf("with-tests");
-  ok("[MKT.HOOKS.95] it asked `apps lint` for the package and `repo prove --node <package> --tier unit` and `--tier component` (one tier each, as the CLI takes) for the tests whose key reaches the file, from the top",
-    calls.length === 3 && calls.every((call) => realpathSync(call.split("|")[0]) === top) && calls[0].split("|")[1] === "apps lint pkg" && calls[1].split("|")[1] === "repo prove --node pkg --tier unit" && calls[2].split("|")[1] === "repo prove --node pkg --tier component", JSON.stringify(calls));
+  ok("[MKT.HOOKS.95] it asked `apps lint` for the package and `repo prove --suite` for the file's own test, never the package's whole tier, from the top",
+    calls.length === 2 && calls.every((call) => realpathSync(call.split("|")[0]) === top) && calls[0].split("|")[1] === "apps lint pkg" && calls[1].split("|")[1] === "repo prove --suite pkg/tests/unit/app/tested.spec.ts", JSON.stringify(calls));
   ok("[MKT.HOOKS.96] the line is said once", writeLoopNote({ tool_name: "Write", hook_event_name: "PostToolUse", cwd: top, session_id: first.session_id, tool_input: { file_path: join(top, "pkg/README.md") } }, WORKER) === null);
 
   const testFile = repo("test-file");
@@ -136,7 +136,7 @@ console.log("\n=== a package that fails `apps lint` is reported in the one line,
   const note = await outcome(top, call.session_id);
   ok("[MKT.HOOKS.96] a failed `apps lint` is FAILED in the one line, naming the first line the tool said and the package it ran on",
     typeof note === "string" && !note.includes("\n") && /FAILED/.test(note) && note.includes("check (error TS2322: Type 'string' is not assignable to type 'number'.)") && note.includes("pkg/src/app/tested.ts"), String(note));
-  ok("[MKT.HOOKS.96] the line names the command that proves the tests, so the failure is rerun by hand", typeof note === "string" && note.includes("spnutils repo prove --node pkg --tier unit and spnutils repo prove --node pkg --tier component"), String(note));
+  ok("[MKT.HOOKS.96] the line names the command that proves the tests, so the failure is rerun by hand", typeof note === "string" && note.includes("spnutils repo prove --suite pkg/tests/unit/app/tested.spec.ts"), String(note));
   ok("[MKT.HOOKS.95] the failed check was asked for the package, from the top", logOf("check-fails")[0]?.split("|")[1] === "apps lint pkg", JSON.stringify(logOf("check-fails")));
 
   const old = repo("check-unknown");
@@ -165,7 +165,7 @@ console.log("\n=== a written file with a stale format says so, and a file that a
   await new Promise((done) => setTimeout(done, 600));
   ok("[MKT.HOOKS.95] a document starts nothing and says nothing", first === null && logOf("no-plan").length === 0);
   ok("[MKT.HOOKS.95] a source file outside any node asks nothing", planOfFile(none, join(none, "loose.ts")) === null);
-  ok("[MKT.HOOKS.95] a source file of a node asks for the node's tests by package name", JSON.stringify(planOfFile(none, join(none, "pkg/src/app/untested.ts"))) === JSON.stringify({ folder: "pkg", name: "pkg", mode: "node", tests: [] }));
+  ok("[MKT.HOOKS.95] a source file with no test of its own asks for the package's check alone", JSON.stringify(planOfFile(none, join(none, "pkg/src/app/untested.ts"))) === JSON.stringify({ folder: "pkg", tests: [] }));
   const edit = writeLoopNote({ ...payload(none, "pkg/src/app/tested.ts"), tool_name: "Bash", tool_input: { command: "ls" } }, WORKER);
   await new Promise((done) => setTimeout(done, 400));
   ok("[MKT.HOOKS.95] a call that writes no file starts nothing", edit === null && logOf("no-plan").length === 0);
@@ -186,6 +186,37 @@ console.log("\n=== a failing or missing prove says so, in one line");
   writeLoopNote(oldCall, WORKER);
   const oldNote = await outcome(old, oldCall.session_id);
   ok("[MKT.HOOKS.96] an installed spnutils with no `repo prove` is said so, and is no failure", typeof oldNote === "string" && oldNote.includes("no `repo prove` yet") && !/FAILED/.test(oldNote), String(oldNote));
+}
+
+console.log("\n=== one check runs at a time on the machine, and a newer save takes over what an older one was waiting for");
+{
+  const turn = join(process.env.SPN_WRITE_LOOP_HOME, "turn");
+  const settle = (ms) => new Promise((done) => setTimeout(done, ms));
+  const top = repo("turns");
+  fake("turns");
+  // This test holds the turn, so every worker waits.
+  writeFileSync(turn, String(process.pid), "utf8");
+  const session = `s${(counter += 1)}`;
+  const save = (file) => writeLoopNote({ ...payload(top, file), session_id: session }, WORKER);
+  for (let at = 0; at < 4; at += 1) save("pkg/src/app/untested.ts");
+  save("pkg/src/app/tested.ts");
+  await settle(1500);
+  ok("[MKT.HOOKS.95] while another check holds the turn, no save starts one", logOf("turns").length === 0, JSON.stringify(logOf("turns")));
+  rmSync(turn, { force: true });
+  const note = await outcome(top, session);
+  await settle(500);
+  const calls = logOf("turns").map((call) => call.split("|")[1]);
+  ok("[MKT.HOOKS.95] five saves of one package cost one typecheck, and the tested file's own test", JSON.stringify(calls) === JSON.stringify(["apps lint pkg", "repo prove --suite pkg/tests/unit/app/tested.spec.ts"]), JSON.stringify(calls));
+  ok("[MKT.HOOKS.96] only the save that ran says a line", typeof note === "string" && !note.includes("\n") && note.includes("tested.ts") && /passed/.test(note), String(note));
+
+  const left = repo("left-turn");
+  fake("left-turn");
+  writeFileSync(turn, "999999", "utf8");
+  const call = payload(left, "pkg/src/app/tested.ts");
+  writeLoopNote(call, WORKER);
+  ok("[MKT.HOOKS.95] the turn of a worker that no longer runs is free", /passed/.test(String(await outcome(left, call.session_id))));
+  await settle(200);
+  ok("[MKT.HOOKS.95] the turn is given back when a check ends", !existsSync(turn));
 }
 
 console.log(`\n${failed ? `${failed} of ${total} FAILED` : `all ${total} passed`}`);
