@@ -17,7 +17,7 @@ description: Design a page of a SaaS Plane app from the blocks of the design sys
       },
       {
         "path": "spn-foundation/docs/04-capabilities/02-support/03-surface/",
-        "seen": "b6c9aa6c"
+        "seen": "3555dd1c"
       }
     ]
   }
@@ -465,7 +465,7 @@ Move          New order      working: shown on the button · failed: the place s
 Missing       nothing. The page reads the device and lists LIST on a phone, and gives the table a place in the panel's footer for its paging
 ```
 
-**A page, a site's or an app's, is checked as a plan before any code** (RULE.SUPPORT.SURFACE.721). Write the page's plan as JSON beside the tree: its page kind, then each section in order with its `part`, its `unit` (and `isNew` with a `why` where no unit of its layer fits), its `items`, its predicted `screens` at 1440 px, what it `reads` (the names of its data in lower camel case, `[]` for none) and its `slots` (the words of each content slot, `{}` for none), and the head's predicted height as `head: { "1440": …, "390": … }`. Run `spn-surface plan check <plan.json>`, and fold each finding into the plan before the build starts. The build then starts from the plan: `spn-surface plan write <plan.json> --page <Name> --out <folder> --tests <folder>` writes the page's skeleton, its data wiring and its component test. Swap each section's body for the unit it names, and give each reader its contract call. The page is ready later only once a review run of it passes (RULE.SUPPORT.SURFACE.720).
+**A page, a site's or an app's, is checked as a plan before any code** (RULE.SUPPORT.SURFACE.721). Write the page's plan as JSON beside the tree: its page kind, then each section in order with its `part`, its `unit` (and `isNew` with a `why` where no unit of its layer fits), its `items`, its predicted `screens` at 1440 px, what it `reads` (the names of its data in lower camel case, `[]` for none) and its `slots` (the words of each content slot, `{}` for none), and the head's predicted height as `head: { "1440": …, "390": … }`. Run `spn-surface plan check <plan.json>`, and fold each finding into the plan before the build starts. A line it marks `advice` (a part left out or added, another order, a budget of items or screens passed) fails nothing (RULE.SUPPORT.SURFACE.754): keep the plan's choice where the page means it. The build then starts from the plan: `spn-surface plan write <plan.json> --page <Name> --out <folder> --tests <folder>` writes the page's skeleton, its data wiring and its component test. Swap each section's body for the unit it names, and give each reader its contract call. The page is ready later only once a review run of it passes (RULE.SUPPORT.SURFACE.720).
 
 ## 7. Draw it in Figma — only where the window holds the connector
 

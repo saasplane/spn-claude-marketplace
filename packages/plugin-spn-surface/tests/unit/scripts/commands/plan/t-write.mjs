@@ -73,7 +73,7 @@ console.log("=== plan write — a page from a plan that holds");
     still.code === 0 && text(join(app, "tests", "unit", "pricing-page.ct.spec.tsx")).includes("experimental-ct-react") && readdirSync(join(app, "src")).join() === "PricingPage.tsx", still.out);
 
   const bare = node("bare", "MODULE_WEB");
-  const bad = write({ kind: "MARKETING_HOME", sections: [{ part: "faq", unit: "DSFaqList", reads: [], slots: {} }] }, bare);
+  const bad = write({ kind: "MARKETING_HOME", sections: [{ part: "faq", unit: "", reads: [], slots: {} }] }, bare);
   ok(`${R} known-bad: a plan with a finding writes nothing`, bad.code === 1 && bad.out.includes("nothing written") && !existsSync(join(bare, "src")), bad.out);
   const lost = write(plan, node("server", "APP_SERVER"));
   ok(`${R} known-bad: a tests folder of no web node is refused`, lost.code !== 0 && lost.out.includes("tier is unknown"), lost.out);
