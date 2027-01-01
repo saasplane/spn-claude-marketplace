@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "b76f86e1"
+    "commit": "069d9bd3"
   },
   "rules": [
     {
@@ -2974,7 +2974,7 @@
       "class": "checked",
       "sentence": "A change reviewer reads each patch once, in the background, and reports to a file",
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
-      "heading": "Write properly",
+      "heading": "One reader for each patch",
       "decision": null,
       "restated": []
     },
@@ -3910,7 +3910,7 @@
       "class": "stated in a skill",
       "sentence": null,
       "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
-      "heading": "Write properly",
+      "heading": "One reader for each patch",
       "decision": null,
       "restated": [
         {
@@ -3992,6 +3992,25 @@
       "heading": "Chat blocks",
       "decision": null,
       "restated": []
+    },
+    {
+      "id": "RULE.DEVEX.AGENT.261",
+      "level": "MUST",
+      "params": {
+        "check": "commit-verify"
+      },
+      "class": "checked",
+      "sentence": "Every file a commit carries is verified before the commit, however it was written",
+      "chapter": "04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
+      "heading": "Verify each commit",
+      "decision": null,
+      "restated": [
+        {
+          "plugin": "spn-devex",
+          "path": "refs/devex/agent/review-gates.md",
+          "heading": "Write: the kind's card, three notes, the verify step, one reader"
+        }
+      ]
     },
     {
       "id": "RULE.DEVEX.FUNCTION.007",

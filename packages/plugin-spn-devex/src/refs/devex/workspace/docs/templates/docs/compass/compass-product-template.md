@@ -8,7 +8,7 @@
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/04-docs/templates/docs/compass/compass-product-template.md",
         "section": null,
-        "seen": "ddce7d2a"
+        "seen": "3b0b9677"
       }
     ]
   },

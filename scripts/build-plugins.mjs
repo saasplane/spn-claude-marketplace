@@ -9,7 +9,7 @@
 //     node scripts/build-plugins.mjs --watch    rebuild on every source edit, and keep running
 //
 // FOR EACH PLUGIN: `src/scripts/cli.ts` → `src/dist/cli.mjs` (skipped where a plugin ships no
-// `cli.ts` — spn-infra has none today), and every `src/scripts/events/*.ts` → `src/dist/events/*.mjs`
+// `cli.ts` — spn-infra has none today), `src/scripts/checker.ts` → `src/dist/checker.mjs` where a plugin ships one, and every `src/scripts/events/*.ts` → `src/dist/events/*.mjs`
 // — the files `hooks.json` names directly, which a hook reaches without going through the command
 // dispatcher at all. Bundled with esbuild: `bundle: true`, `platform: 'node'`, `format: 'esm'`,
 // `target: 'node22'`. A relative import of `plugin-support-lib` is a real file on disk, so esbuild
@@ -95,12 +95,15 @@ const PLUGINS = named.length > 0 ? named : ALL_PLUGINS;
 function isFile(path) { try { return statSync(path).isFile(); } catch { return false; } }
 function isDir(path) { try { return statSync(path).isDirectory(); } catch { return false; } }
 
-/** `{ outName: absoluteSourcePath }` — `cli` (if the plugin ships one), every one-word `commands/<file>`, every `commands/<group>/<file>`, and every `events/<name>`. */
+/** `{ outName: absoluteSourcePath }` — `cli` and `checker` (where the plugin ships one), every one-word `commands/<file>`, every `commands/<group>/<file>`, and every `events/<name>`. */
 function entriesOf(pluginDir) {
   const scripts = join(pluginDir, "src", "scripts");
   const entries = {};
   const cli = join(scripts, "cli.ts");
   if (isFile(cli)) entries.cli = cli;
+  // THE CHECKER is the door the verify step of spn-devex opens in a neighbour plugin: `scripts/checker.ts` ships as `dist/checker.mjs`.
+  const checker = join(scripts, "checker.ts");
+  if (isFile(checker)) entries.checker = checker;
   const commandsDir = join(scripts, "commands");
   if (isDir(commandsDir)) {
     // A ONE-WORD COMMAND is a file directly under `commands/` (`spn-devex check`): it ships as `dist/commands/<name>.mjs` beside the groups' folders.

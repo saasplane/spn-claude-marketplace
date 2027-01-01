@@ -168,7 +168,8 @@ export function keptOf(text: string, template: Template): string[] {
     const left = [...new Set(line.match(SLOT) ?? [])].filter((one) => template.slots.includes(one) && (one.includes(" ") || prose.includes(one)));
     return [
       ...left.map((one) => `${at + 1}: still holds the template's ${one}; write what goes there`),
-      ...own.filter((one) => line.includes(one)).map((one) => `${at + 1}: still holds ${one} of the template's own head; take it out`),
+      // A page about templates names the words of a head in code, so only one left standing in the page itself is a leftover.
+      ...own.filter((one) => prose.includes(one)).map((one) => `${at + 1}: still holds ${one} of the template's own head; take it out`),
     ];
   });
 }

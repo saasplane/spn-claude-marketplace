@@ -433,7 +433,10 @@ export function nameFault(kind: FileKind, path: string, text?: string): string |
   const listed = [...text.matchAll(LISTED)].flatMap((one) => one[1].split(",").map((name) => name.trim().split(/\s+as\s+/).pop() as string)).filter(Boolean);
   const names = [...declared.map((one) => one.name), ...listed];
   if (!names.length) return null;
-  if (/[A-Z]/.test(stem)) return names.includes(stem) ? null : `it exports no \`${stem}\`, and a single export names its file exactly`;
+  if (/[A-Z]/.test(stem)) {
+    if (names.includes(stem)) return null;
+    return names.length === 1 ? `it exports no \`${stem}\`, and a single export names its file exactly` : `none of its exports is \`${stem}\`, and a file of several exports has a kebab-case name`;
+  }
   const values = declared.filter((one) => one.kind === "class" || one.kind === "function" || one.kind === "const");
   return values.length === 1 && values[0].kind === "class" ? `its one export is the class \`${values[0].name}\`, so the file is \`${values[0].name}.ts\`` : null;
 }

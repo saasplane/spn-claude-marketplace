@@ -27,10 +27,13 @@ export function findings(before: string, after: string): string[] {
     .map((one) => `the exclude \`${one.entry}\` carries no comment giving its reason`);
 }
 
-/** The verdict for one write, given its resulting text. Called by the tests subject. */
-export function verdict(path: string, source: string | null, _added: string | null): Verdict {
+/**
+ * The verdict for one write, given its resulting text. Called by the tests subject. `before` is the text the change started from; left out,
+ * it is the file on disk, which a write has not reached yet.
+ */
+export function verdict(path: string, source: string | null, _added: string | null, before: string | null | undefined = read(path)): Verdict {
   if (source === null || !watched(path)) return null;
-  const found = findings(read(path) ?? "", source);
+  const found = findings(before ?? "", source);
   if (!found.length) return null;
   return {
     deny: `A coverage exclude says why — ${basename(path)}:\n` +

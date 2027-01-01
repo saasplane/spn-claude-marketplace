@@ -6,7 +6,7 @@
 //   { ts, window, work, step, event, kind?, path?, outcome?, ms?, thing? }
 //
 // THE EVENTS BY STEP. read: kind-card, cited, reread, shown-file-uncited. discuss: marked, card-raised, panel-verdict, reply, file-change-table, decided-without-anchor, uncited-claim.
-// write: note, commit, review, fixed. prove: command-timing (a command's p50 and p95, lib/command-timing.ts), proof, ready-claimed, ready-refused, act-refused, push, pr-open, merge, release, serve-start, serve-stop, install.
+// write: note, verify (a commit's files: ok, noted, refused or not-checked), commit, review, fixed. prove: command-timing (a command's p50 and p95, lib/command-timing.ts), proof, ready-claimed, ready-refused, act-refused, push, pr-open, merge, release, serve-start, serve-stop, install.
 //
 // ONE FILE FOR EACH WRITER. `hooks.jsonl` is high volume and `loop.jsonl` is rare, so a merged file would rotate the rare lines away
 // first. They share one envelope (`ts`, `window`, `work`, `step`) and `debug loop show` joins them by work or step.
@@ -15,7 +15,7 @@
 // reading in the Insights dataset is the durable history. It writes only while telemetry is on, and never throws.
 // AN ESCAPE comes only from `workstream correction write --step`, never from a guess.
 //
-//   called by: checks/file-kind.ts, events/closed.ts, events/stop.ts, events/pretooluse.ts, commands/workstream/correction.ts, lib/command-timing.ts
+//   called by: checks/file-kind.ts, checks/commit-verify.ts, events/closed.ts, events/stop.ts, events/pretooluse.ts, commands/workstream/correction.ts, lib/command-timing.ts
 
 import { appendFileSync, renameSync, statSync } from "node:fs";
 import { join } from "node:path";

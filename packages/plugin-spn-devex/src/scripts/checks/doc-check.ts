@@ -1370,13 +1370,15 @@ export function rows(text: string): [Finding[], Metrics] {
       out.push(...supersession(rid, body.join(" ").replace(/[*`]/g, " "), cells.slice(1).join(" ")));
     if (YOU.test(body.join(" ").replace(YOU_AS_TERM, " ")))
       out.push(["RULE", `row ${rid} says *you* — a record is never warmed (RULE.DEVEX.WORKSPACE.106 § Rows; 04-discipline § Voice discipline)`]);
-    for (const cell of body)
-      for (const [sent, n] of sentences(cell.replace(/[*`]/g, ""))) {
-        sents.push([sent, n]);
+    for (const cell of body) {
+      const own = cell.replace(/[*`]/g, "");
+      sents.push(...sentences(own));
+      // WORDS A ROW QUOTES ARE THE SPEAKER'S: a quotation is kept whole, so it counts as one word of the row's own sentence.
+      for (const [sent, n] of sentences(own.replace(/"[^"]*"|“[^”]*”/g, "“quoted”")))
         if (n > ROW_LONG)
           out.push(["RULE", `row ${rid}: a sentence of ${n} words, "${opening(sent)}" — a row states ` +
             `one clause a sentence, none past twenty-five (RULE.DEVEX.WORKSPACE.106 § Rows) · split it`]);
-      }
+    }
   }
   return [out, measure(sents, "register")];
 }
@@ -1545,7 +1547,7 @@ function holdsOwnCopy(path: string, text: string, fragment: boolean): boolean {
  * path and its prose are still read, and its markup is not. Such a page under a workstream's
  * `closed/` folder is not read at all, and neither is a page's bundled copy.
  */
-export function check(path: string, text: string, fragment = false): Finding[] {
+export function check(path: string, text: string, fragment = false, whole = text): Finding[] {
   // A bundled copy carries its page's styles inside it, to be published. Its page is what is read.
   if (path.endsWith(BUNDLED_SUFFIX)) return [];
   const isHtml = path.endsWith(".html");
@@ -1610,9 +1612,9 @@ export function check(path: string, text: string, fragment = false): Finding[] {
   const fit = isHtml ? fitKind(path) : (isSeatFile(path) ? "seat" : null);
   const judged = !(isHtml && (inClosedWorkstream(path) || exemptWorkstream(path)));
   // The hook scores what it was handed, so a fragment gets the same block and figure hints as a whole page (RULE.DEVEX.WORKSPACE.833).
-  if (fit && judged) out.push(...blockFit(text, isHtml, fit));
+  if (fit && judged) out.push(...blockFit(text, isHtml, fit, whole));
   // A mermaid fence is refused wherever a markdown page holds one, and a site's content page is read for its spellings as a seat file is (RULE.DEVEX.WORKSPACE.626, 628).
-  if (!isHtml && path.endsWith(".md") && !fit) out.push(...spellingFindings(text, /(?:^|[\\/])content[\\/][^\\/]+[\\/]pages[\\/]/.test(path)));
+  if (!isHtml && path.endsWith(".md") && !fit) out.push(...spellingFindings(whole, /(?:^|[\\/])content[\\/][^\\/]+[\\/]pages[\\/]/.test(path)));
   if (!isHtml && fit && judged) out.push(...tableHintsOf(text).map((message): Finding => ["SOFT", message]));
   // A command a page shows is one the command line accepts today (RULE.DEVEX.WORKSPACE.557).
   if ((fit || (isHtml && inPocket(path))) && judged) out.push(...shownCommandFindings(text).map((message): Finding => ["SOFT", message]));
@@ -1965,6 +1967,22 @@ const UNREAD: Record<string, string> = {
   copy: "put here by a copy or a move, so its bytes are only on disk",
 };
 
+/**
+ * The findings of one written file, or null where nothing here reads it. `text` is the whole page, or the replacement alone with `fragment`.
+ * The write check and the verify step before a commit both ask here. `whole` is the page a fragment stands in, where the caller holds it: a block
+ * opens and closes on lines far apart, so its spelling is read from the whole page.
+ */
+export function findingsFor(path: string, text: string, fragment: boolean, whole = text): Finding[] | null {
+  // A write into a plugin's source or tests is judged for a workstream's name, as the book is.
+  const named: Finding[] = inPluginSource(path) ? pluginNameFaults(text, path).map((f) => ["RULE", f] as Finding) : [];
+  if (!watched(path)) return named.length ? named : null;
+  if (!text && !whole && !structural(path).length && !named.length) return null;
+  return [...check(path, text, fragment, whole), ...named];
+}
+
+/** Whether a finding is one the write is refused for: a page that links a version of the styles nobody cut loads none. */
+export const refuses = ([, message]: Finding): boolean => message.includes(UNCUT);
+
 export function checkDoc(payload: Payload): Verdict {
   const supplied = payload.tool_input ?? {};
   const path = supplied.file_path ?? "";
@@ -1977,16 +1995,10 @@ export function checkDoc(payload: Payload): Verdict {
     // A BUILT SITE'S DATA FILE IS READ AS A SITE (RULES 622, 633 to 637): the file being written stands in for the one on disk.
     found = siteFindings(site, typeof supplied.content === "string" ? { file: path, text: supplied.content } : null);
   } else if (path) {
-    const text = supplied.content || supplied.new_string || "";
-    // A write into a plugin's source or tests is judged for a workstream's name, as the book is.
-    const named: Finding[] = inPluginSource(path) ? pluginNameFaults(text, path).map((f) => ["RULE", f] as Finding) : [];
-    if (!watched(path)) { if (!named.length) return null; }
     fragment = supplied.content === undefined && supplied.new_string !== undefined;
-    if (watched(path)) {
-      if (!text && !structural(path).length && !named.length) return null;
-      found = check(path, text, fragment);
-    }
-    found.push(...named);
+    const read = findingsFor(path, supplied.content || supplied.new_string || "", fragment);
+    if (read === null) return null;
+    found = read;
   } else {
     const writes = bashWrites(supplied.command ?? "").filter((w) => watched(w[0]));
     if (!writes.length) return null;
@@ -2024,7 +2036,7 @@ export function checkDoc(payload: Payload): Verdict {
     "a site holds).";
   // THE ONE FINDING THIS HOOK REFUSES A WRITE FOR. A page that links a version nobody cut loads no
   // styles at all, and every other finding here is advice about a page a reader can still open.
-  const uncut = found.filter(([, message]) => message.includes(UNCUT));
+  const uncut = found.filter(refuses);
   if (uncut.length)
     return { deny: `Denied: ${uncut.map(([, message]) => message).join(" · ")}`, note };
   return { note };

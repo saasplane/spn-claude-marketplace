@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 // RESTATES: `plugin-spn-infra/src/refs/support/infra/README.md` § provider strings live only inside a cloud entry. The ref governs.
 //
-// Refuse a provider's own spelling in a declaration, outside the two places that sanction it.
+// Refuse a provider's own spelling in a declaration, outside the places that sanction it.
 //
 // **THE COORDINATES STAY PORTABLE ONLY BECAUSE NO PROVIDER'S SPELLING BECOMES ONE.** A region name
 // and an instance class are a provider's words. Written into a declaration they bind the estate to
 // that provider at a level the model does not admit, and the binding is invisible until somebody
 // tries the second cloud.
 //
-// **TWO HOMES ARE SANCTIONED AND BOTH ARE BLANKED BEFORE THE SEARCH**: a cloud entry's `region`
-// mapping, and a profile's capacity keys. What remains after blanking is a provider string with no
+// **EACH SANCTIONED HOME IS BLANKED BEFORE THE SEARCH**: a cloud entry's `region` mapping, the
+// address of its sign-in `portal`, and a profile's capacity keys. What remains after blanking is a provider string with no
 // home, which is the finding. Searching the raw text instead would refuse the declaration's own
 // correct use of the same words — and a rule that refuses correct files is a rule people turn off.
 //
@@ -30,13 +30,14 @@ export type ProviderStrings = {
 };
 
 /**
- * The two places a declaration is allowed to spell a provider's own words.
+ * The places a declaration is allowed to spell a provider's own words.
  *
  * Blanked before the search, so what remains is a provider string with no home. This is the
  * declaration's grammar rather than any cloud's, which is why it lives with the rule.
  */
 const SANCTIONED = [
   /"region"\s*:\s*"[a-z0-9-]+"/g,
+  /"portal"\s*:\s*"https:\/\/[^"]*"/g,
   /"(database|cache|queue|compute)"\s*:\s*"[^"]*"/g,
 ];
 

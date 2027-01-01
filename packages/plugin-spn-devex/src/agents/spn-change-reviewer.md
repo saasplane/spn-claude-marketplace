@@ -12,7 +12,7 @@ tools: Read, Bash, Grep, Glob
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
         "section": "Write properly",
-        "seen": "cc5bed14"
+        "seen": "490111c3"
       }
     ],
     "decisions": [],

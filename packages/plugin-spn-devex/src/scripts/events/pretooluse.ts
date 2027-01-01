@@ -84,6 +84,7 @@ import { applies as signatureApplies, checkSignature } from "../checks/signature
 import { applies as shellRefusalsApplies, checkShellRefusals } from "../checks/shell-refusals.ts";
 import { applies as helperTemplateApplies, checkHelperTemplate } from "../checks/helper-template.ts";
 import { applies as commitStagedApplies, checkCommitStaged } from "../checks/commit-staged.ts";
+import { applies as commitVerifyApplies, checkCommitVerify } from "../checks/commit-verify.ts";
 import { checkAgentModel, launchDefaultModel, launchOrderModel } from "../checks/agent-model.ts";
 import { applies as workstreamOpenApplies, checkWorkstreamOpen } from "../checks/workstream-open.ts";
 import { applies as memoryLessonApplies, checkMemoryLesson } from "../checks/memory-lesson.ts";
@@ -251,6 +252,9 @@ const CHECKS: Check[] = [
   // LAST, BECAUSE IT IS THE ONLY ONE THAT READS A DOCS TREE. Its fast path is a substring of the
   // path, so an edit outside any `src/` pays that and stops; an edit inside one reads a single face.
   { name: { group: "mirror", action: "mirror" }, run: checkMirror, needs: ["file_path"], applies: (path) => mirrorApplies(path) },
+  // THE VERIFY STEP RUNS LAST: it reads the files a commit carries in a process of its own, so a commit another check refuses never pays for it.
+  { name: { group: "commit-verify", action: "commit-verify" }, run: checkCommitVerify, needs: ["command"],
+    applies: (path, command) => commitVerifyApplies(path, command) },
 ];
 
 const REGEN_HINT =

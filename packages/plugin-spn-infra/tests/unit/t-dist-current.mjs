@@ -10,7 +10,7 @@ import { staleness } from "../../../plugin-support-lib/tests/helpers/staleness.m
 
 const PLUGIN = join(import.meta.dirname, "..", "..");
 const SUPPORT_LIB = join(PLUGIN, "..", "plugin-support-lib");
-const BUNDLES = [join(PLUGIN, "src", "dist", "events", "pretooluse.mjs")];
+const BUNDLES = [join(PLUGIN, "src", "dist", "events", "pretooluse.mjs"), join(PLUGIN, "src", "dist", "checker.mjs")];
 
 let total = 0, failed = 0;
 const ok = (label, condition, detail = "") => {

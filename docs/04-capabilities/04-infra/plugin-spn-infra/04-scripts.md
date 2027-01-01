@@ -38,10 +38,11 @@ Each rule carries its own name, so a refusal says which law it read rather than 
 | --- | --- | --- |
 | The dispatcher | `src/scripts/events/pretooluse.ts` | reads the event, asks each subject in order, and stops at the first denial |
 | The gate | `src/scripts/checks/subjects.ts` | the subject names, the cloud discovery, and the text a call would add |
+| The door for changed files | `src/scripts/checker.ts` | every subject apart from the rendering on the lines a change adds, and `secrets` for a file of any kind; the verify step of spn-devex asks it |
 | The rule shape and the sentence every refusal quotes | `src/scripts/lib/laws/law.ts` | what a rule is, and the one sentence pointing a refused reader at the laws card |
 | Secret material, at any path | `src/scripts/lib/laws/no-secrets.ts` | an ARN, an access key id, private key material, and a credential-named key holding a literal — the one sanctioned exception is the placeholder account `000000000000`, and only inside a `*.tftest.hcl` file |
 | A pinned account | `src/scripts/lib/laws/no-pinned-account-id.ts` | a key spelled as an account identifier assigned a value of the right shape |
-| A provider string with no home | `src/scripts/lib/laws/provider-strings-only-in-cloud-entry.ts` | the judgement, plus the two sanctioned homes it blanks before searching |
+| A provider string with no home | `src/scripts/lib/laws/provider-strings-only-in-cloud-entry.ts` | the judgement, plus the sanctioned homes it blanks before searching |
 | A hand edit to built output | `src/scripts/lib/laws/no-edits-to-built-output.ts` | the one rule that decides on the path alone |
 | A test file in the wrong tier folder | `src/scripts/lib/test-file-outside-tier-folder.ts` | refuses a case filed under a tier folder its extension does not belong to, the same defect `spnutils infra test` refuses at run time, caught here first |
 | A harness that re-checks the manifest | `src/scripts/lib/harness-reimplements-manifest-identity.ts` | warns, never refuses, on an embedded Python heredoc reading a manifest file `infra validate` already checks |

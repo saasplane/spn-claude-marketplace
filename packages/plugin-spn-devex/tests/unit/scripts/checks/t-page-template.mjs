@@ -63,6 +63,7 @@ ok("a heading the page lacks is named once, and may be left out where the instru
 ok("a placeholder left is named with its line", said(conceptPath, `${concept}\n{The one idea the rest unpacks}\n`).some((m) => /:37: still holds the template's \{The one idea/.test(m)), said(conceptPath, `${concept}\n{The one idea the rest unpacks}\n`).join("\n"));
 ok("a brace of the page's own, in prose or in code, is not one", said(conceptPath, `${concept}\nCall \`/orders/{id}\` or \`{link}\`.\n\n\`\`\`json\n{ "name": "{link}" }\n\`\`\`\n`).length === 0);
 ok("what is kept of the template's head is named", said(conceptPath, `<!-- spn:doc { "id": "template-concept", "isTemplate": true } -->\n${concept}`).length === 2);
+ok("a page that names a word of the head in code keeps nothing of it", said(conceptPath, `${concept}\nA template sets \`"isTemplate": true\` in its head.\n`).length === 0, said(conceptPath, `${concept}\nA template sets \`"isTemplate": true\` in its head.\n`).join("\n"));
 const guidePath = put("data/datasets/guides/records/guide-task/a-guide/body.md", "");
 ok("a page several templates serve is read against the nearest", said(guidePath, "## Who must read this\n\nx\n\n## What changes\n\nx\n\n## How to move\n\nx\n\n## Result\n\nx\n\n## Related\n\nx\n").length === 0);
 

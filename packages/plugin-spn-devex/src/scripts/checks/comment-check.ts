@@ -56,6 +56,8 @@
 // is present truth; `previously` only where it names a former state. Each narrowing is marked below
 // with the sentence that would otherwise be refused.
 
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { emit, readPayload, runAlone, type Payload, type Verdict } from "../lib/payload.ts";
 
 /** The `src/` of a node, in the language this standard is rendered for. */
@@ -65,6 +67,20 @@ export function applies(path: string): boolean {
   if (!path.includes("/src/")) return false;
   for (const outside of ["/node_modules/", "/dist/", "/out-tsc/", "/contract/validators/", "/generated/", "/hooks/"])
     if (path.includes(outside)) return false;
+  return true;
+}
+
+/**
+ * Whether the package a file is in publishes its exports. An application does not: nobody imports it, so finding 4 has no reader to speak for
+ * there. A module an application holds has a manifest and no `package.json`, and it is the application's. A file in no package is read as
+ * published, as a package's own source is.
+ */
+export function publishes(path: string): boolean {
+  for (let at = dirname(path); at !== dirname(at); at = dirname(at)) {
+    const manifest = join(at, "spn.apps.kind.json");
+    if (!existsSync(manifest) || !existsSync(join(at, "package.json"))) continue;
+    try { return !/^APP_/.test(String((JSON.parse(readFileSync(manifest, "utf8")) as { mtype?: unknown }).mtype)); } catch { return true; }
+  }
   return true;
 }
 
@@ -80,6 +96,8 @@ export type Block = {
   subject: string;
   /** 1-based, within the fragment, so a message can name where. */
   line: number;
+  /** 1-based, the comment's last line. */
+  end: number;
   /** Whether a JSDoc block sits between this comment and the code — which makes it a section label. */
   labels: boolean;
 };
@@ -111,7 +129,7 @@ export function blocks(fragment: string): Block[] {
         index += 1;
       }
       index += 1;
-      found.push({ text: text.join(" ").trim(), jsdoc: true, subject: nextCode(lines, index), line: start + 1, labels: false });
+      found.push({ text: text.join(" ").trim(), jsdoc: true, subject: nextCode(lines, index), line: start + 1, end: Math.min(index, lines.length), labels: false });
       continue;
     }
 
@@ -123,7 +141,7 @@ export function blocks(fragment: string): Block[] {
         index += 1;
       }
       found.push({
-        text: text.join(" ").trim(), jsdoc: false, subject: nextCode(lines, index), line: start + 1,
+        text: text.join(" ").trim(), jsdoc: false, subject: nextCode(lines, index), line: start + 1, end: index,
         // A `//` GROUP WITH A JSDoc BLOCK UNDER IT DESCRIBES NOTHING — the JSDoc does. It is the
         // divider over a run of declarations, and `// Email provider configs` above seven of them
         // is the shape. Reading it as the next declaration's description refuses a file's only
@@ -318,10 +336,13 @@ export function sentences(text: string): number {
 
 const WHERE = "07-comments/README.md, The check, and what each finding costs";
 
-export function findings(fragment: string): Array<{ deny: boolean; message: string }> {
-  const out: Array<{ deny: boolean; message: string }> = [];
+/** What a comment breaks, with its first and last line in the text, so a caller that holds a change can tell a touched comment from an old one. */
+export type CommentFinding = { deny: boolean; message: string; line: number; end: number };
+
+export function findings(fragment: string, isPublished = true): CommentFinding[] {
+  const out: CommentFinding[] = [];
   for (const one of oldNames(fragment))
-    out.push({ deny: true, message:
+    out.push({ deny: true, line: one.line, end: one.line, message:
       `Line ${one.line} — an old name kept beside the new one: ${one.what}. A rename changes every ` +
       `place at once, so delete the old name and update its callers (${WHERE}, and the no-legacy rule).` });
 
@@ -329,13 +350,13 @@ export function findings(fragment: string): Array<{ deny: boolean; message: stri
     if (!block.text) continue;
 
     if (DEPRECATED.test(block.text))
-      out.push({ deny: true, message:
+      out.push({ deny: true, line: block.line, end: block.end, message:
         `Line ${block.line} — a \`@deprecated\` tag keeps an old name alive. A rename changes every ` +
         `place at once, so delete the old name and update its callers (${WHERE}, and the no-legacy rule).` });
 
     for (const [pattern, name] of HISTORY)
       if (pattern.test(block.text)) {
-        out.push({ deny: true, message:
+        out.push({ deny: true, line: block.line, end: block.end, message:
           `Line ${block.line} — a history word (\`${name}\`). A comment states current truth; what ` +
           `the code was is in the history, and a reader who needs it runs \`git log\`. Say what is ` +
           `true now, or delete the line (${WHERE}, finding 1).` });
@@ -344,7 +365,7 @@ export function findings(fragment: string): Array<{ deny: boolean; message: stri
 
     for (const hedge of HEDGES)
       if (hedge.test(block.text)) {
-        out.push({ deny: true, message:
+        out.push({ deny: true, line: block.line, end: block.end, message:
           `Line ${block.line} — a guess. A published hedge reads as a fact to everybody who did not ` +
           `write it. Rule 4 says leave it blank and flag it rather than publish a guess: find out, ` +
           `or say plainly that it is unverified and who would know (${WHERE}, finding 6).` });
@@ -352,9 +373,9 @@ export function findings(fragment: string): Array<{ deny: boolean; message: stri
       }
 
     if (!block.jsdoc) {
-      if (EXPORTED.test(block.subject) && !REEXPORT.test(block.subject) && !block.labels
+      if (isPublished && EXPORTED.test(block.subject) && !REEXPORT.test(block.subject) && !block.labels
           && !DIRECTIVE.test(block.text) && !BANNER.test(block.text) && describes(block.text))
-        out.push({ deny: true, message:
+        out.push({ deny: true, line: block.line, end: block.end, message:
           `Line ${block.line} — a line comment where a doc comment is required. \`${block.subject.slice(0, 60)}\` ` +
           `is published, and the harvester reads \`/** … */\` and nothing else — so this description ` +
           `never reaches the symbol index, the generated client or an agent's tool definition. Make ` +
@@ -365,7 +386,7 @@ export function findings(fragment: string): Array<{ deny: boolean; message: stri
           && words.length >= ENOUGH_WORDS && words.length <= SHORT_ENOUGH) {
         const declared = identifierWords(block.subject);
         if (words.every((word) => declared.has(word)))
-          out.push({ deny: true, message:
+          out.push({ deny: true, line: block.line, end: block.end, message:
             `Line ${block.line} — the comment repeats its own line. \`${block.subject.slice(0, 60)}\` ` +
             `already says this, so the comment costs a reader a line and teaches them to skim the ` +
             `next one. Delete it, or say the thing the code cannot — an ordering, an invariant, a ` +
@@ -374,7 +395,7 @@ export function findings(fragment: string): Array<{ deny: boolean; message: stri
 
       const count = sentences(block.text);
       if (count > MOST_SENTENCES)
-        out.push({ deny: false, message:
+        out.push({ deny: false, line: block.line, end: block.end, message:
           `Line ${block.line} — a rationale of ${count} sentences. Past three it has become a design ` +
           `note, and its reader is somebody looking for the design rather than somebody who happened ` +
           `to open this file. It belongs in the capability mirror that governs this folder, or as a ` +
@@ -393,7 +414,7 @@ export function checkComments(payload: Payload): Verdict {
   const fragment = supplied.content ?? supplied.new_string ?? "";
   if (!fragment) return null;
 
-  const found = findings(fragment);
+  const found = findings(fragment, publishes(supplied.file_path ?? ""));
   if (!found.length) return null;
 
   const refusals = found.filter((one) => one.deny);

@@ -76,10 +76,10 @@ export function overviewNote(body: string, pageDomains: string[]): string {
 
 const plain = (line: string): string => line.trim().replace(/^(?:[-*+>]|\d+[.)])\s+/, "").replace(/\s+/g, " ").toLowerCase();
 
-/** The lines of a page that stand word for word in a sample, with their line numbers: lines of eight words or more, the sample's comments left out. */
+/** The lines of a page that stand word for word in a sample, with their line numbers: lines of eight words or more, the sample's comments and the rules under its tables' heads left out. */
 export function copiedLines(text: string, sample: string): { line: number; text: string }[] {
   // A table's head row is the shape of the page and not its words, so a page may hold the same one.
   const headRows = new Set(sample.split("\n").flatMap((line, at, all) => (/^\s*\|[\s:|-]+\|\s*$/.test(all[at + 1] ?? "") ? [plain(line)] : [])));
-  const held = new Set(sample.replace(/<!--[\s\S]*?-->/g, "").split("\n").map(plain).filter((one) => one.split(" ").length >= COPIED_WORDS && !headRows.has(one)));
+  const held = new Set(sample.replace(/<!--[\s\S]*?-->/g, "").split("\n").map(plain).filter((one) => /\p{L}/u.test(one) && one.split(" ").length >= COPIED_WORDS && !headRows.has(one)));
   return text.split("\n").flatMap((raw, at) => (held.has(plain(raw)) ? [{ line: at + 1, text: raw.trim() }] : []));
 }
