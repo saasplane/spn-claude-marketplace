@@ -138,6 +138,15 @@ console.log("\n=== only what the change brings");
   ok(`${BROUGHT} red: a comment left from before that names it is noted`, told(stale).includes("stale-comment"), told(stale));
 }
 
+{
+  const REGISTER = "docs/registers/decisions.md";
+  const ruling = (id) => `| DEC.SUPPORT.EVENTS.${id} | A row ${"that runs on past any length a reader holds in mind ".repeat(3)}ends here |\n`;
+  const TABLE = `# A register\n\n| id | ruling |\n| --- | --- |\n${ruling("098")}`;
+  const repo = repository("second", { [REGISTER]: TABLE });
+  const found = row(await staged(repo, { [REGISTER]: `${TABLE}${ruling("099")}` }), REGISTER);
+  ok(`${BROUGHT} red: a second fault of the same words as an old one is named, and the old one is not`, told(found).includes("EVENTS.099") && !told(found).includes("EVENTS.098"), told(found));
+}
+
 console.log("\n=== a checker that fails, one that is slow, and one that is off");
 {
   const repo = repository("given", { ".claude/settings.json": '{"enabledPlugins":{"spn-a@x":true,"spn-b@x":false}}' });

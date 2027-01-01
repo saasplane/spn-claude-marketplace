@@ -56,6 +56,7 @@ one("a region as a cloud entry's own value", { input: { file_path: EST, content:
 one("an instance class outside a capacity key", { input: { file_path: EST, content: '{"note": "db.r6g.large"}' }, expect: "deny", says: "instance class" });
 one("an instance class as a capacity value", { input: { file_path: EST, content: '{"profile": {"database": "db.r6g.large"}}' }, expect: "" });
 one("a region inside the address of the sign-in portal", { input: { file_path: EST, content: '{"identity": {"portal": "https://ssoins-1.portal.ap-south-1.app.aws"}}' }, expect: "" });
+one("a region in a portal address that holds more than the host", { input: { file_path: EST, content: '{"portal": "https://x.example.com/?region=ap-south-1"}' }, expect: "deny", says: "provider region" });
 one("a region in ordinary source is not this rule's business", { input: { file_path: SRC, content: 'const r = "us-east-1";' }, expect: "" });
 
 // The conservative floor: nothing to go on means allow.

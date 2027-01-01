@@ -1,5 +1,5 @@
 // `checker.ts` — the door the verify step opens in this plugin: the words a change adds, and the stack reader's notes it brings.
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { PLUGIN } from "../../helpers/harness.mjs";
@@ -38,6 +38,18 @@ ok("a Playground that is not last is noted", order?.some((one) => one.check === 
 const kept = await check(changed("web/src/button.stories.tsx", `${stories}// end\n`, stories, new Set([4])));
 ok("red: an order the file already had is not noted again", kept !== null && !kept.some((one) => one.check === "story-order"), JSON.stringify(kept));
 ok("web source in order is read, and nothing is found", (await check(changed("web/src/plain.tsx", "export const Plain = () => <p>Hello</p>;\n")))?.length === 0);
+
+console.log("\n=== a reader that does not load");
+{
+  const copy = join(root, "plugin-spn-surface");
+  cpSync(resolve(PLUGIN, "src"), join(copy, "src"), { recursive: true, filter: (from) => !/\/(?:dist|refs|skills)$/.test(from) });
+  cpSync(resolve(PLUGIN, "..", "plugin-support-lib", "src"), join(root, "plugin-support-lib", "src"), { recursive: true });
+  writeFileSync(join(copy, "src", "providers", "ts", "scripts", "checks", "surface.ts"), 'throw new Error("broken reader");\n');
+  const broken = await import(join(copy, "src", "scripts", "checker.ts"));
+  let why = "";
+  try { await broken.check(changed("web/src/plain.tsx", "export const Plain = () => <p>Hello</p>;\n")); } catch (error) { why = error.message; }
+  ok("red: it throws, so the step says this plugin did not run", why === "broken reader", why);
+}
 
 console.log(failed ? `\n  ${failed} of ${total} FAILED — checker` : `\n  all ${total} passed — checker`);
 process.exit(failed ? 1 : 0);
