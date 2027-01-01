@@ -140,6 +140,10 @@ naming("a method that installs or bumps opens with that verb", SERVICE,
   klass("  installPlugins(): Promise<void> {\n    return load();\n  }\n  bump(): Promise<void> {\n    return load();\n  }"), "");
 naming("the SQL type of a column's own options is no discriminator", ENTITY,
   klass("  @Column({\n    name: 'price_cents',\n    type: 'bigint',\n  })\n  priceCents!: number;"), "");
+naming("a column's options on one line are its options too", ENTITY,
+  klass("  @Column({ name: 'price_cents', type: 'bigint' })\n  priceCents!: number;"), "");
+naming("a bare type in a type literal parted by commas", ENTITY,
+  klass("  meta!: {\n    id: string,\n    type: string,\n  };"), "deny", "<noun>Type");
 naming("a method that asks another party opens with request", SERVICE,
   klass("  requestOrgAppSiteDomain(): Promise<void> {\n    return load();\n  }"), "");
 naming("a test request opens with request", SERVICE,

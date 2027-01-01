@@ -10,7 +10,7 @@ const ok = (label, condition, detail = "") => {
 };
 const changed = (rel, after, before = null, lines = null) => {
   const addedLines = lines ?? new Set(after.split("\n").map((_, at) => at + 1));
-  return { path: join("/tmp/estate", rel), repository: "/tmp/estate", kind: null, before, after, added: after.split("\n").filter((_, at) => addedLines.has(at + 1)).join("\n"), addedLines };
+  return { path: join("/tmp/estate", rel), repository: "/tmp/estate", kind: null, before, after, added: after.split("\n").filter((_, at) => addedLines.has(at + 1)).join("\n"), addedLines, isNewPath: before === null, isNamedByExport: false };
 };
 // A key is put together here, so this file holds none.
 const KEY = ["AKIA", "ABCDEFGHIJKLMNOP"].join("");

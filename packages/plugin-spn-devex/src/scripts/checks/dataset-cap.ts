@@ -120,10 +120,13 @@ export function checkDatasetCap(payload: Payload): Verdict {
   const path = payload.tool_input?.file_path ?? "";
   if (!applies(path)) return null;
   const states = statesOf(payload, path);
-  if (states === null) return null;
+  return states === null ? null : verdictOf(states.before, states.after);
+}
 
-  const before = faultsOf(states.before);
-  const after = faultsOf(states.after);
+/** The verdict for a page that goes from one text to another: only what the change adds is judged. */
+export function verdictOf(textBefore: string, textAfter: string): Verdict {
+  const before = faultsOf(textBefore);
+  const after = faultsOf(textAfter);
   const refused = added(after.refused, before.refused);
   const tall = added(after.tall, before.tall);
   if (refused.length)

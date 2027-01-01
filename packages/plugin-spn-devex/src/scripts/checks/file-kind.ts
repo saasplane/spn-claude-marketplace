@@ -37,6 +37,7 @@ import { alreadyTold, patchOf, takeTold } from "../lib/window.ts";
 import { loopEvent, workName } from "../lib/loop-log.ts";
 import { cardOf, kindOf, kindsIn, loadKinds, loadPlaceholders, misplacedKinds, nameFault, neverReported, partnerRows, PARTNER_FILE, placeOf, refusalOf, subjectOf, type FileKind } from "../lib/file-kinds.ts";
 import { resolvePlace } from "../lib/workspace-places.ts";
+import { CODE, commentsNaming, staleComments, undocumented } from "../../../../plugin-support-lib/src/lib/declarations.ts";
 import { span } from "../../../../plugin-support-lib/src/lib/timing.ts";
 
 /** The most of a file read from disk to judge an edit, in bytes; a larger file is judged by its name alone. */
@@ -48,8 +49,8 @@ export const SOFT_MS = 50;
 const OWES_DOC_COMMENT = new Set(["contract-state", "web-module-page"]);
 /** File names that no kind's pattern holds to: a folder's README and the generated index of a folder. */
 export const FREE_NAMES = /^(?:README\.md|index\.[a-z]+)$/;
-export const CODE = /\.(?:ts|tsx)$/;
-const EXPORT = /^\s*export\s+(?:declare\s+)?(?:const|function|class|interface|type|enum|abstract class)\s+([A-Za-z_$][\w$]*)/;
+
+export { commentsNaming, undocumented };
 
 /** A path a kind names, or any other the agent may be told about: a new file in the wrong place or in a folder no row names. */
 export function applies(path: string): boolean {
@@ -107,49 +108,6 @@ function writing(payload: Payload): { added: string; before: string; after: stri
   if (typeof input.new_string !== "string" || typeof input.old_string !== "string") return null;
   const after = input.replace_all ? disk.split(input.old_string).join(input.new_string) : disk.replace(input.old_string, () => input.new_string ?? "");
   return { added: input.new_string, before: disk, after };
-}
-
-/** The exported names a text declares. */
-export function exportsOf(text: string): string[] {
-  return text.split("\n").map((line) => EXPORT.exec(line)?.[1] ?? "").filter(Boolean);
-}
-
-/** The exported declarations of a fragment with no doc comment on the line before; the first line of an Edit's fragment is not judged, since its line before is not in hand. */
-export function undocumented(fragment: string, wholeFile: boolean): string[] {
-  const lines = fragment.split("\n");
-  const found: string[] = [];
-  lines.forEach((line, at) => {
-    const name = EXPORT.exec(line)?.[1];
-    if (!name || (at === 0 && !wholeFile)) return;
-    let up = at - 1;
-    // Decorators and blank lines between a comment and its declaration do not break the pair.
-    while (up >= 0 && (/^\s*$/.test(lines[up]) || /^\s*@/.test(lines[up]))) up -= 1;
-    if (up < 0 || !/\*\/\s*$/.test(lines[up])) found.push(name);
-  });
-  return found;
-}
-
-const COMMENT_LINE = /^\s*(?:\/\/|\/?\*)/;
-/** A symbol as a whole word. */
-const wordOf = (symbol: string): RegExp => new RegExp(`(?<![\\w$])${symbol.replace(/\$/g, "\\$")}(?![\\w$])`);
-
-/** Comment lines of the text that mention a symbol as a whole word. */
-export function commentsNaming(text: string, symbol: string): string[] {
-  const word = wordOf(symbol);
-  return text.split("\n").filter((line) => COMMENT_LINE.test(line) && word.test(line)).map((line) => line.trim().slice(0, 80));
-}
-
-/** The comments a change leaves behind: each stood in the file before, and names an exported symbol that no code of it holds any more. */
-export function staleComments(base: string, before: string, after: string): string[] {
-  const out: string[] = [];
-  const gone = exportsOf(before).filter((name) => !exportsOf(after).includes(name));
-  const code = after.split("\n").filter((line) => !COMMENT_LINE.test(line)).join("\n");
-  for (const name of gone.filter((one) => !wordOf(one).test(code)).slice(0, 3)) {
-    const stood = new Set(commentsNaming(before, name));
-    const left = commentsNaming(after, name).filter((line) => stood.has(line));
-    if (left.length) out.push(`Rewrite the comment in ${base} that names "${name}": this edit removes it, and the comment "${left[0]}" now describes code that is gone`);
-  }
-  return out;
 }
 
 /** Findings for a write of one kind: each says the file, the name and the one change. */

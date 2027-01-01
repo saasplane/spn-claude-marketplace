@@ -12,9 +12,10 @@
 // It exits 1 when any check found something, and 2 where the path is none of the places a check is owed for.
 //
 // OVER CHANGED FILES it runs the verify step (`lib/verify.ts`) in the repository it is run from: on what is staged, on the working tree for the files named
-// (every tracked change where none is), or on what `--head` changed since it left `--base`, which is what a pull request runs. It prints a line for each file,
-// then each fault, then a closing line, and exits 1 only where a check refuses. `--brief` leaves out the files that are in order. A step that cannot run
-// says that nothing was checked and exits 0, so it never stops a commit.
+// (every tracked change where none is), or on what `--head` changed since it left `--base`, which is the change a pull request holds. It prints a line for each file,
+// then each fault, then a closing line. It exits 1 where a check refuses, and 2 where the step could not run, a check broke, the time ran out or no plugin
+// searches for secrets, so a run that checked less than it owes is never green. `--brief` counts the files that are in order. A run has no time limit;
+// `--within` gives it one, which the commit hook does.
 
 import { execFileSync } from "node:child_process";
 import { existsSync, statSync } from "node:fs";
@@ -22,10 +23,10 @@ import { basename, dirname, extname, join, resolve } from "node:path";
 import { FLAG, UsageFault, VALUE, type Words, readWords, repositoryOf } from "../../../../plugin-support-lib/src/lib/command.ts";
 import { DEVEX, WORKSTREAMS } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import type { Change } from "../lib/changed-files.ts";
-import { refused, render, verify } from "../lib/verify.ts";
+import { isWhole, refused, render, verify } from "../lib/verify.ts";
 
 export const describe = "run every check the path owes, or verify the files that changed, and print one list: a line for each and what was found";
-export const usage = "[<path>] [--list] | --staged | --files [<path>…] | --base <ref> [--head <ref>] [--brief]";
+export const usage = "[<path>] [--list] | --staged | --files [<path>…] | --base <ref> [--head <ref>] [--brief] [--within <ms>]";
 
 /** The workstream folder a path sits in (`…/.spndevex/workstreams/open/<NNN-subject>/…`), or null. */
 function workstreamAt(path: string): string | null {
@@ -61,7 +62,7 @@ function changeOf(words: Words): Change | null {
   const named = ["staged", "files", "base"].filter((one) => words.given(one));
   if (named.length > 1) throw new UsageFault(`takes one of \`--staged\`, \`--files\` and \`--base\`, not ${named.length}.`);
   if (!named.length) {
-    if (words.given("head") || words.given("brief")) throw new UsageFault("takes `--head` with `--base`, and `--brief` with `--staged`, `--files` or `--base`.");
+    if (words.given("head") || words.given("brief") || words.given("within")) throw new UsageFault("takes `--head` with `--base`, and `--brief` and `--within` with `--staged`, `--files` or `--base`.");
     return null;
   }
   if (words.given("list")) throw new UsageFault("takes `--list` with a path alone.");
@@ -72,26 +73,28 @@ function changeOf(words: Words): Change | null {
 }
 
 /** Verifies a change in the repository the command is run from, and prints the report. */
-async function runOver(change: Change, brief: boolean): Promise<number> {
+async function runOver(change: Change, brief: boolean, withinMs?: number): Promise<number> {
   try {
-    const report = await verify(process.cwd(), change);
+    const report = await verify(process.cwd(), change, { withinMs });
     console.log(render(report, brief));
-    return refused(report) ? 1 : 0;
+    return refused(report) ? 1 : isWhole(report) ? 0 : 2;
   } catch (thrown) {
     const failure = thrown as { stderr?: Buffer; message?: string };
     const why = `${failure.stderr ?? ""}`.trim() || failure.message || "the step failed";
     console.log(`verify · nothing was checked: ${why.split("\n")[0].slice(0, 200)}`);
-    return 0;
+    return 2;
   }
 }
 
 export function run(args: string[]): number | Promise<number> {
   // A `--` opens the list of paths, as it does for git, so a path that starts with a dash is a path.
   const open = args.indexOf("--");
-  const words = readWords(open < 0 ? args : args.slice(0, open), { list: FLAG, staged: FLAG, files: FLAG, base: VALUE, head: VALUE, brief: FLAG });
+  const words = readWords(open < 0 ? args : args.slice(0, open), { list: FLAG, staged: FLAG, files: FLAG, base: VALUE, head: VALUE, brief: FLAG, within: VALUE });
   if (open >= 0) words.paths.push(...args.slice(open + 1));
   const change = changeOf(words);
-  if (change) return runOver(change, words.given("brief"));
+  const within = words.given("within") ? Number(words.value("within")) : undefined;
+  if (within !== undefined && !(within >= 0)) throw new UsageFault("takes `--within` a number of milliseconds.");
+  if (change) return runOver(change, words.given("brief"), within);
   if (words.paths.length > 1) throw new UsageFault("takes one path.");
   const path = resolve(words.paths[0] ?? process.cwd());
   if (!existsSync(path)) throw new UsageFault(`finds no \`${path}\`.`);

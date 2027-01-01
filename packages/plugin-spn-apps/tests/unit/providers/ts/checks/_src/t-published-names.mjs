@@ -2,6 +2,7 @@
 import { join } from "node:path";
 import { checkPath, tree } from "../../../../../helpers/harness.mjs";
 
+const { publishes } = await import("../../../../../../../plugin-support-lib/src/lib/comments.ts");
 const { findings, published, watched } = await import(checkPath("published-names"));
 
 let total = 0, failed = 0;
@@ -64,6 +65,12 @@ console.log("\n=== the files it reads");
   const root = pkg({ "apps/x/spn.apps.kind.json": '{"mtype":"APP_API"}', "apps/x/package.json": "{}", "apps/x/src/a.ts": "export const x = 1;\n", "p/src/a.spec.ts": "", "p/src/contract/validators/v.ts": "" });
   ok("source of a package is read", watched(join(root, "p/src/a.ts")));
   ok("an application, a spec and generated code are not", ["apps/x/src/a.ts", "p/src/a.spec.ts", "p/src/contract/validators/v.ts", "p/package.json"].every((one) => !watched(join(root, one))));
+}
+
+{
+  const root = pkg({ "loose/package.json": '{"name":"loose","exports":{".":"./src/a.ts"}}', "loose/src/a.ts": "export const x = 1;\n" });
+  const path = join(root, "loose/src/a.ts");
+  ok("red: a package with no manifest is published, as it is to the comment check", watched(path) && publishes(path), `${watched(path)} ${publishes(path)}`);
 }
 
 console.log(failed ? `\n  ${failed} of ${total} FAILED — published-names` : `\n  all ${total} passed — published-names`);

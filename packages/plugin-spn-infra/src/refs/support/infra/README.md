@@ -83,7 +83,7 @@ An environment states its `setup` and its `region` and stops there; `np` and `pr
 
 ## 4 · Provider strings live only inside a cloud entry
 
-Write the provider region in exactly one place — the cloud entry's `regions` mapping (`{ "code": "in", "region": "ap-south-1" }`); machine sizes only in its `sizes` catalog. A region name or instance class anywhere else makes the estate unportable by spelling.
+Write the provider region in exactly one place — the cloud entry's `regions` mapping (`{ "code": "in", "region": "ap-south-1" }`); machine sizes only in its `sizes` catalog. A region name or instance class anywhere else makes the estate unportable by spelling. The one exception is `portal`, the address of the sign-in portal: the provider puts its region in that host name, so it is written as given, as a plain host address.
 
 > Defect: a provider string outside a cloud entry — a derivation was bypassed, already drifting.
 

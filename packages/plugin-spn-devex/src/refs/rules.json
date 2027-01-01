@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "book": {
     "repository": "spn-foundation",
-    "commit": "069d9bd3"
+    "commit": "302b2958"
   },
   "rules": [
     {
@@ -4009,6 +4009,16 @@
           "plugin": "spn-devex",
           "path": "refs/devex/agent/review-gates.md",
           "heading": "Write: the kind's card, three notes, the verify step, one reader"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/build/SKILL.md",
+          "heading": "Generated artifacts"
+        },
+        {
+          "plugin": "spn-devex",
+          "path": "skills/execute/SKILL.md",
+          "heading": ""
         }
       ]
     },

@@ -249,7 +249,7 @@ const CHECKS: Check[] = [
   // It reads the fragment it was handed and opens no file, so its whole cost is the path test above
   // it and a pass over the text being written.
   { name: { group: "comment-check", action: "comment-check" }, run: checkComments, needs: ["file_path"], applies: (path) => commentsApply(path) },
-  // LAST, BECAUSE IT IS THE ONLY ONE THAT READS A DOCS TREE. Its fast path is a substring of the
+  // IT READS A DOCS TREE, so it is asked after the checks that read only what they were handed. Its fast path is a substring of the
   // path, so an edit outside any `src/` pays that and stops; an edit inside one reads a single face.
   { name: { group: "mirror", action: "mirror" }, run: checkMirror, needs: ["file_path"], applies: (path) => mirrorApplies(path) },
   // THE VERIFY STEP RUNS LAST: it reads the files a commit carries in a process of its own, so a commit another check refuses never pays for it.

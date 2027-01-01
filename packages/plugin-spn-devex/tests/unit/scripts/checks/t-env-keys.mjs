@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CHECKS } from "../../../helpers/harness.mjs";
 
-const { applies, checkEnvKeys, envSetNote, keepKeys, requiredAdded } = await import(join(CHECKS, "env-keys.ts"));
+const { applies, checkEnvKeys, envFileRefusal, envSetNote, keepKeys, requiredAdded } = await import(join(CHECKS, "env-keys.ts"));
 
 let total = 0, failed = 0;
 const ok = (label, condition, detail = "") => {
@@ -50,6 +50,10 @@ const lacking = verdict(staged(["HRG_API_NEW_SECRET=   # REQUIRED in shell profi
 ok(`[MKT.HOOKS.644] [${R}] the refusal names the key, its file and the env set that provisions it`,
   Boolean(lacking?.deny) && lacking.deny.includes("HRG_API_NEW_SECRET") && lacking.deny.includes("spnutils workspace env set HRG_API_NEW_SECRET") &&
   lacking.deny.includes("envs/local.env") && lacking.deny.includes(R), JSON.stringify(lacking));
+
+const gained = (key) => envFileRefusal("/r/apps/service-api/envs/local.env", `${key}=   # REQUIRED in shell profile`, seat);
+ok(`[MKT.HOOKS.644] [${R}] the verify step reads the same refusal from the lines a file gains`,
+  Boolean(gained("HRG_API_NEW_SECRET")?.includes("HRG_API_NEW_SECRET")) && gained("HRG_API_DB_PASSWORD") === null, gained("HRG_API_NEW_SECRET") ?? "");
 
 const tracked = staged(["HRG_API_HOST=localhost"]);
 git(tracked, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "first");

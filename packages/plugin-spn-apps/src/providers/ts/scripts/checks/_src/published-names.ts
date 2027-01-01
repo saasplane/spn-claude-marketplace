@@ -15,9 +15,10 @@
 //   scan :  published-names.ts <package folder> …   (every published name with no line, which is the count that turns the note into a refusal)
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { publishes } from "../../../../../../../plugin-support-lib/src/lib/comments.ts";
 import { runAlone } from "../../../../../../../plugin-support-lib/src/lib/payload.ts";
 import { mask, read } from "../../../../../../../plugin-support-lib/src/lib/source.ts";
-import { filesUnder, nodeKind } from "../../../../../scripts/lib/source.ts";
+import { filesUnder } from "../../../../../scripts/lib/source.ts";
 
 const SOURCE = /\.tsx?$/;
 const NOT_JUDGED = /\.(?:d|test|spec|stories|gen)\.tsx?$|\/(?:dist|generated|node_modules|contract\/validators|contract\/methods)\//;
@@ -26,9 +27,7 @@ const NOT_JUDGED = /\.(?:d|test|spec|stories|gen)\.tsx?$|\/(?:dist|generated|nod
 export function watched(path: string): boolean {
   const normalized = resolve(path).split("\\").join("/");
   if (!SOURCE.test(normalized) || !normalized.includes("/src/") || NOT_JUDGED.test(normalized)) return false;
-  // The kind is the package's: a module an application holds has a manifest of its own and no `package.json`, and it is the application's.
-  const folder = packageOf(normalized);
-  return folder !== null && !/^APP(?:_|$)/.test(nodeKind(join(folder, "package.json")) ?? "APP");
+  return packageOf(normalized) !== null && publishes(normalized);
 }
 
 /** Every name of a module, or the set of them that is asked for. */

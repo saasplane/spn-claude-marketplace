@@ -5,23 +5,26 @@
 // was written by the write tool, by a shell command, by a script or by a move.
 //
 // THREE CHANGES, ONE READER. What is staged; the working tree for the paths a commit names; and a branch against the base it left. Git is called
-// a fixed number of times however many files there are, and a file's text is read only where `keep` takes its path.
+// a fixed number of times however many files there are. Every file is read, whatever its path, since a secret is one wherever it is written.
+//
+// NOTHING IS PASSED OVER IN SILENCE. A file that cannot be read is in `unread` with why, and so is a path that was named and holds no change.
+// Only a deleted file is left out: it holds nothing to check.
 //
 //   called by: lib/verify.ts
 
 import { execFileSync } from "node:child_process";
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, lstatSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import type { ChangedFile } from "../../../../plugin-support-lib/src/lib/checker.ts";
 
 /** Which change to read: what is staged, the working tree (every tracked change where `paths` is empty), or `head` since it left `base`. */
 export type Change = { from: "staged" } | { from: "tree"; paths: string[] } | { from: "base"; base: string; head: string };
 
-/** A changed file, and whether its path is new to the repository: a new file, or one that was moved. */
-export type Carried = Omit<ChangedFile, "kind"> & { isNewPath: boolean };
+/** A changed file before its kind is known. */
+export type Carried = Omit<ChangedFile, "kind" | "isNamedByExport">;
 
-/** What a change holds: the files read, and the paths that were left unread, each with why. */
-export type Read = { repository: string; files: Carried[]; unread: Array<{ path: string; why: string }>; left: number };
+/** What a change holds: the files read, and the paths that were not, each with why. */
+export type Read = { repository: string; files: Carried[]; unread: Array<{ path: string; why: string }> };
 
 /** The most of one file the step reads, in bytes. */
 export const FILE_BYTES = 1024 * 1024;
@@ -31,6 +34,7 @@ const NO_BLOB = /^0+$/;
 
 const git = (dir: string, args: string[], input?: string): Buffer =>
   execFileSync("git", ["-C", dir, "-c", "core.quotePath=false", ...args], { input, stdio: ["pipe", "pipe", "pipe"], maxBuffer: 1 << 29 });
+const isIgnored = (dir: string, path: string): boolean => { try { git(dir, ["check-ignore", "-q", "--", path]); return true; } catch { return false; } };
 const lineOf = (dir: string, args: string[]): string => git(dir, args).toString("utf8").trim();
 
 /** The arguments that name a change to `git diff`. */
@@ -98,12 +102,16 @@ function textOf(after: string, lines: ReadonlySet<number>): string {
 
 const isText = (bytes: Buffer): boolean => !bytes.subarray(0, 8000).includes(0);
 
-/** Reads a change. `keep` is asked for each absolute path, and a path it turns down is counted in `left` and never read. */
-export function readChange(dir: string, change: Change, keep: (path: string) => boolean = () => true): Read {
+/** Whether a pathspec names one path or folder, and no pattern. */
+const isPlain = (spec: string): boolean => !/[*?[]|^:/.test(spec);
+
+/** Reads a change. */
+export function readChange(dir: string, change: Change): Read {
   const repository = lineOf(dir, ["rev-parse", "--show-toplevel"]);
   const { span, paths } = spanOf(dir, change);
   const limit = paths.length ? ["--", ...paths] : [];
-  const read: Read = { repository, files: [], unread: [], left: 0 };
+  const read: Read = { repository, files: [], unread: [] };
+  const seen: string[] = []; // every path git names, a deleted one and the old name of a moved one with them
   // Each entry: `:<mode> <mode> <blob> <blob> <status>`, then its path, then its new path where it was moved.
   const fields = git(dir, ["diff", "--raw", "-z", "-M", "--no-abbrev", "--no-ext-diff", ...span, ...limit]).toString("utf8").split("\0");
   const entries: Array<{ path: string; was: string; now: string; isNewPath: boolean }> = [];
@@ -111,9 +119,10 @@ export function readChange(dir: string, change: Change, keep: (path: string) => 
     const [, mode, was, now, status] = fields[at].slice(1).split(" ");
     const moved = /^[RC]/.test(status);
     const path = resolve(repository, fields[at + (moved ? 2 : 1)]);
+    seen.push(path, resolve(repository, fields[at + 1]));
     at += moved ? 3 : 2;
-    if (status === "D" || !mode.startsWith("100")) continue; // a deleted file, a link and a nested repository hold no text to read
-    if (!keep(path)) { read.left += 1; continue; }
+    if (status === "D") continue;
+    if (!mode.startsWith("100")) { read.unread.push({ path, why: mode === "160000" ? "a nested repository" : "a link" }); continue; }
     entries.push({ path, was, now, isNewPath: moved || status === "A" });
   }
   const tree = change.from === "tree";
@@ -138,8 +147,14 @@ export function readChange(dir: string, change: Change, keep: (path: string) => 
   if (tree && paths.length)
     for (const name of git(dir, ["ls-files", "-z", "--others", "--exclude-standard", "--full-name", "--", ...paths]).toString("utf8").split("\0").filter(Boolean)) {
       const path = resolve(repository, name);
-      if (!keep(path)) { read.left += 1; continue; }
+      seen.push(path);
+      if (lstatSync(path).isSymbolicLink()) { read.unread.push({ path, why: "a link" }); continue; }
       take(path, undefined, fromDisk(path), null, true);
     }
+  for (const spec of paths.filter(isPlain)) {
+    const path = resolve(dir, spec);
+    if (seen.some((one) => one === path || one.startsWith(`${path}/`)) || path === repository) continue;
+    read.unread.push({ path, why: !existsSync(path) ? "not there yet" : isIgnored(dir, path) ? "ignored by git" : "no change in it" });
+  }
   return read;
 }

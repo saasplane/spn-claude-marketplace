@@ -59,6 +59,13 @@ export function requiredAdded(diff: string): Array<{ key: string; file: string }
   return out;
 }
 
+/** The refusal for the lines a change adds to one file, or null: for a file that is no app's env file, and on a machine that holds no saasplane env. */
+export function envFileRefusal(path: string, added: string, seat: string = seatPath()): string | null {
+  if (!APP_ENV.test(path) || !existsSync(seat)) return null;
+  const keep = keepKeys(readFileSync(seat, "utf8"));
+  return keep ? refusalOf(requiredAdded(`+++ b/${path}\n${added.split("\n").map((line) => `+${line}`).join("\n")}`), keep) : null;
+}
+
 /** The folder each `git commit` of a command runs in, which a `cd` or a `git -C` moves, and whether it commits every tracked change (`-a`). */
 function commitDirs(command: string, cwd: string): Array<{ dir: string; all: boolean }> {
   const out: Array<{ dir: string; all: boolean }> = [];

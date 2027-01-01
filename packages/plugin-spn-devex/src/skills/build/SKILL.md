@@ -99,6 +99,8 @@ A package organized by feature rather than by layer — a support library — ha
 
 **Regenerate before committing**, and before restarting anything that loads the code. A repo whose generated artifacts disagree with their source fails at runtime rather than at review, which is the most expensive place to find it.
 
+**Each file of a commit is verified before the commit, whatever wrote it** (`RULE.DEVEX.AGENT.261` · MUST · check:commit-verify). Name the files after `--`, fix what is marked `REFUSED`, and never read *not checked by machine* as a pass: that file waits for the change reviewer. `spn-devex check --files <path>…` asks earlier, before the commit.
+
 Edit the generator or its source when a generated file needs to be different. An edited generated file is overwritten by the next regeneration.
 
 ## Wiring a repo for agents

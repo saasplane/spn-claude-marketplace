@@ -22,6 +22,7 @@
 
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { exportNameFault } from "../../../../plugin-support-lib/src/lib/declarations.ts";
 import { DOCS, SEAT } from "../../../../plugin-support-lib/src/lib/docs-tree.ts";
 import { globToRegExp, mapRows, refFile, tableRowsOf } from "./work-map.ts";
 
@@ -365,17 +366,19 @@ export function loadGroups(file = refFile("file-kinds.json")): CheckGroup[] {
   try { return (JSON.parse(readFileSync(file, "utf8")) as KindIndex).groups ?? []; } catch { return []; }
 }
 
-const SKIPPED = new Map<string, RegExp[]>();
-/** Whether a path is one the map never reports: a generated file or a plain asset with no row. */
-export function neverReported(path: string, file = refFile("file-kinds.json")): boolean {
+const SKIPPED = new Map<string, Array<{ glob: string; re: RegExp }>>();
+/** The pattern by which the map never reports a path: a generated file, a template or a plain asset with no row; null where it is reported. */
+export function skippedBy(path: string, file = refFile("file-kinds.json")): string | null {
   let skip = SKIPPED.get(file);
   if (!skip) {
     let globs: string[] = [];
     try { globs = (JSON.parse(readFileSync(file, "utf8")) as KindIndex).skip ?? []; } catch { globs = []; }
-    SKIPPED.set(file, (skip = globs.map(compiled)));
+    SKIPPED.set(file, (skip = globs.map((glob) => ({ glob, re: compiled(glob) }))));
   }
-  return skip.some((one) => one.test(path));
+  return skip.find((one) => one.re.test(path))?.glob ?? null;
 }
+/** Whether a path is one the map never reports. */
+export const neverReported = (path: string, file = refFile("file-kinds.json")): boolean => skippedBy(path, file) !== null;
 
 /**
  * A partner's own rows (RULE.DEVEX.AGENT.253): each borrows one of our kinds and says where their files stand. They are read after ours,
@@ -414,11 +417,6 @@ export function nameFollows(kind: FileKind, path: string): boolean {
   try { return new RegExp(kind.name.pattern).test(baseOf(path)); } catch { return true; }
 }
 
-/** The names the standard gives a file for what it holds, never for one export. */
-const WELL_KNOWN = /^(?:index|interface|constants?|utils|types)$/;
-const DECLARED = /^export\s+(?:default\s+)?(?:declare\s+)?(?:abstract\s+)?(?:async\s+)?(class|function|const|let|interface|type|enum)\s+([A-Za-z_$][\w$]*)/gm;
-const LISTED = /^export\s+(?:type\s+)?\{([^}]*)\}/gm;
-
 /**
  * What a file's name breaks, or null. The pattern first; then, for a kind named after its export, the two compared (the file naming
  * standard's single-export files): a name that says an export must find it, and a file of one class must be named for the class.
@@ -426,19 +424,7 @@ const LISTED = /^export\s+(?:type\s+)?\{([^}]*)\}/gm;
 export function nameFault(kind: FileKind, path: string, text?: string): string | null {
   const base = baseOf(path);
   if (!nameFollows(kind, path)) return `the ${kind.id} kind names its files ${(kind.name.text || kind.name.pattern).replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\.$/, "")}`;
-  if (!kind.named || text === undefined || !/\.tsx?$/.test(base) || base.endsWith(".d.ts")) return null;
-  const stem = base.replace(/\.tsx?$/, "").replace(/^_/, "");
-  if (stem.includes(".") || WELL_KNOWN.test(stem)) return null;
-  const declared = [...text.matchAll(DECLARED)].map((one) => ({ kind: one[1], name: one[2] }));
-  const listed = [...text.matchAll(LISTED)].flatMap((one) => one[1].split(",").map((name) => name.trim().split(/\s+as\s+/).pop() as string)).filter(Boolean);
-  const names = [...declared.map((one) => one.name), ...listed];
-  if (!names.length) return null;
-  if (/[A-Z]/.test(stem)) {
-    if (names.includes(stem)) return null;
-    return names.length === 1 ? `it exports no \`${stem}\`, and a single export names its file exactly` : `none of its exports is \`${stem}\`, and a file of several exports has a kebab-case name`;
-  }
-  const values = declared.filter((one) => one.kind === "class" || one.kind === "function" || one.kind === "const");
-  return values.length === 1 && values[0].kind === "class" ? `its one export is the class \`${values[0].name}\`, so the file is \`${values[0].name}.ts\`` : null;
+  return kind.named && text !== undefined ? exportNameFault(path, text) : null;
 }
 
 /** A part of a card without its links and without the pointers a reader of the chapter follows. */

@@ -86,9 +86,21 @@ const BOOLEAN_PROPERTY =
   /^[ \t]+(?:(?:public|private|protected|static|readonly|declare)\s+)*([a-z][A-Za-z0-9]*)\??\s*:\s*boolean\s*[;,=]?\s*$/gm;
 
 const SQL_ENUM = /\bCREATE\s+TYPE\s+([a-z][a-z0-9_]*)\s+AS\s+ENUM\b/gi;
-// A line that ends in a comma is an option handed to a decorator, such as the column's own SQL type, and no field.
-const BARE_TYPE_COLUMN = /^[ \t]+(?:(?:public|private|protected|readonly)\s+)?type\??\s*[:!](?![^\n]*,[ \t]*$)/gm;
+const BARE_TYPE_COLUMN = /^[ \t]+(?:(?:public|private|protected|readonly)\s+)?type\??\s*[:!]/gm;
 const REFERENCE_NAME = /^[ \t]+(?:(?:public|private|protected|readonly)\s+)?([a-z][A-Za-z0-9_]*(?:Ref|_ref|Fk|_fk))\??\s*[:!]/gm;
+
+/** Whether a place stands inside the call of a decorator: `type` there is an option, such as a column's own SQL type, and no field. */
+function inDecorator(masked: string, index: number): boolean {
+  let depth = 0;
+  for (let at = index - 1; at >= 0; at -= 1) {
+    if (")}]".includes(masked[at])) depth += 1;
+    else if ("({[".includes(masked[at])) {
+      if (depth) { depth -= 1; continue; }
+      if (masked[at] === "(") return /@[\w$.]+\s*$/.test(masked.slice(0, at));
+    }
+  }
+  return false;
+}
 
 const REMEDY = "A method whose name starts with get and returns an XList is named for that list. It " +
   "takes one of these shapes: getAll<X>List, get<X>List, or get<X>ListBy<Scope>. Rename the method " +
@@ -170,7 +182,7 @@ function namingFindings(masked: string, source: string, path: string, names: (na
   }
   if (/Entity\.ts$/.test(path)) {
     for (const match of masked.matchAll(BARE_TYPE_COLUMN)) {
-      if (!names("type")) continue;
+      if (!names("type") || inDecorator(masked, match.index)) continue;
       found.push(`line ${lineOf(source, match.index)}: a discriminator is named for its noun — <noun>Type, never a bare type`);
     }
     for (const match of masked.matchAll(REFERENCE_NAME)) {
