@@ -61,6 +61,7 @@ export function siteTrees(pages: FamilyPage[], catalogue: Options["catalogue"]):
       continue;
     }
     if (page.part === "CONTAINERS" || page.part === "WIDGETS") {
+      for (const entry of page.entries) if (!entry.heading && !kindOf(entry, kinds)) skipped.push(`${page.category} ${page.part} ${entry.kind} ${entry.case} (no kind of the catalogue)`.replace(/ +/g, " "));
       for (const kind of kinds) {
         const mine = page.entries.filter((entry) => kindOf(entry, kinds) === kind);
         const drawn: Entry[] = [];

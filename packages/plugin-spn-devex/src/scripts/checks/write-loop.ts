@@ -20,7 +20,7 @@
 
 import { createHash } from "node:crypto";
 import { spawn, spawnSync, type SpawnSyncReturns } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, linkSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, sep } from "node:path";
 import type { Payload } from "../lib/payload.ts";
@@ -69,7 +69,13 @@ function takeTurn(): boolean {
     let holder = Number.NaN;
     try { holder = Number(readFileSync(turn, "utf8")); } catch { continue; }
     if (!holder || isRunning(holder)) return false;
-    rmSync(turn, { force: true });
+    // Two workers can find the same ended holder: the file is taken aside first, and put back where it is by then another worker's.
+    const aside = `${turn}.${process.pid}`;
+    try { renameSync(turn, aside); } catch { continue; }
+    const isOther = Number(readFileSync(aside, "utf8")) !== holder;
+    if (isOther) { try { linkSync(aside, turn); } catch { /* a third worker holds it */ } }
+    rmSync(aside, { force: true });
+    if (isOther) return false;
   }
   return false;
 }
