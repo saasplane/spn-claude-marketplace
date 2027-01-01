@@ -335,6 +335,13 @@ one("[MKT.HOOKS.132] a @deprecated tag is refused", {
 export function liveSessions(identityId) { return []; }
 `});
 
+one("[MKT.HOOKS.132] a history word or a tag named in a code span is a mention, not a use", {
+  expect: "silent",
+  source: `
+/** The reader refuses \`used to be\` and the \`@deprecated\` tag. */
+export const REFUSED = loadRules();
+`});
+
 one("[MKT.HOOKS.132] a constant built from a call is not an alias", {
   expect: "silent",
   source: `

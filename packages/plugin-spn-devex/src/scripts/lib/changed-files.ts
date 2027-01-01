@@ -7,7 +7,7 @@
 // THREE CHANGES, ONE READER. What is staged; the working tree for the paths a commit names; and a branch against the base it left. Git is called
 // a fixed number of times however many files there are. Every file is read, whatever its path, since a secret is one wherever it is written.
 //
-// NOTHING IS PASSED OVER IN SILENCE. A file that cannot be read is in `unread` with why, and so is a path that was named and holds no change.
+// NOTHING IS PASSED OVER IN SILENCE. A file that cannot be read is in `unread` with why, and so is a path the caller names that holds no change.
 // Only a deleted file is left out: it holds nothing to check.
 //
 //   called by: lib/verify.ts
