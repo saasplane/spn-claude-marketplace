@@ -136,6 +136,10 @@ naming("a reference column not named <table>_id", ENTITY,
   klass("  orgRef!: string;"), "deny", "<table>_id");
 naming("a method that opens with a verb", SERVICE,
   klass("  readSession(): Promise<Session> {\n    return load();\n  }"), "");
+naming("a method that installs or bumps opens with that verb", SERVICE,
+  klass("  installPlugins(): Promise<void> {\n    return load();\n  }\n  bump(): Promise<void> {\n    return load();\n  }"), "");
+naming("the SQL type of a column's own options is no discriminator", ENTITY,
+  klass("  @Column({\n    name: 'price_cents',\n    type: 'bigint',\n  })\n  priceCents!: number;"), "");
 naming("a method that asks another party opens with request", SERVICE,
   klass("  requestOrgAppSiteDomain(): Promise<void> {\n    return load();\n  }"), "");
 naming("a test request opens with request", SERVICE,

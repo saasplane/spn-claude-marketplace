@@ -33,6 +33,7 @@ Every row below is declared and none is claimed: a run writes the last two cells
 | MKT.SCRIPTS.47 | Partner Integrator | install this plugin on its own and still have the gate work | The event and timing helpers are this plugin's own copies, so nothing is resolved out of a sibling | POSITIVE | UNIT | PLANNED | — |
 | MKT.SCRIPTS.61 | Quality Engineer | be refused at write time for filing a test under the wrong tier folder | A case-like file outside the tier folder its extension belongs to is denied, naming the tier it should sit under — proven in `tests/unit/scripts/lib/t-test-tree-shape.mjs` | NEGATIVE | UNIT | PLANNED | — |
 | MKT.SCRIPTS.62 | DevOps Engineer | write the one sanctioned test ARN without being denied | An ARN naming the placeholder account `000000000000` is allowed only inside a `*.tftest.hcl` file; the same ARN elsewhere, or any other account inside a test file, is denied — proven in `tests/unit/scripts/lib/laws/t-estate.mjs` | POSITIVE | UNIT | PLANNED | — |
+| MKT.SCRIPTS.840 | Security Engineer | have every changed file searched for a secret before the commit | The checker searches the added lines of a file of any kind and never prints the value, and runs the estate's subjects on an estate file (RULE.DEVEX.AGENT.261) | NEGATIVE | UNIT | PLANNED | — |
 
 ## Retired ids
 

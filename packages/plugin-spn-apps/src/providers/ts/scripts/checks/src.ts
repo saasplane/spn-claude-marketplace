@@ -34,7 +34,7 @@ import { verdict as shadcnHandsOff, watched as shadcnHandsOffWatched } from "./_
 import { verdict as runtimeSlots, watched as runtimeSlotsWatched } from "./_src/runtime-slots.ts";
 
 /** One rule in this subject: what it looks at, and what it says once the text is parsed. */
-type Bound = { name: string; watched: (path: string) => boolean; verdict: (path: string, source: string | null, added: string | null) => Verdict };
+type Bound = { name: string; watched: (path: string) => boolean; verdict: (path: string, source: string | null, added: string | null, before?: string | null) => Verdict };
 
 export const RULES: Bound[] = [
   { name: "read-verb-naming", watched: readVerbWatched, verdict: readVerbNaming },

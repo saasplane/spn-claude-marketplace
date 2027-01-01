@@ -47,8 +47,8 @@ export const SOFT_MS = 50;
 /** The kinds whose every exported declaration is published surface, so each owes a doc comment. */
 const OWES_DOC_COMMENT = new Set(["contract-state", "web-module-page"]);
 /** File names that no kind's pattern holds to: a folder's README and the generated index of a folder. */
-const FREE_NAMES = /^(?:README\.md|index\.[a-z]+)$/;
-const CODE = /\.(?:ts|tsx)$/;
+export const FREE_NAMES = /^(?:README\.md|index\.[a-z]+)$/;
+export const CODE = /\.(?:ts|tsx)$/;
 const EXPORT = /^\s*export\s+(?:declare\s+)?(?:const|function|class|interface|type|enum|abstract class)\s+([A-Za-z_$][\w$]*)/;
 
 /** A path a kind names, or any other the agent may be told about: a new file in the wrong place or in a folder no row names. */
@@ -129,10 +129,27 @@ export function undocumented(fragment: string, wholeFile: boolean): string[] {
   return found;
 }
 
+const COMMENT_LINE = /^\s*(?:\/\/|\/?\*)/;
+/** A symbol as a whole word. */
+const wordOf = (symbol: string): RegExp => new RegExp(`(?<![\\w$])${symbol.replace(/\$/g, "\\$")}(?![\\w$])`);
+
 /** Comment lines of the text that mention a symbol as a whole word. */
 export function commentsNaming(text: string, symbol: string): string[] {
-  const word = new RegExp(`(?<![\\w$])${symbol.replace(/\$/g, "\\$")}(?![\\w$])`);
-  return text.split("\n").filter((line) => /^\s*(?:\/\/|\/?\*)/.test(line) && word.test(line)).map((line) => line.trim().slice(0, 80));
+  const word = wordOf(symbol);
+  return text.split("\n").filter((line) => COMMENT_LINE.test(line) && word.test(line)).map((line) => line.trim().slice(0, 80));
+}
+
+/** The comments a change leaves behind: each stood in the file before, and names an exported symbol that no code of it holds any more. */
+export function staleComments(base: string, before: string, after: string): string[] {
+  const out: string[] = [];
+  const gone = exportsOf(before).filter((name) => !exportsOf(after).includes(name));
+  const code = after.split("\n").filter((line) => !COMMENT_LINE.test(line)).join("\n");
+  for (const name of gone.filter((one) => !wordOf(one).test(code)).slice(0, 3)) {
+    const stood = new Set(commentsNaming(before, name));
+    const left = commentsNaming(after, name).filter((line) => stood.has(line));
+    if (left.length) out.push(`Rewrite the comment in ${base} that names "${name}": this edit removes it, and the comment "${left[0]}" now describes code that is gone`);
+  }
+  return out;
 }
 
 /** Findings for a write of one kind: each says the file, the name and the one change. */
@@ -146,12 +163,7 @@ export function findings(kind: FileKind, path: string, written: { added: string;
     const bare = undocumented(written.added, written.added === written.after).slice(0, 4);
     if (bare.length) out.push(`Add a one-line doc comment above ${bare.map((name) => `"${name}"`).join(", ")} in ${base}: the ${kind.id} kind owes one for each exported declaration`);
   }
-  const gone = exportsOf(written.before).filter((name) => !exportsOf(written.after).includes(name));
-  for (const name of gone.slice(0, 3)) {
-    const left = commentsNaming(written.after, name);
-    if (left.length) out.push(`Rewrite the comment in ${base} that names "${name}": this edit removes it, and the comment "${left[0]}" now describes code that is gone`);
-  }
-  return out;
+  return [...out, ...staleComments(base, written.before, written.after)];
 }
 
 export function checkFileKind(payload: Payload): Verdict {

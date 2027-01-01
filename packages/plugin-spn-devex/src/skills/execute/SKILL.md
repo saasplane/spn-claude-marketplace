@@ -13,7 +13,7 @@ description: Carry out a go. Use the moment the developer gives the go - on a wo
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/05-workspace/02-workstream/01-workstream.md",
-        "seen": "a4e41172"
+        "seen": "ce869dab"
       }
     ]
   }

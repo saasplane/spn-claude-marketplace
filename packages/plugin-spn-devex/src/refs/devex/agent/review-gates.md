@@ -5,11 +5,11 @@
     "docs": [
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/02-review-gates.md",
-        "seen": "a749f63d"
+        "seen": "3715a563"
       },
       {
         "path": "spn-foundation/docs/04-capabilities/01-devex/03-agent/01-agent/03-file-kinds/README.md",
-        "seen": "6f9fcef8"
+        "seen": "51c43f91"
       }
     ]
   }
@@ -40,7 +40,7 @@ Read every ask for how far it reaches before the work starts (`RULE.DEVEX.AGENT.
 | --- | --- | --- | --- |
 | **Read** | every claim about today has a source you read | a source cited before the claim; the paths you read are on the ledger | `PreToolUse` on a read, `Stop` |
 | **Discuss** | the choice was argued, and what is open is the developer's | marks with an anchor, the challenge round, cards | `Stop`, `SubagentStop` (the panel) |
-| **Write** | each file has its kind's place, name and shape, and the patch was read whole | the kind's card and notes at the write, one reader for each patch | `PreToolUse` on a write, `PostToolUse` on a commit |
+| **Write** | each file has its kind's place, name and shape, and the patch was read whole | the kind's card and notes at the write, the verify step before a commit, one reader for each patch | `PreToolUse` on a write and on a commit, `PostToolUse` on a commit |
 | **Prove** | reviewed and run before ready | a review and a passing proof on the ledger | `PostToolUse` on a proof run, `Stop` on a claim |
 
 In **ideation** (a workstream's Product page) read and discuss dominate (facts recorded on the workstream, a page whose parts are marked, a fresh panel view for each sign). In **discussion** a reply that sets out a shape carries marks and sources. In **a go** write and prove dominate, and a helper's report lists what it read, the files it touched and its proof.
@@ -91,9 +91,11 @@ A **New** part names its nearest existing construct: the file and lines of the n
 
 A proposal that adds, changes or removes files shows them as a **tree**, never a table: real paths from the repository root down, each line marked `+` new, `~` changed or `−` removed with one short note, and an unchanged folder only where it places a changed file. A reply that lists three or more files with such marks in a table gets a note to show a tree.
 
-## Write: the kind's card, three notes, one reader
+## Write: the kind's card, three notes, the verify step, one reader
 
 The first write of a kind in a window gets the kind's card (place, name, header and comments, template, up to five rule ids) and the work's purpose; a later write says nothing unless a note fires. The index is `refs/file-kinds.json`, written from the book's file-kinds chapter, and each kind names the work-map row it belongs to. `spn-devex rules show --path <file>` prints the whole entry. A new file in a folder no row names gets one line for the folder. The three notes: a file name that departs from its pattern or from the export that names it, an exported declaration with no doc comment (contract states and web module pages), and a comment that names a symbol your edit removed. A fourth, for a NEW file whose name only one kind can have (`JOBFooService.ts`) and whose path no kind names: the right place, from `rules place`. A built or never-touched path gets one line, and the loop stream counts it. None refuses; the one refusal of the families is a hand edit of a command-written file.
+
+**Every file a commit carries is verified before the commit, however it was written** (`RULE.DEVEX.AGENT.261` · MUST · check:commit-verify). The hook runs `spn-devex check` on the files a `git commit` names, else on what is staged; run it yourself with `--staged`, `--files <path>…`, or `--base <ref>` for a branch. Each file gets its kind and one result: `ok`, `found`, `not checked by machine`, `unknown kind` or `not hand-written`. Only what the change adds or touches is judged. A published name with no line saying what it is for and a file name off its kind's pattern are notes; a fault marked REFUSED stops the commit, so fix it and commit again. Name the files on the commit, after `--`: what the same command stages itself is not read. *Not checked by machine* is never a pass: that file waits for the reader below.
 
 After a commit, start `spn-devex:spn-change-reviewer` in the background with the patch's files and the work context (for a page, sample data or showcase cases, also the writer's list of what was known), and go on. Its whole report goes to a file in the session's scratch folder, outside every repository, and what must outlive the work goes into the order as the REVIEW step's answers and finding; it hands back at most 300 words. It runs on `sonnet` for every patch; after twenty reviews compare cost (`debug cost show`) with escapes (`debug loop show`), and move docs-only patches to a smaller model only if their escape rate holds. One runs at a time; a commit made meanwhile joins the next patch.
 
@@ -121,7 +123,7 @@ Only an order whose check passed closes.
 
 ## What each check may cost
 
-Lookup at a write 1 ms median, 5 ms slowest 1 in 100; write notes 3 ms and 20 ms (at most 256 KB read, a 50 ms deadline); a ledger append under 1 ms; the stop check 1 ms and 10 ms, reading the ledger only; the reviewer 1 to 3 minutes in the background, about 60,000 tokens in. A check that fails or times out passes.
+Lookup at a write 1 ms median, 5 ms slowest 1 in 100; write notes 3 ms and 20 ms (at most 256 KB read, a 50 ms deadline); the verify step at a commit 300 ms and 3 s (at most 1 MB a file, an 8-second deadline); a ledger append under 1 ms; the stop check 1 ms and 10 ms, reading the ledger only; the reviewer 1 to 3 minutes in the background, about 60,000 tokens in. A check that fails or times out passes, and the verify step then says that it did not check.
 
 ## The loop stream
 

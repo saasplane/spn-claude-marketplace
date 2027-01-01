@@ -279,10 +279,10 @@ export function templateFrameFindings(text: string): Finding[] {
 
 export type FitOptions = { kind: FitKind };
 
-/** The findings for one page's content. */
-export function blockFit(text: string, isHtml: boolean, kind: FitKind): Finding[] {
+/** The findings for one page's content. `whole` is the page a fragment stands in: its blocks' spelling is read from there. */
+export function blockFit(text: string, isHtml: boolean, kind: FitKind, whole = text): Finding[] {
   const units = isHtml ? unitsOfHtml(text) : unitsOfMarkdown(text);
-  const out: Finding[] = isHtml ? [...tileFindings(text), ...treeFindings(text)] : [...figureHints(text), ...spellingFindings(text)];
+  const out: Finding[] = isHtml ? [...tileFindings(text), ...treeFindings(text)] : [...figureHints(text), ...spellingFindings(whole)];
   const bound = BOUNDS[kind];
   for (const unit of units) {
     if (unit.kind === "callout") {

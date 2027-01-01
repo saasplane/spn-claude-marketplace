@@ -17,7 +17,7 @@ import { verdict as hostAssertion, watched as hostWatched } from "./_tests/host-
 import { CHECKS as COVERAGE, verdict as coverage, watched as coverageWatched } from "./_tests/coverage.ts";
 import { verdict as coverageExcludes, watched as coverageExcludesWatched } from "./_tests/coverage-excludes.ts";
 
-type Bound = { name: string; watched: (path: string) => boolean; verdict: (path: string, source: string | null, added: string | null) => Verdict };
+type Bound = { name: string; watched: (path: string) => boolean; verdict: (path: string, source: string | null, added: string | null, before?: string | null) => Verdict };
 
 export const RULES: Bound[] = [
   { name: "assertion-message", watched: assertionWatched, verdict: assertionMessage },

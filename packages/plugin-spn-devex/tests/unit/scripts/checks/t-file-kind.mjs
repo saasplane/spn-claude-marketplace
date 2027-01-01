@@ -50,8 +50,10 @@ ok("an exported declaration with no doc comment is named", undocumented("/** a *
 ok("a decorator or blank line between comment and declaration keeps the pair", undocumented("/** a */\n@x\nexport class C {}\n", true).length === 0);
 ok("the first line of an Edit's fragment is not judged", undocumented("export const a = 1;\n/** b */\nexport const b = 2;\n", false).length === 0);
 ok("a Write over a kind that owes comments names the bare declaration", findings(kind, STATE, none("export const SPBare = 1;\n")).some((one) => one.includes('"SPBare"')));
-ok("a comment naming a symbol this edit removed is told", findings(kind, STATE, { added: "", before: "export const SPOld = 1;\n", after: "// SPOld holds the rule\nexport const SPNew = 1;\n" }).some((one) => one.includes('"SPOld"')));
+ok("a comment naming a symbol this edit removed is told", findings(kind, STATE, { added: "", before: "// SPOld holds the rule\nexport const SPOld = 1;\n", after: "// SPOld holds the rule\nexport const SPNew = 1;\n" }).some((one) => one.includes('"SPOld"')));
+ok("a comment the same edit writes is not told: its writer knew what goes", !findings(kind, STATE, { added: "", before: "export const SPOld = 1;\n", after: "// SPOld holds the rule\nexport const SPNew = 1;\n" }).some((one) => one.includes('"SPOld"')));
 ok("a symbol still declared is not told", !findings(kind, STATE, { added: "", before: "export const SPOld = 1;\n", after: "// SPOld holds the rule\nexport const SPOld = 2;\n" }).some((one) => one.includes('"SPOld"')));
+ok("a symbol the file now imports is not gone", !findings(kind, STATE, { added: "", before: "// SPOld holds the rule\nexport const SPOld = 1;\n", after: "// SPOld holds the rule\nimport { SPOld } from \"x\";\nexport const SPNew = SPOld;\n" }).some((one) => one.includes('"SPOld"')));
 ok("a symbol as part of a longer word is not matched", commentsNaming("// SPOldest is another\n", "SPOld").length === 0);
 
 console.log("=== a new file in the wrong place");

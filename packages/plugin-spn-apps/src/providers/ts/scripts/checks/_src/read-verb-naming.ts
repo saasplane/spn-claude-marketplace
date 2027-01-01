@@ -71,7 +71,7 @@ const VERBS = new Set(("get set create update delete remove add read write find 
   "on handle submit confirm accept reject approve decline invite join leave lock unlock suspend resume restore archive " +
   "mount unmount focus blur scroll navigate redirect show hide expand collapse wait sleep delay schedule trigger fire " +
   "release acquire reserve allocate extract transform generate derive define declare require match test compare diff " +
-  "reconcile rebuild rename replace swap reorder commit rollback begin end finish complete abort stub spy request shutdown provision").split(" "));
+  "reconcile rebuild rename replace swap reorder commit rollback begin end finish complete abort stub spy request shutdown provision install uninstall bump").split(" "));
 
 // A boolean reads yes or no.
 const BOOLEAN_PREFIX = /^(?:is|has|can|should|does|did|will|are|was|were|must|needs|allows|supports|includes|contains)[A-Z]/;
@@ -86,7 +86,8 @@ const BOOLEAN_PROPERTY =
   /^[ \t]+(?:(?:public|private|protected|static|readonly|declare)\s+)*([a-z][A-Za-z0-9]*)\??\s*:\s*boolean\s*[;,=]?\s*$/gm;
 
 const SQL_ENUM = /\bCREATE\s+TYPE\s+([a-z][a-z0-9_]*)\s+AS\s+ENUM\b/gi;
-const BARE_TYPE_COLUMN = /^[ \t]+(?:(?:public|private|protected|readonly)\s+)?type\??\s*[:!]/gm;
+// A line that ends in a comma is an option handed to a decorator, such as the column's own SQL type, and no field.
+const BARE_TYPE_COLUMN = /^[ \t]+(?:(?:public|private|protected|readonly)\s+)?type\??\s*[:!](?![^\n]*,[ \t]*$)/gm;
 const REFERENCE_NAME = /^[ \t]+(?:(?:public|private|protected|readonly)\s+)?([a-z][A-Za-z0-9_]*(?:Ref|_ref|Fk|_fk))\??\s*[:!]/gm;
 
 const REMEDY = "A method whose name starts with get and returns an XList is named for that list. It " +
