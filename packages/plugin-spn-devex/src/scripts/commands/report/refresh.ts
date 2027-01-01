@@ -77,7 +77,10 @@ type MeasuredRow = { member: string; labels: Labels; counts: Counts };
 /** One table of a page: its dimension, its rows, and its own total row under the member it is read by. */
 type Table = { dimension: string; rows: MeasuredRow[]; total: MeasuredRow };
 type Source = { code: string; kind: string; tool: string; version: string | null; command: string };
-type Group = { count: string | null; count2: string | null; facts: Record<string, number> | null };
+/** A cause's words: how its count is said, on its own line and under it. */
+type GroupWords = { count: string | null; count2: string | null; facts: Record<string, number> | null };
+/** A cause as the run line keeps it: its words, how many records it has, their state, and how many each project has. A page draws its folds from these where the records are not at hand. */
+type Group = GroupWords & { findings: number; state: string | null; members: Record<string, number> | null };
 type Numbers = {
   digest: string;
   repo: Counts;
@@ -97,7 +100,7 @@ type Rec = {
 };
 
 /** Each cause a record stands under, with the unit a page counts it in and why the decider may close it. */
-const CAUSES: Record<string, { short: string; group: Group; reason: string }> = {
+const CAUSES: Record<string, { short: string; group: GroupWords; reason: string }> = {
   "FAILED: a test of the behaviour fails": { short: "FAIL", group: { count: "{n} behaviour(s)", count2: "{n} behaviour(s)", facts: null },
     reason: "a failing test is fixed in the code or the test it names, and the row states the level it owes" },
   "PENDING: a test exists and has not run": { short: "PEND", group: { count: "{n} behaviour(s)", count2: "{n} behaviour(s)", facts: null },
@@ -142,8 +145,20 @@ function recordWriter(family: string, repo: string) {
   };
   const used = () => {
     const gaps = [...new Set(records.map((one) => one.gap as string))];
+    const groupOf = (gap: string): Group => {
+      const held = records.filter((one) => one.gap === gap);
+      // Counted by project, the dimension a progress report folds by once more; a record of no project is in `findings` alone.
+      const members: Record<string, number> = {};
+      for (const { dimensions } of held) if (dimensions.NODE) members[dimensions.NODE] = (members[dimensions.NODE] ?? 0) + 1;
+      return {
+        ...(CAUSES[gap]?.group ?? { count: null, count2: null, facts: null }),
+        findings: held.length,
+        state: (held.find((one) => /^FAIL/.test(one.state ?? "")) ?? held[0])?.state ?? null,
+        members: Object.keys(members).length === 0 ? null : members,
+      };
+    };
     return {
-      groups: Object.fromEntries(gaps.map((gap) => [gap, { ...(CAUSES[gap]?.group ?? { count: null, count2: null, facts: null }) }])),
+      groups: Object.fromEntries(gaps.map((gap) => [gap, groupOf(gap)])),
       reasons: Object.fromEntries(gaps.map((gap) => [gap, CAUSES[gap]?.reason ?? "the measure names it, and the decider closes it"])),
     };
   };
