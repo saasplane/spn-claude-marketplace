@@ -432,7 +432,7 @@ function footer(b: Brief, c: string): Tree {
   const kids: unknown[] = [brand];
   if (c !== "SHORT") {
     const lists = b.groups.map(([k, t, pages]) => list(t, [["Overview", `#${k}`], ...pages.map((p): [string, string] => [p, `#${p.toLowerCase().replace(/ /g, "-")}`])]));
-    // the contact stands under the brand, then one column for each group the language names across the whole width; a group never stands under another
+    // the contact stands under the brand, then one column for each group the language names across the whole width, five at most in a line
     const mails = b.emails.map((a) => U("DSLink", { label: a, size: "SM", tone: "MUTED", anchor: { href: `mailto:${a}` } }));
     kids.push(row([U("DSButton", { label: "Get in touch", variant: "OUTLINE", size: "SM", anchor: { href: "#contact" } }), ...mails], "MD"));
     kids.push({ place: "grid", gap: "LG", columns: { desktop: Math.min(lists.length, 5), tablet: 3, mobile: 2 }, children: lists });
