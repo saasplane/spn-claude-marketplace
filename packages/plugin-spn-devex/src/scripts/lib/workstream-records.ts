@@ -279,7 +279,7 @@ export const decisionId = (ref: string): string => ref.trim().replace(/^[QqSs](?
 export const decisionIdsFrom = (value: string | null): string[] => listFrom(value).map(decisionId);
 
 /** The Support release this plugin pins (the root `package.json`'s `@saasplane/support-ts`); the lead repins it after a Support release. A test holds the two equal. */
-export const SUPPORT_PIN = "30.0.1";
+export const SUPPORT_PIN = "34.0.0";
 
 /** Whether the pinned Support is at least `major.minor.patch`; a pre-release of a version holds that version's fields (the dev build of 30.0.1 is at 30.0.1) and counts as below the next one. */
 export function supportAtLeast(major: number, minor: number, patch: number, pin: string = SUPPORT_PIN): boolean {
