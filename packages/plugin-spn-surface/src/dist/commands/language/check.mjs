@@ -1064,11 +1064,11 @@ function formatError(error62, mapper = (issue2) => issue2.message) {
                 configurable: true
               });
             }
-            const node2 = curr[el];
+            const node3 = curr[el];
             if (terminal) {
-              node2._errors.push(mapper(issue2));
+              node3._errors.push(mapper(issue2));
             }
-            curr = node2;
+            curr = node3;
             i++;
           }
         }
@@ -4548,17 +4548,17 @@ function isRef(value) {
 function cloneIssues(issues) {
   return issues.map((iss) => iss.path ? { ...iss, path: iss.path.slice() } : { ...iss });
 }
-function isRecursive(inst, stack, resolve7) {
+function isRecursive(inst, stack2, resolve7) {
   const cached2 = recursive.get(inst);
   if (cached2 !== void 0)
     return cached2 ? PROVEN : NONE;
-  if (stack.has(inst))
+  if (stack2.has(inst))
     return PROVEN;
-  stack.add(inst);
+  stack2.add(inst);
   let result = NONE;
   const check2 = (child) => {
     if (result !== PROVEN && child?._zod) {
-      const answer = isRecursive(child, stack, resolve7);
+      const answer = isRecursive(child, stack2, resolve7);
       if (answer > result)
         result = answer;
     }
@@ -4569,7 +4569,7 @@ function isRecursive(inst, stack, resolve7) {
       const desc = Object.getOwnPropertyDescriptor(sh, key);
       if (spread && !desc.enumerable)
         continue;
-      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve7) : NONE;
+      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack2, resolve7) : NONE;
       if (child > answer)
         answer = child;
     }
@@ -4634,7 +4634,7 @@ function isRecursive(inst, stack, resolve7) {
     // `$ZodLazy` caches its inner on the def, so a resolved edge is followed exactly
     case "lazy": {
       const inner = def._cachedInner ?? (resolve7 ? inst._zod.innerType : void 0);
-      merge2(inner ? isRecursive(inner, stack, false) : ASSUMED);
+      merge2(inner ? isRecursive(inner, stack2, false) : ASSUMED);
       break;
     }
     // a leaf by choice: `parts` are regex fragments, not data positions
@@ -4677,7 +4677,7 @@ function isRecursive(inst, stack, resolve7) {
       }
     }
   }
-  stack.delete(inst);
+  stack2.delete(inst);
   return settle(inst, result);
 }
 function settle(inst, answer) {
@@ -5188,8 +5188,8 @@ var init_be = __esm({
             const sizing = getSizing(issue2.origin);
             if (sizing) {
               const maxValue = Number(issue2.maximum);
-              const unit2 = getBelarusianPlural(maxValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
-              return `\u0417\u0430\u043D\u0430\u0434\u0442\u0430 \u0432\u044F\u043B\u0456\u043A\u0456: \u0447\u0430\u043A\u0430\u043B\u0430\u0441\u044F, \u0448\u0442\u043E ${issue2.origin ?? "\u0437\u043D\u0430\u0447\u044D\u043D\u043D\u0435"} \u043F\u0430\u0432\u0456\u043D\u043D\u0430 ${sizing.verb} ${adj}${issue2.maximum.toString()} ${unit2}`;
+              const unit = getBelarusianPlural(maxValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
+              return `\u0417\u0430\u043D\u0430\u0434\u0442\u0430 \u0432\u044F\u043B\u0456\u043A\u0456: \u0447\u0430\u043A\u0430\u043B\u0430\u0441\u044F, \u0448\u0442\u043E ${issue2.origin ?? "\u0437\u043D\u0430\u0447\u044D\u043D\u043D\u0435"} \u043F\u0430\u0432\u0456\u043D\u043D\u0430 ${sizing.verb} ${adj}${issue2.maximum.toString()} ${unit}`;
             }
             return `\u0417\u0430\u043D\u0430\u0434\u0442\u0430 \u0432\u044F\u043B\u0456\u043A\u0456: \u0447\u0430\u043A\u0430\u043B\u0430\u0441\u044F, \u0448\u0442\u043E ${issue2.origin ?? "\u0437\u043D\u0430\u0447\u044D\u043D\u043D\u0435"} \u043F\u0430\u0432\u0456\u043D\u043D\u0430 \u0431\u044B\u0446\u044C ${adj}${issue2.maximum.toString()}`;
           }
@@ -5198,8 +5198,8 @@ var init_be = __esm({
             const sizing = getSizing(issue2.origin);
             if (sizing) {
               const minValue = Number(issue2.minimum);
-              const unit2 = getBelarusianPlural(minValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
-              return `\u0417\u0430\u043D\u0430\u0434\u0442\u0430 \u043C\u0430\u043B\u044B: \u0447\u0430\u043A\u0430\u043B\u0430\u0441\u044F, \u0448\u0442\u043E ${issue2.origin} \u043F\u0430\u0432\u0456\u043D\u043D\u0430 ${sizing.verb} ${adj}${issue2.minimum.toString()} ${unit2}`;
+              const unit = getBelarusianPlural(minValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
+              return `\u0417\u0430\u043D\u0430\u0434\u0442\u0430 \u043C\u0430\u043B\u044B: \u0447\u0430\u043A\u0430\u043B\u0430\u0441\u044F, \u0448\u0442\u043E ${issue2.origin} \u043F\u0430\u0432\u0456\u043D\u043D\u0430 ${sizing.verb} ${adj}${issue2.minimum.toString()} ${unit}`;
             }
             return `\u0417\u0430\u043D\u0430\u0434\u0442\u0430 \u043C\u0430\u043B\u044B: \u0447\u0430\u043A\u0430\u043B\u0430\u0441\u044F, \u0448\u0442\u043E ${issue2.origin} \u043F\u0430\u0432\u0456\u043D\u043D\u0430 \u0431\u044B\u0446\u044C ${adj}${issue2.minimum.toString()}`;
           }
@@ -7952,8 +7952,8 @@ var init_hy = __esm({
             const sizing = getSizing(issue2.origin);
             if (sizing) {
               const maxValue = Number(issue2.maximum);
-              const unit2 = getArmenianPlural(maxValue, sizing.unit.one, sizing.unit.many);
-              return `\u0549\u0561\u0583\u0561\u0566\u0561\u0576\u0581 \u0574\u0565\u056E \u0561\u0580\u056A\u0565\u0584\u2024 \u057D\u057A\u0561\u057D\u057E\u0578\u0582\u0574 \u0567, \u0578\u0580 ${withDefiniteArticle(issue2.origin ?? "\u0561\u0580\u056A\u0565\u0584")} \u056F\u0578\u0582\u0576\u0565\u0576\u0561 ${adj}${issue2.maximum.toString()} ${unit2}`;
+              const unit = getArmenianPlural(maxValue, sizing.unit.one, sizing.unit.many);
+              return `\u0549\u0561\u0583\u0561\u0566\u0561\u0576\u0581 \u0574\u0565\u056E \u0561\u0580\u056A\u0565\u0584\u2024 \u057D\u057A\u0561\u057D\u057E\u0578\u0582\u0574 \u0567, \u0578\u0580 ${withDefiniteArticle(issue2.origin ?? "\u0561\u0580\u056A\u0565\u0584")} \u056F\u0578\u0582\u0576\u0565\u0576\u0561 ${adj}${issue2.maximum.toString()} ${unit}`;
             }
             return `\u0549\u0561\u0583\u0561\u0566\u0561\u0576\u0581 \u0574\u0565\u056E \u0561\u0580\u056A\u0565\u0584\u2024 \u057D\u057A\u0561\u057D\u057E\u0578\u0582\u0574 \u0567, \u0578\u0580 ${withDefiniteArticle(issue2.origin ?? "\u0561\u0580\u056A\u0565\u0584")} \u056C\u056B\u0576\u056B ${adj}${issue2.maximum.toString()}`;
           }
@@ -7962,8 +7962,8 @@ var init_hy = __esm({
             const sizing = getSizing(issue2.origin);
             if (sizing) {
               const minValue = Number(issue2.minimum);
-              const unit2 = getArmenianPlural(minValue, sizing.unit.one, sizing.unit.many);
-              return `\u0549\u0561\u0583\u0561\u0566\u0561\u0576\u0581 \u0583\u0578\u0584\u0580 \u0561\u0580\u056A\u0565\u0584\u2024 \u057D\u057A\u0561\u057D\u057E\u0578\u0582\u0574 \u0567, \u0578\u0580 ${withDefiniteArticle(issue2.origin)} \u056F\u0578\u0582\u0576\u0565\u0576\u0561 ${adj}${issue2.minimum.toString()} ${unit2}`;
+              const unit = getArmenianPlural(minValue, sizing.unit.one, sizing.unit.many);
+              return `\u0549\u0561\u0583\u0561\u0566\u0561\u0576\u0581 \u0583\u0578\u0584\u0580 \u0561\u0580\u056A\u0565\u0584\u2024 \u057D\u057A\u0561\u057D\u057E\u0578\u0582\u0574 \u0567, \u0578\u0580 ${withDefiniteArticle(issue2.origin)} \u056F\u0578\u0582\u0576\u0565\u0576\u0561 ${adj}${issue2.minimum.toString()} ${unit}`;
             }
             return `\u0549\u0561\u0583\u0561\u0566\u0561\u0576\u0581 \u0583\u0578\u0584\u0580 \u0561\u0580\u056A\u0565\u0584\u2024 \u057D\u057A\u0561\u057D\u057E\u0578\u0582\u0574 \u0567, \u0578\u0580 ${withDefiniteArticle(issue2.origin)} \u056C\u056B\u0576\u056B ${adj}${issue2.minimum.toString()}`;
           }
@@ -8930,18 +8930,18 @@ var init_ko = __esm({
             const adj = issue2.inclusive ? "\uC774\uD558" : "\uBBF8\uB9CC";
             const suffix = adj === "\uBBF8\uB9CC" ? "\uC774\uC5B4\uC57C \uD569\uB2C8\uB2E4" : "\uC5EC\uC57C \uD569\uB2C8\uB2E4";
             const sizing = getSizing(issue2.origin);
-            const unit2 = sizing?.unit ?? "\uC694\uC18C";
+            const unit = sizing?.unit ?? "\uC694\uC18C";
             if (sizing)
-              return `${issue2.origin ?? "\uAC12"}\uC774 \uB108\uBB34 \uD07D\uB2C8\uB2E4: ${issue2.maximum.toString()}${unit2} ${adj}${suffix}`;
+              return `${issue2.origin ?? "\uAC12"}\uC774 \uB108\uBB34 \uD07D\uB2C8\uB2E4: ${issue2.maximum.toString()}${unit} ${adj}${suffix}`;
             return `${issue2.origin ?? "\uAC12"}\uC774 \uB108\uBB34 \uD07D\uB2C8\uB2E4: ${issue2.maximum.toString()} ${adj}${suffix}`;
           }
           case "too_small": {
             const adj = issue2.inclusive ? "\uC774\uC0C1" : "\uCD08\uACFC";
             const suffix = adj === "\uC774\uC0C1" ? "\uC774\uC5B4\uC57C \uD569\uB2C8\uB2E4" : "\uC5EC\uC57C \uD569\uB2C8\uB2E4";
             const sizing = getSizing(issue2.origin);
-            const unit2 = sizing?.unit ?? "\uC694\uC18C";
+            const unit = sizing?.unit ?? "\uC694\uC18C";
             if (sizing) {
-              return `${issue2.origin ?? "\uAC12"}\uC774 \uB108\uBB34 \uC791\uC2B5\uB2C8\uB2E4: ${issue2.minimum.toString()}${unit2} ${adj}${suffix}`;
+              return `${issue2.origin ?? "\uAC12"}\uC774 \uB108\uBB34 \uC791\uC2B5\uB2C8\uB2E4: ${issue2.minimum.toString()}${unit} ${adj}${suffix}`;
             }
             return `${issue2.origin ?? "\uAC12"}\uC774 \uB108\uBB34 \uC791\uC2B5\uB2C8\uB2E4: ${issue2.minimum.toString()} ${adj}${suffix}`;
           }
@@ -8996,8 +8996,8 @@ var capitalizeFirstCharacter, error33;
 var init_lt = __esm({
   "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/lt.js"() {
     init_util();
-    capitalizeFirstCharacter = (text) => {
-      return text.charAt(0).toUpperCase() + text.slice(1);
+    capitalizeFirstCharacter = (text2) => {
+      return text2.charAt(0).toUpperCase() + text2.slice(1);
     };
     error33 = () => {
       const Sizable = {
@@ -10838,8 +10838,8 @@ var init_ru = __esm({
             const sizing = getSizing(issue2.origin);
             if (sizing) {
               const maxValue = Number(issue2.maximum);
-              const unit2 = getRussianPlural(maxValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
-              return `\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u0431\u043E\u043B\u044C\u0448\u043E\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435: \u043E\u0436\u0438\u0434\u0430\u043B\u043E\u0441\u044C, \u0447\u0442\u043E ${issue2.origin ?? "\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435"} \u0431\u0443\u0434\u0435\u0442 \u0438\u043C\u0435\u0442\u044C ${adj}${issue2.maximum.toString()} ${unit2}`;
+              const unit = getRussianPlural(maxValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
+              return `\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u0431\u043E\u043B\u044C\u0448\u043E\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435: \u043E\u0436\u0438\u0434\u0430\u043B\u043E\u0441\u044C, \u0447\u0442\u043E ${issue2.origin ?? "\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435"} \u0431\u0443\u0434\u0435\u0442 \u0438\u043C\u0435\u0442\u044C ${adj}${issue2.maximum.toString()} ${unit}`;
             }
             return `\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u0431\u043E\u043B\u044C\u0448\u043E\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435: \u043E\u0436\u0438\u0434\u0430\u043B\u043E\u0441\u044C, \u0447\u0442\u043E ${issue2.origin ?? "\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435"} \u0431\u0443\u0434\u0435\u0442 ${adj}${issue2.maximum.toString()}`;
           }
@@ -10848,8 +10848,8 @@ var init_ru = __esm({
             const sizing = getSizing(issue2.origin);
             if (sizing) {
               const minValue = Number(issue2.minimum);
-              const unit2 = getRussianPlural(minValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
-              return `\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u043C\u0430\u043B\u0435\u043D\u044C\u043A\u043E\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435: \u043E\u0436\u0438\u0434\u0430\u043B\u043E\u0441\u044C, \u0447\u0442\u043E ${issue2.origin} \u0431\u0443\u0434\u0435\u0442 \u0438\u043C\u0435\u0442\u044C ${adj}${issue2.minimum.toString()} ${unit2}`;
+              const unit = getRussianPlural(minValue, sizing.unit.one, sizing.unit.few, sizing.unit.many);
+              return `\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u043C\u0430\u043B\u0435\u043D\u044C\u043A\u043E\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435: \u043E\u0436\u0438\u0434\u0430\u043B\u043E\u0441\u044C, \u0447\u0442\u043E ${issue2.origin} \u0431\u0443\u0434\u0435\u0442 \u0438\u043C\u0435\u0442\u044C ${adj}${issue2.minimum.toString()} ${unit}`;
             }
             return `\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u043C\u0430\u043B\u0435\u043D\u044C\u043A\u043E\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435: \u043E\u0436\u0438\u0434\u0430\u043B\u043E\u0441\u044C, \u0447\u0442\u043E ${issue2.origin} \u0431\u0443\u0434\u0435\u0442 ${adj}${issue2.minimum.toString()}`;
           }
@@ -19883,9 +19883,9 @@ var init_from_json_schema = __esm({
 
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/visit.js
 function visit(schema, fnOrHandlers) {
-  const fn = typeof fnOrHandlers === "function" ? fnOrHandlers : (node2, rewritten) => {
-    const h = fnOrHandlers[node2._zod.def.type];
-    return h ? h(node2, rewritten) : node2;
+  const fn = typeof fnOrHandlers === "function" ? fnOrHandlers : (node3, rewritten) => {
+    const h = fnOrHandlers[node3._zod.def.type];
+    return h ? h(node3, rewritten) : node3;
   };
   const cache = /* @__PURE__ */ new Map();
   function run2(s) {
@@ -20419,10 +20419,10 @@ var init_zod = __esm({
   }
 });
 
-// node_modules/.pnpm/@saasplane+support-contract-ts@file+..+..+..+..+..+..+..+Users+dhruvpatel+.saasplane+st_f560c9a5c2791f6a8123c56f035ea1e0/node_modules/@saasplane/support-contract-ts/index.esm.js
-var SPDevExAgentLensType2, SP_DEVEX_AGENT_LENS_LABELS, SPDataAddressType, SPDataAddressFormatType, SPChartDimensionType, SPChartValueType, SPChartLayerMarkType, SPChartLayerStackType, SPChartLayerCurveType, SPChartColorByType, SPChartReferenceType, SPChartType, SPChartPieLayoutType, SPChartFunnelLayoutType, SPChartHeatmapLayoutType, SPDataFieldType, SPDataControlToggleType, SPDataDatePrecisionType, SPDataDirectionType, SPDataGradeType, SPDataGradeBasisType, SPDataDurationUnitType, SPDataFactType, SPDataFieldTextControlType, SPDataFieldRichTextControlType, SPDataFieldNumberControlType, SPDataFieldAmountControlType, SPDataFieldBooleanControlType, SPDataFieldOptionControlType, SPDataFieldOptionsControlType, SPDataFieldFileControlType, SPDataFieldLinkDisplayType, SPDataFieldAddressDisplayType, SPDataFieldNumberDisplayType, SPDataFieldQuantityDisplayType, SPDataFieldDurationDisplayType, SPDataFieldBooleanDisplayType, SPDataFieldDateDisplayType, SPDataFieldOptionDisplayType, SPDataFieldImagesDisplayType, SPDataFieldRichTextSyntaxType, SPDataFilterType, SPDataFilterPlacementType, SPDataFilterDatePresetType, SPDataFilterOptionControlType, SPDataFilterOptionsControlType, SPDataFilterNumberControlType, SPDataFilterDateControlType, SPDataFilterBooleanControlType, SPGraphType, SPGraphDirectionType, SPGraphHoldType, SPGraphStepRoleType, SPDataMediaType, SPDataMediaVideoProviderType, SPDataNavEntryType, SPDataPersonNamePartsType, SPDataRecordActiveStateType, SPDataSearchPartType, SPDataSortDirectionType, SPCountryCodeType, SPCurrencyCodeType, SPNumberFormatType, SPDateFormatType, SPTimeFormatType, SPLanguageCodeType, SPTimezoneType, SPWeekdayType, SPSurfaceMotionSpeedType, SPSurfaceInteractionTriggerType, SPSurfaceInteractionDeniedType, SPSurfaceFeedbackSkeletonType, SPSurfaceFeedbackSkeletonHeightType, SPSurfaceMotionType, SPSurfaceFeedbackTaskStateType, SPSurfaceTextMarkType, SPSurfaceTextPartType, SPSurfaceFactLabelDisplayType, SPSurfaceFactPlacementType, SPSurfaceFactDisplayType, SPSurfaceCountPlacementType, SPSurfaceCaptionPlacementType, SPSurfaceGalleryType, SPSurfaceVideoCoverType, SPSurfaceMediaRatioType, SPSurfaceNavDirectionType, SPSurfaceTextTypographyType, SPSurfaceTextFamilyType, SPSurfaceTextWeightType, SPSurfaceTextCaseType, SPSurfaceMediaIconMotionType, SPSurfaceColorType, SPSurfaceHueType, SPSurfaceColorStrengthType, SPSurfaceColorModeType, SPSurfaceColorNeutralTemperatureType, SPSurfaceFillGradientType, SPSurfaceFillGradientEndType, SPSurfaceFillGradientReachType, SPSurfaceOpacityType, SPSurfaceFillPatternType, SPSurfaceLookVariantType, SPSurfaceLookToneType, SPSurfaceMarkShapeType, SPSurfaceNavEntryLookType, SPSurfaceSizeType, SPSurfaceSizeLengthType, SPSurfaceAlignHorizontalType, SPSurfaceItemAfterPlacementType, SPSurfaceAlignVerticalType, SPSurfaceAlignOrientationType, SPSurfacePlacementHorizontalType, SPSurfacePlacementVerticalType, SPSurfacePlacementSideType, SPSurfacePlacementMediaType, SPSurfaceAlignCrossType, SPSurfacePlacementType, SPSurfaceRadiusType, SPSurfaceSizeWidthUnitType, SPSurfacePageLevelType, SPSurfaceScreenType, SPSurfaceSizeScaleType, SPSurfaceColumnWidthType, SPSurfaceFamilyType, SPSurfacePersonType, SPSurfaceCategoryType, SPSurfaceButtonType, SPSurfaceDataTableLayoutType, SPSurfaceFeatureItemsType, SPSurfaceFeatureActionsPlacementType, SPSurfaceQuoteMarkType, SPSurfaceQuoteMarkPlacementType, SPSurfaceQuoteSpeakerPlacementType, SPSurfaceComparisonRowType, SPSurfaceDataTableSettingsActionsType, SPSurfaceAddressViewLayoutType, SPSurfaceTimelineLayoutType, SPSurfaceTimelineMarkerType, SPSurfaceInputType, SPSurfaceInputModeType, SPSurfaceRadioType, SPSurfaceTimePickerType, SPSurfaceTimePickerIntervalType, SPSurfaceInputOTPDigitsType, SPSurfaceImagePickerModeType, SPSurfaceEntryControlValidationType, SPSurfaceToastPlacementType, SPSurfaceTabsType, SPSurfaceStepperType, SPSurfaceOverlayEdgeType, SPSurfaceOverlayExtentType, SPSurfaceEntrySizeType, SPSurfaceScrollDirectionType, SPSurfaceScrollArrowType, SPSurfaceLayoutType, SPSurfaceLayoutPhonePlaceType, SPSurfaceLayoutWidthType, SPSurfaceCardWidgetGroupType, SPSurfaceArrangeType, SPSurfaceArrangeBorderType, SPSurfaceArrangeJustifyType, SPSurfaceArrangeAlignType, SPSurfaceBoxPartType, SPSurfaceChartLineWeightType, SPSurfaceChartPointsType, SPSurfaceChartLineFillType, SPSurfaceChartCrosshairType, SPSurfaceChartTooltipType, SPSurfaceChartDonutHoverType, SPSurfaceChartDonutRingType, SPSurfaceChartBarEndsType, SPSurfaceChartGridLinesType, SPSurfaceChartGridStrokeType, SPSurfaceChartGridStrengthType, SPSurfaceChartGridBandsType, SPSurfaceChartGridMinorType, SPSurfaceChartAxisLineType, SPSurfaceChartLegendType, SPAppsTestTierType2, SPDevExWorkstreamWorkType2, SPDevExWorkstreamStatusType, SPDevExWorkstreamArcType2, SPDevExWorkstreamArcStatusType, SPDevExWorkstreamRowStatusType, SPDevExWorkstreamRowKindType, SPDevExWorkstreamQuestionStatusType, SPDevExWorkstreamSuggestionStatusType, SPDevExWorkstreamCardAboutType, SPDevExWorkstreamCardChangesType, SPDevExWorkstreamCardSignType, SPDevExWorkstreamViewMadeType, SPDevExWorkstreamScopeType, SPDevExWorkstreamDomainType, SPDevExWorkstreamDeliverableKindType, SPDevExWorkstreamDecisionKindType, SPDevExWorkstreamDecisionStatusType, SPDevExWorkstreamCorrectionAnsweredByType, SPDevExWorkstreamCorrectionScopeType, SPDevExWorkstreamCorrectionStrengthType, SPDevExWorkstreamChangeImpactType, SPDevExWorkstreamChangeStatusType, SPDevExWorkstreamOrderStatusType, SPDevExWorkstreamStepKindType, SPDevExWorkstreamStepStatusType, SPDevExWorkstreamSampleStatusType, SPDevExWorkstreamReleaseStatusType, SPDevExWorkstreamPatchOperationType, SPDevExWorkstreamPatchKindType, SPDevExWorkstreamReachType, SPIAMAuthUserType, SPIAMAuthTokenUseType, SPAccessReachType, SPAnalyticsBlockType, SPAnalyticsDimensionTimePartType, SPAnalyticsMetricAggregationType, SPAnalyticsComparisonType, SPAnalyticsStatChangeDisplayType, SPAnalyticsStatTargetDisplayType, SPArtifactBlogPageType, SPArtifactUrlType, SPArtifactSearchKindType, SPArtifactBundleKindType, SPArtifactSurfacePageSourceKindType, SPArtifactCategoryMediaType, SPArtifactChangelogPageType, SPArtifactReleaseChangeType, SPArtifactCustomPageType, SPArtifactDocStatusType, SPArtifactDocsPageType, SPArtifactDocsSeatType, SP_ARTIFACT_DOCS_ROOT_MARKS, SPArtifactEntryStatusType, SPArtifactFieldPresenceType, SPArtifactGlossaryBlockType, SPArtifactGuidePageType, SPArtifactReportType, SPArtifactDashboardType, SPArtifactRunCheckoutType, SPArtifactPageHeadType, SPArtifactHelpPageType, SPArtifactReportDeciderType, SPArtifactReportCauseType, SPArtifactInsightsPageType, SPArtifactDataPageType, SPArtifactExposeType, SPArtifactSiteType, SPArtifactSiteSourceType, SPArtifactSiteMenuPlaceType, SPArtifactSiteMenuTargetType, SPArtifactSurfacePageType, SPArtifactSurfaceLanguagePartType, SPArtifactSurfaceLayerType, SPArtifactSurfaceTopicType, SPArtifactWorkstreamsPageType, SPArtifactWorkstreamStatusKindType, SPArtifactWorkstreamStageType, SPArtifactWorkstreamBlockType, SPArtifactWorkstreamListType, SPArtifactWorkstreamBlockQuestionsStatusType, SPArtifactWorkstreamStripScopeType, SPContentBlockType, SPContentBlockListMarkerType, SPContentBlockCalloutType, SPContentBlockCommandPlaceType, SPContentDiagramType, SPContentDiagramShape, SPContentDiagramResource, SPContentDiagramMotion, SPContentBlockSurfaceSizeType, SPContentCodeOriginType, SPContentCodeViewType, SPContentCodeOpensOnType, SPDatasetType, SPDatasetVersionSourceType, SPDatasetRecordDefinitionType, SPDatasetRecordLayoutType, SPEnvKeyType, SPEnvKeyValueType, SPEnvKeyGroupType, SPEventActorType, SPEventRecordLifecycleType, SPHealthStatusType, SPMigrationContributionOutcomeType, SPRequestSourceType, SPContactChannelType, SPContactPurposeType, SPContactSocialType, SPContactAppType, SPSiteToolActionType, SPSurfaceExampleFileRoleType, SPSurfaceExampleFileLanguageType, SPWebHeadOpenGraphType, SPWebHeadTwitterCardType, SPDSTInsightsAudienceType, SPDSTInsightsBuildOriginType, SPDSTInsightsTestRunTriggerType, SPDSTInsightsTestRunFailureType, SPDSTOrganizationStageType, SPDSTOrganizationPersonaKindType, SPDSTWorkspaceKpiDirectionType, SPDSTWorkspaceKpiIntervalType, SPDSTWorkstreamsSheetOpType, SPDSTWorkstreamsSheetEntryKindType, SPDevExStageType2, SPDevExAgentSkillType2, SPDevExAgentPluginType, SPDevExAgentPanelVerdictType2, SPDevExAgentFindingType, SPDevExAgentHookVerdictType2, SPDevExDocSeatType, SPDevExDocType, SPDevExPluginType, SPDevExDocRegionType, SPDevExRepoType, SPDevExWorkspacePresenceType, SPDevExWorkspaceTelemetryEventType2, SPDevExLoopStepType, SPDevExWorkspaceTelemetryRowType2, SPDevExWorkspaceTelemetryVersionType2, SPDevExWorkspaceTelemetryToolType2, SPOrgGoalLevelType, SPOrgGoalStateType, SPOrgNodeType, SPAppsKindFamilyType, SPAppsKindRuntimeType, SPAppsKindStackType, SPAppsKindAppModeType, SPAppsKindType, SPAppsLabelVariableDataType, SPLinkType, SPAppsSymbolRoleType, SPAppsSymbolGroupType, SPAppsSymbolRecordKindType, SPAppsTestPhaseType, SPAppsTestBehaviorStatusType, SPAppsTestResultOutcomeType, SPAppsTestRunnerKindType, SPAppsTestOutcomeType, SPInfraEstateType, SPInfraEstateScmType, SPInfraEstateCloudType, SPInfraEstateRegistrarType, SPInfraEstateMailType, SPInfraEstateWorkloadType, SPInfraEstateSizeType, SPInfraEstateLayerType, SPInfraEstateDatabaseType, SPInfraEstateCacheType, SPInfraEstateQueueType, SPInfraEstateStorageType, SPInfraEstateStorageNeedType, SPInfraEstateCacheNeedType, SPInfraEstateQueueNeedType, SPInfraEstateDeployTriggerType, SPInfraEstateNamespaceType, SPInfraEstateAppDeploymentType, SPInfraEstateAppGrantType, SPInfraEstateAppFramedByType, SPInfraEstateExposeType, SPInfraEstateHostingType, SPInfraEstateDataRoleType, SPInfraEstateConfigStoreType, SPInfraEstateScopeType, SPInfraEstateLevelType, SPInfraEstateRealizationType, SPInfraEstateProvisionModeType, SPInfraEstateShippedAppKindType, SPInfraEstateLayerNounType, SPSurfaceGroupType, SPSurfacePartType, SPSurfaceHoldsType, SPSurfaceItemStatusType, SPSurfaceEmphasisFormType, SPSurfaceEmphasisFillType, SPSurfaceUnitPartType, SPSurfaceDataMediumType, SPSurfaceDataSourceStateType, SPSurfaceLanguageSourceType, SPSurfaceLanguageReferenceStatusType, SPSurfaceLibrarySourceType, SPSurfaceLibraryLayerType, SPSurfaceLibraryPropKindType, SPSurfaceLibraryColorModeType, SPSurfaceLibraryTokenSectionType, SPSurfaceLibraryDrawnType, SPSurfaceLibraryCaseKindType, SPSurfaceLibraryGapKindType, SPSurfaceLibraryGapSideType, SPSurfaceLibraryInventoryUnitKindType, SPSurfaceNodeType, SPSurfaceTemplateHeadRoleType, SPSurfaceTemplateMarkType, SPSurfaceTemplateClipType, SPSurfaceTemplateBasisType, SPSurfaceTemplatePartStatusType, SPSurfaceTokenTierType, SPSurfaceTokenValueType, SPDevExAgentLensTypeSchema, SPCountryCodeTypeSchema, SPDataAddressTypeSchema, SPDataAddressSourceSchema, SPDataAddressMorphBaseSchema, SPDataAddressGeoSchema, SPDataAddressContactSchema, SPDataAddressRegionSchema, SPDataAddressPostalSchema, SPDataAddressLocationSchema, SPDataAddressFormatTypeSchema, SPDataAddressSchema, SPSurfaceSizeTypeSchema, SPSurfaceSizeLengthTypeSchema, SPSurfaceSpaceSidesSchema, SPSurfaceSpacePaddingSchema, SPSurfaceSpaceMarginSchema, SPSurfaceSpaceGapSchema, SPSurfaceAlignHorizontalTypeSchema, SPSurfaceItemAfterPlacementTypeSchema, SPSurfaceAlignVerticalTypeSchema, SPSurfaceAlignOrientationTypeSchema, SPSurfacePlacementHorizontalTypeSchema, SPSurfacePlacementVerticalTypeSchema, SPSurfacePlacementSideTypeSchema, SPSurfacePlacementMediaTypeSchema, SPSurfaceAlignCrossTypeSchema, SPSurfacePlacementTypeSchema, SPSurfaceRadiusTypeSchema, SPSurfaceSizeWidthUnitTypeSchema, SPSurfaceSizeWidthSchema, SPSurfacePageLevelTypeSchema, SPSurfaceScreenTypeSchema, SPSurfaceSizeScaleTypeSchema, SPSurfaceColumnWidthTypeSchema, SPSurfaceColorTypeSchema, SPSurfaceHueTypeSchema, SPSurfaceColorSchema, SPSurfaceColorStrengthTypeSchema, SPSurfaceColorModeTypeSchema, SPSurfaceColorNeutralTemperatureTypeSchema, SPSurfaceFillGradientTypeSchema, SPSurfaceFillGradientEndTypeSchema, SPSurfaceFillGradientReachTypeSchema, SPSurfaceOpacityTypeSchema, SPSurfaceFillGradientSchema, SPSurfaceFillPatternTypeSchema, SPSurfaceFillSchema, SPSurfaceLookVariantTypeSchema, SPSurfaceLookToneTypeSchema, SPSurfaceMarkShapeTypeSchema, SPSurfaceLookBadgeSchema, SPSurfaceNavEntryLookTypeSchema, SPSurfaceTextIconsSchema, SPSurfaceTextSchema, SPSurfaceCountPlacementTypeSchema, SPSurfaceCountLookSchema, SPSurfaceCountSchema, SPSurfaceTextBadgeSchema, SPSurfaceTextOptionSchema, SPSurfaceTextMarkTypeSchema, SPSurfaceTextStyleSchema, SPSurfaceTextInfoSchema, SPSurfaceTextPartTypeSchema, SPSurfaceTextPartMorphBaseSchema, SPSurfaceTextPartTextSchema, SPSurfaceTextPartLinkSchema, SPSurfaceTextPartCodeSchema, SPSurfaceTextPartBadgeSchema, SPSurfaceTextPartCycleSchema, SPSurfaceTextPartIconSchema, SPSurfaceTextPartInfoSchema, SPSurfaceTextPartJsonSchema, SPSurfaceFactLabelDisplayTypeSchema, SPSurfaceFactPlacementTypeSchema, SPSurfaceFactDisplayTypeSchema, SPSurfaceCaptionPlacementTypeSchema, SPSurfaceGalleryTypeSchema, SPSurfaceVideoCoverTypeSchema, SPSurfaceMediaRatioTypeSchema, SPSurfaceMediaRatioSizeSchema, SPSurfaceMediaFrameSchema, SPSurfaceNavDirectionTypeSchema, SPSurfaceTextTypographyTypeSchema, SPSurfaceTextFamilyTypeSchema, SPSurfaceTextWeightTypeSchema, SPSurfaceTextCaseTypeSchema, SPSurfaceMediaIconMotionTypeSchema, SPSurfaceTextPartSchema, SPDataFieldTypeSchema, SPDataControlToggleTypeSchema, SPDataDatePrecisionTypeSchema, SPDataDirectionTypeSchema, SPDataGradeTypeSchema, SPDataGradeBasisTypeSchema, SPDataGradeCutoffSchema, SPDataGradeCutoffsSchema, SPDataGradingSchema, SPDataOptionLookSchema, SPDataOptionMediaSchema, SPDataOptionSchema, SPDataOptionSourceSchema, SPDataDurationUnitTypeSchema, SPDataDurationSchema, SPCurrencyCodeTypeSchema, SPTimezoneTypeSchema, SPDataFilterTypeSchema, SPDataFilterPlacementTypeSchema, SPDataFilterDatePresetTypeSchema, SPDataFilterOptionControlTypeSchema, SPDataFilterOptionsControlTypeSchema, SPDataFilterNumberControlTypeSchema, SPDataFilterDateControlTypeSchema, SPDataFilterBooleanControlTypeSchema, SPDataFilterMorphBaseSchema, SPDataFilterOptionBaseSchema, SPDataFilterBandSchema, SPDataFilterOptionSchema, SPDataFilterOptionsSchema, SPDataFilterNumberSchema, SPDataFilterDateSchema, SPDataFilterDateTimeSchema, SPDataFilterTimeSchema, SPDataFilterBooleanSchema, SPDataFilterTextSchema, SPDataFilterValueMorphBaseSchema, SPDataFilterValueOptionSchema, SPDataFilterValueOptionsSchema, SPDataFilterValueNumberSchema, SPDataFilterValueDateSchema, SPDataFilterValueDateTimeSchema, SPDataFilterValueTimeSchema, SPDataFilterValueBooleanSchema, SPDataFilterValueTextSchema, SPDataFacetMorphBaseSchema, SPDataFacetCountSchema, SPDataFacetOptionSchema, SPDataFacetNumberSchema, SPDataFacetDateSchema, SPDataFacetDateTimeSchema, SPDataFacetBooleanSchema, SPDataFilterSchema, SPDataFilterValueSchema, SPDataFacetSchema, SPDataPersonNameSchema, SPDataPersonNamePartsTypeSchema, SPDataMediaTypeSchema, SPDataMediaMorphBaseSchema, SPDataMediaAssetSchema, SPDataMediaImageSchema, SPDataMediaVideoProviderTypeSchema, SPDataMediaVideoSourceSchema, SPDataMediaFileSchema, SPDataMediaVideoSchema, SPDataMediaAudioSchema, SPDataMediaIconSchema, SPDataMediaMarkSchema, SPDataMediaAvatarSchema, SPDataMediaAvatarGroupSchema, SPDataMediaSchema, SPDataMoneySchema, SPDataValueMorphBaseSchema, SPDataFieldValueSchema, SPDataValueTextSchema, SPDataValueRichTextSchema, SPDataValueEmailSchema, SPDataValuePhoneSchema, SPDataValueUrlSchema, SPDataValueAddressSchema, SPDataValuePersonNameSchema, SPDataValueNumberSchema, SPDataValueQuantitySchema, SPDataValueMoneySchema, SPDataValueDurationSchema, SPDataValueBooleanSchema, SPDataValueDateSchema, SPDataValueTimeSchema, SPDataValueDateTimeSchema, SPDataValueOptionSchema, SPDataValueOptionsSchema, SPDataValueColorSchema, SPDataValueFileSchema, SPDataValueFilesSchema, SPDataValueImageSchema, SPDataValueImagesSchema, SPDataValueVideoSchema, SPDataValueManySchema, SPDataValueRangeSchema, SPDataValueObjectSchema, SPDataValueSchema, SPSurfaceArrangeTypeSchema, SPSurfaceArrangeBorderTypeSchema, SPSurfaceArrangeJustifyTypeSchema, SPSurfaceArrangeAlignTypeSchema, SPSurfaceArrangeGridColumnsSchema, SPSurfaceArrangeCellSchema, SPSurfaceArrangeMorphBaseSchema, SPSurfaceArrangeStackSchema, SPSurfaceArrangeRowSchema, SPSurfaceArrangeGridSchema, SPSurfaceArrangeFluidSchema, SPSurfaceArrangeSchema, SPDataFieldTextControlTypeSchema, SPDataFieldRichTextControlTypeSchema, SPDataFieldNumberControlTypeSchema, SPDataFieldAmountControlTypeSchema, SPDataFieldBooleanControlTypeSchema, SPDataFieldOptionControlTypeSchema, SPDataFieldOptionsControlTypeSchema, SPDataFieldFileControlTypeSchema, SPDataFieldLinkDisplayTypeSchema, SPDataFieldAddressDisplayTypeSchema, SPDataFieldNumberDisplayTypeSchema, SPDataFieldQuantityDisplayTypeSchema, SPDataFieldDurationDisplayTypeSchema, SPDataFieldBooleanDisplayTypeSchema, SPDataFieldDateDisplayTypeSchema, SPDataFieldOptionDisplayTypeSchema, SPDataFieldImagesDisplayTypeSchema, SPDataFieldRichTextSyntaxTypeSchema, SPDataFieldMetaSchema, SPDataFieldViewMorphBaseSchema, SPDataFieldMorphBaseSchema, SPDataFieldTextViewSchema, SPDataFieldRichTextViewSchema, SPDataFieldEmailViewSchema, SPDataFieldPhoneViewSchema, SPDataFieldUrlViewSchema, SPDataFieldAddressViewSchema, SPDataFieldPersonNameViewSchema, SPDataFieldNumberViewSchema, SPDataFieldQuantityViewSchema, SPDataFieldMoneyViewSchema, SPDataFieldDurationViewSchema, SPDataFieldBooleanViewSchema, SPDataFieldDateViewSchema, SPDataFieldTimeViewSchema, SPDataFieldDateTimeViewSchema, SPDataFieldOptionViewSchema, SPDataFieldOptionsViewSchema, SPDataFieldColorViewSchema, SPDataFieldFileViewSchema, SPDataFieldFilesViewSchema, SPDataFieldImageViewSchema, SPDataFieldImagesViewSchema, SPDataFieldVideoViewSchema, SPDataFieldManyViewSchema, SPDataFieldRangeViewSchema, SPDataFieldObjectViewSchema, SPDataFieldOptionBaseSchema, SPDataFieldFileBaseSchema, SPDataFieldImageBaseSchema, SPDataFieldTextSchema, SPDataFieldRichTextSchema, SPDataFieldEmailSchema, SPDataFieldPhoneSchema, SPDataFieldUrlSchema, SPDataFieldAddressSchema, SPDataFieldPersonNameSchema, SPDataFieldNumberSchema, SPDataFieldQuantitySchema, SPDataFieldMoneySchema, SPDataFieldDurationSchema, SPDataFieldBooleanSchema, SPDataFieldDateSchema, SPDataFieldTimeSchema, SPDataFieldDateTimeSchema, SPDataFieldOptionSchema, SPDataFieldOptionsSchema, SPDataFieldColorSchema, SPDataFieldFileSchema, SPDataFieldFilesSchema, SPDataFieldImageSchema, SPDataFieldImagesSchema, SPDataFieldVideoSchema, SPDataFieldManySchema, SPDataFieldRangeSchema, SPDataFieldObjectSchema, SPDataFieldDefinitionViewSchema, SPDataFieldDefinitionSchema, SPDataFieldGroupMetaSchema, SPDataFieldGroupViewSchema, SPDataFieldGroupSchema, SPDataFieldViewSchema, SPDataFieldSchema, SPSurfaceChartLineWeightTypeSchema, SPSurfaceChartPointsTypeSchema, SPSurfaceChartLineFillTypeSchema, SPSurfaceChartCrosshairTypeSchema, SPSurfaceChartTooltipTypeSchema, SPSurfaceChartDonutHoverTypeSchema, SPSurfaceChartDonutRingTypeSchema, SPSurfaceChartBarEndsTypeSchema, SPSurfaceChartGridLinesTypeSchema, SPSurfaceChartGridStrokeTypeSchema, SPSurfaceChartGridStrengthTypeSchema, SPSurfaceChartGridBandsTypeSchema, SPSurfaceChartGridMinorTypeSchema, SPSurfaceChartAxisLineTypeSchema, SPSurfaceChartLegendTypeSchema, SPSurfaceChartLookSchema, SPChartDimensionTypeSchema, SPChartValueTypeSchema, SPChartDimensionSchema, SPChartMetricMorphBaseSchema, SPChartColumnSchema, SPChartMetricValueSchema, SPChartMetricRangeSchema, SPChartMetricOHLCSchema, SPChartDataSchema, SPChartLayerMarkTypeSchema, SPChartLayerStackTypeSchema, SPChartLayerCurveTypeSchema, SPChartColorByTypeSchema, SPChartLayerSchema, SPChartReferenceTypeSchema, SPChartReferenceMorphBaseSchema, SPChartReferenceValueLineSchema, SPChartReferenceValueBandSchema, SPChartReferenceMemberLineSchema, SPChartReferenceMemberBandSchema, SPChartTypeSchema, SPChartMorphBaseSchema, SPChartPlotSchema, SPChartColumnRendererSchema, SPChartListSchema, SPChartPivotSchema, SPChartCustomSchema, SPChartPieLayoutTypeSchema, SPChartFunnelLayoutTypeSchema, SPChartPieSchema, SPChartFunnelSchema, SPChartHeatmapLayoutTypeSchema, SPChartHeatmapSchema, SPChartTreemapSchema, SPChartSunburstSchema, SPChartBreakdownSchema, SPChartMetricSchema, SPChartReferenceSchema, SPChartSchema, SPDataFactTypeSchema, SPDataFactMorphBaseSchema, SPDataFactTextSchema, SPDataFactBadgeSchema, SPDataFactBadgesSchema, SPDataFactCodeSchema, SPDataFactJSONSchema, SPDataFactProgressSchema, SPDataFactSchema, SPDataLinkSchema, SPDataActionSchema, SPDataItemMetaSchema, SPDataItemInfoSchema, SPDataItemSchema, SPSurfaceDataTableLayoutTypeSchema, SPSurfaceFeatureItemsTypeSchema, SPSurfaceFeatureActionsPlacementTypeSchema, SPSurfaceFeatureMediaStageSchema, SPSurfaceQuoteMarkTypeSchema, SPSurfaceQuoteMarkPlacementTypeSchema, SPSurfaceQuoteSpeakerPlacementTypeSchema, SPSurfaceComparisonRowTypeSchema, SPSurfaceDataTableSettingsActionsTypeSchema, SPDataFeatureSchema, SPGraphTypeSchema, SPGraphDirectionTypeSchema, SPGraphHoldTypeSchema, SPGraphStepRoleTypeSchema, SPGraphRowMarkSchema, SPGraphNodeTypeSchema, SPGraphNodeSchema, SPGraphTreeNodeSchema, SPGraphLinkSchema, SPGraphEntityRowSchema, SPGraphEntityBoxSchema, SPGraphFlowStepSchema, SPGraphStateNodeSchema, SPGraphMorphBaseSchema, SPGraphEntitySchema, SPGraphTreeSchema, SPGraphFlowSchema, SPGraphMindMapSchema, SPGraphStateSchema, SPGraphSchema, SPDataNavEntryTypeSchema, SPDataNavEntryMorphBaseSchema, SPDataNavEntryTitleSchema, SPDataNavEntrySectionSchema, SPDataNavEntryGroupSchema, SPDataNavEntryItemSchema, SPDataNavEntrySwitchSchema, SPDataNavEntrySeparatorSchema, SPDataNavEntryExtensionSchema, SPDataNavEntrySchema, SPDataSortDirectionTypeSchema, SPDataSortSchema, SPDataSortOptionSchema, SPDataSearchPartTypeSchema, SPDataSearchPageSchema, SPDataSearchFilterSchema, SPDataSearchSchema, SPDataSearchFacetedSchema, SPDataSearchAggregateSchema, SPDataSearchAggregatedSchema, SPDataSearchFilterFieldsSchema, SPDataSearchFilterIdsSchema, SPDataSearchFilterCodesSchema, SPDataSearchFacetsSchema, SPDataSearchResultSchema, SPDataSearchResultFacetedSchema, SPDataSearchResultFilteredSchema, SPDataSearchFacetsFieldsSchema, SPDataRecordSummarySchema, SPDataRecordFieldGroupSchema, SPDataRecordDetailsSchema, SPDataRecordCommandFieldsSchema, SPDataRecordItemViewSchema, SPDataRecordSchemaViewSchema, SPDataRecordSchemaFormSchema, SPDataRecordActiveStateTypeSchema, SPSearchDataRecordCommandFilterSchema, SPSearchDataRecordCommandSchema, SPDataRecordRowSchema, SPGetDataRecordCommandSchema, SPDataRecordSearchResultSchema, SPDataTreeNodeSchema, SPNumberFormatTypeSchema, SPDateFormatTypeSchema, SPTimeFormatTypeSchema, SPLanguageCodeTypeSchema, SPWeekdayTypeSchema, SPLocalePreferencesSchema, SPSurfaceMotionSpeedTypeSchema, SPSurfaceInteractionTriggerTypeSchema, SPSurfaceInteractionDeniedTypeSchema, SPSurfaceFeedbackSkeletonTypeSchema, SPSurfaceFeedbackSkeletonHeightTypeSchema, SPSurfaceMotionTypeSchema, SPSurfaceFeedbackTaskStateTypeSchema, SPSurfaceBoxPartTypeSchema, SPSurfaceBoxLookSchema, SPSurfaceLayoutTypeSchema, SPSurfaceLayoutPhonePlaceTypeSchema, SPSurfaceLayoutWidthTypeSchema, SPSurfaceTabsTypeSchema, SPSurfaceStepperTypeSchema, SPSurfaceNavLookSchema, SPSurfaceFamilyTypeSchema, SPSurfacePersonTypeSchema, SPSurfaceCategoryTypeSchema, SPSurfaceThemeLayoutBodySchema, SPSurfaceThemeLayoutNavigationSchema, SPSurfaceThemeLayoutContentSchema, SPSurfaceThemeLayoutSchema, SPSurfaceThemeAppSchema, SPSurfaceThemeContainerPanelSchema, SPSurfaceThemeContainerSchema, SPSurfaceThemeWidgetCardSchema, SPSurfaceThemeWidgetSchema, SPSurfaceThemeComponentCardSchema, SPSurfaceThemeComponentChartSchema, SPSurfaceThemeComponentSchema, SPSurfaceThemeSchema, SPSurfaceThemeCategoriesSchema, SPSurfaceThemesSchema, SPSurfaceButtonTypeSchema, SPSurfaceAddressViewLayoutTypeSchema, SPSurfaceTimelineLayoutTypeSchema, SPSurfaceTimelineMarkerTypeSchema, SPSurfaceInputTypeSchema, SPSurfaceInputModeTypeSchema, SPSurfaceRadioTypeSchema, SPSurfaceTimePickerTypeSchema, SPSurfaceTimePickerIntervalTypeSchema, SPSurfaceInputOTPDigitsTypeSchema, SPSurfaceImagePickerModeTypeSchema, SPSurfaceEntryControlValidationTypeSchema, SPSurfaceToastPlacementTypeSchema, SPSurfaceOverlayEdgeTypeSchema, SPSurfaceOverlayExtentTypeSchema, SPSurfaceEntrySizeTypeSchema, SPSurfaceScrollDirectionTypeSchema, SPSurfaceScrollArrowTypeSchema, SPSurfaceCardWidgetGroupTypeSchema, SPAppsTestTierTypeSchema, SPDevExWorkstreamWorkTypeSchema, SPDevExWorkstreamStatusTypeSchema, SPDevExWorkstreamArcTypeSchema, SPDevExWorkstreamClaimSchema, SPDevExWorkstreamSchema, SPDevExWorkstreamValueArcSchema, SPDevExWorkstreamMeasureSchema, SPDevExWorkstreamValueSchema, SPDevExWorkstreamArcStatusTypeSchema, SPDevExWorkstreamRowStatusTypeSchema, SPDevExWorkstreamRowKindTypeSchema, SPDevExWorkstreamRowProofSchema, SPDevExWorkstreamCostSchema, SPDevExWorkstreamRowFoundInSchema, SPDevExWorkstreamRowSchema, SPDevExWorkstreamArcSchema, SPDevExWorkstreamQuestionStatusTypeSchema, SPDevExWorkstreamSuggestionStatusTypeSchema, SPDevExWorkstreamCardAboutTypeSchema, SPDevExWorkstreamCardChangesTypeSchema, SPDevExWorkstreamCardSignTypeSchema, SPDevExWorkstreamViewMadeTypeSchema, SPDevExWorkstreamScopeTypeSchema, SPDevExWorkstreamSettledSchema, SPDevExWorkstreamCardPreviewSchema, SPDevExWorkstreamDecisionViewSchema, SPDevExWorkstreamViewSchema, SPDevExWorkstreamOptionSchema, SPDevExWorkstreamRecommendationSchema, SPDevExWorkstreamCardSchema, SPDevExWorkstreamAnswerSchema, SPDevExWorkstreamWithdrawalSchema, SPDevExWorkstreamQuestionSchema, SPDevExWorkstreamSuggestionSchema, SPDevExWorkstreamDomainTypeSchema, SPDevExWorkstreamDeliverableKindTypeSchema, SPDevExWorkstreamDecisionKindTypeSchema, SPDevExWorkstreamDecisionStatusTypeSchema, SPDevExWorkstreamCorrectionAnsweredByTypeSchema, SPDevExWorkstreamCorrectionScopeTypeSchema, SPDevExWorkstreamCorrectionStrengthTypeSchema, SPDevExWorkstreamChangeImpactTypeSchema, SPDevExWorkstreamChangeProofSchema, SPDevExWorkstreamChangeStatusTypeSchema, SPDevExWorkstreamOrderStatusTypeSchema, SPDevExWorkstreamStepKindTypeSchema, SPDevExWorkstreamStepStatusTypeSchema, SPDevExWorkstreamSampleStatusTypeSchema, SPDevExWorkstreamReleaseStatusTypeSchema, SPDevExWorkstreamPageSchema, SPDevExWorkstreamPatchOperationTypeSchema, SPDevExWorkstreamPatchKindTypeSchema, SPDevExWorkstreamPatchEntrySchema, SPDevExWorkstreamOrderCommitSchema, SPDevExWorkstreamReleaseVersionSchema, SPDevExWorkstreamReleasePackageSchema, SPDevExWorkstreamReleasePullRequestSchema, SPDevExWorkstreamDeliverableSchema, SPDevExWorkstreamDecisionCardSchema, SPDevExWorkstreamDecisionSchema, SPDevExWorkstreamReachTypeSchema, SPDevExWorkstreamChangeSchema, SPDevExWorkstreamOrderStepSchema, SPDevExWorkstreamOrderSchema, SPDevExWorkstreamReleaseSchema, SPAuthUserSchema, SPAuthSessionSchema, SPAuthPassportSchema, SPEnablementSchema, SPIAMAuthUserTypeSchema, SPIAMAuthTokenUseTypeSchema, SPIAMAuthPassportProofSchema, SPIAMAuthUserMorphBaseSchema, SPIAMAuthUserPrincipalSchema, SPIAMAuthUserIdentitySchema, SPIAMAuthSessionSchema, SPIAMAuthRenewalClaimsSchema, SPIAMAuthPassportMorphBaseSchema, SPIAMAuthPassportPrincipalSchema, SPIAMAuthPassportIdentitySchema, SPIAMAuthUserSchema, SPIAMAuthPassportSchema, SPCaptchaConfigSchema, SPCaptchaInputSchema, SPCaptchaResultSchema, SPCaptchaRequestSchema, SPAccessReachTypeSchema, SPAnalyticsStatChangeDisplayTypeSchema, SPAnalyticsStatTargetDisplayTypeSchema, SPAnalyticsStatSchema, SPAnalyticsStatHeaderSchema, SPAnalyticsDimensionTimePartTypeSchema, SPAnalyticsMetricAggregationTypeSchema, SPAnalyticsDimensionSchema, SPAnalyticsMetricSchema, SPAnalyticsCatalogueGroupSchema, SPAnalyticsCatalogueMetaSchema, SPAnalyticsCatalogueSchema, SPAnalyticsRangeSchema, SPAnalyticsComparisonTypeSchema, SPAnalyticsComparisonMorphBaseSchema, SPAnalyticsComparisonPreviousPeriodSchema, SPAnalyticsComparisonShiftSchema, SPAnalyticsComparisonCustomSchema, SPSearchAnalyticsDataCommandAggregateMetricSchema, SPSearchAnalyticsDataCommandAggregateDimensionSchema, SPSearchAnalyticsDataCommandAggregateSchema, SPSearchAnalyticsDataCommandFilterSchema, SPSearchAnalyticsDataCommandSchema, SPSearchAnalyticsRecordsCommandSchema, SPAnalyticsComparisonSchema, SPAnalyticsBlockTypeSchema, SPAnalyticsBlockMorphBaseSchema, SPAnalyticsBlockFigureSchema, SPAnalyticsBlockStatSchema, SPAnalyticsBlockStatsItemSchema, SPAnalyticsBlockStatsSchema, SPAnalyticsBlockChartSchema, SPAnalyticsBlockRecordsSchema, SPAnalyticsBlockExtensionSchema, SPAnalyticsBlockTabsItemSchema, SPAnalyticsBlockTabsSchema, SPAnalyticsBlockArrangeCellSchema, SPAnalyticsBlockArrangeSchema, SPAnalyticsBlockBoxSchema, SPAnalyticsBlockCardSchema, SPAnalyticsBlockWidgetSchema, SPAnalyticsBlockContainerSchema, SPAnalyticsBlockSchema, SPAnalyticsDataDimensionSchema, SPAnalyticsDataMetricMorphBaseSchema, SPAnalyticsDataMetricValueSchema, SPAnalyticsDataMetricRangeSchema, SPAnalyticsDataMetricOHLCSchema, SPAnalyticsDataSearchResultSchema, SPAnalyticsRecordsSearchResultSchema, SPAnalyticsDataMetricSchema, SPAnalyticsPageSchema, SPAnalyticsPageBodySchema, SPAnalyticsPageDetailsSchema, SPArtifactEntryStatusTypeSchema, SPArtifactEntrySchema, SPArtifactEntryDatesSchema, SPArtifactFieldPresenceTypeSchema, SPArtifactIndexHeadSchema, SPContactChannelTypeSchema, SPContactPurposeTypeSchema, SPContactChannelSchema, SPContactSocialTypeSchema, SPContactSocialSchema, SPContactAppTypeSchema, SPContactAppSchema, SPContactDetailsSchema, SPPersonSchema, SPArtifactAuthorSettingsSchema, SPArtifactAuthorMetaSchema, SPArtifactAuthorSchema, SPArtifactCategoryMediaTypeSchema, SPArtifactCategorySettingsSchema, SPArtifactCategoryMetaSchema, SPArtifactCategorySchema, SPArtifactTagMetaSchema, SPArtifactTagSchema, SPArtifactTagSettingsSchema, SPContentCodeOriginTypeSchema, SPContentCodeOriginMorphBaseSchema, SPContentCodeOriginInlineSchema, SPContentCodeOriginFileSchema, SPContentCodeOriginSymbolSchema, SPContentCodeViewTypeSchema, SPContentCodeOpensOnTypeSchema, SPContentCodeViewSchema, SPContentCodeOriginSchema, SPContentItemSchema, SPContentFeatureSchema, SPContentTextSchema, SPSurfaceTreeNodeSchema, SPSurfaceTreeSchema, SPContentBlockTypeSchema, SPContentBlockMorphBaseSchema, SPContentBlockTextBaseSchema, SPContentBlockHeadingSchema, SPContentBlockParagraphSchema, SPContentBlockListMarkerTypeSchema, SPContentBlockListItemSchema, SPContentBlockListSchema, SPContentBlockQuoteSchema, SPContentBlockCalloutTypeSchema, SPContentBlockCalloutSchema, SPContentBlockSourceLatestSchema, SPContentBlockSourceSchema, SPContentBlockFactsSchema, SPContentBlockCodeBaseSchema, SPContentBlockCodeMarkSchema, SPContentBlockCodeSchema, SPContentBlockDiffSchema, SPContentBlockCommandPlaceTypeSchema, SPContentBlockCommandLineSchema, SPContentBlockCommandSchema, SPContentBlockTreeSchema, SPContentBlockJsonSchema, SPContentBlockTableColumnSchema, SPContentBlockTableCellSchema, SPContentBlockTableSchema, SPContentBlockCreditSchema, SPContentBlockImageSchema, SPContentBlockVideoSchema, SPContentBlockAudioSchema, SPContentBlockFileSchema, SPContentBlockGalleryItemSchema, SPContentBlockGallerySchema, SPContentDiagramTypeSchema, SPContentDiagramShapeSchema, SPContentDiagramResourceSchema, SPContentDiagramMotionSchema, SPContentDiagramBoxSchema, SPContentDiagramLinkSchema, SPContentDiagramLayerSchema, SPContentDiagramOutsideSchema, SPContentDiagramSchema, SPContentBlockDiagramSchema, SPContentBlockSurfaceTreeCaseSchema, SPContentBlockSurfaceSizeTypeSchema, SPContentBlockSurfaceTreeSchema, SPContentBlockSurfaceCaseSchema, SPContentBlockSurfaceBuiltSchema, SPContentBlockSurfaceUnitSchema, SPContentBlockSurfaceScreenSchema, SPContentBlockTabsItemSchema, SPContentBlockTabsSchema, SPContentBlockAccordionItemSchema, SPContentBlockAccordionSchema, SPContentBlockArrangeCellSchema, SPContentBlockArrangeSchema, SPContentBlockBoxSchema, SPContentBlockContainerSchema, SPContentBlockCardSchema, SPContentBlockWidgetGroupSchema, SPContentBlockWidgetSchema, SPContentBlockItemsSchema, SPContentBlockFeatureSchema, SPContentBlockActionsSchema, SPContentBlockDividerSchema, SPContentBlockHtmlSchema, SPContentBlockMarkdownSchema, SPContentBlockAnalyticsSchema, SPContentBlockExtensionSchema, SPContentBlockSchema, SPContentPageBodySchema, SPWebSeoSocialAppSchema, SPWebSeoPageSchema, SPWebSeoSiteSchema, SPArtifactPageSettingsSchema, SPArtifactPageMetaSchema, SPArtifactPageInfoSchema, SPArtifactPageSchema, SPArtifactPageSampleSchema, SPArtifactPageRestateSchema, SPArtifactPageBaseSchema, SPArtifactPageSummarySchema, SPArtifactPageDetailsSchema, SPArtifactPicksSchema, SPArtifactBlogPageTypeSchema, SPArtifactBlogPageMorphBaseSchema, SPArtifactBlogPageCustomSchema, SPArtifactBlogPageHomeSchema, SPArtifactBlogPagePostSchema, SPArtifactBlogPageSchema, SPSiteFooterGroupSchema, SPSiteFooterSchema, SPSiteToolActionTypeSchema, SPSiteLayoutSchema, SPSiteMarketingSchema, SPArtifactSiteMarketingSectionSchema, SPArtifactExposeTypeSchema, SPArtifactSiteTypeSchema, SPArtifactSiteSourceTypeSchema, SPArtifactSiteSourceSchema, SPArtifactFeedSettingsSchema, SPArtifactSiteInputAppSchema, SPArtifactSiteInputSeoSchema, SPArtifactSiteInputSchema, SPArtifactSiteIdentitySchema, SPArtifactSiteGuardSchema, SPArtifactSiteLayoutChoiceSchema, SPArtifactSiteLookSchema, SPArtifactSiteServingSchema, SPArtifactSiteFooterChoiceSchema, SPArtifactSiteDatasetsSchema, SPArtifactSiteMenuPlaceTypeSchema, SPArtifactSiteMenuTargetTypeSchema, SPArtifactSiteMenuEntrySchema, SPArtifactSiteMenuGroupSchema, SPArtifactSitePartSchema, SPArtifactSiteVersionEntrySchema, SPArtifactSiteVersionsSchema, SPArtifactSiteLockedDatasetSchema, SPArtifactSiteLockSchema, SPArtifactChangelogPageTypeSchema, SPArtifactReleaseChangeTypeSchema, SPArtifactReleaseChangeItemSchema, SPArtifactReleaseChangeSchema, SPArtifactChangelogPageMorphBaseSchema, SPArtifactChangelogPageCustomSchema, SPArtifactChangelogPageHomeSchema, SPArtifactChangelogPageReleaseSchema, SPArtifactChangelogPageSchema, SPBrandSchema, SPOrgSchema, SPOrgLegalSchema, SPOrgPoliciesSchema, SPOrgDetailsSchema, SPProductSchema, SPSiteContextSchema, SPSiteAppSchema, SPSiteSchema, SPArtifactBuiltSiteSchema, SPArtifactUrlTypeSchema, SPArtifactUrlSchema, SPArtifactUrlsDataSchema, SPArtifactPageLineReleaseSchema, SPArtifactPageLineSchema, SPArtifactPagesDataSchema, SPArtifactSearchKindTypeSchema, SPArtifactSearchEntrySchema, SPArtifactSearchStartItemSchema, SPArtifactSearchStartSchema, SPArtifactSearchDataSchema, SPArtifactCategoriesDataSchema, SPArtifactTagsDataSchema, SPArtifactAuthorsDataSchema, SPArtifactBundleKindTypeSchema, SPArtifactSurfacePageSourceKindTypeSchema, SPArtifactSurfacePageSourceSchema, SPArtifactBundleLockEntrySchema, SPArtifactBundleManifestSchema, SPArtifactCustomPageTypeSchema, SPArtifactCustomSitePageMorphBaseSchema, SPArtifactCustomSitePageHomeSchema, SPArtifactCustomSitePageCustomSchema, SPArtifactCustomSitePageSupportSchema, SPArtifactCustomSitePageNotFoundSchema, SPArtifactCustomSitePageSchema, SPArtifactDocStatusTypeSchema, SPArtifactDocsPageTypeSchema, SPArtifactDocsSeatTypeSchema, SPArtifactDocsRootMarkSchema, SPArtifactDocsPageMorphBaseSchema, SPArtifactDocsPageCustomSchema, SPArtifactDocsPageHomeSchema, SPArtifactDocsPageConceptSchema, SPArtifactDocsPageCategorySchema, SPArtifactDocsPageSeatSchema, SPArtifactDocsPageSchema, SPArtifactGlossaryBlockTypeSchema, SPArtifactGlossaryAreaSchema, SPArtifactGlossaryBlockFilterSchema, SPArtifactGlossaryUseSchema, SPArtifactGlossaryEntrySchema, SPArtifactGlossaryBlockLetterSchema, SPArtifactGuidePageTypeSchema, SPArtifactGuidePageMorphBaseSchema, SPArtifactGuidePageCustomSchema, SPArtifactGuidePageHomeSchema, SPArtifactGuidePageTopicSchema, SPArtifactGuidePageSchema, SPArtifactSurfacePageTypeSchema, SPArtifactSurfaceLanguagePartTypeSchema, SPArtifactSurfaceLayerTypeSchema, SPArtifactSurfaceTopicTypeSchema, SPArtifactSurfacePageMorphBaseSchema, SPArtifactSurfacePageCustomSchema, SPArtifactSurfacePageHomeSchema, SPArtifactSurfacePageLanguageSchema, SPArtifactSurfacePageTopicSchema, SPArtifactSurfacePageUnitSchema, SPArtifactSurfacePageScreenSchema, SPArtifactSurfaceBuildUnitSchema, SPArtifactSurfaceBuildScreenSchema, SPArtifactSurfaceBuildSchema, SPArtifactSurfacePageSchema, SPArtifactReportTypeSchema, SPArtifactDashboardTypeSchema, SPArtifactRunCheckoutTypeSchema, SPArtifactRunStampSchema, SPArtifactPageHeadTypeSchema, SPArtifactPageHeadMorphBaseSchema, SPArtifactPageHeadHomeSchema, SPArtifactPageHeadCustomSchema, SPArtifactPageHeadSupportSchema, SPArtifactPageHeadTopicPartSchema, SPArtifactPageHeadTopicSchema, SPArtifactPageHeadReportSchema, SPArtifactPageHeadDashboardSchema, SPArtifactPageHeadPostSchema, SPArtifactPageHeadReleaseSchema, SPArtifactPageHeadApproachSchema, SPArtifactPageHeadArcSchema, SPArtifactPageHeadSurfacePageSchema, SPArtifactPageHeadLanguageSchema, SPArtifactPageHeadUnitSchema, SPArtifactPageHeadScreenSchema, SPArtifactPageHeadSampleSchema, SPArtifactPageHeadSchema, SPArtifactHelpPageTypeSchema, SPArtifactHelpPageMorphBaseSchema, SPArtifactHelpPageCustomSchema, SPArtifactHelpPageHomeSchema, SPArtifactHelpPageTopicSchema, SPArtifactHelpPageSchema, SPArtifactReportDeciderTypeSchema, SPArtifactReportSourceSchema, SPArtifactReportRowSchema, SPArtifactReportRecordWhereSchema, SPArtifactReportCauseTypeSchema, SPArtifactReportRecordSchema, SPArtifactReportGroupSchema, SPArtifactReportRunSchema, SPArtifactInsightsPageTypeSchema, SPArtifactDataPageTypeSchema, SPArtifactInsightsPageMorphBaseSchema, SPArtifactInsightsPageCustomSchema, SPArtifactInsightsPageHomeSchema, SPArtifactInsightsPageReportSchema, SPArtifactInsightsPageDashboardSchema, SPArtifactSiteAnalyticsAnswerSchema, SPArtifactSiteAnalyticsAnswersSchema, SPArtifactInsightsPageSchema, SPArtifactSiteLoginSchema, SPArtifactPersonaMetaSchema, SPArtifactPersonaSchema, SPArtifactBlogPostSchema, SPArtifactChangelogReleaseSchema, SPArtifactCustomPageSchema, SPArtifactGuideTaskSchema, SPArtifactHelpArticleSchema, SPArtifactSurfacePageFieldsSchema, SPArtifactWorkstreamsPageTypeSchema, SPArtifactWorkstreamsPageMorphBaseSchema, SPArtifactWorkstreamStatusKindTypeSchema, SPArtifactWorkstreamHeadLineSchema, SPArtifactWorkstreamsPageCustomSchema, SPArtifactWorkstreamStageTypeSchema, SPArtifactWorkstreamsPageHomeSchema, SPArtifactWorkstreamsPageWorkstreamSchema, SPArtifactWorkstreamsPageArcSchema, SPArtifactWorkstreamsPageDomainSchema, SPArtifactWorkstreamsPageDeliverySchema, SPArtifactWorkstreamBlockTypeSchema, SPArtifactWorkstreamListTypeSchema, SPArtifactWorkstreamBlockBaseMorphBaseSchema, SPArtifactWorkstreamBlockIndexSchema, SPArtifactWorkstreamBlockArcsSchema, SPArtifactWorkstreamBlockArcScopeSchema, SPArtifactWorkstreamBlockProgressSchema, SPArtifactWorkstreamFindSchema, SPArtifactWorkstreamBlockListSchema, SPArtifactWorkstreamBlockQuestionsStatusTypeSchema, SPArtifactWorkstreamBlockQuestionsSchema, SPArtifactWorkstreamOrgRefSchema, SPArtifactWorkstreamProgressSchema, SPArtifactWorkstreamStripSchema, SPArtifactWorkstreamLineSchema, SPArtifactWorkstreamsDataSchema, SPArtifactWorkstreamSheetEntrySchema, SPArtifactWorkstreamSheetSchema, SPArtifactWorkstreamSideArcSchema, SPArtifactWorkstreamSidePageSchema, SPArtifactWorkstreamDataSchema, SPArtifactWorkstreamStripScopeTypeSchema, SPArtifactWorkstreamStripCountSchema, SPArtifactWorkstreamStripAnchorSchema, SPArtifactWorkstreamBlockStripSchema, SPArtifactWorkstreamGoalsMeasureSchema, SPArtifactWorkstreamBlockGoalsSchema, SPArtifactWorkstreamLinkSchema, SPArtifactWorkstreamDecisionCardSchema, SPArtifactWorkstreamBlockQuestionCardsSchema, SPArtifactWorkstreamDeferredLineSchema, SPArtifactWorkstreamDeferredGroupSchema, SPArtifactWorkstreamBlockDeferredSchema, SPArtifactWorkstreamSurfaceLineSchema, SPArtifactWorkstreamBlockSurfaceSiteSchema, SPArtifactWorkstreamWaitingChangeSchema, SPArtifactWorkstreamWaitingReleaseSchema, SPArtifactWorkstreamBlockWaitingSchema, SPArtifactWorkstreamChangeLineSchema, SPArtifactWorkstreamChangeGroupSchema, SPArtifactWorkstreamBlockChangesSchema, SPArtifactWorkstreamReleaseLineSchema, SPArtifactWorkstreamBlockReleasesSchema, SPArtifactWorkstreamsPageSchema, SPArtifactWorkstreamBlockBaseSchema, SPDatasetAssetSchema, SPDatasetAssetListSchema, SPCreateDatasetAssetCommandSchema, SPUpdateDatasetAssetCommandSchema, SPUpdateDatasetAssetActiveCommandSchema, SPDatasetRecordDefinitionTypeSchema, SPDatasetRecordLayoutTypeSchema, SPDatasetRecordFieldSchema, SPDatasetRecordFieldMappingSchema, SPDatasetRecordDefinitionChangeSchema, SPDatasetRecordDefinitionSchema, SPCreateDatasetRecordDefinitionCommandSchema, SPUpdateDatasetRecordDefinitionCommandSchema, SPUpdateDatasetRecordDefinitionActiveCommandSchema, SPCreateDatasetRecordFieldCommandSchema, SPUpdateDatasetRecordFieldCommandSchema, SPUpdateDatasetRecordFieldActiveCommandSchema, SPDatasetTypeSchema, SPDatasetSourceSchema, SPDatasetSchema, SPDatasetVersionSourceTypeSchema, SPDatasetDefinitionVersionSchema, SPDatasetVersionSchema, SPDatasetListSchema, SPDatasetDetailsSchema, SPGetDatasetCommandSchema, SPCreateDatasetCommandSchema, SPUpdateDatasetCommandSchema, SPUpdateDatasetActiveCommandSchema, SPDatasetRecordSchema, SPDatasetRecordDetailsSchema, SPGetDatasetSchemaCommandSchema, SPSearchDatasetRecordCommandSchema, SPGetDatasetRecordCommandSchema, SPCreateDatasetRecordCommandSchema, SPUpdateDatasetRecordCommandSchema, SPUpdateDatasetRecordActiveCommandSchema, SPDatasetKnownRecordSchema, SPDatasetTextReferenceSchema, SPAppendDatasetRecordsCommandSchema, SPDatasetAggregateMetricSchema, SPAggregateDatasetRecordCommandSchema, SPDatasetAggregateGroupValueSchema, SPDatasetAggregateMetricValueSchema, SPDatasetAggregateRowSchema, SPDatasetAggregateResultSchema, SPNoCommandSchema, SPGetCommandSchema, SPGetBulkCommandSchema, SPUpdateActiveCommandSchema, SPUpdateActiveBulkCommandSchema, SPGetCodeCommandSchema, SPGetCodeBulkCommandSchema, SPUpdateCodeActiveCommandSchema, SPUpdateCodeActiveBulkCommandSchema, SPEnvKeyTypeSchema, SPEnvKeyValueTypeSchema, SPEnvKeySchema, SPEnvKeyGroupTypeSchema, SPEnvKeyGroupMorphBaseSchema, SPEnvKeySetSchema, SPEnvKeyGroupPlainSchema, SPEnvKeyGroupCaseSchema, SPEnvKeyGroupCasesSchema, SPEnvKeyGroupSchema, SPEventTraceSchema, SPEventActorTypeSchema, SPEventActorMorphBaseSchema, SPEventActorPrincipalSchema, SPEventActorIdentitySchema, SPEventActorPublicSchema, SPEventActorSystemSchema, SPEventSchema, SPEventRecordLifecycleTypeSchema, SPEventRecordChangeSchema, SPEventActorSchema, SPHealthStatusTypeSchema, SPMigrationDeclarationSchema, SPMigrationContributionSchema, SPMigrationPreflightFindingSchema, SPMigrationContributionModuleSchema, SPMigrationContributionCommandSchema, SPMigrationContributionOutcomeTypeSchema, SPMigrationContributionResultSchema, SPRequestSourceTypeSchema, SPRequestSourceSchema, SPResultBooleanSchema, SPSurfaceExampleFileRoleTypeSchema, SPSurfaceExampleFileLanguageTypeSchema, SPSurfaceExampleFileSchema, SPSurfaceExampleSchema, SPWebHeadOpenGraphTypeSchema, SPWebHeadTwitterCardTypeSchema, SPWebHeadAlternateSchema, SPWebHeadOpenGraphSchema, SPWebHeadTwitterSchema, SPWebHeadSchema, SPDSTBlogAuthorSchema, SPDSTBlogCategorySchema, SPDSTBlogPostSchema, SPDSTBlogTagSchema, SPDSTChangelogAreaSchema, SPDSTChangelogReleaseSchema, SPDSTCustomPageSchema, SPDSTGuideCategorySchema, SPDSTGuideTaskSchema, SPDSTHelpArticleSchema, SPDSTHelpCategorySchema, SPDSTHelpTagSchema, SPDSTInsightsAudienceTypeSchema, SPDSTInsightsBuildOriginTypeSchema, SPDSTInsightsReadingRowSchema, SPDSTInsightsReportSourceSchema, SPDSTInsightsReportGroupSchema, SPDSTInsightsReportRunSchema, SPDSTInsightsDeliveryReadingSchema, SPDSTInsightsKpiReadingSchema, SPDSTInsightsRefreshSchema, SPAppsReleaseSchema, SPDSTInsightsReleaseProofSchema, SPDSTInsightsReleaseSchema, SPDSTInsightsReportFamilyTileSchema, SPDSTInsightsReportFamilyGapSchema, SPDSTInsightsReportFamilyAxisSchema, SPDSTInsightsReportFamilyBodySchema, SPDSTInsightsReportFamilySchema, SPAppsTestPhaseTypeSchema, SPAppsTestBehaviorStatusTypeSchema, SPAppsTestResultSchema, SPAppsTestCountsSchema, SPAppsTestRunTierSchema, SPAppsTestRunStampSchema, SPAppsTestResultOutcomeTypeSchema, SPAppsTestRunnerKindTypeSchema, SPAppsTestRunnerSchema, SPAppsTestEnvironmentSchema, SPAppsTestVerdictSchema, SPAppsTestTierVerdictSchema, SPAppsTestOutcomeTypeSchema, SPAppsProveFileSchema, SPAppsProveRowSchema, SPAppsTestRunSchema, SPDSTInsightsTestRunTriggerTypeSchema, SPDSTInsightsTestRunFailureTypeSchema, SPDSTInsightsTestRunCountSchema, SPDSTInsightsTestRunFailureSchema, SPDSTInsightsTestRunSchema, SPDevExStageTypeSchema, SPDevExAgentSkillTypeSchema, SPDevExAgentPluginTypeSchema, SPDevExAgentPanelVerdictTypeSchema, SPDevExAgentFindingTypeSchema, SPDevExAgentHookVerdictTypeSchema, SPDSTInsightsWorkReadingSchema, SPDSTOrganizationStageTypeSchema, SPDSTOrganizationSchema, SPDSTOrganizationPersonaKindTypeSchema, SPDSTOrganizationPersonaSchema, SPDSTOrganizationProductSchema, SPDSTOrganizationProductPersonaSchema, SPDSTSiteDerivedPageSchema, SPDSTSiteDerivedPartSchema, SPDSTSiteDerivedFileSchema, SPDSTSiteLoginSchema, SPDSTSiteMenuSchema, SPDSTSitePageConfigMorphBaseSchema, SPDSTSitePageConfigLanguageSchema, SPDSTSitePageConfigTopicSchema, SPDSTSitePageSchema, SPDSTSitePageConfigSchema, SPDSTSitePartSchema, SPDSTSiteSettingsSchema, SPDSTSiteSettingsConfigMorphBaseSchema, SPDSTSiteSettingsConfigHelpSchema, SPDSTSiteSettingsConfigGuideSchema, SPDSTSiteSettingsConfigChangelogSchema, SPDSTSiteSettingsConfigBlogSchema, SPDSTSiteSettingsConfigCustomSchema, SPDSTSiteSettingsConfigDocsSchema, SPDSTSiteSettingsConfigInsightsSchema, SPDSTSiteSettingsConfigWorkstreamsSchema, SPDSTSiteSettingsConfigDataSchema, SPDSTSiteSettingsSurfaceLanguageSchema, SPDSTSiteSettingsConfigSurfaceSchema, SPDSTSiteSettingsConfigSchema, SPDSTSiteSurfacePageSchema, SPDSTSurfaceAnalyticsAnswerSchema, SPDSTSurfaceAnalyticsCatalogueSchema, SPDSTSurfaceFeatureSchema, SPDSTWorklogEntrySchema, SPDSTWorkspaceCatalogueSchema, SPDSTWorkspaceCatalogueMetricSchema, SPOrgPersonSchema, SPOrgFunctionSchema, SPOrgTeamSchema, SPOrgRepoPartSchema, SPOrgRepoSchema, SPOrgSeatSchema, SPOrgProductSchema, SPOrgGoalLevelTypeSchema, SPOrgGoalStateTypeSchema, SPOrgNodeTypeSchema, SPOrgGoalNodeSchema, SPOrgGoalKpiSchema, SPOrgGoalSchema, SPDSTWorkspaceFunctionSchema, SPDSTWorkspaceGoalSchema, SPDSTWorkspaceKpiDirectionTypeSchema, SPDSTWorkspaceKpiIntervalTypeSchema, SPDSTWorkspaceKpiSchema, SPDSTWorkspacePersonSchema, SPDSTWorkspaceProductSchema, SPDSTWorkspaceRepositorySchema, SPDSTWorkspaceTeamSchema, SPDSTWorkstreamsArcSchema, SPDSTWorkstreamsChangeSchema, SPDSTWorkstreamsCorrectionSchema, SPDSTWorkstreamsDecisionSchema, SPDSTWorkstreamsDeliverableSchema, SPDSTWorkstreamsFactSchema, SPDSTWorkstreamsMeasureSchema, SPDSTWorkstreamsOrderSchema, SPDSTWorkstreamsOverviewSchema, SPDSTWorkstreamsPageSchema, SPDSTWorkstreamsQuestionSchema, SPDSTWorkstreamsReleaseSchema, SPDSTWorkstreamsRowSchema, SPDSTWorkstreamsSampleSchema, SPDSTWorkstreamsSheetBehaviourSchema, SPDSTWorkstreamsSheetSchema, SPDSTWorkstreamsSheetOpTypeSchema, SPDSTWorkstreamsSheetEntryKindTypeSchema, SPDSTWorkstreamsSheetEntrySchema, SPDSTWorkstreamsSuggestionSchema, SPDSTWorkstreamsUsageSchema, SPDSTWorkstreamsWorkstreamSchema, SPDevExDocSeatTypeSchema, SPDevExDocTypeSchema, SPDevExPluginTypeSchema, SPDevExDocRegionTypeSchema, SPDevExDocSchema, SPDocHeadCoreSchema, SPDocHeadReadmeSchema, SPDocHeadPurposeWhySchema, SPDocHeadPurposeVisionSchema, SPDocHeadPurposeWhoSchema, SPDocHeadPurposeWhatSchema, SPDocHeadPurposeHowSchema, SPDocHeadPurposeGoalsSchema, SPDocHeadDomainConstructSchema, SPDocHeadDomainBehaviorsSchema, SPDocHeadDomainCapabilitySchema, SPDocHeadRegisterDecisionsSchema, SPDocHeadRegisterRulesSchema, SPDocHeadRegisterGlossarySchema, SPDocHeadRegisterConformanceSchema, SPDocHeadWorkspaceCompassSchema, SPDocRestatesCitationSchema, SPDocRestatesDecisionSchema, SPDocRestatesProgramSchema, SPDocRestatesSchema, SPDocRunbookStepSchema, SPDocRunbookDoneSchema, SPDocHeadRunbookSchema, SPDocRegionGeneratedSchema, SPDocRegionTemplatePartSchema, SPDevExPluginHeadReferenceSchema, SPDevExPluginHeadStepSchema, SPDevExPluginHeadSkillSchema, SPDevExPluginHeadAgentSchema, SPDevExPluginHeadRunbookSchema, SPDevExPluginHeadTemplateSchema, SPAppsKindFamilyTypeSchema, SPAppsKindRuntimeTypeSchema, SPAppsKindStackTypeSchema, SPAppsKindAppModeTypeSchema, SPAppsKindTypeSchema, SPAppsKindMorphBaseSchema, SPAppsKindToolchainSchema, SPAppsKindSupportUniversalSchema, SPAppsKindSupportServerSchema, SPAppsKindSupportWebSchema, SPAppsKindModuleServerSchema, SPAppsKindContractSchema, SPAppsKindClientApiSchema, SPAppsKindModuleWebSchema, SPAppsKindAppServerSchema, SPAppsKindAppWebSchema, SPAppsKindAppUtilitySchema, SPAppsKindSchema, SPDevExRepoTypeSchema, SPDevExRepoPackageRefSchema, SPDevExRepoAppsInfraSchema, SPDevExRepoMorphBaseSchema, SPDevExRepoFoundationSchema, SPDevExRepoDevexSchema, SPDevExRepoInfraSchema, SPDevExRepoClaudeMarketplaceSchema, SPDevExRepoGeneralSchema, SPDevExRepoAppsSchema, SPDevExRepoWorkspaceSchema, SPDevExRepoSchema, SPDevExWorkspacePresenceTypeSchema, SPDevExWorkspaceTelemetryEventTypeSchema, SPDevExWorkspaceTelemetryCallSchema, SPDevExWorkspaceTelemetryTokensSchema, SPDevExWorkspaceTelemetryTestSchema, SPDevExLoopStepTypeSchema, SPDevExWorkspaceTelemetryRowTypeSchema, SPDevExWorkspaceTelemetryVersionTypeSchema, SPDevExWorkspaceTelemetryRowMorphBaseSchema, SPDevExWorkspaceTelemetryRowTurnSchema, SPDevExWorkspaceTelemetryRowCheckSchema, SPDevExWorkspaceTelemetryRowCommandSchema, SPDevExWorkspaceTelemetryToolTypeSchema, SPDevExWorkspaceTelemetryRowFileSchema, SPDevExWorkspaceTelemetryRowTestSchema, SPDevExWorkspaceTelemetryRowPanelSchema, SPDevExWorkspaceTelemetryRowSchema, SPAppsLabelVariableDataTypeSchema, SPAppsLabelVariableSchema, SPAppsLabelSchema, SPAppsLabelsSchema, SPLinkTypeSchema, SPLinkMorphBaseSchema, SPRecordLinkSchema, SPRecordActionLinkSchema, SPLinkSchema, SPSurfacePageSuggestedSchema, SPSurfacePageSchema, SPAppsSymbolRoleTypeSchema, SPAppsSymbolGroupTypeSchema, SPAppsSymbolAuthzSchema, SPAppsSymbolValueSchema, SPAppsSymbolSeamSchema, SPAppsSymbolSchema, SPAppsSymbolRoleMetaMorphBaseSchema, SPAppsSymbolRoleMetaEnumSchema, SPAppsSymbolRoleMetaErrorSchema, SPAppsSymbolRoleMetaPermissionSchema, SPAppsSymbolFieldSchema, SPAppsSymbolRoleMetaStateSchema, SPAppsSymbolRoleMetaCommandSchema, SPAppsSymbolRoleMetaEventSchema, SPAppsSymbolCliOptionSchema, SPAppsSymbolRoleMetaCliSchema, SPAppsSymbolRoleMetaEntitySchema, SPAppsSymbolRoleMetaOperationSchema, SPAppsSymbolRoleMetaComponentSchema, SPAppsSymbolRoleMetaWidgetSchema, SPAppsSymbolRoleMetaContainerSchema, SPAppsSymbolRoleMetaGroupSchema, SPAppsSymbolRoleMetaLayoutSchema, SPAppsSymbolRecordKindTypeSchema, SPAppsSymbolRoleMetaRecordUnitSchema, SPAppsSymbolRoleMetaEnvSchema, SPAppsSymbolRoleMetaPageSchema, SPAppsSymbolsPackageSchema, SPAppsSymbolsSchema, SPAppsSymbolRoleMetaSchema, SPAppsUtilityCommandArgumentSchema, SPAppsUtilityCommandOptionSchema, SPAppsUtilityCommandSchema, SPAppsUtilityCommandsSchema, SPInfraEstateTypeSchema, SPInfraEstateScmTypeSchema, SPInfraEstateCloudTypeSchema, SPInfraEstateRegistrarTypeSchema, SPInfraEstateMailTypeSchema, SPInfraEstateWorkloadTypeSchema, SPInfraEstateSizeTypeSchema, SPInfraEstateLayerTypeSchema, SPInfraEstateDatabaseTypeSchema, SPInfraEstateCacheTypeSchema, SPInfraEstateQueueTypeSchema, SPInfraEstateStorageTypeSchema, SPInfraEstateStorageNeedTypeSchema, SPInfraEstateCacheNeedTypeSchema, SPInfraEstateQueueNeedTypeSchema, SPInfraEstateDeployTriggerTypeSchema, SPInfraEstateNamespaceTypeSchema, SPInfraEstateAppDeploymentTypeSchema, SPInfraEstateAppGrantTypeSchema, SPInfraEstateAppFramedByTypeSchema, SPInfraEstateExposeTypeSchema, SPInfraEstateHostingTypeSchema, SPInfraEstateDataRoleTypeSchema, SPInfraEstateConfigStoreTypeSchema, SPInfraEstateScopeTypeSchema, SPInfraEstateLevelTypeSchema, SPInfraEstateRealizationTypeSchema, SPInfraEstateProvisionModeTypeSchema, SPInfraEstateMorphBaseSchema, SPInfraEstateRegionSchema, SPInfraEstateCloudSignInSchema, SPInfraEstateDnsRecordSchema, SPInfraEstateProviderCloudRegionSchema, SPInfraEstateCloudProfilePodSchema, SPInfraEstateCloudProfileSchema, SPInfraEstateModuleSchema, SPInfraEstateScmAppSchema, SPInfraEstateProviderScmSchema, SPInfraEstateProviderCloudSchema, SPInfraEstateLocalModuleSchema, SPInfraEstateProviderLocalDomainSchema, SPInfraEstateLocalPortsSchema, SPInfraEstateProviderLocalSchema, SPInfraEstateProviderDomainSchema, SPInfraEstateProviderMailSchema, SPInfraEstateProvidersSchema, SPInfraEstateExternalRegistrySchema, SPInfraEstatePackagesScopesSchema, SPInfraEstatePackagesStackSchema, SPInfraEstatePackagesInfraSchema, SPInfraEstatePackagesSchema, SPInfraEstateSupportNodeSchema, SPInfraEstateModuleNodeSchema, SPInfraEstateLegalSchema, SPInfraEstateResourceStorageRuleSchema, SPInfraEstateResourceStaticBucketSchema, SPInfraEstateResourceStaticSchema, SPInfraEstateResourceSchemaSpecSchema, SPInfraEstateResourceUserSpecSchema, SPInfraEstateResourceScaleWorkloadSchema, SPInfraEstateResourceScaleSchema, SPInfraEstateLevelResourceDatabaseSchema, SPInfraEstateResourcesOrganizationSchema, SPInfraEstateOrgResourcesSchema, SPInfraEstateAppSourceSchema, SPInfraEstateAppSchema, SPInfraEstateOrgAppsSchema, SPInfraEstateOrgModulesSchema, SPInfraEstateArtifactSiteVersionsSchema, SPInfraEstateArtifactSiteSchema, SPInfraEstateArtifactDatasetSchema, SPInfraEstateArtifactsLevelSchema, SPInfraEstateOrgArtifactsSchema, SPInfraEstateOrganizationNodeSchema, SPInfraEstateArtifactsSchema, SPInfraEstateDeployMorphBaseSchema, SPInfraEstateDeployBranchSchema, SPInfraEstateDeployTagApprovalSchema, SPInfraEstateDeployManualSchema, SPInfraEstateEnvironmentSchema, SPInfraEstateAppDeploymentMorphBaseSchema, SPInfraEstateAppDeploymentGatewayRateLimitSchema, SPInfraEstateAppDeploymentGatewaySchema, SPInfraEstateAppDeploymentScaleSignalsSchema, SPInfraEstateAppDeploymentScaleWorkloadSchema, SPInfraEstateAppDeploymentScaleSchema, SPInfraEstateAppDeploymentApiSchema, SPInfraEstateAppDeploymentWebSchema, SPInfraEstateAppDeploymentProcessorSchema, SPInfraEstatePlatformAppsSchema, SPInfraEstatePlatformModulesSchema, SPInfraEstateShippedAppKindTypeSchema, SPInfraEstateShippedAppSettingSchema, SPInfraEstateShippedAppManifestSchema, SPInfraEstateResourceQueueScaleWorkloadSchema, SPInfraEstateResourceQueueScaleSchema, SPInfraEstateResourceDatabaseSchema, SPInfraEstateResourceCacheSchema, SPInfraEstateResourceQueueSchema, SPEstateResourceEngineSpecSchema, SPInfraEstateResourceStorageStoreSchema, SPInfraEstateResourceEngineUserSchema, SPInfraEstateResourceStorageSchema, SPInfraEstateResourcesSharedSchema, SPInfraEstateSpaceResourceDatabaseSchema, SPInfraEstateSpaceSchema, SPInfraEstateResourcesEnvironmentSchema, SPInfraEstateResourcesSchema, SPInfraEstateLocalResourceDatabaseSchema, SPInfraEstateLocalResourceCacheSchema, SPInfraEstateLocalResourceQueueSchema, SPInfraEstateLocalResourceStorageSchema, SPInfraEstateLocalResourcesSpaceSchema, SPInfraEstateLocalResourcesEnvironmentSchema, SPInfraEstateLocalResourcesSchema, SPInfraEstatePlatformScmSchema, SPInfraEstatePlatformCloudSchema, SPInfraEstatePlatformLocalSchema, SPInfraEstatePlatformProvidersSchema, SPInfraEstatePlatformOwnerSchema, SPInfraEstatePlatformNetworkSchema, SPInfraEstatePlatformNodeSchema, SPInfraEstateLayerNounTypeSchema, SPInfraEstateSchema, SPInfraEstateDeploySchema, SPInfraEstateAppDeploymentSchema, SPInfraPackageSchema, SPSurfaceGroupTypeSchema, SPSurfacePartTypeSchema, SPSurfaceHoldsTypeSchema, SPSurfaceItemStatusTypeSchema, SPSurfaceEmphasisFormTypeSchema, SPSurfaceEmphasisFillTypeSchema, SPSurfaceUnitPartTypeSchema, SPSurfaceCatalogueCountSchema, SPSurfaceCatalogueLengthSchema, SPSurfaceCatalogueMediaSchema, SPSurfaceCatalogueSurfaceSchema, SPSurfaceCataloguePagesOrderEntrySchema, SPSurfaceCatalogueGuidanceForSchema, SPSurfaceCatalogueGuidanceNotWhenSchema, SPSurfaceCatalogueGuidanceSchema, SPSurfaceCatalogueUnitSchema, SPSurfaceCatalogueNoteSchema, SPSurfaceCataloguePlacementPairSchema, SPSurfaceCatalogueLayoutsPlacementRoomSideBySideSchema, SPSurfaceCatalogueLayoutsPlacementRoomSchema, SPSurfaceCatalogueLayoutsPlacementTabletAndPhonePhoneSchema, SPSurfaceCatalogueLayoutsPlacementTabletAndPhoneSchema, SPSurfaceCatalogueLayoutsPlacementSideRoomSchema, SPSurfaceCatalogueLayoutsPlacementBrandSchema, SPSurfaceCatalogueLayoutsPlacementBoxWidthRuleSchema, SPSurfaceCatalogueLayoutsPlacementBoxWidthSchema, SPSurfaceCatalogueLayoutsPlacementSchema, SPSurfaceCatalogueLayoutsStyleBodySchema, SPSurfaceCatalogueLayoutsStyleSchema, SPSurfaceCatalogueLayoutsCaseSchema, SPSurfaceCatalogueLayoutsKindSchema, SPSurfaceCataloguePagesPlacementLanguageOrderSchema, SPSurfaceCataloguePagesPlacementFlowSchema, SPSurfaceCataloguePagesPlacementRegionsSchema, SPSurfaceCataloguePagesPlacementSchema, SPSurfaceCataloguePagesStyleFillSchema, SPSurfaceCataloguePagesStyleSchema, SPSurfaceCataloguePagesCaseSchema, SPSurfaceCataloguePagesKindSchema, SPSurfaceCatalogueContainersPlacementSpaceSchema, SPSurfaceCatalogueContainersPlacementGroupSchema, SPSurfaceCatalogueContainersPlacementFeatureSchema, SPSurfaceCatalogueContainersPlacementItemsSchema, SPSurfaceCatalogueContainersPlacementPictureBesideTheItemsSchema, SPSurfaceCatalogueContainersPlacementWidgetSchema, SPSurfaceCatalogueContainersPlacementColumnsSchema, SPSurfaceCatalogueContainersPlacementWidthsSchema, SPSurfaceCatalogueContainersPlacementGridSchema, SPSurfaceCatalogueContainersPlacementLayoutGuideSchema, SPSurfaceCatalogueContainersPlacementSchema, SPSurfaceCatalogueContainersStyleEmphasisSchema, SPSurfaceCatalogueContainersStyleEmphasisByReadingSchema, SPSurfaceCatalogueContainersStyleItemSchema, SPSurfaceCatalogueContainersStyleSchema, SPSurfaceCatalogueContainersCaseSchema, SPSurfaceCatalogueContainersKindSchema, SPSurfaceCatalogueWidgetsPlacementItemsBesideAMediumSchema, SPSurfaceCatalogueWidgetsPlacementSchema, SPSurfaceCatalogueWidgetsStyleEmphasisSchema, SPSurfaceCatalogueWidgetsStyleSchema, SPSurfaceCatalogueWidgetsCaseSchema, SPSurfaceCatalogueWidgetsKindSchema, SPSurfaceCatalogueThemePlacementSchema, SPSurfaceCatalogueThemeStyleSchema, SPSurfaceCatalogueThemeCaseSchema, SPSurfaceCatalogueThemeKindSchema, SPSurfaceCatalogueMediaPlacementSchema, SPSurfaceCatalogueMediaStyleSchema, SPSurfaceCatalogueMediaCaseSchema, SPSurfaceCatalogueMediaKindSchema, SPSurfaceCatalogueMotionPlacementSchema, SPSurfaceCatalogueMotionStyleSchema, SPSurfaceCatalogueMotionCaseSchema, SPSurfaceCatalogueMotionKindSchema, SPSurfaceCatalogueWordsPlacementSchema, SPSurfaceCatalogueWordsStyleTypographySchema, SPSurfaceCatalogueWordsStyleUnitValueSchema, SPSurfaceCatalogueWordsStyleLengthWordsSchema, SPSurfaceCatalogueWordsStyleLengthSectionTitleSchema, SPSurfaceCatalogueWordsStyleLengthItemTitleSchema, SPSurfaceCatalogueWordsStyleLengthPageLineSchema, SPSurfaceCatalogueWordsStyleLengthSchema, SPSurfaceCatalogueWordsStyleSchema, SPSurfaceCatalogueWordsCaseSchema, SPSurfaceCatalogueWordsKindSchema, SPSurfaceCataloguePartsSchema, SPSurfaceCatalogueCategoryFileSchema, SPSurfaceCatalogueRefSchema, SPSurfaceCatalogueRefsSchema, SPSurfaceCatalogueOutlinePartSchema, SPSurfaceCatalogueOutlineGroupSchema, SPSurfaceCatalogueCategorySchema, SPSurfaceCatalogueFilesSchema, SPSurfaceCataloguePartNoteSchema, SPSurfaceCatalogueSchema, SPSurfaceDataMediumTypeSchema, SPSurfaceDataSourceStateTypeSchema, SPSurfaceDataTypeSchema, SPSurfaceDataTypesSchema, SPSurfaceDataFileSchema, SPSurfaceDataModelSchema, SPSurfaceDataIndexSchema, SPSurfaceDataLoginSchema, SPSurfaceDataSourcePictureSchema, SPSurfaceDataSourceBrandSchema, SPSurfaceDataSourceDrawingSchema, SPSurfaceDataSourcesSchema, SPSurfaceLanguageSourceTypeSchema, SPSurfaceLanguageCustomizeSchema, SPSurfaceLanguageAddSchema, SPSurfaceLanguageKindsSchema, SPSurfaceLanguagePartSchema, SPSurfaceLanguageFlowStepSchema, SPSurfaceLanguageFlowSchema, SPSurfaceLanguageGapCaseSchema, SPSurfaceLanguageGapFromSchema, SPSurfaceLanguageGapSchema, SPSurfaceLanguageGapsSchema, SPSurfaceLanguageReferenceStatusTypeSchema, SPSurfaceLanguageReferenceNoteSchema, SPSurfaceLanguageReferenceSchema, SPSurfaceLanguageDomainSchema, SPSurfaceLanguageSchema, SPSurfaceLanguageListEntrySchema, SPSurfaceLanguageListSchema, SPSurfaceLibrarySourceTypeSchema, SPSurfaceLibraryLayerTypeSchema, SPSurfaceLibraryPropKindTypeSchema, SPSurfaceLibraryColorModeTypeSchema, SPSurfaceLibraryTokenSectionTypeSchema, SPSurfaceLibraryDrawnTypeSchema, SPSurfaceLibraryCaseKindTypeSchema, SPSurfaceLibraryGapKindTypeSchema, SPSurfaceLibraryGapSideTypeSchema, SPSurfaceLibraryInventoryPropSchema, SPSurfaceLibraryInventoryUnitKindTypeSchema, SPSurfaceLibraryInventoryFileSchema, SPSurfaceLibraryInventoryVariableSchema, SPSurfaceLibraryInventoryCollectionSchema, SPSurfaceLibraryInventoryTextStyleSchema, SPSurfaceLibraryInventoryEffectStyleSchema, SPSurfaceLibraryInventoryStylesSchema, SPSurfaceLibraryInventorySizingSchema, SPSurfaceLibraryInventoryFrameSchema, SPSurfaceLibraryInventoryTextSchema, SPSurfaceLibraryInventoryDrawnSchema, SPSurfaceLibraryInventoryMeasureSchema, SPSurfaceLibraryInventoryVersionSchema, SPSurfaceLibraryInventoryLayoutGroupSchema, SPSurfaceLibraryInventoryLayoutTableSchema, SPSurfaceLibraryInventoryLayoutCaseSchema, SPSurfaceLibraryInventoryLayoutSchema, SPSurfaceLibraryInventoryUnitSchema, SPSurfaceLibraryInventoryPageSchema, SPSurfaceLibraryInventoryCountsSchema, SPSurfaceLibraryInventorySchema, SPSurfaceLibraryNamingFileSchema, SPSurfaceLibraryNamingPageSchema, SPSurfaceLibraryNamingExceptionSchema, SPSurfaceLibraryNamingTokenRuleSchema, SPSurfaceLibraryNamingModeSchema, SPSurfaceLibraryNotUnitRuleSchema, SPSurfaceLibrarySwitchRuleSchema, SPSurfaceLibraryModePropRuleSchema, SPSurfaceLibrarySizingPropRuleSchema, SPSurfaceLibraryFactPropRuleSchema, SPSurfaceLibraryTokenPatternRuleSchema, SPSurfaceLibraryComparisonRulesSchema, SPSurfaceLibraryNamingMapSchema, SPSurfaceLibrarySnapshotSourceSchema, SPSurfaceLibraryVocabularySchema, SPSurfaceLibraryPropSchema, SPSurfaceLibraryUnitSchema, SPSurfaceLibraryTokensSchema, SPSurfaceLibraryMeasureSchema, SPSurfaceLibraryRecordLayoutSchema, SPSurfaceLibraryRecordBoxSchema, SPSurfaceLibraryRecordPaintSchema, SPSurfaceLibraryRecordIconSchema, SPSurfaceLibraryRecordUnboundSchema, SPSurfaceLibraryRecordOffsetSchema, SPSurfaceLibraryRecordIconPartSchema, SPSurfaceLibraryRecordSurfaceSchema, SPSurfaceLibraryRecordTextLookSchema, SPSurfaceLibraryRecordGradientStopSchema, SPSurfaceLibraryRecordGradientSchema, SPSurfaceLibraryRecordNodeSchema, SPSurfaceLibraryRecordSchema, SPSurfaceLibraryRecordUnitSchema, SPSurfaceLibraryRecordIconShapeSchema, SPSurfaceLibraryRecordsSchema, SPSurfaceLibrarySnapshotSchema, SPSurfaceLibraryWebPageCellSchema, SPSurfaceLibraryWebPageSubsectionSchema, SPSurfaceLibraryWebPageSectionSchema, SPSurfaceLibraryWebPageSchema, SPSurfaceLibraryWebCoreRowSchema, SPSurfaceLibraryWebCoreTabSchema, SPSurfaceLibraryWebCoreSectionSchema, SPSurfaceLibraryWebCorePageSchema, SPSurfaceLibraryWebCoreIconSchema, SPSurfaceLibraryWebCoreSchema, SPSurfaceLibraryConstructPropMorphBaseSchema, SPSurfaceLibraryConstructPropCrossedSchema, SPSurfaceLibraryConstructPropOnceSchema, SPSurfaceLibraryConstructPropModeSchema, SPSurfaceLibraryConstructPropBooleanSchema, SPSurfaceLibraryConstructPropTextSchema, SPSurfaceLibraryConstructPropSwapSchema, SPSurfaceLibraryConstructPropNoSchema, SPSurfaceLibraryConstructVocabularyMorphBaseSchema, SPSurfaceLibraryConstructVocabularyModeSchema, SPSurfaceLibraryConstructVocabularyCrossedSchema, SPSurfaceLibraryConstructCaseSchema, SPSurfaceLibraryConstructPlaceSchema, SPSurfaceLibraryConstructUsageSchema, SPSurfaceLibraryConstructPageCellSchema, SPSurfaceLibraryConstructPageSubsectionSchema, SPSurfaceLibraryConstructPageLayoutSchema, SPSurfaceLibraryConstructPartSectionSchema, SPSurfaceLibraryConstructPartPageSchema, SPSurfaceLibraryConstructPageSectionSchema, SPSurfaceLibraryConstructPageGapSchema, SPSurfaceLibraryConstructPageSchema, SPSurfaceLibraryConstructTypePageSchema, SPSurfaceLibraryConstructUnitSchema, SPSurfaceLibraryConstructPointerSchema, SPSurfaceLibraryConstructVariableSchema, SPSurfaceLibraryConstructCollectionSchema, SPSurfaceLibraryConstructTextStyleSchema, SPSurfaceLibraryConstructFileSchema, SPSurfaceLibraryConstructChoiceValueSchema, SPSurfaceLibraryConstructChoiceIndexSchema, SPSurfaceLibraryConstructCoreRowSchema, SPSurfaceLibraryConstructCoreSubsectionSchema, SPSurfaceLibraryConstructCoreSectionSchema, SPSurfaceLibraryConstructCorePageSchema, SPSurfaceLibraryConstructSnapshotSchema, SPSurfaceLibraryGapSchema, SPSurfaceLibraryGapsLibrarySourceSchema, SPSurfaceLibraryGapsStackSourceSchema, SPSurfaceLibraryGapsConstructSourceSchema, SPSurfaceLibraryGapsComparedFromSchema, SPSurfaceLibraryGapsNotComparedSchema, SPSurfaceLibraryGapsUnruledValueSchema, SPSurfaceLibraryGapsRuleCountSchema, SPSurfaceLibraryGapsSchema, SPSurfaceLibraryAcceptedEntrySchema, SPSurfaceLibraryAcceptedCountsSchema, SPSurfaceLibraryAcceptedFileSchema, SPSurfaceLibraryCaptureMainSchema, SPSurfaceLibraryCaptureCellSchema, SPSurfaceLibraryCaptureRowCellSchema, SPSurfaceLibraryCaptureRowSchema, SPSurfaceLibraryCaptureSubsectionSchema, SPSurfaceLibraryCaptureSectionSchema, SPSurfaceLibraryCaptureHeaderSchema, SPSurfaceLibraryCapturePropSchema, SPSurfaceLibraryCapturePlanSchema, SPSurfaceLibraryCaptureDrivenSchema, SPSurfaceLibraryCaptureUnmatchedSchema, SPSurfaceLibraryCapturePartSchema, SPSurfaceLibraryCaptureGroupSchema, SPSurfaceLibraryCaptureRecordSchema, SPSurfaceLibraryConstructPropSchema, SPSurfaceLibraryConstructVocabularySchema, SPSurfaceNodeTypeSchema, SPSurfaceNodeMorphBaseSchema, SPSurfaceNodeModuleWebSchema, SPSurfaceNodeAppWebSchema, SPSurfaceNodeSupportWebSchema, SPSurfaceNodeDataSchema, SPSurfaceNodeSchema, SPSurfaceSamplesPersonSchema, SPSurfaceSamplesPageCaseSchema, SPSurfaceSamplesPageSchema, SPSurfaceSamplesFlowSchema, SPSurfaceSamplesCategorySchema, SPSurfaceSamplesSchema, SPSurfaceTemplateHeadRoleTypeSchema, SPSurfaceTemplateMarkTypeSchema, SPSurfaceTemplateClipTypeSchema, SPSurfaceTemplateBasisTypeSchema, SPSurfaceTemplatePartStatusTypeSchema, SPSurfaceTemplatePartOptionSchema, SPSurfaceTemplatePartSchema, SPSurfaceTemplateHeadSchema, SPSurfaceTemplateSectionSchema, SPSurfaceTemplateTextSchema, SPSurfaceTemplateBasisSchema, SPSurfacePageTemplateSchema, SPSurfaceTokenTierTypeSchema, SPSurfaceTokenValueTypeSchema, SPSurfaceTokenSchema, SPSurfaceTokenFamilySchema, SPSurfaceTokensSchema;
+// node_modules/.pnpm/@saasplane+support-contract-ts@34.0.0/node_modules/@saasplane/support-contract-ts/index.esm.js
+var SPDevExAgentLensType2, SP_DEVEX_AGENT_LENS_LABELS, SPDataAddressType, SPDataAddressFormatType, SPChartDimensionType, SPChartValueType, SPChartLayerMarkType, SPChartLayerStackType, SPChartLayerCurveType, SPChartColorByType, SPChartReferenceType, SPChartType, SPChartPieLayoutType, SPChartFunnelLayoutType, SPChartHeatmapLayoutType, SPDataFieldType, SPDataControlToggleType, SPDataDatePrecisionType, SPDataDirectionType, SPDataGradeType, SPDataGradeBasisType, SPDataDurationUnitType, SPDataFactType, SPDataFieldTextControlType, SPDataFieldRichTextControlType, SPDataFieldNumberControlType, SPDataFieldAmountControlType, SPDataFieldBooleanControlType, SPDataFieldOptionControlType, SPDataFieldOptionsControlType, SPDataFieldFileControlType, SPDataFieldLinkDisplayType, SPDataFieldAddressDisplayType, SPDataFieldNumberDisplayType, SPDataFieldQuantityDisplayType, SPDataFieldDurationDisplayType, SPDataFieldBooleanDisplayType, SPDataFieldDateDisplayType, SPDataFieldOptionDisplayType, SPDataFieldImagesDisplayType, SPDataFieldRichTextSyntaxType, SPDataFilterType, SPDataFilterPlacementType, SPDataFilterDatePresetType, SPDataFilterOptionControlType, SPDataFilterOptionsControlType, SPDataFilterNumberControlType, SPDataFilterDateControlType, SPDataFilterBooleanControlType, SPGraphType, SPGraphDirectionType, SPGraphHoldType, SPGraphStepRoleType, SPDataMediaType, SPDataMediaVideoProviderType, SPDataNavEntryType, SPDataPersonNamePartsType, SPDataRecordActiveStateType, SPDataSearchPartType, SPDataSortDirectionType, SPCountryCodeType, SPCurrencyCodeType, SPNumberFormatType, SPDateFormatType, SPTimeFormatType, SPLanguageCodeType, SPTimezoneType, SPWeekdayType, SPSurfaceMotionSpeedType, SPSurfaceInteractionTriggerType, SPSurfaceInteractionDeniedType, SPSurfaceFeedbackSkeletonType, SPSurfaceFeedbackSkeletonHeightType, SPSurfaceMotionType, SPSurfaceFeedbackTaskStateType, SPSurfaceTextMarkType, SPSurfaceTextPartType, SPSurfaceFactLabelDisplayType, SPSurfaceFactPlacementType, SPSurfaceFactDisplayType, SPSurfaceCountPlacementType, SPSurfaceCaptionPlacementType, SPSurfaceGalleryType, SPSurfaceVideoCoverType, SPSurfaceMediaRatioType, SPSurfaceNavDirectionType, SPSurfaceTextTypographyType, SPSurfaceTextFamilyType, SPSurfaceTextWeightType, SPSurfaceTextCaseType, SPSurfaceMediaIconMotionType, SPSurfaceColorType, SPSurfaceHueType, SPSurfaceColorStrengthType, SPSurfaceColorModeType, SPSurfaceColorNeutralTemperatureType, SPSurfaceFillGradientType, SPSurfaceFillGradientEndType, SPSurfaceFillGradientReachType, SPSurfaceOpacityType, SPSurfaceFillPatternType, SPSurfaceLookVariantType, SPSurfaceLookToneType, SPSurfaceMarkShapeType, SPSurfaceNavEntryLookType, SPSurfaceSizeType, SPSurfaceSizeLengthType, SPSurfaceAlignHorizontalType, SPSurfaceItemAfterPlacementType, SPSurfaceAlignVerticalType, SPSurfaceAlignOrientationType, SPSurfacePlacementHorizontalType, SPSurfacePlacementVerticalType, SPSurfacePlacementSideType, SPSurfacePlacementMediaType, SPSurfaceAlignCrossType, SPSurfacePlacementType, SPSurfaceRadiusType, SPSurfaceSizeWidthUnitType, SPSurfacePageLevelType, SPSurfaceScreenType, SPSurfaceSizeScaleType, SPSurfaceColumnWidthType, SPSurfaceFamilyType, SPSurfacePersonType, SPSurfaceCategoryType, SPSurfaceButtonType, SPSurfaceDataTableLayoutType, SPSurfaceFeatureItemsType, SPSurfaceFeatureActionsPlacementType, SPSurfaceFeatureMediaPhonePlacementType, SPSurfaceQuoteMarkType, SPSurfaceQuoteMarkPlacementType, SPSurfaceQuoteSpeakerPlacementType, SPSurfaceComparisonRowType, SPSurfaceDataTableSettingsActionsType, SPSurfaceAddressViewLayoutType, SPSurfaceTimelineLayoutType, SPSurfaceTimelineMarkerType, SPSurfaceInputType, SPSurfaceInputModeType, SPSurfaceRadioType, SPSurfaceTimePickerType, SPSurfaceTimePickerIntervalType, SPSurfaceInputOTPDigitsType, SPSurfaceImagePickerModeType, SPSurfaceEntryControlValidationType, SPSurfaceToastPlacementType, SPSurfaceTabsType, SPSurfaceStepperType, SPSurfaceOverlayEdgeType, SPSurfaceOverlayExtentType, SPSurfaceEntrySizeType, SPSurfaceScrollDirectionType, SPSurfaceScrollArrowType, SPSurfaceLayoutType, SPSurfaceLayoutPhonePlaceType, SPSurfaceLayoutWidthType, SPSurfaceCardWidgetGroupType, SPSurfaceArrangeType, SPSurfaceArrangeBorderType, SPSurfaceArrangeJustifyType, SPSurfaceArrangeAlignType, SPSurfaceBoxPartType, SPSurfaceChartLineWeightType, SPSurfaceChartPointsType, SPSurfaceChartLineFillType, SPSurfaceChartCrosshairType, SPSurfaceChartTooltipType, SPSurfaceChartDonutHoverType, SPSurfaceChartDonutRingType, SPSurfaceChartBarEndsType, SPSurfaceChartGridLinesType, SPSurfaceChartGridStrokeType, SPSurfaceChartGridStrengthType, SPSurfaceChartGridBandsType, SPSurfaceChartGridMinorType, SPSurfaceChartAxisLineType, SPSurfaceChartLegendType, SPAppsTestTierType2, SPDevExWorkstreamWorkType2, SPDevExWorkstreamStatusType, SPDevExWorkstreamArcType2, SPDevExWorkstreamArcStatusType, SPDevExWorkstreamRowStatusType, SPDevExWorkstreamRowKindType, SPDevExWorkstreamQuestionStatusType, SPDevExWorkstreamSuggestionStatusType, SPDevExWorkstreamCardAboutType, SPDevExWorkstreamCardChangesType, SPDevExWorkstreamCardSignType, SPDevExWorkstreamViewMadeType, SPDevExWorkstreamScopeType, SPDevExWorkstreamDomainType, SPDevExWorkstreamDeliverableKindType, SPDevExWorkstreamDecisionKindType, SPDevExWorkstreamDecisionStatusType, SPDevExWorkstreamCorrectionAnsweredByType, SPDevExWorkstreamCorrectionScopeType, SPDevExWorkstreamCorrectionStrengthType, SPDevExWorkstreamChangeImpactType, SPDevExWorkstreamChangeStatusType, SPDevExWorkstreamOrderStatusType, SPDevExWorkstreamStepKindType, SPDevExWorkstreamStepStatusType, SPDevExWorkstreamSampleStatusType, SPDevExWorkstreamReleaseStatusType, SPDevExWorkstreamPatchOperationType, SPDevExWorkstreamPatchKindType, SPDevExWorkstreamReachType, SPIAMAuthUserType, SPIAMAuthTokenUseType, SPAccessReachType, SPAnalyticsBlockType, SPAnalyticsDimensionTimePartType, SPAnalyticsMetricAggregationType, SPAnalyticsComparisonType, SPAnalyticsStatChangeDisplayType, SPAnalyticsStatTargetDisplayType, SPArtifactBlogPageType, SPArtifactUrlType, SPArtifactSearchKindType, SPArtifactBundleKindType, SPArtifactSurfacePageSourceKindType, SPArtifactCategoryMediaType, SPArtifactChangelogPageType, SPArtifactReleaseChangeType, SPArtifactCustomPageType, SPArtifactDocStatusType, SPArtifactDocsPageType, SPArtifactDocsSeatType, SP_ARTIFACT_DOCS_ROOT_MARKS, SPArtifactEntryStatusType, SPArtifactFieldPresenceType, SPArtifactGlossaryBlockType, SPArtifactGuidePageType, SPArtifactReportType, SPArtifactDashboardType, SPArtifactRunCheckoutType, SPArtifactPageHeadType, SPArtifactHelpPageType, SPArtifactReportDeciderType, SPArtifactReportCauseType, SPArtifactInsightsPageType, SPArtifactDataPageType, SPArtifactExposeType, SPArtifactSiteType, SPArtifactSiteSourceType, SPArtifactSiteMenuPlaceType, SPArtifactSiteMenuTargetType, SPArtifactSurfacePageType, SPArtifactSurfaceLanguagePartType, SPArtifactSurfaceLayerType, SPArtifactSurfaceTopicType, SPArtifactWorkstreamsPageType, SPArtifactWorkstreamStatusKindType, SPArtifactWorkstreamStageType, SPArtifactWorkstreamBlockType, SPArtifactWorkstreamListType, SPArtifactWorkstreamBlockQuestionsStatusType, SPArtifactWorkstreamStripScopeType, SPContentBlockType, SPContentBlockListMarkerType, SPContentBlockCalloutType, SPContentBlockCommandPlaceType, SPContentDiagramType, SPContentDiagramShape, SPContentDiagramResource, SPContentDiagramMotion, SPContentBlockSurfaceSizeType, SPContentCodeOriginType, SPContentCodeViewType, SPContentCodeOpensOnType, SPDatasetType, SPDatasetVersionSourceType, SPDatasetRecordDefinitionType, SPDatasetRecordLayoutType, SPEnvKeyType, SPEnvKeyValueType, SPEnvKeyGroupType, SPEventActorType, SPEventRecordLifecycleType, SPHealthStatusType, SPMigrationContributionOutcomeType, SPRequestSourceType, SPContactChannelType, SPContactPurposeType, SPContactSocialType, SPContactAppType, SPSiteToolActionType, SPSurfaceExampleFileRoleType, SPSurfaceExampleFileLanguageType, SPWebHeadOpenGraphType, SPWebHeadTwitterCardType, SPDSTInsightsAudienceType, SPDSTInsightsBuildOriginType, SPDSTInsightsTestRunTriggerType, SPDSTInsightsTestRunFailureType, SPDSTOrganizationStageType, SPDSTOrganizationPersonaKindType, SPDSTWorkspaceKpiDirectionType, SPDSTWorkspaceKpiIntervalType, SPDSTWorkstreamsSheetOpType, SPDSTWorkstreamsSheetEntryKindType, SPDevExStageType2, SPDevExAgentSkillType2, SPDevExAgentPluginType, SPDevExAgentPanelVerdictType2, SPDevExAgentFindingType, SPDevExAgentHookVerdictType2, SPDevExDocSeatType, SPDevExDocType, SPDevExPluginType, SPDevExDocRegionType, SPDevExRepoType, SPDevExWorkspacePresenceType, SPDevExWorkspaceTelemetryEventType2, SPDevExLoopStepType, SPDevExWorkspaceTelemetryRowType2, SPDevExWorkspaceTelemetryVersionType2, SPDevExWorkspaceTelemetryToolType2, SPOrgGoalLevelType, SPOrgGoalStateType, SPOrgNodeType, SPAppsKindFamilyType, SPAppsKindRuntimeType, SPAppsKindStackType, SPAppsKindAppModeType, SPAppsKindType, SPAppsLabelVariableDataType, SPLinkType, SPAppsSymbolRoleType, SPAppsSymbolGroupType, SPAppsSymbolRecordKindType, SPAppsTestPhaseType, SPAppsTestBehaviorStatusType, SPAppsTestResultOutcomeType, SPAppsTestRunnerKindType, SPAppsTestOutcomeType, SPAppsTestCaseStatusType, SPInfraEstateType, SPInfraEstateScmType, SPInfraEstateCloudType, SPInfraEstateRegistrarType, SPInfraEstateMailType, SPInfraEstateWorkloadType, SPInfraEstateSizeType, SPInfraEstateLayerType, SPInfraEstateDatabaseType, SPInfraEstateCacheType, SPInfraEstateQueueType, SPInfraEstateStorageType, SPInfraEstateStorageNeedType, SPInfraEstateCacheNeedType, SPInfraEstateQueueNeedType, SPInfraEstateDeployTriggerType, SPInfraEstateNamespaceType, SPInfraEstateAppDeploymentType, SPInfraEstateAppGrantType, SPInfraEstateAppFramedByType, SPInfraEstateExposeType, SPInfraEstateHostingType, SPInfraEstateDataRoleType, SPInfraEstateConfigStoreType, SPInfraEstateScopeType, SPInfraEstateLevelType, SPInfraEstateRealizationType, SPInfraEstateProvisionModeType, SPInfraEstateShippedAppKindType, SPInfraEstateLayerNounType, SPSurfaceGroupType, SPSurfacePartType, SPSurfaceHoldsType, SPSurfaceItemStatusType, SPSurfaceEmphasisFormType, SPSurfaceEmphasisFillType, SPSurfaceUnitPartType, SPSurfaceDataMediumType, SPSurfaceDataSourceStateType, SPSurfaceLanguageSourceType, SPSurfaceLanguageReferenceStatusType, SPSurfaceLibrarySourceType, SPSurfaceLibraryLayerType, SPSurfaceLibraryPropKindType, SPSurfaceLibraryColorModeType, SPSurfaceLibraryTokenSectionType, SPSurfaceLibraryDrawnType, SPSurfaceLibraryCaseKindType, SPSurfaceLibraryGapKindType, SPSurfaceLibraryGapSideType, SPSurfaceLibraryInventoryUnitKindType, SPSurfaceNodeType, SPSurfaceTemplateHeadRoleType, SPSurfaceTemplateMarkType, SPSurfaceTemplateClipType, SPSurfaceTemplateBasisType, SPSurfaceTemplatePartStatusType, SPSurfaceTokenTierType, SPSurfaceTokenValueType, SPDevExAgentLensTypeSchema, SPCountryCodeTypeSchema, SPDataAddressTypeSchema, SPDataAddressSourceSchema, SPDataAddressMorphBaseSchema, SPDataAddressGeoSchema, SPDataAddressContactSchema, SPDataAddressRegionSchema, SPDataAddressPostalSchema, SPDataAddressLocationSchema, SPDataAddressFormatTypeSchema, SPDataAddressSchema, SPSurfaceSizeTypeSchema, SPSurfaceSizeLengthTypeSchema, SPSurfaceSpaceSidesSchema, SPSurfaceSpacePaddingSchema, SPSurfaceSpaceMarginSchema, SPSurfaceSpaceGapSchema, SPSurfaceAlignHorizontalTypeSchema, SPSurfaceItemAfterPlacementTypeSchema, SPSurfaceAlignVerticalTypeSchema, SPSurfaceAlignOrientationTypeSchema, SPSurfacePlacementHorizontalTypeSchema, SPSurfacePlacementVerticalTypeSchema, SPSurfacePlacementSideTypeSchema, SPSurfacePlacementMediaTypeSchema, SPSurfaceAlignCrossTypeSchema, SPSurfacePlacementTypeSchema, SPSurfaceRadiusTypeSchema, SPSurfaceSizeWidthUnitTypeSchema, SPSurfaceSizeWidthSchema, SPSurfacePageLevelTypeSchema, SPSurfaceScreenTypeSchema, SPSurfaceSizeScaleTypeSchema, SPSurfaceColumnWidthTypeSchema, SPSurfaceColorTypeSchema, SPSurfaceHueTypeSchema, SPSurfaceColorSchema, SPSurfaceColorStrengthTypeSchema, SPSurfaceColorModeTypeSchema, SPSurfaceColorNeutralTemperatureTypeSchema, SPSurfaceFillGradientTypeSchema, SPSurfaceFillGradientEndTypeSchema, SPSurfaceFillGradientReachTypeSchema, SPSurfaceOpacityTypeSchema, SPSurfaceFillGradientSchema, SPSurfaceFillPatternTypeSchema, SPSurfaceFillSchema, SPSurfaceLookVariantTypeSchema, SPSurfaceLookToneTypeSchema, SPSurfaceMarkShapeTypeSchema, SPSurfaceLookBadgeSchema, SPSurfaceNavEntryLookTypeSchema, SPSurfaceTextIconsSchema, SPSurfaceTextSchema, SPSurfaceCountPlacementTypeSchema, SPSurfaceCountLookSchema, SPSurfaceCountSchema, SPSurfaceTextBadgeSchema, SPSurfaceTextOptionSchema, SPSurfaceTextMarkTypeSchema, SPSurfaceTextStyleSchema, SPSurfaceTextInfoSchema, SPSurfaceTextPartTypeSchema, SPSurfaceTextPartMorphBaseSchema, SPSurfaceTextPartTextSchema, SPSurfaceTextPartLinkSchema, SPSurfaceTextPartCodeSchema, SPSurfaceTextPartBadgeSchema, SPSurfaceTextPartCycleSchema, SPSurfaceTextPartIconSchema, SPSurfaceTextPartInfoSchema, SPSurfaceTextPartJsonSchema, SPSurfaceFactLabelDisplayTypeSchema, SPSurfaceFactPlacementTypeSchema, SPSurfaceFactDisplayTypeSchema, SPSurfaceCaptionPlacementTypeSchema, SPSurfaceGalleryTypeSchema, SPSurfaceVideoCoverTypeSchema, SPSurfaceMediaRatioTypeSchema, SPSurfaceMediaRatioSizeSchema, SPSurfaceMediaFrameSchema, SPSurfaceNavDirectionTypeSchema, SPSurfaceTextTypographyTypeSchema, SPSurfaceTextFamilyTypeSchema, SPSurfaceTextWeightTypeSchema, SPSurfaceTextCaseTypeSchema, SPSurfaceMediaIconMotionTypeSchema, SPSurfaceTextPartSchema, SPDataFieldTypeSchema, SPDataControlToggleTypeSchema, SPDataDatePrecisionTypeSchema, SPDataDirectionTypeSchema, SPDataGradeTypeSchema, SPDataGradeBasisTypeSchema, SPDataGradeCutoffSchema, SPDataGradeCutoffsSchema, SPDataGradingSchema, SPDataOptionLookSchema, SPDataOptionMediaSchema, SPDataOptionSchema, SPDataOptionSourceSchema, SPDataDurationUnitTypeSchema, SPDataDurationSchema, SPCurrencyCodeTypeSchema, SPTimezoneTypeSchema, SPDataFilterTypeSchema, SPDataFilterPlacementTypeSchema, SPDataFilterDatePresetTypeSchema, SPDataFilterOptionControlTypeSchema, SPDataFilterOptionsControlTypeSchema, SPDataFilterNumberControlTypeSchema, SPDataFilterDateControlTypeSchema, SPDataFilterBooleanControlTypeSchema, SPDataFilterMorphBaseSchema, SPDataFilterOptionBaseSchema, SPDataFilterBandSchema, SPDataFilterOptionSchema, SPDataFilterOptionsSchema, SPDataFilterNumberSchema, SPDataFilterDateSchema, SPDataFilterDateTimeSchema, SPDataFilterTimeSchema, SPDataFilterBooleanSchema, SPDataFilterTextSchema, SPDataFilterValueMorphBaseSchema, SPDataFilterValueOptionSchema, SPDataFilterValueOptionsSchema, SPDataFilterValueNumberSchema, SPDataFilterValueDateSchema, SPDataFilterValueDateTimeSchema, SPDataFilterValueTimeSchema, SPDataFilterValueBooleanSchema, SPDataFilterValueTextSchema, SPDataFacetMorphBaseSchema, SPDataFacetCountSchema, SPDataFacetOptionSchema, SPDataFacetNumberSchema, SPDataFacetDateSchema, SPDataFacetDateTimeSchema, SPDataFacetBooleanSchema, SPDataFilterSchema, SPDataFilterValueSchema, SPDataFacetSchema, SPDataPersonNameSchema, SPDataPersonNamePartsTypeSchema, SPDataMediaTypeSchema, SPDataMediaMorphBaseSchema, SPDataMediaAssetSchema, SPDataMediaImageSchema, SPDataMediaVideoProviderTypeSchema, SPDataMediaVideoSourceSchema, SPDataMediaFileSchema, SPDataMediaVideoSchema, SPDataMediaAudioSchema, SPDataMediaIconSchema, SPDataMediaMarkSchema, SPDataMediaAvatarSchema, SPDataMediaAvatarGroupSchema, SPDataMediaSchema, SPDataMoneySchema, SPDataValueMorphBaseSchema, SPDataFieldValueSchema, SPDataValueTextSchema, SPDataValueRichTextSchema, SPDataValueEmailSchema, SPDataValuePhoneSchema, SPDataValueUrlSchema, SPDataValueAddressSchema, SPDataValuePersonNameSchema, SPDataValueNumberSchema, SPDataValueQuantitySchema, SPDataValueMoneySchema, SPDataValueDurationSchema, SPDataValueBooleanSchema, SPDataValueDateSchema, SPDataValueTimeSchema, SPDataValueDateTimeSchema, SPDataValueOptionSchema, SPDataValueOptionsSchema, SPDataValueColorSchema, SPDataValueFileSchema, SPDataValueFilesSchema, SPDataValueImageSchema, SPDataValueImagesSchema, SPDataValueVideoSchema, SPDataValueManySchema, SPDataValueRangeSchema, SPDataValueObjectSchema, SPDataValueSchema, SPSurfaceArrangeTypeSchema, SPSurfaceArrangeBorderTypeSchema, SPSurfaceArrangeJustifyTypeSchema, SPSurfaceArrangeAlignTypeSchema, SPSurfaceArrangeGridColumnsSchema, SPSurfaceArrangeCellSchema, SPSurfaceArrangeMorphBaseSchema, SPSurfaceArrangeStackSchema, SPSurfaceArrangeRowSchema, SPSurfaceArrangeGridSchema, SPSurfaceArrangeFluidSchema, SPSurfaceArrangeSchema, SPDataFieldTextControlTypeSchema, SPDataFieldRichTextControlTypeSchema, SPDataFieldNumberControlTypeSchema, SPDataFieldAmountControlTypeSchema, SPDataFieldBooleanControlTypeSchema, SPDataFieldOptionControlTypeSchema, SPDataFieldOptionsControlTypeSchema, SPDataFieldFileControlTypeSchema, SPDataFieldLinkDisplayTypeSchema, SPDataFieldAddressDisplayTypeSchema, SPDataFieldNumberDisplayTypeSchema, SPDataFieldQuantityDisplayTypeSchema, SPDataFieldDurationDisplayTypeSchema, SPDataFieldBooleanDisplayTypeSchema, SPDataFieldDateDisplayTypeSchema, SPDataFieldOptionDisplayTypeSchema, SPDataFieldImagesDisplayTypeSchema, SPDataFieldRichTextSyntaxTypeSchema, SPDataFieldMetaSchema, SPDataFieldViewMorphBaseSchema, SPDataFieldMorphBaseSchema, SPDataFieldTextViewSchema, SPDataFieldRichTextViewSchema, SPDataFieldEmailViewSchema, SPDataFieldPhoneViewSchema, SPDataFieldUrlViewSchema, SPDataFieldAddressViewSchema, SPDataFieldPersonNameViewSchema, SPDataFieldNumberViewSchema, SPDataFieldQuantityViewSchema, SPDataFieldMoneyViewSchema, SPDataFieldDurationViewSchema, SPDataFieldBooleanViewSchema, SPDataFieldDateViewSchema, SPDataFieldTimeViewSchema, SPDataFieldDateTimeViewSchema, SPDataFieldOptionViewSchema, SPDataFieldOptionsViewSchema, SPDataFieldColorViewSchema, SPDataFieldFileViewSchema, SPDataFieldFilesViewSchema, SPDataFieldImageViewSchema, SPDataFieldImagesViewSchema, SPDataFieldVideoViewSchema, SPDataFieldManyViewSchema, SPDataFieldRangeViewSchema, SPDataFieldObjectViewSchema, SPDataFieldOptionBaseSchema, SPDataFieldFileBaseSchema, SPDataFieldImageBaseSchema, SPDataFieldTextSchema, SPDataFieldRichTextSchema, SPDataFieldEmailSchema, SPDataFieldPhoneSchema, SPDataFieldUrlSchema, SPDataFieldAddressSchema, SPDataFieldPersonNameSchema, SPDataFieldNumberSchema, SPDataFieldQuantitySchema, SPDataFieldMoneySchema, SPDataFieldDurationSchema, SPDataFieldBooleanSchema, SPDataFieldDateSchema, SPDataFieldTimeSchema, SPDataFieldDateTimeSchema, SPDataFieldOptionSchema, SPDataFieldOptionsSchema, SPDataFieldColorSchema, SPDataFieldFileSchema, SPDataFieldFilesSchema, SPDataFieldImageSchema, SPDataFieldImagesSchema, SPDataFieldVideoSchema, SPDataFieldManySchema, SPDataFieldRangeSchema, SPDataFieldObjectSchema, SPDataFieldDefinitionViewSchema, SPDataFieldDefinitionSchema, SPDataFieldGroupMetaSchema, SPDataFieldGroupViewSchema, SPDataFieldGroupSchema, SPDataFieldViewSchema, SPDataFieldSchema, SPSurfaceChartLineWeightTypeSchema, SPSurfaceChartPointsTypeSchema, SPSurfaceChartLineFillTypeSchema, SPSurfaceChartCrosshairTypeSchema, SPSurfaceChartTooltipTypeSchema, SPSurfaceChartDonutHoverTypeSchema, SPSurfaceChartDonutRingTypeSchema, SPSurfaceChartBarEndsTypeSchema, SPSurfaceChartGridLinesTypeSchema, SPSurfaceChartGridStrokeTypeSchema, SPSurfaceChartGridStrengthTypeSchema, SPSurfaceChartGridBandsTypeSchema, SPSurfaceChartGridMinorTypeSchema, SPSurfaceChartAxisLineTypeSchema, SPSurfaceChartLegendTypeSchema, SPSurfaceChartLookSchema, SPChartDimensionTypeSchema, SPChartValueTypeSchema, SPChartDimensionSchema, SPChartMetricMorphBaseSchema, SPChartColumnSchema, SPChartMetricValueSchema, SPChartMetricRangeSchema, SPChartMetricOHLCSchema, SPChartDataSchema, SPChartLayerMarkTypeSchema, SPChartLayerStackTypeSchema, SPChartLayerCurveTypeSchema, SPChartColorByTypeSchema, SPChartLayerSchema, SPChartReferenceTypeSchema, SPChartReferenceMorphBaseSchema, SPChartReferenceValueLineSchema, SPChartReferenceValueBandSchema, SPChartReferenceMemberLineSchema, SPChartReferenceMemberBandSchema, SPChartTypeSchema, SPChartMorphBaseSchema, SPChartPlotSchema, SPChartColumnRendererSchema, SPChartListSchema, SPChartPivotSchema, SPChartCustomSchema, SPChartPieLayoutTypeSchema, SPChartFunnelLayoutTypeSchema, SPChartPieSchema, SPChartFunnelSchema, SPChartHeatmapLayoutTypeSchema, SPChartHeatmapSchema, SPChartTreemapSchema, SPChartSunburstSchema, SPChartBreakdownSchema, SPChartMetricSchema, SPChartReferenceSchema, SPChartSchema, SPDataFactTypeSchema, SPDataFactMorphBaseSchema, SPDataFactTextSchema, SPDataFactBadgeSchema, SPDataFactBadgesSchema, SPDataFactCodeSchema, SPDataFactJSONSchema, SPDataFactProgressSchema, SPDataFactSchema, SPDataLinkSchema, SPDataActionSchema, SPDataItemMetaSchema, SPDataItemInfoSchema, SPDataItemSchema, SPSurfaceDataTableLayoutTypeSchema, SPSurfaceFeatureItemsTypeSchema, SPSurfaceFeatureActionsPlacementTypeSchema, SPSurfaceFeatureMediaPhonePlacementTypeSchema, SPSurfaceFeatureMediaStageSchema, SPSurfaceQuoteMarkTypeSchema, SPSurfaceQuoteMarkPlacementTypeSchema, SPSurfaceQuoteSpeakerPlacementTypeSchema, SPSurfaceComparisonRowTypeSchema, SPSurfaceDataTableSettingsActionsTypeSchema, SPDataFeatureSchema, SPGraphTypeSchema, SPGraphDirectionTypeSchema, SPGraphHoldTypeSchema, SPGraphStepRoleTypeSchema, SPGraphRowMarkSchema, SPGraphNodeTypeSchema, SPGraphNodeSchema, SPGraphTreeNodeSchema, SPGraphLinkSchema, SPGraphEntityRowSchema, SPGraphEntityBoxSchema, SPGraphFlowStepSchema, SPGraphStateNodeSchema, SPGraphMorphBaseSchema, SPGraphEntitySchema, SPGraphTreeSchema, SPGraphFlowSchema, SPGraphMindMapSchema, SPGraphStateSchema, SPGraphSchema, SPDataNavEntryTypeSchema, SPDataNavEntryMorphBaseSchema, SPDataNavEntryTitleSchema, SPDataNavEntrySectionSchema, SPDataNavEntryGroupSchema, SPDataNavEntryItemSchema, SPDataNavEntrySwitchSchema, SPDataNavEntrySeparatorSchema, SPDataNavEntryExtensionSchema, SPDataNavEntrySchema, SPDataSortDirectionTypeSchema, SPDataSortSchema, SPDataSortOptionSchema, SPDataSearchPartTypeSchema, SPDataSearchPageSchema, SPDataSearchFilterSchema, SPDataSearchSchema, SPDataSearchFacetedSchema, SPDataSearchAggregateSchema, SPDataSearchAggregatedSchema, SPDataSearchFilterFieldsSchema, SPDataSearchFilterIdsSchema, SPDataSearchFilterCodesSchema, SPDataSearchFacetsSchema, SPDataSearchResultSchema, SPDataSearchResultFacetedSchema, SPDataSearchResultFilteredSchema, SPDataSearchFacetsFieldsSchema, SPDataRecordSummarySchema, SPDataRecordFieldGroupSchema, SPDataRecordDetailsSchema, SPDataRecordCommandFieldsSchema, SPDataRecordItemViewSchema, SPDataRecordSchemaViewSchema, SPDataRecordSchemaFormSchema, SPDataRecordActiveStateTypeSchema, SPSearchDataRecordCommandFilterSchema, SPSearchDataRecordCommandSchema, SPDataRecordRowSchema, SPGetDataRecordCommandSchema, SPDataRecordSearchResultSchema, SPDataTreeNodeSchema, SPNumberFormatTypeSchema, SPDateFormatTypeSchema, SPTimeFormatTypeSchema, SPLanguageCodeTypeSchema, SPWeekdayTypeSchema, SPLocalePreferencesSchema, SPSurfaceMotionSpeedTypeSchema, SPSurfaceInteractionTriggerTypeSchema, SPSurfaceInteractionDeniedTypeSchema, SPSurfaceFeedbackSkeletonTypeSchema, SPSurfaceFeedbackSkeletonHeightTypeSchema, SPSurfaceMotionTypeSchema, SPSurfaceFeedbackTaskStateTypeSchema, SPSurfaceBoxPartTypeSchema, SPSurfaceBoxLookSchema, SPSurfaceLayoutTypeSchema, SPSurfaceLayoutPhonePlaceTypeSchema, SPSurfaceLayoutWidthTypeSchema, SPSurfaceTabsTypeSchema, SPSurfaceStepperTypeSchema, SPSurfaceNavLookSchema, SPSurfaceFamilyTypeSchema, SPSurfacePersonTypeSchema, SPSurfaceCategoryTypeSchema, SPSurfaceThemeLayoutBodySchema, SPSurfaceThemeLayoutNavigationSchema, SPSurfaceThemeLayoutContentSchema, SPSurfaceThemeLayoutSchema, SPSurfaceThemeAppSchema, SPSurfaceThemeContainerPanelSchema, SPSurfaceThemeContainerSchema, SPSurfaceThemeWidgetCardSchema, SPSurfaceThemeWidgetSchema, SPSurfaceThemeComponentCardSchema, SPSurfaceThemeComponentChartSchema, SPSurfaceThemeComponentSchema, SPSurfaceThemeSchema, SPSurfaceThemeCategoriesSchema, SPSurfaceThemesSchema, SPSurfaceButtonTypeSchema, SPSurfaceAddressViewLayoutTypeSchema, SPSurfaceTimelineLayoutTypeSchema, SPSurfaceTimelineMarkerTypeSchema, SPSurfaceInputTypeSchema, SPSurfaceInputModeTypeSchema, SPSurfaceRadioTypeSchema, SPSurfaceTimePickerTypeSchema, SPSurfaceTimePickerIntervalTypeSchema, SPSurfaceInputOTPDigitsTypeSchema, SPSurfaceImagePickerModeTypeSchema, SPSurfaceEntryControlValidationTypeSchema, SPSurfaceToastPlacementTypeSchema, SPSurfaceOverlayEdgeTypeSchema, SPSurfaceOverlayExtentTypeSchema, SPSurfaceEntrySizeTypeSchema, SPSurfaceScrollDirectionTypeSchema, SPSurfaceScrollArrowTypeSchema, SPSurfaceCardWidgetGroupTypeSchema, SPAppsTestTierTypeSchema, SPDevExWorkstreamWorkTypeSchema, SPDevExWorkstreamStatusTypeSchema, SPDevExWorkstreamArcTypeSchema, SPDevExWorkstreamClaimSchema, SPDevExWorkstreamSchema, SPDevExWorkstreamValueArcSchema, SPDevExWorkstreamMeasureSchema, SPDevExWorkstreamValueSchema, SPDevExWorkstreamArcStatusTypeSchema, SPDevExWorkstreamRowStatusTypeSchema, SPDevExWorkstreamRowKindTypeSchema, SPDevExWorkstreamRowProofSchema, SPDevExWorkstreamCostSchema, SPDevExWorkstreamRowFoundInSchema, SPDevExWorkstreamRowSchema, SPDevExWorkstreamArcSchema, SPDevExWorkstreamQuestionStatusTypeSchema, SPDevExWorkstreamSuggestionStatusTypeSchema, SPDevExWorkstreamCardAboutTypeSchema, SPDevExWorkstreamCardChangesTypeSchema, SPDevExWorkstreamCardSignTypeSchema, SPDevExWorkstreamViewMadeTypeSchema, SPDevExWorkstreamScopeTypeSchema, SPDevExWorkstreamSettledSchema, SPDevExWorkstreamCardPreviewSchema, SPDevExWorkstreamDecisionViewSchema, SPDevExWorkstreamViewSchema, SPDevExWorkstreamOptionSchema, SPDevExWorkstreamRecommendationSchema, SPDevExWorkstreamCardSchema, SPDevExWorkstreamAnswerSchema, SPDevExWorkstreamWithdrawalSchema, SPDevExWorkstreamQuestionSchema, SPDevExWorkstreamSuggestionSchema, SPDevExWorkstreamDomainTypeSchema, SPDevExWorkstreamDeliverableKindTypeSchema, SPDevExWorkstreamDecisionKindTypeSchema, SPDevExWorkstreamDecisionStatusTypeSchema, SPDevExWorkstreamCorrectionAnsweredByTypeSchema, SPDevExWorkstreamCorrectionScopeTypeSchema, SPDevExWorkstreamCorrectionStrengthTypeSchema, SPDevExWorkstreamChangeImpactTypeSchema, SPDevExWorkstreamChangeProofSchema, SPDevExWorkstreamChangeStatusTypeSchema, SPDevExWorkstreamOrderStatusTypeSchema, SPDevExWorkstreamStepKindTypeSchema, SPDevExWorkstreamStepStatusTypeSchema, SPDevExWorkstreamSampleStatusTypeSchema, SPDevExWorkstreamReleaseStatusTypeSchema, SPDevExWorkstreamPageSchema, SPDevExWorkstreamPatchOperationTypeSchema, SPDevExWorkstreamPatchKindTypeSchema, SPDevExWorkstreamPatchEntrySchema, SPDevExWorkstreamOrderCommitSchema, SPDevExWorkstreamReleaseVersionSchema, SPDevExWorkstreamReleasePackageSchema, SPDevExWorkstreamReleasePullRequestSchema, SPDevExWorkstreamDeliverableSchema, SPDevExWorkstreamDecisionCardSchema, SPDevExWorkstreamDecisionSchema, SPDevExWorkstreamReachTypeSchema, SPDevExWorkstreamChangeSchema, SPDevExWorkstreamOrderStepSchema, SPDevExWorkstreamOrderSchema, SPDevExWorkstreamReleaseSchema, SPAuthUserSchema, SPAuthSessionSchema, SPAuthPassportSchema, SPEnablementSchema, SPIAMAuthUserTypeSchema, SPIAMAuthTokenUseTypeSchema, SPIAMAuthPassportProofSchema, SPIAMAuthUserMorphBaseSchema, SPIAMAuthUserPrincipalSchema, SPIAMAuthUserIdentitySchema, SPIAMAuthSessionSchema, SPIAMAuthRenewalClaimsSchema, SPIAMAuthPassportMorphBaseSchema, SPIAMAuthPassportPrincipalSchema, SPIAMAuthPassportIdentitySchema, SPIAMAuthUserSchema, SPIAMAuthPassportSchema, SPCaptchaConfigSchema, SPCaptchaInputSchema, SPCaptchaResultSchema, SPCaptchaRequestSchema, SPAccessReachTypeSchema, SPAnalyticsStatChangeDisplayTypeSchema, SPAnalyticsStatTargetDisplayTypeSchema, SPAnalyticsStatSchema, SPAnalyticsStatHeaderSchema, SPAnalyticsDimensionTimePartTypeSchema, SPAnalyticsMetricAggregationTypeSchema, SPAnalyticsDimensionSchema, SPAnalyticsMetricSchema, SPAnalyticsCatalogueGroupSchema, SPAnalyticsCatalogueMetaSchema, SPAnalyticsCatalogueSchema, SPAnalyticsRangeSchema, SPAnalyticsComparisonTypeSchema, SPAnalyticsComparisonMorphBaseSchema, SPAnalyticsComparisonPreviousPeriodSchema, SPAnalyticsComparisonShiftSchema, SPAnalyticsComparisonCustomSchema, SPSearchAnalyticsDataCommandAggregateMetricSchema, SPSearchAnalyticsDataCommandAggregateDimensionSchema, SPSearchAnalyticsDataCommandAggregateSchema, SPSearchAnalyticsDataCommandFilterSchema, SPSearchAnalyticsDataCommandSchema, SPSearchAnalyticsRecordsCommandSchema, SPAnalyticsComparisonSchema, SPAnalyticsBlockTypeSchema, SPAnalyticsBlockMorphBaseSchema, SPAnalyticsBlockFigureSchema, SPAnalyticsBlockStatSchema, SPAnalyticsBlockStatsItemSchema, SPAnalyticsBlockStatsSchema, SPAnalyticsBlockChartSchema, SPAnalyticsBlockRecordsSchema, SPAnalyticsBlockExtensionSchema, SPAnalyticsBlockTabsItemSchema, SPAnalyticsBlockTabsSchema, SPAnalyticsBlockArrangeCellSchema, SPAnalyticsBlockArrangeSchema, SPAnalyticsBlockBoxSchema, SPAnalyticsBlockCardSchema, SPAnalyticsBlockWidgetSchema, SPAnalyticsBlockContainerSchema, SPAnalyticsBlockSchema, SPAnalyticsDataDimensionSchema, SPAnalyticsDataMetricMorphBaseSchema, SPAnalyticsDataMetricValueSchema, SPAnalyticsDataMetricRangeSchema, SPAnalyticsDataMetricOHLCSchema, SPAnalyticsDataSearchResultSchema, SPAnalyticsRecordsSearchResultSchema, SPAnalyticsDataMetricSchema, SPAnalyticsPageSchema, SPAnalyticsPageBodySchema, SPAnalyticsPageDetailsSchema, SPArtifactEntryStatusTypeSchema, SPArtifactEntrySchema, SPArtifactEntryDatesSchema, SPArtifactFieldPresenceTypeSchema, SPArtifactIndexHeadSchema, SPContactChannelTypeSchema, SPContactPurposeTypeSchema, SPContactChannelSchema, SPContactSocialTypeSchema, SPContactSocialSchema, SPContactAppTypeSchema, SPContactAppSchema, SPContactDetailsSchema, SPPersonSchema, SPArtifactAuthorSettingsSchema, SPArtifactAuthorMetaSchema, SPArtifactAuthorSchema, SPArtifactCategoryMediaTypeSchema, SPArtifactCategorySettingsSchema, SPArtifactCategoryMetaSchema, SPArtifactCategorySchema, SPArtifactTagMetaSchema, SPArtifactTagSchema, SPArtifactTagSettingsSchema, SPContentCodeOriginTypeSchema, SPContentCodeOriginMorphBaseSchema, SPContentCodeOriginInlineSchema, SPContentCodeOriginFileSchema, SPContentCodeOriginSymbolSchema, SPContentCodeViewTypeSchema, SPContentCodeOpensOnTypeSchema, SPContentCodeViewSchema, SPContentCodeOriginSchema, SPContentItemSchema, SPContentFeatureSchema, SPContentTextSchema, SPSurfaceTreeNodeSchema, SPSurfaceTreeSchema, SPContentBlockTypeSchema, SPContentBlockMorphBaseSchema, SPContentBlockTextBaseSchema, SPContentBlockHeadingSchema, SPContentBlockParagraphSchema, SPContentBlockListMarkerTypeSchema, SPContentBlockListItemSchema, SPContentBlockListSchema, SPContentBlockQuoteSchema, SPContentBlockCalloutTypeSchema, SPContentBlockCalloutSchema, SPContentBlockSourceLatestSchema, SPContentBlockSourceSchema, SPContentBlockFactsSchema, SPContentBlockCodeBaseSchema, SPContentBlockCodeMarkSchema, SPContentBlockCodeSchema, SPContentBlockDiffSchema, SPContentBlockCommandPlaceTypeSchema, SPContentBlockCommandLineSchema, SPContentBlockCommandSchema, SPContentBlockTreeSchema, SPContentBlockJsonSchema, SPContentBlockTableColumnSchema, SPContentBlockTableCellSchema, SPContentBlockTableSchema, SPContentBlockCreditSchema, SPContentBlockImageSchema, SPContentBlockVideoSchema, SPContentBlockAudioSchema, SPContentBlockFileSchema, SPContentBlockGalleryItemSchema, SPContentBlockGallerySchema, SPContentDiagramTypeSchema, SPContentDiagramShapeSchema, SPContentDiagramResourceSchema, SPContentDiagramMotionSchema, SPContentDiagramBoxSchema, SPContentDiagramLinkSchema, SPContentDiagramLayerSchema, SPContentDiagramOutsideSchema, SPContentDiagramSchema, SPContentBlockDiagramSchema, SPContentBlockSurfaceTreeCaseSchema, SPContentBlockSurfaceSizeTypeSchema, SPContentBlockSurfaceTreeSchema, SPContentBlockSurfaceCaseSchema, SPContentBlockSurfaceBuiltSchema, SPContentBlockSurfaceUnitSchema, SPContentBlockSurfaceScreenSchema, SPContentBlockTabsItemSchema, SPContentBlockTabsSchema, SPContentBlockAccordionItemSchema, SPContentBlockAccordionSchema, SPContentBlockArrangeCellSchema, SPContentBlockArrangeSchema, SPContentBlockBoxSchema, SPContentBlockContainerSchema, SPContentBlockCardSchema, SPContentBlockWidgetGroupSchema, SPContentBlockWidgetSchema, SPContentBlockItemsSchema, SPContentBlockFeatureSchema, SPContentBlockActionsSchema, SPContentBlockDividerSchema, SPContentBlockHtmlSchema, SPContentBlockMarkdownSchema, SPContentBlockAnalyticsSchema, SPContentBlockExtensionSchema, SPContentBlockSchema, SPContentPageBodySchema, SPWebSeoSocialAppSchema, SPWebSeoPageSchema, SPWebSeoSiteSchema, SPArtifactPageSettingsSchema, SPArtifactPageMetaSchema, SPArtifactPageInfoSchema, SPArtifactPageSchema, SPArtifactPageSampleSchema, SPArtifactPageRestateSchema, SPArtifactPageBaseSchema, SPArtifactPageSummarySchema, SPArtifactPageDetailsSchema, SPArtifactPicksSchema, SPArtifactBlogPageTypeSchema, SPArtifactBlogPageMorphBaseSchema, SPArtifactBlogPageCustomSchema, SPArtifactBlogPageHomeSchema, SPArtifactBlogPagePostSchema, SPArtifactBlogPageSchema, SPSiteFooterGroupSchema, SPSiteFooterSchema, SPSiteToolActionTypeSchema, SPSiteLayoutSchema, SPSiteMarketingSchema, SPArtifactSiteMarketingSectionSchema, SPArtifactExposeTypeSchema, SPArtifactSiteTypeSchema, SPArtifactSiteSourceTypeSchema, SPArtifactSiteSourceSchema, SPArtifactFeedSettingsSchema, SPArtifactSiteInputAppSchema, SPArtifactSiteInputSeoSchema, SPArtifactSiteInputSchema, SPArtifactSiteIdentitySchema, SPArtifactSiteGuardSchema, SPArtifactSiteLayoutChoiceSchema, SPArtifactSiteLookSchema, SPArtifactSiteServingSchema, SPArtifactSiteFooterChoiceSchema, SPArtifactSiteDatasetsSchema, SPArtifactSiteMenuPlaceTypeSchema, SPArtifactSiteMenuTargetTypeSchema, SPArtifactSiteMenuEntrySchema, SPArtifactSiteMenuGroupSchema, SPArtifactSitePartSchema, SPArtifactSiteVersionEntrySchema, SPArtifactSiteVersionsSchema, SPArtifactSiteLockedDatasetSchema, SPArtifactSiteLockSchema, SPArtifactChangelogPageTypeSchema, SPArtifactReleaseChangeTypeSchema, SPArtifactReleaseChangeItemSchema, SPArtifactReleaseChangeSchema, SPArtifactChangelogPageMorphBaseSchema, SPArtifactChangelogPageCustomSchema, SPArtifactChangelogPageHomeSchema, SPArtifactChangelogPageReleaseSchema, SPArtifactChangelogPageSchema, SPBrandSchema, SPOrgSchema, SPOrgLegalSchema, SPOrgPoliciesSchema, SPOrgDetailsSchema, SPProductSchema, SPSiteContextSchema, SPSiteAppSchema, SPSiteSchema, SPArtifactBuiltSiteSchema, SPArtifactUrlTypeSchema, SPArtifactUrlSchema, SPArtifactUrlsDataSchema, SPArtifactPageLineReleaseSchema, SPArtifactPageLineSchema, SPArtifactPagesDataSchema, SPArtifactSearchKindTypeSchema, SPArtifactSearchEntrySchema, SPArtifactSearchStartItemSchema, SPArtifactSearchStartSchema, SPArtifactSearchDataSchema, SPArtifactCategoriesDataSchema, SPArtifactTagsDataSchema, SPArtifactAuthorsDataSchema, SPArtifactBundleKindTypeSchema, SPArtifactSurfacePageSourceKindTypeSchema, SPArtifactSurfacePageSourceSchema, SPArtifactBundleLockEntrySchema, SPArtifactBundleManifestSchema, SPArtifactCustomPageTypeSchema, SPArtifactCustomSitePageMorphBaseSchema, SPArtifactCustomSitePageHomeSchema, SPArtifactCustomSitePageCustomSchema, SPArtifactCustomSitePageSupportSchema, SPArtifactCustomSitePageNotFoundSchema, SPArtifactCustomSitePageSchema, SPArtifactDocStatusTypeSchema, SPArtifactDocsPageTypeSchema, SPArtifactDocsSeatTypeSchema, SPArtifactDocsRootMarkSchema, SPArtifactDocsPageMorphBaseSchema, SPArtifactDocsPageCustomSchema, SPArtifactDocsPageHomeSchema, SPArtifactDocsPageConceptSchema, SPArtifactDocsPageCategorySchema, SPArtifactDocsPageSeatSchema, SPArtifactDocsPageSchema, SPArtifactGlossaryBlockTypeSchema, SPArtifactGlossaryAreaSchema, SPArtifactGlossaryBlockFilterSchema, SPArtifactGlossaryUseSchema, SPArtifactGlossaryEntrySchema, SPArtifactGlossaryBlockLetterSchema, SPArtifactGuidePageTypeSchema, SPArtifactGuidePageMorphBaseSchema, SPArtifactGuidePageCustomSchema, SPArtifactGuidePageHomeSchema, SPArtifactGuidePageTopicSchema, SPArtifactGuidePageSchema, SPArtifactSurfacePageTypeSchema, SPArtifactSurfaceLanguagePartTypeSchema, SPArtifactSurfaceLayerTypeSchema, SPArtifactSurfaceTopicTypeSchema, SPArtifactSurfacePageMorphBaseSchema, SPArtifactSurfacePageCustomSchema, SPArtifactSurfacePageHomeSchema, SPArtifactSurfacePageLanguageSchema, SPArtifactSurfacePageTopicSchema, SPArtifactSurfacePageUnitSchema, SPArtifactSurfacePageScreenSchema, SPArtifactSurfaceBuildUnitSchema, SPArtifactSurfaceBuildScreenSchema, SPArtifactSurfaceBuildSchema, SPArtifactSurfacePageSchema, SPArtifactReportTypeSchema, SPArtifactDashboardTypeSchema, SPArtifactRunCheckoutTypeSchema, SPArtifactRunStampSchema, SPArtifactPageHeadTypeSchema, SPArtifactPageHeadMorphBaseSchema, SPArtifactPageHeadHomeSchema, SPArtifactPageHeadCustomSchema, SPArtifactPageHeadSupportSchema, SPArtifactPageHeadTopicPartSchema, SPArtifactPageHeadTopicSchema, SPArtifactPageHeadReportSchema, SPArtifactPageHeadDashboardSchema, SPArtifactPageHeadPostSchema, SPArtifactPageHeadReleaseSchema, SPArtifactPageHeadApproachSchema, SPArtifactPageHeadArcSchema, SPArtifactPageHeadSurfacePageSchema, SPArtifactPageHeadLanguageSchema, SPArtifactPageHeadUnitSchema, SPArtifactPageHeadScreenSchema, SPArtifactPageHeadSampleSchema, SPArtifactPageHeadSchema, SPArtifactHelpPageTypeSchema, SPArtifactHelpPageMorphBaseSchema, SPArtifactHelpPageCustomSchema, SPArtifactHelpPageHomeSchema, SPArtifactHelpPageTopicSchema, SPArtifactHelpPageSchema, SPArtifactReportDeciderTypeSchema, SPArtifactReportSourceSchema, SPArtifactReportRowSchema, SPArtifactReportRecordWhereSchema, SPArtifactReportCauseTypeSchema, SPArtifactReportRecordSchema, SPArtifactReportGroupSchema, SPArtifactReportRunSchema, SPArtifactInsightsPageTypeSchema, SPArtifactDataPageTypeSchema, SPArtifactInsightsPageMorphBaseSchema, SPArtifactInsightsPageCustomSchema, SPArtifactInsightsPageHomeSchema, SPArtifactInsightsPageReportSchema, SPArtifactInsightsPageDashboardSchema, SPArtifactSiteAnalyticsAnswerSchema, SPArtifactSiteAnalyticsAnswersSchema, SPArtifactInsightsPageSchema, SPArtifactSiteLoginSchema, SPArtifactPersonaMetaSchema, SPArtifactPersonaSchema, SPArtifactBlogPostSchema, SPArtifactChangelogReleaseSchema, SPArtifactCustomPageSchema, SPArtifactGuideTaskSchema, SPArtifactHelpArticleSchema, SPArtifactSurfacePageFieldsSchema, SPArtifactWorkstreamsPageTypeSchema, SPArtifactWorkstreamsPageMorphBaseSchema, SPArtifactWorkstreamStatusKindTypeSchema, SPArtifactWorkstreamHeadLineSchema, SPArtifactWorkstreamsPageCustomSchema, SPArtifactWorkstreamStageTypeSchema, SPArtifactWorkstreamsPageHomeSchema, SPArtifactWorkstreamsPageWorkstreamSchema, SPArtifactWorkstreamsPageArcSchema, SPArtifactWorkstreamsPageDomainSchema, SPArtifactWorkstreamsPageDeliverySchema, SPArtifactWorkstreamBlockTypeSchema, SPArtifactWorkstreamListTypeSchema, SPArtifactWorkstreamBlockBaseMorphBaseSchema, SPArtifactWorkstreamBlockIndexSchema, SPArtifactWorkstreamBlockArcsSchema, SPArtifactWorkstreamBlockArcScopeSchema, SPArtifactWorkstreamBlockProgressSchema, SPArtifactWorkstreamFindSchema, SPArtifactWorkstreamBlockListSchema, SPArtifactWorkstreamBlockQuestionsStatusTypeSchema, SPArtifactWorkstreamBlockQuestionsSchema, SPArtifactWorkstreamOrgRefSchema, SPArtifactWorkstreamProgressSchema, SPArtifactWorkstreamStripSchema, SPArtifactWorkstreamLineSchema, SPArtifactWorkstreamsDataSchema, SPArtifactWorkstreamSheetEntrySchema, SPArtifactWorkstreamSheetSchema, SPArtifactWorkstreamSideArcSchema, SPArtifactWorkstreamSidePageSchema, SPArtifactWorkstreamDataSchema, SPArtifactWorkstreamStripScopeTypeSchema, SPArtifactWorkstreamStripCountSchema, SPArtifactWorkstreamStripAnchorSchema, SPArtifactWorkstreamBlockStripSchema, SPArtifactWorkstreamGoalsMeasureSchema, SPArtifactWorkstreamBlockGoalsSchema, SPArtifactWorkstreamLinkSchema, SPArtifactWorkstreamDecisionCardSchema, SPArtifactWorkstreamBlockQuestionCardsSchema, SPArtifactWorkstreamDeferredLineSchema, SPArtifactWorkstreamDeferredGroupSchema, SPArtifactWorkstreamBlockDeferredSchema, SPArtifactWorkstreamSurfaceLineSchema, SPArtifactWorkstreamBlockSurfaceSiteSchema, SPArtifactWorkstreamWaitingChangeSchema, SPArtifactWorkstreamWaitingReleaseSchema, SPArtifactWorkstreamBlockWaitingSchema, SPArtifactWorkstreamChangeLineSchema, SPArtifactWorkstreamChangeGroupSchema, SPArtifactWorkstreamBlockChangesSchema, SPArtifactWorkstreamReleaseLineSchema, SPArtifactWorkstreamBlockReleasesSchema, SPArtifactWorkstreamsPageSchema, SPArtifactWorkstreamBlockBaseSchema, SPDatasetAssetSchema, SPDatasetAssetListSchema, SPCreateDatasetAssetCommandSchema, SPUpdateDatasetAssetCommandSchema, SPUpdateDatasetAssetActiveCommandSchema, SPDatasetRecordDefinitionTypeSchema, SPDatasetRecordLayoutTypeSchema, SPDatasetRecordFieldSchema, SPDatasetRecordFieldMappingSchema, SPDatasetRecordDefinitionChangeSchema, SPDatasetRecordDefinitionSchema, SPCreateDatasetRecordDefinitionCommandSchema, SPUpdateDatasetRecordDefinitionCommandSchema, SPUpdateDatasetRecordDefinitionActiveCommandSchema, SPCreateDatasetRecordFieldCommandSchema, SPUpdateDatasetRecordFieldCommandSchema, SPUpdateDatasetRecordFieldActiveCommandSchema, SPDatasetTypeSchema, SPDatasetSourceSchema, SPDatasetSchema, SPDatasetVersionSourceTypeSchema, SPDatasetDefinitionVersionSchema, SPDatasetVersionSchema, SPDatasetListSchema, SPDatasetDetailsSchema, SPGetDatasetCommandSchema, SPCreateDatasetCommandSchema, SPUpdateDatasetCommandSchema, SPUpdateDatasetActiveCommandSchema, SPDatasetRecordSchema, SPDatasetRecordDetailsSchema, SPGetDatasetSchemaCommandSchema, SPSearchDatasetRecordCommandSchema, SPGetDatasetRecordCommandSchema, SPCreateDatasetRecordCommandSchema, SPUpdateDatasetRecordCommandSchema, SPUpdateDatasetRecordActiveCommandSchema, SPDatasetKnownRecordSchema, SPDatasetTextReferenceSchema, SPAppendDatasetRecordsCommandSchema, SPDatasetAggregateMetricSchema, SPAggregateDatasetRecordCommandSchema, SPDatasetAggregateGroupValueSchema, SPDatasetAggregateMetricValueSchema, SPDatasetAggregateRowSchema, SPDatasetAggregateResultSchema, SPNoCommandSchema, SPGetCommandSchema, SPGetBulkCommandSchema, SPUpdateActiveCommandSchema, SPUpdateActiveBulkCommandSchema, SPGetCodeCommandSchema, SPGetCodeBulkCommandSchema, SPUpdateCodeActiveCommandSchema, SPUpdateCodeActiveBulkCommandSchema, SPEnvKeyTypeSchema, SPEnvKeyValueTypeSchema, SPEnvKeySchema, SPEnvKeyGroupTypeSchema, SPEnvKeyGroupMorphBaseSchema, SPEnvKeySetSchema, SPEnvKeyGroupPlainSchema, SPEnvKeyGroupCaseSchema, SPEnvKeyGroupCasesSchema, SPEnvKeyGroupSchema, SPEventTraceSchema, SPEventActorTypeSchema, SPEventActorMorphBaseSchema, SPEventActorPrincipalSchema, SPEventActorIdentitySchema, SPEventActorPublicSchema, SPEventActorSystemSchema, SPEventSchema, SPEventRecordLifecycleTypeSchema, SPEventRecordChangeSchema, SPEventActorSchema, SPHealthStatusTypeSchema, SPMigrationDeclarationSchema, SPMigrationContributionSchema, SPMigrationPreflightFindingSchema, SPMigrationContributionModuleSchema, SPMigrationContributionCommandSchema, SPMigrationContributionOutcomeTypeSchema, SPMigrationContributionResultSchema, SPRequestSourceTypeSchema, SPRequestSourceSchema, SPResultBooleanSchema, SPSurfaceExampleFileRoleTypeSchema, SPSurfaceExampleFileLanguageTypeSchema, SPSurfaceExampleFileSchema, SPSurfaceExampleSchema, SPWebHeadOpenGraphTypeSchema, SPWebHeadTwitterCardTypeSchema, SPWebHeadAlternateSchema, SPWebHeadOpenGraphSchema, SPWebHeadTwitterSchema, SPWebHeadSchema, SPDSTBlogAuthorSchema, SPDSTBlogCategorySchema, SPDSTBlogPostSchema, SPDSTBlogTagSchema, SPDSTChangelogAreaSchema, SPDSTChangelogReleaseSchema, SPDSTCustomPageSchema, SPDSTGuideCategorySchema, SPDSTGuideTaskSchema, SPDSTHelpArticleSchema, SPDSTHelpCategorySchema, SPDSTHelpTagSchema, SPDSTInsightsAudienceTypeSchema, SPDSTInsightsBuildOriginTypeSchema, SPDSTInsightsReadingRowSchema, SPDSTInsightsReportSourceSchema, SPDSTInsightsReportGroupSchema, SPDSTInsightsReportRunSchema, SPDSTInsightsDeliveryReadingSchema, SPDSTInsightsKpiReadingSchema, SPDSTInsightsRefreshSchema, SPAppsReleaseSchema, SPDSTInsightsReleaseProofSchema, SPDSTInsightsReleaseSchema, SPDSTInsightsReportFamilyTileSchema, SPDSTInsightsReportFamilyGapSchema, SPDSTInsightsReportFamilyAxisSchema, SPDSTInsightsReportFamilyBodySchema, SPDSTInsightsReportFamilySchema, SPAppsTestPhaseTypeSchema, SPAppsTestBehaviorStatusTypeSchema, SPAppsTestResultSchema, SPAppsTestFailedCaseSchema, SPAppsTestCountsSchema, SPAppsTestRunTierSchema, SPAppsTestRunStampSchema, SPAppsTestResultOutcomeTypeSchema, SPAppsTestRunnerKindTypeSchema, SPAppsTestRunnerSchema, SPAppsTestEnvironmentSchema, SPAppsTestVerdictSchema, SPAppsTestTierVerdictSchema, SPAppsTestOutcomeTypeSchema, SPAppsTestCaseStatusTypeSchema, SPAppsTestAttachmentSchema, SPAppsTestCaseSchema, SPAppsTestFileSchema, SPAppsTestCoverageSchema, SPAppsProveFileSchema, SPAppsProveRowSchema, SPAppsTestRunSchema, SPDSTInsightsTestRunTriggerTypeSchema, SPDSTInsightsTestRunFailureTypeSchema, SPDSTInsightsTestRunCountSchema, SPDSTInsightsTestRunFailureSchema, SPDSTInsightsTestRunSchema, SPDevExStageTypeSchema, SPDevExAgentSkillTypeSchema, SPDevExAgentPluginTypeSchema, SPDevExAgentPanelVerdictTypeSchema, SPDevExAgentFindingTypeSchema, SPDevExAgentHookVerdictTypeSchema, SPDSTInsightsWorkReadingSchema, SPDSTOrganizationStageTypeSchema, SPDSTOrganizationSchema, SPDSTOrganizationPersonaKindTypeSchema, SPDSTOrganizationPersonaSchema, SPDSTOrganizationProductSchema, SPDSTOrganizationProductPersonaSchema, SPDSTSiteDerivedPageSchema, SPDSTSiteDerivedPartSchema, SPDSTSiteDerivedFileSchema, SPDSTSiteLoginSchema, SPDSTSiteMenuSchema, SPDSTSitePageConfigMorphBaseSchema, SPDSTSitePageConfigLanguageSchema, SPDSTSitePageConfigTopicSchema, SPDSTSitePageSchema, SPDSTSitePageConfigSchema, SPDSTSitePartSchema, SPDSTSiteSettingsSchema, SPDSTSiteSettingsConfigMorphBaseSchema, SPDSTSiteSettingsConfigHelpSchema, SPDSTSiteSettingsConfigGuideSchema, SPDSTSiteSettingsConfigChangelogSchema, SPDSTSiteSettingsConfigBlogSchema, SPDSTSiteSettingsConfigCustomSchema, SPDSTSiteSettingsConfigDocsSchema, SPDSTSiteSettingsConfigInsightsSchema, SPDSTSiteSettingsConfigWorkstreamsSchema, SPDSTSiteSettingsConfigDataSchema, SPDSTSiteSettingsSurfaceLanguageSchema, SPDSTSiteSettingsConfigSurfaceSchema, SPDSTSiteSettingsConfigSchema, SPDSTSiteSurfacePageSchema, SPDSTSurfaceAnalyticsAnswerSchema, SPDSTSurfaceAnalyticsCatalogueSchema, SPDSTSurfaceFeatureSchema, SPDSTWorklogEntrySchema, SPDSTWorkspaceCatalogueSchema, SPDSTWorkspaceCatalogueMetricSchema, SPOrgPersonSchema, SPOrgFunctionSchema, SPOrgTeamSchema, SPOrgRepoPartSchema, SPOrgRepoSchema, SPOrgSeatSchema, SPOrgProductSchema, SPOrgGoalLevelTypeSchema, SPOrgGoalStateTypeSchema, SPOrgNodeTypeSchema, SPOrgGoalNodeSchema, SPOrgGoalKpiSchema, SPOrgGoalSchema, SPDSTWorkspaceFunctionSchema, SPDSTWorkspaceGoalSchema, SPDSTWorkspaceKpiDirectionTypeSchema, SPDSTWorkspaceKpiIntervalTypeSchema, SPDSTWorkspaceKpiSchema, SPDSTWorkspacePersonSchema, SPDSTWorkspaceProductSchema, SPDSTWorkspaceRepositorySchema, SPDSTWorkspaceTeamSchema, SPDSTWorkstreamsArcSchema, SPDSTWorkstreamsChangeSchema, SPDSTWorkstreamsCorrectionSchema, SPDSTWorkstreamsDecisionSchema, SPDSTWorkstreamsDeliverableSchema, SPDSTWorkstreamsFactSchema, SPDSTWorkstreamsMeasureSchema, SPDSTWorkstreamsOrderSchema, SPDSTWorkstreamsOverviewSchema, SPDSTWorkstreamsPageSchema, SPDSTWorkstreamsQuestionSchema, SPDSTWorkstreamsReleaseSchema, SPDSTWorkstreamsRowSchema, SPDSTWorkstreamsSampleSchema, SPDSTWorkstreamsSheetBehaviourSchema, SPDSTWorkstreamsSheetSchema, SPDSTWorkstreamsSheetOpTypeSchema, SPDSTWorkstreamsSheetEntryKindTypeSchema, SPDSTWorkstreamsSheetEntrySchema, SPDSTWorkstreamsSuggestionSchema, SPDSTWorkstreamsUsageSchema, SPDSTWorkstreamsWorkstreamSchema, SPDevExDocSeatTypeSchema, SPDevExDocTypeSchema, SPDevExPluginTypeSchema, SPDevExDocRegionTypeSchema, SPDevExDocSchema, SPDocHeadCoreSchema, SPDocHeadReadmeSchema, SPDocHeadPurposeWhySchema, SPDocHeadPurposeVisionSchema, SPDocHeadPurposeWhoSchema, SPDocHeadPurposeWhatSchema, SPDocHeadPurposeHowSchema, SPDocHeadPurposeGoalsSchema, SPDocHeadDomainConstructSchema, SPDocHeadDomainBehaviorsSchema, SPDocHeadDomainCapabilitySchema, SPDocHeadRegisterDecisionsSchema, SPDocHeadRegisterRulesSchema, SPDocHeadRegisterGlossarySchema, SPDocHeadRegisterConformanceSchema, SPDocHeadWorkspaceCompassSchema, SPDocRestatesCitationSchema, SPDocRestatesDecisionSchema, SPDocRestatesProgramSchema, SPDocRestatesSchema, SPDocRunbookStepSchema, SPDocRunbookDoneSchema, SPDocHeadRunbookSchema, SPDocRegionGeneratedSchema, SPDocRegionTemplatePartSchema, SPDevExPluginHeadReferenceSchema, SPDevExPluginHeadStepSchema, SPDevExPluginHeadSkillSchema, SPDevExPluginHeadAgentSchema, SPDevExPluginHeadRunbookSchema, SPDevExPluginHeadTemplateSchema, SPAppsKindFamilyTypeSchema, SPAppsKindRuntimeTypeSchema, SPAppsKindStackTypeSchema, SPAppsKindAppModeTypeSchema, SPAppsKindTypeSchema, SPAppsKindMorphBaseSchema, SPAppsKindToolchainSchema, SPAppsKindSupportUniversalSchema, SPAppsKindSupportServerSchema, SPAppsKindSupportWebSchema, SPAppsKindModuleServerSchema, SPAppsKindContractSchema, SPAppsKindClientApiSchema, SPAppsKindModuleWebSchema, SPAppsKindAppServerSchema, SPAppsKindAppWebSchema, SPAppsKindAppUtilitySchema, SPAppsKindSchema, SPDevExRepoTypeSchema, SPDevExRepoPackageRefSchema, SPDevExRepoAppsInfraSchema, SPDevExRepoMorphBaseSchema, SPDevExRepoFoundationSchema, SPDevExRepoDevexSchema, SPDevExRepoInfraSchema, SPDevExRepoClaudeMarketplaceSchema, SPDevExRepoGeneralSchema, SPDevExRepoAppsSchema, SPDevExRepoWorkspaceSchema, SPDevExRepoSchema, SPDevExWorkspacePresenceTypeSchema, SPDevExWorkspaceTelemetryEventTypeSchema, SPDevExWorkspaceTelemetryCallSchema, SPDevExWorkspaceTelemetryTokensSchema, SPDevExWorkspaceTelemetryTestSchema, SPDevExLoopStepTypeSchema, SPDevExWorkspaceTelemetryRowTypeSchema, SPDevExWorkspaceTelemetryVersionTypeSchema, SPDevExWorkspaceTelemetryRowMorphBaseSchema, SPDevExWorkspaceTelemetryRowTurnSchema, SPDevExWorkspaceTelemetryRowCheckSchema, SPDevExWorkspaceTelemetryRowCommandSchema, SPDevExWorkspaceTelemetryToolTypeSchema, SPDevExWorkspaceTelemetryRowFileSchema, SPDevExWorkspaceTelemetryRowTestSchema, SPDevExWorkspaceTelemetryRowPanelSchema, SPDevExWorkspaceTelemetryRowSchema, SPAppsLabelVariableDataTypeSchema, SPAppsLabelVariableSchema, SPAppsLabelSchema, SPAppsLabelsSchema, SPLinkTypeSchema, SPLinkMorphBaseSchema, SPRecordLinkSchema, SPRecordActionLinkSchema, SPLinkSchema, SPSurfacePageSuggestedSchema, SPSurfacePageSchema, SPAppsSymbolRoleTypeSchema, SPAppsSymbolGroupTypeSchema, SPAppsSymbolAuthzSchema, SPAppsSymbolValueSchema, SPAppsSymbolSeamSchema, SPAppsSymbolSchema, SPAppsSymbolRoleMetaMorphBaseSchema, SPAppsSymbolRoleMetaEnumSchema, SPAppsSymbolRoleMetaErrorSchema, SPAppsSymbolRoleMetaPermissionSchema, SPAppsSymbolFieldSchema, SPAppsSymbolRoleMetaStateSchema, SPAppsSymbolRoleMetaCommandSchema, SPAppsSymbolRoleMetaEventSchema, SPAppsSymbolCliOptionSchema, SPAppsSymbolRoleMetaCliSchema, SPAppsSymbolRoleMetaEntitySchema, SPAppsSymbolRoleMetaOperationSchema, SPAppsSymbolRoleMetaComponentSchema, SPAppsSymbolRoleMetaWidgetSchema, SPAppsSymbolRoleMetaContainerSchema, SPAppsSymbolRoleMetaGroupSchema, SPAppsSymbolRoleMetaLayoutSchema, SPAppsSymbolRecordKindTypeSchema, SPAppsSymbolRoleMetaRecordUnitSchema, SPAppsSymbolRoleMetaEnvSchema, SPAppsSymbolRoleMetaPageSchema, SPAppsSymbolsPackageSchema, SPAppsSymbolsSchema, SPAppsSymbolRoleMetaSchema, SPAppsUtilityCommandArgumentSchema, SPAppsUtilityCommandOptionSchema, SPAppsUtilityCommandSchema, SPAppsUtilityCommandsSchema, SPInfraEstateTypeSchema, SPInfraEstateScmTypeSchema, SPInfraEstateCloudTypeSchema, SPInfraEstateRegistrarTypeSchema, SPInfraEstateMailTypeSchema, SPInfraEstateWorkloadTypeSchema, SPInfraEstateSizeTypeSchema, SPInfraEstateLayerTypeSchema, SPInfraEstateDatabaseTypeSchema, SPInfraEstateCacheTypeSchema, SPInfraEstateQueueTypeSchema, SPInfraEstateStorageTypeSchema, SPInfraEstateStorageNeedTypeSchema, SPInfraEstateCacheNeedTypeSchema, SPInfraEstateQueueNeedTypeSchema, SPInfraEstateDeployTriggerTypeSchema, SPInfraEstateNamespaceTypeSchema, SPInfraEstateAppDeploymentTypeSchema, SPInfraEstateAppGrantTypeSchema, SPInfraEstateAppFramedByTypeSchema, SPInfraEstateExposeTypeSchema, SPInfraEstateHostingTypeSchema, SPInfraEstateDataRoleTypeSchema, SPInfraEstateConfigStoreTypeSchema, SPInfraEstateScopeTypeSchema, SPInfraEstateLevelTypeSchema, SPInfraEstateRealizationTypeSchema, SPInfraEstateProvisionModeTypeSchema, SPInfraEstateMorphBaseSchema, SPInfraEstateRegionSchema, SPInfraEstateCloudSignInSchema, SPInfraEstateDnsRecordSchema, SPInfraEstateProviderCloudRegionSchema, SPInfraEstateCloudProfilePodSchema, SPInfraEstateCloudProfileSchema, SPInfraEstateModuleSchema, SPInfraEstateScmAppSchema, SPInfraEstateProviderScmSchema, SPInfraEstateProviderCloudSchema, SPInfraEstateLocalModuleSchema, SPInfraEstateProviderLocalDomainSchema, SPInfraEstateLocalPortsSchema, SPInfraEstateProviderLocalSchema, SPInfraEstateProviderDomainSchema, SPInfraEstateProviderMailSchema, SPInfraEstateProvidersSchema, SPInfraEstateExternalRegistrySchema, SPInfraEstatePackagesScopesSchema, SPInfraEstatePackagesStackSchema, SPInfraEstatePackagesInfraSchema, SPInfraEstatePackagesSchema, SPInfraEstateSupportNodeSchema, SPInfraEstateModuleNodeSchema, SPInfraEstateLegalSchema, SPInfraEstateResourceStorageRuleSchema, SPInfraEstateResourceStaticBucketSchema, SPInfraEstateResourceStaticSchema, SPInfraEstateResourceSchemaSpecSchema, SPInfraEstateResourceUserSpecSchema, SPInfraEstateResourceScaleWorkloadSchema, SPInfraEstateResourceScaleSchema, SPInfraEstateLevelResourceDatabaseSchema, SPInfraEstateResourcesOrganizationSchema, SPInfraEstateOrgResourcesSchema, SPInfraEstateAppSourceSchema, SPInfraEstateAppSchema, SPInfraEstateOrgAppsSchema, SPInfraEstateOrgModulesSchema, SPInfraEstateArtifactSiteVersionsSchema, SPInfraEstateArtifactSiteSchema, SPInfraEstateArtifactDatasetSchema, SPInfraEstateArtifactsLevelSchema, SPInfraEstateOrgArtifactsSchema, SPInfraEstateOrganizationNodeSchema, SPInfraEstateArtifactsSchema, SPInfraEstateDeployMorphBaseSchema, SPInfraEstateDeployBranchSchema, SPInfraEstateDeployTagApprovalSchema, SPInfraEstateDeployManualSchema, SPInfraEstateEnvironmentSchema, SPInfraEstateAppDeploymentMorphBaseSchema, SPInfraEstateAppDeploymentGatewayRateLimitSchema, SPInfraEstateAppDeploymentGatewaySchema, SPInfraEstateAppDeploymentScaleSignalsSchema, SPInfraEstateAppDeploymentScaleWorkloadSchema, SPInfraEstateAppDeploymentScaleSchema, SPInfraEstateAppDeploymentApiSchema, SPInfraEstateAppDeploymentWebSchema, SPInfraEstateAppDeploymentProcessorSchema, SPInfraEstatePlatformAppsSchema, SPInfraEstatePlatformModulesSchema, SPInfraEstateShippedAppKindTypeSchema, SPInfraEstateShippedAppSettingSchema, SPInfraEstateShippedAppManifestSchema, SPInfraEstateResourceQueueScaleWorkloadSchema, SPInfraEstateResourceQueueScaleSchema, SPInfraEstateResourceDatabaseSchema, SPInfraEstateResourceCacheSchema, SPInfraEstateResourceQueueSchema, SPEstateResourceEngineSpecSchema, SPInfraEstateResourceStorageStoreSchema, SPInfraEstateResourceEngineUserSchema, SPInfraEstateResourceStorageSchema, SPInfraEstateResourcesSharedSchema, SPInfraEstateSpaceResourceDatabaseSchema, SPInfraEstateSpaceSchema, SPInfraEstateResourcesEnvironmentSchema, SPInfraEstateResourcesSchema, SPInfraEstateLocalResourceDatabaseSchema, SPInfraEstateLocalResourceCacheSchema, SPInfraEstateLocalResourceQueueSchema, SPInfraEstateLocalResourceStorageSchema, SPInfraEstateLocalResourcesSpaceSchema, SPInfraEstateLocalResourcesEnvironmentSchema, SPInfraEstateLocalResourcesSchema, SPInfraEstatePlatformScmSchema, SPInfraEstatePlatformCloudSchema, SPInfraEstatePlatformLocalSchema, SPInfraEstatePlatformProvidersSchema, SPInfraEstatePlatformOwnerSchema, SPInfraEstatePlatformNetworkSchema, SPInfraEstatePlatformNodeSchema, SPInfraEstateLayerNounTypeSchema, SPInfraEstateSchema, SPInfraEstateDeploySchema, SPInfraEstateAppDeploymentSchema, SPInfraPackageSchema, SPSurfaceGroupTypeSchema, SPSurfacePartTypeSchema, SPSurfaceHoldsTypeSchema, SPSurfaceItemStatusTypeSchema, SPSurfaceEmphasisFormTypeSchema, SPSurfaceEmphasisFillTypeSchema, SPSurfaceUnitPartTypeSchema, SPSurfaceCatalogueCountSchema, SPSurfaceCatalogueLengthSchema, SPSurfaceCatalogueMediaSchema, SPSurfaceCatalogueSurfaceSchema, SPSurfaceCataloguePagesOrderEntrySchema, SPSurfaceCatalogueGuidanceForSchema, SPSurfaceCatalogueGuidanceNotWhenSchema, SPSurfaceCatalogueGuidanceSchema, SPSurfaceCatalogueUnitSchema, SPSurfaceCatalogueNoteSchema, SPSurfaceCataloguePlacementPairSchema, SPSurfaceCatalogueLayoutsPlacementRoomSideBySideSchema, SPSurfaceCatalogueLayoutsPlacementRoomSchema, SPSurfaceCatalogueLayoutsPlacementTabletAndPhonePhoneSchema, SPSurfaceCatalogueLayoutsPlacementTabletAndPhoneSchema, SPSurfaceCatalogueLayoutsPlacementSideRoomSchema, SPSurfaceCatalogueLayoutsPlacementBrandSchema, SPSurfaceCatalogueLayoutsPlacementBoxWidthRuleSchema, SPSurfaceCatalogueLayoutsPlacementBoxWidthSchema, SPSurfaceCatalogueLayoutsPlacementSchema, SPSurfaceCatalogueLayoutsStyleBodySchema, SPSurfaceCatalogueLayoutsStyleSchema, SPSurfaceCatalogueLayoutsCaseSchema, SPSurfaceCatalogueLayoutsKindSchema, SPSurfaceCataloguePagesPlacementLanguageOrderSchema, SPSurfaceCataloguePagesPlacementFlowSchema, SPSurfaceCataloguePagesPlacementRegionsSchema, SPSurfaceCataloguePagesPlacementSchema, SPSurfaceCataloguePagesStyleFillSchema, SPSurfaceCataloguePagesStyleSchema, SPSurfaceCataloguePagesCaseSchema, SPSurfaceCataloguePagesKindSchema, SPSurfaceCatalogueContainersPlacementSpaceSchema, SPSurfaceCatalogueContainersPlacementGroupSchema, SPSurfaceCatalogueContainersPlacementFeatureSchema, SPSurfaceCatalogueContainersPlacementItemsSchema, SPSurfaceCatalogueContainersPlacementPictureBesideTheItemsSchema, SPSurfaceCatalogueContainersPlacementWidgetSchema, SPSurfaceCatalogueContainersPlacementColumnsSchema, SPSurfaceCatalogueContainersPlacementWidthsSchema, SPSurfaceCatalogueContainersPlacementGridSchema, SPSurfaceCatalogueContainersPlacementLayoutGuideSchema, SPSurfaceCatalogueContainersPlacementSchema, SPSurfaceCatalogueContainersStyleEmphasisSchema, SPSurfaceCatalogueContainersStyleEmphasisByReadingSchema, SPSurfaceCatalogueContainersStyleItemSchema, SPSurfaceCatalogueContainersStyleSchema, SPSurfaceCatalogueContainersCaseSchema, SPSurfaceCatalogueContainersKindSchema, SPSurfaceCatalogueWidgetsPlacementItemsBesideAMediumSchema, SPSurfaceCatalogueWidgetsPlacementSchema, SPSurfaceCatalogueWidgetsStyleEmphasisSchema, SPSurfaceCatalogueWidgetsStyleSchema, SPSurfaceCatalogueWidgetsCaseSchema, SPSurfaceCatalogueWidgetsKindSchema, SPSurfaceCatalogueThemePlacementSchema, SPSurfaceCatalogueThemeStyleSchema, SPSurfaceCatalogueThemeCaseSchema, SPSurfaceCatalogueThemeKindSchema, SPSurfaceCatalogueMediaPlacementSchema, SPSurfaceCatalogueMediaStyleSchema, SPSurfaceCatalogueMediaCaseSchema, SPSurfaceCatalogueMediaKindSchema, SPSurfaceCatalogueMotionPlacementSchema, SPSurfaceCatalogueMotionStyleSchema, SPSurfaceCatalogueMotionCaseSchema, SPSurfaceCatalogueMotionKindSchema, SPSurfaceCatalogueWordsPlacementSchema, SPSurfaceCatalogueWordsStyleTypographySchema, SPSurfaceCatalogueWordsStyleUnitValueSchema, SPSurfaceCatalogueWordsStyleLengthWordsSchema, SPSurfaceCatalogueWordsStyleLengthSectionTitleSchema, SPSurfaceCatalogueWordsStyleLengthItemTitleSchema, SPSurfaceCatalogueWordsStyleLengthPageLineSchema, SPSurfaceCatalogueWordsStyleLengthSchema, SPSurfaceCatalogueWordsStyleSchema, SPSurfaceCatalogueWordsCaseSchema, SPSurfaceCatalogueWordsKindSchema, SPSurfaceCataloguePartsSchema, SPSurfaceCatalogueCategoryFileSchema, SPSurfaceCatalogueRefSchema, SPSurfaceCatalogueRefsSchema, SPSurfaceCatalogueOutlinePartSchema, SPSurfaceCatalogueOutlineGroupSchema, SPSurfaceCatalogueCategorySchema, SPSurfaceCatalogueFilesSchema, SPSurfaceCataloguePartNoteSchema, SPSurfaceCatalogueSchema, SPSurfaceDataMediumTypeSchema, SPSurfaceDataSourceStateTypeSchema, SPSurfaceDataTypeSchema, SPSurfaceDataTypesSchema, SPSurfaceDataFileSchema, SPSurfaceDataModelSchema, SPSurfaceDataIndexSchema, SPSurfaceDataLoginSchema, SPSurfaceDataSourcePictureSchema, SPSurfaceDataSourceBrandSchema, SPSurfaceDataSourceDrawingSchema, SPSurfaceDataSourcesSchema, SPSurfaceLanguageSourceTypeSchema, SPSurfaceLanguageCustomizeSchema, SPSurfaceLanguageAddSchema, SPSurfaceLanguageKindsSchema, SPSurfaceLanguagePartSchema, SPSurfaceLanguageFlowStepSchema, SPSurfaceLanguageFlowSchema, SPSurfaceLanguageGapCaseSchema, SPSurfaceLanguageGapFromSchema, SPSurfaceLanguageGapSchema, SPSurfaceLanguageGapsSchema, SPSurfaceLanguageReferenceStatusTypeSchema, SPSurfaceLanguageReferenceNoteSchema, SPSurfaceLanguageReferenceSchema, SPSurfaceLanguageDomainSchema, SPSurfaceLanguageSchema, SPSurfaceLanguageListEntrySchema, SPSurfaceLanguageListSchema, SPSurfaceLibrarySourceTypeSchema, SPSurfaceLibraryLayerTypeSchema, SPSurfaceLibraryPropKindTypeSchema, SPSurfaceLibraryColorModeTypeSchema, SPSurfaceLibraryTokenSectionTypeSchema, SPSurfaceLibraryDrawnTypeSchema, SPSurfaceLibraryCaseKindTypeSchema, SPSurfaceLibraryGapKindTypeSchema, SPSurfaceLibraryGapSideTypeSchema, SPSurfaceLibraryInventoryPropSchema, SPSurfaceLibraryInventoryUnitKindTypeSchema, SPSurfaceLibraryInventoryFileSchema, SPSurfaceLibraryInventoryVariableSchema, SPSurfaceLibraryInventoryCollectionSchema, SPSurfaceLibraryInventoryTextStyleSchema, SPSurfaceLibraryInventoryEffectStyleSchema, SPSurfaceLibraryInventoryStylesSchema, SPSurfaceLibraryInventorySizingSchema, SPSurfaceLibraryInventoryFrameSchema, SPSurfaceLibraryInventoryTextSchema, SPSurfaceLibraryInventoryDrawnSchema, SPSurfaceLibraryInventoryMeasureSchema, SPSurfaceLibraryInventoryVersionSchema, SPSurfaceLibraryInventoryLayoutGroupSchema, SPSurfaceLibraryInventoryLayoutTableSchema, SPSurfaceLibraryInventoryLayoutCaseSchema, SPSurfaceLibraryInventoryLayoutSchema, SPSurfaceLibraryInventoryUnitSchema, SPSurfaceLibraryInventoryPageSchema, SPSurfaceLibraryInventoryCountsSchema, SPSurfaceLibraryInventorySchema, SPSurfaceLibraryNamingFileSchema, SPSurfaceLibraryNamingPageSchema, SPSurfaceLibraryNamingExceptionSchema, SPSurfaceLibraryNamingTokenRuleSchema, SPSurfaceLibraryNamingModeSchema, SPSurfaceLibraryNotUnitRuleSchema, SPSurfaceLibrarySwitchRuleSchema, SPSurfaceLibraryModePropRuleSchema, SPSurfaceLibrarySizingPropRuleSchema, SPSurfaceLibraryFactPropRuleSchema, SPSurfaceLibraryTokenPatternRuleSchema, SPSurfaceLibraryComparisonRulesSchema, SPSurfaceLibraryNamingMapSchema, SPSurfaceLibrarySnapshotSourceSchema, SPSurfaceLibraryVocabularySchema, SPSurfaceLibraryPropSchema, SPSurfaceLibraryUnitSchema, SPSurfaceLibraryTokensSchema, SPSurfaceLibraryMeasureSchema, SPSurfaceLibraryRecordLayoutSchema, SPSurfaceLibraryRecordBoxSchema, SPSurfaceLibraryRecordPaintSchema, SPSurfaceLibraryRecordIconSchema, SPSurfaceLibraryRecordUnboundSchema, SPSurfaceLibraryRecordOffsetSchema, SPSurfaceLibraryRecordIconPartSchema, SPSurfaceLibraryRecordSurfaceSchema, SPSurfaceLibraryRecordTextLookSchema, SPSurfaceLibraryRecordGradientStopSchema, SPSurfaceLibraryRecordGradientSchema, SPSurfaceLibraryRecordNodeSchema, SPSurfaceLibraryRecordSchema, SPSurfaceLibraryRecordUnitSchema, SPSurfaceLibraryRecordIconShapeSchema, SPSurfaceLibraryRecordsSchema, SPSurfaceLibrarySnapshotSchema, SPSurfaceLibraryWebPageCellSchema, SPSurfaceLibraryWebPageSubsectionSchema, SPSurfaceLibraryWebPageSectionSchema, SPSurfaceLibraryWebPageSchema, SPSurfaceLibraryWebCoreRowSchema, SPSurfaceLibraryWebCoreTabSchema, SPSurfaceLibraryWebCoreSectionSchema, SPSurfaceLibraryWebCorePageSchema, SPSurfaceLibraryWebCoreIconSchema, SPSurfaceLibraryWebCoreSchema, SPSurfaceLibraryConstructPropMorphBaseSchema, SPSurfaceLibraryConstructPropCrossedSchema, SPSurfaceLibraryConstructPropOnceSchema, SPSurfaceLibraryConstructPropModeSchema, SPSurfaceLibraryConstructPropBooleanSchema, SPSurfaceLibraryConstructPropTextSchema, SPSurfaceLibraryConstructPropSwapSchema, SPSurfaceLibraryConstructPropNoSchema, SPSurfaceLibraryConstructVocabularyMorphBaseSchema, SPSurfaceLibraryConstructVocabularyModeSchema, SPSurfaceLibraryConstructVocabularyCrossedSchema, SPSurfaceLibraryConstructCaseSchema, SPSurfaceLibraryConstructPlaceSchema, SPSurfaceLibraryConstructUsageSchema, SPSurfaceLibraryConstructPageCellSchema, SPSurfaceLibraryConstructPageSubsectionSchema, SPSurfaceLibraryConstructPageLayoutSchema, SPSurfaceLibraryConstructPartSectionSchema, SPSurfaceLibraryConstructPartPageSchema, SPSurfaceLibraryConstructPageSectionSchema, SPSurfaceLibraryConstructPageGapSchema, SPSurfaceLibraryConstructPageSchema, SPSurfaceLibraryConstructTypePageSchema, SPSurfaceLibraryConstructUnitSchema, SPSurfaceLibraryConstructPointerSchema, SPSurfaceLibraryConstructVariableSchema, SPSurfaceLibraryConstructCollectionSchema, SPSurfaceLibraryConstructTextStyleSchema, SPSurfaceLibraryConstructFileSchema, SPSurfaceLibraryConstructChoiceValueSchema, SPSurfaceLibraryConstructChoiceIndexSchema, SPSurfaceLibraryConstructCoreRowSchema, SPSurfaceLibraryConstructCoreSubsectionSchema, SPSurfaceLibraryConstructCoreSectionSchema, SPSurfaceLibraryConstructCorePageSchema, SPSurfaceLibraryConstructSnapshotSchema, SPSurfaceLibraryGapSchema, SPSurfaceLibraryGapsLibrarySourceSchema, SPSurfaceLibraryGapsStackSourceSchema, SPSurfaceLibraryGapsConstructSourceSchema, SPSurfaceLibraryGapsComparedFromSchema, SPSurfaceLibraryGapsNotComparedSchema, SPSurfaceLibraryGapsUnruledValueSchema, SPSurfaceLibraryGapsRuleCountSchema, SPSurfaceLibraryGapsSchema, SPSurfaceLibraryAcceptedEntrySchema, SPSurfaceLibraryAcceptedCountsSchema, SPSurfaceLibraryAcceptedFileSchema, SPSurfaceLibraryCaptureMainSchema, SPSurfaceLibraryCaptureCellSchema, SPSurfaceLibraryCaptureRowCellSchema, SPSurfaceLibraryCaptureRowSchema, SPSurfaceLibraryCaptureSubsectionSchema, SPSurfaceLibraryCaptureSectionSchema, SPSurfaceLibraryCaptureHeaderSchema, SPSurfaceLibraryCapturePropSchema, SPSurfaceLibraryCapturePlanSchema, SPSurfaceLibraryCaptureDrivenSchema, SPSurfaceLibraryCaptureUnmatchedSchema, SPSurfaceLibraryCapturePartSchema, SPSurfaceLibraryCaptureGroupSchema, SPSurfaceLibraryCaptureRecordSchema, SPSurfaceLibraryConstructPropSchema, SPSurfaceLibraryConstructVocabularySchema, SPSurfaceNodeTypeSchema, SPSurfaceNodeMorphBaseSchema, SPSurfaceNodeModuleWebSchema, SPSurfaceNodeAppWebSchema, SPSurfaceNodeSupportWebSchema, SPSurfaceNodeDataSchema, SPSurfaceNodeSchema, SPSurfaceSamplesPersonSchema, SPSurfaceSamplesPageCaseSchema, SPSurfaceSamplesPageSchema, SPSurfaceSamplesFlowSchema, SPSurfaceSamplesCategorySchema, SPSurfaceSamplesSchema, SPSurfaceTemplateHeadRoleTypeSchema, SPSurfaceTemplateMarkTypeSchema, SPSurfaceTemplateClipTypeSchema, SPSurfaceTemplateBasisTypeSchema, SPSurfaceTemplatePartStatusTypeSchema, SPSurfaceTemplatePartOptionSchema, SPSurfaceTemplatePartSchema, SPSurfaceTemplateHeadSchema, SPSurfaceTemplateSectionSchema, SPSurfaceTemplateTextSchema, SPSurfaceTemplateBasisSchema, SPSurfacePageTemplateSchema, SPSurfaceTokenTierTypeSchema, SPSurfaceTokenValueTypeSchema, SPSurfaceTokenSchema, SPSurfaceTokenFamilySchema, SPSurfaceTokensSchema;
 var init_index_esm = __esm({
-  "node_modules/.pnpm/@saasplane+support-contract-ts@file+..+..+..+..+..+..+..+Users+dhruvpatel+.saasplane+st_f560c9a5c2791f6a8123c56f035ea1e0/node_modules/@saasplane/support-contract-ts/index.esm.js"() {
+  "node_modules/.pnpm/@saasplane+support-contract-ts@34.0.0/node_modules/@saasplane/support-contract-ts/index.esm.js"() {
     init_zod();
     (function(SPDevExAgentLensType4) {
       SPDevExAgentLensType4["STRATEGY"] = "STRATEGY";
@@ -22040,6 +22040,10 @@ var init_index_esm = __esm({
       SPSurfaceFeatureActionsPlacementType3["BEFORE_ITEMS"] = "BEFORE_ITEMS";
       SPSurfaceFeatureActionsPlacementType3["AFTER_ITEMS"] = "AFTER_ITEMS";
     })(SPSurfaceFeatureActionsPlacementType || (SPSurfaceFeatureActionsPlacementType = {}));
+    (function(SPSurfaceFeatureMediaPhonePlacementType3) {
+      SPSurfaceFeatureMediaPhonePlacementType3["BEFORE_ITEMS"] = "BEFORE_ITEMS";
+      SPSurfaceFeatureMediaPhonePlacementType3["AFTER_ITEMS"] = "AFTER_ITEMS";
+    })(SPSurfaceFeatureMediaPhonePlacementType || (SPSurfaceFeatureMediaPhonePlacementType = {}));
     (function(SPSurfaceQuoteMarkType3) {
       SPSurfaceQuoteMarkType3["GLYPH"] = "GLYPH";
       SPSurfaceQuoteMarkType3["MARK"] = "MARK";
@@ -23438,6 +23442,12 @@ var init_index_esm = __esm({
       SPAppsTestOutcomeType3["NOT_AFFECTED"] = "NOT_AFFECTED";
       SPAppsTestOutcomeType3["SKIPPED"] = "SKIPPED";
     })(SPAppsTestOutcomeType || (SPAppsTestOutcomeType = {}));
+    (function(SPAppsTestCaseStatusType3) {
+      SPAppsTestCaseStatusType3["PASSED"] = "PASSED";
+      SPAppsTestCaseStatusType3["FAILED"] = "FAILED";
+      SPAppsTestCaseStatusType3["SKIPPED"] = "SKIPPED";
+      SPAppsTestCaseStatusType3["FLAKY"] = "FLAKY";
+    })(SPAppsTestCaseStatusType || (SPAppsTestCaseStatusType = {}));
     (function(SPInfraEstateType3) {
       SPInfraEstateType3["SUPPORT"] = "SUPPORT";
       SPInfraEstateType3["ORGANIZATION"] = "ORGANIZATION";
@@ -24985,6 +24995,7 @@ var init_index_esm = __esm({
     SPSurfaceDataTableLayoutTypeSchema = external_exports.enum(["TABLE", "LIST", "GRID", "BOARD", "CALENDAR", "TREE"]).describe("How a data table shows its set of records: rows, lines, cards, columns of states, days or a hierarchy; a page's pattern names it (DSDataTable). A plain table of cells, content's TABLE block, is DSTable and takes none.");
     SPSurfaceFeatureItemsTypeSchema = external_exports.enum(["GRID", "LIST", "STATS"]).describe("How a feature draws its items, item lines at the level the feature gives them: WIDGET, GROUP or CONTENT by its own level.");
     SPSurfaceFeatureActionsPlacementTypeSchema = external_exports.enum(["BEFORE_ITEMS", "AFTER_ITEMS"]).describe("Where a feature's actions stand against its items, or against the page's own part in their place.");
+    SPSurfaceFeatureMediaPhonePlacementTypeSchema = external_exports.enum(["BEFORE_ITEMS", "AFTER_ITEMS"]).describe("Where a feature's media that stands beside its items goes once a phone stacks the two in one column.");
     SPSurfaceFeatureMediaStageSchema = SPSurfaceFillSchema.extend({
       imageSrc: external_exports.union([external_exports.string(), external_exports.null()]).describe("An image of the site's own, under the media; null: none.").default(null).meta({ spFill: true }),
       isMoving: external_exports.boolean().describe("Whether the pattern or the image drifts slowly; still under reduced motion.")
@@ -24997,7 +25008,7 @@ var init_index_esm = __esm({
     SPDataFeatureSchema = SPDataItemSchema.extend({
       items: external_exports.array(SPDataItemSchema).default(() => []).meta({ spFill: true }),
       actions: external_exports.array(SPDataActionSchema).default(() => []).meta({ spFill: true }),
-      isMediaBesideItems: external_exports.union([external_exports.boolean(), external_exports.null()]).describe("Read under START and END: the words run across the feature and the media stands beside the items alone, on a phone the words, the items, then the media; false or null: beside all the words.").default(null).meta({ spFill: true }),
+      isMediaBesideItems: external_exports.union([external_exports.boolean(), external_exports.null()]).describe("Read under START and END: the words run across the feature and the media stands beside the items alone, on a phone the words, the media, then the items; false or null: beside all the words.").default(null).meta({ spFill: true }),
       itemsType: external_exports.union([SPSurfaceFeatureItemsTypeSchema, external_exports.null()]).describe("How its items stand: GRID, LIST or STATS; null: the place's.").default(null).meta({ spFill: true }),
       actionsPlacement: external_exports.union([SPSurfaceFeatureActionsPlacementTypeSchema, external_exports.null()]).describe("Where its actions stand, before or after its items; null: the place's.").default(null).meta({ spFill: true })
     }).describe("What DSFeature draws: an item whose words carry their own items and actions (the first the main one), its media placed as an item's is: START and END beside the words, TOP and BOTTOM over or under them, BACKDROP behind them. On a phone a feature stacks: START's media on top, END's at the bottom. Each choice null takes the place's.");
@@ -26125,18 +26136,18 @@ var init_index_esm = __esm({
     SPContentCodeOriginMorphBaseSchema = external_exports.object({});
     SPContentCodeOriginInlineSchema = SPContentCodeOriginMorphBaseSchema.extend({
       mtype: external_exports.literal("INLINE")
-    });
+    }).describe("Code written in the page itself.");
     SPContentCodeOriginFileSchema = SPContentCodeOriginMorphBaseSchema.extend({
       mtype: external_exports.literal("FILE"),
       path: external_exports.string().min(1),
       from: external_exports.union([external_exports.number().int(), external_exports.null()]).describe("The first line taken; null: the first.").default(null).meta({ spFill: true }),
       to: external_exports.union([external_exports.number().int(), external_exports.null()]).describe("The last line taken; null: the last.").default(null).meta({ spFill: true })
-    });
+    }).describe("Code read from a file of a repository, whole or a range of its lines.");
     SPContentCodeOriginSymbolSchema = SPContentCodeOriginMorphBaseSchema.extend({
       mtype: external_exports.literal("SYMBOL"),
       package: external_exports.string().min(1),
       name: external_exports.string().min(1)
-    });
+    }).describe("Code read from a package's symbol index, by the package and the published name.");
     SPContentCodeViewTypeSchema = external_exports.enum(["MODEL", "SERVICE", "SEAM", "KEYS"]).describe("What a CODE block draws besides the code; the fence's `view=` tag names it, and the code view reads the text for it.");
     SPContentCodeOpensOnTypeSchema = external_exports.enum(["MODEL", "CODE"]).describe("Which face a view opens on.");
     SPContentCodeViewSchema = external_exports.object({
@@ -26445,7 +26456,7 @@ var init_index_esm = __esm({
     SPContentBlockAccordionItemSchema = SPDataItemInfoSchema.extend({
       isOpen: external_exports.boolean(),
       blocks: external_exports.array(external_exports.lazy(() => SPContentBlockSchema)).default(() => []).meta({ spFill: true })
-    }).describe("One fold: its head is an item line, a title with what a reader needs before opening it (a line under it, a picture, facts such as a PROGRESS bar), and its blocks are what it holds. Markdown's `~~~fold` writes the title alone.");
+    }).describe("One fold: its head is an item line, a title with what a reader needs before opening it (a line under it, a picture, facts such as a PROGRESS bar), and its blocks are what it holds. Markdown's `<details>` writes the title alone.");
     SPContentBlockAccordionSchema = SPContentBlockMorphBaseSchema.extend({
       mtype: external_exports.literal("ACCORDION"),
       items: external_exports.array(SPContentBlockAccordionItemSchema).default(() => []).meta({ spFill: true }),
@@ -26496,10 +26507,11 @@ var init_index_esm = __esm({
       mtype: external_exports.literal("ITEMS"),
       arrange: external_exports.union([SPSurfaceArrangeSchema, external_exports.null()]).describe("null: the place's.").default(null).meta({ spFill: true }),
       itemLook: external_exports.union([SPSurfaceBoxLookSchema, external_exports.null()]).describe("Each item's box; null: rows.").default(null).meta({ spFill: true }),
-      pageLevel: external_exports.union([SPSurfacePageLevelTypeSchema, external_exports.null()]).describe("The level each item stands at, which sets its title's step and how its parts stand; null: a row and a door GROUP and a tile WIDGET, and never set from Markdown.").default(null).meta({ spFill: true }),
+      pageLevel: external_exports.union([SPSurfacePageLevelTypeSchema, external_exports.null()]).describe("The level each item stands at, which sets its title's step and how its parts stand; null: CONTENT for a row, a door and a tile alike, and never set from Markdown.").default(null).meta({ spFill: true }),
       size: external_exports.union([SPSurfaceSizeTypeSchema, external_exports.null()]).describe("Its size, the density of what it draws and of its words; null: the place's, and never set from Markdown.").default(null).meta({ spFill: true }),
       items: external_exports.array(SPContentItemSchema).default(() => []).meta({ spFill: true }),
-      source: external_exports.union([SPContentBlockSourceSchema, external_exports.null()]).describe("Where its items are drawn from where they are a dataset's records; null for items written in the block.").default(null).meta({ spFill: true })
+      source: external_exports.union([SPContentBlockSourceSchema, external_exports.null()]).describe("Where its items are drawn from where they are a dataset's records; null for items written in the block.").default(null).meta({ spFill: true }),
+      name: external_exports.union([external_exports.string(), external_exports.null()]).describe("What the first column of its head row holds, where its items put their facts in columns. Null leaves that head cell empty: rows whose named facts all stand at END still draw the head row and columns, and the block's arrange is not read.").default(null).meta({ spFill: true })
     }).describe("Items as rows where `itemLook` is null, as cards where it is set (DSItem, DSItemCard). Use when you list named things with no order between them, each with a name, a line and facts. Not for a record read down a column (use TABLE) or loose points (use LIST).");
     SPContentBlockFeatureSchema = SPContentBlockMorphBaseSchema.extend(SPContentFeatureSchema.shape).extend({
       mtype: external_exports.literal("FEATURE"),
@@ -27103,7 +27115,8 @@ var init_index_esm = __esm({
       label: external_exports.string().describe("The menu label."),
       description: external_exports.union([external_exports.string(), external_exports.null()]).default(null).meta({ spFill: true }),
       permission: external_exports.union([external_exports.string(), external_exports.null()]).describe("The permission the page asks for; null for none.").default(null).meta({ spFill: true }),
-      isPlanned: external_exports.boolean().describe("True where the page's module has no component for it yet.")
+      isPlanned: external_exports.boolean().describe("True where the page's module has no component for it yet."),
+      section: external_exports.union([external_exports.string(), external_exports.null()]).describe("The section of the app's menu that names the page, which captions it in the side bar; null for a page the menu does not name.").default(null).meta({ spFill: true })
     }).describe("A screen of `surface.json`: a page of an app's menu.");
     SPArtifactSurfaceBuildSchema = external_exports.object({
       units: external_exports.array(SPArtifactSurfaceBuildUnitSchema).default(() => []).meta({ spFill: true }),
@@ -27140,7 +27153,9 @@ var init_index_esm = __esm({
       eyebrow: external_exports.union([external_exports.string(), external_exports.null()]).describe("The word over the hero's title; null draws none.").default(null).meta({ spFill: true })
     }).describe("The head of every site's `pages/home.md`: the shared core only.");
     SPArtifactPageHeadCustomSchema = SPArtifactPageHeadMorphBaseSchema.extend({
-      mtype: external_exports.literal("CUSTOM")
+      mtype: external_exports.literal("CUSTOM"),
+      publishedAt: external_exports.union([external_exports.string().regex(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):([0-5]\d):([0-5]\d).(\d{3})Z$/), external_exports.null()]).describe("When the page went live, from its record; null or absent where the record says none, and the build's moment stands in.").default(null).meta({ spFill: true }),
+      updatedAt: external_exports.union([external_exports.string().regex(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):([0-5]\d):([0-5]\d).(\d{3})Z$/), external_exports.null()]).describe("When the page last changed, from its record; null or absent where the record says none.").default(null).meta({ spFill: true })
     }).describe("The head of a custom page, the catalogue's COMMON_CUSTOM: a page for which none of the site's own kinds fits, on a site of any type. It carries the shared core only; the body is content blocks alone, and the site's own page type is CUSTOM.");
     SPArtifactPageHeadSupportSchema = SPArtifactPageHeadMorphBaseSchema.extend({
       mtype: external_exports.literal("SUPPORT")
@@ -27151,7 +27166,9 @@ var init_index_esm = __esm({
       personaIds: external_exports.array(external_exports.string()).default(() => []).meta({ spFill: true }),
       relatedCodes: external_exports.array(external_exports.string()).default(() => []).meta({ spFill: true }),
       image: external_exports.union([external_exports.string(), external_exports.null()]).describe("The page's own picture, the asset id of its record written `asset:<id>`, drawn on its cards and its head; null or absent for none. Optional, so a head written before it was held still reads.").default(null).meta({ spFill: true }),
-      banner: external_exports.union([external_exports.string(), external_exports.null()]).describe("The page's banner, written as `image` is; null or absent for none.").default(null).meta({ spFill: true })
+      banner: external_exports.union([external_exports.string(), external_exports.null()]).describe("The page's banner, written as `image` is; null or absent for none.").default(null).meta({ spFill: true }),
+      publishedAt: external_exports.union([external_exports.string().regex(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):([0-5]\d):([0-5]\d).(\d{3})Z$/), external_exports.null()]).describe("When the page went live, from its record; null or absent where the record says none, and the build's moment stands in.").default(null).meta({ spFill: true }),
+      updatedAt: external_exports.union([external_exports.string().regex(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):([0-5]\d):([0-5]\d).(\d{3})Z$/), external_exports.null()]).describe("When the page last changed, from its record; null or absent where the record says none.").default(null).meta({ spFill: true })
     }).describe("What a topic adds to the core.");
     SPArtifactPageHeadTopicSchema = SPArtifactPageHeadMorphBaseSchema.extend(SPArtifactPageHeadTopicPartSchema.shape).extend({
       mtype: external_exports.literal("TOPIC"),
@@ -27274,7 +27291,10 @@ var init_index_esm = __esm({
     SPArtifactReportGroupSchema = external_exports.object({
       count: external_exports.union([external_exports.string(), external_exports.null()]).describe("The count as a template: `{n}` is the records, `{<fact>}` a figure of `facts`, and a noun written `(s)` takes the number before it; null: the records alone.").default(null).meta({ spFill: true }),
       count2: external_exports.union([external_exports.string(), external_exports.null()]).describe("The count of one value of the gap's second level, worded as `count`; null: `count`.").default(null).meta({ spFill: true }),
-      facts: external_exports.union([external_exports.record(external_exports.string(), external_exports.number().int()), external_exports.null()]).describe("The figures the count names, by name, such as `behind` (the behaviours the records leave unbuilt) or `checks` (the rules they were found by); null where it names none.").default(null).meta({ spFill: true })
+      facts: external_exports.union([external_exports.record(external_exports.string(), external_exports.number().int()), external_exports.null()]).describe("The figures the count names, by name, such as `behind` (the behaviours the records leave unbuilt) or `checks` (the rules they were found by); null where it names none.").default(null).meta({ spFill: true }),
+      findings: external_exports.union([external_exports.number().int(), external_exports.null()]).describe("How many records the gap lists: the count a page's fold says where the records themselves are not at hand; null for a line written before the count was kept.").default(null).meta({ spFill: true }),
+      state: external_exports.union([external_exports.string(), external_exports.null()]).describe("The state the gap's records leave, a failing one where any fails (`FAIL`, `WARN`, `PLANNED`); null for a line written before it was kept.").default(null).meta({ spFill: true }),
+      members: external_exports.union([external_exports.record(external_exports.string(), external_exports.number().int()), external_exports.null()]).describe("The gap's records counted by the member of the dimension its family folds by (`recordsDimension` of the family's record), a record with no such dimension left out; null where the family folds by none, or for a line written before it was kept.").default(null).meta({ spFill: true })
     }).describe("What a page says of one gap's records beside their number: the unit it counts in and the figures that unit names.");
     SPArtifactReportRunSchema = external_exports.object({
       reportType: SPArtifactReportTypeSchema,
@@ -27808,8 +27828,9 @@ var init_index_esm = __esm({
       recordType: external_exports.string().describe("The definition's code, which is the record type."),
       name: external_exports.string(),
       description: external_exports.union([external_exports.string(), external_exports.null()]).default(null).meta({ spFill: true }),
-      item: external_exports.union([SPDataRecordItemViewSchema, external_exports.null()]).default(null).meta({ spFill: true })
-    }).describe("Input for changing a definition's name, description and line view; its code and its fields are changed apart.");
+      item: external_exports.union([SPDataRecordItemViewSchema, external_exports.null()]).default(null).meta({ spFill: true }),
+      fieldCodes: external_exports.union([external_exports.array(external_exports.string()), external_exports.null()]).describe("The order the definition's fields are listed in, which is the order of its groups too: it must hold every field's code once, a deactivated one's also, or the command is refused. Null keeps the order. A new order changes no record, so the shape version stays.").default(null).meta({ spFill: true })
+    }).describe("Input for changing a definition's name, description, line view and the order of its fields; its code and each field are changed apart.");
     SPUpdateDatasetRecordDefinitionActiveCommandSchema = external_exports.object({
       dataset: external_exports.string(),
       recordType: external_exports.string(),
@@ -27831,8 +27852,8 @@ var init_index_esm = __esm({
       recordType: external_exports.string(),
       fieldCode: external_exports.string(),
       isActive: external_exports.boolean(),
-      mapping: external_exports.union([SPDatasetRecordFieldMappingSchema, external_exports.null()]).describe("The mapping a removal carries, where the place tracks record-type shapes (the dataset service): taking a field out of use is a rename or a removal, so it states where the values go, `{ from: 'level', to: 'audience' }` for a rename and `to: null` where they are dropped. Older records read through it. Null or left out, such a place refuses to take a field out of use; a place that tracks no shapes ignores it. Putting a field back in use needs none.").default(null).meta({ spFill: true })
-    }).describe("Input for taking a field out of use or back.");
+      mapping: external_exports.union([SPDatasetRecordFieldMappingSchema, external_exports.null()]).describe("The mapping a command states where deactivating a field is also a rename or a removal of its values, in a place that tracks record-type shapes (the dataset service): `{ from: 'level', to: 'audience' }` for a rename and `to: null` where the values are dropped. Older records read through it. Null or left out, the field is deactivated and its values are kept; a place that tracks no shapes ignores it. Activating a field needs none.").default(null).meta({ spFill: true })
+    }).describe("Input for deactivating a field or activating it again. Its values are kept either way.");
     SPDatasetTypeSchema = external_exports.enum(["CONTRACT", "CUSTOM"]).describe("Who changes a dataset's record types: the code that names them, or a person in the app.");
     SPDatasetSourceSchema = external_exports.object({
       path: external_exports.string().describe("The file's path, relative to the root that holds the dataset."),
@@ -28073,7 +28094,7 @@ var init_index_esm = __esm({
       moduleCode: external_exports.string(),
       recordType: external_exports.string(),
       recordId: external_exports.string(),
-      fields: external_exports.array(SPDataFieldValueSchema).describe("The record's field values after the change, fixed and custom, references included; a field classed PII, PHI or RESTRICTED never rides.").default(() => []).meta({ spFill: true })
+      fields: external_exports.array(SPDataFieldValueSchema).describe("The record's field values after the change, fixed and custom, references included; a field classed PII, PHI or RESTRICTED never rides. A value here may still be behind a view permission: a consumer that shows one asks who may see it.").default(() => []).meta({ spFill: true })
     }).describe("One change to one record, sent by its owner after commit on `<mod>-record-events`, for readers that compute: analytics, and later workflows and rules. Not a log: who did what is CMP's trail.");
     SPEventActorSchema = external_exports.discriminatedUnion("mtype", [SPEventActorPrincipalSchema, SPEventActorIdentitySchema, SPEventActorPublicSchema, SPEventActorSystemSchema]);
     SPHealthStatusTypeSchema = external_exports.enum(["UP", "STARTING", "DOWN", "DISABLED"]).describe("How one resource reports itself. The STATUS CODE stays the gate: 200 or 503, actionable without parsing a body. This is the detail beside it, so a consumer that needs more than up-or-down does not have to guess.");
@@ -28253,7 +28274,10 @@ var init_index_esm = __esm({
     SPDSTInsightsReportGroupSchema = external_exports.object({
       count: external_exports.union([external_exports.string(), external_exports.null()]).describe("The count as a template: `{n}` is the records, `{<fact>}` a figure of `facts`; null: the records alone.").default(null).meta({ spFill: true }),
       count2: external_exports.union([external_exports.string(), external_exports.null()]).describe("The count of one value of the gap's second level; null: `count`.").default(null).meta({ spFill: true }),
-      facts: external_exports.union([external_exports.record(external_exports.string(), external_exports.number().int()), external_exports.null()]).describe("The figures the count names, by name; null where it names none.").default(null).meta({ spFill: true })
+      facts: external_exports.union([external_exports.record(external_exports.string(), external_exports.number().int()), external_exports.null()]).describe("The figures the count names, by name; null where it names none.").default(null).meta({ spFill: true }),
+      findings: external_exports.union([external_exports.number().int(), external_exports.null()]).describe("How many records the gap lists: the count a page's fold says where the records themselves are not at hand; null for a line written before the count was kept.").default(null).meta({ spFill: true }),
+      state: external_exports.union([external_exports.string(), external_exports.null()]).describe("The state the gap's records leave, a failing one where any fails (`FAIL`, `WARN`, `PLANNED`); null for a line written before it was kept.").default(null).meta({ spFill: true }),
+      members: external_exports.union([external_exports.record(external_exports.string(), external_exports.number().int()), external_exports.null()]).describe("The gap's records counted by the member of the dimension its family folds by (`recordsDimension` of the family's record), a record with no such dimension left out; null where the family folds by none, or for a line written before it was kept.").default(null).meta({ spFill: true })
     }).describe("What a page words for one gap beside its records.");
     SPDSTInsightsReportRunSchema = SPDatasetKnownRecordSchema.extend({
       month: external_exports.string().describe("The month `measuredAt` falls in, `YYYY-MM`: the part the reading is kept in."),
@@ -28360,6 +28384,7 @@ var init_index_esm = __esm({
       axes: external_exports.array(SPDSTInsightsReportFamilyAxisSchema).default(() => []).meta({ spFill: true }),
       recordsIntro: external_exports.string().describe("The line above the records."),
       recordsNone: external_exports.string().describe("The line in place of the records where the run has none."),
+      recordsDimension: external_exports.union([external_exports.string(), external_exports.null()]).describe("The dimension a cause of many records folds by inside its fold, such as `NODE` (by project) or `CHECK` (by check); null where the family's causes hold one table each.").default(null).meta({ spFill: true }),
       commands: external_exports.array(external_exports.string()).describe("The commands that measure it, from the report template's Collect table; `{repo}` stands for the repository.").default(() => []).meta({ spFill: true }),
       findingsNote: external_exports.union([external_exports.string(), external_exports.null()]).describe("A line under the findings, after the last axis; null for none.").default(null).meta({ spFill: true }),
       notLooked: external_exports.string().describe("What a report of this family does not look at."),
@@ -28377,6 +28402,12 @@ var init_index_esm = __esm({
       title: external_exports.string().min(1).describe("The case title that carried the id, so a finding names the case rather than only the row."),
       detail: external_exports.union([external_exports.string(), external_exports.null()]).describe("Why it failed, or why it could not run. Null when it passed.").default(null).meta({ spFill: true })
     }).describe("One behaviour id the run spoke for. The id is carried in the CASE TITLE, which is why a result exists at all: the test is the citing party, so a deleted case leaves no result and its row falls back to `PLANNED` rather than standing proven with nothing behind it. `tier` is the tier the CASE ran at. Where it differs from the tier the row declares, that is a finding rather than a correction \u2014 a claim is proven once, at the level that owns it, and a reader that quietly accepted either would hide the one thing worth reporting. Two cases may cite one id. The row then takes the worst of them, because a behaviour with one failing proof is not proven.");
+    SPAppsTestFailedCaseSchema = external_exports.object({
+      title: external_exports.string().describe("The case's title as the runner gave it, its enclosing `describe`s first where the runner joins them."),
+      behaviourId: external_exports.union([external_exports.string(), external_exports.null()]).describe("The first behaviour id its title, or an enclosing title, carries; null for a case that cites none.").default(null).meta({ spFill: true }),
+      file: external_exports.union([external_exports.string(), external_exports.null()]).describe("The test file, from the package's folder or as an absolute path, as the runner gave it; null where its report names none.").default(null).meta({ spFill: true }),
+      detail: external_exports.union([external_exports.string(), external_exports.null()]).describe("The error the runner gave; null where it gave none.").default(null).meta({ spFill: true })
+    }).describe("One failed case of a tier run, whether or not its title carries a behaviour id.");
     SPAppsTestCountsSchema = external_exports.object({
       passed: external_exports.number().int().describe("tests the runner counted, once each"),
       failed: external_exports.number().int(),
@@ -28389,6 +28420,7 @@ var init_index_esm = __esm({
       ranAt: external_exports.string().regex(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):([0-5]\d):([0-5]\d).(\d{3})Z$/).describe("When the run happened, as a UTC instant to the second \u2014 `2026-09-19T04:12:08Z`. A document carries this string unchanged, so nothing converts between the run file and the row. A date alone cannot separate two runs on one day, and this estate reads its databases in UTC while its people read clocks in IST, so the zone is written rather than assumed."),
       env: external_exports.string().min(1).describe("The environment the run went against, as `--env` named it \u2014 `local`, `in-dev`."),
       results: external_exports.array(SPAppsTestResultSchema).default(() => []).meta({ spFill: true }),
+      failures: external_exports.union([external_exports.array(SPAppsTestFailedCaseSchema), external_exports.null()]).describe("Every failed case the runner reported, so a case that cites no behaviour id is named too: `results` holds only the cited ones. Empty where no case failed; null for a run file written before the field existed, so a reader treats it as optional.").default(null).meta({ spFill: true }),
       tests: external_exports.union([SPAppsTestCountsSchema, external_exports.null()]).describe("The runner's own count of tests. Null where the run file carries none: a file written before the count existed, a runner whose report cannot be counted, or a tier that found no case.").default(null).meta({ spFill: true }),
       commit: external_exports.union([external_exports.string(), external_exports.null()]).describe("The commit the run went against, as the full hash. Null where the run had no repository to name one, and for a run file written before the field existed, so a reader treats it as optional.").default(null).meta({ spFill: true }),
       packages: external_exports.union([external_exports.number().int(), external_exports.null()]).describe("How many packages the run went against: one for a node, the nodes the repository declares for a repository-level run. Null for a run file written before the count existed, so a reader treats it as optional.").default(null).meta({ spFill: true }),
@@ -28444,6 +28476,35 @@ var init_index_esm = __esm({
       tests: external_exports.union([SPAppsTestCountsSchema, external_exports.null()]).describe("The runner's own count of tests the run held; null for a verdict written before the count existed.").default(null).meta({ spFill: true })
     }).describe("What one green tier run proved for one project, and for exactly which inputs. **The file's name is its key, so a lookup is one `exists()`.** The key is computed from git every time and never taken from here: `inputs` names every tree hash it was made from, so a reader can recompute them and check. Only a green, un-narrowed run on a clean tree writes a verdict, so its presence is the proof. A verdict is kept for the machine and shared by every checkout of the same organization and repository, and deleting the folder costs only a re-run. A tier verdict has no expiry: what it was proved on is in its key, and a result is never trusted past that key.");
     SPAppsTestOutcomeTypeSchema = external_exports.enum(["RAN", "REUSED", "NOT_AFFECTED", "SKIPPED"]).describe("What the change loop did for one package and tier (RULE.SUPPORT.APPS.329).");
+    SPAppsTestCaseStatusTypeSchema = external_exports.enum(["PASSED", "FAILED", "SKIPPED", "FLAKY"]).describe("What a case did in a run.");
+    SPAppsTestAttachmentSchema = external_exports.object({
+      path: external_exports.string().describe("The file's path, from the folder of the run's report."),
+      size: external_exports.number().int().describe("Its size in bytes.")
+    }).describe("One thing a run or a case left behind: a screenshot, trace, video, log, the runner's HTML report or coverage.");
+    SPAppsTestCaseSchema = external_exports.object({
+      titlePath: external_exports.array(external_exports.string()).describe("The titles from the file's first `describe` to the case.").default(() => []).meta({ spFill: true }),
+      behaviourId: external_exports.union([external_exports.string(), external_exports.null()]).describe("The behaviour id its title carries; null for a case that cites none.").default(null).meta({ spFill: true }),
+      status: SPAppsTestCaseStatusTypeSchema,
+      durationMs: external_exports.number().int(),
+      retries: external_exports.number().int(),
+      error: external_exports.union([external_exports.string(), external_exports.null()]).describe("The error and a trimmed stack; null where the case did not fail.").default(null).meta({ spFill: true }),
+      attachments: external_exports.array(SPAppsTestAttachmentSchema).default(() => []).meta({ spFill: true })
+    }).describe("One case of a test file in a run.");
+    SPAppsTestFileSchema = external_exports.object({
+      path: external_exports.string().describe("The file's path from the repository root."),
+      key: external_exports.union([external_exports.string(), external_exports.null()]).describe("The file's key; null for a keyless file, which always runs.").default(null).meta({ spFill: true }),
+      outcome: SPAppsTestOutcomeTypeSchema,
+      reusedFrom: external_exports.union([external_exports.string(), external_exports.null()]).describe("The commit a reused result was first proved at; null for a file that ran.").default(null).meta({ spFill: true }),
+      durationMs: external_exports.number().int(),
+      loadedCount: external_exports.number().int().describe("How many files it loaded."),
+      cases: external_exports.array(SPAppsTestCaseSchema).default(() => []).meta({ spFill: true })
+    }).describe("One test file of a run, with its cases.");
+    SPAppsTestCoverageSchema = external_exports.object({
+      project: external_exports.string().describe("The project's name as Nx knows it."),
+      lines: external_exports.number(),
+      branches: external_exports.number(),
+      functions: external_exports.number()
+    }).describe("What a run covered of one package: measured and reported, never enforced. Each figure is a percentage, 0 to 100.");
     SPAppsProveFileSchema = external_exports.object({
       file: external_exports.string().describe("The file's path from the repository root."),
       key: external_exports.union([external_exports.string(), external_exports.null()]).describe("The file's key; null where its reach cannot be named, so it always runs and the report shows it keyless.").default(null).meta({ spFill: true }),
@@ -28454,6 +28515,7 @@ var init_index_esm = __esm({
     }).describe("One owed test file of a package and tier, and what happened to it.");
     SPAppsProveRowSchema = external_exports.object({
       project: external_exports.string().describe("The project's name as Nx knows it."),
+      root: external_exports.union([external_exports.string(), external_exports.null()]).describe("The project's folder from the repository root, such as `apps/web-www-ts`: what says an app from a package. Null for a row written before the field existed.").default(null).meta({ spFill: true }),
       tier: SPAppsTestTierTypeSchema,
       outcome: SPAppsTestOutcomeTypeSchema,
       reason: external_exports.union([external_exports.string(), external_exports.null()]).describe("Why the row is skipped or not affected; null for a row that ran or was reused.").default(null).meta({ spFill: true }),
@@ -29157,7 +29219,7 @@ var init_index_esm = __esm({
     SPAppsKindModuleWebSchema = SPAppsKindMorphBaseSchema.extend({
       mtype: external_exports.literal("MODULE_WEB"),
       code: external_exports.string().min(2)
-    });
+    }).describe("What a web module declares about itself, with the module code it carries.");
     SPAppsKindAppServerSchema = SPAppsKindMorphBaseSchema.extend({
       mtype: external_exports.literal("APP_SERVER"),
       code: external_exports.string().min(1)
@@ -29165,12 +29227,12 @@ var init_index_esm = __esm({
     SPAppsKindAppWebSchema = SPAppsKindMorphBaseSchema.extend({
       mtype: external_exports.literal("APP_WEB"),
       code: external_exports.string().min(1)
-    });
+    }).describe("What a web app declares about itself, with the app's own code.");
     SPAppsKindAppUtilitySchema = SPAppsKindMorphBaseSchema.extend({
       mtype: external_exports.literal("APP_UTILITY"),
       code: external_exports.string().min(1),
       standards: external_exports.union([external_exports.string(), external_exports.null()]).describe("The standards version range this tool implements \u2014 the SECOND fact an `APP_UTILITY` carries. The rules it enforces come from the `FOUNDATION` stage, not from the repo it ships in, so its own version answers *which build is this* and says nothing about *which rules it holds*. A developer running one tool across repos on different stage versions needs both. `null` while the standards stage has published no version to range against \u2014 stated rather than faked, because a range nobody can check is worse than an admitted absence.").default(null).meta({ spFill: true })
-    });
+    }).describe("What a command line tool declares about itself: its code and the standards versions it implements.");
     SPAppsKindSchema = external_exports.discriminatedUnion("mtype", [SPAppsKindToolchainSchema, SPAppsKindSupportUniversalSchema, SPAppsKindSupportServerSchema, SPAppsKindSupportWebSchema, SPAppsKindModuleServerSchema, SPAppsKindContractSchema, SPAppsKindClientApiSchema, SPAppsKindModuleWebSchema, SPAppsKindAppServerSchema, SPAppsKindAppWebSchema, SPAppsKindAppUtilitySchema]);
     SPDevExRepoTypeSchema = external_exports.enum(["FOUNDATION", "WORKSPACE", "DEVEX", "APPS", "INFRA", "CLAUDE_MARKETPLACE", "GENERAL"]).describe("The world a repository belongs to \u2014 and each member is defined by what it GRANTS. Each decides which node kinds are legal and which commands act on them; a world with no nodes (WORKSPACE, DEVEX, CLAUDE_MARKETPLACE, FOUNDATION, GENERAL) says so by its value. GENERAL went in 13.0.0 and came back in 28.0.0 for a repository of datasets, sites and docs with no organization role; the marketplace repository has its own world. WHY IT IS A VALUE AND NOT A MISSING FILE (`Q107`, 2026-09-20). If an absent `spn.devex.repo.json` meant something, every reader would handle it with its own catch \u2014 the orientation printing *no claim*, the face generator defaulting to *not the foundation*, `workspace status` saying *no law*. That is one fact spelled in as many places as there are readers. Worse, absence cannot tell a repository nobody declared from one deliberately undeclared, so forgetting to declare would report as a design.");
     SPDevExRepoPackageRefSchema = external_exports.object({
@@ -29292,17 +29354,17 @@ var init_index_esm = __esm({
       verdict: SPDevExAgentPanelVerdictTypeSchema
     }).describe("A panel.");
     SPDevExWorkspaceTelemetryRowSchema = external_exports.discriminatedUnion("mtype", [SPDevExWorkspaceTelemetryRowTurnSchema, SPDevExWorkspaceTelemetryRowCheckSchema, SPDevExWorkspaceTelemetryRowCommandSchema, SPDevExWorkspaceTelemetryRowFileSchema, SPDevExWorkspaceTelemetryRowTestSchema, SPDevExWorkspaceTelemetryRowPanelSchema]);
-    SPAppsLabelVariableDataTypeSchema = external_exports.enum(["STRING", "NUMBER", "BOOLEAN"]);
+    SPAppsLabelVariableDataTypeSchema = external_exports.enum(["STRING", "NUMBER", "BOOLEAN"]).describe("The types a value filled into a label may have.");
     SPAppsLabelVariableSchema = external_exports.object({
       name: external_exports.string().min(1),
       dataType: SPAppsLabelVariableDataTypeSchema.describe("The value space the interpolation carries.")
-    });
+    }).describe("One value filled into a label's words, by name and type.");
     SPAppsLabelSchema = external_exports.object({
       code: external_exports.string().min(1),
       category: external_exports.string().min(1),
       fallback: external_exports.string().min(1),
       variables: external_exports.array(SPAppsLabelVariableSchema).describe("The interpolations a translation may not drop.").default(() => []).meta({ spFill: true })
-    });
+    }).describe("One string a web package shows: its code, the words used when no translation exists, and the values filled into it.");
     SPAppsLabelsSchema = external_exports.object({
       labels: external_exports.array(SPAppsLabelSchema).default(() => []).meta({ spFill: true })
     }).describe("The generated metadata of web package kinds \u2014 what the platform SAYS, as data. Extracted from `translate()` call sites rather than curated, so a string that exists only in the manifest is dead and one that exists only in the code is a defect. Only web kinds emit it. The server NEVER localizes: it returns codes, and the surface holding the reader's language resolves them \u2014 which is why this seam is the design system's (RULE.SUPPORT.APPS.018).");
@@ -29366,15 +29428,15 @@ var init_index_esm = __esm({
     SPAppsSymbolRoleMetaEnumSchema = SPAppsSymbolRoleMetaMorphBaseSchema.extend({
       mtype: external_exports.literal("ENUM"),
       values: external_exports.record(external_exports.string(), SPAppsSymbolValueSchema)
-    });
+    }).describe("An enum's members with their values and meanings.");
     SPAppsSymbolRoleMetaErrorSchema = SPAppsSymbolRoleMetaMorphBaseSchema.extend({
       mtype: external_exports.literal("ERROR"),
       values: external_exports.record(external_exports.string(), SPAppsSymbolValueSchema)
-    });
+    }).describe("An error catalogue's codes with their values and meanings.");
     SPAppsSymbolRoleMetaPermissionSchema = SPAppsSymbolRoleMetaMorphBaseSchema.extend({
       mtype: external_exports.literal("PERMISSION"),
       values: external_exports.record(external_exports.string(), SPAppsSymbolValueSchema)
-    });
+    }).describe("A permission list's members with their values and meanings.");
     SPAppsSymbolFieldSchema = external_exports.object({
       name: external_exports.string().min(1),
       type: external_exports.string().min(1),
@@ -29412,7 +29474,7 @@ var init_index_esm = __esm({
     SPAppsSymbolRoleMetaEntitySchema = SPAppsSymbolRoleMetaMorphBaseSchema.extend({
       mtype: external_exports.literal("ENTITY"),
       joinKeys: external_exports.array(external_exports.string()).default(() => []).meta({ spFill: true })
-    });
+    }).describe("The columns of an entity that another schema may join on.");
     SPAppsSymbolRoleMetaOperationSchema = SPAppsSymbolRoleMetaMorphBaseSchema.extend({
       mtype: external_exports.literal("OPERATION"),
       errors: external_exports.array(external_exports.string()).default(() => []).meta({ spFill: true }),
@@ -29420,7 +29482,7 @@ var init_index_esm = __esm({
       http: external_exports.union([external_exports.string(), external_exports.null()]).default(null).meta({ spFill: true }),
       input: external_exports.union([external_exports.string(), external_exports.null()]).default(null).meta({ spFill: true }),
       output: external_exports.union([external_exports.string(), external_exports.null()]).default(null).meta({ spFill: true })
-    });
+    }).describe("What calling one method takes and gives back: its errors, its permission, its route and its input and output types.");
     SPAppsSymbolRoleMetaComponentSchema = SPAppsSymbolRoleMetaMorphBaseSchema.extend({
       mtype: external_exports.literal("COMPONENT"),
       props: external_exports.array(SPAppsSymbolFieldSchema).default(() => []).meta({ spFill: true })
@@ -29498,24 +29560,24 @@ var init_index_esm = __esm({
       cli: external_exports.string().min(1),
       commands: external_exports.array(SPAppsUtilityCommandSchema).default(() => []).meta({ spFill: true })
     }).describe("Everything one utility offers, as data. **It binds every stack, not this one.** A second stack's utility answers the same two forms with the same shape, or it is not an `APP_UTILITY`.");
-    SPInfraEstateTypeSchema = external_exports.enum(["SUPPORT", "ORGANIZATION", "PLATFORM", "MODULE"]);
-    SPInfraEstateScmTypeSchema = external_exports.enum(["GITHUB", "GITLAB"]);
-    SPInfraEstateCloudTypeSchema = external_exports.enum(["AWS", "GCP", "AZURE"]);
+    SPInfraEstateTypeSchema = external_exports.enum(["SUPPORT", "ORGANIZATION", "PLATFORM", "MODULE"]).describe("The kind of node an estate file declares.");
+    SPInfraEstateScmTypeSchema = external_exports.enum(["GITHUB", "GITLAB"]).describe("The hosts that can hold an organization's repositories.");
+    SPInfraEstateCloudTypeSchema = external_exports.enum(["AWS", "GCP", "AZURE"]).describe("The clouds a platform can run on.");
     SPInfraEstateRegistrarTypeSchema = external_exports.enum(["AWS_ROUTE53", "GODADDY", "OTHER"]).describe("Who holds a domain's registration. A type, not a free field: nothing builds from it, and the ground reads the real registrar over RDAP and checks that it matches, so a transfer shows up as a mismatch to fix and never as silent drift.");
     SPInfraEstateMailTypeSchema = external_exports.enum(["GOOGLE_WORKSPACE", "OTHER"]).describe("The host of the organization's mail; the supported one has an adapter, any other is listed for a person to make.");
-    SPInfraEstateWorkloadTypeSchema = external_exports.enum(["PROD", "NP"]);
+    SPInfraEstateWorkloadTypeSchema = external_exports.enum(["PROD", "NP"]).describe("Whether an environment is production or not, which every safety choice depends on.");
     SPInfraEstateSizeTypeSchema = external_exports.enum(["XS", "SM", "MD", "LG", "XL", "2XL", "3XL"]).describe("The size codes the shipped catalog holds, smallest first; a size is an open code, so an organization's catalog may add its own.");
-    SPInfraEstateLayerTypeSchema = external_exports.enum(["GROUND", "ORGANIZATION", "PLATFORM", "ENVIRONMENT", "DEPLOYMENTS"]);
-    SPInfraEstateDatabaseTypeSchema = external_exports.enum(["POSTGRES"]);
-    SPInfraEstateCacheTypeSchema = external_exports.enum(["REDIS"]);
-    SPInfraEstateQueueTypeSchema = external_exports.enum(["KAFKA"]);
+    SPInfraEstateLayerTypeSchema = external_exports.enum(["GROUND", "ORGANIZATION", "PLATFORM", "ENVIRONMENT", "DEPLOYMENTS"]).describe("The layers an estate is built in, and the layer a module stands at.");
+    SPInfraEstateDatabaseTypeSchema = external_exports.enum(["POSTGRES"]).describe("The database engines an estate can declare.");
+    SPInfraEstateCacheTypeSchema = external_exports.enum(["REDIS"]).describe("The cache engines an estate can declare.");
+    SPInfraEstateQueueTypeSchema = external_exports.enum(["KAFKA"]).describe("The message queue engines an estate can declare.");
     SPInfraEstateStorageTypeSchema = external_exports.enum(["OBJECT"]).describe("Storage names the capability rather than a product \u2014 which provider answers it derives from realization and hosting.");
     SPInfraEstateStorageNeedTypeSchema = external_exports.enum(["PUBLIC", "OBJECT_LOCK", "REGION"]).describe("Why a named store exists: what the default store cannot give (RULE.SUPPORT.INFRA.124).");
     SPInfraEstateCacheNeedTypeSchema = external_exports.enum(["PERSISTENT", "ISOLATED"]).describe("Why a named cache exists. Stated in the book now and built at the first need (RULE.SUPPORT.INFRA.124).");
     SPInfraEstateQueueNeedTypeSchema = external_exports.enum(["ISOLATED", "REGION"]).describe("Why a named broker exists. Stated in the book now and built at the first need (RULE.SUPPORT.INFRA.124).");
-    SPInfraEstateDeployTriggerTypeSchema = external_exports.enum(["BRANCH", "TAG_APPROVAL", "MANUAL"]);
-    SPInfraEstateNamespaceTypeSchema = external_exports.enum(["PRD", "PLT", "VND"]);
-    SPInfraEstateAppDeploymentTypeSchema = external_exports.enum(["API", "WEB", "PROCESSOR"]);
+    SPInfraEstateDeployTriggerTypeSchema = external_exports.enum(["BRANCH", "TAG_APPROVAL", "MANUAL"]).describe("What starts a deployment into an environment: a branch, an approved tag or a person.");
+    SPInfraEstateNamespaceTypeSchema = external_exports.enum(["PRD", "PLT", "VND"]).describe("The codes of the namespaces that deployments stand in.");
+    SPInfraEstateAppDeploymentTypeSchema = external_exports.enum(["API", "WEB", "PROCESSOR"]).describe("The kinds of process an app deploys: an API, a web app or a background processor.");
     SPInfraEstateAppGrantTypeSchema = external_exports.enum(["SEAL", "EDGE", "STATIC_READ"]).describe("The cloud services an application's runtime may call AS ITSELF, with no credential. A database, a cache and a queue are reached with a user and a password, which arrive as settings. These are reached another way: the blueprint grants the application's role the right, and the workload acts as itself. A row lists the ones it claims, and a workload that did not claim one holds no grant for it \u2014 so a permission problem surfaces because a declaration was missing rather than because a role was too narrow to guess. A CLOSED list, so a manifest that names anything else is refused, and a new service is one new value. A grant is not restricted by `space`: an application that lists one is granted it, on the platform or in a space.");
     SPInfraEstateAppFramedByTypeSchema = external_exports.enum(["NONE", "PLATFORM"]).describe("Which pages may frame an application (RULE.SUPPORT.INFRA.121). A page's own policy cannot carry `frame-ancestors`, so the answer is a response header, sent by the web edge or the private pod from this fact in the app's row. A CLOSED list. `NONE` answers `frame-ancestors 'none'`; `PLATFORM` answers the platform's own pages, which are every surface of the platform and so same-site with the auth host.");
     SPInfraEstateExposeTypeSchema = external_exports.enum(["PUBLIC", "PRIVATE", "INTERNAL"]).describe("What a deployment's inbound surface IS \u2014 the one declaration driving which ingress, which zone, and whether it stands on the public attack surface at all. A LADDER, most open first. `PUBLIC` answers on the internet; `PRIVATE` answers on the internal zone, reachable by an operator arriving through the platform's own ranges; `INTERNAL` answers inside the cluster only and stands no ingress at all. **DECLARED, and the namespace is its ceiling.** Derived from `(mtype, ns)`, a private web app could not be expressed at all \u2014 there would be no way to say it. The rule, per DEC.SUPPORT.INFRA.027 as amended: exposure is declared, and the namespace bounds it. A `plt` or `vnd` deployment claiming `PUBLIC` is refused at resolve, by name, before any plan. **`NONE` is not a rung.** Resolve refuses a declaration carrying it, because a stale `NONE` would otherwise read as a missing field rather than as the wrong rung. An ENUM rather than a string, because the value crosses three boundaries: it is declared here, it is handed to a layer whose variable validates it, and it is asserted against in a `check`. A bare string type-checks at none of them, so a typo reaches tofu and comes back as a validation error naming the variable rather than the line that produced it.");
@@ -29543,7 +29605,7 @@ var init_index_esm = __esm({
     SPInfraEstateProviderCloudRegionSchema = external_exports.object({
       code: external_exports.string().regex(/^[a-z]{2}$/),
       region: external_exports.string().min(1)
-    });
+    }).describe("Joins the estate's two-letter region code to the cloud's own region name.");
     SPInfraEstateCloudProfilePodSchema = external_exports.object({
       cpu: external_exports.number().min(0.125).max(64),
       memory: external_exports.string().regex(/^[0-9]+(Mi|Gi)$/)
@@ -29564,11 +29626,11 @@ var init_index_esm = __esm({
       hosting: external_exports.union([SPInfraEstateHostingTypeSchema, external_exports.null()]).describe("Null follows the environment; a pin needs the package to ship both renderings.").default(null).meta({ spFill: true }),
       config: external_exports.record(external_exports.string(), external_exports.json()).describe("The module's own settings, valued by this row; the module defines them (RULE.SUPPORT.INFRA.053)."),
       isLocalOnly: external_exports.union([external_exports.boolean(), external_exports.null()]).describe("True when the module stands on a laptop only: the cloud plan leaves it out and says so. Null reads as false, so a row written before the key keeps standing in the cloud.").default(null).meta({ spFill: true })
-    });
+    }).describe("One infrastructure module an estate stands: its source, its layer, its place in the order and its settings.");
     SPInfraEstateScmAppSchema = external_exports.object({
       slug: external_exports.string().regex(/^[a-z][a-z0-9-]*$/),
       clientId: external_exports.string().min(1)
-    });
+    }).describe("The app on the repository host that the estate pipeline signs in as.");
     SPInfraEstateProviderScmSchema = external_exports.object({
       mtype: SPInfraEstateScmTypeSchema.describe("which provider fills the code port"),
       org: external_exports.string().min(1).describe("The account on the host \u2014 a real organization on the named provider."),
@@ -29580,7 +29642,7 @@ var init_index_esm = __esm({
       regions: external_exports.array(SPInfraEstateProviderCloudRegionSchema).describe("each {region} code \u2192 the provider's own region").default(() => []).meta({ spFill: true }),
       sizes: external_exports.union([external_exports.record(external_exports.string(), SPInfraEstateCloudProfileSchema), external_exports.null()]).describe("The organization's size catalog, keyed by size code: a built-in (`XS` to `3XL`) changed, or a size of the organization's own, a lowercase code. Null keeps the seven built-ins.").default(null).meta({ spFill: true }),
       signIn: external_exports.union([SPInfraEstateCloudSignInSchema, external_exports.null()]).describe("Where a person signs in to the cloud account: the access portal and its region. It holds no secret, so it is declared; `spnutils login` reads it to start the provider's sign-in. Null until the founder records it (the ground runbook's fourth act), and `login` refuses by name while it is. The management account id and the root id are not here: the organization layer discovers them (RULE.SUPPORT.INFRA.123).").default(null).meta({ spFill: true })
-    });
+    }).describe("The cloud an organization binds, with its home region, its regions and its machine sizes.");
     SPInfraEstateLocalModuleSchema = external_exports.object({
       ports: external_exports.union([external_exports.record(external_exports.string(), external_exports.number().int()), external_exports.null()]).default(null).meta({ spFill: true })
     }).describe("A module's local realization facts \u2014 ports only, and only as an OVERRIDE. A module's port derives from its platform's five hundred: the modules-and-vendors band `+400`\u2013`449`, one port each in module-row order from `+400` (RULE.SUPPORT.INFRA.062). This map exists for the case where a fixed port is forced from outside, and the override still sits inside that band. Keyed by the declared module code; an orphan key is a validate ERROR.");
@@ -29596,7 +29658,7 @@ var init_index_esm = __esm({
       modules: external_exports.union([external_exports.record(external_exports.string(), SPInfraEstateLocalModuleSchema), external_exports.null()]).describe("Per-module overrides, keyed by the DECLARED module code (RULE.SUPPORT.INFRA.078).").default(null).meta({ spFill: true }),
       domains: external_exports.array(SPInfraEstateProviderLocalDomainSchema).describe("The local name of each registered domain, joined to it by code. Zones are a cloud rendering; a laptop answers by name.").default(() => []).meta({ spFill: true }),
       ports: external_exports.union([SPInfraEstateLocalPortsSchema, external_exports.null()]).describe("The organization's own local ports, laid out as a platform's five hundred: its storage engine and console at `first` and `first + 1` and its database, when declared, at `first + 2`; its API deployments at `+100`\u2013`149`, its web deployments at `+300`\u2013`399`; its sites anywhere else in the range. No platform's five hundred may meet it. Null takes 9500 to 9999 (artifacts model \xA78). A platform's own range is `SPInfraEstatePlatformLocal.ports`.").default(null).meta({ spFill: true })
-    });
+    }).describe("How the organization's estate stands on a developer machine: local domain names, ports and module overrides.");
     SPInfraEstateProviderDomainSchema = external_exports.object({
       code: external_exports.string().regex(/^[a-z][a-z0-9]{1,7}$/).describe("The registry key a platform's home, an app row's domain and the mail domain name."),
       domain: external_exports.string().min(3),
@@ -29613,7 +29675,7 @@ var init_index_esm = __esm({
       scm: SPInfraEstateProviderScmSchema.describe("the port that keeps the code"),
       cloud: SPInfraEstateProviderCloudSchema.describe("the port that runs it"),
       local: SPInfraEstateProviderLocalSchema.describe("a developer machine \u2014 no mtype, because nothing is brought")
-    });
+    }).describe("The outside services an organization binds: domains, mail, code host, cloud and the developer machine.");
     SPInfraEstateExternalRegistrySchema = external_exports.object({
       scope: external_exports.string().regex(/^[a-z][a-z0-9-]*$/),
       url: external_exports.string().min(1)
@@ -29621,14 +29683,14 @@ var init_index_esm = __esm({
     SPInfraEstatePackagesScopesSchema = external_exports.object({
       public: external_exports.array(external_exports.string()).default(() => []).meta({ spFill: true }),
       private: external_exports.array(external_exports.string()).default(() => []).meta({ spFill: true })
-    });
+    }).describe("Which package scopes are released to the public registry and which to the private one.");
     SPInfraEstatePackagesStackSchema = external_exports.object({
       code: external_exports.string(),
       external: external_exports.array(SPInfraEstateExternalRegistrySchema).default(() => []).meta({ spFill: true })
-    });
+    }).describe("One stack's package family, with the outside registries it also reads.");
     SPInfraEstatePackagesInfraSchema = external_exports.object({
       external: external_exports.array(SPInfraEstateExternalRegistrySchema).default(() => []).meta({ spFill: true })
-    });
+    }).describe("The infrastructure package family, with the outside registries it also reads.");
     SPInfraEstatePackagesSchema = external_exports.object({
       scopes: SPInfraEstatePackagesScopesSchema,
       stacks: external_exports.array(SPInfraEstatePackagesStackSchema).default(() => []).meta({ spFill: true }),
@@ -29717,7 +29779,7 @@ var init_index_esm = __esm({
     }).describe("The organization's modules, attached at a ground or organization-layer step.");
     SPInfraEstateArtifactSiteVersionsSchema = external_exports.object({
       keep: external_exports.number().int().describe("How many majors the menu lists, the current one included; majors only, never minors. At least 1.")
-    }).describe('A docs site\'s opt-in to a menu of its majors, on its estate row: `"versions": { "keep": 2 }`. Deploy then writes `versions.json` (`SPArtifactSiteVersions`) beside the pointer. `infra validate` refuses it on a site that is not a versioned docs site.');
+    }).describe('The opt-in of a docs, guides or Surface site to a menu of its majors, on its estate row: `"versions": { "keep": 2 }`. Deploy then writes `versions.json` (`SPArtifactSiteVersions`) beside the pointer. `infra validate` refuses it on any other site, and on one that holds no version.');
     SPInfraEstateArtifactSiteSchema = external_exports.object({
       repo: external_exports.string().describe("The repository that builds it; a row always names one."),
       code: external_exports.string().describe("The site's code: its folder under `content/`."),
@@ -29751,7 +29813,7 @@ var init_index_esm = __esm({
       apps: SPInfraEstateOrgAppsSchema.describe("The apps the organization runs, on its own cluster in its internal account, created with the first one."),
       modules: SPInfraEstateOrgModulesSchema.describe("What attaches at a ground or organization-layer step."),
       artifacts: SPInfraEstateOrgArtifactsSchema.describe("The sites and datasets the organization's deploy copies from a repository into its static pair. A bundle not listed is local only.")
-    });
+    }).describe("The estate file of an organization: what every platform under it shares.");
     SPInfraEstateArtifactsSchema = external_exports.object({
       shared: SPInfraEstateArtifactsLevelSchema,
       environment: SPInfraEstateArtifactsLevelSchema
@@ -29760,14 +29822,14 @@ var init_index_esm = __esm({
     SPInfraEstateDeployBranchSchema = SPInfraEstateDeployMorphBaseSchema.extend({
       mtype: external_exports.literal("BRANCH"),
       branch: external_exports.string()
-    });
+    }).describe("Deploys when the named branch changes.");
     SPInfraEstateDeployTagApprovalSchema = SPInfraEstateDeployMorphBaseSchema.extend({
       mtype: external_exports.literal("TAG_APPROVAL"),
       promotesFrom: external_exports.string()
-    });
+    }).describe("Deploys an approved tag, promoted from the named environment.");
     SPInfraEstateDeployManualSchema = SPInfraEstateDeployMorphBaseSchema.extend({
       mtype: external_exports.literal("MANUAL")
-    });
+    }).describe("Deploys only when a person starts it.");
     SPInfraEstateEnvironmentSchema = external_exports.object({
       setup: external_exports.string().regex(/^[a-z][a-z0-9-]{1,15}$/),
       region: external_exports.string().regex(/^[a-z]{2}$/),
@@ -29776,7 +29838,7 @@ var init_index_esm = __esm({
       size: external_exports.string().describe("its machines, a code of the size catalog: the default for everything it holds, and its nodes' floor"),
       hosting: SPInfraEstateHostingTypeSchema.describe("Where this environment's engines run. CLUSTER is refused under the PROD workload."),
       deploy: external_exports.lazy(() => SPInfraEstateDeploySchema).describe("what starts a deployment into it")
-    });
+    }).describe("One environment of a platform: its name, region, network slot, production posture and size.");
     SPInfraEstateAppDeploymentMorphBaseSchema = external_exports.object({
       deploymentCode: external_exports.string().regex(/^[a-z][a-z0-9-]{0,23}$/).describe("Which deployment of its app this is \u2014 MANDATORY, never derived. It is the token that distinguishes one group among an app's own: in the internal name grammar, in every resource name, and in the config store path. Nullable would make that path conditional \u2014 `/apps/{kindCode}/vars` sometimes and `/apps/{kindCode}/deployments/{deploymentCode}/vars` other times \u2014 and a conditional path cannot be enumerated. The estate stands a config seat per deployment, so it has to know how many there are and what each is called from the declaration alone. Scaffolding writes the kind's own token \u2014 `api`, `web`, `processor` \u2014 so a single-group app's names read as its kind and nothing more. `(app, deploymentCode)` is unique, refused at resolve by name."),
       ns: SPInfraEstateNamespaceTypeSchema.describe("the blast-radius group it lands in"),
@@ -29816,17 +29878,17 @@ var init_index_esm = __esm({
       scale: external_exports.union([SPInfraEstateAppDeploymentScaleSchema, external_exports.null()]).describe("Its size, copies and signals per workload; null takes the environment's size and fixed copies (RULE.SUPPORT.INFRA.152).").default(null).meta({ spFill: true }),
       subdomains: external_exports.array(external_exports.string()).min(1).describe("The labels this group answers on \u2014 `{subdomain}.{domain}`, one level each, never a nested host. PLURAL, because one deployment can be reached by more than one name and a second name is not a second deployment. The API answers on its own label and on the auth host: same process, same port, two names. A single-label deployment writes an array of one. The FIRST is the primary \u2014 what a reader means by *this deployment's host* when it wants one. At least one: an empty list would compose no host, and the bare domain is somebody else's site."),
       gateway: external_exports.union([SPInfraEstateAppDeploymentGatewaySchema, external_exports.null()]).describe("What this deployment asks of its route on the gateway. Absent is the gateway's own defaults. It applies to the deployment's main route. The remote route takes the gateway's defaults. Refused at resolve where `expose` is `INTERNAL`: such a deployment stands no ingress, so there is no route to ask anything of.").default(null).meta({ spFill: true })
-    });
+    }).describe("One API deployment of an app, with the ports it answers on.");
     SPInfraEstateAppDeploymentWebSchema = SPInfraEstateAppDeploymentMorphBaseSchema.extend({
       mtype: external_exports.literal("WEB"),
       port: external_exports.union([external_exports.number().int(), external_exports.null()]).describe("The port this deployment listens on, and OPTIONAL because most web deployments do not listen. A static app deployed is assets behind an edge with no process of its own, so it names none and that stays correct. A server-rendered app binds a port in every environment exactly as a service does, and this field is where it says so. It also gives the local realization something to READ. Without a declared port, a web app's local port is found by pattern matching the app's own configuration, which stops matching the moment somebody writes the number as a constant or renames the key \u2014 and the first sign of that is a `502` naming nothing. Declared, the estate states what would otherwise be inferred. Locally it sits in the web band of the platform's five hundred, `+300`\u2013`399` (RULE.SUPPORT.INFRA.062).").default(null).meta({ spFill: true }),
       subdomains: external_exports.array(external_exports.string()).min(1).describe("The labels this group answers on \u2014 `{subdomain}.{domain}`, one level each, never a nested host. PLURAL, because one deployment can be reached by more than one name and a second name is not a second deployment. The API answers on its own label and on the auth host: same process, same port, two names. A single-label deployment writes an array of one. The FIRST is the primary \u2014 what a reader means by *this deployment's host* when it wants one. At least one: an empty list would compose no host, and the bare domain is somebody else's site."),
       gateway: external_exports.union([SPInfraEstateAppDeploymentGatewaySchema, external_exports.null()]).describe("What this deployment asks of its route on the gateway. Absent is the gateway's own defaults. A web deployment has a route on the gateway only where it listens. Refused at resolve on a web deployment that declares no `port`: that is a bundle behind an edge, with no process and no route to ask anything of. Refused too where `expose` is `INTERNAL`, as on a service.").default(null).meta({ spFill: true })
-    });
+    }).describe("One web deployment of an app, static or server rendered.");
     SPInfraEstateAppDeploymentProcessorSchema = SPInfraEstateAppDeploymentMorphBaseSchema.extend({
       mtype: external_exports.literal("PROCESSOR"),
       scale: external_exports.union([SPInfraEstateAppDeploymentScaleSchema, external_exports.null()]).describe("Its size, copies and signals per workload; null takes the environment's size and fixed copies (RULE.SUPPORT.INFRA.152).").default(null).meta({ spFill: true })
-    });
+    }).describe("One background processor of an app, which takes no incoming requests.");
     SPInfraEstatePlatformAppsSchema = external_exports.object({
       shared: external_exports.array(SPInfraEstateAppSchema).default(() => []).meta({ spFill: true }),
       environment: external_exports.array(SPInfraEstateAppSchema).default(() => []).meta({ spFill: true })
@@ -29866,17 +29928,17 @@ var init_index_esm = __esm({
       users: external_exports.union([external_exports.array(SPInfraEstateResourceUserSpecSchema), external_exports.null()]).default(null).meta({ spFill: true }),
       extensions: external_exports.union([external_exports.array(external_exports.string()), external_exports.null()]).describe("Engine extensions beyond the baseline, installed into `public` by infra (DEC.SUPPORT.INFRA.077).").default(null).meta({ spFill: true }),
       scale: external_exports.union([SPInfraEstateResourceScaleSchema, external_exports.null()]).describe("Its own size and replicas; null takes the environment's (RULE.SUPPORT.INFRA.153).").default(null).meta({ spFill: true })
-    });
+    }).describe("A database the estate stands: its engine version, schemas, users, extensions and size.");
     SPInfraEstateResourceCacheSchema = external_exports.object({
       mtype: SPInfraEstateCacheTypeSchema,
       version: external_exports.string().regex(/^[0-9]+[.][0-9]+$/).describe("`major.minor`, the way the managed caches name a version \u2014 they refuse a bare major from 7 on, so `7` never plans (DEC.SUPPORT.INFRA.027)."),
       scale: external_exports.union([SPInfraEstateResourceScaleSchema, external_exports.null()]).describe("Its own size and replicas; null takes the environment's (RULE.SUPPORT.INFRA.153).").default(null).meta({ spFill: true })
-    });
+    }).describe("A cache the estate stands: its engine version and size.");
     SPInfraEstateResourceQueueSchema = external_exports.object({
       mtype: SPInfraEstateQueueTypeSchema,
       version: external_exports.string().regex(/^[0-9]+[.][0-9]+[.]([0-9]+|x)$/).describe("`major.minor.patch`, or `major.minor.x` where the managed broker service names a line \u2014 it refuses a two-part `3.7`, so the contract refuses it before a plan is attempted (DEC.SUPPORT.INFRA.027)."),
       scale: external_exports.union([SPInfraEstateResourceQueueScaleSchema, external_exports.null()]).describe("Its own size; null takes the environment's. Never replicas: its brokers are the posture's (RULE.SUPPORT.INFRA.153).").default(null).meta({ spFill: true })
-    });
+    }).describe("A message queue the estate stands: its engine version and size.");
     SPEstateResourceEngineSpecSchema = external_exports.object({
       name: external_exports.string().describe("Lowercase, never `app`, unique inside its family."),
       isDedicated: external_exports.boolean().describe("True gives the engine its own credentials; false shares the application's pair."),
@@ -29897,7 +29959,7 @@ var init_index_esm = __esm({
       lifecycle: external_exports.union([external_exports.array(SPInfraEstateResourceStorageRuleSchema), external_exports.null()]).describe("The default store's rules; its bucket `{org}-{spc}-{env}-s3-app` is never written.").default(null).meta({ spFill: true }),
       stores: external_exports.union([external_exports.array(SPInfraEstateResourceStorageStoreSchema), external_exports.null()]).describe("Named stores beyond the default, each added for what an area of the default cannot give.").default(null).meta({ spFill: true }),
       users: external_exports.union([external_exports.array(SPInfraEstateResourceEngineUserSchema), external_exports.null()]).default(null).meta({ spFill: true })
-    });
+    }).describe("The object storage the estate stands: the default store's rules, any extra stores and the users.");
     SPInfraEstateResourcesSharedSchema = external_exports.object({
       static: SPInfraEstateResourceStaticSchema,
       database: external_exports.union([SPInfraEstateLevelResourceDatabaseSchema, external_exports.null()]).default(null).meta({ spFill: true })
@@ -29935,15 +29997,15 @@ var init_index_esm = __esm({
     }).describe("Local realization facts, per family. No `mtype` here \u2014 the declared engine selects the realization-facts schema contextually (DEC.SUPPORT.INFRA.051), so a realization can never quietly disagree with its declaration.");
     SPInfraEstateLocalResourceCacheSchema = external_exports.object({
       port: external_exports.number().int()
-    });
+    }).describe("The port the local cache answers on.");
     SPInfraEstateLocalResourceQueueSchema = external_exports.object({
       port: external_exports.number().int(),
       uiPort: external_exports.union([external_exports.number().int(), external_exports.null()]).default(null).meta({ spFill: true })
-    });
+    }).describe("The ports the local message queue and its web page answer on.");
     SPInfraEstateLocalResourceStorageSchema = external_exports.object({
       port: external_exports.number().int(),
       consolePort: external_exports.union([external_exports.number().int(), external_exports.null()]).default(null).meta({ spFill: true })
-    });
+    }).describe("The ports the local object storage and its console answer on.");
     SPInfraEstateLocalResourcesSpaceSchema = external_exports.object({
       database: external_exports.union([SPInfraEstateLocalResourceDatabaseSchema, external_exports.null()]).default(null).meta({ spFill: true }),
       cache: external_exports.union([SPInfraEstateLocalResourceCacheSchema, external_exports.null()]).default(null).meta({ spFill: true }),
@@ -29967,12 +30029,12 @@ var init_index_esm = __esm({
     SPInfraEstatePlatformCloudSchema = external_exports.object({
       mtype: SPInfraEstateCloudTypeSchema,
       environments: external_exports.array(SPInfraEstateEnvironmentSchema).default(() => []).meta({ spFill: true })
-    });
+    }).describe("The cloud a platform runs on and its environments there.");
     SPInfraEstatePlatformLocalSchema = external_exports.object({
       ports: SPInfraEstateLocalPortsSchema,
       resources: SPInfraEstateLocalResourcesSchema,
       modules: external_exports.union([external_exports.record(external_exports.string(), external_exports.record(external_exports.string(), external_exports.json())), external_exports.null()]).describe("Module-interior local overrides, keyed by the declared module code \u2014 free-form, because a module's config is its own (RULE.SUPPORT.INFRA.053).").default(null).meta({ spFill: true })
-    });
+    }).describe("How a platform stands on a developer machine: its port range, engine ports and module overrides.");
     SPInfraEstatePlatformProvidersSchema = external_exports.object({
       scm: SPInfraEstatePlatformScmSchema,
       cloud: SPInfraEstatePlatformCloudSchema,
@@ -29998,7 +30060,7 @@ var init_index_esm = __esm({
       apps: SPInfraEstatePlatformAppsSchema.describe("The grant list by level \u2014 an app exists on a platform by its row here, at config level (DEC.SUPPORT.INFRA.051)."),
       modules: SPInfraEstatePlatformModulesSchema.describe("What attaches at a platform, environment or deployments step, by level."),
       artifacts: SPInfraEstateArtifactsSchema.describe("The sites and datasets its deploy copies, by level. Cost goes to the estate that lists a bundle.")
-    });
+    }).describe("The estate file of a platform: where it runs, what it stands and which apps and modules it holds.");
     SPInfraEstateLayerNounTypeSchema = external_exports.enum(["GROUND", "ORGANIZATION", "PLATFORM", "ENVIRONMENT", "DEPLOYMENTS"]).describe("The layer NOUNS the command surface speaks \u2014 what an operator types. GROUND is one, in the cloud only (Q66 A): it checks the brought things and stands the state store, and nothing else; the organization noun no longer runs it. DEPLOYMENTS is one, because the pipeline's identity alone applies it, by digest, and a person's session never does.");
     SPInfraEstateSchema = external_exports.discriminatedUnion("mtype", [SPInfraEstateSupportNodeSchema, SPInfraEstateModuleNodeSchema, SPInfraEstateOrganizationNodeSchema, SPInfraEstatePlatformNodeSchema]);
     SPInfraEstateDeploySchema = external_exports.discriminatedUnion("mtype", [SPInfraEstateDeployBranchSchema, SPInfraEstateDeployTagApprovalSchema, SPInfraEstateDeployManualSchema]);
@@ -30967,7 +31029,7 @@ var init_index_esm = __esm({
       product: external_exports.string().min(1),
       records: external_exports.array(external_exports.string()).describe("the records its pages show").default(() => []).meta({ spFill: true }),
       reads: external_exports.string().describe("who reads them")
-    });
+    }).describe("A product a design language is drawn for: the records its pages show and who reads them.");
     SPSurfaceLanguageSchema = external_exports.object({
       name: external_exports.string().min(1),
       extends: external_exports.union([external_exports.string(), external_exports.null()]).describe("The parent language: its name, such as `base`, or the https link of its `spdl.json`; null for base.").default(null).meta({ spFill: true }),
@@ -30991,8 +31053,8 @@ var init_index_esm = __esm({
     SPSurfaceLibrarySourceTypeSchema = external_exports.enum(["CONSTRUCT", "DESIGN_LIBRARY", "WEB", "NATIVE"]).describe("Where a snapshot was read from. The book, the library, the web and a native stack write one form.");
     SPSurfaceLibraryLayerTypeSchema = external_exports.enum(["CORE", "COMPONENTS", "WIDGETS", "CONTAINERS", "LAYOUTS", "APP"]).describe("The design-system layer a unit belongs to.");
     SPSurfaceLibraryPropKindTypeSchema = external_exports.enum(["choice", "state", "content", "flag"]).describe("What a prop is: a closed choice, a shared state, a content part, or a switch.");
-    SPSurfaceLibraryColorModeTypeSchema = external_exports.enum(["LIGHT", "DARK"]);
-    SPSurfaceLibraryTokenSectionTypeSchema = external_exports.enum(["ramps", "roles", "scale", "typeSteps", "theme"]);
+    SPSurfaceLibraryColorModeTypeSchema = external_exports.enum(["LIGHT", "DARK"]).describe("The color modes a library or a stack draws in.");
+    SPSurfaceLibraryTokenSectionTypeSchema = external_exports.enum(["ramps", "roles", "scale", "typeSteps", "theme"]).describe("The sections the design tokens are grouped in.");
     SPSurfaceLibraryDrawnTypeSchema = external_exports.enum(["CROSSED", "ONCE", "BOOLEAN", "MODE", "TEXT", "SWAP", "NO"]).describe("How the library draws a prop or a vocabulary, read from the unit's column.");
     SPSurfaceLibraryCaseKindTypeSchema = external_exports.enum(["ONCE", "BOOLEAN", "MODE", "TEXT", "SWAP", "WORDS", "FOCUS", "CHOICE"]).describe("What one case of a unit's sheet shows. `WORDS` is a case the column states in words alone.");
     SPSurfaceLibraryGapKindTypeSchema = external_exports.enum(["UNIT_ABSENT", "PROP_ABSENT", "VALUE_ABSENT", "VALUE_DIFFERS", "TOKEN_ABSENT", "NAME_UNMAPPED", "PAGE_CELL_MISSING", "PAGE_CELL_EXTRA", "PAGE_SET_DIFFERS", "PAGE_ORDER_DIFFERS", "SAMPLES_DIFFER", "CORE_SECTION_MISSING", "CORE_SUBSECTION_MISSING", "CORE_ROW_DIFFERS"]).describe("The kinds of a gap. The list is closed.");
@@ -31022,19 +31084,19 @@ var init_index_esm = __esm({
       defaultMode: external_exports.string(),
       modes: external_exports.array(external_exports.string()).default(() => []).meta({ spFill: true }),
       variables: external_exports.array(SPSurfaceLibraryInventoryVariableSchema).default(() => []).meta({ spFill: true })
-    });
+    }).describe("One variable collection as read from the design library, with its modes.");
     SPSurfaceLibraryInventoryTextStyleSchema = external_exports.object({
       name: external_exports.string().min(1),
       fontSize: external_exports.number(),
       lineHeight: external_exports.record(external_exports.string(), external_exports.json())
-    });
+    }).describe("One text style as read from the design library.");
     SPSurfaceLibraryInventoryEffectStyleSchema = external_exports.object({
       name: external_exports.string().min(1)
-    });
+    }).describe("One effect style as read from the design library.");
     SPSurfaceLibraryInventoryStylesSchema = external_exports.object({
       text: external_exports.array(SPSurfaceLibraryInventoryTextStyleSchema).default(() => []).meta({ spFill: true }),
       effect: external_exports.array(SPSurfaceLibraryInventoryEffectStyleSchema).default(() => []).meta({ spFill: true })
-    });
+    }).describe("The text and effect styles read from the design library.");
     SPSurfaceLibraryInventorySizingSchema = external_exports.object({
       horizontal: external_exports.array(external_exports.string()).default(() => []).meta({ spFill: true }),
       vertical: external_exports.array(external_exports.string()).default(() => []).meta({ spFill: true })
@@ -31190,7 +31252,7 @@ var init_index_esm = __esm({
       noneValue: external_exports.string().describe("The value that the library draws as none, where the stack leaves the prop unset."),
       feederRoles: external_exports.array(SPSurfaceLibraryTokenPatternRuleSchema).describe("Roles of the library that feed another role, by a pattern over the role's name.").default(() => []).meta({ spFill: true }),
       heldElsewhere: external_exports.array(SPSurfaceLibraryTokenPatternRuleSchema).describe("Tokens of the stack that the library holds under another name, or as a style.").default(() => []).meta({ spFill: true })
-    });
+    }).describe("The known differences between how the library draws and how a stack codes, so a comparison does not report them as gaps.");
     SPSurfaceLibraryNamingMapSchema = external_exports.object({
       mapVersion: external_exports.number().int(),
       files: external_exports.array(SPSurfaceLibraryNamingFileSchema).default(() => []).meta({ spFill: true }),
@@ -31213,7 +31275,7 @@ var init_index_esm = __esm({
       readFrom: external_exports.array(external_exports.string()).describe("The inventory file names, or the package and its version.").default(() => []).meta({ spFill: true }),
       version: external_exports.union([external_exports.string(), external_exports.null()]).describe("The package version for a stack, and null for the library.").default(null).meta({ spFill: true }),
       inventoryVersion: external_exports.number().int().describe("The version of the inventories the library was written from, and 0 for a stack. For a library, `level` is the lowest depth among the five and `readAt` the oldest reading.")
-    });
+    }).describe("Where a snapshot was read from, when, and how deep it goes.");
     SPSurfaceLibraryVocabularySchema = external_exports.object({
       name: external_exports.string().min(1),
       values: external_exports.array(external_exports.string()).default(() => []).meta({ spFill: true })
@@ -31223,7 +31285,7 @@ var init_index_esm = __esm({
       kind: SPSurfaceLibraryPropKindTypeSchema,
       values: external_exports.union([external_exports.array(external_exports.string()), external_exports.null()]).describe("The closed list of a choice, and null for any other kind.").default(null).meta({ spFill: true }),
       default: external_exports.json().describe("The default as the side holds it: a value, a flag, or null when the side names none.")
-    });
+    }).describe("One prop of a unit: its name, its kind, the values it offers and its default.");
     SPSurfaceLibraryUnitSchema = external_exports.object({
       name: external_exports.string().min(1),
       layer: SPSurfaceLibraryLayerTypeSchema,
@@ -31232,7 +31294,7 @@ var init_index_esm = __esm({
       shownStates: external_exports.array(external_exports.string()).default(() => []).meta({ spFill: true }),
       parts: external_exports.array(external_exports.string()).default(() => []).meta({ spFill: true }),
       drawnProps: external_exports.array(external_exports.string()).describe("Props the library draws another way than as a prop: a mode, a sizing, a frame, a text. A stack holds none.").default(() => []).meta({ spFill: true })
-    });
+    }).describe("One unit of a design system as a snapshot records it: its props, shown states and parts.");
     SPSurfaceLibraryTokensSchema = external_exports.object({
       ramps: external_exports.record(external_exports.string(), external_exports.record(external_exports.string(), external_exports.string())),
       roles: external_exports.record(external_exports.string(), external_exports.record(external_exports.string(), external_exports.string())),
@@ -31375,11 +31437,11 @@ var init_index_esm = __esm({
     SPSurfaceLibraryWebPageSubsectionSchema = external_exports.object({
       label: external_exports.string().min(1),
       cells: external_exports.array(SPSurfaceLibraryWebPageCellSchema).default(() => []).meta({ spFill: true })
-    });
+    }).describe("One labelled group of sample cells on a unit's web page.");
     SPSurfaceLibraryWebPageSectionSchema = external_exports.object({
       section: external_exports.string().min(1),
       subsections: external_exports.array(SPSurfaceLibraryWebPageSubsectionSchema).default(() => []).meta({ spFill: true })
-    });
+    }).describe("One section of a unit's web page, with its groups of samples.");
     SPSurfaceLibraryWebPageSchema = external_exports.object({
       unit: external_exports.string().min(1),
       sections: external_exports.array(SPSurfaceLibraryWebPageSectionSchema).default(() => []).meta({ spFill: true }),
@@ -31418,36 +31480,36 @@ var init_index_esm = __esm({
     });
     SPSurfaceLibraryConstructPropCrossedSchema = SPSurfaceLibraryConstructPropMorphBaseSchema.extend({
       mtype: external_exports.literal("CROSSED")
-    });
+    }).describe("A prop the library draws in every combination with the other crossed ones.");
     SPSurfaceLibraryConstructPropOnceSchema = SPSurfaceLibraryConstructPropMorphBaseSchema.extend({
       mtype: external_exports.literal("ONCE"),
       once: external_exports.array(external_exports.json()).describe("The values drawn once, one version each, in the column's order; `true` where the column names none.").default(() => []).meta({ spFill: true })
-    });
+    }).describe("A prop the library draws as one extra version for each listed value, without combining it with others.");
     SPSurfaceLibraryConstructPropModeSchema = SPSurfaceLibraryConstructPropMorphBaseSchema.extend({
       mtype: external_exports.literal("MODE"),
       collection: external_exports.string().min(1)
-    });
+    }).describe("A prop the library sets by switching a variable collection's mode.");
     SPSurfaceLibraryConstructPropBooleanSchema = SPSurfaceLibraryConstructPropMorphBaseSchema.extend({
       mtype: external_exports.literal("BOOLEAN")
     }).describe("A prop drawn once that a placed unit sets as a boolean property of the set: the column draws it `as a boolean`.");
     SPSurfaceLibraryConstructPropTextSchema = SPSurfaceLibraryConstructPropMorphBaseSchema.extend({
       mtype: external_exports.literal("TEXT")
-    });
+    }).describe("A prop the library holds as editable text.");
     SPSurfaceLibraryConstructPropSwapSchema = SPSurfaceLibraryConstructPropMorphBaseSchema.extend({
       mtype: external_exports.literal("SWAP"),
       swapUnit: external_exports.union([external_exports.string(), external_exports.null()]).describe("The unit whose instance fills it: `DSIcon` for a prop of `DSIconType`; null for any node (P5's stand-in).").default(null).meta({ spFill: true })
-    });
+    }).describe("A prop the library holds as a swappable instance.");
     SPSurfaceLibraryConstructPropNoSchema = SPSurfaceLibraryConstructPropMorphBaseSchema.extend({
       mtype: external_exports.literal("NO")
-    });
+    }).describe("A prop the library does not draw.");
     SPSurfaceLibraryConstructVocabularyMorphBaseSchema = SPSurfaceLibraryVocabularySchema.extend({});
     SPSurfaceLibraryConstructVocabularyModeSchema = SPSurfaceLibraryConstructVocabularyMorphBaseSchema.extend({
       mtype: external_exports.literal("MODE"),
       collection: external_exports.string().min(1)
-    });
+    }).describe("A list of values the library draws as the modes of one variable collection.");
     SPSurfaceLibraryConstructVocabularyCrossedSchema = SPSurfaceLibraryConstructVocabularyMorphBaseSchema.extend({
       mtype: external_exports.literal("CROSSED")
-    });
+    }).describe("A list of values the library draws as variants, in every combination.");
     SPSurfaceLibraryConstructCaseSchema = external_exports.object({
       kind: SPSurfaceLibraryCaseKindTypeSchema,
       prop: external_exports.union([external_exports.string(), external_exports.null()]).describe("The prop the case sets; null for `Mode=DARK`, for a case in words and for a case of a choice table.").default(null).meta({ spFill: true }),
@@ -31484,7 +31546,7 @@ var init_index_esm = __esm({
     SPSurfaceLibraryConstructPartSectionSchema = external_exports.object({
       section: external_exports.string().min(1),
       subsections: external_exports.array(SPSurfaceLibraryConstructPageSubsectionSchema).default(() => []).meta({ spFill: true })
-    });
+    }).describe("One section of the page that shows a unit's part.");
     SPSurfaceLibraryConstructPartPageSchema = external_exports.object({
       layout: SPSurfaceLibraryConstructPageLayoutSchema,
       sections: external_exports.array(SPSurfaceLibraryConstructPartSectionSchema).default(() => []).meta({ spFill: true })
@@ -31523,7 +31585,7 @@ var init_index_esm = __esm({
       usage: external_exports.union([SPSurfaceLibraryConstructUsageSchema, external_exports.null()]).describe("Null only for a cell that draws nothing.").default(null).meta({ spFill: true }),
       page: external_exports.union([SPSurfaceLibraryConstructPageSchema, external_exports.null()]).describe("The unit's page, the planned cells of every section; null where the unit has no samples block.").default(null).meta({ spFill: true }),
       typePages: external_exports.array(SPSurfaceLibraryConstructTypePageSchema).describe("One page for each type the block lists, from the construct's page for each type; empty for a unit with no `types`.").default(() => []).meta({ spFill: true })
-    });
+    }).describe("One unit as the library must draw it: its props, what it is for, where it is described and its states.");
     SPSurfaceLibraryConstructPointerSchema = external_exports.object({
       collection: external_exports.string().min(1),
       name: external_exports.string().min(1)
@@ -31539,13 +31601,13 @@ var init_index_esm = __esm({
       vocabulary: external_exports.string().describe("The vocabulary it draws, as the collections table writes it."),
       modes: external_exports.array(external_exports.string()).default(() => []).meta({ spFill: true }),
       variables: external_exports.array(SPSurfaceLibraryConstructVariableSchema).default(() => []).meta({ spFill: true })
-    });
+    }).describe("A variable collection the library must hold, with its modes and variables.");
     SPSurfaceLibraryConstructTextStyleSchema = external_exports.object({
       name: external_exports.string().min(1),
       size: external_exports.number(),
       weight: external_exports.number().int(),
       lineHeight: external_exports.number().describe("The line height as a multiple of the size, from the type steps' last column.")
-    });
+    }).describe("A text style the library must hold: its size, weight and line height.");
     SPSurfaceLibraryConstructFileSchema = external_exports.object({
       name: external_exports.string().min(1),
       holds: external_exports.string(),
@@ -31600,12 +31662,12 @@ var init_index_esm = __esm({
     }).describe("One difference between the library's snapshot and a stack's. In `gaps` the thing is one the library holds and the stack lacks, so `lacks` is `STACK`, or null for `VALUE_DIFFERS` and `NAME_UNMAPPED`. In `stackHoldsMore` the stack holds the thing and `lacks` is `LIBRARY`. `library` and `stack` hold what each side holds at the path, or null where it holds nothing.");
     SPSurfaceLibraryGapsLibrarySourceSchema = external_exports.object({
       readAt: external_exports.string().regex(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):([0-5]\d):([0-5]\d).(\d{3})Z$/)
-    });
+    }).describe("When the design library side of a gap report was read.");
     SPSurfaceLibraryGapsStackSourceSchema = external_exports.object({
       package: external_exports.string().min(1),
       version: external_exports.union([external_exports.string(), external_exports.null()]).default(null).meta({ spFill: true }),
       readAt: external_exports.string().regex(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):([0-5]\d):([0-5]\d).(\d{3})Z$/)
-    });
+    }).describe("The package a gap report compared against, its version and when it was read.");
     SPSurfaceLibraryGapsConstructSourceSchema = external_exports.object({
       readFrom: external_exports.array(external_exports.string()).default(() => []).meta({ spFill: true }),
       readAt: external_exports.string().regex(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):([0-5]\d):([0-5]\d).(\d{3})Z$/)
@@ -31614,7 +31676,7 @@ var init_index_esm = __esm({
       construct: SPSurfaceLibraryGapsConstructSourceSchema,
       library: SPSurfaceLibraryGapsLibrarySourceSchema,
       stack: external_exports.union([SPSurfaceLibraryGapsStackSourceSchema, external_exports.null()]).describe("Null when no package was named: the book side alone.").default(null).meta({ spFill: true })
-    });
+    }).describe("The sources a gap report was compared from, so a reader knows how fresh it is.");
     SPSurfaceLibraryGapsNotComparedSchema = external_exports.object({
       computedValues: external_exports.number().int(),
       modesTheStackSetsAtRunTime: external_exports.number().int(),
@@ -31699,7 +31761,7 @@ var init_index_esm = __esm({
       path: external_exports.string().describe("Where the unit lives: its layer and its group."),
       name: external_exports.string().min(1),
       line: external_exports.string()
-    });
+    }).describe("The title block of a captured unit page: where the unit lives, its name and what it is for.");
     SPSurfaceLibraryCapturePropSchema = external_exports.object({
       name: external_exports.string().min(1),
       drawn: SPSurfaceLibraryDrawnTypeSchema.describe("How the library draws it, from the snapshot."),
@@ -31958,410 +32020,7 @@ var init_utc2 = __esm({
   }
 });
 
-// node_modules/.pnpm/@saasplane+support-ts@file+..+..+..+..+..+..+..+Users+dhruvpatel+.saasplane+state+store_e018e53975a2892e3a134829da227e0e/node_modules/@saasplane/support-ts/chunks/engine-hHa_iu7c.esm.js
-var DEFAULT_ADDRESS_FORMAT, US_ADDRESS_FORMAT, IN_ADDRESS_FORMAT, UK_ADDRESS_FORMAT, SP_ADDRESS_FORMATS, SP_ADDRESS_COUNTRY_FORMATS, SP_NUMBER_FORMAT_INFOS, NUMBER_FORMAT_LOCALES, SPCurrencyPositionType, SP_CURRENCY_INFOS, category$1, SP_DATA_UNIT_CATEGORIES, unit, SP_DATA_UNITS, SP_DATE_FORMAT_INFOS, SPTimeDayFormatType, SP_TIME_FORMAT_INFOS, DURATION_PART_MS, DURATION_MONTHS, COUNTED, NUMERIC, DATED, DURATION_SECONDS, DatasetBumpType, ARRAY, LOG, PER_RECORD, MANY_REFUSES;
-var init_engine_hHa_iu7c_esm = __esm({
-  "node_modules/.pnpm/@saasplane+support-ts@file+..+..+..+..+..+..+..+Users+dhruvpatel+.saasplane+state+store_e018e53975a2892e3a134829da227e0e/node_modules/@saasplane/support-ts/chunks/engine-hHa_iu7c.esm.js"() {
-    init_index_esm();
-    init_index_esm();
-    init_utc2();
-    DEFAULT_ADDRESS_FORMAT = {
-      line1Label: "Address line 1",
-      line1Placeholder: "Flat / house no., building, street",
-      line2Label: "Address line 2",
-      line2Placeholder: "Area, locality (optional)",
-      cityLabel: "City",
-      cityPlaceholder: "City",
-      stateLabel: "State / Region",
-      statePlaceholder: "State / region / province",
-      stateRequired: false,
-      postalCodeLabel: "Postal code",
-      postalCodePlaceholder: "Postal / ZIP code",
-      postalCodeRequired: false,
-      postalCodePattern: null,
-      landmarkLabel: "Landmark",
-      landmarkPlaceholder: "Nearby landmark (optional)",
-      landmarkRequired: false
-    };
-    US_ADDRESS_FORMAT = {
-      ...DEFAULT_ADDRESS_FORMAT,
-      line1Placeholder: "Street address",
-      line2Placeholder: "Apartment, suite, unit, floor",
-      stateLabel: "State",
-      statePlaceholder: "State",
-      stateRequired: true,
-      postalCodeLabel: "ZIP code",
-      postalCodePlaceholder: "ZIP code",
-      postalCodeRequired: true,
-      postalCodePattern: "^\\d{5}(-\\d{4})?$"
-    };
-    IN_ADDRESS_FORMAT = {
-      ...DEFAULT_ADDRESS_FORMAT,
-      line1Placeholder: "Flat, house no., building, apartment",
-      line2Placeholder: "Area, street, sector, village",
-      cityLabel: "City / District",
-      stateLabel: "State",
-      statePlaceholder: "State",
-      stateRequired: true,
-      postalCodeLabel: "PIN code",
-      postalCodePlaceholder: "6-digit PIN code",
-      postalCodeRequired: true,
-      postalCodePattern: "^\\d{6}$",
-      landmarkPlaceholder: "e.g. Opposite City Mall"
-    };
-    UK_ADDRESS_FORMAT = {
-      ...DEFAULT_ADDRESS_FORMAT,
-      line1Placeholder: "House number and street",
-      line2Placeholder: "Flat, apartment (optional)",
-      cityLabel: "Town / City",
-      cityPlaceholder: "Town or city",
-      stateLabel: "County",
-      statePlaceholder: "County (optional)",
-      postalCodeLabel: "Postcode",
-      postalCodePlaceholder: "Postcode",
-      postalCodeRequired: true,
-      postalCodePattern: "^[A-Za-z]{1,2}\\d[A-Za-z\\d]? ?\\d[A-Za-z]{2}$"
-    };
-    SP_ADDRESS_FORMATS = {
-      [SPDataAddressFormatType.DEFAULT]: DEFAULT_ADDRESS_FORMAT,
-      [SPDataAddressFormatType.US]: US_ADDRESS_FORMAT,
-      [SPDataAddressFormatType.IN]: IN_ADDRESS_FORMAT,
-      [SPDataAddressFormatType.UK]: UK_ADDRESS_FORMAT
-    };
-    SP_ADDRESS_COUNTRY_FORMATS = {
-      [SPCountryCodeType.US]: SPDataAddressFormatType.US,
-      [SPCountryCodeType.GB]: SPDataAddressFormatType.UK,
-      [SPCountryCodeType.IN]: SPDataAddressFormatType.IN
-    };
-    SP_NUMBER_FORMAT_INFOS = {
-      [SPNumberFormatType.US_STANDARD]: {
-        thousandsSeparator: ",",
-        decimalSeparator: "."
-      },
-      [SPNumberFormatType.EUROPEAN_STANDARD]: {
-        thousandsSeparator: ".",
-        decimalSeparator: ","
-      },
-      [SPNumberFormatType.FRENCH_STANDARD]: {
-        thousandsSeparator: " ",
-        decimalSeparator: ","
-      },
-      [SPNumberFormatType.NO_SEPARATOR]: {
-        thousandsSeparator: "",
-        decimalSeparator: "."
-      },
-      [SPNumberFormatType.INDIAN_STANDARD]: {
-        thousandsSeparator: ",",
-        decimalSeparator: ".",
-        lakhGrouping: true
-      },
-      [SPNumberFormatType.SWISS_STANDARD]: {
-        thousandsSeparator: "'",
-        decimalSeparator: "."
-      }
-    };
-    NUMBER_FORMAT_LOCALES = {
-      [SPNumberFormatType.US_STANDARD]: "en-US",
-      [SPNumberFormatType.EUROPEAN_STANDARD]: "de-DE",
-      [SPNumberFormatType.FRENCH_STANDARD]: "fr-FR",
-      [SPNumberFormatType.NO_SEPARATOR]: "en-US",
-      [SPNumberFormatType.INDIAN_STANDARD]: "en-IN",
-      [SPNumberFormatType.SWISS_STANDARD]: "de-CH"
-    };
-    (function(SPCurrencyPositionType2) {
-      SPCurrencyPositionType2["PREFIX"] = "PREFIX";
-      SPCurrencyPositionType2["SUFFIX"] = "SUFFIX";
-      SPCurrencyPositionType2["PREFIX_SPACE"] = "PREFIX_SPACE";
-      SPCurrencyPositionType2["SUFFIX_SPACE"] = "SUFFIX_SPACE";
-    })(SPCurrencyPositionType || (SPCurrencyPositionType = {}));
-    SP_CURRENCY_INFOS = {
-      USD: {
-        symbol: "$",
-        position: SPCurrencyPositionType.PREFIX,
-        numberFormat: SPNumberFormatType.US_STANDARD,
-        decimals: 2
-      },
-      EUR: {
-        symbol: "\u20AC",
-        position: SPCurrencyPositionType.SUFFIX_SPACE,
-        numberFormat: SPNumberFormatType.EUROPEAN_STANDARD,
-        decimals: 2
-      },
-      GBP: {
-        symbol: "\xA3",
-        position: SPCurrencyPositionType.PREFIX,
-        numberFormat: SPNumberFormatType.US_STANDARD,
-        decimals: 2
-      },
-      INR: {
-        symbol: "\u20B9",
-        position: SPCurrencyPositionType.PREFIX,
-        numberFormat: SPNumberFormatType.US_STANDARD,
-        decimals: 2
-      },
-      JPY: {
-        symbol: "\xA5",
-        position: SPCurrencyPositionType.PREFIX,
-        numberFormat: SPNumberFormatType.US_STANDARD,
-        decimals: 0
-      },
-      CAD: {
-        symbol: "C$",
-        position: SPCurrencyPositionType.PREFIX,
-        numberFormat: SPNumberFormatType.US_STANDARD,
-        decimals: 2
-      },
-      AUD: {
-        symbol: "A$",
-        position: SPCurrencyPositionType.PREFIX,
-        numberFormat: SPNumberFormatType.US_STANDARD,
-        decimals: 2
-      },
-      CHF: {
-        symbol: "CHF",
-        position: SPCurrencyPositionType.PREFIX_SPACE,
-        numberFormat: SPNumberFormatType.FRENCH_STANDARD,
-        decimals: 2
-      },
-      CNY: {
-        symbol: "\xA5",
-        position: SPCurrencyPositionType.PREFIX,
-        numberFormat: SPNumberFormatType.US_STANDARD,
-        decimals: 2
-      },
-      BRL: {
-        symbol: "R$",
-        position: SPCurrencyPositionType.PREFIX_SPACE,
-        numberFormat: SPNumberFormatType.EUROPEAN_STANDARD,
-        decimals: 2
-      },
-      MXN: {
-        symbol: "$",
-        position: SPCurrencyPositionType.PREFIX,
-        numberFormat: SPNumberFormatType.US_STANDARD,
-        decimals: 2
-      },
-      SEK: {
-        symbol: "kr",
-        position: SPCurrencyPositionType.SUFFIX_SPACE,
-        numberFormat: SPNumberFormatType.FRENCH_STANDARD,
-        decimals: 2
-      },
-      AED: {
-        symbol: "\u062F.\u0625",
-        position: SPCurrencyPositionType.SUFFIX_SPACE,
-        numberFormat: SPNumberFormatType.US_STANDARD,
-        decimals: 2
-      },
-      SGD: {
-        symbol: "S$",
-        position: SPCurrencyPositionType.PREFIX,
-        numberFormat: SPNumberFormatType.US_STANDARD,
-        decimals: 2
-      }
-    };
-    category$1 = (code, name, baseUnit) => ({
-      code,
-      name,
-      baseUnit,
-      isActive: true
-    });
-    SP_DATA_UNIT_CATEGORIES = [
-      category$1("DATA_SIZE", "Data size", "byte"),
-      category$1("LENGTH", "Length", "meter"),
-      category$1("WEIGHT", "Weight", "gram"),
-      category$1("VOLUME", "Volume", "liter"),
-      category$1("AREA", "Area", "square-meter"),
-      category$1("TEMPERATURE", "Temperature", "celsius"),
-      category$1("SPEED", "Speed", "meter-per-second"),
-      category$1("RATIO", "Ratio", "times"),
-      category$1("ELECTRIC_CHARGE", "Electric charge", "milliampere-hour"),
-      category$1("RESOLUTION", "Resolution", "megapixel"),
-      category$1("RATING", "Rating", "star")
-    ];
-    unit = (code, name, symbol2, categoryCode, baseFactor, pattern = null, baseOffset = 0) => ({
-      code,
-      name,
-      symbol: symbol2,
-      category: categoryCode,
-      baseFactor,
-      baseOffset,
-      pattern,
-      isActive: true
-    });
-    SP_DATA_UNITS = [
-      unit("bit", "Bit", "bit", "DATA_SIZE", 1 / 8),
-      unit("byte", "Byte", "B", "DATA_SIZE", 1),
-      unit("kilobyte", "Kilobyte", "KB", "DATA_SIZE", 1e3),
-      unit("megabyte", "Megabyte", "MB", "DATA_SIZE", 1e6),
-      unit("gigabyte", "Gigabyte", "GB", "DATA_SIZE", 1e9),
-      unit("terabyte", "Terabyte", "TB", "DATA_SIZE", 1e12),
-      unit("petabyte", "Petabyte", "PB", "DATA_SIZE", 1e15),
-      unit("kibibyte", "Kibibyte", "KiB", "DATA_SIZE", 1024, "{n} KiB"),
-      unit("mebibyte", "Mebibyte", "MiB", "DATA_SIZE", 1024 ** 2, "{n} MiB"),
-      unit("gibibyte", "Gibibyte", "GiB", "DATA_SIZE", 1024 ** 3, "{n} GiB"),
-      unit("tebibyte", "Tebibyte", "TiB", "DATA_SIZE", 1024 ** 4, "{n} TiB"),
-      unit("millimeter", "Millimeter", "mm", "LENGTH", 1e-3),
-      unit("centimeter", "Centimeter", "cm", "LENGTH", 0.01),
-      unit("meter", "Meter", "m", "LENGTH", 1),
-      unit("kilometer", "Kilometer", "km", "LENGTH", 1e3),
-      unit("inch", "Inch", "in", "LENGTH", 0.0254),
-      unit("foot", "Foot", "ft", "LENGTH", 0.3048),
-      unit("yard", "Yard", "yd", "LENGTH", 0.9144),
-      unit("mile", "Mile", "mi", "LENGTH", 1609.344),
-      unit("milligram", "Milligram", "mg", "WEIGHT", 1e-3),
-      unit("gram", "Gram", "g", "WEIGHT", 1),
-      unit("kilogram", "Kilogram", "kg", "WEIGHT", 1e3),
-      unit("tonne", "Tonne", "t", "WEIGHT", 1e6, "{n} t"),
-      unit("ounce", "Ounce", "oz", "WEIGHT", 28.349523125),
-      unit("pound", "Pound", "lb", "WEIGHT", 453.59237),
-      unit("milliliter", "Milliliter", "ml", "VOLUME", 1e-3),
-      unit("liter", "Liter", "l", "VOLUME", 1),
-      unit("fluid-ounce", "Fluid ounce", "fl oz", "VOLUME", 0.0295735295625),
-      unit("gallon", "Gallon", "gal", "VOLUME", 3.785411784),
-      unit("square-meter", "Square meter", "m\xB2", "AREA", 1, "{n} m\xB2"),
-      unit("square-foot", "Square foot", "ft\xB2", "AREA", 0.09290304, "{n} ft\xB2"),
-      unit("hectare", "Hectare", "ha", "AREA", 1e4),
-      unit("acre", "Acre", "ac", "AREA", 4046.8564224),
-      unit("celsius", "Celsius", "\xB0C", "TEMPERATURE", 1),
-      unit("fahrenheit", "Fahrenheit", "\xB0F", "TEMPERATURE", 5 / 9, null, -32 * 5 / 9),
-      unit("kelvin", "Kelvin", "K", "TEMPERATURE", 1, "{n} K", -273.15),
-      unit("meter-per-second", "Meter per second", "m/s", "SPEED", 1),
-      unit("kilometer-per-hour", "Kilometer per hour", "km/h", "SPEED", 1 / 3.6),
-      unit("mile-per-hour", "Mile per hour", "mph", "SPEED", 0.44704),
-      unit("percent", "Percent", "%", "RATIO", 0.01),
-      unit("per-mille", "Per mille", "\u2030", "RATIO", 1e-3, "{n}\u2030"),
-      unit("basis-point", "Basis point", "bp", "RATIO", 1e-4, "{n} bp"),
-      unit("times", "Times", "\xD7", "RATIO", 1, "{n}\xD7"),
-      unit("milliampere-hour", "Milliampere hour", "mAh", "ELECTRIC_CHARGE", 1, "{n} mAh"),
-      unit("ampere-hour", "Ampere hour", "Ah", "ELECTRIC_CHARGE", 1e3, "{n} Ah"),
-      unit("megapixel", "Megapixel", "MP", "RESOLUTION", 1, "{n} MP"),
-      unit("star", "Star", "\u2605", "RATING", 1, "{n}\u2605")
-    ];
-    SP_DATE_FORMAT_INFOS = {
-      [SPDateFormatType.US_STANDARD]: {
-        display: "MM/DD/YYYY",
-        format: "MM/dd/yyyy"
-      },
-      [SPDateFormatType.EUROPEAN_STANDARD]: {
-        display: "DD/MM/YYYY",
-        format: "dd/MM/yyyy"
-      },
-      [SPDateFormatType.EUROPEAN_DASH]: {
-        display: "DD-MM-YYYY",
-        format: "dd-MM-yyyy"
-      },
-      [SPDateFormatType.ISO_8601]: {
-        display: "YYYY-MM-DD",
-        format: "yyyy-MM-dd"
-      },
-      [SPDateFormatType.GERMAN_STANDARD]: {
-        display: "DD.MM.YYYY",
-        format: "dd.MM.yyyy"
-      },
-      [SPDateFormatType.SHORT_MONTH]: {
-        display: "DD MMM YYYY",
-        format: "dd MMM yyyy"
-      },
-      [SPDateFormatType.FULL_MONTH]: {
-        display: "DD MMMM YYYY",
-        format: "dd MMMM yyyy"
-      },
-      [SPDateFormatType.ASIAN_STANDARD]: {
-        display: "YYYY/MM/DD",
-        format: "yyyy/MM/dd"
-      },
-      [SPDateFormatType.SHORT_MONTH_FIRST]: {
-        display: "MMM D, YYYY",
-        format: "MMM d, yyyy"
-      },
-      [SPDateFormatType.FULL_MONTH_FIRST]: {
-        display: "MMMM D, YYYY",
-        format: "MMMM d, yyyy"
-      }
-    };
-    (function(SPTimeDayFormatType2) {
-      SPTimeDayFormatType2["AM"] = "AM";
-      SPTimeDayFormatType2["PM"] = "PM";
-    })(SPTimeDayFormatType || (SPTimeDayFormatType = {}));
-    SP_TIME_FORMAT_INFOS = {
-      [SPTimeFormatType.HH_MM]: {
-        display: "HH:MM",
-        format: "HH:mm"
-      },
-      [SPTimeFormatType.HH_MM_SS]: {
-        display: "HH:MM:SS",
-        format: "HH:mm:ss"
-      },
-      [SPTimeFormatType.HH_MM_DAY_FORMAT]: {
-        display: "HH:MM AM|PM",
-        format: "hh:mm a"
-      },
-      [SPTimeFormatType.HH_MM_SS_DAY_FORMAT]: {
-        display: "HH:MM:SS AM|PM",
-        format: "hh:mm:ss a"
-      }
-    };
-    DURATION_PART_MS = [
-      { unit: SPDataDurationUnitType.WEEK, ms: 6048e5, intl: "week" },
-      { unit: SPDataDurationUnitType.DAY, ms: 864e5, intl: "day" },
-      { unit: SPDataDurationUnitType.HOUR, ms: 36e5, intl: "hour" },
-      { unit: SPDataDurationUnitType.MINUTE, ms: 6e4, intl: "minute" },
-      { unit: SPDataDurationUnitType.SECOND, ms: 1e3, intl: "second" },
-      { unit: SPDataDurationUnitType.MILLISECOND, ms: 1, intl: "millisecond" }
-    ];
-    DURATION_MONTHS = {
-      [SPDataDurationUnitType.MONTH]: 1,
-      [SPDataDurationUnitType.QUARTER]: 3,
-      [SPDataDurationUnitType.HALF_YEAR]: 6,
-      [SPDataDurationUnitType.YEAR]: 12
-    };
-    COUNTED = [
-      SPAnalyticsMetricAggregationType.COUNT,
-      SPAnalyticsMetricAggregationType.COUNT_DISTINCT,
-      SPAnalyticsMetricAggregationType.SUM,
-      SPAnalyticsMetricAggregationType.AVERAGE,
-      SPAnalyticsMetricAggregationType.MEDIAN,
-      SPAnalyticsMetricAggregationType.MIN,
-      SPAnalyticsMetricAggregationType.MAX,
-      SPAnalyticsMetricAggregationType.FIRST,
-      SPAnalyticsMetricAggregationType.LAST
-    ];
-    NUMERIC = [
-      SPDataFieldType.NUMBER,
-      SPDataFieldType.MONEY,
-      SPDataFieldType.QUANTITY,
-      SPDataFieldType.DURATION
-    ];
-    DATED = [SPDataFieldType.DATE, SPDataFieldType.DATE_TIME, SPDataFieldType.TIME];
-    DURATION_SECONDS = {
-      [SPDataDurationUnitType.MILLISECOND]: 1e-3,
-      [SPDataDurationUnitType.SECOND]: 1,
-      [SPDataDurationUnitType.MINUTE]: 60,
-      [SPDataDurationUnitType.HOUR]: 3600,
-      [SPDataDurationUnitType.DAY]: 86400,
-      [SPDataDurationUnitType.WEEK]: 604800,
-      [SPDataDurationUnitType.MONTH]: 2592e3,
-      [SPDataDurationUnitType.QUARTER]: 7776e3,
-      [SPDataDurationUnitType.HALF_YEAR]: 15552e3,
-      [SPDataDurationUnitType.YEAR]: 31536e3
-    };
-    (function(DatasetBumpType2) {
-      DatasetBumpType2["PATCH"] = "PATCH";
-      DatasetBumpType2["MINOR"] = "MINOR";
-      DatasetBumpType2["MAJOR"] = "MAJOR";
-    })(DatasetBumpType || (DatasetBumpType = {}));
-    ({ ARRAY, LOG, PER_RECORD } = SPDatasetRecordLayoutType);
-    MANY_REFUSES = [
-      SPDataFieldType.MANY,
-      SPDataFieldType.OPTION,
-      SPDataFieldType.FILE,
-      SPDataFieldType.IMAGE
-    ];
-  }
-});
-
-// node_modules/.pnpm/@saasplane+client-datasets-api-ts@file+..+..+..+..+..+..+..+Users+dhruvpatel+.saasplane_fa670c0fc3b061688f2a1e211bd31dd3/node_modules/@saasplane/client-datasets-api-ts/chunks/client.gen-CWPJu_LE.esm.js
+// node_modules/.pnpm/@saasplane+client-datasets-api-ts@34.0.0_@hey-api+openapi-ts@0.99.0_typescript@7.1.2_/node_modules/@saasplane/client-datasets-api-ts/chunks/client.gen-CWPJu_LE.esm.js
 function createSseClient({ onRequest, onSseError, onSseEvent, responseTransformer, responseValidator, sseDefaultRetryDelay, sseMaxRetryAttempts, sseMaxRetryDelay, sseSleepFn, url: url2, ...options }) {
   let lastEventId;
   const sleep = sseSleepFn ?? ((ms) => new Promise((resolve7) => setTimeout(resolve7, ms)));
@@ -32523,7 +32182,7 @@ async function setAuthParams(options) {
 }
 var jsonBodySerializer, separatorArrayExplode, separatorArrayNoExplode, separatorObjectExplode, serializeArrayParam, serializePrimitiveParam, serializeObjectParam, PATH_PARAM_RE, defaultPathSerializer, getUrl, getAuthToken, createQuerySerializer, getParseAs, checkForExistence, buildUrl, mergeConfigs, headersEntries, mergeHeaders, Interceptors, createInterceptors, defaultQuerySerializer, defaultHeaders, createConfig, createClient, client;
 var init_client_gen_CWPJu_LE_esm = __esm({
-  "node_modules/.pnpm/@saasplane+client-datasets-api-ts@file+..+..+..+..+..+..+..+Users+dhruvpatel+.saasplane_fa670c0fc3b061688f2a1e211bd31dd3/node_modules/@saasplane/client-datasets-api-ts/chunks/client.gen-CWPJu_LE.esm.js"() {
+  "node_modules/.pnpm/@saasplane+client-datasets-api-ts@34.0.0_@hey-api+openapi-ts@0.99.0_typescript@7.1.2_/node_modules/@saasplane/client-datasets-api-ts/chunks/client.gen-CWPJu_LE.esm.js"() {
     jsonBodySerializer = {
       bodySerializer: (body) => JSON.stringify(body, (_key, value) => typeof value === "bigint" ? value.toString() : value)
     };
@@ -32984,8 +32643,8 @@ var init_client_gen_CWPJu_LE_esm = __esm({
                 data = await response[parseAs]();
                 break;
               case "json": {
-                const text = await response.text();
-                data = text ? JSON.parse(text) : {};
+                const text2 = await response.text();
+                data = text2 ? JSON.parse(text2) : {};
                 break;
               }
               case "stream":
@@ -33085,10 +32744,10 @@ var init_client_gen_CWPJu_LE_esm = __esm({
   }
 });
 
-// node_modules/.pnpm/@saasplane+client-datasets-api-ts@file+..+..+..+..+..+..+..+Users+dhruvpatel+.saasplane_fa670c0fc3b061688f2a1e211bd31dd3/node_modules/@saasplane/client-datasets-api-ts/index.esm.js
-var DstActivityTargetType, DstActivityActionType, DstModeType, SPDatasetType2, SPDatasetRecordDefinitionType2, SPDatasetRecordLayoutType2, SPCountryCodeType2, SPCurrencyCodeType2, SPDataDurationUnitType2, SPSurfaceColorType2, SPSurfaceLookVariantType2, SPSurfaceMarkShapeType2, SPSurfaceHueType2, SPDataMediaVideoProviderType2, SPDataFieldTextControlType2, SPDataFieldRichTextSyntaxType2, SPDataFieldRichTextControlType2, SPDataFieldLinkDisplayType2, SPDataAddressType2, SPDataFieldAddressDisplayType2, SPDataPersonNamePartsType2, SPDataFieldNumberDisplayType2, SPDataDirectionType2, SPDataGradeBasisType2, SPDataFieldNumberControlType2, SPDataFieldQuantityDisplayType2, SPDataFieldAmountControlType2, SPDataFieldDurationDisplayType2, SPDataFieldBooleanDisplayType2, SPDataFieldBooleanControlType2, SPDataControlToggleType2, SPDataFieldDateDisplayType2, SPDataDatePrecisionType2, SPTimezoneType2, SPDataFieldOptionDisplayType2, SPDataFieldOptionControlType2, SPDataFieldOptionsControlType2, SPDataFieldFileControlType2, SPSurfaceMediaRatioType2, SPDataFieldImagesDisplayType2, SPSurfaceSizeType2, SPSurfaceArrangeBorderType2, SPSurfaceArrangeAlignType2, SPSurfaceArrangeJustifyType2, SPSurfaceSizeWidthUnitType2, SPDataFilterPlacementType2, SPDataFilterOptionControlType2, SPDataFilterOptionsControlType2, SPDataFilterNumberControlType2, SPDataFilterDateControlType2, SPDataFilterDatePresetType2, SPDataFilterBooleanControlType2, SPDataSearchPartType2, SPDataRecordActiveStateType2, SPDataSortDirectionType2, SPAnalyticsMetricAggregationType2, DstDatasetBumpType, SPDatasetVersionSourceType2, SPAccessReachType2, SPAnalyticsDimensionTimePartType2, SPAnalyticsStatTargetDisplayType2, SPAnalyticsStatChangeDisplayType2, SPSurfacePlacementMediaType2, SPSurfaceFactLabelDisplayType2, SPSurfaceTextMarkType2, SPSurfaceLookToneType2, SPSurfaceCountPlacementType2, SPSurfaceChartLineWeightType2, SPSurfaceChartPointsType2, SPSurfaceChartLineFillType2, SPSurfaceChartCrosshairType2, SPSurfaceChartTooltipType2, SPSurfaceChartDonutHoverType2, SPSurfaceChartDonutRingType2, SPSurfaceChartBarEndsType2, SPSurfaceChartGridLinesType2, SPSurfaceChartGridStrokeType2, SPSurfaceChartGridStrengthType2, SPSurfaceChartGridBandsType2, SPSurfaceChartGridMinorType2, SPSurfaceChartAxisLineType2, SPSurfaceChartLegendType2, SPChartLayerMarkType2, SPChartLayerStackType2, SPChartLayerCurveType2, SPSurfacePlacementHorizontalType2, SPChartColorByType2, SPChartPieLayoutType2, SPChartFunnelLayoutType2, SPChartHeatmapLayoutType2, SPSurfaceDataTableLayoutType2, SPSurfaceColorStrengthType2, SPSurfaceFillGradientType2, SPSurfacePlacementType2, SPSurfaceFillGradientEndType2, SPSurfaceFillGradientReachType2, SPSurfaceFillPatternType2, SPSurfaceOpacityType2, SPSurfaceBoxPartType2, SPSurfaceFactPlacementType2, SPSurfaceAlignCrossType2, SPSurfaceFactDisplayType2, SPAnalyticsBlockType2, SPChartDimensionType2, SPChartValueType2, SPAnalyticsComparisonType2, SPAppsKindAppModeType2, SPAppsKindFamilyType2, SPAppsKindRuntimeType2, SPAppsKindStackType2, SPAppsKindType2, SPAppsLabelVariableDataType2, SPAppsTestOutcomeType2, SPAppsTestTierType3, SPAppsSymbolRoleType2, SPAppsSymbolRecordKindType2, SPEnvKeyType2, SPEnvKeyValueType2, SPAppsSymbolGroupType2, SPAppsTestBehaviorStatusType2, SPAppsTestPhaseType2, SPAppsTestResultOutcomeType2, SPAppsTestRunnerKindType2, SPArtifactEntryStatusType2, SPContactChannelType2, SPContactPurposeType2, SPContactAppType2, SPContactSocialType2, SPArtifactFieldPresenceType2, SPLanguageCodeType2, SPContentBlockListMarkerType2, SPSurfacePageLevelType2, SPSurfaceQuoteSpeakerPlacementType2, SPContentBlockCalloutType2, SPContentCodeViewType2, SPContentCodeOpensOnType2, SPContentBlockCommandPlaceType2, SPSurfaceAlignHorizontalType2, SPSurfaceCaptionPlacementType2, SPSurfaceGalleryType2, SPContentDiagramType2, SPContentDiagramShape2, SPContentDiagramResource2, SPContentDiagramMotion2, SPContentBlockSurfaceSizeType2, SPSurfaceCategoryType2, SPSurfaceTabsType2, SPSurfaceNavDirectionType2, SPSurfaceFeatureItemsType2, SPSurfaceFeatureActionsPlacementType2, SPArtifactBlogPageType2, SPSurfaceColorModeType2, SPSurfaceRadiusType2, SPSurfaceMotionSpeedType2, SPSurfaceColorNeutralTemperatureType2, SPSurfaceLayoutWidthType2, SPSurfaceNavEntryLookType2, SPNumberFormatType2, SPDateFormatType2, SPTimeFormatType2, SPWeekdayType2, SPSurfaceLayoutType2, SPSiteToolActionType2, SPArtifactSiteType2, SPArtifactCategoryMediaType2, SPArtifactBundleKindType2, SPArtifactExposeType2, SPArtifactReleaseChangeType2, SPArtifactChangelogPageType2, SPArtifactCustomPageType2, SPArtifactDashboardType2, SPArtifactDataPageType2, SPArtifactDocStatusType2, SPDevExAgentLensType3, SPArtifactDocsSeatType2, SPArtifactDocsPageType2, SPArtifactGlossaryBlockType2, SPArtifactGuidePageType2, SPArtifactHelpPageType2, SPArtifactReportType2, SPArtifactRunCheckoutType2, SPArtifactInsightsPageType2, SPArtifactSurfaceTopicType2, SPArtifactSurfaceLanguagePartType2, SPArtifactSurfaceLayerType2, SPArtifactPageHeadType2, SPArtifactReportCauseType2, SPArtifactReportDeciderType2, SPDataGradeType2, SPArtifactSearchKindType2, SPArtifactSiteMenuTargetType2, SPArtifactSiteMenuPlaceType2, SPArtifactSiteSourceType2, SPArtifactSurfacePageSourceKindType2, SPArtifactSurfacePageType2, SPArtifactUrlType2, SPDevExWorkstreamArcType3, SPArtifactWorkstreamListType2, SPArtifactWorkstreamBlockQuestionsStatusType2, SPArtifactWorkstreamStripScopeType2, SPArtifactWorkstreamStageType2, SPDevExWorkstreamDeliverableKindType2, SPDevExWorkstreamChangeImpactType2, SPDevExWorkstreamChangeStatusType2, SPDevExWorkstreamReleaseStatusType2, SPDevExWorkstreamDecisionKindType2, SPDevExWorkstreamDecisionStatusType2, SPDevExWorkstreamScopeType2, SPArtifactWorkstreamBlockType2, SPDevExWorkstreamStatusType2, SPDevExWorkstreamDomainType2, SPDevExWorkstreamArcStatusType2, SPDevExWorkstreamRowKindType2, SPDevExWorkstreamRowStatusType2, SPDevExWorkstreamWorkType3, SPDevExWorkstreamQuestionStatusType2, SPDevExWorkstreamViewMadeType2, SPDevExWorkstreamCardSignType2, SPDevExWorkstreamCardAboutType2, SPDevExWorkstreamCardChangesType2, SPDevExWorkstreamSuggestionStatusType2, SPArtifactWorkstreamStatusKindType2, SPArtifactWorkstreamsPageType2, SPChartReferenceType2, SPChartType2, SPContentBlockType2, SPContentCodeOriginType2, SPDSTInsightsAudienceType2, SPDSTInsightsBuildOriginType2, SPDSTInsightsTestRunTriggerType2, SPDSTInsightsTestRunFailureType2, SPDevExStageType3, SPDSTOrganizationStageType2, SPDSTOrganizationPersonaKindType2, SPOrgNodeType2, SPOrgGoalStateType2, SPOrgGoalLevelType2, SPDSTWorkspaceKpiDirectionType2, SPDSTWorkspaceKpiIntervalType2, SPDevExWorkstreamReachType2, SPDevExWorkstreamCorrectionAnsweredByType2, SPDevExWorkstreamCorrectionScopeType2, SPDevExWorkstreamCorrectionStrengthType2, SPDevExWorkstreamOrderStatusType2, SPDevExWorkstreamStepKindType2, SPDevExWorkstreamStepStatusType2, SPDevExWorkstreamPatchKindType2, SPDevExWorkstreamPatchOperationType2, SPDevExWorkstreamSampleStatusType2, SPDSTWorkstreamsSheetOpType2, SPDSTWorkstreamsSheetEntryKindType2, SPDataAddressFormatType2, SPDataFactType2, SPDataFieldType2, SPDataFilterType2, SPDataMediaType2, SPDataNavEntryType2, SPDevExAgentFindingType2, SPDevExAgentHookVerdictType3, SPDevExAgentPanelVerdictType3, SPDevExAgentPluginType2, SPDevExAgentSkillType3, SPDevExDocType2, SPDevExDocRegionType2, SPDevExDocSeatType2, SPDevExLoopStepType2, SPDevExPluginType2, SPDevExRepoType2, SPDevExWorkspacePresenceType2, SPDevExWorkspaceTelemetryEventType3, SPDevExWorkspaceTelemetryToolType3, SPDevExWorkspaceTelemetryRowType3, SPEnvKeyGroupType2, SPEventActorType2, SPEventRecordLifecycleType2, SPGraphHoldType2, SPGraphDirectionType2, SPGraphStepRoleType2, SPGraphType2, SPHealthStatusType2, SPIAMAuthTokenUseType2, SPIAMAuthUserType2, SPInfraEstateRegistrarType2, SPInfraEstateMailType2, SPInfraEstateScmType2, SPInfraEstateCloudType2, SPInfraEstateDatabaseType2, SPInfraEstateDataRoleType2, SPInfraEstateAppGrantType2, SPInfraEstateAppFramedByType2, SPInfraEstateNamespaceType2, SPInfraEstateExposeType2, SPInfraEstateLayerType2, SPInfraEstateHostingType2, SPInfraEstateWorkloadType2, SPInfraEstateCacheType2, SPInfraEstateQueueType2, SPInfraEstateStorageType2, SPInfraEstateStorageNeedType2, SPInfraEstateAppDeploymentType2, SPInfraEstateCacheNeedType2, SPInfraEstateConfigStoreType2, SPInfraEstateDeployTriggerType2, SPInfraEstateLayerNounType2, SPInfraEstateLevelType2, SPInfraEstateProvisionModeType2, SPInfraEstateQueueNeedType2, SPInfraEstateRealizationType2, SPInfraEstateScopeType2, SPInfraEstateShippedAppKindType2, SPInfraEstateSizeType2, SPInfraEstateType2, SPLinkType2, SPMigrationContributionOutcomeType2, SPRequestSourceType2, SPSurfaceAddressViewLayoutType2, SPSurfaceAlignOrientationType2, SPSurfaceAlignVerticalType2, SPSurfaceArrangeType2, SPSurfaceButtonType2, SPSurfaceCardWidgetGroupType2, SPSurfaceGroupType2, SPSurfacePartType2, SPSurfaceHoldsType2, SPSurfaceFamilyType2, SPSurfacePersonType2, SPSurfaceUnitPartType2, SPSurfaceItemStatusType2, SPSurfaceEmphasisFillType2, SPSurfaceEmphasisFormType2, SPSurfaceColumnWidthType2, SPSurfaceComparisonRowType2, SPSurfaceDataMediumType2, SPSurfaceDataSourceStateType2, SPSurfaceDataTableSettingsActionsType2, SPSurfaceEntryControlValidationType2, SPSurfaceEntrySizeType2, SPSurfaceExampleFileLanguageType2, SPSurfaceExampleFileRoleType2, SPSurfaceFeedbackSkeletonHeightType2, SPSurfaceFeedbackSkeletonType2, SPSurfaceFeedbackTaskStateType2, SPSurfaceImagePickerModeType2, SPSurfaceInputModeType2, SPSurfaceInputOTPDigitsType2, SPSurfaceInputType2, SPSurfaceInteractionDeniedType2, SPSurfaceInteractionTriggerType2, SPSurfaceItemAfterPlacementType2, SPSurfaceLanguageReferenceStatusType2, SPSurfaceLanguageSourceType2, SPSurfaceLayoutPhonePlaceType2, SPSurfaceLibraryDrawnType2, SPSurfaceLibraryCaseKindType2, SPSurfaceLibraryColorModeType2, SPSurfaceLibraryPropKindType2, SPSurfaceLibrarySourceType2, SPSurfaceLibraryLayerType2, SPSurfaceLibraryGapKindType2, SPSurfaceLibraryGapSideType2, SPSurfaceLibraryInventoryUnitKindType2, SPSurfaceLibraryTokenSectionType2, SPSurfaceMediaIconMotionType2, SPSurfaceMotionType2, SPSurfaceNodeType2, SPSurfaceOverlayEdgeType2, SPSurfaceOverlayExtentType2, SPSurfaceTemplateHeadRoleType2, SPSurfaceTemplateMarkType2, SPSurfaceTemplateClipType2, SPSurfaceTemplatePartStatusType2, SPSurfaceTemplateBasisType2, SPSurfacePlacementSideType2, SPSurfacePlacementVerticalType2, SPSurfaceQuoteMarkPlacementType2, SPSurfaceQuoteMarkType2, SPSurfaceRadioType2, SPSurfaceScreenType2, SPSurfaceScrollArrowType2, SPSurfaceScrollDirectionType2, SPSurfaceSizeLengthType2, SPSurfaceSizeScaleType2, SPSurfaceStepperType2, SPSurfaceTextCaseType2, SPSurfaceTextFamilyType2, SPSurfaceTextPartType2, SPSurfaceTextTypographyType2, SPSurfaceTextWeightType2, SPSurfaceTimePickerIntervalType2, SPSurfaceTimePickerType2, SPSurfaceTimelineLayoutType2, SPSurfaceTimelineMarkerType2, SPSurfaceToastPlacementType2, SPSurfaceTokenValueType2, SPSurfaceTokenTierType2, SPSurfaceVideoCoverType2, SPWebHeadOpenGraphType2, SPWebHeadTwitterCardType2;
+// node_modules/.pnpm/@saasplane+client-datasets-api-ts@34.0.0_@hey-api+openapi-ts@0.99.0_typescript@7.1.2_/node_modules/@saasplane/client-datasets-api-ts/index.esm.js
+var DstActivityTargetType, DstActivityActionType, DstModeType, SPDatasetType2, SPDatasetRecordDefinitionType2, SPDatasetRecordLayoutType2, SPCountryCodeType2, SPCurrencyCodeType2, SPDataDurationUnitType2, SPSurfaceColorType2, SPSurfaceLookVariantType2, SPSurfaceMarkShapeType2, SPSurfaceHueType2, SPDataMediaVideoProviderType2, SPDataFieldTextControlType2, SPDataFieldRichTextSyntaxType2, SPDataFieldRichTextControlType2, SPDataFieldLinkDisplayType2, SPDataAddressType2, SPDataFieldAddressDisplayType2, SPDataPersonNamePartsType2, SPDataFieldNumberDisplayType2, SPDataDirectionType2, SPDataGradeBasisType2, SPDataFieldNumberControlType2, SPDataFieldQuantityDisplayType2, SPDataFieldAmountControlType2, SPDataFieldDurationDisplayType2, SPDataFieldBooleanDisplayType2, SPDataFieldBooleanControlType2, SPDataControlToggleType2, SPDataFieldDateDisplayType2, SPDataDatePrecisionType2, SPTimezoneType2, SPDataFieldOptionDisplayType2, SPDataFieldOptionControlType2, SPDataFieldOptionsControlType2, SPDataFieldFileControlType2, SPSurfaceMediaRatioType2, SPDataFieldImagesDisplayType2, SPSurfaceSizeType2, SPSurfaceArrangeBorderType2, SPSurfaceArrangeAlignType2, SPSurfaceArrangeJustifyType2, SPSurfaceSizeWidthUnitType2, SPDataFilterPlacementType2, SPDataFilterOptionControlType2, SPDataFilterOptionsControlType2, SPDataFilterNumberControlType2, SPDataFilterDateControlType2, SPDataFilterDatePresetType2, SPDataFilterBooleanControlType2, SPDataSearchPartType2, SPDataRecordActiveStateType2, SPDataSortDirectionType2, SPAnalyticsMetricAggregationType2, DstDatasetBumpType, SPDatasetVersionSourceType2, SPAccessReachType2, SPAnalyticsDimensionTimePartType2, SPAnalyticsStatTargetDisplayType2, SPAnalyticsStatChangeDisplayType2, SPSurfacePlacementMediaType2, SPSurfaceFactLabelDisplayType2, SPSurfaceTextMarkType2, SPSurfaceLookToneType2, SPSurfaceCountPlacementType2, SPSurfaceChartLineWeightType2, SPSurfaceChartPointsType2, SPSurfaceChartLineFillType2, SPSurfaceChartCrosshairType2, SPSurfaceChartTooltipType2, SPSurfaceChartDonutHoverType2, SPSurfaceChartDonutRingType2, SPSurfaceChartBarEndsType2, SPSurfaceChartGridLinesType2, SPSurfaceChartGridStrokeType2, SPSurfaceChartGridStrengthType2, SPSurfaceChartGridBandsType2, SPSurfaceChartGridMinorType2, SPSurfaceChartAxisLineType2, SPSurfaceChartLegendType2, SPChartLayerMarkType2, SPChartLayerStackType2, SPChartLayerCurveType2, SPSurfacePlacementHorizontalType2, SPChartColorByType2, SPChartPieLayoutType2, SPChartFunnelLayoutType2, SPChartHeatmapLayoutType2, SPSurfaceDataTableLayoutType2, SPSurfaceColorStrengthType2, SPSurfaceFillGradientType2, SPSurfacePlacementType2, SPSurfaceFillGradientEndType2, SPSurfaceFillGradientReachType2, SPSurfaceFillPatternType2, SPSurfaceOpacityType2, SPSurfaceBoxPartType2, SPSurfaceFactPlacementType2, SPSurfaceAlignCrossType2, SPSurfaceFactDisplayType2, SPAnalyticsBlockType2, SPChartDimensionType2, SPChartValueType2, SPAnalyticsComparisonType2, SPAppsKindAppModeType2, SPAppsKindFamilyType2, SPAppsKindRuntimeType2, SPAppsKindStackType2, SPAppsKindType2, SPAppsLabelVariableDataType2, SPAppsTestOutcomeType2, SPAppsTestTierType3, SPAppsSymbolRoleType2, SPAppsSymbolRecordKindType2, SPEnvKeyType2, SPEnvKeyValueType2, SPAppsSymbolGroupType2, SPAppsTestBehaviorStatusType2, SPAppsTestCaseStatusType2, SPAppsTestPhaseType2, SPAppsTestResultOutcomeType2, SPAppsTestRunnerKindType2, SPArtifactEntryStatusType2, SPContactChannelType2, SPContactPurposeType2, SPContactAppType2, SPContactSocialType2, SPArtifactFieldPresenceType2, SPLanguageCodeType2, SPContentBlockListMarkerType2, SPSurfacePageLevelType2, SPSurfaceQuoteSpeakerPlacementType2, SPContentBlockCalloutType2, SPContentCodeViewType2, SPContentCodeOpensOnType2, SPContentBlockCommandPlaceType2, SPSurfaceAlignHorizontalType2, SPSurfaceCaptionPlacementType2, SPSurfaceGalleryType2, SPContentDiagramType2, SPContentDiagramShape2, SPContentDiagramResource2, SPContentDiagramMotion2, SPContentBlockSurfaceSizeType2, SPSurfaceCategoryType2, SPSurfaceTabsType2, SPSurfaceNavDirectionType2, SPSurfaceFeatureItemsType2, SPSurfaceFeatureActionsPlacementType2, SPArtifactBlogPageType2, SPSurfaceColorModeType2, SPSurfaceRadiusType2, SPSurfaceMotionSpeedType2, SPSurfaceColorNeutralTemperatureType2, SPSurfaceLayoutWidthType2, SPSurfaceNavEntryLookType2, SPNumberFormatType2, SPDateFormatType2, SPTimeFormatType2, SPWeekdayType2, SPSurfaceLayoutType2, SPSiteToolActionType2, SPArtifactSiteType2, SPArtifactCategoryMediaType2, SPArtifactBundleKindType2, SPArtifactExposeType2, SPArtifactReleaseChangeType2, SPArtifactChangelogPageType2, SPArtifactCustomPageType2, SPArtifactDashboardType2, SPArtifactDataPageType2, SPArtifactDocStatusType2, SPDevExAgentLensType3, SPArtifactDocsSeatType2, SPArtifactDocsPageType2, SPArtifactGlossaryBlockType2, SPArtifactGuidePageType2, SPArtifactHelpPageType2, SPArtifactReportType2, SPArtifactRunCheckoutType2, SPArtifactInsightsPageType2, SPArtifactSurfaceTopicType2, SPArtifactSurfaceLanguagePartType2, SPArtifactSurfaceLayerType2, SPArtifactPageHeadType2, SPArtifactReportCauseType2, SPArtifactReportDeciderType2, SPDataGradeType2, SPArtifactSearchKindType2, SPArtifactSiteMenuTargetType2, SPArtifactSiteMenuPlaceType2, SPArtifactSiteSourceType2, SPArtifactSurfacePageSourceKindType2, SPArtifactSurfacePageType2, SPArtifactUrlType2, SPDevExWorkstreamArcType3, SPArtifactWorkstreamListType2, SPArtifactWorkstreamBlockQuestionsStatusType2, SPArtifactWorkstreamStripScopeType2, SPArtifactWorkstreamStageType2, SPDevExWorkstreamDeliverableKindType2, SPDevExWorkstreamChangeImpactType2, SPDevExWorkstreamChangeStatusType2, SPDevExWorkstreamReleaseStatusType2, SPDevExWorkstreamDecisionKindType2, SPDevExWorkstreamDecisionStatusType2, SPDevExWorkstreamScopeType2, SPArtifactWorkstreamBlockType2, SPDevExWorkstreamStatusType2, SPDevExWorkstreamDomainType2, SPDevExWorkstreamArcStatusType2, SPDevExWorkstreamRowKindType2, SPDevExWorkstreamRowStatusType2, SPDevExWorkstreamWorkType3, SPDevExWorkstreamQuestionStatusType2, SPDevExWorkstreamViewMadeType2, SPDevExWorkstreamCardSignType2, SPDevExWorkstreamCardAboutType2, SPDevExWorkstreamCardChangesType2, SPDevExWorkstreamSuggestionStatusType2, SPArtifactWorkstreamStatusKindType2, SPArtifactWorkstreamsPageType2, SPChartReferenceType2, SPChartType2, SPContentBlockType2, SPContentCodeOriginType2, SPDSTInsightsAudienceType2, SPDSTInsightsBuildOriginType2, SPDSTInsightsTestRunTriggerType2, SPDSTInsightsTestRunFailureType2, SPDevExStageType3, SPDSTOrganizationStageType2, SPDSTOrganizationPersonaKindType2, SPOrgNodeType2, SPOrgGoalStateType2, SPOrgGoalLevelType2, SPDSTWorkspaceKpiDirectionType2, SPDSTWorkspaceKpiIntervalType2, SPDevExWorkstreamReachType2, SPDevExWorkstreamCorrectionAnsweredByType2, SPDevExWorkstreamCorrectionScopeType2, SPDevExWorkstreamCorrectionStrengthType2, SPDevExWorkstreamOrderStatusType2, SPDevExWorkstreamStepKindType2, SPDevExWorkstreamStepStatusType2, SPDevExWorkstreamPatchKindType2, SPDevExWorkstreamPatchOperationType2, SPDevExWorkstreamSampleStatusType2, SPDSTWorkstreamsSheetOpType2, SPDSTWorkstreamsSheetEntryKindType2, SPDataAddressFormatType2, SPDataFactType2, SPDataFieldType2, SPDataFilterType2, SPDataMediaType2, SPDataNavEntryType2, SPDevExAgentFindingType2, SPDevExAgentHookVerdictType3, SPDevExAgentPanelVerdictType3, SPDevExAgentPluginType2, SPDevExAgentSkillType3, SPDevExDocType2, SPDevExDocRegionType2, SPDevExDocSeatType2, SPDevExLoopStepType2, SPDevExPluginType2, SPDevExRepoType2, SPDevExWorkspacePresenceType2, SPDevExWorkspaceTelemetryEventType3, SPDevExWorkspaceTelemetryToolType3, SPDevExWorkspaceTelemetryRowType3, SPEnvKeyGroupType2, SPEventActorType2, SPEventRecordLifecycleType2, SPGraphHoldType2, SPGraphDirectionType2, SPGraphStepRoleType2, SPGraphType2, SPHealthStatusType2, SPIAMAuthTokenUseType2, SPIAMAuthUserType2, SPInfraEstateRegistrarType2, SPInfraEstateMailType2, SPInfraEstateScmType2, SPInfraEstateCloudType2, SPInfraEstateDatabaseType2, SPInfraEstateDataRoleType2, SPInfraEstateAppGrantType2, SPInfraEstateAppFramedByType2, SPInfraEstateNamespaceType2, SPInfraEstateExposeType2, SPInfraEstateLayerType2, SPInfraEstateHostingType2, SPInfraEstateWorkloadType2, SPInfraEstateCacheType2, SPInfraEstateQueueType2, SPInfraEstateStorageType2, SPInfraEstateStorageNeedType2, SPInfraEstateAppDeploymentType2, SPInfraEstateCacheNeedType2, SPInfraEstateConfigStoreType2, SPInfraEstateDeployTriggerType2, SPInfraEstateLayerNounType2, SPInfraEstateLevelType2, SPInfraEstateProvisionModeType2, SPInfraEstateQueueNeedType2, SPInfraEstateRealizationType2, SPInfraEstateScopeType2, SPInfraEstateShippedAppKindType2, SPInfraEstateSizeType2, SPInfraEstateType2, SPLinkType2, SPMigrationContributionOutcomeType2, SPRequestSourceType2, SPSurfaceAddressViewLayoutType2, SPSurfaceAlignOrientationType2, SPSurfaceAlignVerticalType2, SPSurfaceArrangeType2, SPSurfaceButtonType2, SPSurfaceCardWidgetGroupType2, SPSurfaceGroupType2, SPSurfacePartType2, SPSurfaceHoldsType2, SPSurfaceFamilyType2, SPSurfacePersonType2, SPSurfaceUnitPartType2, SPSurfaceItemStatusType2, SPSurfaceEmphasisFillType2, SPSurfaceEmphasisFormType2, SPSurfaceColumnWidthType2, SPSurfaceComparisonRowType2, SPSurfaceDataMediumType2, SPSurfaceDataSourceStateType2, SPSurfaceDataTableSettingsActionsType2, SPSurfaceEntryControlValidationType2, SPSurfaceEntrySizeType2, SPSurfaceExampleFileLanguageType2, SPSurfaceExampleFileRoleType2, SPSurfaceFeatureMediaPhonePlacementType2, SPSurfaceFeedbackSkeletonHeightType2, SPSurfaceFeedbackSkeletonType2, SPSurfaceFeedbackTaskStateType2, SPSurfaceImagePickerModeType2, SPSurfaceInputModeType2, SPSurfaceInputOTPDigitsType2, SPSurfaceInputType2, SPSurfaceInteractionDeniedType2, SPSurfaceInteractionTriggerType2, SPSurfaceItemAfterPlacementType2, SPSurfaceLanguageReferenceStatusType2, SPSurfaceLanguageSourceType2, SPSurfaceLayoutPhonePlaceType2, SPSurfaceLibraryDrawnType2, SPSurfaceLibraryCaseKindType2, SPSurfaceLibraryColorModeType2, SPSurfaceLibraryPropKindType2, SPSurfaceLibrarySourceType2, SPSurfaceLibraryLayerType2, SPSurfaceLibraryGapKindType2, SPSurfaceLibraryGapSideType2, SPSurfaceLibraryInventoryUnitKindType2, SPSurfaceLibraryTokenSectionType2, SPSurfaceMediaIconMotionType2, SPSurfaceMotionType2, SPSurfaceNodeType2, SPSurfaceOverlayEdgeType2, SPSurfaceOverlayExtentType2, SPSurfaceTemplateHeadRoleType2, SPSurfaceTemplateMarkType2, SPSurfaceTemplateClipType2, SPSurfaceTemplatePartStatusType2, SPSurfaceTemplateBasisType2, SPSurfacePlacementSideType2, SPSurfacePlacementVerticalType2, SPSurfaceQuoteMarkPlacementType2, SPSurfaceQuoteMarkType2, SPSurfaceRadioType2, SPSurfaceScreenType2, SPSurfaceScrollArrowType2, SPSurfaceScrollDirectionType2, SPSurfaceSizeLengthType2, SPSurfaceSizeScaleType2, SPSurfaceStepperType2, SPSurfaceTextCaseType2, SPSurfaceTextFamilyType2, SPSurfaceTextPartType2, SPSurfaceTextTypographyType2, SPSurfaceTextWeightType2, SPSurfaceTimePickerIntervalType2, SPSurfaceTimePickerType2, SPSurfaceTimelineLayoutType2, SPSurfaceTimelineMarkerType2, SPSurfaceToastPlacementType2, SPSurfaceTokenValueType2, SPSurfaceTokenTierType2, SPSurfaceVideoCoverType2, SPWebHeadOpenGraphType2, SPWebHeadTwitterCardType2;
 var init_index_esm2 = __esm({
-  "node_modules/.pnpm/@saasplane+client-datasets-api-ts@file+..+..+..+..+..+..+..+Users+dhruvpatel+.saasplane_fa670c0fc3b061688f2a1e211bd31dd3/node_modules/@saasplane/client-datasets-api-ts/index.esm.js"() {
+  "node_modules/.pnpm/@saasplane+client-datasets-api-ts@34.0.0_@hey-api+openapi-ts@0.99.0_typescript@7.1.2_/node_modules/@saasplane/client-datasets-api-ts/index.esm.js"() {
     init_client_gen_CWPJu_LE_esm();
     (function(DstActivityTargetType2) {
       DstActivityTargetType2["DATASET"] = "DATASET";
@@ -34514,6 +34173,12 @@ var init_index_esm2 = __esm({
       SPAppsTestBehaviorStatusType3["FAILED"] = "FAILED";
       SPAppsTestBehaviorStatusType3["MANUAL"] = "MANUAL";
     })(SPAppsTestBehaviorStatusType2 || (SPAppsTestBehaviorStatusType2 = {}));
+    (function(SPAppsTestCaseStatusType3) {
+      SPAppsTestCaseStatusType3["PASSED"] = "PASSED";
+      SPAppsTestCaseStatusType3["FAILED"] = "FAILED";
+      SPAppsTestCaseStatusType3["SKIPPED"] = "SKIPPED";
+      SPAppsTestCaseStatusType3["FLAKY"] = "FLAKY";
+    })(SPAppsTestCaseStatusType2 || (SPAppsTestCaseStatusType2 = {}));
     (function(SPAppsTestPhaseType3) {
       SPAppsTestPhaseType3["SWEEP"] = "SWEEP";
       SPAppsTestPhaseType3["SERIALIZED"] = "SERIALIZED";
@@ -36013,6 +35678,10 @@ var init_index_esm2 = __esm({
       SPSurfaceExampleFileRoleType3["ENTRY"] = "ENTRY";
       SPSurfaceExampleFileRoleType3["DATA"] = "DATA";
     })(SPSurfaceExampleFileRoleType2 || (SPSurfaceExampleFileRoleType2 = {}));
+    (function(SPSurfaceFeatureMediaPhonePlacementType3) {
+      SPSurfaceFeatureMediaPhonePlacementType3["BEFORE_ITEMS"] = "BEFORE_ITEMS";
+      SPSurfaceFeatureMediaPhonePlacementType3["AFTER_ITEMS"] = "AFTER_ITEMS";
+    })(SPSurfaceFeatureMediaPhonePlacementType2 || (SPSurfaceFeatureMediaPhonePlacementType2 = {}));
     (function(SPSurfaceFeedbackSkeletonHeightType3) {
       SPSurfaceFeedbackSkeletonHeightType3["LINE"] = "LINE";
       SPSurfaceFeedbackSkeletonHeightType3["TITLE"] = "TITLE";
@@ -36429,30 +36098,17 @@ var init_index_esm2 = __esm({
   }
 });
 
-// node_modules/.pnpm/@saasplane+client-datasets-api-ts@file+..+..+..+..+..+..+..+Users+dhruvpatel+.saasplane_fa670c0fc3b061688f2a1e211bd31dd3/node_modules/@saasplane/client-datasets-api-ts/dst.esm.js
+// node_modules/.pnpm/@saasplane+client-datasets-api-ts@34.0.0_@hey-api+openapi-ts@0.99.0_typescript@7.1.2_/node_modules/@saasplane/client-datasets-api-ts/dst.esm.js
 var init_dst_esm = __esm({
-  "node_modules/.pnpm/@saasplane+client-datasets-api-ts@file+..+..+..+..+..+..+..+Users+dhruvpatel+.saasplane_fa670c0fc3b061688f2a1e211bd31dd3/node_modules/@saasplane/client-datasets-api-ts/dst.esm.js"() {
+  "node_modules/.pnpm/@saasplane+client-datasets-api-ts@34.0.0_@hey-api+openapi-ts@0.99.0_typescript@7.1.2_/node_modules/@saasplane/client-datasets-api-ts/dst.esm.js"() {
     init_client_gen_CWPJu_LE_esm();
   }
 });
 
-// node_modules/.pnpm/@saasplane+support-ts@file+..+..+..+..+..+..+..+Users+dhruvpatel+.saasplane+state+store_e018e53975a2892e3a134829da227e0e/node_modules/@saasplane/support-ts/chunks/SPDatasetProviderStored-BZTaNvE7.esm.js
-var init_SPDatasetProviderStored_BZTaNvE7_esm = __esm({
-  "node_modules/.pnpm/@saasplane+support-ts@file+..+..+..+..+..+..+..+Users+dhruvpatel+.saasplane+state+store_e018e53975a2892e3a134829da227e0e/node_modules/@saasplane/support-ts/chunks/SPDatasetProviderStored-BZTaNvE7.esm.js"() {
-    init_index_esm2();
-    init_dst_esm();
-    init_engine_hHa_iu7c_esm();
-  }
-});
-
-// node_modules/.pnpm/@saasplane+support-ts@file+..+..+..+..+..+..+..+Users+dhruvpatel+.saasplane+state+store_e018e53975a2892e3a134829da227e0e/node_modules/@saasplane/support-ts/index.esm.js
-var SPAppModuleOwnerType, SPAppModuleType, SPCoreErrorCategoryType, SPCoreErrorCodeType, ADDED_UP, KEY_TAGS, TAG_LINE, RULE_ID$1, RULE_ID_TICKED, RULE_TAG, RULE_ID_ONLY, collectZodIssues, resolveZodParent, prepareZodDocument, PAGE_HEAD_SCHEMAS, PAGE_HEAD_FALSE_KEYS, DOC_HEAD_SCHEMAS, PLUGIN_HEAD_SCHEMAS, DOC_REGION_SCHEMAS, SURFACE_UNIT_LAYER_CAPTIONS, ID_SOURCE, TICKED, ID_ONLY, BARE_ID, DROP, SITE_TAKES_CATEGORIES, TAKES_PICKS, PAGE_VARIANT, PAGE_MTYPE, TAKES_TAGS, TAKES_AUTHORS, SITE_ITEM_RECORDS, SITE_USUAL_PAGES, SITE_TYPE_LAYOUT, SPDatasetFindingLevelType, DATASET_FIELD_TYPES, PERSONAL_NAME_FORMS, PERSONAL_NAME_WORD_FORM_MAP, preparePersonalNameWords, PERSONAL_NAME_FORM_WORDS, PERSONAL_NAME_STRAY_WORDS, LOG_REDACTED_KEY_WORDS, LOG_REDACTED_KEY_OTP_SOURCE, SP_LOG_REDACTED_KEY_PATTERN, SPLogLevelType, SITE_FEED_TYPES, MIX_ORDER, DECIDER_WORDS, GAPS, INSIGHTS_WORK_COST_UNIT, insightsWorkMetric, SUM, COUNT_DISTINCT, MEDIAN, LAST, DERIVED2, NONE2, UP, DOWN, SPECS, InsightsTestRunsFileSchema, ARTIFACT_SEARCH_LIMIT_BYTES, SITE_BUILT_TAGS, SITE_AREA_TAGS, SITE_BUILT_AUTHORS, SITE_HAS_CATEGORY_INDEX, SURFACE_LAYER_CAPTIONS, SURFACE_DOOR_ICONS, LANGUAGE_PARTS, MODULE_GROUPS, SETTLED_ROW, IDEA_GROUPS, WORKSTREAM_DOMAIN_ORDER, STAGE_LABELS, STAGE_RANK, CHANGE_ORDER, QUESTIONS_SCOPE, ARTIFACT_PAGE_SCHEMAS, ARTIFACT_SAMPLE_PAGE_TYPES, WORK_INFO, FAMILIES, SITE_RECORD_TYPES, CARD, SPLanguageDirectionType, SP_LANGUAGE_INFOS, SurfaceLayerType, SurfaceSwitchType, STATE_VARIANT, SURFACE_FRAMES, SPValidatorValueDataType;
+// node_modules/.pnpm/@saasplane+support-ts@34.0.0_@hey-api+openapi-ts@0.99.0_typescript@7.1.2__@saasplane+support-contract-ts@34.0.0/node_modules/@saasplane/support-ts/index.esm.js
+var SPAppModuleOwnerType, SPAppModuleType, SPCoreErrorCategoryType, SPCoreErrorCodeType, ADDED_UP, KEY_TAGS, TAG_LINE, RULE_ID$1, RULE_ID_TICKED, RULE_TAG, RULE_ID_ONLY, collectZodIssues, resolveZodParent, prepareZodDocument, PAGE_HEAD_SCHEMAS, PAGE_HEAD_FALSE_KEYS, DOC_HEAD_SCHEMAS, PLUGIN_HEAD_SCHEMAS, DOC_REGION_SCHEMAS, SURFACE_UNIT_LAYER_CAPTIONS, ID_SOURCE, TICKED, ID_ONLY, BARE_ID, DROP, SITE_TAKES_CATEGORIES, TAKES_PICKS, PAGE_VARIANT, PAGE_MTYPE, TAKES_TAGS, TAKES_AUTHORS, SITE_ITEM_RECORDS, SITE_USUAL_PAGES, SITE_TYPE_LAYOUT, SPDatasetFindingLevelType, DATASET_FIELD_TYPES, PERSONAL_NAME_FORMS, PERSONAL_NAME_WORD_FORM_MAP, preparePersonalNameWords, PERSONAL_NAME_FORM_WORDS, PERSONAL_NAME_STRAY_WORDS, LOG_REDACTED_KEY_WORDS, LOG_REDACTED_KEY_OTP_SOURCE, SP_LOG_REDACTED_KEY_PATTERN, SPLogLevelType, SITE_FEED_TYPES, MIX_ORDER, DECIDER_WORDS, GAPS, REPORT_MEASURES, INSIGHTS_WORK_COST_UNIT, insightsWorkMetric, SUM, COUNT_DISTINCT, MEDIAN, LAST, DERIVED2, NONE2, UP, DOWN, SPECS, InsightsTestRunsFileSchema, InsightsReportDetailSchema, ARTIFACT_SEARCH_LIMIT_BYTES, SITE_BUILT_TAGS, SITE_AREA_TAGS, SITE_BUILT_AUTHORS, SITE_HAS_CATEGORY_INDEX, node2, words, text, column, row, grid, stack, card, COLORS, brandColors, TYPES, brandType, brandControls, graphNode, graphLink, drawingGraph, LINES, WEIGHTS, lineImage, drawingLines, motionPointer, motionOpen, motionWait, motionArrive, voicePair, voiceActions, voiceHeadlines, sample, SURFACE_LANGUAGE_SAMPLES, SURFACE_LAYER_CAPTIONS, prepareTreeText, SURFACE_LANGUAGE_STRIP, SURFACE_DOOR_ICONS, LANGUAGE_PARTS, MODULE_GROUPS, SETTLED_ROW, IDEA_GROUPS, WORKSTREAM_DOMAIN_ORDER, STAGE_LABELS, STAGE_RANK, CHANGE_ORDER, QUESTIONS_SCOPE, ARTIFACT_PAGE_SCHEMAS, ARTIFACT_SAMPLE_PAGE_TYPES, WORK_INFO, FAMILIES, SITE_RECORD_TYPES, CARD, SPLanguageDirectionType, SP_LANGUAGE_INFOS, SurfaceLayerType, SurfaceSwitchType, STATE_VARIANT, SURFACE_FRAMES, SPValidatorValueDataType;
 var init_index_esm3 = __esm({
-  "node_modules/.pnpm/@saasplane+support-ts@file+..+..+..+..+..+..+..+Users+dhruvpatel+.saasplane+state+store_e018e53975a2892e3a134829da227e0e/node_modules/@saasplane/support-ts/index.esm.js"() {
-    init_engine_hHa_iu7c_esm();
-    init_engine_hHa_iu7c_esm();
-    init_SPDatasetProviderStored_BZTaNvE7_esm();
-    init_SPDatasetProviderStored_BZTaNvE7_esm();
+  "node_modules/.pnpm/@saasplane+support-ts@34.0.0_@hey-api+openapi-ts@0.99.0_typescript@7.1.2__@saasplane+support-contract-ts@34.0.0/node_modules/@saasplane/support-ts/index.esm.js"() {
     init_index_esm();
     init_zod();
     init_utc2();
@@ -36525,14 +36181,14 @@ var init_index_esm3 = __esm({
       return all;
     };
     resolveZodParent = (root2, path) => {
-      let node2 = root2;
+      let node3 = root2;
       for (const segment of path.slice(0, -1)) {
-        if (node2 === null || typeof node2 !== "object") {
+        if (node3 === null || typeof node3 !== "object") {
           return null;
         }
-        node2 = node2[segment];
+        node3 = node3[segment];
       }
-      return node2 !== null && typeof node2 === "object" && !Array.isArray(node2) ? node2 : null;
+      return node3 !== null && typeof node3 === "object" && !Array.isArray(node3) ? node3 : null;
     };
     prepareZodDocument = (input2, schema, depth = 0) => {
       const result = schema.safeParse(input2);
@@ -36777,6 +36433,40 @@ var init_index_esm3 = __esm({
         { metric: "NOT_PROVED", cause: "Not proved: no passing test at its own level", unit: "behaviour", state: "WARN" }
       ]
     };
+    REPORT_MEASURES = {
+      PASS: { label: "Passed", hue: SPSurfaceHueType.GREEN },
+      PASSED: { label: "Passed", hue: SPSurfaceHueType.GREEN },
+      WARN: { label: "Warned", hue: SPSurfaceHueType.GOLD },
+      FAIL: { label: "Failed", hue: SPSurfaceHueType.RED },
+      FAILED: { label: "Failed", hue: SPSurfaceHueType.RED },
+      PROVED: { label: "Proved", hue: SPSurfaceHueType.GREEN },
+      NOT_PROVED: { label: "Not proved", hue: SPSurfaceHueType.GOLD },
+      BUILT: { label: "Built", hue: SPSurfaceHueType.BLUE },
+      NOT_BUILT: { label: "Not built", hue: SPSurfaceHueType.SAND },
+      WRITTEN: { label: "Written", hue: SPSurfaceHueType.INDIGO },
+      NOT_WRITTEN: { label: "Not written", hue: SPSurfaceHueType.SLATE },
+      DONE: { label: "Done", hue: SPSurfaceHueType.GREEN },
+      IMPLEMENTING: { label: "Implementing", hue: SPSurfaceHueType.BLUE },
+      PLANNING: { label: "Planning", hue: SPSurfaceHueType.GOLD },
+      PLANNED: { label: "Planned", hue: SPSurfaceHueType.SAND },
+      PENDING: { label: "Pending", hue: SPSurfaceHueType.GOLD },
+      NO_STATUS: { label: "No status", hue: SPSurfaceHueType.SLATE },
+      CHECKS: { label: "Checks", hue: null },
+      PAGES: { label: "Pages", hue: null },
+      TOPICS: { label: "Topics", hue: null },
+      TOPICS_DONE: { label: "Topics done", hue: null },
+      FOLDERS: { label: "Folders", hue: null },
+      FOLDERS_COMPLETE: { label: "Folders complete", hue: null },
+      APPS: { label: "Apps", hue: null },
+      APPS_CLEAN: { label: "Apps clean", hue: null },
+      PACKAGES: { label: "Packages", hue: null },
+      PACKAGES_CLEAN: { label: "Packages clean", hue: null },
+      PLUGINS: { label: "Plugins", hue: null },
+      PLUGINS_CURRENT: { label: "Plugins current", hue: null },
+      FINDINGS: { label: "Findings", hue: null },
+      COUNT: { label: "Count", hue: null },
+      RUNS: { label: "Runs", hue: null }
+    };
     INSIGHTS_WORK_COST_UNIT = "USD";
     insightsWorkMetric = {
       UNDER_WAY: "DVX.WORK.UNDER_WAY",
@@ -36885,6 +36575,7 @@ var init_index_esm3 = __esm({
       }
     ];
     InsightsTestRunsFileSchema = external_exports.object({ runs: external_exports.array(SPDSTInsightsTestRunSchema) });
+    InsightsReportDetailSchema = external_exports.object({ id: external_exports.string(), records: external_exports.array(SPArtifactReportRecordSchema) });
     ARTIFACT_SEARCH_LIMIT_BYTES = 150 * 1024;
     SITE_BUILT_TAGS = [SPArtifactSiteType.HELP, SPArtifactSiteType.BLOG];
     SITE_AREA_TAGS = [SPArtifactSiteType.CHANGELOG];
@@ -36895,11 +36586,297 @@ var init_index_esm3 = __esm({
       SPArtifactSiteType.HELP,
       SPArtifactSiteType.BLOG
     ];
+    node2 = (unit, props = {}, children = []) => ({
+      unit,
+      props,
+      children
+    });
+    words = (text2) => node2("TEXT", { text: text2 });
+    text = (typography, value, tone) => node2("DSText", { typography, ...tone === void 0 ? {} : { tone } }, [words(value)]);
+    column = (children, gap = "MD") => node2("COLUMN", { gap }, children);
+    row = (children, gap = "MD") => node2("ROW", { gap }, children);
+    grid = (desktop, children) => node2("GRID", { gap: "MD", columns: { desktop, tablet: Math.min(desktop, 2), mobile: 1 } }, children);
+    stack = (children) => grid(1, children);
+    card = (children) => node2("DSCard", { size: "MD", fullHeight: true }, [stack(children)]);
+    COLORS = [
+      ["PRIMARY", "Primary", "The one main action, a link, what is chosen"],
+      ["DEFAULT", "Neutral", "Everything that is not a state"],
+      ["INFO", "Info", "Something worth knowing"],
+      ["SUCCESS", "Success", "It worked, or it is healthy"],
+      ["WARNING", "Warning", "Look before you go on"],
+      ["ERROR", "Error", "It failed, or it cannot be undone"]
+    ];
+    brandColors = grid(3, COLORS.map(([color, name, use]) => card([
+      row([
+        node2("DSBadge", { label: name, color, variant: "SOLID" }),
+        node2("DSBadge", { label: name, color, variant: "SUBTLE" }),
+        node2("DSBadge", { label: name, color, variant: "OUTLINE" })
+      ], "SM"),
+      text("CONTENT_SM", use, "MUTED")
+    ])));
+    TYPES = [
+      ["HEADING_XL", "The name of a page", "Heading, extra large"],
+      ["HEADING_MD", "The name of a section", "Heading, medium"],
+      ["TITLE_MD", "The name of a card or a field", "Title, medium"],
+      ["CONTENT_MD", "The words a person reads, at the size they read them.", "Content, medium"],
+      ["CONTENT_SM", "A fact under a name, or a line of help.", "Content, small"]
+    ];
+    brandType = column(TYPES.map(([typography, sample2, name]) => column([text(typography, sample2), text("CONTENT_SM", name, "MUTED")], "XS")), "LG");
+    brandControls = stack([
+      row([
+        node2("DSButton", { label: "Save changes", variant: "SOLID", color: "PRIMARY" }),
+        node2("DSButton", { label: "Preview", variant: "OUTLINE" }),
+        node2("DSButton", { label: "Cancel", variant: "QUIET" })
+      ]),
+      grid(2, [
+        node2("DSInput", { placeholder: "Course title", valueLink: { value: "" } }),
+        node2("DSSwitch", { label: "Show on the public page", valueLink: { value: true } })
+      ]),
+      node2("DSAlert", { color: "INFO", text: "Learners see a change as soon as you save it." })
+    ]);
+    graphNode = (code, label, icon, role) => ({
+      code,
+      label,
+      description: null,
+      look: icon === null ? null : { color: null, customColor: null, variant: null, shape: null, startIcon: icon, endIcon: null, hue: null },
+      media: null,
+      isActive: true,
+      parentCode: null,
+      data: null,
+      type: null,
+      tag: null,
+      href: null,
+      role
+    });
+    graphLink = (from, to, label, isDashed) => ({
+      from,
+      to,
+      label,
+      isDashed
+    });
+    drawingGraph = node2("DSGraph", {
+      graph: {
+        mtype: "FLOW",
+        title: "Booking a seat",
+        caption: "A solid line is a step forward; a dashed line is the reply.",
+        types: [],
+        direction: "RIGHT",
+        nodes: [
+          graphNode("learner", "Learner", null, "START"),
+          graphNode("course", "Course page", "book-open", "STEP"),
+          graphNode("payment", "Payment", "credit-card", "STEP"),
+          graphNode("seat", "Seat booked", null, "END")
+        ],
+        links: [
+          graphLink("learner", "course", "chooses", false),
+          graphLink("course", "payment", "books", false),
+          graphLink("payment", "seat", null, false),
+          graphLink("payment", "course", "declined", true)
+        ]
+      }
+    });
+    LINES = [
+      ["solid", "Solid: an edge or a wire"],
+      ["dashed", "Dashed: a reply, an inactive unit, a slot to fill"],
+      ["dotted", "Dotted: a guide or a boundary"]
+    ];
+    WEIGHTS = [
+      [0.75, "Detail, 0.75: the small marks inside a shape"],
+      [1, "Line, 1: every edge"],
+      [1.25, "Focus, 1.25: the one thing to look at"]
+    ];
+    lineImage = (width, style) => {
+      const dash = style === "dashed" ? " stroke-dasharray='8 6'" : style === "dotted" ? " stroke-dasharray='1 6' stroke-linecap='round'" : "";
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='320' height='16' viewBox='0 0 320 16'><line x1='2' y1='8' x2='318' y2='8' stroke='#8b93a1' stroke-width='${width}'${dash}/></svg>`;
+      return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+    };
+    drawingLines = grid(2, [
+      card([
+        text("TITLE_MD", "Three line styles"),
+        ...LINES.map(([style, use]) => column([
+          node2("DSImage", { url: lineImage(1.25, style), alt: use, ratio: "ORIGINAL", widthStep: "NONE" }),
+          text("CONTENT_SM", use, "MUTED")
+        ], "XS"))
+      ]),
+      card([
+        text("TITLE_MD", "Three line weights"),
+        ...WEIGHTS.map(([width, use]) => column([
+          node2("DSImage", { url: lineImage(width, "solid"), alt: use, ratio: "ORIGINAL", widthStep: "NONE" }),
+          text("CONTENT_SM", use, "MUTED")
+        ], "XS"))
+      ])
+    ]);
+    motionPointer = grid(3, [
+      node2("DSItemCard", {
+        card: { anchor: { href: "#course" }, fullHeight: true, look: { isBordered: true } },
+        item: { title: "A card that opens", description: "Move the pointer over it: the whole card lights as one." }
+      }),
+      card([
+        text("TITLE_MD", "An arrow that leads on"),
+        row([
+          node2("DSButton", {
+            label: "Continue",
+            variant: "SOLID",
+            color: "PRIMARY",
+            endIcon: "ARROW_RIGHT",
+            anchor: { href: "#next" }
+          })
+        ]),
+        text("CONTENT_SM", "The arrow moves only while the button is held or hovered.", "MUTED")
+      ]),
+      card([
+        text("TITLE_MD", "A note that appears"),
+        row([
+          node2("DSTooltip", { title: "Seats are held for ten minutes" }, [
+            node2("DSButton", { label: "Why is this seat held?", variant: "OUTLINE" })
+          ])
+        ]),
+        text("CONTENT_SM", "The note fades in beside its button, and nothing else on the page moves.", "MUTED")
+      ])
+    ]);
+    motionOpen = node2("DSAccordionGroup", {
+      isBordered: true,
+      options: [
+        {
+          key: "a",
+          header: "Open me",
+          content: "The section grows to its height, and what is under it moves down once.",
+          isExpanded: false
+        },
+        {
+          key: "b",
+          header: "Then me",
+          content: "The same speed every time, so a page feels like one thing.",
+          isExpanded: false
+        }
+      ]
+    });
+    motionWait = grid(3, [
+      card([text("TITLE_MD", "A page that is loading"), node2("DSSkeleton", { type: "LIST", count: 3 })]),
+      card([text("TITLE_MD", "A short wait"), row([node2("DSSpinner", {})])]),
+      card([
+        text("TITLE_MD", "Work with a known end"),
+        node2("DSProgress", { value: 3, max: 5, size: "SM" }),
+        text("CONTENT_SM", "3 of 5 lessons uploaded", "MUTED")
+      ])
+    ]);
+    motionArrive = node2("DSFeature", {
+      pageLevel: "CONTAINER",
+      title: "A section arrives once",
+      description: "Its words come first and its points follow, the first time it is seen. Reload the page to see it again.",
+      reveal: { text: "RISE", media: "RISE", items: "RISE" },
+      items: {
+        type: "GRID",
+        gridColumns: { desktop: 3, tablet: 3, mobile: 1 },
+        nodes: [
+          { key: "a", title: "First", description: "Rises into its place." },
+          { key: "b", title: "Second", description: "Follows a moment later." },
+          { key: "c", title: "Third", description: "And then all is still." }
+        ]
+      }
+    });
+    voicePair = (rule, say, never2) => stack([
+      text("TITLE_MD", rule),
+      grid(2, [
+        card([row([node2("DSBadge", { label: "Write", color: "SUCCESS", variant: "SUBTLE" })]), say]),
+        card([row([node2("DSBadge", { label: "Never", color: "ERROR", variant: "SUBTLE" })]), never2])
+      ])
+    ]);
+    voiceActions = stack([
+      voicePair("A button says what happens next", row([node2("DSButton", { label: "Publish course", variant: "SOLID", color: "PRIMARY" })]), row([node2("DSButton", { label: "Submit", variant: "SOLID", color: "PRIMARY" })])),
+      voicePair("A failure says what to do about it", node2("DSAlert", { color: "ERROR", text: "The card was declined. Try another card, or ask your bank." }), node2("DSAlert", { color: "ERROR", text: "An error occurred. Contact support." })),
+      voicePair("An empty page says how it fills", node2("DSEmpty", {
+        title: "No courses yet",
+        description: "Make your first course, and it shows here.",
+        icon: "BOOK_OPEN",
+        bordered: false
+      }), node2("DSEmpty", { title: "No data", description: "null", icon: "BOOK_OPEN", bordered: false }))
+    ]);
+    voiceHeadlines = stack([
+      voicePair("A headline makes one claim the reader would repeat", column([
+        text("HEADING_MD", "Teach what you know"),
+        text("CONTENT_MD", "Put a course online this week, and keep what your learners pay.", "MUTED")
+      ], "XS"), column([
+        text("HEADING_MD", "Welcome To Our Platform"),
+        text("CONTENT_MD", "A next-generation solution for all your learning needs.", "MUTED")
+      ], "XS")),
+      voicePair("A fact is one the product can show today", text("CONTENT_MD", "Payouts reach your bank every Friday."), text("CONTENT_MD", "Instant payouts, coming soon."))
+    ]);
+    sample = (key, title, description, section, isByCategory = false) => ({
+      key,
+      title,
+      description,
+      sections: [section],
+      isByCategory
+    });
+    SURFACE_LANGUAGE_SAMPLES = {
+      BRAND: [
+        sample("colors", "Colours", "Each colour has one meaning, in three strengths. The app\u2019s theme sets the shade.", brandColors, true),
+        sample("type", "Type", "Five sizes carry a page, from its name to the smallest fact.", brandType, true),
+        sample("controls", "On real controls", "The colours and the type together, as a person meets them.", brandControls, true)
+      ],
+      DRAWING: [
+        sample("diagram", "A diagram", "Boxes on one grid, wires that meet an edge at its middle, and words clear of every line.", drawingGraph),
+        sample("lines", "The lines", "Every drawing is made from these, and no line is faded.", drawingLines)
+      ],
+      MOTION: [
+        sample("pointer", "Under the pointer", "Move the pointer over each, or press it.", motionPointer),
+        sample("open", "Opening and closing", "Press a line to open it.", motionOpen),
+        sample("wait", "While waiting", "A wait shows the shape of what is coming, or how far it has got.", motionWait),
+        sample("arrive", "Arriving once", "For a person who asked for less motion, everything stands still.", motionArrive)
+      ],
+      VOICE: [
+        sample("headlines", "Headlines and claims", "The same place on a page, written well and written badly.", voiceHeadlines),
+        sample("actions", "At the moment", "The words a person reads as they act: a button, a failure and an empty page.", voiceActions)
+      ]
+    };
     SURFACE_LAYER_CAPTIONS = {
       LANGUAGE: "Design language",
       MODULES: "Modules",
       APPS: "Apps"
     };
+    prepareTreeText = (text2) => ({ unit: "TEXT", props: { text: text2 }, children: [] });
+    SURFACE_LANGUAGE_STRIP = [
+      {
+        unit: "COLUMN",
+        props: { gap: "MD" },
+        children: [
+          { unit: "DSText", props: { typography: "HEADING_XL" }, children: [prepareTreeText("A heading")] },
+          {
+            unit: "DSText",
+            props: { typography: "CONTENT_MD" },
+            children: [prepareTreeText("Body text, set in the language.")]
+          },
+          {
+            unit: "ROW",
+            props: { gap: "MD" },
+            children: [
+              { unit: "DSButton", props: { label: "Filled", variant: "SOLID" }, children: [] },
+              { unit: "DSButton", props: { label: "Quiet", variant: "QUIET" }, children: [] }
+            ]
+          }
+        ]
+      },
+      { unit: "DSInput", props: { placeholder: "A field", valueLink: { value: "" } }, children: [] },
+      {
+        unit: "DSTable",
+        props: {},
+        children: [
+          {
+            unit: "DSTable.Body",
+            props: {},
+            children: [
+              {
+                unit: "DSTable.Row",
+                props: {},
+                children: [{ unit: "DSTable.DCell", props: {}, children: [prepareTreeText("A table row")] }]
+              }
+            ]
+          }
+        ]
+      },
+      { unit: "DSCard", props: { size: "MD" }, children: [prepareTreeText("A card")] }
+    ];
     SURFACE_DOOR_ICONS = {
       [SURFACE_LAYER_CAPTIONS.LANGUAGE]: "PALETTE",
       [SURFACE_LAYER_CAPTIONS.MODULES]: "PLUG",
@@ -37204,7 +37181,7 @@ var WORKSTREAMS = "workstreams";
 var DEVEX_WORKSTREAMS = `${DEVEX}/${WORKSTREAMS}`;
 var SESSIONS = "sessions";
 var WORKSTREAM_STATES = ["open", "backlog", "closed"];
-var escape = (text) => text.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+var escape = (text2) => text2.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
 var STATE_GROUP = `(?:${WORKSTREAM_STATES.join("|")})`;
 function workstreamPrefixSource(legacy = false) {
   const container = legacy ? `(?:${WORKSTREAMS}|${SESSIONS})` : WORKSTREAMS;
@@ -37942,18 +37919,18 @@ function checkTypesAgainstStates(data, nodes) {
     const at = type.indexOf(".");
     if (at < 0) continue;
     const code = type.slice(0, at), state = type.slice(at + 1);
-    const node2 = nodes.find((one) => one.code === code && (one.kind ?? "").startsWith("MODULE"));
-    if (!node2) {
+    const node3 = nodes.find((one) => one.code === code && (one.kind ?? "").startsWith("MODULE"));
+    if (!node3) {
       problems.push(`types.json: ${type} is awaiting contract: no node of the code ${code} is installed`);
       continue;
     }
-    const symbols = [join5(node2.root, "generated", "spn.apps.symbols.json"), join5(node2.root, "dist", "generated", "spn.apps.symbols.json")].find(existsSync3);
+    const symbols = [join5(node3.root, "generated", "spn.apps.symbols.json"), join5(node3.root, "dist", "generated", "spn.apps.symbols.json")].find(existsSync3);
     if (!symbols) {
-      problems.push(`types.json: ${type}: the module ${node2.name} is not built, so its states cannot be read`);
+      problems.push(`types.json: ${type}: the module ${node3.name} is not built, so its states cannot be read`);
       continue;
     }
-    const text = readFileSync2(symbols, "utf8");
-    if (!new RegExp(`"(name|symbol)"\\s*:\\s*"${state}"`).test(text)) problems.push(`types.json: ${type} is awaiting contract: ${node2.name} holds no state ${state}`);
+    const text2 = readFileSync2(symbols, "utf8");
+    if (!new RegExp(`"(name|symbol)"\\s*:\\s*"${state}"`).test(text2)) problems.push(`types.json: ${type} is awaiting contract: ${node3.name} holds no state ${state}`);
   }
   return problems;
 }
@@ -38008,10 +37985,10 @@ var heading = (key) => key.charAt(0).toUpperCase() + key.slice(1).replace(/([A-Z
 var cell = (value) => String(value ?? "").replace(/\|/g, "\\|").replace(/\n/g, " ");
 function tableOf(rows) {
   const columns = Object.keys(rows[0] ?? {});
-  return [`| ${columns.map(heading).join(" | ")} |`, `| ${columns.map(() => "---").join(" | ")} |`, ...rows.map((row) => `| ${columns.map((column) => cell(row[column])).join(" | ")} |`)].join("\n");
+  return [`| ${columns.map(heading).join(" | ")} |`, `| ${columns.map(() => "---").join(" | ")} |`, ...rows.map((row2) => `| ${columns.map((column2) => cell(row2[column2])).join(" | ")} |`)].join("\n");
 }
-function languageOf(text) {
-  for (const match of text.matchAll(/^```json[^\n]*\n([\s\S]*?)^```/gm)) {
+function languageOf(text2) {
+  for (const match of text2.matchAll(/^```json[^\n]*\n([\s\S]*?)^```/gm)) {
     try {
       const parsed = JSON.parse(match[1]);
       if (parsed && typeof parsed === "object" && parsed.language && typeof parsed.language === "object") return parsed.language;
@@ -38026,8 +38003,8 @@ function rowsOfId(language, id) {
   const rows = group && typeof group === "object" && !Array.isArray(group) ? group[camel(subsection)] : void 0;
   return Array.isArray(rows) ? rows : void 0;
 }
-function rowsFor(language, key, words = "") {
-  const candidates = key.includes(".") ? [key, words] : [key];
+function rowsFor(language, key, words2 = "") {
+  const candidates = key.includes(".") ? [key, words2] : [key];
   for (const candidate of candidates) {
     const rows = candidate.includes(".") ? rowsOfId(language, candidate) : language[candidate];
     if (Array.isArray(rows) && rows.length) return { rows, key: candidate };
@@ -38066,17 +38043,17 @@ function pointerParts(source) {
     for (let next = at + 1; next < lines.length && !PART_MARKER.test(lines[next]) && !/^#{1,6}\s/.test(lines[next]); next += 1) {
       if (lines[next].trim()) body.push(lines[next].trim());
     }
-    const words = body.filter((line) => !/^<!--[\s\S]*-->$/.test(line)).join(" ");
-    if (words && words.length <= 160 && !/[|`]|^[-*]\s/.test(words) && POINTER.test(words)) found.push(marker[1]);
+    const words2 = body.filter((line) => !/^<!--[\s\S]*-->$/.test(line)).join(" ");
+    if (words2 && words2.length <= 160 && !/[|`]|^[-*]\s/.test(words2) && POINTER.test(words2)) found.push(marker[1]);
   }
   return found;
 }
 
 // packages/plugin-spn-surface/src/scripts/commands/language/_tables.ts
 function runTables(args) {
-  const words = readWords(args, { construct: VALUE });
-  const app = onePath(scopeOf(words.paths, REQUIRED));
-  const construct = words.value("construct") ?? constructOf(app);
+  const words2 = readWords(args, { construct: VALUE });
+  const app = onePath(scopeOf(words2.paths, REQUIRED));
+  const construct = words2.value("construct") ?? constructOf(app);
   if (!construct) throw new UsageFault(`found no ${CONSTRUCT_WORDS} above ${app}; name it with \`--construct <construct.md>\`.`);
   const source = readFileSync3(construct, "utf8");
   const language = languageOf(source);
@@ -38167,10 +38144,10 @@ function resolveLanguage(name, book, nodes) {
   const own2 = book ? findLanguage(name, book, void 0) : null;
   steps.push(`own: ${book ? join8(book, LANGUAGES, name) : "no repository"}${own2 ? " \u2014 found" : " \u2014 none"}`);
   if (own2) return { found: own2.folder, steps };
-  for (const node2 of nodes.filter((one) => !one.own)) {
-    for (const folder of [join8(node2.root, "surface", "languages", name), join8(node2.root, "dist", "surface", "languages", name)]) {
+  for (const node3 of nodes.filter((one) => !one.own)) {
+    for (const folder of [join8(node3.root, "surface", "languages", name), join8(node3.root, "dist", "surface", "languages", name)]) {
       if (existsSync6(join8(folder, SPEC_FILE))) {
-        steps.push(`installed: ${node2.name}@${node2.version ?? "\u2014"} \u2014 found`);
+        steps.push(`installed: ${node3.name}@${node3.version ?? "\u2014"} \u2014 found`);
         return { found: folder, steps };
       }
     }
@@ -38193,14 +38170,14 @@ var describe3 = "Check a design language's whole folder against the contract: it
 var usage = "<language> [--book <folder>] [--spec <file>] [--catalogue <folder>] [--icons <file>] | <app> --construct <construct.md>";
 async function run(args) {
   if (args.includes("--construct")) return runTables(args);
-  const words = readWords(args, { book: VALUE, spec: VALUE, catalogue: VALUE, icons: VALUE });
-  if (words.paths.length !== 1 || !/^[a-z][a-z0-9-]*$/.test(words.paths[0])) throw new UsageFault("takes one language, by its name, such as `base`.");
-  const name = words.paths[0];
-  const book = words.value("book") ? resolve6(words.value("book")) : bookFrom(process.cwd());
-  const found = findLanguage(name, book, words.value("spec"));
+  const words2 = readWords(args, { book: VALUE, spec: VALUE, catalogue: VALUE, icons: VALUE });
+  if (words2.paths.length !== 1 || !/^[a-z][a-z0-9-]*$/.test(words2.paths[0])) throw new UsageFault("takes one language, by its name, such as `base`.");
+  const name = words2.paths[0];
+  const book = words2.value("book") ? resolve6(words2.value("book")) : bookFrom(process.cwd());
+  const found = findLanguage(name, book, words2.value("spec"));
   if (!found) throw new UsageFault(`found no language \`${name}\`; name its spdl.json with \`--spec <file>\` or the repository with \`--book <folder>\`.`);
   for (const note of found.notes) console.log(note);
-  const catalogue = readCarriedCatalogue(words.value("catalogue") ? resolve6(words.value("catalogue")) : join10(specsRoot(), "catalogue"));
+  const catalogue = readCarriedCatalogue(words2.value("catalogue") ? resolve6(words2.value("catalogue")) : join10(specsRoot(), "catalogue"));
   if (!catalogue) throw new UsageFault("found no catalogue; name its folder with `--catalogue <folder>`.");
   const problems = [];
   const nodes = installedNodes(book ?? process.cwd());
@@ -38228,7 +38205,7 @@ async function run(args) {
   const { data, problems: reading } = loadData(found.folder);
   problems.push(...reading);
   const datasetForm = existsSync8(join10(found.folder, "dataset.json"));
-  if (!datasetForm && !reading.length) problems.push(...checkData(data, spec, catalogue, iconsFrom(words.value("icons") ?? join10(root(), "icons.json"))));
+  if (!datasetForm && !reading.length) problems.push(...checkData(data, spec, catalogue, iconsFrom(words2.value("icons") ?? join10(root(), "icons.json"))));
   if (!datasetForm) problems.push(...checkTypesAgainstStates(data, nodes));
   const datasets = checkDatasets(book);
   for (const note of datasets.notes) console.log(note);
