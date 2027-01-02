@@ -114,7 +114,7 @@ function write(args: string[]): number {
 
 /**
  * A correction on a DOMAINS workstream: one line of the workstream's part of the corrections log (`workstreams-correction/<workstream>.jsonl`), the contract's members and no
- * other. Support 30.0.1 adds the `WORKSTREAMS_CORRECTION` type, so the verb writes it once the plugin pins that release or its dev build (`SUPPORT_PIN`, 30.0.1). The arc shape's `write` above keeps a correction of an old arc-shaped workstream.
+ * other. Support 30.0.1 adds the `WORKSTREAMS_CORRECTION` type, so the verb writes it once the plugin pins that release or its dev build (`SUPPORT_PIN`). The arc shape's `write` above keeps a correction of an old arc-shaped workstream.
  */
 function add(args: string[]): number {
   const words = readWords(args, { said: VALUE, "answered-by": ANSWERED_BY, ref: VALUE, work: VALUE, decision: VALUE, owner: VALUE, reason: VALUE, scope: SCOPES, strength: STRENGTHS, breaks: VALUE });
